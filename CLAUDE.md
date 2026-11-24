@@ -33,6 +33,13 @@ name that is not written there. If a decision is missing, add a row and get one 
   Playwright `connect_over_cdp`. The stream key was written straight into `.env` and never
   printed. Close that window afterwards: while it is open, anything local can drive the
   logged-in browser. A stream key's next broadcast inherits Private (verified 2026-10-05).
+- **A Radar Live session only reaches viewers while a broadcast is bound to the key.** On
+  2026-11-24 the morning session went out on broadcast `EN2ts_mLYaQ` (the 10-05 one, reused),
+  auto-stop ended it, and the afternoon session streamed into the ingest for 20+ min with
+  `@tooldojo/live` never going live. A new broadcast needs Studio's Live Control Room (the
+  owner's login; the scratch Studio profile had expired) or `liveBroadcasts.insert`+`bind`
+  (v3-L.7; the OAuth token is only in Actions secrets). Verify a session by the public
+  `@tooldojo/live` canonical URL, never by the encoder log.
 - **Another Claude session may own the shared working dir.** Work in a separate worktree, and before
   committing shared docs (PHASES/HANDOFF/DECISIONS/CLAUDE.md) run the read-only
   `git merge-tree --write-tree origin/<their-branch> <your-branch>` — a board row placed next to a

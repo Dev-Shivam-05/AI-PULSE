@@ -40,10 +40,26 @@
     frames were read.
   - **Laptop fix:** Playwright 1.65.2 had no browser on this laptop, so
     `playwright install chromium` was run.
-  - **Evening session:** a one-time Task Scheduler entry "ToolDojo Radar Live once 2026-11-24
-    2000" runs at 20:00 IST. It is not a daily task, and the owner can delete it after it runs.
+  - **Morning result:** the session ended cleanly at 04:00 UTC with 206 segments, 3 standby
+    and 0 restarts.
+  - **Afternoon runner (12:31 IST):** the owner asked to go live again for as long as the
+    laptop stays on.
+    - `temp/live/run_until.ps1` (gitignored) runs 120-minute sessions back to back until
+      22:00 IST. A lock file keeps it to one stream, it stops when the laptop is on battery, and
+      it logs to `logs/run_until_20261124.log`.
+    - The 20:00 one-time task was removed so that two streams cannot share the key.
+  - **NOT live for viewers.** The afternoon session reaches the ingest, but
+    `@tooldojo/live` never went live. The morning used the 10-05 broadcast `EN2ts_mLYaQ`, and
+    auto-stop ended it. A new broadcast needs Studio's "Go live" (the scratch Studio profile's
+    login had expired) or the v3-L.7 API insert.
 
 ## Owner steps (in order)
+0. **Today, while the runner is streaming:**
+   - Open studio.youtube.com, then Create, then Go live, then the Stream tab. The preview
+     should show the Radar board.
+   - Set visibility to Public and click GO LIVE if it is not already live.
+   - To stop everything early, end the `powershell.exe` running `run_until.ps1` (in Task
+     Manager, under Details).
 1. **Push the branch.** The Claude OS guard hook blocked `git push` because its own git check
    failed with ENOENT. Run in a terminal:
    `git -C E:\YOUTUBE\AI-PULSE-wt-cifix push -u origin v3-fix-ci-browser`
