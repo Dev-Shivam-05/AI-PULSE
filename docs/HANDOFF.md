@@ -53,6 +53,14 @@
     auto-stop ended it. A new broadcast needs Studio's "Go live" (the scratch Studio profile's
     login had expired) or the v3-L.7 API insert.
 
+- **v3-L.7a broadcast keeper** (same branch):
+  - `factverse/live_broadcast.py` plus `.github/workflows/live_broadcast.yml`.
+  - Every 15 minutes, it creates a PUBLIC broadcast with auto-start and auto-stop and binds it
+    to the laptop's stream whenever none is waiting. After the merge, a running session goes
+    live without Studio.
+  - It has not been tested against the real API, because the token is only in Actions
+    secrets. The first workflow run is the proof.
+
 ## Owner steps (in order)
 0. **Today, while the runner is streaming:**
    - Open studio.youtube.com, then Create, then Go live, then the Stream tab. The preview
@@ -64,7 +72,11 @@
    failed with ENOENT. Run in a terminal:
    `git -C E:\YOUTUBE\AI-PULSE-wt-cifix push -u origin v3-fix-ci-browser`
 2. **Open and merge the PR:** https://github.com/Dev-Shivam-05/AI-PULSE/pull/new/v3-fix-ci-browser
-3. **Optional:** in Actions, run "AI Pulse — Auto Publish" with `format` = tool on a Mon, Wed or
+3. **Run the broadcast keeper once.** In Actions, run "ToolDojo — live broadcast keeper"
+   (Run workflow) while the laptop is streaming. Its log should say
+   `live broadcast created: https://www.youtube.com/watch?v=...`, and `@tooldojo/live` should
+   go live within about a minute.
+4. **Optional:** in Actions, run "AI Pulse — Auto Publish" with `format` = tool on a Mon, Wed or
    Fri. Check that the `Check Chromium launches` step is green.
 
 ## Known open
