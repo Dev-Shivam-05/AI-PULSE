@@ -337,6 +337,12 @@ name that is not written there. If a decision is missing, add a row and get one 
   guard too: `already_published_today` checked only the run day, so a late run on day N-1 and an
   earlier run on day N both filled day N's slot — 6 days in the ledger had two long-forms at
   16:45 (found 2026-11-12). The cron has fired 4-8 h late every day since 10-23.
+- **`continue-on-error` hides an outage for as long as nobody reads the step.** The CI browser
+  install failed in 1 s on every run from 2026-11-03 (`ubuntu-latest` became Ubuntu 26) and the
+  cohort, which has no stock fallback, published nothing for 12 days while each job looked green
+  or failed with a generic exit 1. A soft step that a lane depends on needs its own CHECK step
+  that emits `::error::` (`Check Chromium launches`). Pin the runner image; move it only with
+  the dependency that broke.
 
 ## Definition of done here
 A phase is done when the tests pass AND the artifact was produced and inspected — watch the
