@@ -63,6 +63,15 @@ def test_screen_uses_the_tool_lanes_own_gate():
     assert dropped[0][1] == "uncensored"
 
 
+def test_screen_drops_cheat_and_cracked_software_names():
+    spam = [_gh(full="x/deadlock-cheat-esp-aimbot-win11"), _gh(full="y/capcut-pro-unlocked-pc"),
+            _gh(full="z/gemini-config-checker-")]
+    legit = [_gh(full="a/lora-trainer"), _gh(full="b/esp32-agent"), _gh()]
+    kept, dropped = rd.screen(spam + legit)
+    assert [t["id"] for t in kept] == ["gh:a/lora-trainer", "gh:b/esp32-agent", "gh:acme/agentkit"]
+    assert [d[1] for d in dropped] == ["cheat", "unlocked", "config-checker"]
+
+
 def test_rank_interleaves_github_by_velocity_and_hf_by_trending():
     a = _gh(full="a/slow", stars=100)            # 10/day
     b = _gh(full="b/fast", stars=5000)           # 500/day
@@ -82,8 +91,8 @@ def test_board_gain_is_measured_since_the_stream_started():
 
 def test_fresh_honours_cooldown_and_session_spotlights():
     a, b, c = _gh(full="a/a"), _gh(full="b/b"), _gh(full="c/c")
-    hist = {"gh:a/a": {"at": (NOW - timedelta(days=1)).isoformat(), "number": 1},
-            "gh:b/b": {"at": (NOW - timedelta(days=4)).isoformat(), "number": 1}}
+    hist = {"gh:a/a": {"at": (NOW - timedelta(hours=5)).isoformat(), "number": 1},
+            "gh:b/b": {"at": (NOW - timedelta(hours=7)).isoformat(), "number": 1}}
     ids = [t["id"] for t in rd.fresh([a, b, c], hist, {"gh:c/c"}, NOW)]
     assert ids == ["gh:b/b"]            # a: cooldown, c: already this session
 
