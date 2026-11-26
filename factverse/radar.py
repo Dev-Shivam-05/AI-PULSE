@@ -40,6 +40,13 @@ TAIL_SECONDS = 3                                                 # row 11
 # 1 hour of spotlights at ~80/h. The screened pool is ~467 tools (~6 h), so a 6 h cooldown lets
 # a tool return as BACK ON RADAR once per 12 h day.
 COOLDOWN_HOURS = 6
+# Runtime override (env RADAR_COOLDOWN_HOURS). Measured 2026-11-26: ~105 spotlights/h, so the
+# 435-tool pool is ~4 h of stream and a 6 h cooldown leaves ~2 h with nothing fresh - the
+# session then ends and every retry opens another short public broadcast.
+try:
+    COOLDOWN_HOURS = float(fv.setting("radar_cooldown_hours", COOLDOWN_HOURS) or COOLDOWN_HOURS)
+except (TypeError, ValueError):
+    COOLDOWN_HOURS = 6
 # Game-cheat / cracked-software lure repos (owner-approved 2026-11-25). Matched on the repo or
 # model NAME only, never the README. Measured: 60 of 522 tools spotlighted on 2026-11-24 matched,
 # all spam. "trainer" and "esp" alone are left out: they would block ML trainers and ESP32 repos.

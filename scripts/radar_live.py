@@ -75,6 +75,13 @@ REFRESH_SECONDS = 15 * 60                   # row 8
 READY_TIMEOUT = 300  # first data fetch + browser + standby render, before giving up
 TTS_SECONDS = 120    # wall clock for one narration
 MAX_FAILURES = 5     # row 21a: consecutive failed segments end the session
+# Written-narration circuit breaker (2026-11-26). When the free Gemini quota runs out, one
+# call walks the whole fallback chain and takes ~68 s (measured), which starves the stream
+# into standby. A call that is this slow AND returns nothing switches narration to the
+# template for LLM_COOLDOWN seconds; candidates() then also stops offering tools that only a
+# written narration could describe, so the session does not die on five unreadable repos.
+LLM_SLOW = 20        # seconds
+LLM_COOLDOWN = 1800  # seconds
 PREROLL = 3          # v3l3 row 1: segments ready before the connection opens
 MUSIC_VOLUME = 0.07  # v3l3 row 4: the long-form's bed level (factverse_engine.py)
 # L6 row 10: speech -19.8 LUFS (the long-form's measured voice), music 17 LU under it.
@@ -435,6 +442,8 @@ class Producer:
         self.as_of = None
         self.last_board = None
         self.have_llm = bool(fv.GEMINI_KEY)
+        self.llm_key = self.have_llm
+        self.llm_off_until = 0.0
         self.n = 0
         self.renderer = None
         self.error = ""
@@ -552,6 +561,8 @@ class Producer:
         return cands[0]
 
     def make_spotlight(self, d: Path):
+        if self.llm_key and not self.have_llm and time.monotonic() >= self.llm_off_until:
+            self.have_llm = True               # breaker cooldown over: try the model again
         cands = self.candidates()
         if not cands:
             return "exhausted"
@@ -563,9 +574,14 @@ class Producer:
         text, source, use_it = None, "template", ""
         if self.have_llm:
             readme = rd.fetch_readme(tool)
+            t0 = time.monotonic()
             got = rd.llm_spotlight(tool, rd.facts(tool, self.history_at_start), readme)
             if got:
                 text, use_it, source = got["narration"], got["use_it_for"], "llm"
+            elif time.monotonic() - t0 > LLM_SLOW:
+                self.have_llm = False
+                self.llm_off_until = time.monotonic() + LLM_COOLDOWN
+                log(f"  written narration is slow and empty; template for {LLM_COOLDOWN // 60} min")
         if not text:
             if tool["kind"] == "github" and not rd.spoken_description(tool.get("desc", "")):
                 return None                  # no written narration and nothing readable
