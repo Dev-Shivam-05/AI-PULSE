@@ -250,7 +250,14 @@ body.vsafe #foot { left: 666px; top: 1000px; width: 588px; height: 56px; font-si
         use.style.display = "none";
         $("desc").style.height = vsafe ? "246px" : "226px";
       }
-      if (!fit($("desc"), vsafe ? 32 : 40, 22)) unfit.push("desc");
+      var dsc = $("desc");
+      if (!fit(dsc, vsafe ? 32 : 40, 22) && vsafe) {
+        // the narrow centre column cannot hold every description: drop whole words from the
+        // end (measured each time) and mark the cut, rather than showing text clipped mid-line
+        var words = String(t.desc || "").split(/\s+/);
+        while (words.length > 1 && over(dsc)) { words.pop(); dsc.textContent = words.join(" ") + " …"; }
+      }
+      if (over(dsc)) unfit.push("desc");
       if (!fit($("owner"), vsafe ? 24 : 30, 18)) unfit.push("owner");
       // v3l3 row 2: drop the LAST fact chip while the row overflows; the first one
       // (the headline number) always stays
