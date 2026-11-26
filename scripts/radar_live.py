@@ -58,6 +58,13 @@ W, H, FPS = PAGE_W, PAGE_H, PROFILE["fps"]
 # has no interactive desktop, and D3D9 device creation fails there - ffmpeg trac #7511).
 QSV_DEVICE = ["-init_hw_device", "qsv=qs:hw_any,child_device_type=d3d11va"]
 CRF = "20"                                  # row 3: the storyboard's CRF (v3g1 row 7)
+# Optional CBR override for Quick Sync, in kbps (env RADAR_KBPS). Unset = the profile's
+# rate. Why: on 2026-11-26 the laptop's uplink could not carry the profile's 14 Mbps and
+# Studio reported "not receiving enough video"; libx264 at CRF 20 had sent ~0.7 Mbps.
+try:
+    KBPS = int(fv.setting("radar_kbps", 0) or 0)
+except (TypeError, ValueError):
+    KBPS = 0
 SESSION_MINUTES = 120                       # row 4 (the default when nothing else says)
 MAX_SESSION_MINUTES = 360                   # L6 row 7: the ramp's top stage (S4)
 MIN_SESSION_MINUTES = 30                    # L6 row 7: a manifest below this is ignored
@@ -214,7 +221,7 @@ def segment_args(concat_path: str, audio: str | None, length: int, out_ts: str,
     prof = lp.PROFILES.get(profile or PROFILE_NAME, PROFILE)
     fps = prof["fps"]
     gop = fps * lp.KEYFRAME_S
-    cap = f"{prof['kbps']}k"
+    cap = f"{KBPS if (KBPS > 0 and enc == 'h264_qsv') else prof['kbps']}k"
     scale = ("" if (prof["w"], prof["h"]) == (PAGE_W, PAGE_H)
              else f",scale={prof['w']}:{prof['h']}:flags=bicubic")
     if enc == "h264_qsv":
