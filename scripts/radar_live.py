@@ -286,7 +286,15 @@ def stream_args(dest: str, ffmpeg: str = "ffmpeg") -> list:
     """The one long-lived connection. -re paces the pipe at real time; video is copied,
     audio is re-encoded through aresample so a few ms of AAC priming at each segment
     seam cannot put the audio clock out of order."""
-    return [ffmpeg, "-hide_banner", "-loglevel", "warning", "-re",
+    # Optional faster catch-up after a network stall (env RADAR_CATCHUP, e.g. 1.5). ffmpeg's
+    # default is 1.05: measured 2026-11-26, a 28 s lag would need ~9 min to clear, further
+    # stalls stacked on it and YouTube took the stream off air. Unset = ffmpeg's default.
+    try:
+        catchup = float(fv.setting("radar_catchup", 0) or 0)
+    except (TypeError, ValueError):
+        catchup = 0.0
+    pace = ["-re"] + (["-readrate_catchup", f"{catchup:g}"] if catchup > 1 else [])
+    return [ffmpeg, "-hide_banner", "-loglevel", "warning", *pace,
             "-f", "mpegts", "-i", "pipe:0", "-map", "0:v", "-map", "0:a",
             "-c:v", "copy",
             # min_hard_comp 0.01: trim the ~23 ms of AAC priming that overlaps each seam;
