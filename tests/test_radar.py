@@ -447,3 +447,73 @@ def test_l3_preroll_gives_up_at_the_timeout_with_what_it_has():
     assert [g["n"] for g in got] == [0] and not ended
     got, ended, _ = rl.preroll(_queue_of([]), 3, 300)
     assert got == [] and not ended
+
+
+# ------------------------------------------------------------------ dead headless page (row 21a)
+class _L2DeadPage:
+    """Stands in for rl.Renderer: no browser, only the calls _render makes on it."""
+    made = 0
+
+    def __init__(self):
+        type(self).made += 1
+        self.closed = False
+
+    def close(self):
+        self.closed = True
+
+
+def _l2_dead_page(monkeypatch, tmp_path, results):
+    """A Producer whose encode() answers from `results`; an Exception in the list is raised."""
+    _isolate(monkeypatch, tmp_path)
+    monkeypatch.setattr(rl, "LIVE_DIR", tmp_path / "live")   # make_standby deletes its folder
+    monkeypatch.setattr(_L2DeadPage, "made", 0)
+    monkeypatch.setattr(rl, "Renderer", _L2DeadPage)
+    left = list(results)
+
+    def fake_encode(renderer, *a, **k):
+        assert isinstance(renderer, _L2DeadPage)
+        got = left.pop(0)
+        if isinstance(got, Exception):
+            raise got
+        return got
+    monkeypatch.setattr(rl, "encode", fake_encode)
+    return rl.Producer(None, None, {})
+
+
+def test_l2_a_dead_page_fails_one_segment_and_is_relaunched(monkeypatch, tmp_path):
+    p = _l2_dead_page(monkeypatch, tmp_path, [RuntimeError("Page.screenshot: boom"), "b.ts"])
+    spec = {"length": 40}
+    assert p._encode(spec, None, tmp_path) is None            # a failed segment, not a raise
+    assert p.renderer is None and p.timeline == 0.0           # nothing was produced
+    assert p._encode(spec, None, tmp_path) == "b.ts"
+    assert _L2DeadPage.made == 2 and p.timeline == 40.0       # a NEW page rendered it
+    assert "render raised (RuntimeError" in (tmp_path / "radar_live.log").read_text(encoding="utf-8")
+
+
+def test_l2_the_dead_page_is_closed_before_it_is_replaced(monkeypatch, tmp_path):
+    p = _l2_dead_page(monkeypatch, tmp_path, ["a.ts", RuntimeError("TargetClosedError")])
+    assert p._encode({"length": 20}, None, tmp_path) == "a.ts"
+    first = p.renderer
+    assert p._encode({"length": 20}, None, tmp_path) is None
+    assert first.closed and p.renderer is None
+
+
+def test_l2_standby_survives_a_failed_first_render(monkeypatch, tmp_path):
+    p = _l2_dead_page(monkeypatch, tmp_path, [RuntimeError("Unable to capture screenshot"), "s.ts"])
+    seg = p.make_standby()
+    assert seg and seg["ts"] == "s.ts" and seg["kind"] == "standby"
+
+
+def test_l2_standby_gives_up_after_max_failures(monkeypatch, tmp_path):
+    p = _l2_dead_page(monkeypatch, tmp_path, [RuntimeError("x")] * (rl.MAX_FAILURES + 3))
+    assert p.make_standby() is None
+    assert _L2DeadPage.made == rl.MAX_FAILURES                # row 21a's count, not a new one
+
+
+def test_l2_a_page_that_will_not_launch_is_a_failed_segment_too(monkeypatch, tmp_path):
+    p = _l2_dead_page(monkeypatch, tmp_path, ["never.ts"])
+
+    def no_launch():
+        raise RuntimeError("Executable doesn't exist")
+    monkeypatch.setattr(rl, "Renderer", no_launch)
+    assert p._encode({"length": 20}, None, tmp_path) is None and p.renderer is None
