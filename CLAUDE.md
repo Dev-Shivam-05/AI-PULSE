@@ -335,6 +335,22 @@ name that is not written there. If a decision is missing, add a row and get one 
 - **Schedule rules are about the PUBLISH day.** `scheduling.long_slot` rolls to tomorrow when the
   run is late; check a weekday rule against the slot's date, never `utcnow()`.
 
+- **A test that reaches `Producer.make_standby` must patch `rl.LIVE_DIR`.** It deletes
+  `temp/live/standby`, and in a worktree `temp/` is a junction to the main checkout — the folder
+  the live stream is reading. `_l2_dead_page` in `tests/test_radar.py` is the pattern.
+- **A half-started sync Playwright blocks the next `start()` on that thread.** If `launch()`
+  raises after `sync_playwright().start()`, the event loop stays and every retry fails with
+  "Sync API inside the asyncio loop". `Renderer.__init__` stops it before re-raising.
+- **A "resume" script must be standing, not one-shot.** `resume_on_power.ps1` exited after its
+  first restart, so a second power cut would have left the stream down. And **"the runner is
+  alive" is not "the stream is live"**: a session that dies in under 10 minutes waits 15. Before
+  telling the owner a stream will run until a time, read the public `/live` page and the last
+  lines of `logs/radar_live.log`, and say what would stop it (battery, memory, router).
+- **Radar Live dies when the machine is out of commit, not out of RAM.** 26.0 of 27.6 GB
+  committed (12 GB fixed page file) gave `Page.screenshot` / `TargetClosedError` four times on
+  2026-11-26, and Git Bash "fork: Resource temporarily unavailable". Check
+  `Win32_OperatingSystem.FreeVirtualMemory` before a live day; do not run the full suite while live.
+
 ## Definition of done here
 A phase is done when the tests pass AND the artifact was produced and inspected — watch the
 frames, read the PDF, print the assembled description. "The code runs" is not evidence.
