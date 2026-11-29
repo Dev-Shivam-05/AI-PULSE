@@ -289,3 +289,4 @@
 {"status": "COHORT_REST_DAY", "format": "-", "timestamp": "2026-11-28T20:20:59"}
 {"status": "COHORT_REST_DAY", "format": "-", "timestamp": "2026-11-28T21:55:23"}
 {"status": "VISUALS_BLOCKED", "format": "tool", "title": "Zagitta/gpu-unlock: Which cards, which OS?", "timestamp": "2026-11-29T20:43:37"}
+{"status": "VISUALS_BLOCKED", "format": "tool", "title": "gpu-unlock: Which GPUs and OS does it support?", "timestamp": "2026-11-29T21:58:17"}
