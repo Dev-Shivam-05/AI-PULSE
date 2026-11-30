@@ -744,3 +744,17 @@ first. Spec: `docs/spec/ai-pulse-v3c3.md`.*
 - **A2 stays manual.** The API route to retitle the gpu-unlock video was refused by the permission
   classifier, like the browser route before it. The verified text is in docs/HANDOFF.md, and the
   README lists RTX 20 as supported too ("Experimental").
+
+## 2026-11-26 — Radar Live: a dead headless page fails a segment, not the session
+- **What happened.** The owner asked for Radar Live until 02:00 IST. The stream was off from
+  19:08 to 21:32 IST: a power cut, then a first session that died on its standby render
+  (`Page.screenshot: Unable to capture screenshot`) and cost the runner's 15-minute wait.
+  Four sessions ended on a page error that day, each one a new broadcast.
+- **Decision.** `Producer._render` catches a render raise, closes the page and lets the next
+  segment launch a new one. The failed segment counts toward `MAX_FAILURES`, which is what
+  spec v3l2 row 21a already said ("voice or render"). The standby render gets the same count.
+  No new number.
+- **Likely cause, not fixed.** Commit charge was 26.0 of 27.6 GB with a 12 GB fixed page
+  file. Closing owner apps or raising the page file is an owner decision.
+- **Runtime only.** `temp/live/keepalive_1126.ps1` restarts the runner and the GO LIVE watcher
+  when mains power is on and either is gone. It is dated and gitignored, like the runner.
