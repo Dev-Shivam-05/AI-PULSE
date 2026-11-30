@@ -58,6 +58,13 @@ W, H, FPS = PAGE_W, PAGE_H, PROFILE["fps"]
 # has no interactive desktop, and D3D9 device creation fails there - ffmpeg trac #7511).
 QSV_DEVICE = ["-init_hw_device", "qsv=qs:hw_any,child_device_type=d3d11va"]
 CRF = "20"                                  # row 3: the storyboard's CRF (v3g1 row 7)
+# Optional CBR override for Quick Sync, in kbps (env RADAR_KBPS). Unset = the profile's
+# rate. Why: on 2026-11-26 the laptop's uplink could not carry the profile's 14 Mbps and
+# Studio reported "not receiving enough video"; libx264 at CRF 20 had sent ~0.7 Mbps.
+try:
+    KBPS = int(fv.setting("radar_kbps", 0) or 0)
+except (TypeError, ValueError):
+    KBPS = 0
 SESSION_MINUTES = 120                       # row 4 (the default when nothing else says)
 MAX_SESSION_MINUTES = 360                   # L6 row 7: the ramp's top stage (S4)
 MIN_SESSION_MINUTES = 30                    # L6 row 7: a manifest below this is ignored
@@ -68,6 +75,13 @@ REFRESH_SECONDS = 15 * 60                   # row 8
 READY_TIMEOUT = 300  # first data fetch + browser + standby render, before giving up
 TTS_SECONDS = 120    # wall clock for one narration
 MAX_FAILURES = 5     # row 21a: consecutive failed segments end the session
+# Written-narration circuit breaker (2026-11-26). When the free Gemini quota runs out, one
+# call walks the whole fallback chain and takes ~68 s (measured), which starves the stream
+# into standby. A call that is this slow AND returns nothing switches narration to the
+# template for LLM_COOLDOWN seconds; candidates() then also stops offering tools that only a
+# written narration could describe, so the session does not die on five unreadable repos.
+LLM_SLOW = 20        # seconds
+LLM_COOLDOWN = 1800  # seconds
 PREROLL = 3          # v3l3 row 1: segments ready before the connection opens
 MUSIC_VOLUME = 0.07  # v3l3 row 4: the long-form's bed level (factverse_engine.py)
 # L6 row 10: speech -19.8 LUFS (the long-form's measured voice), music 17 LU under it.
@@ -214,7 +228,7 @@ def segment_args(concat_path: str, audio: str | None, length: int, out_ts: str,
     prof = lp.PROFILES.get(profile or PROFILE_NAME, PROFILE)
     fps = prof["fps"]
     gop = fps * lp.KEYFRAME_S
-    cap = f"{prof['kbps']}k"
+    cap = f"{KBPS if (KBPS > 0 and enc == 'h264_qsv') else prof['kbps']}k"
     scale = ("" if (prof["w"], prof["h"]) == (PAGE_W, PAGE_H)
              else f",scale={prof['w']}:{prof['h']}:flags=bicubic")
     if enc == "h264_qsv":
@@ -272,7 +286,15 @@ def stream_args(dest: str, ffmpeg: str = "ffmpeg") -> list:
     """The one long-lived connection. -re paces the pipe at real time; video is copied,
     audio is re-encoded through aresample so a few ms of AAC priming at each segment
     seam cannot put the audio clock out of order."""
-    return [ffmpeg, "-hide_banner", "-loglevel", "warning", "-re",
+    # Optional faster catch-up after a network stall (env RADAR_CATCHUP, e.g. 1.5). ffmpeg's
+    # default is 1.05: measured 2026-11-26, a 28 s lag would need ~9 min to clear, further
+    # stalls stacked on it and YouTube took the stream off air. Unset = ffmpeg's default.
+    try:
+        catchup = float(fv.setting("radar_catchup", 0) or 0)
+    except (TypeError, ValueError):
+        catchup = 0.0
+    pace = ["-re"] + (["-readrate_catchup", f"{catchup:g}"] if catchup > 1 else [])
+    return [ffmpeg, "-hide_banner", "-loglevel", "warning", *pace,
             "-f", "mpegts", "-i", "pipe:0", "-map", "0:v", "-map", "0:a",
             "-c:v", "copy",
             # min_hard_comp 0.01: trim the ~23 ms of AAC priming that overlaps each seam;
@@ -335,11 +357,18 @@ class Renderer:
         # v3-T.1 reuses this renderer for its vertical page (trials_live.py)
         from playwright.sync_api import sync_playwright   # heavy, optional: import here
         self._pw = sync_playwright().start()
-        self._browser = self._pw.chromium.launch()
-        self._page = self._browser.new_page(viewport={"width": size[0], "height": size[1]},
-                                            device_scale_factor=1)
-        self._page.goto(Path(page).resolve().as_uri())
-        self._page.wait_for_function("window.__ready === true", timeout=15000)
+        self._browser = None
+        try:
+            self._browser = self._pw.chromium.launch()
+            self._page = self._browser.new_page(viewport={"width": size[0], "height": size[1]},
+                                                device_scale_factor=1)
+            self._page.goto(Path(page).resolve().as_uri())
+            self._page.wait_for_function("window.__ready === true", timeout=15000)
+        except Exception:
+            # a half-started Playwright keeps its event loop on this thread, and the next
+            # start() then refuses to run: stop it before the caller tries again
+            self.close()
+            raise
 
     def frames(self, spec: dict, out_dir: Path) -> tuple:
         """([(png, t)], unfit fields) for one segment."""
@@ -363,7 +392,9 @@ class Renderer:
         return shots, list(unfit or [])
 
     def close(self):
-        for f in (self._browser.close, self._pw.stop):
+        for f in (getattr(self._browser, "close", None), self._pw.stop):
+            if f is None:             # the launch itself failed: there is no browser
+                continue
             try:
                 f()
             except Exception:  # noqa: BLE001
@@ -428,6 +459,8 @@ class Producer:
         self.as_of = None
         self.last_board = None
         self.have_llm = bool(fv.GEMINI_KEY)
+        self.llm_key = self.have_llm
+        self.llm_off_until = 0.0
         self.n = 0
         self.renderer = None
         self.error = ""
@@ -475,10 +508,29 @@ class Producer:
             self.music, self.music_len = track, secs
             log(f"  music bed (not normalised): {Path(track).name}")
 
+    def _render(self, spec: dict, audio: str | None, d: Path, at: float) -> str | None:
+        """encode() that survives a dead headless page (spec v3l2 row 21a: a failed render
+        is a failed SEGMENT, and only MAX_FAILURES of them in a row end the session).
+        Why: on 2026-11-26 four sessions ended on one Page.screenshot / TargetClosedError
+        while the machine was short of memory, and every one of them was a new broadcast.
+        The page is dropped here and launched again by the next render, on this same
+        thread (Playwright's sync objects belong to the thread that made them)."""
+        try:
+            if self.renderer is None:
+                self.renderer = Renderer()
+            return encode(self.renderer, spec, audio, d, self.music, at, self.music_gain)
+        except Exception as e:  # noqa: BLE001
+            log(f"  render raised ({type(e).__name__}: {str(e)[:80]}); "
+                "the headless page is relaunched at the next segment")
+            if self.renderer:
+                self.renderer.close()
+            self.renderer = None
+            return None
+
     def _encode(self, spec: dict, audio: str | None, d: Path) -> str | None:
         """encode() with the bed continued from where the previous segment left it."""
         at = self.music_clock % self.music_len if self.music else 0.0
-        ts = encode(self.renderer, spec, audio, d, self.music, at, self.music_gain)
+        ts = self._render(spec, audio, d, at)
         if ts:
             self.music_clock += spec["length"]
             self.timeline += spec["length"]
@@ -545,6 +597,8 @@ class Producer:
         return cands[0]
 
     def make_spotlight(self, d: Path):
+        if self.llm_key and not self.have_llm and time.monotonic() >= self.llm_off_until:
+            self.have_llm = True               # breaker cooldown over: try the model again
         cands = self.candidates()
         if not cands:
             return "exhausted"
@@ -556,9 +610,14 @@ class Producer:
         text, source, use_it = None, "template", ""
         if self.have_llm:
             readme = rd.fetch_readme(tool)
+            t0 = time.monotonic()
             got = rd.llm_spotlight(tool, rd.facts(tool, self.history_at_start), readme)
             if got:
                 text, use_it, source = got["narration"], got["use_it_for"], "llm"
+            elif time.monotonic() - t0 > LLM_SLOW:
+                self.have_llm = False
+                self.llm_off_until = time.monotonic() + LLM_COOLDOWN
+                log(f"  written narration is slow and empty; template for {LLM_COOLDOWN // 60} min")
         if not text:
             if tool["kind"] == "github" and not rd.spoken_description(tool.get("desc", "")):
                 return None                  # no written narration and nothing readable
@@ -598,8 +657,14 @@ class Producer:
     def make_standby(self) -> dict | None:
         d = LIVE_DIR / "standby"
         shutil.rmtree(d, ignore_errors=True)
-        ts = encode(self.renderer, self._spec("standby", [], STANDBY_SECONDS), None, d,
-                    self.music, 0.0, self.music_gain)
+        spec = self._spec("standby", [], STANDBY_SECONDS)
+        # the first render of a session is where a starved machine fails: on 2026-11-26
+        # 15:43Z it ended the session before it connected, and the runner then waited 15 min
+        ts = None
+        for _ in range(MAX_FAILURES):
+            ts = self._render(spec, None, d, 0.0)
+            if ts:
+                break
         return {"ts": ts, "length": STANDBY_SECONDS, "kind": "standby", "tool": None} if ts else None
 
     def make_end(self, reason: str) -> dict | None:
@@ -621,8 +686,8 @@ class Producer:
     def run(self):
         try:
             # Playwright's sync objects belong to the thread that made them, so the
-            # browser is created, used and closed here, never on the sender's thread
-            self.renderer = Renderer()
+            # browser is created, used and closed here, never on the sender's thread.
+            # _render launches it at the first render, and again after a dead page
             self.pick_music()
             self.refresh(force=True)
             self.pool_size = len(self.candidates())

@@ -102,9 +102,39 @@ body { font-family: "Inter", "Segoe UI", "Microsoft YaHei", "Yu Gothic", sans-se
   background: var(--cyan); border-radius: 999px; }
 #foot { position: absolute; left: 80px; top: 1012px; width: 1760px; height: 40px;
   font-size: 22px; color: var(--subt); text-align: center; }
+#sideL, #sideR { display: none; }
+/* 2026-11-26 vertical-safe layout (owner: "try different things so more people see it").
+   YouTube's dual-format "Auto" vertical is a CENTRE crop of the 16:9 frame: 1080*9/16 = 607.5 px
+   of 1920, i.e. x 656-1264. With body.vsafe everything a viewer needs (name, use, facts,
+   captions, disclosure) lives inside x 666-1254, and the two ranked lists sit either side,
+   so the horizontal stream stays a full board and the vertical crop is a readable card. */
+body.vsafe #mid { left: 586px; width: 588px; }
+body.vsafe #top.cta #mid { left: 586px; width: 588px; }
+body.vsafe #top.cta #asof { display: block; }
+body.vsafe #card { left: 666px; top: 120px; width: 588px; height: 700px; padding: 26px 28px;
+  gap: 12px; }
+body.vsafe #chips { height: 44px; gap: 10px; }
+body.vsafe .chip { font-size: 20px; line-height: 44px; padding: 0 14px; }
+body.vsafe #name { height: 160px; font-size: 92px; line-height: 1.02; }
+body.vsafe #owner { height: 34px; font-size: 24px; }
+body.vsafe #use { height: 126px; font-size: 36px; line-height: 42px; white-space: normal;
+  overflow-wrap: anywhere; }
+body.vsafe #desc { height: 120px; font-size: 32px; line-height: 1.25; }
+body.vsafe #facts { height: 96px; gap: 8px 10px; }
+body.vsafe .fact { font-size: 22px; line-height: 44px; padding: 0 14px; }
+body.vsafe #side { display: none !important; }
+body.vsafe #sideL, body.vsafe #sideR { position: absolute; top: 120px; width: 550px;
+  height: 690px; overflow: hidden; box-sizing: border-box; padding: 26px 24px;
+  border-radius: 16px; background: var(--card-top); }
+body.vsafe #sideL { left: 80px; }
+body.vsafe #sideR { left: 1290px; }
+body.vsafe #bar { left: 666px; top: 822px; }
+body.vsafe #cap { left: 666px; top: 836px; width: 588px; height: 156px; font-size: 46px; }
+body.vsafe #foot { left: 666px; top: 1000px; width: 588px; height: 56px; font-size: 18px;
+  line-height: 26px; }
 </style>
 </head>
-<body>
+<body class="vsafe">
 <div id="top"><div id="brand">TOOLDOJO <span>RADAR</span></div>
   <div id="mid"><div id="next" class="mono"></div><div id="cta"></div></div>
   <div id="asof" class="mono"></div></div>
@@ -121,6 +151,8 @@ body { font-family: "Inter", "Segoe UI", "Microsoft YaHei", "Yu Gothic", sans-se
   <div class="why"></div><div class="count mono"></div><div class="back"></div>
   <div class="sub"></div></div>
 <div id="side"></div>
+<div id="sideL"></div>
+<div id="sideR"></div>
 <div id="bar"></div>
 <div id="cap"></div>
 <div id="foot" class="mono">Automated stream · AI voice · data from the GitHub and Hugging Face public APIs</div>
@@ -189,10 +221,12 @@ body { font-family: "Inter", "Segoe UI", "Microsoft YaHei", "Yu Gothic", sans-se
     if (s.next) { nx.appendChild(document.createTextNode("NEXT ▸ ")); nx.appendChild(el("b", "", s.next)); }
     $("cta").textContent = s.cta_text || "";
     var card = $("card"), big = $("bigboard"), side = $("side"), end = $("end");
+    var vsafe = document.body.classList.contains("vsafe");
     card.style.display = "none"; big.style.display = "none"; side.style.display = "none";
-    end.style.display = "none";
+    end.style.display = "none"; $("sideL").style.display = "none"; $("sideR").style.display = "none";
     if (s.type === "spotlight") {
       card.style.display = "flex"; side.style.display = "block";
+      if (vsafe) { $("sideL").style.display = "block"; $("sideR").style.display = "block"; }
       var t = s.tool, chips = $("chips");
       clear(chips);
       chips.appendChild(el("div", "chip status mono", s.status || ""));
@@ -202,26 +236,39 @@ body { font-family: "Inter", "Segoe UI", "Microsoft YaHei", "Yu Gothic", sans-se
       var use = $("use");
       use.textContent = t.use_it_for ? "USE IT TO: " + t.use_it_for.toUpperCase() : "";
       use.style.display = t.use_it_for ? "block" : "none";
-      $("desc").style.height = t.use_it_for ? "150px" : "226px";
+      $("desc").style.height = vsafe ? (t.use_it_for ? "120px" : "246px")
+                                     : (t.use_it_for ? "150px" : "226px");
       $("desc").textContent = t.desc;
       var facts = $("facts");
       clear(facts);
       (s.facts || []).forEach(function (f) { facts.appendChild(el("div", "fact mono", f)); });
-      if (!fit($("name"), 104, 52)) unfit.push("name");
+      if (!fit($("name"), vsafe ? 92 : 104, vsafe ? 40 : 52)) unfit.push("name");
       // L6 row 5: a benefit line that cannot fit at the floor is DROPPED like one that
       // failed its gate - never shown cut mid-word (seen live: "...AGENTIC WORKLOAI").
-      if (t.use_it_for && !fit(use, 40, 24)) {
+      if (t.use_it_for && !fit(use, vsafe ? 36 : 40, 24)) {
         use.textContent = "";
         use.style.display = "none";
-        $("desc").style.height = "226px";
+        $("desc").style.height = vsafe ? "246px" : "226px";
       }
-      if (!fit($("desc"), 40, 26)) unfit.push("desc");
-      if (!fit($("owner"), 30, 20)) unfit.push("owner");
+      var dsc = $("desc");
+      if (!fit(dsc, vsafe ? 32 : 40, 22) && vsafe) {
+        // the narrow centre column cannot hold every description: drop whole words from the
+        // end (measured each time) and mark the cut, rather than showing text clipped mid-line
+        var words = String(t.desc || "").split(/\s+/);
+        while (words.length > 1 && over(dsc)) { words.pop(); dsc.textContent = words.join(" ") + " …"; }
+      }
+      if (over(dsc)) unfit.push("desc");
+      if (!fit($("owner"), vsafe ? 24 : 30, 18)) unfit.push("owner");
       // v3l3 row 2: drop the LAST fact chip while the row overflows; the first one
       // (the headline number) always stays
       while (over(facts) && facts.children.length > 1) facts.removeChild(facts.lastChild);
       if (over(facts)) unfit.push("facts");
       sections(side, s.sections, s.highlight);
+      if (vsafe) {
+        var secs = s.sections || {};
+        sections($("sideL"), {github: secs.github}, s.highlight);
+        sections($("sideR"), {hf: secs.hf}, s.highlight);
+      }
     } else if (s.type === "end") {
       end.style.display = "block";
       end.querySelector(".why").textContent = s.end_reason === "exhausted"
@@ -247,7 +294,7 @@ body { font-family: "Inter", "Segoe UI", "Microsoft YaHei", "Yu Gothic", sans-se
       if (t >= ph[i][0] && t < Math.min(nextStart, ph[i][1] + CAP_HOLD)) { text = ph[i][2]; break; }
     }
     cap.textContent = text;
-    if (text) fit(cap, 50, 30);
+    if (text) fit(cap, document.body.classList.contains("vsafe") ? 46 : 50, 28);
     // L6 row 8: the subscribe line takes NEXT's place for its window, never the captions'
     var on = !!(seg.cta && t >= seg.cta[0] && t < seg.cta[1]);
     $("top").classList.toggle("cta", on);
@@ -255,7 +302,7 @@ body { font-family: "Inter", "Segoe UI", "Microsoft YaHei", "Yu Gothic", sans-se
     $("next").style.display = on ? "none" : "block";
     if (on) fit($("cta"), 28, 18);
     var w = seg.length > 0 ? Math.min(1, t / seg.length) : 0;
-    $("bar").style.width = Math.round(1760 * w) + "px";
+    $("bar").style.width = Math.round((document.body.classList.contains("vsafe") ? 588 : 1760) * w) + "px";
   };
 
   window.__ready = true;

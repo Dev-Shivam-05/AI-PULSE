@@ -36,7 +36,23 @@ BOARD_SIZE, BOARD_EVERY, BOARD_SECONDS = 8, 4, 20                # row 10
 SECTION_SIZE, BIG_SECTION_SIZE = 4, 7                            # L6 row 3: per source
 STALE_MINUTES = 30                                               # L6 row 4
 TAIL_SECONDS = 3                                                 # row 11
-COOLDOWN_DAYS = 3                                                # row 12
+# row 12, changed 2026-11-25 (owner: "at least 12 hours"): 3 days left ~77 fresh tools, about
+# 1 hour of spotlights at ~80/h. The screened pool is ~467 tools (~6 h), so a 6 h cooldown lets
+# a tool return as BACK ON RADAR once per 12 h day.
+COOLDOWN_HOURS = 6
+# Runtime override (env RADAR_COOLDOWN_HOURS). Measured 2026-11-26: ~105 spotlights/h, so the
+# 435-tool pool is ~4 h of stream and a 6 h cooldown leaves ~2 h with nothing fresh - the
+# session then ends and every retry opens another short public broadcast.
+try:
+    COOLDOWN_HOURS = float(fv.setting("radar_cooldown_hours", COOLDOWN_HOURS) or COOLDOWN_HOURS)
+except (TypeError, ValueError):
+    COOLDOWN_HOURS = 6
+# Game-cheat / cracked-software lure repos (owner-approved 2026-11-25). Matched on the repo or
+# model NAME only, never the README. Measured: 60 of 522 tools spotlighted on 2026-11-24 matched,
+# all spam. "trainer" and "esp" alone are left out: they would block ML trainers and ESP32 repos.
+RADAR_SPAM_NAME = ("cheat", "aimbot", "silent-aim", "unlocked", "unlocker", "keygen",
+                   "crack", "skin-changer", "config-checker", "copytrade", "trial-reset",
+                   "no-watermark", "trainer-tool", "esp-aimbot")
 NARRATION_WORDS = (100, 160)                                     # v3l3 row 3 (asked of the model)
 GATE_WORDS = (70, 200)                                           # v3l3 row 3 (accepted)
 NARRATION_CHARS = 1400                                           # v3l3 row 3 (model text cap)
@@ -275,7 +291,12 @@ def screen(tools: list) -> tuple[list, list]:
     """(kept, [(tool, term)]) through the tool lane's own suitability screen."""
     kept, dropped = [], []
     for t in tools:
-        blocked, term = gates.tool_unsuitable(f"{t['owner']}/{t['name']}", t.get("desc", ""))
+        name = f"{t['owner']}/{t['name']}"
+        spam = next((k for k in RADAR_SPAM_NAME if k in name.lower()), "")
+        if spam:
+            dropped.append((t, spam))
+            continue
+        blocked, term = gates.tool_unsuitable(name, t.get("desc", ""))
         (dropped.append((t, term)) if blocked else kept.append(t))
     return kept, dropped
 
@@ -372,7 +393,7 @@ def is_stale(last_ok: datetime | None, now: datetime, minutes: int = STALE_MINUT
 
 def fresh(tools: list, history: dict, spotlighted: set, now: datetime) -> list:
     """Ranked tools not yet spotlighted this session and outside the cooldown."""
-    cut = now - timedelta(days=COOLDOWN_DAYS)
+    cut = now - timedelta(hours=COOLDOWN_HOURS)
     out = []
     for t in rank(tools):
         if t["id"] in spotlighted:
