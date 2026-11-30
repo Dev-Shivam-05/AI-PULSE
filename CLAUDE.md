@@ -33,6 +33,13 @@ name that is not written there. If a decision is missing, add a row and get one 
   Playwright `connect_over_cdp`. The stream key was written straight into `.env` and never
   printed. Close that window afterwards: while it is open, anything local can drive the
   logged-in browser. A stream key's next broadcast inherits Private (verified 2026-10-05).
+- **A Radar Live session only reaches viewers while a broadcast is bound to the key.** On
+  2026-11-24 the morning session went out on broadcast `EN2ts_mLYaQ` (the 10-05 one, reused),
+  auto-stop ended it, and the afternoon session streamed into the ingest for 20+ min with
+  `@tooldojo/live` never going live. A new broadcast needs Studio's Live Control Room (the
+  owner's login; the scratch Studio profile had expired) or `liveBroadcasts.insert`+`bind`
+  (v3-L.7; the OAuth token is only in Actions secrets). Verify a session by the public
+  `@tooldojo/live` canonical URL, never by the encoder log.
 - **Another Claude session may own the shared working dir.** Work in a separate worktree, and before
   committing shared docs (PHASES/HANDOFF/DECISIONS/CLAUDE.md) run the read-only
   `git merge-tree --write-tree origin/<their-branch> <your-branch>` — a board row placed next to a
@@ -333,7 +340,16 @@ name that is not written there. If a decision is missing, add a row and get one 
 - **`learn.video_id` only matches real 11-character ids.** A test fixture id like "VID1" makes every
   ledger lookup miss silently; use 11-character ids in tests.
 - **Schedule rules are about the PUBLISH day.** `scheduling.long_slot` rolls to tomorrow when the
-  run is late; check a weekday rule against the slot's date, never `utcnow()`.
+  run is late; check a weekday rule against the slot's date, never `utcnow()`. The duplicate
+  guard too: `already_published_today` checked only the run day, so a late run on day N-1 and an
+  earlier run on day N both filled day N's slot — 6 days in the ledger had two long-forms at
+  16:45 (found 2026-11-12). The cron has fired 4-8 h late every day since 10-23.
+- **`continue-on-error` hides an outage for as long as nobody reads the step.** The CI browser
+  install failed in 1 s on every run from 2026-11-03 (`ubuntu-latest` became Ubuntu 26) and the
+  cohort, which has no stock fallback, published nothing for 12 days while each job looked green
+  or failed with a generic exit 1. A soft step that a lane depends on needs its own CHECK step
+  that emits `::error::` (`Check Chromium launches`). Pin the runner image; move it only with
+  the dependency that broke.
 
 - **A test that reaches `Producer.make_standby` must patch `rl.LIVE_DIR`.** It deletes
   `temp/live/standby`, and in a worktree `temp/` is a junction to the main checkout — the folder

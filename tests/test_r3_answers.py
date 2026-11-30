@@ -313,7 +313,9 @@ def test_r3a_replied_state_has_the_both_halves_treatment():
     assert step < wf.index("- name: Save state back to repo")         # above the state-save
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     assert cfg["comment_replies"] is True
-    assert json.loads((ROOT / "state" / "replied.json").read_text(encoding="utf-8")) == {}
+    # shipped as {}, but CI writes real replies into it from the first run (3 by 2026-11-24),
+    # so only its shape is stable
+    assert isinstance(json.loads((ROOT / "state" / "replied.json").read_text(encoding="utf-8")), dict)
     names = [Path(f).name for f in sm.FILES]
     assert len(names) == len(set(names))
 

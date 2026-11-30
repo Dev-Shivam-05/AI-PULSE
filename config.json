@@ -39,6 +39,7 @@
     "lane_mix_v2": true,
     "recovery_cohort": true,
     "comment_replies": true,
+    "live_broadcast": true,
     "cohort_reads": true,
     "cohort_start": "2026-11-16",
     "cohort_queue": [

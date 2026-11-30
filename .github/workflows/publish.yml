@@ -2,12 +2,15 @@ name: AI Pulse — Auto Publish
 
 # Free, always-on posting. Runs on GitHub's servers on a schedule (not your laptop).
 #
-# TWO cron entries because GitHub's cron is best-effort (observed 1-2h late):
-# the second firing is a free retry. The pipeline's already-published-today
-# guard makes extra firings no-ops, so this can never double-publish or burn
-# API quota. Off-:00 minutes fire noticeably closer to on-time.
+# THREE cron entries because GitHub's cron is best-effort. It was observed 1-2 h
+# late in 2026-08, then 4-12 h late every day from 10-23 (11-23 never fired at
+# all), which pushes every run past the 16:30 UTC cut-off into TOMORROW's slot.
+# The 02:23 firing lands before the cut-off even 12 h late. The pipeline's
+# duplicate guard (run day AND publish day) makes extra firings no-ops, so this
+# can never double-publish or burn API quota. Off-:00 minutes fire closer to on-time.
 on:
   schedule:
+    - cron: "23 2 * * *"      # 02:23 UTC ≈ 7:53 AM IST — early (survives a 12 h delay)
     - cron: "23 12 * * *"     # 12:23 UTC ≈ 5:53 PM IST — primary
     - cron: "53 14 * * *"     # 14:53 UTC ≈ 8:23 PM IST — retry (skips if day is done)
   workflow_dispatch:           # manual trigger from the Actions tab (also guard-protected)
@@ -28,7 +31,11 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: the label moved to Ubuntu 26 from 2026-10-19 and from
+    # 11-03 `playwright install --with-deps` failed in ~1 s on every run (hidden by
+    # continue-on-error). With no browser, every cohort tool day was VISUALS_BLOCKED
+    # and nothing was published 11-12 .. 11-24. Move only with a playwright bump.
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       # v3-M.1 row 16: the shadow queue's job time is measured from HERE, so the
@@ -71,9 +78,30 @@ jobs:
 
       # Never a hard gate: screencap.capture() falls back to stock visuals when
       # the browser is missing, so a download hiccup must not cost the day's video.
+      # OS libraries and the browser are separate steps: with `--with-deps` a failed
+      # apt half skipped the browser download too, silently, for three weeks.
+      - name: Install Playwright OS libraries
+        continue-on-error: true
+        run: python -m playwright install-deps chromium
+
       - name: Install Playwright Chromium
         continue-on-error: true
-        run: python -m playwright install --with-deps chromium
+        run: python -m playwright install chromium
+
+      # The cohort (recovery_cohort) publishes NOTHING without a working browser
+      # (spec v3-R D8/D9), so a broken browser must be visible on the run page,
+      # not only as a VISUALS_BLOCKED ledger row. Still not a gate: the other lanes
+      # have a stock fallback.
+      - name: Check Chromium launches
+        continue-on-error: true
+        run: |
+          if python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); b=p.chromium.launch(); b.close(); p.stop()"; then
+            echo "Chromium launches."
+          else
+            echo "::error title=No browser::Playwright Chromium does not launch - tool videos will be VISUALS_BLOCKED today"
+            echo "### ❌ Playwright Chromium does not launch - cohort tool videos cannot render" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Write credentials from secrets
         env:

@@ -1,0 +1,44 @@
+name: ToolDojo — live broadcast keeper
+
+# v3-L.7 core (factverse/live_broadcast.py). A Radar Live session on the laptop reaches
+# viewers only while a broadcast is bound to the stream key; without one the encoder pushes
+# into nothing (2026-11-24 afternoon). This keeps one PUBLIC broadcast with auto-start and
+# auto-stop waiting on the key, so the next session goes live by itself. Idempotent: a run
+# that finds an upcoming or live broadcast already bound does nothing.
+#
+# Every 15 min (the Radar data refresh), because each session's auto-stop completes its
+# broadcast and the next session needs a fresh one. GitHub's cron runs late under load; a
+# manual run from the Actions tab works any time. Kill switch: `live_broadcast` in config.json.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-broadcast
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the YouTube client
+        run: pip install "google-api-python-client>=2.100" "google-auth>=2.23" "google-auth-httplib2>=0.1" "requests>=2.31"
+
+      - name: Write credentials from secrets
+        env:
+          YT_TOKEN_B64: ${{ secrets.YT_TOKEN_B64 }}
+        run: echo "$YT_TOKEN_B64" | base64 -d > youtube_token.pickle
+
+      - name: Ensure a public broadcast is waiting on the stream key
+        run: python -m factverse.live_broadcast
