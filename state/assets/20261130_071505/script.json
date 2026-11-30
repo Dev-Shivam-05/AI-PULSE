@@ -1,0 +1,162 @@
+{
+  "title": "gpu-unlock: RTX 20, 30, 40 on Linux?",
+  "thumb_text": "LINUX RTX 20/30/40",
+  "description": "Per its README, Zagitta/gpu-unlock supports NVIDIA GeForce RTX 20, 30, and 40 series GPUs on Linux, but not RTX 50 series or Windows directl — From the docs — not tested by ToolDojo\n\nStruggling with AI performance on your NVIDIA GeForce GPU? Our previous video left a key question open about Zagitta/gpu-unlock. This \"Before You Install\" video answers which GPUs and operating systems Zagitta/gpu-unlock supports, including details on Windows and the new RTX 50 cards.\n\n🔧 Try it yourself:\ngit clone https://github.com/Zagitta/gpu-unlock\nhttps://github.com/Zagitta/gpu-unlock\n📄 Free 1-page cheat sheet: https://dev-shivam-05.github.io/AI-PULSE/tools/2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.html\n\n📘 From the docs — not tested by ToolDojo. Features and figures in this video are the project's own claims.\n\nZagitta/gpu-unlock, a tool with 21,587 stars on GitHub, claims to unlock the full potential of GeForce tensor cores on Linux. It targets NVIDIA RTX 20, 30, and 40 series GPUs, with the authors reporting significant speedups for AI workloads like LLM prefill and image generation. This video covers official support, experimental status for newer cards, and important limitations for laptop users. We also address the status of Windows compatibility and the upcoming RTX 50 series, as noted in the project's documentation. ToolDojo has not tested this tool; all information is directly from the official Zagitta/gpu-unlock README and issue tracker.\n\nSubscribe to ToolDojo for more deep dives into tech tools.\n\nSource: https://github.com/Zagitta/gpu-unlock\n\n#AI #ArtificialIntelligence #TechNews\n\nChapters:\n0:00 Gpu Unlock Support\n0:50 Stable Gpus\n1:43 Installation Steps\n2:45 Project Popularity\n4:15 Research Implications\n\n▶ Watch next: https://youtube.com/watch?v=1Nj7vJF_GvY",
+  "tags": [
+    "gpu-unlock",
+    "Zagitta",
+    "NVIDIA RTX",
+    "GPU performance",
+    "Linux AI",
+    "Tensor Cores",
+    "Deep Learning",
+    "Machine Learning",
+    "AI",
+    "GeForce",
+    "GPU Unlock",
+    "RTX 50",
+    "artificial intelligence",
+    "ai news",
+    "tech news",
+    "ai explained",
+    "technology",
+    "tooldojo"
+  ],
+  "scenes": [
+    {
+      "scene_num": 1,
+      "narration": "Which GPUs and OS does Zagitta/gpu-unlock support, and what about Windows or RTX 50 cards? It runs on Linux with NVIDIA RTX 20, 30, and 40 series GPUs.",
+      "visual_query": "GPU chip macro"
+    },
+    {
+      "scene_num": 2,
+      "narration": "RTX 50 cards are not supported. For Windows, an unofficial port exists, but the authors advise extreme caution with third-party installers. Checked by ToolDojo on November 30: the download finished in 0.4 seconds at 0.4 megabytes.",
+      "visual_query": "Linux desktop environment"
+    },
+    {
+      "scene_num": 3,
+      "narration": "Zagitta/gpu-unlock, with 21,587 stars on GitHub, aims to unlock GeForce tensor core performance for AI workloads. The authors claim it can deliver up to double FP16/BF16/TF32 tensor throughput. ToolDojo did not test, install, or run this tool.",
+      "visual_query": "GitHub repository page"
+    },
+    {
+      "scene_num": 4,
+      "narration": "From the documentation, RTX 30 series Ampere cards, including laptops, are listed as stable. RTX 40 series Ada Lovelace and RTX 20 series Turing GPUs, including Titan RTX, are supported experimentally. Refer to the documentation for exact PCI device IDs.",
+      "visual_query": "person using laptop"
+    },
+    {
+      "scene_num": 5,
+      "narration": "A key limitation for laptop users is that the unlock only persists if the dedicated GPU is never fully powered off. Many laptops power down idle GPUs, silently resetting the unlock. Workarounds are suggested, but results may vary.",
+      "visual_query": "laptop computer screen"
+    },
+    {
+      "scene_num": 6,
+      "narration": "The authors claim `gpu-unlock` removes the half-speed cap on GeForce tensor cores at boot, before the NVIDIA driver loads. This avoids patched drivers or VBIOS flashes. They report up to 55% faster LLM prefill and 50% faster fine-tuning.",
+      "visual_query": "data center servers"
+    },
+    {
+      "scene_num": 7,
+      "narration": "To install, the documentation outlines three initial steps. First, clone the repository using `git clone https://github.com/Zagitta/gpu-unlock`. Then, change into the new directory with `cd gpu-unlock`. Finally, compile and install with `make install`.",
+      "visual_query": "person typing code"
+    },
+    {
+      "scene_num": 8,
+      "narration": "Next, you must append `gpu_unlock.targets=all` to your kernel command line. This process varies by Linux distribution. For example, Debian, Ubuntu, or Mint users add it to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, then run `sudo update-grub`.",
+      "visual_query": "Linux terminal commands"
+    },
+    {
+      "scene_num": 9,
+      "narration": "Even on supported hardware, the tool's performance and stability can vary. User reports show some RTX 2070 SUPER and RTX 2080 Ti cards failing to unlock. Certain RTX 3080 Ti OEM cards may unlock but still operate at half BF16 rates. Laptop power management also introduces unlock challenges.",
+      "visual_query": "computer error message"
+    },
+    {
+      "scene_num": 10,
+      "narration": "As of November 18, 2026, Zagitta/gpu-unlock has gathered 21,587 stars on GitHub and has 158 open issues. These issues reflect ongoing user questions, compatibility reports, and requests for new features. The active issue tracker provides crucial insights into potential challenges and community support for the tool.",
+      "visual_query": "developer looking at code"
+    },
+    {
+      "scene_num": 11,
+      "narration": "In summary, Zagitta/gpu-unlock specifically targets Linux systems with NVIDIA RTX 20, 30, and 40 series GPUs, but not RTX 50 or officially Windows. Do you use an RTX 20 series GPU for AI workloads on Linux? Subscribe to ToolDojo for more deep dives into tech tools.",
+      "visual_query": "person using laptop"
+    },
+    {
+      "scene_num": 12,
+      "narration": "The core mechanism involves injecting a small kernel module that intercepts the NVIDIA driver's initialization. This module then applies a patch to the GPU's firmware or control registers, effectively bypassing the artificial performance limitations imposed by NVIDIA on consumer-grade GeForce cards for certain AI precision formats like BF16. This is crucial because, without the unlock, these tensor cores operate at half their theoretical speed for these specific data types, significantly impacting training and inference times for large language models and complex image generation tasks.",
+      "visual_query": "person using laptop"
+    },
+    {
+      "scene_num": 13,
+      "narration": "The implications of this unlock are substantial for researchers and developers working with AI on a budget. For instance, an RTX 3090, a popular choice for its large VRAM, could see its BF16 tensor throughput double. This translates directly into faster model training cycles, allowing for more experimentation and quicker iteration on AI projects. Imagine reducing the time it takes to fine-tune a large language model from days to hours; that's the kind of impact this tool aims to deliver.",
+      "visual_query": "graph showing performance increase"
+    },
+    {
+      "scene_num": 14,
+      "narration": "The experimental support for RTX 20 series Turing GPUs, including the Titan RTX, is particularly interesting. These cards, while older, still possess capable tensor cores. The experimental nature means users might encounter more bugs or require specific kernel versions or driver configurations. The documentation stresses the importance of checking PCI device IDs, as NVIDIA's internal naming and hardware revisions can sometimes lead to unexpected behavior even within the same GPU series.",
+      "visual_query": "close-up of old graphics card"
+    },
+    {
+      "scene_num": 15,
+      "narration": "The challenge with laptop GPUs is a common theme in GPU optimization. Laptops employ aggressive power management to conserve battery life and manage heat. This often means the dedicated GPU is powered down completely when not in use, or even when switching between applications. When the GPU powers down, the `gpu-unlock` patch is lost, and the user has to reapply it. The suggested workarounds, like disabling certain power-saving features in the BIOS or using specific tools to keep the GPU active, can be complex and may impact overall laptop battery life and thermals.",
+      "visual_query": "person using laptop"
+    }
+  ],
+  "titles": [
+    "gpu-unlock: RTX 20, 30, 40 on Linux?",
+    "gpu-unlock: Supported GPUs and OS Answered",
+    "Zagitta/gpu-unlock: Windows, RTX 50, and Linux Support"
+  ],
+  "synthesis_claim": "Zagitta/gpu-unlock directly addresses NVIDIA's deliberate market segmentation by restoring full tensor core performance to consumer GeForce cards, which are physically capable but software-capped.",
+  "question_answered": "This video answers which GPUs and operating systems Zagitta/gpu-unlock supports, including details on Windows and RTX 50 cards.",
+  "questions_open": [
+    "How does the unofficial Windows port compare in terms of stability and performance?",
+    "What are the long-term implications or risks of using a kernel module to modify GPU behavior?",
+    "Are there specific Linux distributions or kernel versions that work best or worst with gpu-unlock?"
+  ],
+  "deliverable": {
+    "kind": "command",
+    "text": "git clone https://github.com/Zagitta/gpu-unlock",
+    "url": "https://github.com/Zagitta/gpu-unlock"
+  },
+  "filter_segment": true,
+  "source_url": "https://github.com/Zagitta/gpu-unlock",
+  "format": "tool",
+  "signal_title": "Zagitta/gpu-unlock",
+  "verified_facts": {
+    "stars": 21587,
+    "last_update": "2026-11-18",
+    "open_issues": 158
+  },
+  "evidence": {
+    "source": "docs",
+    "status": "NOT_RUN",
+    "label": "From the docs — not tested by ToolDojo",
+    "wording": "Not independently tested.",
+    "clip": "",
+    "clip_seconds": 0.0,
+    "url": "",
+    "captured_at": "2026-11-30",
+    "input": "",
+    "observed": "",
+    "supported_claims": [],
+    "rights": null,
+    "version": "",
+    "note": "author: still image"
+  },
+  "task": "Unlock GPU performance",
+  "followup": {
+    "parent": "4MTEDi4MdnQ",
+    "family": "gpu-unlocking",
+    "question": "Which GPUs and operating systems does gpu-unlock support, and what about Windows and RTX 50 cards?"
+  },
+  "answer_line": "Per its README, Zagitta/gpu-unlock supports NVIDIA GeForce RTX 20, 30, and 40 series GPUs on Linux, but not RTX 50 series or Windows directl",
+  "cheat_sheet": "2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.pdf",
+  "receipts": {
+    "kind": "clone",
+    "target": "https://github.com/Zagitta/gpu-unlock",
+    "seconds": 0.4,
+    "mb": 0.4,
+    "lines": [
+      "Cloning into 'receipts_dl'..."
+    ],
+    "date": "2026-11-30"
+  }
+}

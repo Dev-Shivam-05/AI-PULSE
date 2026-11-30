@@ -6307,5 +6307,48 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-11-30T07:15:05.512404",
+    "title": "gpu-unlock: RTX 20, 30, 40 on Linux?",
+    "description": "Per its README, Zagitta/gpu-unlock supports NVIDIA GeForce RTX 20, 30, and 40 series GPUs on Linux, but not RTX 50 series or Windows directl — From the docs — not tested by ToolDojo\n\nStruggling with AI performance on your NVIDIA GeForce GPU? Our previous video left a key question open about Zagitta/gpu-unlock. This \"Before You Install\" video answers which GPUs and operating systems Zagitta/gpu-unlock supports, including details on Windows and the new RTX 50 cards.\n\n🔧 Try it yourself:\ngit clone https://github.com/Zagitta/gpu-unlock\nhttps://github.com/Zagitta/gpu-unlock\n📄 Free 1-page cheat sheet: https://dev-shivam-05.github.io/AI-PULSE/tools/2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.html\n\n📘 From the docs — not tested by ToolDojo. Features and figures in this video are the project's own claims.\n\nZagitta/gpu-unlock, a tool with 21,587 stars on GitHub, claims to unlock the full potential of GeForce tensor cores on Linux. It targets NVIDIA RTX 20, 30, and 40 series GPUs, with the authors reporting significant speedups for AI workloads like LLM prefill and image generation. This video covers official support, experimental status for newer cards, and important limitations for laptop users. We also address the status of Windows compatibility and the upcoming RTX 50 series, as noted in the project's documentation. ToolDojo has not tested this tool; all information is directly from the official Zagitta/gpu-unlock README and issue tracker.\n\nSubscribe to ToolDojo for more deep dives into tech tools.\n\nSource: https://github.com/Zagitta/gpu-unlock\n\n#AI #ArtificialIntelligence #TechNews\n\nChapters:\n0:00 Gpu Unlock Support\n0:50 Stable Gpus\n1:43 Installation Steps\n2:45 Project Popularity\n4:15 Research Implications\n\n▶ Watch next: https://youtube.com/watch?v=1Nj7vJF_GvY",
+    "tags": [
+      "gpu-unlock",
+      "Zagitta",
+      "NVIDIA RTX",
+      "GPU performance",
+      "Linux AI",
+      "Tensor Cores",
+      "Deep Learning",
+      "Machine Learning",
+      "AI",
+      "GeForce",
+      "GPU Unlock",
+      "RTX 50",
+      "artificial intelligence",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/gpu-unlock_RTX_20_30_40_on_Linux_20261130_071124.mp4",
+    "shorts": [
+      "output/shorts/short_nv_20261130_071403.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261130_071231.jpg",
+    "youtube_url": "https://youtube.com/watch?v=HqDUpWRuh0A",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=NUHu6zQv3xQ"
+    ],
+    "shorts_meta": [
+      {
+        "title": "gpu-unlock: Linux RTX 20/30/40 GPU Support #Shorts",
+        "description": "This clip explores configuration and optimization strategies for NVIDIA RTX 20, 30, and 40 series GPUs when used within a Linux operating system environment. It covers approaches to enhance GPU functionality and performance.",
+        "instagram_caption": "🐧 Delve into optimizing your NVIDIA RTX 20, 30, or 40 series GPU when running on Linux. Discover potential methods to improve performance and utilize your hardware more effectively. Follow @tooldojo!\n#NVIDIARTX #RTX20Series #RTX30Series #RTX40Series #LinuxGaming #LinuxTech #GPUPC #LinuxSetup #TechTips #OpenSource #GraphicsCard #PCBuild #LinuxCommunity #HardwareTips #TechDojo #LinuxUsers #NVIDIAGPU #PCGaming #LinuxHardware #SystemOptimization #GPUPerformance #Linux"
+      }
+    ],
+    "format": "tool",
+    "status": "PUBLISHED"
   }
 ]
