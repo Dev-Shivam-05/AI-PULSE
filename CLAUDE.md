@@ -40,6 +40,10 @@ name that is not written there. If a decision is missing, add a row and get one 
   owner's login; the scratch Studio profile had expired) or `liveBroadcasts.insert`+`bind`
   (v3-L.7; the OAuth token is only in Actions secrets). Verify a session by the public
   `@tooldojo/live` canonical URL, never by the encoder log.
+  The keeper workflow's cron is NOT reliable (1 scheduled run in 20 h, 11-30/12-01), so
+  `radar_live.py` dispatches it itself before connecting (v3-L.7c, `git credential fill`).
+  A bind made while the encoder is already connected does not start the broadcast:
+  reconnect (kill the runner tree; the keep-alive restarts it within 60 s).
 - **Another Claude session may own the shared working dir.** Work in a separate worktree, and before
   committing shared docs (PHASES/HANDOFF/DECISIONS/CLAUDE.md) run the read-only
   `git merge-tree --write-tree origin/<their-branch> <your-branch>` — a board row placed next to a
