@@ -6350,5 +6350,53 @@
     ],
     "format": "tool",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-01T03:04:49.187701",
+    "title": "Silicon Brains: How AI Chips Work",
+    "description": "Discover the hidden power within specialized AI chips and how they are driving the AI revolution. We dive deep into the silicon brains that make artificial intelligence possible, explaining the fundamental differences between GPUs, TPUs, and NPUs. Understand why these dedicated processors are not just an upgrade, but a necessity for advanced AI applications, from self-driving cars to complex scientific research. By the end of this video, you'll grasp how these chips achieve incredible speeds and efficiency, enabling the AI breakthroughs you see emerging every day. Learn what makes them so different and why the right chip matters for the future of computing.\n\n#AI #TechExplained #ArtificialIntelligence #MachineLearning #DeepLearning #GPU #TPU #NPU\n\nSubscribe to ToolDojo\n\nChapters:\n0:00 Silicon Brains\n1:12 GPU Limits\n2:00 TPU Data Handling\n3:04 NPU Strengths\n3:55 Chip Choice Matters\n\n▶ Watch next: https://youtube.com/watch?v=HqDUpWRuh0A",
+    "tags": [
+      "AI chips",
+      "GPU",
+      "TPU",
+      "NPU",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "How AI works",
+      "Tech explained",
+      "Computer hardware",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/Silicon_Brains_How_AI_Chips_Work_20261201_024644_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261201_025239.mp4",
+      "output/shorts/short_2_20261201_025356.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261201_025106.jpg",
+    "youtube_url": "https://youtube.com/watch?v=XqeHmSsY8no",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=JU3uRmBcSJg",
+      "https://youtube.com/watch?v=Si1Lh7SNtWo"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI Chip Manufacturing Process #Shorts",
+        "description": "Shows the process of fabricating AI chips, detailing key steps in semiconductor manufacturing.",
+        "instagram_caption": "🔬 Ever wondered how the brains of AI are made? This short takes you through the intricate process of AI chip fabrication. Follow @tooldojo!\n#AI #Chips #Semiconductor #Manufacturing #Tech #Innovation #Engineering #Electronics #HowItsMade #Silicon #ArtificialIntelligence #FutureTech #Gadgets #Hardware #Process #Technology #Science #DIYTech #DeepTech #MachineLearning"
+      },
+      {
+        "title": "Inside an AI Accelerator Chip #Shorts",
+        "description": "Visualizes the internal architecture and components of an AI accelerator chip.",
+        "instagram_caption": "🧠 Peek inside the powerful processors driving AI! This short reveals the inner workings of an AI accelerator chip. Follow @tooldojo!\n#AIChip #Accelerator #Architecture #ComputerScience #HardwareDesign #Datacenter #HighPerformanceComputing #NeuralNetworks #DeepLearning #TechExplained #SiliconValley #Innovation #TechnologyExplained #ElectronicsDesign #ChipDesign #AIHardware #FutureOfAI #MachineLearningHardware #ComputationalPower #TechDigest"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
