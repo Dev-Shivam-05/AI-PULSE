@@ -29,13 +29,33 @@ import pickle
 
 from factverse import config as fv
 
-# v3-L.7 row (docs/PHASES.md), verbatim
-TITLE = "ToolDojo Radar LIVE | AI Tools & Models | {date}"
-# v3-L.2 spec section 3, description paragraph 1, verbatim
-DESCRIPTION = ("An automated live board of AI tools trending right now. Data refreshes every "
-               "15 minutes from the GitHub and Hugging Face public APIs; the narration is an "
-               "AI voice. Nobody is watching chat during the stream; comments are read "
-               "afterwards.")
+# v3-L.7d (owner via the Director, 2026-12-01): the broadcast must rank for the searches
+# "AI tools live", "new AI tools today", "AI news live" and a Hindi phrase. The old title
+# ("ToolDojo Radar LIVE | AI Tools & Models | {date}", v3-L.7 row) matched none of them.
+# The {date} stays: it is the IST day and keeps every session's broadcast distinct.
+TITLE = "🔴 AI Tools LIVE: New AI Tools Today & AI News Live | ToolDojo Radar | {date}"
+# Paragraph 3 is the v3-L.2 spec section 3 disclosure, verbatim; it must stay. The Hindi
+# line says the narration is English, so the Hindi phrase never misdescribes the stream.
+# The first three hashtags are the ones YouTube shows above the title.
+DESCRIPTION = (
+    "🔴 AI tools LIVE: new AI tools today, every few minutes. Trending GitHub repos and "
+    "Hugging Face models and Spaces, ranked live with their stars, likes and what each tool "
+    "does. AI news live, without the hype.\n\n"
+    "नए AI टूल्स लाइव: आज GitHub और Hugging Face पर ट्रेंड कर रहे AI टूल्स, हर कुछ मिनट में "
+    "(narration in English).\n\n"
+    "An automated live board of AI tools trending right now. Data refreshes every "
+    "15 minutes from the GitHub and Hugging Face public APIs; the narration is an "
+    "AI voice. Nobody is watching chat during the stream; comments are read "
+    "afterwards.\n\n"
+    "Subscribe for new AI tools every day: https://www.youtube.com/@tooldojo?sub_confirmation=1\n\n"
+    "#AItools #AInews #live")
+# liveBroadcasts.insert has no tags field: they are set with videos.update right after the
+# bind. 28 = Science & Technology, the category the long-forms use (factverse_engine.py).
+TAGS = ["ai tools live", "new ai tools today", "ai news live", "ai tools", "new ai tools",
+        "ai news today", "trending ai tools", "ai live stream", "github trending",
+        "hugging face", "open source ai", "ai models", "ai tools hindi", "नए AI टूल्स",
+        "AI टूल्स लाइव", "tooldojo"]
+CATEGORY_ID = "28"
 WAITING = ("created", "ready", "testing", "testStarting", "liveStarting", "live")
 
 
@@ -104,6 +124,15 @@ def broadcast_body(now: dt.datetime) -> dict:
     }
 
 
+def video_body(bid: str, broadcast: dict) -> dict:
+    """The videos.update body that adds the tags and category to a new broadcast. A snippet
+    update REPLACES the whole snippet, so title and description are sent again unchanged."""
+    sn = broadcast.get("snippet") or {}
+    return {"id": bid, "snippet": {"title": sn.get("title", ""),
+                                   "description": sn.get("description", ""),
+                                   "tags": list(TAGS), "categoryId": CATEGORY_ID}}
+
+
 # ------------------------------------------------------------------ API
 def _broadcasts(yt, status: str) -> list:
     return _items(yt.liveBroadcasts().list(
@@ -122,12 +151,19 @@ def ensure(yt, now: dt.datetime) -> tuple:
     have = waiting_broadcast(open_, stream_id)
     if have:
         return "exists", have, stream_id
+    body = broadcast_body(now)
     made = yt.liveBroadcasts().insert(part="snippet,status,contentDetails",
-                                      body=broadcast_body(now)).execute()
+                                      body=body).execute()
     bid = str((made or {}).get("id") or "")
     if not bid:
         return "no_stream", "", stream_id
     yt.liveBroadcasts().bind(part="id,contentDetails", id=bid, streamId=stream_id).execute()
+    # the bind is what puts the stream on air; tags are search polish, so their failure must
+    # not turn a created broadcast into a "skipped" line
+    try:
+        yt.videos().update(part="snippet", body=video_body(bid, body)).execute()
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ live broadcast tags not set: {type(e).__name__}: {str(e)[:120]}")
     return "created", bid, stream_id
 
 

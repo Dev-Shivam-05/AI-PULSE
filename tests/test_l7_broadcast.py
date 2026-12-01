@@ -54,10 +54,25 @@ class _Streams:
         return _Call({"items": self.items})
 
 
+class _Videos:
+    def __init__(self, log, fail=False):
+        self.log, self.fail, self.updated = log, fail, None
+
+    def update(self, part, body):
+        if self.fail:
+            raise RuntimeError("quota")
+        self.updated = (part, body)
+        return _Call({"id": body["id"]}, self.log, "tags")
+
+
 class _YT:
-    def __init__(self, streams, by_status):
+    def __init__(self, streams, by_status, tags_fail=False):
         self.log = []
         self._s, self._b = _Streams(streams), _Broadcasts(by_status, self.log)
+        self._v = _Videos(self.log, tags_fail)
+
+    def videos(self):
+        return self._v
 
     def liveStreams(self):
         return self._s
@@ -89,8 +104,15 @@ def test_l7_waiting_broadcast_counts_only_open_states_on_that_stream():
 
 def test_l7_body_is_public_auto_start_auto_stop_with_the_contract_title():
     body = lb.broadcast_body(NOW)
-    assert body["snippet"]["title"] == "ToolDojo Radar LIVE | AI Tools & Models | 2026-11-25"
-    assert body["snippet"]["description"].startswith("An automated live board of AI tools")
+    assert body["snippet"]["title"] == ("🔴 AI Tools LIVE: New AI Tools Today & AI News Live"
+                                        " | ToolDojo Radar | 2026-11-25")
+    assert len(body["snippet"]["title"]) <= 100
+    desc = body["snippet"]["description"]
+    assert desc.startswith("🔴 AI tools LIVE: new AI tools today")
+    # the v3-L.2 section 3 disclosure is still there, verbatim
+    assert "An automated live board of AI tools trending right now." in desc
+    assert "comments are read afterwards." in desc
+    assert "(narration in English)" in desc and len(desc) <= 5000
     assert body["snippet"]["scheduledStartTime"] == "2026-11-24T20:01:00Z"
     assert body["status"] == {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
     assert body["contentDetails"]["enableAutoStart"] is True
@@ -107,8 +129,26 @@ def test_l7_ensure_inserts_then_binds_to_the_laptops_stream():
     yt = _YT([_stream("S1"), _stream("S2")],
              {"all": [_bcast("EN2ts_mLYaQ", "S2", "complete")]})
     assert lb.ensure(yt, NOW) == ("created", "NEWBCAST001", "S2")
-    assert yt.log == ["insert", "bind"]
+    assert yt.log == ["insert", "bind", "tags"]
     assert yt.liveBroadcasts().bound == ("NEWBCAST001", "S2")
+    part, body = yt.videos().updated
+    inserted = yt.liveBroadcasts().inserted["snippet"]
+    assert part == "snippet" and body["id"] == "NEWBCAST001"
+    # a snippet update replaces the snippet: title and description go back unchanged
+    assert body["snippet"]["title"] == inserted["title"]
+    assert body["snippet"]["description"] == inserted["description"]
+    assert body["snippet"]["categoryId"] == "28"
+    tags = body["snippet"]["tags"]
+    for want in ("ai tools live", "new ai tools today", "ai news live", "ai tools hindi"):
+        assert want in tags
+    assert len(",".join(tags)) <= 500
+
+
+def test_l7_tags_failure_still_reports_the_created_broadcast(capsys):
+    yt = _YT([_stream("S1", "active")], {}, tags_fail=True)
+    assert lb.ensure(yt, NOW) == ("created", "NEWBCAST001", "S1")
+    assert yt.log == ["insert", "bind"]
+    assert "tags not set: RuntimeError" in capsys.readouterr().out
 
 
 def test_l7_ensure_creates_nothing_when_the_stream_is_ambiguous():
