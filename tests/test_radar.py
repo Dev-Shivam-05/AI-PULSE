@@ -296,7 +296,7 @@ def test_a_crash_in_the_session_is_logged_redacted_not_raised(monkeypatch, tmp_p
     monkeypatch.setenv("YT_STREAM_KEY", "abcd-1234-efgh")
     monkeypatch.setenv("YT_STREAM_URL", "rtmps://a.rtmps.youtube.com/live2")
 
-    def boom(dest, *a):
+    def boom(dest, *a, **k):
         raise ConnectionError(f"Max retries exceeded with url: {dest}")
     monkeypatch.setattr(rl, "run_session", boom)
     assert rl.main([]) == 1

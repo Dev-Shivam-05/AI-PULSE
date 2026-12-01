@@ -98,6 +98,17 @@ OVERRUN = 600        # L6 row 9: hard wall-clock stop this long after the target
 MANIFEST_URL = ("https://raw.githubusercontent.com/Dev-Shivam-05/AI-PULSE/main/"
                 "state/live_broadcast.json")
 IST = timezone(timedelta(hours=5, minutes=30))
+# The broadcast keeper (.github/workflows/live_broadcast.yml, v3-L.7a) binds a PUBLIC
+# broadcast to the stream key; without one the encoder pushes into nothing. Its 15-min cron
+# fired ONCE between 2026-11-30 09:28 and 2026-12-01 05:57 UTC, so every session after the
+# first auto-stop streamed unseen (12-01: 4 h, live=False all morning). Each real session now
+# dispatches the keeper itself and lets it finish BEFORE the encoder connects: auto-start
+# fires on a connection to an already-bound key (a bind mid-stream needed a reconnect on
+# 11-27 and 11-30). The run took 40 s on 12-01; the cap is six times that.
+KEEPER_REPO = "Dev-Shivam-05/AI-PULSE"
+KEEPER_WORKFLOW = "live_broadcast.yml"
+KEEPER_WAIT = 240    # seconds: dispatch -> run completed, before connecting anyway
+KEEPER_POLL = 10     # seconds between run-status reads
 # Each remuxed segment restarts its TS continuity counters, so the demuxer flags the
 # seam packet; decoding the received stream shows no damage. Counted, not logged.
 SEAM_NOISE = ("Packet corrupt", "corrupt input packet")
@@ -873,7 +884,10 @@ def remux(seg: dict, offset: float) -> bytes:
 
 
 def run_session(dest: str, minutes: float, max_segments: int, producer_delay: float,
-                daily_at: str = "") -> dict:
+                daily_at: str = "", keeper=None) -> dict:
+    """`keeper` is a no-argument callable returning a log line (ensure_broadcast for a real
+    session, None for a local test). It runs alongside the producer's warm-up and is joined,
+    at most KEEPER_WAIT s later, right before the encoder connects."""
     LIVE_DIR.mkdir(parents=True, exist_ok=True)
     history = rd.load_json(HISTORY, {})
     summary = {"start": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -887,7 +901,14 @@ def run_session(dest: str, minutes: float, max_segments: int, producer_delay: fl
                       args=(q, stop, history, producer_delay, wrap, daily_at), daemon=True)
     streamer = None
     producer_error = ""
+    keeper_out: dict = {}
+    keeper_thread = None
     try:
+        if keeper:
+            keeper_thread = threading.Thread(
+                target=lambda: keeper_out.update(status=keeper()), daemon=True)
+            keeper_thread.start()
+            keeper_until = time.monotonic() + KEEPER_WAIT + 30
         prod.start()
         try:
             hello = q.get(timeout=READY_TIMEOUT)
@@ -920,6 +941,10 @@ def run_session(dest: str, minutes: float, max_segments: int, producer_delay: fl
         if ended:
             pending.append(None)
         log(f"  pre-roll: {len([p for p in pending if p])} segments ready")
+        if keeper_thread:
+            keeper_thread.join(timeout=max(0.0, keeper_until - time.monotonic()))
+            summary["keeper"] = keeper_out.get("status", "still running; connected anyway")
+            log(f"  broadcast keeper: {summary['keeper']}")
         streamer = Streamer(dest)
         streamer.start()
         # L6 row 9: the producer is asked for its end card WRAP_LEAD s before the target;
@@ -1001,6 +1026,86 @@ def run_session(dest: str, minutes: float, max_segments: int, producer_delay: fl
     return summary
 
 
+def github_token(run=subprocess.run) -> str:
+    """The token git already holds for github.com (Git Credential Manager), or "".
+    Never prompts (an unattended session must not open a login window) and is never
+    logged: the caller adds it to _SECRETS before any line could quote it."""
+    env = {**os.environ, "GCM_INTERACTIVE": "never", "GIT_TERMINAL_PROMPT": "0"}
+    try:
+        r = run(["git", "credential", "fill"], input="protocol=https\nhost=github.com\n\n",
+                capture_output=True, text=True, timeout=20, env=env)
+    except Exception:  # noqa: BLE001
+        return ""
+    if getattr(r, "returncode", 1) != 0:
+        return ""
+    for line in str(getattr(r, "stdout", "") or "").splitlines():
+        if line.startswith("password="):
+            return line[len("password="):].strip()
+    return ""
+
+
+def keeper_urls(repo: str = KEEPER_REPO, workflow: str = KEEPER_WORKFLOW) -> tuple:
+    """(dispatch URL, runs URL) of the broadcast keeper workflow."""
+    base = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}"
+    return base + "/dispatches", base + "/runs"
+
+
+def keeper_run_state(runs_json, since: str) -> str | None:
+    """The conclusion of a keeper run created at or after `since` once it has completed,
+    "" while such a run is still going, None when GitHub shows none yet (it takes a few
+    seconds for a dispatch to appear). `since` and created_at are both ...Z ISO strings."""
+    runs = (runs_json or {}).get("workflow_runs") if isinstance(runs_json, dict) else None
+    state = None
+    for r in runs if isinstance(runs, list) else []:
+        if not isinstance(r, dict) or str(r.get("created_at") or "") < since:
+            continue
+        if r.get("status") == "completed":
+            return str(r.get("conclusion") or "unknown")
+        state = ""
+    return state
+
+
+def ensure_broadcast(token_fn=None, post=None, get=None, now=None,
+                     clock=time.monotonic, sleep=time.sleep, wait: float = KEEPER_WAIT) -> str:
+    """Dispatch the broadcast keeper and wait for its run, so a PUBLIC broadcast is bound
+    to the key before the encoder connects. Returns one log line. Fail-soft: never raises
+    (the session streams either way) and never returns the token."""
+    token = ""
+    try:
+        if not fv.flag("live_broadcast", False):
+            return "off (live_broadcast)"
+        token = (token_fn or github_token)()
+        if not token:
+            return "no GitHub credential in git; relying on the keeper's cron"
+        _SECRETS.append(token)
+        if post is None or get is None:
+            import requests
+            post = post or requests.post
+            get = get or requests.get
+        hdr = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+        # a minute of slack for clock skew between this laptop and GitHub
+        since = ((now or datetime.now(timezone.utc)) - timedelta(seconds=60)
+                 ).strftime("%Y-%m-%dT%H:%M:%SZ")
+        dispatch_url, runs_url = keeper_urls()
+        r = post(dispatch_url, json={"ref": "main"}, headers=hdr, timeout=20)
+        if getattr(r, "status_code", 0) != 204:
+            return f"keeper dispatch refused: HTTP {getattr(r, 'status_code', '?')}"
+        end = clock() + wait
+        while clock() < end:
+            sleep(KEEPER_POLL)
+            try:
+                g = get(runs_url, params={"event": "workflow_dispatch", "per_page": 5},
+                        headers=hdr, timeout=20)
+                done = keeper_run_state(g.json() if g.status_code == 200 else None, since)
+            except Exception:  # noqa: BLE001 — one failed read is not the end of the wait
+                done = None
+            if done:
+                return f"keeper run {done}"
+        return f"keeper run not finished after {wait:.0f}s; connecting anyway"
+    except Exception as e:  # noqa: BLE001
+        return redact(f"keeper skipped: {type(e).__name__}: {str(e)[:160]}", [token])
+
+
 def fetch_manifest() -> dict | None:
     """Today's CI manifest (L7), or None. Read-only, public, fail-soft: no manifest means
     the session runs at the config length exactly as before."""
@@ -1064,7 +1169,8 @@ def main(argv=None) -> int:
                if manifest else " (no manifest for today)"))
         daily_at = fv.setting("radar_daily_at_spoken", "8 PM") if schedule_installed() else ""
         keep_awake(True)
-        summary = run_session(dest, minutes, a.segments, a.producer_delay, daily_at)
+        summary = run_session(dest, minutes, a.segments, a.producer_delay, daily_at,
+                              keeper=None if a.out else ensure_broadcast)
     except Exception as e:  # noqa: BLE001 — unattended: log, never crash the scheduler
         summary = {**summary, "status": f"crashed: {type(e).__name__}: {redact(str(e))[:200]}"}
         log(summary["status"])
