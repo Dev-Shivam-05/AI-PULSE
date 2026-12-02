@@ -6398,5 +6398,53 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-02T11:24:53.050319",
+    "title": "Neural Networks Explained: How AI Actually Learns",
+    "description": "How do AI models actually learn? We demystify the complex inner workings of artificial intelligence, moving beyond the flashy outputs to reveal the foundational processes. Understand neural networks, the role of massive training data, and the 'why' behind AI's decision-making in a clear, visual explanation. Discover how AI models process information, identify patterns, and arrive at conclusions, much like the human brain. This video breaks down the core mechanics, equipping you with a solid understanding of AI's learning journey. \n\n#AI #NeuralNetworks #MachineLearning #ArtificialIntelligence #TechExplained #DataScience #DeepLearning #AIlearning\n\nChapters:\n0:00 AI Decision Explained\n0:58 Massive AI Training\n1:44 Petabytes Of Data\n2:32 Language Neuron Magic\n3:16 AI Pattern Synthesis\n\n▶ Watch next: https://youtube.com/watch?v=XqeHmSsY8no",
+    "tags": [
+      "AI learning",
+      "neural networks",
+      "machine learning",
+      "deep learning",
+      "artificial intelligence",
+      "how AI works",
+      "AI training data",
+      "AI decision making",
+      "tech explained",
+      "data science",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/Neural_Networks_Explained_How_AI_Actually_Learns_20261202_110719_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261202_111417.mp4",
+      "output/shorts/short_1_20261202_111250.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261202_111125.jpg",
+    "youtube_url": "https://youtube.com/watch?v=n17G6-Hs4ew",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=KMyeIdstxrE",
+      "https://youtube.com/watch?v=qvEUfyt3lp8"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Neural Network Structure Explained #Shorts",
+        "description": "Visualizing the layers and connections in a neural network model.",
+        "instagram_caption": "🧠 Ever wondered how AI learns? This short breaks down the fundamental structure of a neural network, showing the layers and connections that make it all possible. Follow @tooldojo!\n#AI #NeuralNetworks #MachineLearning #DeepLearning #ArtificialIntelligence #Tech #Education #HowItWorks #DataScience #AIexplained #ComputerScience #Learning #Innovation #Technology #AIlearning #FutureTech #Coding #Algorithms #ML #AIDemo"
+      },
+      {
+        "title": "AI Learning Process: Forward Pass #Shorts",
+        "description": "Demonstration of data flowing through a neural network during training.",
+        "instagram_caption": "🚀 See AI in action! This short visualizes the forward pass in a neural network, showing how data moves through the layers as the AI begins to learn. Follow @tooldojo!\n#AI #NeuralNetworks #MachineLearning #DeepLearning #ArtificialIntelligence #Tech #Education #HowItWorks #DataScience #AIexplained #ComputerScience #Learning #Innovation #Technology #AIlearning #FutureTech #Coding #Algorithms #ML #AIDemo"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]

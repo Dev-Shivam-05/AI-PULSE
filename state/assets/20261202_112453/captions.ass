@@ -1,0 +1,154 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.02,Live,,0,0,0,{\k10}You {\k8}will {\k50}understand {\k34}how
+Dialogue: 0,0:00:01.02,0:00:02.54,Live,,0,0,0,{\k42}every {\k26}AI {\k52}decision {\k32}is
+Dialogue: 0,0:00:02.54,0:00:03.36,Live,,0,0,0,{\k20}made {\k26}by {\k14}the {\k22}end
+Dialogue: 0,0:00:03.36,0:00:04.86,Live,,0,0,0,{\k12}of {\k18}this {\k32}video {\k56}{\k32}At
+Dialogue: 0,0:00:04.86,0:00:06.20,Live,,0,0,0,{\k22}its {\k32}heart {\k38}{\k8}an {\k34}AI
+Dialogue: 0,0:00:06.20,0:00:07.34,Live,,0,0,0,{\k42}model {\k26}is {\k10}a {\k36}vast
+Dialogue: 0,0:00:07.34,0:00:08.92,Live,,0,0,0,{\k42}network {\k22}of {\k52}artificial {\k42}neurons
+Dialogue: 0,0:00:08.92,0:00:10.62,Live,,0,0,0,{\k84}layered {\k26}upon {\k24}each {\k26}other
+Dialogue: 0,0:00:11.06,0:00:11.68,Live,,0,0,0,{\k20}Think {\k12}of {\k8}it {\k22}like
+Dialogue: 0,0:00:11.68,0:00:12.62,Live,,0,0,0,{\k42}stacking {\k42}filters
+Dialogue: 0,0:00:13.24,0:00:14.58,Live,,0,0,0,{\k30}Each {\k30}layer {\k52}refines {\k22}the
+Dialogue: 0,0:00:14.58,0:00:15.84,Live,,0,0,0,{\k52}information {\k24}from {\k12}the {\k38}previous
+Dialogue: 0,0:00:15.84,0:00:17.52,Live,,0,0,0,{\k32}one {\k46}{\k20}slowly {\k50}building {\k20}a
+Dialogue: 0,0:00:17.52,0:00:19.38,Live,,0,0,0,{\k14}more {\k48}complex {\k76}understanding {\k40}{\k8}The
+Dialogue: 0,0:00:19.38,0:00:20.56,Live,,0,0,0,{\k24}deeper {\k20}the {\k30}stack {\k40}{\k4}the
+Dialogue: 0,0:00:20.56,0:00:22.30,Live,,0,0,0,{\k20}more {\k64}sophisticated {\k36}the {\k44}processing
+Dialogue: 0,0:00:23.00,0:00:25.20,Live,,0,0,0,{\k50}Imagine {\k42}image {\k60}recognition {\k52}{\k16}the
+Dialogue: 0,0:00:25.20,0:00:26.58,Live,,0,0,0,{\k26}first {\k30}layer {\k54}detects {\k28}edges
+Dialogue: 0,0:00:26.58,0:00:28.14,Live,,0,0,0,{\k56}the {\k22}next {\k46}combines {\k32}them
+Dialogue: 0,0:00:28.14,0:00:29.62,Live,,0,0,0,{\k20}into {\k28}shapes {\k54}{\k8}and {\k38}subsequent
+Dialogue: 0,0:00:29.62,0:00:30.92,Live,,0,0,0,{\k46}layers {\k42}build {\k20}on {\k22}those
+Dialogue: 0,0:00:30.92,0:00:32.64,Live,,0,0,0,{\k24}to {\k42}recognize {\k56}complex {\k50}features
+Dialogue: 0,0:00:32.64,0:00:34.10,Live,,0,0,0,{\k46}like {\k36}eyes {\k30}or {\k24}wheels
+Dialogue: 0,0:00:34.76,0:00:36.50,Live,,0,0,0,{\k40}These {\k40}neurons {\k44}are {\k50}mathematical
+Dialogue: 0,0:00:36.50,0:00:38.20,Live,,0,0,0,{\k76}functions {\k54}{\k8}When {\k12}you {\k20}feed
+Dialogue: 0,0:00:38.20,0:00:40.40,Live,,0,0,0,{\k40}data {\k40}{\k22}each {\k32}neuron {\k86}calculates
+Dialogue: 0,0:00:40.40,0:00:41.56,Live,,0,0,0,{\k16}and {\k40}passes {\k26}its {\k34}output
+Dialogue: 0,0:00:41.56,0:00:42.54,Live,,0,0,0,{\k26}to {\k8}the {\k24}next {\k30}layer
+Dialogue: 0,0:00:43.10,0:00:43.86,Live,,0,0,0,{\k18}The {\k28}strength {\k18}of {\k12}the
+Dialogue: 0,0:00:43.86,0:00:45.76,Live,,0,0,0,{\k44}connection {\k44}{\k12}a {\k24}weight {\k66}determines
+Dialogue: 0,0:00:45.76,0:00:48.14,Live,,0,0,0,{\k58}influence {\k66}{\k16}A {\k34}strong {\k64}positive
+Dialogue: 0,0:00:48.14,0:00:49.28,Live,,0,0,0,{\k30}weight {\k36}between {\k14}a {\k34}vertical
+Dialogue: 0,0:00:49.28,0:00:50.64,Live,,0,0,0,{\k28}line {\k38}neuron {\k58}and {\k12}a
+Dialogue: 0,0:00:50.64,0:00:52.52,Live,,0,0,0,{\k42}horizontal {\k42}line {\k42}neuron {\k32}{\k30}might
+Dialogue: 0,0:00:52.52,0:00:53.98,Live,,0,0,0,{\k50}contribute {\k18}to {\k44}recognizing {\k34}a
+Dialogue: 0,0:00:53.98,0:00:55.88,Live,,0,0,0,{\k30}corner {\k64}Training {\k48}involves {\k48}showing
+Dialogue: 0,0:00:55.88,0:00:57.66,Live,,0,0,0,{\k26}the {\k30}AI {\k50}millions {\k46}{\k26}even
+Dialogue: 0,0:00:57.66,0:00:59.76,Live,,0,0,0,{\k42}billions {\k34}of {\k50}examples {\k68}{\k16}For
+Dialogue: 0,0:00:59.76,0:01:01.22,Live,,0,0,0,{\k20}cat {\k50}recognition {\k44}{\k12}we {\k20}feed
+Dialogue: 0,0:01:01.22,0:01:02.78,Live,,0,0,0,{\k16}it {\k42}countless {\k54}images {\k44}labeled
+Dialogue: 0,0:01:02.78,0:01:04.14,Live,,0,0,0,{\k38}cat {\k42}{\k20}We {\k18}tell {\k18}it
+Dialogue: 0,0:01:04.14,0:01:04.84,Live,,0,0,0,{\k14}if {\k18}its {\k14}guess {\k24}is
+Dialogue: 0,0:01:04.84,0:01:06.22,Live,,0,0,0,{\k26}right {\k28}or {\k40}wrong {\k24}{\k20}like
+Dialogue: 0,0:01:06.22,0:01:07.46,Live,,0,0,0,{\k12}a {\k44}child {\k40}learning {\k28}from
+Dialogue: 0,0:01:07.46,0:01:08.34,Live,,0,0,0,{\k36}labeled {\k42}pictures
+Dialogue: 0,0:01:09.12,0:01:10.18,Live,,0,0,0,{\k20}If {\k14}the {\k30}AI {\k42}guesses
+Dialogue: 0,0:01:10.18,0:01:11.16,Live,,0,0,0,{\k36}dog {\k30}for {\k14}a {\k18}cat
+Dialogue: 0,0:01:11.16,0:01:12.96,Live,,0,0,0,{\k38}image {\k48}{\k24}training {\k42}nudges {\k28}those
+Dialogue: 0,0:01:12.96,0:01:14.56,Live,,0,0,0,{\k34}connection {\k48}weights {\k42}{\k24}It's {\k12}like
+Dialogue: 0,0:01:14.56,0:01:16.16,Live,,0,0,0,{\k30}tuning {\k64}thousands {\k30}of {\k36}tiny
+Dialogue: 0,0:01:16.16,0:01:17.26,Live,,0,0,0,{\k32}knobs {\k32}to {\k12}get {\k34}closer
+Dialogue: 0,0:01:17.26,0:01:18.22,Live,,0,0,0,{\k20}to {\k10}the {\k26}correct {\k40}label
+Dialogue: 0,0:01:18.22,0:01:20.16,Live,,0,0,0,{\k34}cat {\k52}{\k26}This {\k54}adjustment {\k28}is
+Dialogue: 0,0:01:20.16,0:01:21.10,Live,,0,0,0,{\k36}guided {\k24}by {\k18}the {\k16}error
+Dialogue: 0,0:01:21.10,0:01:23.72,Live,,0,0,0,{\k40}signal {\k56}{\k36}This {\k62}iterative {\k58}adjustment
+Dialogue: 0,0:01:24.04,0:01:25.54,Live,,0,0,0,{\k16}back {\k36}propagation {\k56}{\k24}is {\k18}the
+Dialogue: 0,0:01:25.54,0:01:27.24,Live,,0,0,0,{\k32}engine {\k24}of {\k32}learning {\k54}{\k28}The
+Dialogue: 0,0:01:27.24,0:01:28.90,Live,,0,0,0,{\k24}error {\k38}signal {\k54}travels {\k40}backward
+Dialogue: 0,0:01:29.24,0:01:30.62,Live,,0,0,0,{\k26}telling {\k38}each {\k34}neuron {\k40}how
+Dialogue: 0,0:01:30.62,0:01:31.68,Live,,0,0,0,{\k16}to {\k30}adjust {\k36}its {\k24}weight
+Dialogue: 0,0:01:31.68,0:01:33.14,Live,,0,0,0,{\k26}to {\k32}reduce {\k48}future {\k30}errors
+Dialogue: 0,0:01:33.46,0:01:34.78,Live,,0,0,0,{\k20}If {\k12}the {\k28}network {\k72}incorrectly
+Dialogue: 0,0:01:34.78,0:01:36.28,Live,,0,0,0,{\k64}identifies {\k30}a {\k22}car {\k34}as
+Dialogue: 0,0:01:36.28,0:01:37.94,Live,,0,0,0,{\k12}a {\k38}bicycle {\k60}{\k12}back {\k44}propagation
+Dialogue: 0,0:01:37.94,0:01:39.46,Live,,0,0,0,{\k56}traces {\k38}that {\k30}error {\k28}back
+Dialogue: 0,0:01:39.46,0:01:41.14,Live,,0,0,0,{\k28}to {\k38}improve {\k50}future {\k42}predictions
+Dialogue: 0,0:01:41.72,0:01:42.90,Live,,0,0,0,{\k34}The {\k26}sheer {\k42}scale {\k16}of
+Dialogue: 0,0:01:42.90,0:01:44.74,Live,,0,0,0,{\k26}data {\k28}is {\k46}staggering {\k60}{\k24}Some
+Dialogue: 0,0:01:44.74,0:01:46.24,Live,,0,0,0,{\k36}models {\k34}train {\k28}on {\k42}petabytes
+Dialogue: 0,0:01:46.68,0:01:48.44,Live,,0,0,0,{\k26}millions {\k26}of {\k30}gigabytes {\k60}{\k34}This
+Dialogue: 0,0:01:48.44,0:01:49.70,Live,,0,0,0,{\k36}is {\k22}like {\k30}reading {\k38}every
+Dialogue: 0,0:01:49.70,0:01:50.44,Live,,0,0,0,{\k24}book {\k14}in {\k8}the {\k28}world
+Dialogue: 0,0:01:50.44,0:01:51.92,Live,,0,0,0,{\k32}many {\k40}times {\k32}over {\k22}{\k22}A
+Dialogue: 0,0:01:51.92,0:01:53.28,Live,,0,0,0,{\k26}language {\k42}model {\k26}might {\k42}process
+Dialogue: 0,0:01:53.28,0:01:54.62,Live,,0,0,0,{\k24}the {\k48}entire {\k44}internet {\k18}to
+Dialogue: 0,0:01:54.62,0:01:56.82,Live,,0,0,0,{\k52}understand {\k36}human {\k58}language {\k22}{\k52}But
+Dialogue: 0,0:01:56.82,0:01:57.96,Live,,0,0,0,{\k24}not {\k32}all {\k30}data {\k28}is
+Dialogue: 0,0:01:57.96,0:01:59.96,Live,,0,0,0,{\k32}equal {\k66}{\k26}Biased {\k34}training {\k42}data
+Dialogue: 0,0:01:59.96,0:02:01.50,Live,,0,0,0,{\k28}leads {\k26}to {\k38}biased {\k52}AI
+Dialogue: 0,0:02:01.94,0:02:02.68,Live,,0,0,0,{\k20}If {\k10}it {\k18}sees {\k26}more
+Dialogue: 0,0:02:02.68,0:02:04.18,Live,,0,0,0,{\k24}male {\k46}doctors {\k52}{\k8}it {\k20}might
+Dialogue: 0,0:02:04.18,0:02:05.60,Live,,0,0,0,{\k38}infer {\k54}doctors {\k24}are {\k26}male
+Dialogue: 0,0:02:05.60,0:02:07.82,Live,,0,0,0,{\k56}dominated {\k54}{\k16}leading {\k22}to {\k74}discriminatory
+Dialogue: 0,0:02:07.82,0:02:09.66,Live,,0,0,0,{\k48}outcomes {\k44}like {\k48}unfair {\k44}loan
+Dialogue: 0,0:02:09.66,0:02:12.66,Live,,0,0,0,{\k76}rejections {\k58}{\k50}Consider {\k40}image {\k66}recognition
+Dialogue: 0,0:02:13.00,0:02:14.42,Live,,0,0,0,{\k20}Early {\k34}layers {\k40}detect {\k48}edges
+Dialogue: 0,0:02:14.42,0:02:16.32,Live,,0,0,0,{\k30}and {\k32}colors {\k62}{\k30}Later {\k36}layers
+Dialogue: 0,0:02:16.32,0:02:17.64,Live,,0,0,0,{\k30}combine {\k40}these {\k24}for {\k28}shapes
+Dialogue: 0,0:02:17.98,0:02:19.88,Live,,0,0,0,{\k32}textures {\k30}{\k8}and {\k48}finally {\k72}complex
+Dialogue: 0,0:02:19.88,0:02:21.26,Live,,0,0,0,{\k50}objects {\k36}like {\k42}faces
+Dialogue: 0,0:02:21.90,0:02:22.90,Live,,0,0,0,{\k24}Each {\k24}layer {\k30}builds {\k22}on
+Dialogue: 0,0:02:22.90,0:02:24.26,Live,,0,0,0,{\k12}the {\k24}last {\k66}{\k12}A {\k22}layer
+Dialogue: 0,0:02:24.26,0:02:25.70,Live,,0,0,0,{\k22}might {\k56}identify {\k24}a {\k32}curve
+Dialogue: 0,0:02:25.96,0:02:26.74,Live,,0,0,0,{\k6}the {\k20}next {\k18}an {\k24}eye
+Dialogue: 0,0:02:26.86,0:02:27.76,Live,,0,0,0,{\k20}and {\k10}a {\k26}later {\k34}layer
+Dialogue: 0,0:02:27.76,0:02:28.70,Live,,0,0,0,{\k20}a {\k26}human {\k38}face
+Dialogue: 0,0:02:29.30,0:02:30.88,Live,,0,0,0,{\k22}For {\k30}language {\k46}models {\k38}{\k22}neurons
+Dialogue: 0,0:02:30.88,0:02:32.84,Live,,0,0,0,{\k56}process {\k42}words {\k30}and {\k58}relationships
+Dialogue: 0,0:02:33.26,0:02:34.94,Live,,0,0,0,{\k12}They {\k26}learn {\k40}grammar {\k42}{\k38}context
+Dialogue: 0,0:02:35.10,0:02:36.12,Live,,0,0,0,{\k16}and {\k28}meaning {\k30}from {\k28}vast
+Dialogue: 0,0:02:36.12,0:02:37.96,Live,,0,0,0,{\k52}text {\k52}{\k18}A {\k28}model {\k34}learns
+Dialogue: 0,0:02:37.96,0:02:39.14,Live,,0,0,0,{\k28}bank {\k24}can {\k10}be {\k56}financial
+Dialogue: 0,0:02:39.14,0:02:40.96,Live,,0,0,0,{\k42}or {\k68}riverside {\k50}based {\k22}on
+Dialogue: 0,0:02:40.96,0:02:42.24,Live,,0,0,0,{\k46}surrounding {\k34}words {\k26}and {\k22}learned
+Dialogue: 0,0:02:42.24,0:02:44.12,Live,,0,0,0,{\k48}context {\k64}{\k36}When {\k18}an {\k22}AI
+Dialogue: 0,0:02:44.12,0:02:46.20,Live,,0,0,0,{\k70}decides {\k54}{\k16}it's {\k36}calculating {\k32}the
+Dialogue: 0,0:02:46.20,0:02:47.84,Live,,0,0,0,{\k20}most {\k46}probable {\k50}outcome {\k48}based
+Dialogue: 0,0:02:47.84,0:02:49.32,Live,,0,0,0,{\k16}on {\k20}learned {\k44}patterns {\k50}{\k18}a
+Dialogue: 0,0:02:49.32,0:02:52.04,Live,,0,0,0,{\k60}sophisticated {\k82}statistical {\k52}inference {\k44}{\k34}Predicting
+Dialogue: 0,0:02:52.04,0:02:53.02,Live,,0,0,0,{\k18}the {\k20}next {\k26}word {\k34}isn't
+Dialogue: 0,0:02:53.02,0:02:54.76,Live,,0,0,0,{\k28}thinking {\k56}{\k16}it's {\k40}calculating {\k34}the
+Dialogue: 0,0:02:54.76,0:02:56.34,Live,,0,0,0,{\k36}highest {\k50}probability {\k62}based {\k10}on
+Dialogue: 0,0:02:56.34,0:02:57.32,Live,,0,0,0,{\k14}its {\k30}training {\k44}corpus
+Dialogue: 0,0:02:58.08,0:02:59.46,Live,,0,0,0,{\k24}AI {\k46}thinking {\k28}is {\k40}complex
+Dialogue: 0,0:02:59.46,0:03:01.26,Live,,0,0,0,{\k50}pattern {\k36}matching {\k54}{\k14}It {\k26}finds
+Dialogue: 0,0:03:01.26,0:03:03.00,Live,,0,0,0,{\k70}correlations {\k38}humans {\k40}miss {\k26}due
+Dialogue: 0,0:03:03.00,0:03:04.50,Live,,0,0,0,{\k12}to {\k36}scale {\k38}or {\k54}complexity
+Dialogue: 0,0:03:05.06,0:03:06.26,Live,,0,0,0,{\k24}More {\k34}data {\k32}means {\k30}more
+Dialogue: 0,0:03:06.26,0:03:08.18,Live,,0,0,0,{\k36}patterns {\k60}{\k24}This {\k30}allows {\k42}AI
+Dialogue: 0,0:03:08.18,0:03:09.70,Live,,0,0,0,{\k30}to {\k28}detect {\k38}subtle {\k56}anomalies
+Dialogue: 0,0:03:09.70,0:03:11.20,Live,,0,0,0,{\k22}in {\k34}medical {\k40}scans {\k54}or
+Dialogue: 0,0:03:11.20,0:03:13.56,Live,,0,0,0,{\k40}spot {\k58}fraudulent {\k60}transactions {\k52}{\k26}This
+Dialogue: 0,0:03:13.56,0:03:15.02,Live,,0,0,0,{\k28}is {\k30}why {\k26}AI {\k62}seems
+Dialogue: 0,0:03:15.02,0:03:17.42,Live,,0,0,0,{\k56}impressive {\k58}{\k18}It {\k78}synthesizes {\k30}and
+Dialogue: 0,0:03:17.42,0:03:18.80,Live,,0,0,0,{\k28}applies {\k42}learned {\k36}patterns {\k32}to
+Dialogue: 0,0:03:18.80,0:03:20.46,Live,,0,0,0,{\k18}new {\k60}situations {\k36}with {\k52}remarkable
+Dialogue: 0,0:03:20.46,0:03:22.98,Live,,0,0,0,{\k64}accuracy {\k58}{\k14}not {\k38}human {\k68}creativity
+Dialogue: 0,0:03:23.66,0:03:25.14,Live,,0,0,0,{\k28}AI {\k58}art {\k30}or {\k32}music
+Dialogue: 0,0:03:25.14,0:03:27.64,Live,,0,0,0,{\k64}generation {\k86}recombines {\k30}and {\k70}extrapolates
+Dialogue: 0,0:03:27.64,0:03:28.68,Live,,0,0,0,{\k18}from {\k14}its {\k24}training {\k38}data
+Dialogue: 0,0:03:28.98,0:03:30.12,Live,,0,0,0,{\k14}As {\k32}models {\k36}grow {\k32}and
+Dialogue: 0,0:03:30.12,0:03:31.34,Live,,0,0,0,{\k28}train {\k28}on {\k20}more {\k36}data
+Dialogue: 0,0:03:31.66,0:03:33.28,Live,,0,0,0,{\k10}they {\k42}exhibit {\k52}emergent {\k48}abilities
+Dialogue: 0,0:03:33.80,0:03:35.12,Live,,0,0,0,{\k36}Skills {\k24}they {\k22}weren't {\k50}explicitly
+Dialogue: 0,0:03:35.12,0:03:36.70,Live,,0,0,0,{\k50}trained {\k26}for {\k32}{\k16}but {\k34}arise
+Dialogue: 0,0:03:36.70,0:03:38.60,Live,,0,0,0,{\k28}from {\k26}learned {\k42}patterns {\k58}{\k36}A
+Dialogue: 0,0:03:38.60,0:03:39.84,Live,,0,0,0,{\k28}text {\k32}trained {\k40}model {\k24}might
+Dialogue: 0,0:03:39.84,0:03:41.54,Live,,0,0,0,{\k50}perform {\k50}arithmetic {\k46}or {\k24}write
+Dialogue: 0,0:03:41.54,0:03:43.68,Live,,0,0,0,{\k50}code {\k94}implicitly {\k36}embedded {\k34}within
+Dialogue: 0,0:03:43.68,0:03:46.32,Live,,0,0,0,{\k50}linguistic {\k64}patterns {\k44}{\k72}Subscribe {\k34}to
+Dialogue: 0,0:03:46.32,0:03:47.60,Live,,0,0,0,{\k28}Tool {\k52}Dojo {\k26}for {\k22}more
+Dialogue: 0,0:03:47.60,0:03:49.04,Live,,0,0,0,{\k26}deep {\k48}dives {\k24}into {\k36}AI
