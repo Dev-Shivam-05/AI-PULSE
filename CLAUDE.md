@@ -44,6 +44,11 @@ name that is not written there. If a decision is missing, add a row and get one 
   `radar_live.py` dispatches it itself before connecting (v3-L.7c, `git credential fill`).
   A bind made while the encoder is already connected does not start the broadcast:
   reconnect (kill the runner tree; the keep-alive restarts it within 60 s).
+  A gentler reconnect: kill only the `ffmpeg.exe` child of `radar_live.py`; the session's
+  own restart loop reconnects in 10 s (12-03 05:31, live 60 s later). A streamer restart can
+  OUTLIVE the broadcast (12-03: a DNS drop ended `Xas058K8-1Y`, the next start's dispatch
+  failed on the same outage, 23 min unseen), so `KeeperRedo` re-runs the keeper after every
+  restart and after an unsettled start, and reconnects once if the channel is still not live.
 - **Another Claude session may own the shared working dir.** Work in a separate worktree, and before
   committing shared docs (PHASES/HANDOFF/DECISIONS/CLAUDE.md) run the read-only
   `git merge-tree --write-tree origin/<their-branch> <your-branch>` — a board row placed next to a

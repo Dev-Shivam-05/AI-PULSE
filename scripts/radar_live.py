@@ -22,6 +22,7 @@ import multiprocessing as mp
 import os
 import queue
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -945,6 +946,9 @@ def run_session(dest: str, minutes: float, max_segments: int, producer_delay: fl
             keeper_thread.join(timeout=max(0.0, keeper_until - time.monotonic()))
             summary["keeper"] = keeper_out.get("status", "still running; connected anyway")
             log(f"  broadcast keeper: {summary['keeper']}")
+        redo = KeeperRedo(keeper)
+        if keeper and not keeper_settled(summary.get("keeper", "")):
+            redo.want()
         streamer = Streamer(dest)
         streamer.start()
         # L6 row 9: the producer is asked for its end card WRAP_LEAD s before the target;
@@ -969,7 +973,11 @@ def run_session(dest: str, minutes: float, max_segments: int, producer_delay: fl
                 streamer = Streamer(dest)
                 streamer.start()
                 offset = 0.0              # a new connection is a new timeline
+                redo.restarted()
                 continue
+            if redo.tick() == "reconnect" and streamer.proc:
+                # the writer's next write fails and the branch above reconnects
+                streamer.proc.kill()
             try:
                 seg = pending.pop(0) if pending else q.get(timeout=0.5)
             except queue.Empty:
@@ -1104,6 +1112,83 @@ def ensure_broadcast(token_fn=None, post=None, get=None, now=None,
         return f"keeper run not finished after {wait:.0f}s; connecting anyway"
     except Exception as e:  # noqa: BLE001
         return redact(f"keeper skipped: {type(e).__name__}: {str(e)[:160]}", [token])
+
+
+# ensure_broadcast lines after which running the keeper again cannot help
+KEEPER_SETTLED = ("keeper run success", "off (", "no GitHub credential")
+
+
+def keeper_settled(status) -> bool:
+    return str(status or "").startswith(KEEPER_SETTLED)
+
+
+def public_live(get=None, handle: str = "") -> bool | None:
+    """Whether a logged-out visitor sees the channel live right now, read the way
+    temp/live/live_metrics_day.py reads it (isLiveNow, or a "watching now" count, which the
+    page sometimes shows without isLiveNow). None when the page cannot be read."""
+    try:
+        if get is None:
+            import requests
+            get = requests.get
+        h = handle or fv.setting("channel_handle", "tooldojo")
+        page = str(get(f"https://www.youtube.com/@{h}/live", timeout=25,
+                       headers={"User-Agent": "Mozilla/5.0",
+                                "Accept-Language": "en-US"}).text)
+        return '"isLiveNow":true' in page or bool(re.search(r'"text":"[\d,]+ watching now"', page))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+class KeeperRedo:
+    """The keeper again, mid-session. A streamer restart can outlast the broadcast: on
+    2026-12-03 a DNS outage at 04:58 dropped the connection, auto-stop completed broadcast
+    Xas058K8-1Y, and the next session's own dispatch failed on the same outage, so it
+    streamed unseen for 23 min (live_metrics: vid=- live=False). After every restart, and
+    after a start-of-session run that did not settle, the keeper runs again in the
+    background (one try per KEEPER_WAIT s). When it succeeds and the channel is still not
+    live, the encoder reconnects ONCE: auto-start fires on a connection to an already-bound
+    key (11-27, 11-30, and 12-03 05:31, live 60 s after the reconnect). Fail-soft."""
+
+    def __init__(self, keeper, clock=time.monotonic, live=None):
+        self.keeper, self.clock = keeper, clock
+        self.live = live or public_live
+        self.due, self.next_try = False, 0.0
+        self.thread, self.out = None, {}
+        self.reconnecting = False
+
+    def want(self) -> None:
+        if self.keeper:
+            self.due = True
+
+    def restarted(self) -> None:
+        """Called after each reconnect. The one this class asked for re-runs nothing."""
+        if self.reconnecting:
+            self.reconnecting = False
+        else:
+            self.want()
+
+    def tick(self) -> str | None:
+        """Called once per sender loop. Returns "reconnect" when the caller should drop
+        the encoder connection, else None."""
+        if self.thread is not None:
+            if self.thread.is_alive():
+                return None
+            status, self.thread = self.out.get("status", ""), None
+            log(f"  broadcast keeper (mid-session): {status}")
+            if not keeper_settled(status):
+                self.due, self.next_try = True, self.clock() + KEEPER_WAIT
+                return None
+            if status.startswith("keeper run success") and self.live() is False:
+                log("  channel still not live after the keeper run; reconnecting once")
+                self.reconnecting = True
+                return "reconnect"
+            return None
+        if self.due and self.clock() >= self.next_try:
+            self.due, self.out = False, {}
+            self.thread = threading.Thread(
+                target=lambda: self.out.update(status=self.keeper()), daemon=True)
+            self.thread.start()
+        return None
 
 
 def fetch_manifest() -> dict | None:

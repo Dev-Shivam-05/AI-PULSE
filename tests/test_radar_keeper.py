@@ -175,3 +175,80 @@ def test_ensure_broadcast_respects_the_kill_switch_and_a_missing_credential(monk
     monkeypatch.setenv("LIVE_BROADCAST", "1")
     assert rl.ensure_broadcast(token_fn=lambda: "", post=never, get=never) == \
         "no GitHub credential in git; relying on the keeper's cron"
+
+
+# ---- mid-session keeper (2026-12-03: a restart outlived the broadcast) ----
+def test_keeper_settled_only_when_another_run_cannot_help():
+    assert rl.keeper_settled("keeper run success")
+    assert rl.keeper_settled("off (live_broadcast)")
+    assert rl.keeper_settled("no GitHub credential in git; relying on the keeper's cron")
+    for s in ("keeper skipped: ConnectionError: x", "keeper dispatch refused: HTTP 403",
+              "keeper run failure", "keeper run not finished after 240s; connecting anyway",
+              "still running; connected anyway", "", None):
+        assert not rl.keeper_settled(s)
+
+
+def test_public_live_reads_the_page_like_live_metrics():
+    page = lambda t: (lambda *a, **k: SimpleNamespace(text=t))  # noqa: E731
+    assert rl.public_live(get=page('x "isLiveNow":true y'), handle="h") is True
+    assert rl.public_live(get=page('"text":"1,203 watching now"'), handle="h") is True
+    assert rl.public_live(get=page('"isLiveNow":false'), handle="h") is False
+    seen = {}
+
+    def get(url, **kw):
+        seen["url"] = url
+        raise ConnectionError("offline")
+    assert rl.public_live(get=get, handle="tooldojo") is None
+    assert seen["url"] == "https://www.youtube.com/@tooldojo/live"
+
+
+def _redo_run(redo):
+    """One tick that starts the keeper, then the tick that reads its result."""
+    assert redo.tick() is None
+    redo.thread.join(timeout=5)
+    return redo.tick()
+
+
+def test_keeper_redo_runs_after_a_restart_and_reconnects_once_when_not_live(monkeypatch, tmp_path):
+    monkeypatch.setattr(rl, "LOG", tmp_path / "radar_live.log")
+    calls = []
+    redo = rl.KeeperRedo(lambda: calls.append(1) or "keeper run success",
+                         clock=lambda: 0.0, live=lambda: False)
+    assert redo.tick() is None and not calls          # nothing until a restart
+    redo.restarted()
+    assert _redo_run(redo) == "reconnect"
+    assert calls == [1]
+    redo.restarted()                                  # the reconnect it asked for ...
+    assert redo.tick() is None and redo.thread is None  # ... runs nothing again
+    assert calls == [1]
+    redo.restarted()                                  # a real failure later does
+    assert _redo_run(redo) == "reconnect" and calls == [1, 1]
+
+
+def test_keeper_redo_leaves_a_live_or_unreadable_channel_alone(monkeypatch, tmp_path):
+    monkeypatch.setattr(rl, "LOG", tmp_path / "radar_live.log")
+    for live in (True, None):
+        redo = rl.KeeperRedo(lambda: "keeper run success", clock=lambda: 0.0,
+                             live=lambda v=live: v)
+        redo.restarted()
+        assert _redo_run(redo) is None
+
+
+def test_keeper_redo_retries_an_unsettled_run_after_the_wait(monkeypatch, tmp_path):
+    monkeypatch.setattr(rl, "LOG", tmp_path / "radar_live.log")
+    t = {"now": 100.0}
+    answers = ["keeper skipped: ConnectionError: offline", "keeper run success"]
+    redo = rl.KeeperRedo(lambda: answers.pop(0), clock=lambda: t["now"], live=lambda: False)
+    redo.want()                                       # the start-of-session run failed
+    assert _redo_run(redo) is None
+    assert redo.tick() is None and redo.thread is None   # waits KEEPER_WAIT s
+    t["now"] += rl.KEEPER_WAIT
+    assert _redo_run(redo) == "reconnect"
+    assert "keeper skipped: ConnectionError" in (tmp_path / "radar_live.log").read_text("utf-8")
+
+
+def test_keeper_redo_without_a_keeper_never_runs():
+    redo = rl.KeeperRedo(None)
+    redo.want()
+    redo.restarted()
+    assert redo.tick() is None and redo.thread is None
