@@ -6446,5 +6446,54 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-03T01:10:27.970833",
+    "title": "AI agents: what they actually do and how they work",
+    "description": "Discover what AI agents are and how these autonomous digital systems move beyond simple chat to execute complex multi-step workflows. While traditional AI tools wait for your next prompt, AI agents reason, plan, use external tools, and complete tasks from start to finish. This comprehensive breakdown cuts through the marketing hype to examine the core architecture, real-world capabilities, and practical implications for modern work. Learn how these systems operate under the hood and what their rise means for productivity and software development.\n\n#AI #AIAgents #ArtificialIntelligence #TechExplained #Automation #SoftwareEngineering #FutureOfWork\n\nSubscribe to ToolDojo\n\nChapters:\n0:00 The Rise Of AI Agents\n1:09 Power Of Tool Use\n2:01 Memory And Context\n3:06 Reliability And Error Handling\n3:52 Enterprise Operations In Action\n\n▶ Watch next: https://youtube.com/watch?v=n17G6-Hs4ew",
+    "tags": [
+      "AI agents",
+      "what are AI agents",
+      "artificial intelligence",
+      "autonomous agents",
+      "LLM agents",
+      "AI workflow",
+      "future of work",
+      "tech explained",
+      "automation",
+      "machine learning",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/AI_agents_what_they_actually_do_and_how_they_work_20261203_005221_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261203_005815.mp4",
+      "output/shorts/short_2_20261203_005927.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261203_005611.jpg",
+    "youtube_url": "https://youtube.com/watch?v=tXPQBPeqzFE",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=2QZforkuUkc",
+      "https://youtube.com/watch?v=vxTMlFbMsS0"
+    ],
+    "shorts_meta": [
+      {
+        "title": "How AI agents use tools to complete tasks #Shorts",
+        "description": "An explanation of how AI agents interact with external tools and APIs to execute multi-step workflows.",
+        "instagram_caption": "🤖 Ever wonder how AI systems actually perform tasks beyond just chatting? This clip breaks down the loop of planning, tool use, and execution that makes them agents. Follow @tooldojo!\n\n#AI #ArtificialIntelligence #TechExplained #AIAgents #MachineLearning #TechNews #ToolDojo #Automation #TechTrends #Software #Coding #Developer #TechCommunity #FutureOfWork #DigitalTransformation #Innovation #TechLife #DataScience #Python #TechEducation"
+      },
+      {
+        "title": "The core loop of an AI agent #Shorts",
+        "description": "A breakdown of the observe, plan, and act loop used by modern AI agents.",
+        "instagram_caption": "⚙️ This is the exact feedback loop artificial intelligence uses to reason and take action on its own. Watch how observation and planning drive the next step in the process. Follow @tooldojo!\n\n#AI #AIAgents #TechEducation #ArtificialIntelligence #Automation #MachineLearning #TechTrends #FutureTech #ToolDojo #SoftwareEngineering #TechKnowledge #DigitalTools #DeepLearning #CodingLife #TechSupport #InnovationDaily #TechGram #FutureOfTech #SystemDesign #TechExplored"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
