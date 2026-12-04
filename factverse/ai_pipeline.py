@@ -1564,9 +1564,82 @@ Return ONLY the full expanded JSON (same schema)."""
                 _carry_over(script, bigger)
                 print(f"  ✍️  Expanded {words} -> {new_words} words.")
                 return bigger
+        if CLONE_LANE:
+            # v3-CL.2: 2 of 4 qwen dry runs came back no longer (or not JSON) when asked
+            # to re-emit the whole script, and the pass said nothing. A clone asks for
+            # the NEW scenes only — a short answer a small model gets right.
+            added = add_scenes(script, min_words - words)
+            if added:
+                new_words = sum(len(sc["narration"].split()) for sc in added["scenes"])
+                print(f"  ✍️  Expanded {words} -> {new_words} words (new scenes only).")
+                return added
+        print(f"  ⚠️ length pass: the model returned nothing longer ({words} < {min_words} words).")
     except Exception as e:
         print(f"   ⚠️ length pass skipped: {e}")
     return script
+
+
+def merge_added_scenes(scenes: list, additions) -> list:
+    """Insert model-written scenes after the scene numbers they name, renumbered.
+    A malformed addition (no narration, a non-dict) is dropped; an unknown or missing
+    `after_scene` goes before the final scene so the ending stays the ending. PURE."""
+    out = [dict(sc) for sc in scenes]
+    if not isinstance(additions, list):
+        return out
+    n = len(out)
+    slots: dict = {}
+    for a in additions:
+        if not isinstance(a, dict) or not str(a.get("narration") or "").strip():
+            continue
+        try:
+            after = int(a.get("after_scene"))
+        except (TypeError, ValueError):
+            after = n - 1
+        after = min(max(after, 1), max(n - 1, 1))
+        slots.setdefault(after, []).append(
+            {"narration": str(a["narration"]).strip(),
+             "visual_query": str(a.get("visual_query") or "").strip() or VISUAL_DEFAULT})
+    merged = []
+    for i, sc in enumerate(out, 1):
+        merged.append(sc)
+        merged.extend(slots.get(i, []))
+    for i, sc in enumerate(merged, 1):
+        sc["scene_num"] = i
+    return merged
+
+
+def add_scenes(script: dict, missing_words: int) -> dict | None:
+    """v3-CL.2: ask for NEW scenes only (grounded in the script's source), merge them
+    in, validate. None when the model's answer adds nothing."""
+    wps = str(fv.setting("words_per_scene", "60-85"))
+    try:
+        per = int(wps.split("-")[-1])
+    except ValueError:
+        per = 80
+    need = max(2, -(-int(missing_words) // max(per, 1)))
+    grounding = str(script.get("grounding") or "")
+    src = (f"\nSOURCE (every fact, name, date and number in a new scene MUST come from it):\n"
+           f"---\n{grounding[:9000]}\n---\n" if grounding else "")
+    numbered = "\n".join(f"{sc['scene_num']}. {sc['narration']}" for sc in script["scenes"])
+    prompt = f"""This documentary script is {missing_words} words too short. Write {need} NEW
+scenes of {wps} words each that deepen it (a mechanism, an example, a consequence the script
+skips). Never repeat a point already made. Never invent numbers. {_KEEP_QUOTES}
+{src}
+CURRENT SCENES:
+{numbered}
+
+Return ONLY JSON: {{"additions":[{{"after_scene":3,"narration":"...","visual_query":"2-4 concrete words"}}]}}"""
+    d = llm.generate_json(prompt, max_tokens=4096, temperature=0.5)
+    adds = d.get("additions") if isinstance(d, dict) else None
+    scenes = merge_added_scenes(script["scenes"], adds)
+    if len(scenes) <= len(script["scenes"]):
+        return None
+    cand = dict(script, scenes=scenes)
+    cand = _validate_script(cand, script["title"], script.get("source_url", ""))
+    if not cand:
+        return None
+    _carry_over(script, cand)
+    return cand
 
 
 

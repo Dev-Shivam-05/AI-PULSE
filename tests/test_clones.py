@@ -302,6 +302,63 @@ def test_nasa_filter_uses_title_description_and_keywords(monkeypatch):
     assert len(got) == 1 and "/b/" in got[0]["url"]
 
 
+def test_merge_added_scenes_inserts_in_place_and_keeps_the_ending_last():
+    from factverse import ai_pipeline as ap
+    scenes = [{"scene_num": i, "narration": f"s{i}", "visual_query": "q"} for i in range(1, 6)]
+    adds = [{"after_scene": 2, "narration": "new A", "visual_query": "aqueduct"},
+            {"after_scene": 99, "narration": "new B"},           # clamped: before the ending
+            {"after_scene": "x", "narration": "new C"},          # unknown: before the ending
+            {"after_scene": 1, "narration": "  "}, "junk"]       # dropped
+    got = ap.merge_added_scenes(scenes, adds)
+    assert [s["narration"] for s in got] == ["s1", "s2", "new A", "s3", "s4", "new B", "new C", "s5"]
+    assert [s["scene_num"] for s in got] == list(range(1, 9))
+    assert got[5]["visual_query"] == ap.VISUAL_DEFAULT
+    assert ap.merge_added_scenes(scenes, None) == scenes and scenes[0]["scene_num"] == 1
+
+
+def test_enforce_length_falls_back_to_new_scenes_only_for_a_clone(monkeypatch):
+    """2026-12-04: qwen re-emitted the whole script no longer, and the pass was silent."""
+    from factverse import ai_pipeline as ap
+    scenes = [{"scene_num": i, "narration": "word " * 60, "visual_query": "Roman wall"}
+              for i in range(1, 7)]
+    script = {"title": "Roman concrete", "description": "d " * 200, "tags": ["a"],
+              "thumb_text": "X", "scenes": scenes, "grounding": "SRC TEXT",
+              "source_url": "https://en.wikipedia.org/wiki/Roman_concrete"}
+    prompts = []
+
+    def fake(prompt, **kw):
+        prompts.append(prompt)
+        if "additions" in prompt:
+            return {"additions": [{"after_scene": 3, "narration": "more " * 70,
+                                   "visual_query": "harbour"}] * 2}
+        return dict(script, scenes=scenes[:5])                  # the full re-emit: shorter
+    monkeypatch.setattr(ap.llm, "generate_json", fake)
+    monkeypatch.setattr(ap, "CLONE_LANE", "explainer")
+    out = ap.enforce_length(dict(script), 500)
+    assert sum(len(s["narration"].split()) for s in out["scenes"]) == 360 + 140
+    assert len(prompts) == 2 and "SRC TEXT" in prompts[1]         # grounded in the source
+    assert out.get("grounding") == "SRC TEXT"
+    monkeypatch.setattr(ap, "CLONE_LANE", "")                     # ToolDojo: unchanged
+    prompts.clear()
+    assert ap.enforce_length(dict(script), 500)["scenes"] == scenes and len(prompts) == 1
+
+
+def test_gpu_args_swaps_x264_for_nvenc_only_when_asked(monkeypatch):
+    from factverse import config as fv
+    cmd = ["ffmpeg", "-y", "-i", "a.mp4", "-c:v", "libx264", "-preset", "fast", "-crf", "22",
+           "-c:a", "aac", "-b:a", "192k", "out.mp4"]
+    monkeypatch.delenv("FV_ENCODER", raising=False)
+    assert fv.gpu_args(cmd) == cmd                       # CI / ToolDojo: untouched
+    got = fv.gpu_args(cmd, "nvenc")
+    assert got == ["ffmpeg", "-y", "-i", "a.mp4", "-c:v", "h264_nvenc", "-cq", "22", "-b:v", "0",
+                   "-c:a", "aac", "-b:a", "192k", "out.mp4"]
+    monkeypatch.setenv("FV_ENCODER", "NVENC")
+    assert fv.gpu_args(cmd)[5] == "h264_nvenc"
+    assert fv.gpu_args(["edge-tts", "--voice", "x"]) == ["edge-tts", "--voice", "x"]
+    copy = ["ffmpeg", "-i", "a", "-c", "copy", "b"]
+    assert fv.gpu_args(copy) == copy
+
+
 def test_engine_passes_the_subject_to_every_clone_image_search():
     """The engine's 'last two words' retry sent an unanchored query; it must be gone."""
     src = (ROOT / "scripts" / "factverse_engine.py").read_text(encoding="utf-8")
