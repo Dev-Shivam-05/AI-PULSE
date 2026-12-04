@@ -74,6 +74,33 @@ def _load_config() -> dict:
 CONFIG = _load_config()
 
 
+# --------------------------------------------------------------- channel ----
+# v3-CL: one codebase, several channels. FV_CHANNEL=<id> overlays
+# channels/<id>.json on config.json (the overlay wins) and gives that channel its
+# own output/temp/state/logs folders and its own topic memory and YouTube token,
+# so a clone can never read or overwrite ToolDojo's state. Unset = ToolDojo, unchanged.
+_CHANNEL_ID_RE = __import__("re").compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
+
+
+def _channel_id() -> str:
+    cid = os.environ.get("FV_CHANNEL", "").strip().lower()
+    if not cid:
+        return ""
+    # the id becomes a path segment: refuse anything that could climb out of BASE
+    if not _CHANNEL_ID_RE.match(cid) or not (BASE / "channels" / f"{cid}.json").exists():
+        raise SystemExit(f"FV_CHANNEL={cid!r}: no channels/<id>.json with a valid id")
+    return cid
+
+
+CHANNEL_ID = _channel_id()
+if CHANNEL_ID:
+    try:
+        _overlay = json.loads((BASE / "channels" / f"{CHANNEL_ID}.json").read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001 - a broken overlay must not silently run as ToolDojo
+        raise SystemExit(f"channels/{CHANNEL_ID}.json does not parse: {exc}")
+    CONFIG.update({k: v for k, v in _overlay.items() if not str(k).startswith("_")})
+
+
 def setting(name: str, default=None):
     """Return a config.json value, overridable by an UPPER_CASE env var."""
     env = os.environ.get(name.upper())
@@ -133,18 +160,24 @@ CHANNEL_TAGLINE = setting("channel_tagline", "AI news, decoded")
 VIDEO_W, VIDEO_H = 1920, 1080
 
 # --------------------------------------------------------------- paths ------
-OUTPUT = BASE / "output"
+_SUB = (CHANNEL_ID,) if CHANNEL_ID else ()
+OUTPUT = BASE.joinpath("output", *_SUB)
 VIDEOS = OUTPUT / "videos"
 SHORTS = OUTPUT / "shorts"
 THUMBS = OUTPUT / "thumbnails"
-TEMP = BASE / "temp"
+TEMP = BASE.joinpath("temp", *_SUB)
 ASSETS = BASE / "assets"
+# v3-CL: the channel's own bumpers (intro/outro are rendered from CHANNEL_NAME and
+# cached). A clone writing them into ASSETS would overwrite ToolDojo's sting.
+BRAND_ASSETS = ASSETS.joinpath("channels", *_SUB) if CHANNEL_ID else ASSETS
 MUSIC = ASSETS / "music"
 FONTS = ASSETS / "fonts"
-LOGS = BASE / "logs"
-STATE = BASE / "state"
+LOGS = BASE.joinpath("logs", *_SUB)
+STATE = BASE.joinpath("state", *_SUB)
+# topic memory + the YouTube token: BASE for ToolDojo, channels/<id>/ for a clone
+DATA = BASE.joinpath("channels", *_SUB) if CHANNEL_ID else BASE
 
-for _d in (VIDEOS, SHORTS, THUMBS, TEMP, MUSIC, FONTS, LOGS, STATE):
+for _d in (VIDEOS, SHORTS, THUMBS, TEMP, MUSIC, FONTS, LOGS, STATE, DATA, BRAND_ASSETS):
     _d.mkdir(parents=True, exist_ok=True)
 
 

@@ -12,6 +12,7 @@ Resilience (critical for unattended multi-month operation):
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 
@@ -80,6 +81,142 @@ def _gemini_once(prompt: str, model: str, temperature: float, max_tokens: int, r
     return None
 
 
+# --------------------------------------------------------------- other providers
+# v3-CL (clones): each clone channel runs on its own free-tier API so one quota
+# never takes down two channels. All of these speak OpenAI chat/completions; the
+# key only ever goes in a header (CLAUDE.md: a token in a URL leaks into logs).
+OPENAI_COMPAT = {
+    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY",
+             ("openai/gpt-oss-120b", "qwen/qwen3.8-27b")),
+    "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY",
+                   ("nvidia/nemotron-3-super-120b-a12b:free",)),
+    "cerebras": ("https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ("gpt-oss-120b",)),
+    "mistral": ("https://api.mistral.ai/v1", "MISTRAL_API_KEY", ("mistral-small-latest",)),
+    "deepseek": ("https://api.deepseek.com", "DEEPSEEK_API_KEY", ("deepseek-chat",)),
+}
+# The shared Ollama server (CLAUDE.md "Shared resources"): native /api/chat, Bearer key.
+OLLAMA_URL_ENV, OLLAMA_KEY_ENV = "AAZIKO_OLLAMA_URL", "AAZIKO_OLLAMA_API_KEY"
+OLLAMA_MODELS = ("qwen3.8:27b",)
+_TIMEOUT = (10, 180)            # connect, read; a 27B local model needs the long read
+
+
+def _clean_text(text) -> str | None:
+    """Reasoning models may emit a <think> block before the answer; callers want the answer."""
+    if not text:
+        return None
+    s = re.sub(r"<think>[\s\S]*?</think>", "", str(text), flags=re.I).strip()
+    return s or None
+
+
+def _post(url: str, body: dict, headers: dict, retries: int, label: str):
+    """POST with backoff on 429/5xx; the parsed JSON or None. Never raises."""
+    for attempt in range(retries):
+        try:
+            r = requests.post(url, json=body, headers=headers, timeout=_TIMEOUT)
+            if r.status_code in _RETRYABLE:
+                ra = r.headers.get("Retry-After")
+                wait = min(60, int(ra)) if (ra and ra.isdigit()) else min(45, (2 ** attempt) * 5)
+                time.sleep(wait)
+                continue
+            if r.status_code >= 400:
+                # r.text is the provider's error body; the URL and key are never printed
+                print(f"   ⚠️ {label} HTTP {r.status_code}: {r.text[:200]}")
+                return None
+            return r.json()
+        except requests.RequestException as exc:
+            # requests quotes the URL in its message: print the class only
+            print(f"   ⚠️ {label} {type(exc).__name__}")
+            time.sleep(min(30, (2 ** attempt) * 3))
+        except Exception:
+            return None
+    return None
+
+
+def _openai_once(provider: str, prompt: str, model: str, temperature: float,
+                 max_tokens: int, retries: int) -> str | None:
+    base, key_env, _ = OPENAI_COMPAT[provider]
+    if provider == globals()["provider"]():
+        # a channel may re-point ITS provider (e.g. a proxy); a fallback keeps its defaults
+        base = str(fv.setting("llm_base_url", "") or base)
+        key_env = str(fv.setting("llm_key_env", "") or key_env)
+    base = base.rstrip("/")
+    key = os.environ.get(key_env, "").strip()
+    if not key:
+        return None
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}],
+            "temperature": temperature, "max_tokens": max_tokens}
+    d = _post(f"{base}/chat/completions", body,
+              {"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+              retries, f"{provider} {model}")
+    try:
+        return _clean_text(d["choices"][0]["message"]["content"]) if d else None
+    except (KeyError, IndexError, TypeError):
+        return None
+
+
+def _ollama_once(prompt: str, model: str, temperature: float, max_tokens: int,
+                 retries: int) -> str | None:
+    url = os.environ.get(OLLAMA_URL_ENV, "").strip().rstrip("/")
+    if not url.startswith("http"):
+        return None
+    key = os.environ.get(OLLAMA_KEY_ENV, "").strip()
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    # think=False: the qwen3.8 build reasons by default, which costs minutes per script
+    body = {"model": model, "stream": False, "think": False,
+            "messages": [{"role": "user", "content": prompt}],
+            "options": {"temperature": temperature, "num_predict": max_tokens,
+                        "num_ctx": 16384}}
+    d = _post(f"{url}/api/chat", body, headers, retries, f"ollama {model}")
+    try:
+        return _clean_text(d["message"]["content"]) if d else None
+    except (KeyError, TypeError):
+        return None
+
+
+def provider() -> str:
+    return str(fv.setting("llm_provider", "gemini") or "gemini").strip().lower()
+
+
+def _chain() -> list[str]:
+    """The channel's provider first, then its optional `llm_fallback` providers."""
+    out = [provider()]
+    extra = fv.setting("llm_fallback", [])
+    if isinstance(extra, str):
+        extra = [x for x in extra.split(",")]
+    for p in extra if isinstance(extra, list) else []:
+        p = str(p).strip().lower()
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
+def _models_for(prov: str, model: str | None) -> list[str]:
+    """Callers name Gemini models (gates use flash-lite); another provider ignores those
+    and uses its own list — `llm_models` from the channel config, else the defaults."""
+    if prov == "gemini":
+        ms = [model] if model else []
+        return ms + [m for m in _FALLBACK_MODELS if m not in ms]
+    cfg = fv.setting("llm_models", None) if prov == provider() else None
+    own = list(cfg) if isinstance(cfg, list) and cfg else list(
+        OLLAMA_MODELS if prov == "ollama" else OPENAI_COMPAT.get(prov, ("", "", ()))[2])
+    if model and not model.startswith("gemini") and model not in own:
+        own.insert(0, model)
+    return [m for m in own if m]
+
+
+def _once(prov: str, prompt: str, model: str, temperature: float, max_tokens: int,
+          retries: int) -> str | None:
+    if prov == "gemini":
+        return _gemini_once(prompt, model, temperature, max_tokens, retries)
+    if prov == "ollama":
+        return _ollama_once(prompt, model, temperature, max_tokens, retries)
+    if prov in OPENAI_COMPAT:
+        return _openai_once(prov, prompt, model, temperature, max_tokens, retries)
+    return None
+
+
 def generate(
     prompt: str,
     *,
@@ -89,17 +226,11 @@ def generate(
     retries: int = 3,
 ) -> str | None:
     """Return raw text from the configured LLM (with model fallback), or None."""
-    # provider switch point (only gemini implemented today)
-    models: list[str] = []
-    if model:
-        models.append(model)
-    for m in _FALLBACK_MODELS:
-        if m not in models:
-            models.append(m)
-    for m in models:
-        out = _gemini_once(prompt, m, temperature, max_tokens, retries)
-        if out:
-            return out
+    for prov in _chain():
+        for m in _models_for(prov, model):
+            out = _once(prov, prompt, m, temperature, max_tokens, retries)
+            if out:
+                return out
     return None
 
 

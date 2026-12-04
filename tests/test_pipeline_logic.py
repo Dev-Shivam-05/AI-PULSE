@@ -1891,6 +1891,7 @@ def test_brand_assets_regenerate_when_the_brand_changes(tmp_path, monkeypatch):
     from factverse import branding, config as fv2
     calls = []
     monkeypatch.setattr(fv2, "ASSETS", tmp_path)
+    monkeypatch.setattr(fv2, "BRAND_ASSETS", tmp_path)   # v3-CL: bumpers live here now
     monkeypatch.setattr(branding, "make_intro", lambda p: calls.append("intro"))
     monkeypatch.setattr(branding, "make_outro", lambda p: calls.append("outro"))
     monkeypatch.setattr(branding, "bumper_ok", lambda p: True)

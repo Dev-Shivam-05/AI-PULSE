@@ -43,6 +43,7 @@ import requests
 
 from factverse import config as fv
 from factverse import llm
+from factverse import sources
 from factverse import captions
 from factverse import branding
 from factverse import voice
@@ -75,8 +76,38 @@ import factverse_engine as eng  # noqa: E402
 
 
 # --------------------------------------------------------------- state
-USED_TOPICS = fv.BASE / "used_topics.json"
-USED_URLS = fv.BASE / "used_urls.json"
+USED_TOPICS = fv.DATA / "used_topics.json"   # v3-CL: per channel (BASE for ToolDojo)
+USED_URLS = fv.DATA / "used_urls.json"
+
+
+# v3-CL: the channel's niche, read once per process from config / channels/<id>.json.
+# Every default is ToolDojo's existing text, so FV_CHANNEL unset changes nothing.
+def _list_setting(name: str, default: list) -> list:
+    v = fv.setting(name, None)
+    return [str(x) for x in v if str(x).strip()] if isinstance(v, list) and v else list(default)
+
+
+NICHE = str(fv.setting("niche", "AI/tech"))
+NICHE_AUDIENCE = str(fv.setting("niche_audience", "a general tech audience"))
+NICHE_THEMES = str(fv.setting("niche_themes", "large language models, AI agents, AI chips"))
+CORE_TAGS = str(fv.setting("core_hashtags", "#AI #ArtificialIntelligence #TechNews"))
+BRAND_TAGS = _list_setting("brand_tags", [
+    "ai", "artificial intelligence", "ai news", "machine learning", "tech news",
+    "ai explained", "technology", "deep learning"])
+ENTITY_HINT = str(fv.setting("entity_hint", "model/company/tool name"))
+VISUAL_GOOD = _list_setting("visual_examples", [
+    "data center servers", "person typing code", "robot arm factory", "computer chip macro",
+    "smartphone screen app", "engineer at computer", "self driving car", "glowing server racks",
+    "person using laptop", "circuit board macro", "stock trading screen"])
+VISUAL_DEFAULT = str(fv.setting("visual_default", "computer technology"))
+THUMB_NUMBER_RULE = str(fv.setting(
+    "thumb_rule", "It MUST contain one number taken from the source/verified facts, or the word FREE\n"
+                  "  (e.g. \"10X FASTER\", \"FREE. OFFLINE.\", \"179K STARS\")."))
+CRITIQUE_THUMB_RULE = str(fv.setting(
+    "critique_thumb_rule", "does it contain one number from the source/verified facts or the word FREE?"))
+# "explainer" = a clone: evergreen explainers only, grounded in Wikipedia, no AI-news
+# signals, and never the news fallback (news is ToolDojo's AI-news lane)
+CLONE_LANE = str(fv.setting("clone_lane", "") or "")
 FAILED_TOPICS = fv.STATE / "failed_topics.json"
 RUNS_LOG = fv.STATE / "runs.jsonl"
 
@@ -458,7 +489,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     scenes = []
     for sc in s["scenes"]:
         narration = str(sc.get("narration", "")).strip()
-        vq = str(sc.get("visual_query", "")).strip() or "computer technology"
+        vq = str(sc.get("visual_query", "")).strip() or VISUAL_DEFAULT
         vq = _concrete_query(vq)
         if narration:
             entry = {"scene_num": len(scenes) + 1, "narration": narration, "visual_query": vq}
@@ -481,8 +512,8 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     desc = str(s["description"])
     if source_url and source_url not in desc:
         desc += f"\n\nSource: {source_url}"
-    if "#AI" not in desc:
-        desc += "\n\n#AI #ArtificialIntelligence #TechNews"
+    if CORE_TAGS.split()[0] not in desc:
+        desc += "\n\n" + CORE_TAGS
     s["description"] = desc
     # setdefault only fills a MISSING key. The model answers `tags` as a comma
     # string / null / an object often enough that trusting the type raised out of
@@ -494,8 +525,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     elif not isinstance(raw_tags, (list, tuple)):
         raw_tags = []
     s["tags"] = [str(t).strip() for t in raw_tags if str(t).strip()][:28]
-    brand = ["ai", "artificial intelligence", "ai news", "machine learning",
-             "tech news", "ai explained", "technology", "deep learning", fv.CHANNEL_NAME.lower()]
+    brand = BRAND_TAGS + [fv.CHANNEL_NAME.lower()]
     existing = [str(t).lower() for t in s["tags"]]
     for b in brand:
         if b not in existing and len(s["tags"]) < 28:
@@ -529,9 +559,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
 _VISUAL_RULES = """- VISUAL ALIGNMENT IS CRITICAL: each scene's visual_query must LITERALLY match what that
   sentence is about, be 2-4 SIMPLE words (stock-site search terms, not descriptions),
   and be a real, concrete scene a stock site actually has.
-  * GOOD (literal, filmable): "data center servers", "person typing code", "robot arm factory",
-    "computer chip macro", "smartphone screen app", "engineer at computer", "self driving car",
-    "glowing server racks", "person using laptop", "circuit board macro", "stock trading screen".
+  * GOOD (literal, filmable): """ + ", ".join(f'"{v}"' for v in VISUAL_GOOD) + """.
   * BAD (abstract/metaphor -> random irrelevant footage): "balance scale", "abstract thought",
     "question mark", "lightbulb idea". NEVER use metaphors or symbolic objects.
   * Vary the queries across scenes."""
@@ -557,8 +585,7 @@ def _output_contract(scene_range: str, words_per_scene: str, tool: bool = False,
     # formula because its whole video is one usable thing.
     formula = ("\n  TOOL VIDEO title formula: [what you can do] + [tool name]." if tool else "")
     thumb_rule = ("- thumb_text: a DECLARATIVE 2-4 word claim for the thumbnail (NOT the title). No question\n"
-                  "  mark. It MUST contain one number taken from the source/verified facts, or the word FREE\n"
-                  "  (e.g. \"10X FASTER\", \"FREE. OFFLINE.\", \"179K STARS\").")
+                  "  mark. " + THUMB_NUMBER_RULE)
     if cohort:
         # spec v3-R D6: title, thumbnail and video promise the same answer; no
         # unobserved outcome, no popularity number, never an excluded platform
@@ -580,13 +607,13 @@ def _output_contract(scene_range: str, words_per_scene: str, tool: bool = False,
                "a comparison). Never a question the video answers.")
         mem_json = '"question_answered":"...","questions_open":["..."],\n'
     return f"""OUTPUT FIELDS:
-- titles: 3 DIFFERENT title options, each <=60 chars, the key ENTITY (model/company/tool name)
+- titles: 3 DIFFERENT title options, each <=60 chars, the key ENTITY ({ENTITY_HINT})
   in the first 30 chars, ONE concrete number where honest, consequence framing over event
   framing, never all-caps, no clickbait lies. The title says what the viewer can DO, USE, or
   what CHANGES for them — never how scared or angry to be.{formula}
 - title: the strongest of the 3.
 {thumb_rule}
-- description: 150+ words; first 2 lines = hook + main keyword; 5-7 hashtags incl. #AI; end with
+- description: 150+ words; first 2 lines = hook + main keyword; 5-7 hashtags incl. {CORE_TAGS.split()[0]}; end with
   "Subscribe to {fv.CHANNEL_NAME}".
 - tags: 8-12 relevant tags.
 - synthesis_claim: ONE sentence stating an insight, connection, or implication that is YOURS —
@@ -1107,7 +1134,7 @@ def subject_clash(idea: str, recent: list[str]) -> tuple[str, str] | None:
 def pick_evergreen_topic(signals: list[dict]) -> dict | None:
     """Turn current signal themes into a durable, search-driven question topic."""
     used = _read_json(USED_TOPICS, [])[-60:]
-    themes = "; ".join(i["title"][:70] for i in signals[:10]) or "large language models, AI agents, AI chips"
+    themes = "; ".join(i["title"][:70] for i in signals[:10]) or NICHE_THEMES
     try:
         recent = recent_evergreen_titles(learn.read_runs(RUNS_LOG), _dt.date.today())
     except Exception:
@@ -1117,18 +1144,23 @@ def pick_evergreen_topic(signals: list[dict]) -> dict | None:
     # (build_script then falls through to news).
     avoid = (f"\nRECENT SUBJECTS (choose a DIFFERENT subject entirely, not a new angle on "
              f"these): {'; '.join(t[:60] for t in recent)}" if recent else "")
-    prompt = f"""You are the strategist for {fv.CHANNEL_NAME}, an AI/tech education YouTube channel.
+    # v3-CL: a clone names the Wikipedia article that grounds each idea, and its
+    # channel file may add a topic brief (series, formats, what to avoid)
+    wiki_field = (',"wikipedia_title":"the exact English Wikipedia article that covers it"'
+                  if CLONE_LANE else "")
+    brief = str(fv.setting("topic_brief", "") or "")
+    prompt = f"""You are the strategist for {fv.CHANNEL_NAME}, an {NICHE} education YouTube channel.
 
-Current AI news themes (for relevance only): {themes}
+Current {'AI news themes' if not CLONE_LANE else 'subject areas'} (for relevance only): {themes}
 ALREADY COVERED (never repeat or near-repeat): {"; ".join(t[:60] for t in used)}{avoid}
-
-Propose 5 EVERGREEN video topics a general tech audience actively SEARCHES for — "how does X
+{brief}
+Propose 5 EVERGREEN video topics {NICHE_AUDIENCE} actively SEARCHES for — "how does X
 actually work", "why is X such a big deal", "what happens when X", "X vs Y, honestly". They must
 stay accurate and interesting for at least a year (no ephemeral version-number news). Favor
 topics with a built-in curiosity gap and real search volume.
 
 Return ONLY JSON: {{"topics":[{{"title_idea":"...","search_question":"the exact question people
-type","angle":"1-2 sentences on the unique take"}}]}}"""
+type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
     d = llm.generate_json(prompt)
     if not d or not d.get("topics"):
         return None
@@ -1149,13 +1181,32 @@ type","angle":"1-2 sentences on the unique take"}}]}}"""
                 print(f"  ⏭️ Evergreen {idea[:60]!r} repeats a recent subject "
                       f"({clash[0]!r}: {clash[1][:50]!r}) — skipped.")
                 continue
+            if CLONE_LANE:
+                # v3-CL: a clone states only what a source states. The article text
+                # becomes the grounding, so the fact-check gate runs on every video.
+                text, url = sources.wiki_extract(str(t.get("wikipedia_title") or idea))
+                if not text:
+                    print(f"  ⏭️ Evergreen {idea[:60]!r}: no Wikipedia article to ground it — skipped.")
+                    continue
+                t = dict(t, grounding=text, source_url=url)
             return t
     return None
 
 
 def script_evergreen(topic: dict) -> dict | None:
-    prompt = f"""You are the lead writer for {fv.CHANNEL_NAME}, an authoritative faceless AI/tech
-YouTube channel. Write a TIMELESS, search-optimized explainer.
+    grounding = str(topic.get("grounding") or "")
+    source_url = str(topic.get("source_url") or "")
+    source_block = (f"""
+SOURCE EXCERPT (Wikipedia: {source_url}). Every fact, name, date and number you state MUST
+come from this text; a fact-checker compares your claims against it and blocks the video on
+any claim it cannot find. Explain and connect, never copy sentences from it.
+---
+{grounding[:9000]}
+---
+""" if grounding else "")
+    voice = str(fv.setting("writer_voice", "") or "")
+    prompt = f"""You are the lead writer for {fv.CHANNEL_NAME}, an authoritative faceless {NICHE}
+YouTube channel. Write a TIMELESS, search-optimized explainer.{(' ' + voice) if voice else ''}
 
 TOPIC: {topic['title_idea']}
 SEARCH QUESTION IT MUST FULLY ANSWER: {topic.get('search_question', topic['title_idea'])}
@@ -1167,14 +1218,14 @@ TIMELESSNESS RULES:
 - Structure it like a mini documentary: setup -> tension/problem -> resolution -> what it means.
 - Be technically correct but explain like a brilliant friend, not a textbook. Concrete analogies.
 - Never invent numbers; use well-established facts only.
-{_RETENTION_RULES}
+{source_block}{_RETENTION_RULES}
 {_VISUAL_RULES}
 
 {_output_contract("16-20", "60-85")}"""
     s = llm.generate_json(prompt, max_tokens=8192)
-    s = _validate_script(s, topic.get("title_idea", ""))
+    s = _validate_script(s, topic.get("title_idea", ""), source_url)
     if s:
-        s["grounding"] = ""
+        s["grounding"] = grounding
         s["format"] = "evergreen"
     return s
 
@@ -1458,12 +1509,12 @@ def critique_pass(script: dict) -> dict:
         compact = {k: script[k] for k in ("titles", "title", "thumb_text", "description", "tags", "scenes")
                    if k in script}
         prompt = f"""You are a ruthless YouTube retention editor. Improve this script for a faceless
-AI/tech channel. Judge: (1) does scene 1 state, in the first 8 words, the concrete thing the
+{NICHE} channel. Judge: (1) does scene 1 state, in the first 8 words, the concrete thing the
 viewer will be able to do or understand by the end? (2) is there a mid-video open loop and payoff?
 (3) any vague hype, filler, repeated ideas, or sentences that sound like a written article instead
 of speech? (4) is the best of the 3 titles actually the strongest (entity early + what the viewer
 can do or what changes, no hype words)? (5) is thumb_text declarative, 2-4 words, no question
-mark, and does it contain one number from the source/verified facts or the word FREE?
+mark, and {CRITIQUE_THUMB_RULE}
 (6) does ANY scene restate a point an earlier scene already made? DELETE it — repetition is the
 #1 retention killer on this channel.
 
@@ -1891,6 +1942,27 @@ def cohort_short_blocked(script, long_publish_at, rows: list | None = None) -> b
 
 
 # --------------------------------------------------------------- orchestrate
+IMAGE_CREDITS_MAX = 900     # chars; _MAX_DESC keeps the whole description under YouTube's cap
+
+
+def image_credit_block(desc: str, credits: list) -> str:
+    """Append a de-duplicated 'Images:' credit block, cut by whole lines (never mid-credit)."""
+    seen, lines, size = set(), [], 0
+    for c in credits:
+        c = re.sub(r"\s+", " ", str(c)).strip()
+        if not c or c in seen:
+            continue
+        if size + len(c) + 3 > IMAGE_CREDITS_MAX:
+            lines.append("…and more (Wikimedia Commons / NASA)")
+            break
+        seen.add(c)
+        lines.append(f"• {c}")
+        size += len(c) + 3
+    if not lines:
+        return desc
+    return str(desc).rstrip() + "\n\nImages:\n" + "\n".join(lines)
+
+
 def decide_format(force: str | None, ranked: list[dict], today: _dt.date | None = None):
     """v3 format choice. Sunday keeps the roundup; a genuinely hot story
     (viral judge >= VIRAL_THRESHOLD) runs as news; otherwise the utility lane —
@@ -1902,6 +1974,9 @@ def decide_format(force: str | None, ranked: list[dict], today: _dt.date | None 
         return "tool", None
     if force in ("news", "evergreen", "roundup", "tool", "debate"):
         return force, (viral_pick(ranked) if force == "news" else None)
+    if CLONE_LANE:
+        print(f"  📚 {fv.CHANNEL_NAME}: grounded explainer lane.")
+        return "evergreen", None
     day = today or _dt.date.today()
     if day.weekday() == 6:
         return "roundup", None
@@ -2107,6 +2182,9 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         return build_script("evergreen", ranked, viral_hint)
     # evergreen
     topic = pick_evergreen_topic(ranked)
+    if not topic and CLONE_LANE:
+        print("   ⚠️ No grounded explainer topic today — publishing nothing (clone lane).")
+        return None
     if not topic:
         print("   ⚠️ No evergreen topic — falling back to news format.")
         return build_script("news", ranked, viral_hint)
@@ -2136,7 +2214,7 @@ PLAYLIST_BY_FORMAT = {"news": "AI News, Decoded",
 
 def _last_published_url() -> str:
     """Most recent published long-form URL — the previous link in the chain."""
-    log = _read_json(fv.BASE / "output" / "production_log.json", [])
+    log = _read_json(fv.OUTPUT / "production_log.json", [])
     for e in reversed(log):
         if e.get("youtube_url"):
             return str(e["youtube_url"])
@@ -2651,7 +2729,7 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         video = branding.add_intro_outro(video, split_at=(durs[0] if durs else None))
         # L2 human editorial injection: real cold open at 0:00, insight block before
         # the final scene — the policy's "creator's original insight", batched weekly.
-        intro_shift = eng.dur(str(fv.ASSETS / "intro.mp4")) or 2.6
+        intro_shift = eng.dur(str(fv.BRAND_ASSETS / "intro.mp4")) or 2.6
         insight_at = (starts[-1] + intro_shift) if starts else None
         video, l2_rec = l2.inject(video, insight_at)
     if fv.flag("require_insight_block", False) and not l2_rec.get("insight"):
@@ -2690,7 +2768,9 @@ def run(publish: bool = False, force_format: str | None = None,
     if publish and already_published_today():
         record_run(status="SKIPPED_DUPLICATE_DAY", format="-")
         return {"status": "SKIPPED_DUPLICATE_DAY"}
-    ranked = [i for i in signal_engine.rank(limit=20) if not too_many_failures(i["title"])]
+    # v3-CL: a clone has no signal feed — its topics come from its own niche brief
+    ranked = ([] if CLONE_LANE else
+              [i for i in signal_engine.rank(limit=20) if not too_many_failures(i["title"])])
     if attempt == 1:
         LAST_RANKED[:] = ranked      # v3-M.1 row 16: read by the shadow queue in __main__
     if fv.flag("query_map", False):
@@ -2984,6 +3064,9 @@ def run(publish: bool = False, force_format: str | None = None,
             script["description"] = script["description"].rstrip() + "\n\n" + chapters
             print(f"  📑 {chapters.count(chr(10))} chapters added to description")
 
+    # v3-CL: every Commons / NASA still used on screen is credited (CC BY needs it)
+    if getattr(eng, "IMAGE_CREDITS", None):
+        script["description"] = image_credit_block(script["description"], eng.IMAGE_CREDITS)
     meta = normalize_shorts_meta(eng.step8_meta(script, len(shorts)), len(shorts), script,
                                  hooks=short_hooks)
     _s1_native_title(s1_plan, shorts, meta)

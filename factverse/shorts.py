@@ -116,7 +116,7 @@ def _make_voutro(out):
 
 
 def ensure_vertical_bumpers():
-    intro, outro = fv.ASSETS / "intro_v.mp4", fv.ASSETS / "outro_v.mp4"
+    intro, outro = fv.BRAND_ASSETS / "intro_v.mp4", fv.BRAND_ASSETS / "outro_v.mp4"
     if not br.bumper_ok(intro):
         _make_vintro(intro)
     if not br.bumper_ok(outro):

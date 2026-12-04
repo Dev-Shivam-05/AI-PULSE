@@ -116,7 +116,7 @@ def dur(f):
 # ============================================================
 # TOPIC TRACKER
 # ============================================================
-USED_FILE = BASE / "used_topics.json"
+USED_FILE = fv.DATA / "used_topics.json"   # v3-CL: per channel
 
 def get_used():
     if USED_FILE.exists():
@@ -210,6 +210,31 @@ def dl_clips(query, out_dir, count=2):
     except: pass
     return downloaded
 
+IMAGE_CREDITS: list = []   # v3-CL: author/licence lines for the stills used this run
+
+
+def _channel_clips(q, sd):
+    """v3-CL: a clone's own visual source. Returns None when the channel uses Pexels
+    (ToolDojo, unchanged), else a list of Ken Burns clips made from licence-clean
+    stills: NASA first for `nasa`, Wikimedia Commons for both. Without a Pexels key a
+    `pexels` clone falls back to Commons instead of rendering black scenes."""
+    prov = str(fv.STOCK_PROVIDER or "pexels").lower()
+    if prov == "pexels" and (PEXELS_KEY or not fv.CHANNEL_ID):
+        return None
+    from factverse import sources
+    clips = []
+    if prov == "nasa":
+        clips = sources.image_clips(q, sd, 2, provider="nasa", credits=IMAGE_CREDITS)
+    if len(clips) < 2:
+        clips += sources.image_clips(q, sd, 2 - len(clips), provider="commons",
+                                     credits=IMAGE_CREDITS)
+    if not clips and len(q.split()) > 2:
+        # a 3-4 word query often has no Commons hit; its last two words usually do
+        clips = sources.image_clips(" ".join(q.split()[-2:]), sd, 2, provider="commons",
+                                    credits=IMAGE_CREDITS)
+    return clips
+
+
 def step3_download(script):
     # 3 clips/scene ≈ a visual cut every 5-7s — modern retention pacing
     print("\n[3/10] 📥 Downloading stock videos (3 clips per scene)...")
@@ -221,13 +246,15 @@ def step3_download(script):
         sd.mkdir(exist_ok=True)
         print(f"  📥 {i+1}/{len(script['scenes'])}: '{q}'", end=" ")
 
-        clips = dl_clips(q, sd, count=3)
-        if not clips:
+        clips = _channel_clips(q, sd)
+        if clips is None:            # the channel uses Pexels (ToolDojo)
+            clips = dl_clips(q, sd, count=3)
+        if not clips and PEXELS_KEY:
             for w in q.split():
                 if len(w) > 3:
                     clips = dl_clips(w, sd, count=2)
                     if clips: break
-        if not clips:
+        if not clips and PEXELS_KEY:
             for t in script.get("tags",["nature"])[:3]:
                 clips = dl_clips(t, sd, count=1)
                 if clips: break
@@ -955,7 +982,7 @@ def yt_auth():
               "https://www.googleapis.com/auth/youtube.force-ssl",
               "https://www.googleapis.com/auth/yt-analytics.readonly"]
     creds = None
-    tok = BASE/"youtube_token.pickle"
+    tok = fv.DATA/"youtube_token.pickle"   # v3-CL: each channel has its own token
     secret = BASE/"client_secret.json"
     
     if tok.exists():
@@ -1159,7 +1186,7 @@ def save_report(script,video,shorts,thumb,meta,yt_url=None,yt_shorts=None,status
               "shorts":[_rel(s) for s in (shorts or [])],
               "thumbnail":_rel(thumb),"youtube_url":yt_url,"youtube_shorts":yt_shorts or [],
               "shorts_meta":meta,"format":script.get("format",""),"status":status}
-    log = BASE/"output"/"production_log.json"
+    log = fv.OUTPUT/"production_log.json"
     logs = []
     if log.exists():
         try:

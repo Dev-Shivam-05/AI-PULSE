@@ -23,17 +23,31 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from factverse import config as fv
 
 W, H, FPS = 1280, 720, 30
-BG = (9, 13, 24)
-CYAN = (34, 211, 238)
-BLUE = (59, 130, 246)
-VIOLET = (139, 92, 246)
+
+
+def _rgb(name: str, default: tuple) -> tuple:
+    """v3-CL: a clone's palette from `brand_colors` in its channel file; ToolDojo keeps
+    these defaults. Raw config is never type-safe: anything but 3 ints 0-255 is ignored."""
+    v = (fv.setting("brand_colors", {}) or {})
+    v = v.get(name) if isinstance(v, dict) else None
+    try:
+        t = tuple(int(x) for x in v)
+        return t if len(t) == 3 and all(0 <= x <= 255 for x in t) else default
+    except (TypeError, ValueError):
+        return default
+
+
+BG = _rgb("bg", (9, 13, 24))
+CYAN = _rgb("accent", (34, 211, 238))
+BLUE = _rgb("accent2", (59, 130, 246))
+VIOLET = _rgb("accent3", (139, 92, 246))
 WHITE = (244, 247, 255)
 SUBT = (150, 170, 205)
 RED = (224, 32, 42)
 
 # v3-G.4b: the outro promise matches the channel (ToolDojo teaches tools), not
 # the AI Pulse news format. Shared by the 16:9 outro and the 9:16 voutro.
-OUTRO_LINE = "for AI you can use"
+OUTRO_LINE = str(fv.setting("outro_line", "for AI you can use"))
 
 
 def _ff() -> str:
@@ -355,8 +369,8 @@ def _brand_stamp() -> str:
 def ensure_assets(force=False):
     # spec v3-E #10: a Studio rename or tagline change must apply itself on the next
     # run — the stamp records which brand the bumpers were rendered for.
-    intro, outro = fv.ASSETS / "intro.mp4", fv.ASSETS / "outro.mp4"
-    stamp = fv.ASSETS / ".brand"
+    intro, outro = fv.BRAND_ASSETS / "intro.mp4", fv.BRAND_ASSETS / "outro.mp4"
+    stamp = fv.BRAND_ASSETS / ".brand"
     try:
         if stamp.read_text(encoding="utf-8") != _brand_stamp():
             force = True
