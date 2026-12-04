@@ -150,7 +150,7 @@ def short_sample() -> int:
         print("board or end card failed")
         return 1
     ass = captions.build_ass(words, str(tmp / "captions.ass"), play_w=1080, play_h=1920,
-                             fontsize=66, max_words=3, margin_v=380)
+                             fontsize=66, max_words=3, margin_v=380, box=True)
     out = OUT / "sample_learning_short.mp4"
     # board + voice (padded to the board), captions burned, then the silent end card
     graph = (f"[0:v]ass=captions.ass[bv];[1:a]apad,atrim=0:{length:.3f}[va];"

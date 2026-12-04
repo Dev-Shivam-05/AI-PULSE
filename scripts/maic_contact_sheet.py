@@ -46,18 +46,20 @@ def main() -> int:
         tw = 480
         th = round(h0 * tw / w0)
         rows = (len(tiles) + COLS - 1) // COLS
-        sheet = Image.new("RGB", (COLS * tw, rows * th), (0, 0, 0))
+        strip = 34
+        sheet = Image.new("RGB", (COLS * tw, rows * (th + strip)), (0, 0, 0))
         try:
             font = ImageFont.truetype(str(fv.ASSETS / "fonts" / "Inter-Black.ttf"), 22)
         except OSError:
             font = ImageFont.load_default()
         for k, (t, im) in enumerate(tiles):
             im = im.resize((tw, th), Image.LANCZOS)
-            d = ImageDraw.Draw(im)
+            x, y = (k % COLS) * tw, (k // COLS) * (th + strip)
+            sheet.paste(im, (x, y))
+            d = ImageDraw.Draw(sheet)
             label = f"{int(t // 60)}:{t % 60:05.2f}"
-            d.rectangle([0, 0, 112, 32], fill=(224, 32, 42))
-            d.text((8, 3), label, font=font, fill=(255, 255, 255))
-            sheet.paste(im, ((k % COLS) * tw, (k // COLS) * th))
+            d.rectangle([x, y + th, x + tw - 1, y + th + strip - 1], fill=(224, 32, 42))
+            d.text((x + 8, y + th + 4), label, font=font, fill=(255, 255, 255))
     sheet.save(out)
     print(out)
     return 0
