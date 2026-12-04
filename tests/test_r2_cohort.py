@@ -32,7 +32,7 @@ def _r2_queue(monkeypatch, items):
 def test_r2_config_carries_the_locked_cohort():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     example = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
-    assert cfg["recovery_cohort"] is True
+    assert cfg["recovery_cohort"] is False      # owner 2026-11-30: back to daily posting
     assert dt.date.fromisoformat(cfg["cohort_start"]).weekday() == 0          # D1: a Monday
     urls = [q["url"] for q in cfg["cohort_queue"]]
     assert urls == ["https://github.com/Zagitta/gpu-unlock",                 # D12, in order

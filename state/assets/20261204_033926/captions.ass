@@ -1,0 +1,152 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.96,Live,,0,0,0,{\k22}You'll {\k18}learn {\k28}where {\k28}AI
+Dialogue: 0,0:00:00.96,0:00:02.08,Live,,0,0,0,{\k40}gets {\k24}the {\k28}data {\k20}it
+Dialogue: 0,0:00:02.08,0:00:02.90,Live,,0,0,0,{\k20}needs {\k26}to {\k26}learn
+Dialogue: 0,0:00:03.52,0:00:04.88,Live,,0,0,0,{\k28}AI {\k44}training {\k38}data {\k26}is
+Dialogue: 0,0:00:04.88,0:00:06.02,Live,,0,0,0,{\k16}the {\k20}raw {\k48}material {\k30}from
+Dialogue: 0,0:00:06.02,0:00:07.90,Live,,0,0,0,{\k16}which {\k62}artificial {\k58}intelligence {\k42}learns
+Dialogue: 0,0:00:08.38,0:00:09.18,Live,,0,0,0,{\k20}Think {\k12}of {\k32}teaching {\k16}a
+Dialogue: 0,0:00:09.18,0:00:10.84,Live,,0,0,0,{\k42}child {\k28}{\k26}show {\k20}them {\k50}countless
+Dialogue: 0,0:00:10.84,0:00:12.54,Live,,0,0,0,{\k50}examples {\k32}of {\k32}dogs {\k30}{\k26}and
+Dialogue: 0,0:00:12.54,0:00:13.54,Live,,0,0,0,{\k12}they {\k14}can {\k50}recognize {\k24}a
+Dialogue: 0,0:00:13.54,0:00:15.14,Live,,0,0,0,{\k16}new {\k24}one {\k58}{\k22}For {\k30}AI
+Dialogue: 0,0:00:15.60,0:00:16.92,Live,,0,0,0,{\k14}these {\k46}examples {\k28}are {\k44}massive
+Dialogue: 0,0:00:16.92,0:00:18.88,Live,,0,0,0,{\k30}data {\k46}sets {\k40}{\k16}Image {\k64}recognition
+Dialogue: 0,0:00:18.88,0:00:20.34,Live,,0,0,0,{\k36}uses {\k44}billions {\k34}of {\k32}labeled
+Dialogue: 0,0:00:20.34,0:00:22.60,Live,,0,0,0,{\k50}pictures {\k60}{\k30}language {\k40}models {\k46}process
+Dialogue: 0,0:00:22.60,0:00:24.16,Live,,0,0,0,{\k50}trillions {\k26}of {\k24}words {\k56}scraped
+Dialogue: 0,0:00:24.16,0:00:25.62,Live,,0,0,0,{\k16}from {\k14}the {\k38}internet {\k60}{\k18}The
+Dialogue: 0,0:00:25.62,0:00:26.76,Live,,0,0,0,{\k20}most {\k36}common {\k30}source {\k28}is
+Dialogue: 0,0:00:26.76,0:00:28.88,Live,,0,0,0,{\k12}the {\k28}public {\k54}internet {\k108}websites
+Dialogue: 0,0:00:29.18,0:00:31.32,Live,,0,0,0,{\k28}forums {\k54}{\k22}social {\k44}media {\k38}{\k28}articles
+Dialogue: 0,0:00:31.32,0:00:33.48,Live,,0,0,0,{\k36}and {\k36}images {\k66}{\k28}This {\k50}systematic
+Dialogue: 0,0:00:33.48,0:00:35.20,Live,,0,0,0,{\k56}collection {\k28}is {\k26}called {\k52}scraping
+Dialogue: 0,0:00:35.62,0:00:36.96,Live,,0,0,0,{\k26}creating {\k24}a {\k32}vast {\k52}digital
+Dialogue: 0,0:00:36.96,0:00:39.06,Live,,0,0,0,{\k58}library {\k48}{\k20}Language {\k48}models {\k36}learn
+Dialogue: 0,0:00:39.06,0:00:40.88,Live,,0,0,0,{\k44}grammar {\k42}{\k30}facts {\k20}{\k8}and {\k38}styles
+Dialogue: 0,0:00:40.88,0:00:42.70,Live,,0,0,0,{\k26}from {\k58}digitized {\k42}books {\k46}{\k10}news
+Dialogue: 0,0:00:42.70,0:00:44.82,Live,,0,0,0,{\k46}archives {\k40}{\k12}and {\k30}online {\k74}conversations
+Dialogue: 0,0:00:45.32,0:00:47.24,Live,,0,0,0,{\k68}understanding {\k46}nuance {\k32}and {\k46}context
+Dialogue: 0,0:00:47.24,0:00:49.56,Live,,0,0,0,{\k50}by {\k56}analyzing {\k42}human {\k74}communication
+Dialogue: 0,0:00:49.86,0:00:51.40,Live,,0,0,0,{\k16}For {\k40}computer {\k42}vision {\k46}{\k10}day
+Dialogue: 0,0:00:51.40,0:00:52.68,Live,,0,0,0,{\k14}or {\k18}sets {\k28}like {\k68}ImageNet
+Dialogue: 0,0:00:52.68,0:00:54.22,Live,,0,0,0,{\k48}with {\k40}millions {\k32}of {\k34}labeled
+Dialogue: 0,0:00:54.22,0:00:56.26,Live,,0,0,0,{\k56}images {\k50}{\k18}train {\k46}AI {\k34}to
+Dialogue: 0,0:00:56.26,0:00:58.80,Live,,0,0,0,{\k44}recognize {\k62}objects {\k64}{\k52}distinguishing {\k32}between
+Dialogue: 0,0:00:58.80,0:01:00.48,Live,,0,0,0,{\k50}similar {\k42}items {\k32}like {\k44}bicycles
+Dialogue: 0,0:01:00.48,0:01:01.64,Live,,0,0,0,{\k50}and {\k56}motorcycles
+Dialogue: 0,0:01:02.36,0:01:03.96,Live,,0,0,0,{\k38}Much {\k34}data {\k30}is {\k58}unstructured
+Dialogue: 0,0:01:03.96,0:01:06.20,Live,,0,0,0,{\k50}and {\k28}needs {\k40}cleaning {\k48}{\k48}organizing
+Dialogue: 0,0:01:06.40,0:01:07.64,Live,,0,0,0,{\k10}and {\k32}labeling {\k32}by {\k40}humans
+Dialogue: 0,0:01:07.98,0:01:08.82,Live,,0,0,0,{\k12}This {\k14}is {\k12}a {\k46}significant
+Dialogue: 0,0:01:08.82,0:01:10.38,Live,,0,0,0,{\k40}effort {\k28}{\k16}like {\k42}sorting {\k30}and
+Dialogue: 0,0:01:10.38,0:01:11.94,Live,,0,0,0,{\k56}identifying {\k30}a {\k40}massive {\k30}pile
+Dialogue: 0,0:01:11.94,0:01:13.46,Live,,0,0,0,{\k30}of {\k46}unsorted {\k66}photographs
+Dialogue: 0,0:01:14.18,0:01:16.30,Live,,0,0,0,{\k48}Labeling {\k64}annotates {\k32}data {\k58}{\k10}An
+Dialogue: 0,0:01:16.30,0:01:17.34,Live,,0,0,0,{\k22}image {\k38}label {\k26}might {\k18}be
+Dialogue: 0,0:01:17.34,0:01:18.78,Live,,0,0,0,{\k20}dog {\k46}{\k14}For {\k28}self {\k36}driving
+Dialogue: 0,0:01:18.78,0:01:20.52,Live,,0,0,0,{\k34}cars {\k44}{\k8}it {\k36}involves {\k52}outlining
+Dialogue: 0,0:01:20.52,0:01:22.36,Live,,0,0,0,{\k44}every {\k52}object {\k78}road
+Dialogue: 0,0:01:23.12,0:01:24.86,Live,,0,0,0,{\k1}pedestrian {\k62}vehicles {\k38}{\k22}traffic {\k42}lights
+Dialogue: 0,0:01:25.22,0:01:26.58,Live,,0,0,0,{\k20}mapping {\k46}critical {\k40}elements {\k30}for
+Dialogue: 0,0:01:26.58,0:01:28.34,Live,,0,0,0,{\k26}real {\k32}time {\k52}reaction {\k48}{\k18}Human
+Dialogue: 0,0:01:28.34,0:01:30.04,Live,,0,0,0,{\k42}annotation {\k52}is {\k26}time {\k50}consuming
+Dialogue: 0,0:01:30.04,0:01:31.12,Live,,0,0,0,{\k40}and {\k58}expensive
+Dialogue: 0,0:01:31.74,0:01:32.84,Live,,0,0,0,{\k22}Teams {\k16}of {\k20}data {\k52}labelers
+Dialogue: 0,0:01:32.84,0:01:34.40,Live,,0,0,0,{\k34}ensure {\k44}data {\k34}is {\k44}precise
+Dialogue: 0,0:01:34.40,0:01:36.28,Live,,0,0,0,{\k44}and {\k54}actionable {\k50}{\k24}forming {\k16}the
+Dialogue: 0,0:01:36.28,0:01:38.00,Live,,0,0,0,{\k40}backbone {\k34}of {\k20}AI {\k68}development
+Dialogue: 0,0:01:38.46,0:01:40.12,Live,,0,0,0,{\k48}Some {\k38}AI {\k48}models {\k32}learn
+Dialogue: 0,0:01:40.12,0:01:41.94,Live,,0,0,0,{\k26}from {\k56}proprietary {\k40}data {\k50}sets
+Dialogue: 0,0:01:42.06,0:01:43.20,Live,,0,0,0,{\k22}like {\k36}user {\k34}data {\k22}from
+Dialogue: 0,0:01:43.20,0:01:44.24,Live,,0,0,0,{\k14}an {\k24}app {\k28}or {\k38}sensor
+Dialogue: 0,0:01:44.24,0:01:46.00,Live,,0,0,0,{\k48}readings {\k56}{\k18}A {\k24}ride {\k30}sharing
+Dialogue: 0,0:01:46.00,0:01:47.22,Live,,0,0,0,{\k48}company {\k30}might {\k26}use {\k18}its
+Dialogue: 0,0:01:47.22,0:01:48.74,Live,,0,0,0,{\k62}anonymized {\k20}trip {\k36}data {\k34}to
+Dialogue: 0,0:01:48.74,0:01:51.20,Live,,0,0,0,{\k50}optimize {\k38}routes {\k116}Specialized {\k32}data
+Dialogue: 0,0:01:51.42,0:01:52.78,Live,,0,0,0,{\k12}like {\k38}medical {\k40}scans {\k46}or
+Dialogue: 0,0:01:52.78,0:01:55.18,Live,,0,0,0,{\k38}financial {\k66}records {\k46}{\k32}requires {\k58}expert
+Dialogue: 0,0:01:55.18,0:01:56.58,Live,,0,0,0,{\k44}labeling {\k48}and {\k14}is {\k34}highly
+Dialogue: 0,0:01:56.58,0:01:58.24,Live,,0,0,0,{\k70}regulated {\k28}due {\k10}to {\k48}privacy
+Dialogue: 0,0:01:59.02,0:02:00.90,Live,,0,0,0,{\k76}Radiologists {\k40}label {\k36}X {\k26}rays
+Dialogue: 0,0:02:01.42,0:02:03.48,Live,,0,0,0,{\k26}financial {\k68}analysts {\k28}{\k38}annotate {\k46}transaction
+Dialogue: 0,0:02:03.48,0:02:05.12,Live,,0,0,0,{\k54}data {\k28}for {\k28}fraud {\k44}detection
+Dialogue: 0,0:02:05.52,0:02:07.34,Live,,0,0,0,{\k42}Synthetic {\k34}data {\k32}is {\k74}artificially
+Dialogue: 0,0:02:07.34,0:02:09.28,Live,,0,0,0,{\k62}generated {\k48}{\k32}useful {\k28}for {\k24}rare
+Dialogue: 0,0:02:09.28,0:02:11.24,Live,,0,0,0,{\k58}scenarios {\k42}or {\k44}privacy {\k52}sensitive
+Dialogue: 0,0:02:11.24,0:02:13.82,Live,,0,0,0,{\k68}applications {\k54}{\k24}like {\k58}simulating {\k54}unusual
+Dialogue: 0,0:02:13.82,0:02:15.50,Live,,0,0,0,{\k52}traffic {\k48}conditions {\k36}for {\k32}self
+Dialogue: 0,0:02:15.50,0:02:17.50,Live,,0,0,0,{\k36}driving {\k36}cars {\k70}{\k36}Not {\k22}all
+Dialogue: 0,0:02:17.50,0:02:18.90,Live,,0,0,0,{\k36}collected {\k40}data {\k26}is {\k38}useful
+Dialogue: 0,0:02:18.90,0:02:20.68,Live,,0,0,0,{\k60}much {\k24}is {\k36}noisy {\k58}or
+Dialogue: 0,0:02:20.68,0:02:22.70,Live,,0,0,0,{\k52}redundant {\k44}{\k36}The {\k38}challenge {\k32}is
+Dialogue: 0,0:02:22.70,0:02:24.70,Live,,0,0,0,{\k48}curating {\k32}high {\k44}quality {\k76}representative
+Dialogue: 0,0:02:24.70,0:02:26.42,Live,,0,0,0,{\k50}data {\k36}{\k26}not {\k22}just {\k38}collecting
+Dialogue: 0,0:02:26.42,0:02:28.24,Live,,0,0,0,{\k28}it {\k30}{\k20}Clean {\k36}{\k32}targeted {\k36}data
+Dialogue: 0,0:02:28.24,0:02:29.44,Live,,0,0,0,{\k30}is {\k24}far {\k18}more {\k48}valuable
+Dialogue: 0,0:02:29.44,0:02:30.26,Live,,0,0,0,{\k28}than {\k12}a {\k20}ton {\k22}of
+Dialogue: 0,0:02:30.26,0:02:32.16,Live,,0,0,0,{\k18}raw {\k42}internet {\k50}text {\k66}{\k14}Data
+Dialogue: 0,0:02:32.16,0:02:33.88,Live,,0,0,0,{\k44}quality {\k26}and {\k56}diversity {\k46}directly
+Dialogue: 0,0:02:33.88,0:02:35.74,Live,,0,0,0,{\k78}impact {\k24}AI {\k74}capabilities
+Dialogue: 0,0:02:36.40,0:02:37.58,Live,,0,0,0,{\k26}Biased {\k30}data {\k34}leads {\k28}to
+Dialogue: 0,0:02:37.58,0:02:39.38,Live,,0,0,0,{\k34}biased {\k52}AI {\k70}{\k14}If {\k10}a
+Dialogue: 0,0:02:39.38,0:02:40.78,Live,,0,0,0,{\k12}data {\k34}set {\k36}features {\k58}mostly
+Dialogue: 0,0:02:40.78,0:02:42.10,Live,,0,0,0,{\k20}men {\k14}in {\k40}leadership {\k50}{\k8}the
+Dialogue: 0,0:02:42.10,0:02:43.66,Live,,0,0,0,{\k36}AI {\k32}might {\k34}infer {\k54}leadership
+Dialogue: 0,0:02:43.66,0:02:45.52,Live,,0,0,0,{\k34}is {\k22}male {\k42}only {\k48}{\k40}affecting
+Dialogue: 0,0:02:45.52,0:02:47.14,Live,,0,0,0,{\k40}hiring {\k46}tools {\k40}or {\k36}facial
+Dialogue: 0,0:02:47.14,0:02:49.50,Live,,0,0,0,{\k56}recognition {\k76}Ethical {\k62}considerations {\k42}are
+Dialogue: 0,0:02:49.50,0:02:52.26,Live,,0,0,0,{\k62}paramount {\k56}{\k18}data {\k50}ownership {\k32}{\k48}consent
+Dialogue: 0,0:02:52.48,0:02:54.68,Live,,0,0,0,{\k22}and {\k64}perpetuating {\k70}stereotypes {\k64}have
+Dialogue: 0,0:02:54.68,0:02:56.40,Live,,0,0,0,{\k28}real {\k42}world {\k48}consequences {\k54}for
+Dialogue: 0,0:02:56.40,0:02:57.24,Live,,0,0,0,{\k30}AI {\k44}fairness
+Dialogue: 0,0:02:57.90,0:02:59.54,Live,,0,0,0,{\k28}Using {\k52}scraped {\k42}personal {\k42}photos
+Dialogue: 0,0:02:59.54,0:03:01.74,Live,,0,0,0,{\k52}without {\k54}permission {\k50}raises {\k64}privacy
+Dialogue: 0,0:03:01.74,0:03:03.70,Live,,0,0,0,{\k34}flags {\k54}{\k22}AI {\k62}creation {\k24}is
+Dialogue: 0,0:03:03.70,0:03:05.12,Live,,0,0,0,{\k10}a {\k46}continuous {\k38}feedback {\k38}loop
+Dialogue: 0,0:03:05.56,0:03:07.26,Live,,0,0,0,{\k36}models {\k12}are {\k44}trained {\k36}{\k32}tested
+Dialogue: 0,0:03:07.40,0:03:08.64,Live,,0,0,0,{\k20}and {\k42}retrained {\k26}to {\k36}improve
+Dialogue: 0,0:03:08.64,0:03:10.50,Live,,0,0,0,{\k58}performance {\k36}{\k26}like {\k12}a {\k54}sculptor
+Dialogue: 0,0:03:10.50,0:03:12.56,Live,,0,0,0,{\k50}refining {\k24}their {\k34}work {\k64}{\k34}AI
+Dialogue: 0,0:03:12.56,0:03:14.02,Live,,0,0,0,{\k46}training {\k40}data {\k34}mirrors {\k26}the
+Dialogue: 0,0:03:14.02,0:03:15.32,Live,,0,0,0,{\k26}world {\k36}with {\k16}its {\k52}complexities
+Dialogue: 0,0:03:15.32,0:03:16.24,Live,,0,0,0,{\k38}and {\k44}biases
+Dialogue: 0,0:03:16.84,0:03:18.44,Live,,0,0,0,{\k48}Understanding {\k34}its {\k40}origins {\k38}is
+Dialogue: 0,0:03:18.44,0:03:19.74,Live,,0,0,0,{\k28}key {\k20}to {\k54}understanding {\k28}the
+Dialogue: 0,0:03:19.74,0:03:21.32,Live,,0,0,0,{\k30}AI {\k30}we {\k36}build {\k48}{\k14}If
+Dialogue: 0,0:03:21.32,0:03:23.20,Live,,0,0,0,{\k22}data {\k44}reflects {\k60}inequities {\k42}{\k20}AI
+Dialogue: 0,0:03:23.20,0:03:24.78,Live,,0,0,0,{\k36}will {\k56}perpetuate {\k22}them {\k36}{\k8}The
+Dialogue: 0,0:03:24.78,0:03:26.46,Live,,0,0,0,{\k24}data {\k38}itself {\k46}isn't {\k50}intelligent
+Dialogue: 0,0:03:26.94,0:03:28.28,Live,,0,0,0,{\k58}algorithms {\k24}learn {\k42}patterns
+Dialogue: 0,0:03:29.00,0:03:29.90,Live,,0,0,0,{\k16}This {\k36}data {\k26}is {\k12}the
+Dialogue: 0,0:03:29.90,0:03:31.66,Live,,0,0,0,{\k56}foundation {\k54}{\k8}and {\k16}its {\k42}integrity
+Dialogue: 0,0:03:31.66,0:03:33.52,Live,,0,0,0,{\k60}dictates {\k14}the {\k64}AI's {\k48}reliability
+Dialogue: 0,0:03:33.52,0:03:34.44,Live,,0,0,0,{\k48}and {\k34}fairness
+Dialogue: 0,0:03:35.14,0:03:36.98,Live,,0,0,0,{\k38}Diverse {\k42}{\k36}accurate {\k30}data {\k38}builds
+Dialogue: 0,0:03:36.98,0:03:39.14,Live,,0,0,0,{\k54}trustworthy {\k54}AI {\k66}{\k18}The {\k24}next
+Dialogue: 0,0:03:39.14,0:03:40.00,Live,,0,0,0,{\k24}time {\k18}you {\k28}use {\k16}an
+Dialogue: 0,0:03:40.00,0:03:41.58,Live,,0,0,0,{\k26}AI {\k46}tool {\k38}{\k26}remember {\k22}the
+Dialogue: 0,0:03:41.58,0:03:43.60,Live,,0,0,0,{\k66}colossal {\k16}{\k34}invisible {\k44}effort {\k42}behind
+Dialogue: 0,0:03:43.60,0:03:45.32,Live,,0,0,0,{\k22}its {\k48}creation {\k62}Data {\k40}is
+Dialogue: 0,0:03:45.32,0:03:46.54,Live,,0,0,0,{\k16}the {\k36}silent {\k44}partner {\k26}in
+Dialogue: 0,0:03:46.54,0:03:48.82,Live,,0,0,0,{\k40}every {\k58}intelligent {\k60}interaction {\k50}{\k20}its
+Dialogue: 0,0:03:48.82,0:03:50.74,Live,,0,0,0,{\k44}quality {\k44}directly {\k80}influencing {\k24}the
+Dialogue: 0,0:03:50.74,0:03:51.22,Live,,0,0,0,{\k38}output
+Dialogue: 0,0:03:51.90,0:03:53.74,Live,,0,0,0,{\k50}AI's {\k48}capabilities {\k36}are {\k50}directly
+Dialogue: 0,0:03:53.74,0:03:55.12,Live,,0,0,0,{\k40}tied {\k30}to {\k12}the {\k56}vastness
+Dialogue: 0,0:03:55.12,0:03:56.16,Live,,0,0,0,{\k24}and {\k44}quality {\k24}of {\k12}its
+Dialogue: 0,0:03:56.16,0:03:58.26,Live,,0,0,0,{\k34}training {\k38}data {\k66}{\k42}Subscribe {\k30}to
+Dialogue: 0,0:03:58.26,0:03:59.72,Live,,0,0,0,{\k26}Tool {\k56}Dojo {\k40}for {\k24}more
+Dialogue: 0,0:03:59.72,0:04:00.98,Live,,0,0,0,{\k38}insights {\k40}into {\k14}the {\k34}engines
+Dialogue: 0,0:04:00.98,0:04:02.56,Live,,0,0,0,{\k32}of {\k50}artificial {\k66}intelligence

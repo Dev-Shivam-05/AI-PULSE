@@ -1,0 +1,212 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.42,Live,,0,0,0,{\k18}Which {\k78}GPUs {\k12}and {\k34}OS
+Dialogue: 0,0:00:01.42,0:00:03.10,Live,,0,0,0,{\k30}does {\k50}Zajara {\k50}slash {\k38}GPU
+Dialogue: 0,0:00:03.10,0:00:04.68,Live,,0,0,0,{\k34}unlock {\k48}support {\k42}{\k20}and {\k14}what
+Dialogue: 0,0:00:04.68,0:00:05.96,Live,,0,0,0,{\k24}about {\k32}Windows {\k38}or {\k34}RTX
+Dialogue: 0,0:00:05.96,0:00:07.84,Live,,0,0,0,{\k52}50 {\k34}cards {\k62}{\k24}It {\k16}runs
+Dialogue: 0,0:00:07.84,0:00:09.02,Live,,0,0,0,{\k28}on {\k22}Linux {\k38}with {\k30}NVIDIA
+Dialogue: 0,0:00:09.02,0:00:11.40,Live,,0,0,0,{\k46}RTX {\k62}20 {\k54}{\k28}30 {\k32}{\k16}and
+Dialogue: 0,0:00:11.40,0:00:13.92,Live,,0,0,0,{\k28}40 {\k52}series {\k76}GPUs {\k60}{\k36}RTX
+Dialogue: 0,0:00:13.92,0:00:15.20,Live,,0,0,0,{\k52}50 {\k42}cards {\k16}are {\k18}not
+Dialogue: 0,0:00:15.20,0:00:17.20,Live,,0,0,0,{\k48}supported {\k52}{\k20}For {\k30}Windows {\k42}{\k8}an
+Dialogue: 0,0:00:17.20,0:00:19.06,Live,,0,0,0,{\k42}unofficial {\k34}port {\k38}exists {\k58}{\k14}but
+Dialogue: 0,0:00:19.06,0:00:20.68,Live,,0,0,0,{\k16}the {\k50}authors {\k34}advise {\k62}extreme
+Dialogue: 0,0:00:20.68,0:00:21.96,Live,,0,0,0,{\k44}caution {\k30}with {\k22}third {\k32}party
+Dialogue: 0,0:00:21.96,0:00:23.80,Live,,0,0,0,{\k70}installers {\k32}{\k26}Checked {\k18}by {\k38}Toul
+Dialogue: 0,0:00:23.80,0:00:25.26,Live,,0,0,0,{\k40}Dojo {\k28}on {\k30}November {\k38}30
+Dialogue: 0,0:00:25.84,0:00:27.06,Live,,0,0,0,{\k12}the {\k32}download {\k50}finished {\k28}in
+Dialogue: 0,0:00:27.06,0:00:29.00,Live,,0,0,0,{\k40}0 {\k62}4 {\k50}seconds {\k42}at
+Dialogue: 0,0:00:29.00,0:00:31.86,Live,,0,0,0,{\k38}0 {\k62}4 {\k66}megabytes {\k60}{\k60}Zajara
+Dialogue: 0,0:00:31.86,0:00:33.78,Live,,0,0,0,{\k48}slash {\k40}GPU {\k42}unlock {\k40}{\k22}with
+Dialogue: 0,0:00:33.78,0:00:36.54,Live,,0,0,0,{\k42}21 {\k164}587 {\k44}stars {\k26}on
+Dialogue: 0,0:00:36.54,0:00:38.22,Live,,0,0,0,{\k26}GitHub {\k66}{\k20}aims {\k18}to {\k38}unlock
+Dialogue: 0,0:00:38.22,0:00:40.10,Live,,0,0,0,{\k82}GeForce {\k30}tensor {\k24}core {\k52}performance
+Dialogue: 0,0:00:40.10,0:00:42.02,Live,,0,0,0,{\k32}for {\k30}AI {\k60}workloads {\k52}{\k18}The
+Dialogue: 0,0:00:42.02,0:00:42.96,Live,,0,0,0,{\k42}authors {\k24}claim {\k16}it {\k12}can
+Dialogue: 0,0:00:42.96,0:00:43.90,Live,,0,0,0,{\k28}deliver {\k26}up {\k12}to {\k28}double
+Dialogue: 0,0:00:43.90,0:00:48.60,Live,,0,0,0,{\k92}FP16 {\k138}bf16 {\k186}TF32 {\k54}tensor
+Dialogue: 0,0:00:48.60,0:00:50.60,Live,,0,0,0,{\k38}throughput {\k52}{\k52}Toul {\k40}Dojo {\k18}did
+Dialogue: 0,0:00:50.60,0:00:52.28,Live,,0,0,0,{\k16}not {\k48}test {\k22}{\k34}install {\k40}{\k8}or
+Dialogue: 0,0:00:52.28,0:00:53.50,Live,,0,0,0,{\k24}run {\k24}this {\k24}tool {\k36}{\k14}From
+Dialogue: 0,0:00:53.50,0:00:55.68,Live,,0,0,0,{\k12}the {\k72}documentation {\k62}{\k24}RTX {\k48}30
+Dialogue: 0,0:00:55.68,0:00:57.66,Live,,0,0,0,{\k54}series {\k32}Ampere {\k48}cards {\k64}including
+Dialogue: 0,0:00:57.66,0:00:59.32,Live,,0,0,0,{\k52}laptops {\k44}{\k18}are {\k30}listed {\k22}as
+Dialogue: 0,0:00:59.32,0:00:59.78,Live,,0,0,0,{\k36}stable
+Dialogue: 0,0:01:00.44,0:01:02.12,Live,,0,0,0,{\k32}RTX {\k44}40 {\k54}series {\k38}Ada
+Dialogue: 0,0:01:02.12,0:01:03.54,Live,,0,0,0,{\k40}Lovelace {\k20}and {\k30}RTX {\k52}20
+Dialogue: 0,0:01:03.54,0:01:05.96,Live,,0,0,0,{\k52}series {\k30}Turing {\k90}GPUs {\k30}{\k40}including
+Dialogue: 0,0:01:05.96,0:01:08.02,Live,,0,0,0,{\k36}Titan {\k50}RTX {\k64}{\k10}are {\k46}supported
+Dialogue: 0,0:01:08.02,0:01:10.08,Live,,0,0,0,{\k100}experimentally {\k48}{\k32}Refer {\k16}to {\k10}the
+Dialogue: 0,0:01:10.08,0:01:12.18,Live,,0,0,0,{\k56}documentation {\k44}for {\k34}exact {\k76}PCI
+Dialogue: 0,0:01:12.18,0:01:13.82,Live,,0,0,0,{\k40}device {\k56}IDs {\k40}{\k12}A {\k16}key
+Dialogue: 0,0:01:13.82,0:01:15.40,Live,,0,0,0,{\k36}limitation {\k46}for {\k30}laptop {\k46}users
+Dialogue: 0,0:01:15.40,0:01:16.64,Live,,0,0,0,{\k58}is {\k18}that {\k18}the {\k30}unlock
+Dialogue: 0,0:01:16.64,0:01:18.04,Live,,0,0,0,{\k42}only {\k56}persists {\k28}if {\k14}the
+Dialogue: 0,0:01:18.04,0:01:19.74,Live,,0,0,0,{\k42}dedicated {\k46}GPU {\k56}is {\k26}never
+Dialogue: 0,0:01:19.74,0:01:21.60,Live,,0,0,0,{\k36}fully {\k32}powered {\k38}off {\k58}{\k22}Many
+Dialogue: 0,0:01:21.60,0:01:23.14,Live,,0,0,0,{\k46}laptops {\k44}power {\k26}down {\k38}idle
+Dialogue: 0,0:01:23.14,0:01:25.42,Live,,0,0,0,{\k86}GPUs {\k18}{\k46}silently {\k64}resetting {\k14}the
+Dialogue: 0,0:01:25.42,0:01:27.94,Live,,0,0,0,{\k36}unlock {\k64}{\k66}Workarounds {\k20}are {\k56}suggested
+Dialogue: 0,0:01:28.18,0:01:29.42,Live,,0,0,0,{\k18}but {\k32}results {\k34}may {\k30}vary
+Dialogue: 0,0:01:29.72,0:01:31.02,Live,,0,0,0,{\k10}The {\k48}authors {\k22}claim {\k50}GPU
+Dialogue: 0,0:01:31.02,0:01:32.62,Live,,0,0,0,{\k42}unlock {\k68}removes {\k30}the {\k20}half
+Dialogue: 0,0:01:32.62,0:01:34.22,Live,,0,0,0,{\k24}speed {\k34}cap {\k30}on {\k72}GeForce
+Dialogue: 0,0:01:34.22,0:01:35.20,Live,,0,0,0,{\k32}tensor {\k30}cores {\k20}at {\k16}boot
+Dialogue: 0,0:01:35.20,0:01:36.74,Live,,0,0,0,{\k68}before {\k20}the {\k40}NVIDIA {\k26}driver
+Dialogue: 0,0:01:36.74,0:01:38.82,Live,,0,0,0,{\k42}loads {\k58}{\k36}This {\k46}avoids {\k26}patched
+Dialogue: 0,0:01:38.82,0:01:40.92,Live,,0,0,0,{\k60}drivers {\k40}or {\k66}VBIOS {\k34}flashes
+Dialogue: 0,0:01:41.38,0:01:42.30,Live,,0,0,0,{\k26}They {\k30}report {\k20}up {\k16}to
+Dialogue: 0,0:01:42.30,0:01:44.76,Live,,0,0,0,{\k52}55% {\k46}{\k46}faster {\k66}LLM {\k36}prefill
+Dialogue: 0,0:01:44.76,0:01:46.94,Live,,0,0,0,{\k58}and {\k42}50% {\k40}{\k48}faster {\k30}fine
+Dialogue: 0,0:01:46.94,0:01:49.16,Live,,0,0,0,{\k32}tuning {\k66}{\k22}To {\k46}install {\k46}{\k10}the
+Dialogue: 0,0:01:49.16,0:01:51.44,Live,,0,0,0,{\k48}documentation {\k74}outlines {\k54}three {\k52}initial
+Dialogue: 0,0:01:51.44,0:01:53.10,Live,,0,0,0,{\k40}steps {\k58}First {\k30}{\k20}clone {\k18}the
+Dialogue: 0,0:01:53.10,0:01:55.74,Live,,0,0,0,{\k56}repository {\k44}using {\k64}GitClone {\k90}HTTPS
+Dialogue: 0,0:01:56.24,0:01:57.04,Live,,0,0,0,{\k14}Slash {\k56}LashGitHub
+Dialogue: 0,0:01:58.96,0:02:01.34,Live,,0,0,0,{\k72}CommSlashSadjaraSlashGPUUnlock {\k26}{\k54}Then {\k66}change {\k20}into
+Dialogue: 0,0:02:01.34,0:02:02.32,Live,,0,0,0,{\k12}the {\k12}new {\k42}directory {\k32}with
+Dialogue: 0,0:02:02.32,0:02:05.58,Live,,0,0,0,{\k126}CDGPUUnlock {\k56}{\k48}Finally {\k36}{\k28}compile {\k32}and
+Dialogue: 0,0:02:05.58,0:02:07.00,Live,,0,0,0,{\k42}install {\k34}with {\k14}make {\k42}install
+Dialogue: 0,0:02:07.64,0:02:08.90,Live,,0,0,0,{\k32}Next {\k40}{\k8}you {\k18}must {\k28}append
+Dialogue: 0,0:02:08.90,0:02:11.62,Live,,0,0,0,{\k114}GPUUnlock {\k52}{\k24}targets {\k46}equals {\k36}all
+Dialogue: 0,0:02:11.62,0:02:12.52,Live,,0,0,0,{\k18}to {\k10}your {\k28}kernel {\k34}command
+Dialogue: 0,0:02:12.52,0:02:14.46,Live,,0,0,0,{\k34}line {\k50}{\k24}This {\k40}process {\k46}varies
+Dialogue: 0,0:02:14.46,0:02:16.30,Live,,0,0,0,{\k30}by {\k26}Linux {\k64}distribution {\k56}{\k8}For
+Dialogue: 0,0:02:16.30,0:02:18.76,Live,,0,0,0,{\k38}example {\k48}{\k30}Debian {\k44}{\k34}Ubuntu {\k42}{\k10}or
+Dialogue: 0,0:02:18.76,0:02:20.00,Live,,0,0,0,{\k70}Mintusers {\k28}add {\k14}it {\k12}to
+Dialogue: 0,0:02:20.00,0:02:21.92,Live,,0,0,0,{\k44}Grub's {\k76}CMDLine {\k32}Linux {\k40}default
+Dialogue: 0,0:02:21.92,0:02:23.18,Live,,0,0,0,{\k30}in {\k38}Slash {\k14}et {\k34}cetra
+Dialogue: 0,0:02:24.10,0:02:26.86,Live,,0,0,0,{\k68}SlashDefaultSlashGrub {\k46}{\k18}then {\k20}run {\k114}SudoUpdateGrub
+Dialogue: 0,0:02:27.20,0:02:28.98,Live,,0,0,0,{\k54}Even {\k22}on {\k40}supported {\k52}hardware
+Dialogue: 0,0:02:29.34,0:02:30.60,Live,,0,0,0,{\k8}the {\k32}tool's {\k18}{\k36}performance {\k26}{\k6}and
+Dialogue: 0,0:02:30.60,0:02:31.84,Live,,0,0,0,{\k44}stability {\k38}can {\k32}vary
+Dialogue: 0,0:02:32.48,0:02:33.74,Live,,0,0,0,{\k30}User {\k36}reports {\k32}show {\k28}some
+Dialogue: 0,0:02:33.74,0:02:36.08,Live,,0,0,0,{\k34}RTX {\k106}2070 {\k42}SUPER {\k52}and
+Dialogue: 0,0:02:36.08,0:02:38.14,Live,,0,0,0,{\k38}RTX {\k108}2080 {\k26}Ti {\k34}cards
+Dialogue: 0,0:02:38.14,0:02:39.96,Live,,0,0,0,{\k44}failing {\k28}to {\k24}unlock {\k56}{\k30}Certain
+Dialogue: 0,0:02:39.96,0:02:42.38,Live,,0,0,0,{\k58}RTX {\k102}3080 {\k38}Ti {\k44}OEM
+Dialogue: 0,0:02:42.38,0:02:44.18,Live,,0,0,0,{\k52}cards {\k30}may {\k32}unlock {\k48}{\k18}but
+Dialogue: 0,0:02:44.18,0:02:45.42,Live,,0,0,0,{\k24}still {\k46}operate {\k24}at {\k30}half
+Dialogue: 0,0:02:45.42,0:02:46.66,Live,,0,0,0,{\k48}BF {\k34}16 {\k32}rates
+Dialogue: 0,0:02:47.28,0:02:49.32,Live,,0,0,0,{\k56}Laptop {\k38}power {\k50}management {\k60}also
+Dialogue: 0,0:02:49.32,0:02:51.88,Live,,0,0,0,{\k66}introduces {\k56}unlock {\k64}challenges {\k40}{\k30}As
+Dialogue: 0,0:02:51.88,0:02:54.66,Live,,0,0,0,{\k12}of {\k28}November {\k52}18 {\k58}{\k118}2026
+Dialogue: 0,0:02:55.98,0:02:58.22,Live,,0,0,0,{\k84}Zagitta/gpu-unlock {\k44}has {\k32}gathered {\k64}21
+Dialogue: 0,0:02:58.22,0:03:01.06,Live,,0,0,0,{\k190}587 {\k44}stars {\k28}on {\k22}GitHub
+Dialogue: 0,0:03:01.06,0:03:03.44,Live,,0,0,0,{\k74}and {\k16}has {\k106}158 {\k42}open
+Dialogue: 0,0:03:03.44,0:03:05.78,Live,,0,0,0,{\k38}issues {\k52}{\k62}These {\k36}issues {\k46}reflect
+Dialogue: 0,0:03:05.78,0:03:08.14,Live,,0,0,0,{\k50}ongoing {\k42}user {\k58}questions {\k44}{\k42}compatibility
+Dialogue: 0,0:03:08.14,0:03:09.96,Live,,0,0,0,{\k54}reports {\k42}{\k20}and {\k30}requests {\k36}for
+Dialogue: 0,0:03:09.96,0:03:11.40,Live,,0,0,0,{\k16}new {\k38}features {\k48}{\k10}The {\k32}active
+Dialogue: 0,0:03:11.40,0:03:12.92,Live,,0,0,0,{\k26}issue {\k34}tracker {\k40}provides {\k52}crucial
+Dialogue: 0,0:03:12.92,0:03:14.70,Live,,0,0,0,{\k42}insights {\k30}into {\k36}potential {\k70}challenges
+Dialogue: 0,0:03:14.70,0:03:16.42,Live,,0,0,0,{\k62}and {\k40}community {\k44}support {\k26}for
+Dialogue: 0,0:03:16.42,0:03:16.88,Live,,0,0,0,{\k12}the {\k24}tool
+Dialogue: 0,0:03:17.56,0:03:20.86,Live,,0,0,0,{\k16}In {\k42}summary {\k56}{\k154}Zagitta/gpu-unlock {\k62}specifically
+Dialogue: 0,0:03:20.86,0:03:22.56,Live,,0,0,0,{\k62}targets {\k20}Linux {\k56}systems {\k32}with
+Dialogue: 0,0:03:22.56,0:03:24.94,Live,,0,0,0,{\k40}NVIDIA {\k40}RTX {\k62}20 {\k54}{\k32}30
+Dialogue: 0,0:03:25.20,0:03:26.86,Live,,0,0,0,{\k12}and {\k28}40 {\k46}series {\k70}GPUs
+Dialogue: 0,0:03:27.16,0:03:28.42,Live,,0,0,0,{\k10}but {\k16}not {\k42}RTX {\k58}50
+Dialogue: 0,0:03:28.42,0:03:30.62,Live,,0,0,0,{\k50}or {\k42}officially {\k38}Windows {\k68}{\k22}Do
+Dialogue: 0,0:03:30.62,0:03:31.28,Live,,0,0,0,{\k8}you {\k18}use {\k12}an {\k28}RTX
+Dialogue: 0,0:03:31.28,0:03:33.18,Live,,0,0,0,{\k52}20 {\k52}series {\k34}GPU {\k52}for
+Dialogue: 0,0:03:33.18,0:03:34.56,Live,,0,0,0,{\k22}AI {\k58}workloads {\k24}on {\k24}Linux
+Dialogue: 0,0:03:35.00,0:03:36.50,Live,,0,0,0,{\k36}Subscribe {\k36}to {\k26}Tool {\k52}Dojo
+Dialogue: 0,0:03:36.50,0:03:37.76,Live,,0,0,0,{\k34}for {\k22}more {\k26}deep {\k44}dives
+Dialogue: 0,0:03:37.76,0:03:39.50,Live,,0,0,0,{\k26}into {\k22}tech {\k38}tools {\k68}{\k20}The
+Dialogue: 0,0:03:39.50,0:03:41.72,Live,,0,0,0,{\k28}core {\k52}mechanism {\k60}involves {\k82}injecting
+Dialogue: 0,0:03:41.72,0:03:43.02,Live,,0,0,0,{\k12}a {\k30}small {\k38}kernel {\k50}module
+Dialogue: 0,0:03:43.02,0:03:44.80,Live,,0,0,0,{\k54}that {\k68}intercepts {\k14}the {\k42}NVIDIA
+Dialogue: 0,0:03:44.80,0:03:47.24,Live,,0,0,0,{\k66}driver's {\k76}initialization {\k22}{\k32}This {\k48}module
+Dialogue: 0,0:03:47.24,0:03:48.26,Live,,0,0,0,{\k30}then {\k30}applies {\k22}a {\k20}patch
+Dialogue: 0,0:03:48.26,0:03:49.60,Live,,0,0,0,{\k24}to {\k10}the {\k68}GPU's {\k32}firmware
+Dialogue: 0,0:03:49.60,0:03:52.48,Live,,0,0,0,{\k64}or {\k50}control {\k52}registers {\k62}{\k60}effectively
+Dialogue: 0,0:03:52.48,0:03:54.32,Live,,0,0,0,{\k62}bypassing {\k10}the {\k42}artificial {\k70}performance
+Dialogue: 0,0:03:54.32,0:03:56.72,Live,,0,0,0,{\k78}limitations {\k88}imposed {\k24}by {\k50}NVIDIA
+Dialogue: 0,0:03:56.72,0:03:58.58,Live,,0,0,0,{\k38}on {\k50}consumer {\k34}grade {\k64}GeForce
+Dialogue: 0,0:03:58.58,0:04:00.26,Live,,0,0,0,{\k34}cards {\k56}for {\k46}certain {\k32}AI
+Dialogue: 0,0:04:00.26,0:04:02.40,Live,,0,0,0,{\k60}precision {\k46}formats {\k60}like {\k48}BF
+Dialogue: 0,0:04:02.40,0:04:03.92,Live,,0,0,0,{\k40}16 {\k40}{\k20}This {\k16}is {\k36}crucial
+Dialogue: 0,0:04:03.92,0:04:05.78,Live,,0,0,0,{\k42}because {\k30}{\k46}without {\k24}the {\k34}unlock
+Dialogue: 0,0:04:06.26,0:04:07.66,Live,,0,0,0,{\k18}these {\k32}tensor {\k30}cores {\k60}operate
+Dialogue: 0,0:04:07.66,0:04:08.84,Live,,0,0,0,{\k20}at {\k26}half {\k20}their {\k52}theoretical
+Dialogue: 0,0:04:08.84,0:04:10.38,Live,,0,0,0,{\k46}speed {\k36}for {\k20}these {\k52}specific
+Dialogue: 0,0:04:10.38,0:04:12.90,Live,,0,0,0,{\k30}data {\k48}types {\k86}significantly {\k88}impacting
+Dialogue: 0,0:04:12.90,0:04:14.36,Live,,0,0,0,{\k44}training {\k32}and {\k28}inference {\k42}times
+Dialogue: 0,0:04:14.36,0:04:16.12,Live,,0,0,0,{\k52}for {\k36}large {\k42}language {\k46}models
+Dialogue: 0,0:04:16.12,0:04:18.00,Live,,0,0,0,{\k50}and {\k42}complex {\k36}image {\k60}generation
+Dialogue: 0,0:04:18.00,0:04:19.84,Live,,0,0,0,{\k48}tasks {\k44}{\k8}The {\k58}implications {\k26}of
+Dialogue: 0,0:04:19.84,0:04:21.24,Live,,0,0,0,{\k14}this {\k30}unlock {\k38}are {\k58}substantial
+Dialogue: 0,0:04:21.24,0:04:22.74,Live,,0,0,0,{\k24}for {\k44}researchers {\k36}and {\k46}developers
+Dialogue: 0,0:04:22.74,0:04:24.32,Live,,0,0,0,{\k64}working {\k28}with {\k30}AI {\k36}on
+Dialogue: 0,0:04:24.32,0:04:24.80,Live,,0,0,0,{\k8}a {\k30}budget
+Dialogue: 0,0:04:25.42,0:04:26.98,Live,,0,0,0,{\k14}For {\k36}instance {\k56}{\k10}an {\k40}RTX
+Dialogue: 0,0:04:26.98,0:04:29.46,Live,,0,0,0,{\k118}3090 {\k30}{\k26}a {\k36}popular {\k38}choice
+Dialogue: 0,0:04:29.46,0:04:30.52,Live,,0,0,0,{\k22}for {\k16}its {\k38}large {\k30}VRAM
+Dialogue: 0,0:04:30.52,0:04:32.04,Live,,0,0,0,{\k62}could {\k22}see {\k22}its {\k46}BF
+Dialogue: 0,0:04:32.04,0:04:33.78,Live,,0,0,0,{\k44}16 {\k48}tensor {\k40}throughput {\k32}double
+Dialogue: 0,0:04:34.30,0:04:36.04,Live,,0,0,0,{\k36}This {\k50}translates {\k64}directly {\k24}into
+Dialogue: 0,0:04:36.04,0:04:37.62,Live,,0,0,0,{\k34}faster {\k34}model {\k32}training {\k58}cycles
+Dialogue: 0,0:04:37.62,0:04:39.58,Live,,0,0,0,{\k68}allowing {\k32}for {\k22}more {\k74}experimentation
+Dialogue: 0,0:04:39.58,0:04:41.34,Live,,0,0,0,{\k70}and {\k28}quicker {\k48}iteration {\k30}on
+Dialogue: 0,0:04:41.34,0:04:43.60,Live,,0,0,0,{\k28}AI {\k72}projects {\k32}{\k46}Imagine {\k48}reducing
+Dialogue: 0,0:04:43.60,0:04:44.46,Live,,0,0,0,{\k26}the {\k20}time {\k18}it {\k22}takes
+Dialogue: 0,0:04:44.46,0:04:45.40,Live,,0,0,0,{\k22}to {\k26}fine {\k28}tune {\k18}a
+Dialogue: 0,0:04:45.40,0:04:46.76,Live,,0,0,0,{\k42}large {\k32}language {\k38}model {\k24}from
+Dialogue: 0,0:04:46.76,0:04:48.52,Live,,0,0,0,{\k24}days {\k24}to {\k38}hours {\k56}{\k34}that's
+Dialogue: 0,0:04:48.52,0:04:49.18,Live,,0,0,0,{\k10}the {\k12}kind {\k16}of {\k28}impact
+Dialogue: 0,0:04:49.18,0:04:50.28,Live,,0,0,0,{\k34}this {\k24}tool {\k34}aims {\k18}to
+Dialogue: 0,0:04:50.28,0:04:50.70,Live,,0,0,0,{\k32}deliver
+Dialogue: 0,0:04:51.38,0:04:52.94,Live,,0,0,0,{\k14}The {\k50}experimental {\k62}support {\k30}for
+Dialogue: 0,0:04:52.94,0:04:54.72,Live,,0,0,0,{\k36}RTX {\k52}20 {\k54}series {\k36}Turing
+Dialogue: 0,0:04:54.72,0:04:56.58,Live,,0,0,0,{\k78}GPUs {\k26}{\k36}including {\k18}the {\k28}Titan
+Dialogue: 0,0:04:56.58,0:04:59.04,Live,,0,0,0,{\k44}RTX {\k58}{\k18}is {\k56}particularly {\k60}interesting
+Dialogue: 0,0:04:59.62,0:05:01.18,Live,,0,0,0,{\k24}These {\k36}cards {\k28}{\k20}while {\k38}older
+Dialogue: 0,0:05:01.42,0:05:02.98,Live,,0,0,0,{\k28}still {\k32}possess {\k58}capable {\k38}tensor
+Dialogue: 0,0:05:02.98,0:05:04.98,Live,,0,0,0,{\k34}cores {\k48}{\k10}The {\k50}experimental {\k58}nature
+Dialogue: 0,0:05:04.98,0:05:06.86,Live,,0,0,0,{\k56}means {\k50}users {\k32}might {\k50}encounter
+Dialogue: 0,0:05:06.86,0:05:08.44,Live,,0,0,0,{\k30}more {\k44}bugs {\k52}or {\k32}require
+Dialogue: 0,0:05:08.44,0:05:10.44,Live,,0,0,0,{\k56}specific {\k36}kernel {\k42}versions {\k66}or
+Dialogue: 0,0:05:10.44,0:05:13.16,Live,,0,0,0,{\k40}driver {\k74}configurations {\k70}{\k34}The {\k54}documentation
+Dialogue: 0,0:05:13.16,0:05:14.82,Live,,0,0,0,{\k66}stresses {\k30}the {\k42}importance {\k28}of
+Dialogue: 0,0:05:14.82,0:05:17.02,Live,,0,0,0,{\k34}checking {\k72}PCI {\k38}device {\k66}IDs
+Dialogue: 0,0:05:17.44,0:05:19.06,Live,,0,0,0,{\k26}as {\k56}NVIDIA's {\k40}internal {\k40}naming
+Dialogue: 0,0:05:19.06,0:05:20.86,Live,,0,0,0,{\k32}and {\k34}hardware {\k58}revisions {\k56}can
+Dialogue: 0,0:05:20.86,0:05:22.20,Live,,0,0,0,{\k50}sometimes {\k32}lead {\k20}to {\k32}unexpected
+Dialogue: 0,0:05:22.20,0:05:24.20,Live,,0,0,0,{\k92}behavior {\k62}even {\k28}within {\k18}the
+Dialogue: 0,0:05:24.20,0:05:26.04,Live,,0,0,0,{\k30}same {\k42}GPU {\k58}series {\k44}{\k10}The
+Dialogue: 0,0:05:26.04,0:05:27.88,Live,,0,0,0,{\k36}challenge {\k34}with {\k34}laptop {\k80}GPUs
+Dialogue: 0,0:05:27.88,0:05:28.94,Live,,0,0,0,{\k30}is {\k12}a {\k32}common {\k32}theme
+Dialogue: 0,0:05:28.94,0:05:30.64,Live,,0,0,0,{\k36}in {\k38}GPU {\k86}optimization
+Dialogue: 0,0:05:31.62,0:05:33.36,Live,,0,0,0,{\k44}Laptops {\k44}employ {\k54}aggressive {\k32}power
+Dialogue: 0,0:05:33.36,0:05:35.14,Live,,0,0,0,{\k52}management {\k46}to {\k38}conserve {\k42}battery
+Dialogue: 0,0:05:35.14,0:05:36.72,Live,,0,0,0,{\k50}life {\k32}and {\k32}manage {\k34}heat
+Dialogue: 0,0:05:37.04,0:05:38.38,Live,,0,0,0,{\k36}This {\k40}often {\k28}means {\k30}the
+Dialogue: 0,0:05:38.38,0:05:40.24,Live,,0,0,0,{\k48}dedicated {\k42}GPU {\k60}is {\k36}powered
+Dialogue: 0,0:05:40.24,0:05:41.54,Live,,0,0,0,{\k26}down {\k54}completely {\k34}when {\k16}not
+Dialogue: 0,0:05:41.54,0:05:42.94,Live,,0,0,0,{\k14}in {\k26}use {\k60}or {\k40}even
+Dialogue: 0,0:05:42.94,0:05:44.64,Live,,0,0,0,{\k18}when {\k38}switching {\k36}between {\k68}applications
+Dialogue: 0,0:05:45.00,0:05:46.18,Live,,0,0,0,{\k16}When {\k10}the {\k30}GPU {\k62}powers
+Dialogue: 0,0:05:46.18,0:05:47.88,Live,,0,0,0,{\k38}down {\k48}{\k6}the {\k36}GPU {\k42}unlock
+Dialogue: 0,0:05:47.88,0:05:49.52,Live,,0,0,0,{\k52}patch {\k14}is {\k26}lost {\k72}and
+Dialogue: 0,0:05:49.52,0:05:50.34,Live,,0,0,0,{\k12}the {\k30}user {\k24}has {\k16}to
+Dialogue: 0,0:05:50.34,0:05:52.26,Live,,0,0,0,{\k50}reapply {\k26}it {\k56}{\k20}The {\k40}suggested
+Dialogue: 0,0:05:52.26,0:05:54.30,Live,,0,0,0,{\k74}workarounds {\k24}{\k20}like {\k52}disabling {\k34}certain
+Dialogue: 0,0:05:54.30,0:05:55.72,Live,,0,0,0,{\k32}power {\k38}saving {\k40}features {\k32}in
+Dialogue: 0,0:05:55.72,0:05:57.22,Live,,0,0,0,{\k12}the {\k48}BIOS {\k54}or {\k36}using
+Dialogue: 0,0:05:57.22,0:05:58.50,Live,,0,0,0,{\k42}specific {\k52}tools {\k20}to {\k14}keep
+Dialogue: 0,0:05:58.50,0:06:00.24,Live,,0,0,0,{\k16}the {\k32}GPU {\k64}active {\k46}{\k16}can
+Dialogue: 0,0:06:00.24,0:06:01.50,Live,,0,0,0,{\k10}be {\k46}complex {\k56}and {\k14}may
+Dialogue: 0,0:06:01.50,0:06:03.52,Live,,0,0,0,{\k44}impact {\k64}overall {\k40}laptop {\k54}battery
+Dialogue: 0,0:06:03.52,0:06:04.60,Live,,0,0,0,{\k40}life {\k16}and {\k42}thermals

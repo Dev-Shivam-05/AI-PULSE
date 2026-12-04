@@ -6307,5 +6307,244 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-11-30T07:15:05.512404",
+    "title": "gpu-unlock: RTX 20, 30, 40 on Linux?",
+    "description": "Per its README, Zagitta/gpu-unlock supports NVIDIA GeForce RTX 20, 30, and 40 series GPUs on Linux, but not RTX 50 series or Windows directl — From the docs — not tested by ToolDojo\n\nStruggling with AI performance on your NVIDIA GeForce GPU? Our previous video left a key question open about Zagitta/gpu-unlock. This \"Before You Install\" video answers which GPUs and operating systems Zagitta/gpu-unlock supports, including details on Windows and the new RTX 50 cards.\n\n🔧 Try it yourself:\ngit clone https://github.com/Zagitta/gpu-unlock\nhttps://github.com/Zagitta/gpu-unlock\n📄 Free 1-page cheat sheet: https://dev-shivam-05.github.io/AI-PULSE/tools/2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.html\n\n📘 From the docs — not tested by ToolDojo. Features and figures in this video are the project's own claims.\n\nZagitta/gpu-unlock, a tool with 21,587 stars on GitHub, claims to unlock the full potential of GeForce tensor cores on Linux. It targets NVIDIA RTX 20, 30, and 40 series GPUs, with the authors reporting significant speedups for AI workloads like LLM prefill and image generation. This video covers official support, experimental status for newer cards, and important limitations for laptop users. We also address the status of Windows compatibility and the upcoming RTX 50 series, as noted in the project's documentation. ToolDojo has not tested this tool; all information is directly from the official Zagitta/gpu-unlock README and issue tracker.\n\nSubscribe to ToolDojo for more deep dives into tech tools.\n\nSource: https://github.com/Zagitta/gpu-unlock\n\n#AI #ArtificialIntelligence #TechNews\n\nChapters:\n0:00 Gpu Unlock Support\n0:50 Stable Gpus\n1:43 Installation Steps\n2:45 Project Popularity\n4:15 Research Implications\n\n▶ Watch next: https://youtube.com/watch?v=1Nj7vJF_GvY",
+    "tags": [
+      "gpu-unlock",
+      "Zagitta",
+      "NVIDIA RTX",
+      "GPU performance",
+      "Linux AI",
+      "Tensor Cores",
+      "Deep Learning",
+      "Machine Learning",
+      "AI",
+      "GeForce",
+      "GPU Unlock",
+      "RTX 50",
+      "artificial intelligence",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/gpu-unlock_RTX_20_30_40_on_Linux_20261130_071124.mp4",
+    "shorts": [
+      "output/shorts/short_nv_20261130_071403.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261130_071231.jpg",
+    "youtube_url": "https://youtube.com/watch?v=HqDUpWRuh0A",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=NUHu6zQv3xQ"
+    ],
+    "shorts_meta": [
+      {
+        "title": "gpu-unlock: Linux RTX 20/30/40 GPU Support #Shorts",
+        "description": "This clip explores configuration and optimization strategies for NVIDIA RTX 20, 30, and 40 series GPUs when used within a Linux operating system environment. It covers approaches to enhance GPU functionality and performance.",
+        "instagram_caption": "🐧 Delve into optimizing your NVIDIA RTX 20, 30, or 40 series GPU when running on Linux. Discover potential methods to improve performance and utilize your hardware more effectively. Follow @tooldojo!\n#NVIDIARTX #RTX20Series #RTX30Series #RTX40Series #LinuxGaming #LinuxTech #GPUPC #LinuxSetup #TechTips #OpenSource #GraphicsCard #PCBuild #LinuxCommunity #HardwareTips #TechDojo #LinuxUsers #NVIDIAGPU #PCGaming #LinuxHardware #SystemOptimization #GPUPerformance #Linux"
+      }
+    ],
+    "format": "tool",
+    "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-01T03:04:49.187701",
+    "title": "Silicon Brains: How AI Chips Work",
+    "description": "Discover the hidden power within specialized AI chips and how they are driving the AI revolution. We dive deep into the silicon brains that make artificial intelligence possible, explaining the fundamental differences between GPUs, TPUs, and NPUs. Understand why these dedicated processors are not just an upgrade, but a necessity for advanced AI applications, from self-driving cars to complex scientific research. By the end of this video, you'll grasp how these chips achieve incredible speeds and efficiency, enabling the AI breakthroughs you see emerging every day. Learn what makes them so different and why the right chip matters for the future of computing.\n\n#AI #TechExplained #ArtificialIntelligence #MachineLearning #DeepLearning #GPU #TPU #NPU\n\nSubscribe to ToolDojo\n\nChapters:\n0:00 Silicon Brains\n1:12 GPU Limits\n2:00 TPU Data Handling\n3:04 NPU Strengths\n3:55 Chip Choice Matters\n\n▶ Watch next: https://youtube.com/watch?v=HqDUpWRuh0A",
+    "tags": [
+      "AI chips",
+      "GPU",
+      "TPU",
+      "NPU",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "How AI works",
+      "Tech explained",
+      "Computer hardware",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/Silicon_Brains_How_AI_Chips_Work_20261201_024644_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261201_025239.mp4",
+      "output/shorts/short_2_20261201_025356.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261201_025106.jpg",
+    "youtube_url": "https://youtube.com/watch?v=XqeHmSsY8no",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=JU3uRmBcSJg",
+      "https://youtube.com/watch?v=Si1Lh7SNtWo"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI Chip Manufacturing Process #Shorts",
+        "description": "Shows the process of fabricating AI chips, detailing key steps in semiconductor manufacturing.",
+        "instagram_caption": "🔬 Ever wondered how the brains of AI are made? This short takes you through the intricate process of AI chip fabrication. Follow @tooldojo!\n#AI #Chips #Semiconductor #Manufacturing #Tech #Innovation #Engineering #Electronics #HowItsMade #Silicon #ArtificialIntelligence #FutureTech #Gadgets #Hardware #Process #Technology #Science #DIYTech #DeepTech #MachineLearning"
+      },
+      {
+        "title": "Inside an AI Accelerator Chip #Shorts",
+        "description": "Visualizes the internal architecture and components of an AI accelerator chip.",
+        "instagram_caption": "🧠 Peek inside the powerful processors driving AI! This short reveals the inner workings of an AI accelerator chip. Follow @tooldojo!\n#AIChip #Accelerator #Architecture #ComputerScience #HardwareDesign #Datacenter #HighPerformanceComputing #NeuralNetworks #DeepLearning #TechExplained #SiliconValley #Innovation #TechnologyExplained #ElectronicsDesign #ChipDesign #AIHardware #FutureOfAI #MachineLearningHardware #ComputationalPower #TechDigest"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-02T11:24:53.050319",
+    "title": "Neural Networks Explained: How AI Actually Learns",
+    "description": "How do AI models actually learn? We demystify the complex inner workings of artificial intelligence, moving beyond the flashy outputs to reveal the foundational processes. Understand neural networks, the role of massive training data, and the 'why' behind AI's decision-making in a clear, visual explanation. Discover how AI models process information, identify patterns, and arrive at conclusions, much like the human brain. This video breaks down the core mechanics, equipping you with a solid understanding of AI's learning journey. \n\n#AI #NeuralNetworks #MachineLearning #ArtificialIntelligence #TechExplained #DataScience #DeepLearning #AIlearning\n\nChapters:\n0:00 AI Decision Explained\n0:58 Massive AI Training\n1:44 Petabytes Of Data\n2:32 Language Neuron Magic\n3:16 AI Pattern Synthesis\n\n▶ Watch next: https://youtube.com/watch?v=XqeHmSsY8no",
+    "tags": [
+      "AI learning",
+      "neural networks",
+      "machine learning",
+      "deep learning",
+      "artificial intelligence",
+      "how AI works",
+      "AI training data",
+      "AI decision making",
+      "tech explained",
+      "data science",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/Neural_Networks_Explained_How_AI_Actually_Learns_20261202_110719_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261202_111417.mp4",
+      "output/shorts/short_1_20261202_111250.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261202_111125.jpg",
+    "youtube_url": "https://youtube.com/watch?v=n17G6-Hs4ew",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=KMyeIdstxrE",
+      "https://youtube.com/watch?v=qvEUfyt3lp8"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Neural Network Structure Explained #Shorts",
+        "description": "Visualizing the layers and connections in a neural network model.",
+        "instagram_caption": "🧠 Ever wondered how AI learns? This short breaks down the fundamental structure of a neural network, showing the layers and connections that make it all possible. Follow @tooldojo!\n#AI #NeuralNetworks #MachineLearning #DeepLearning #ArtificialIntelligence #Tech #Education #HowItWorks #DataScience #AIexplained #ComputerScience #Learning #Innovation #Technology #AIlearning #FutureTech #Coding #Algorithms #ML #AIDemo"
+      },
+      {
+        "title": "AI Learning Process: Forward Pass #Shorts",
+        "description": "Demonstration of data flowing through a neural network during training.",
+        "instagram_caption": "🚀 See AI in action! This short visualizes the forward pass in a neural network, showing how data moves through the layers as the AI begins to learn. Follow @tooldojo!\n#AI #NeuralNetworks #MachineLearning #DeepLearning #ArtificialIntelligence #Tech #Education #HowItWorks #DataScience #AIexplained #ComputerScience #Learning #Innovation #Technology #AIlearning #FutureTech #Coding #Algorithms #ML #AIDemo"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-03T01:10:27.970833",
+    "title": "AI agents: what they actually do and how they work",
+    "description": "Discover what AI agents are and how these autonomous digital systems move beyond simple chat to execute complex multi-step workflows. While traditional AI tools wait for your next prompt, AI agents reason, plan, use external tools, and complete tasks from start to finish. This comprehensive breakdown cuts through the marketing hype to examine the core architecture, real-world capabilities, and practical implications for modern work. Learn how these systems operate under the hood and what their rise means for productivity and software development.\n\n#AI #AIAgents #ArtificialIntelligence #TechExplained #Automation #SoftwareEngineering #FutureOfWork\n\nSubscribe to ToolDojo\n\nChapters:\n0:00 The Rise Of AI Agents\n1:09 Power Of Tool Use\n2:01 Memory And Context\n3:06 Reliability And Error Handling\n3:52 Enterprise Operations In Action\n\n▶ Watch next: https://youtube.com/watch?v=n17G6-Hs4ew",
+    "tags": [
+      "AI agents",
+      "what are AI agents",
+      "artificial intelligence",
+      "autonomous agents",
+      "LLM agents",
+      "AI workflow",
+      "future of work",
+      "tech explained",
+      "automation",
+      "machine learning",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/AI_agents_what_they_actually_do_and_how_they_work_20261203_005221_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261203_005815.mp4",
+      "output/shorts/short_2_20261203_005927.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261203_005611.jpg",
+    "youtube_url": "https://youtube.com/watch?v=tXPQBPeqzFE",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=2QZforkuUkc",
+      "https://youtube.com/watch?v=vxTMlFbMsS0"
+    ],
+    "shorts_meta": [
+      {
+        "title": "How AI agents use tools to complete tasks #Shorts",
+        "description": "An explanation of how AI agents interact with external tools and APIs to execute multi-step workflows.",
+        "instagram_caption": "🤖 Ever wonder how AI systems actually perform tasks beyond just chatting? This clip breaks down the loop of planning, tool use, and execution that makes them agents. Follow @tooldojo!\n\n#AI #ArtificialIntelligence #TechExplained #AIAgents #MachineLearning #TechNews #ToolDojo #Automation #TechTrends #Software #Coding #Developer #TechCommunity #FutureOfWork #DigitalTransformation #Innovation #TechLife #DataScience #Python #TechEducation"
+      },
+      {
+        "title": "The core loop of an AI agent #Shorts",
+        "description": "A breakdown of the observe, plan, and act loop used by modern AI agents.",
+        "instagram_caption": "⚙️ This is the exact feedback loop artificial intelligence uses to reason and take action on its own. Watch how observation and planning drive the next step in the process. Follow @tooldojo!\n\n#AI #AIAgents #TechEducation #ArtificialIntelligence #Automation #MachineLearning #TechTrends #FutureTech #ToolDojo #SoftwareEngineering #TechKnowledge #DigitalTools #DeepLearning #CodingLife #TechSupport #InnovationDaily #TechGram #FutureOfTech #SystemDesign #TechExplored"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-04T03:39:26.131587",
+    "title": "AI Training Data: Sources and Biases",
+    "description": "Discover the sources of AI training data and how AI learns. This video explains the raw material powering AI models, from internet scraping to proprietary datasets and synthetic generation. We'll also cover the critical role of data labeling, the challenges of data quality, and the ethical implications of AI bias. Understand how the data shapes AI's capabilities and its impact on fairness and equity. \n#AI #MachineLearning #DataScience #ArtificialIntelligence #BigData #TechExplained #ToolDojo\n\nChapters:\n0:00 Data Sources For AI\n0:41 How Models Learn\n1:30 Human Data Labeling\n2:18 Data Curation Challenges\n3:13 AI Bias Origins\n\n▶ Watch next: https://youtube.com/watch?v=tXPQBPeqzFE",
+    "tags": [
+      "AI training data",
+      "how AI learns",
+      "machine learning data",
+      "data collection",
+      "AI bias",
+      "AI ethics",
+      "artificial intelligence explained",
+      "dataset sources",
+      "AI fundamentals",
+      "tech explainer",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/AI_Training_Data_Sources_and_Biases_20261204_032624_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261204_033142.mp4",
+      "output/shorts/short_1_20261204_033038.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261204_032920.jpg",
+    "youtube_url": "https://youtube.com/watch?v=fcNc3rY7vmI",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=hs6xqaHxeeU",
+      "https://youtube.com/watch?v=aG-zRw6SstE"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI Training Data: Real-World Examples #Shorts",
+        "description": "This clip shows examples of real-world data used for AI training, including images and text, and discusses potential biases.",
+        "instagram_caption": "👀 See how AI learns from the world around us. Understanding data sources is key to recognizing potential biases. Follow @tooldojo!\n#AITraining #MachineLearning #DataScience #AI #BigData #DataBias #AIethics #Tech #Innovation #FutureofAI #ArtificialIntelligence #Datadriven #ML #DeepLearning #AIcommunity #ResponsibleAI #TechTrends #Coding #Software #Algorithms"
+      },
+      {
+        "title": "Sources of Bias in AI Training Data #Shorts",
+        "description": "This clip explains how biases can enter AI training data from various sources and impact model fairness.",
+        "instagram_caption": "🤖 Ever wonder why AI can be biased? It often starts with the data it's trained on. Learn about common data bias sources. Follow @tooldojo!\n#AIbias #DataBias #MachineLearningBias #FairAI #EthicalAI #AIexplained #TechEducation #DataAnalysis #AIdevelopment #TechInsights #BiasinTech #AIforgood #ComputerScience #DataQuality #AIgovernance #MachineLearningEngineer #AIdeveloper #TechNews #Innovation #Data"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
