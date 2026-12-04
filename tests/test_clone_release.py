@@ -50,6 +50,7 @@ class _YouTube:
 
 @pytest.fixture(autouse=True)
 def _state(monkeypatch, tmp_path):
+    monkeypatch.setattr(clone_release, "READBACK_WAIT_S", 0)
     monkeypatch.setattr(fv, "STATE", tmp_path)
     monkeypatch.setitem(fv.CONFIG, "longform_slot_utc", "14:00")
     monkeypatch.delenv("LONGFORM_SLOT_UTC", raising=False)
@@ -124,13 +125,18 @@ def test_cl6_one_long_per_day_and_a_cancel_frees_it():
     assert rows[0]["action"] == "scheduled"
 
 
-def test_cl6_a_publish_time_that_was_not_kept_is_not_a_success():
+def test_cl6_a_publish_time_that_never_reads_back_is_unconfirmed_and_holds_the_day():
+    waits = []
     ok, why = clone_release.set_publish_at(_YouTube(keep_publish_at=False), LONG,
-                                           "2026-12-05T14:00:00Z")
-    assert ok is False and "not kept" in why
+                                           "2026-12-05T14:00:00Z", sleep=waits.append)
+    assert ok is None and "read-back" in why
+    assert len(waits) == clone_release.READBACK_TRIES
     ok, why = clone_release.set_publish_at(_YouTube(privacy="public"), LONG,
-                                           "2026-12-05T14:00:00Z")
+                                           "2026-12-05T14:00:00Z", sleep=waits.append)
     assert ok is False and "already public" in why
+    clone_release.write_log({"video_id": LONG, "kind": "long", "action": "unconfirmed",
+                             "publish_at": "2026-12-05T14:00:00Z"})
+    assert clone_release.scheduled_long(clone_release.read_log(), "2026-12-05") == LONG
 
 
 @pytest.mark.parametrize("vid", sorted(clone_release.NEVER))

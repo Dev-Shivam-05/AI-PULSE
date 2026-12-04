@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import time
 from pathlib import Path
 
 from factverse import clone_gate
@@ -20,6 +21,10 @@ from factverse import scheduling
 
 # Director 2026-12-05: the first cl-space dry uploads are never published
 NEVER = frozenset({"R_t92-TSs-g", "s5QwjbATUKY"})
+# videos.list lags videos.update by seconds (first release, 2026-12-05: nothing read back,
+# the publish time was there a minute later)
+READBACK_TRIES, READBACK_WAIT_S = 8, 5
+HOLDS_DAY = ("scheduled", "unconfirmed")
 
 
 def log_path() -> Path:
@@ -56,7 +61,7 @@ def scheduled_long(rows: list[dict], day: str) -> str | None:
     state: dict = {}
     for r in rows:
         if r.get("kind") == "long" and r.get("video_id"):
-            if r.get("action") == "scheduled":
+            if r.get("action") in HOLDS_DAY:
                 state[r["video_id"]] = str(r.get("publish_at") or "")[:10]
             elif r.get("action") == "cancelled":
                 state.pop(r["video_id"], None)
@@ -113,10 +118,12 @@ def status_body(video_id: str, old: dict, publish_at: str | None) -> dict:
     return {"id": video_id, "status": status}
 
 
-def set_publish_at(youtube, video_id: str, publish_at: str | None) -> tuple:
-    """(ok, detail). Reads the video back: a 200 from update is not proof."""
+def set_publish_at(youtube, video_id: str, publish_at: str | None, sleep=time.sleep) -> tuple:
+    """(ok, detail). Reads the video back: a 200 from update is not proof. ok is None when the
+    update was sent but the read-back never showed it: the video MAY go public."""
     if video_id in NEVER and publish_at:
         return False, "on the never-publish list"
+    sent = False
     try:
         items = youtube.videos().list(part="status", id=video_id).execute().get("items") or []
         if not items:
@@ -126,15 +133,17 @@ def set_publish_at(youtube, video_id: str, publish_at: str | None) -> tuple:
             return False, f"video is already {old.get('privacyStatus')}"
         youtube.videos().update(part="status",
                                 body=status_body(video_id, old, publish_at)).execute()
-        new = youtube.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
-        got = str(new.get("publishAt") or "")
-        if publish_at and got[:16] != publish_at[:16]:
-            return False, f"publishAt was not kept (read back {got or 'nothing'})"
-        if not publish_at and got:
-            return False, "schedule was not cleared"
-        return True, f"uploadStatus {new.get('uploadStatus')}"
-    except Exception as e:  # noqa: BLE001 — stays private; never lose the run's log
-        return False, f"{type(e).__name__}: {str(e)[:200]}"
+        sent = True
+        want = (publish_at or "")[:16]
+        for attempt in range(READBACK_TRIES):
+            sleep(READBACK_WAIT_S if attempt else 1)
+            new = youtube.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+            got = str(new.get("publishAt") or "")
+            if got[:16] == want:
+                return True, f"read back {got or 'no publish time'}"
+        return None, f"sent, but the read-back still shows {got or 'no publish time'}"
+    except Exception as e:  # noqa: BLE001 — never lose the run's log
+        return (None if sent else False), f"{type(e).__name__}: {str(e)[:200]}"
 
 
 def _schedule(youtube, video_id: str, kind: str, publish_at: str, reasons: list,
@@ -146,8 +155,9 @@ def _schedule(youtube, video_id: str, kind: str, publish_at: str, reasons: list,
                "publish_at": publish_at}
     else:
         ok, detail = set_publish_at(youtube, video_id, publish_at)
+        action = {True: "scheduled", False: "kept_private", None: "unconfirmed"}[ok]
         row = {"video_id": video_id, "kind": kind, "publish_at": publish_at,
-               "action": "scheduled" if ok else "kept_private", "detail": detail}
+               "action": action, "detail": detail}
         if not ok:
             row["reasons"] = [detail]
     row.update(extra or {})

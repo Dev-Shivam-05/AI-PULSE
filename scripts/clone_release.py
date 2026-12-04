@@ -114,7 +114,7 @@ def main(argv=None) -> int:
             clone_release.write_log({"video_id": vid, "kind": kind, "detail": detail,
                                      "action": "cancelled" if ok else "cancel_failed"})
             print(f"  {vid}: {'cancelled' if ok else 'NOT cancelled'} ({detail})")
-            ok_all = ok_all and ok
+            ok_all = ok_all and bool(ok)
         return 0 if ok_all else 1
 
     if approvals:
