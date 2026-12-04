@@ -1,3 +1,54 @@
+# HANDOFF — Clone channels v3-CL.5 schedule, private uploads, live, plan (branch `v3-clones-clean`) — 2026-12-04
+
+Director order: automate the clone channels like AI Pulse, plan live and the fastest honest path to
+monetization, run space and history once for real (private), make cl-world ready.
+
+## Done
+- **Plan:** `docs/strategy/CLONES-MONETIZATION-PLAN.md` + `scripts/ypp_model.py`. Headline: base case
+  (an assumption, 2-3x AI Pulse's mean views) ads at ~605 days history, ~712 space, not within 3
+  years for world; at AI Pulse's measured numbers, never. The 4,000 h rule ends 1 Feb 2027.
+- **Runner:** `scripts/clone_run.py` (lock, RAM guard, channel keys only, 3 attempts on a fact-check
+  block). **Tasks registered:** `AI-PULSE Clone cl-space|cl-history|cl-world`, Mon/Tue/Thu/Sat
+  06:00 / 07:30 / 09:00 IST, first run Sat 2026-12-05. Logs `logs/<id>/run_<date>.log` (UTF-16).
+- **Uploads are PRIVATE** until `channels/<id>.json` says `"upload_privacy": "schedule"`.
+- **Live:** `scripts/clone_live.py` over the API (auto-stop off, encoder keeper, public-page check,
+  own-video marathon). Spec `docs/spec/v3-CL.5-clone-schedule-live.md`.
+- **Fixed from the first real runs:** Gemini answers split over parts; clone duplicate guard read
+  ToolDojo's ledger; stat cards cut off in Shorts; image credits cut at 900 chars; a passed advice
+  rewrite was still held; scripts far under length (671 / 948 words); dead OpenRouter free model.
+
+## Proof (2026-12-04, all PRIVATE, verified with `videos` API)
+| Channel | Long | Short | Notes |
+|---|---|---|---|
+| cl-space | `-X_LM1gFEm4` (8.1 min) | `GKMCTXsoEtE` | **review these**; confidence 0.79, 1 soft claim unsupported |
+| cl-history | `8PHSUXiSEnI` (9.1 min) | `1jlCdtLB8NQ` | confidence 0.62, **6 soft claims unsupported: watch before publishing** |
+| cl-space (old) | `R_t92-TSs-g` | `s5QwjbATUKY` | **do not publish**: cut-off cards in the Short, credits incomplete |
+
+- Live test: `clone_live.py cl-space --stream --minutes 5 --privacy unlisted` exit 3, "live streaming
+  is not enabled". No test URL exists. cl-history has no board; its marathon needs 3 h public.
+
+## Known broken / skipped
+- Live runner and marathon have never run against real YouTube (live not enabled).
+- Custom thumbnails are refused until phone verification; the picked frames are weak anyway.
+- `whisper align unavailable ... metadata_errors` on this PC (faster-whisper / av versions):
+  captions use the voice engine's own word timings.
+- A video has no music bed (`assets/music/bed` has no mp3 in this worktree). Long: about -21 LUFS.
+- A few off-topic stills remain (a battle painting and a castle in the aqueduct video).
+- **ToolDojo has the same advice-hold bug** (`adv` not re-read after a passed rewrite). Left as is;
+  owner's decision.
+- Weekly sleep editions (the main watch-hour lever) and board narration are not built.
+- `config.json`'s debate panel still names the gone `nemotron-3-super-120b-a12b:free`.
+
+## Next session starts here
+- After the owner's phone verification: `py -3 scripts\clone_live.py cl-space --stream --minutes 5
+  --privacy unlisted`, check the watch URL logged in `logs\cl-space\live_*.json`.
+- First command: `Get-ScheduledTask -TaskName "AI-PULSE*" | Get-ScheduledTaskInfo` and read the
+  newest `logs\<id>\run_*.log`.
+- Watch out for: another session also commits in this worktree. Keep the worktree: tokens, ledgers
+  and the scheduled tasks live here.
+
+---
+
 # HANDOFF — Clone channels v3-CL.2a on-topic stills (branch `v3-clones-clean`) — 2026-12-04
 
 Director order: the Roman-concrete QA sheet was half off-topic; target >= 10 of 12 QA frames

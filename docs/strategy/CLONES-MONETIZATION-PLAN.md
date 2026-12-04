@@ -93,7 +93,7 @@ the "inauthentic content" rule targets.
 | cl-history | 07:30 | 15:00 UTC (20:30 IST) | `AI-PULSE Clone cl-history` |
 | cl-world | 09:00 | 16:00 UTC (21:30 IST) | `AI-PULSE Clone cl-world` |
 
-- Register: `powershell -ExecutionPolicy Bypass -File scripts\clone_schedule.ps1 -Register`.
+- Registered on this PC on 2026-12-04 (`scripts\clone_schedule.ps1 -Register`; `-Remove` deletes).
 - One render at a time (lock file) and only with 3 GB free RAM and 4 GB free commit.
 - The PC must be on, on mains power, with the user logged in.
 - **Uploads are private** until `channels/<id>.json` says `"upload_privacy": "schedule"`.
