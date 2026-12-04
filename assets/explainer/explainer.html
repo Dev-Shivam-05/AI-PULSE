@@ -1,0 +1,293 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  OpenMAIC-style explainer board (spec docs/spec/ai-pulse-maic.md, "Explainer").
+  The page is a PURE FUNCTION OF TIME: window.__seek(t) sets every style from t, and
+  nothing animates on its own (no CSS transitions or keyframes), so a headless
+  screenshot at t is the same frame on every machine. OpenMAIC's hyperframes renders
+  the same way; GSAP is not used here (its licence is not open source).
+  Contract: window.__ready, window.__load(board) -> list of unfit step indexes,
+  window.__seek(t).
+-->
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  @font-face { font-family: "Board Inter"; src: url("inter-var.woff2") format("woff2");
+               font-weight: 100 900; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: var(--td-bg); }
+  #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden;
+           font-family: "Board Inter", "Segoe UI", Arial, sans-serif; color: var(--td-ink); }
+  /* the board: brand navy with OpenMAIC's lesson navy as the glow, a faint dot grid */
+  #bg { position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 70% 60% at 78% 18%, rgba(139,92,246,.20), transparent 60%),
+          radial-gradient(ellipse 60% 70% at 12% 92%, rgba(34,211,238,.13), transparent 62%),
+          linear-gradient(160deg, var(--td-board) 0%, var(--td-bg) 72%); }
+  #grid { position: absolute; inset: 0; opacity: .55;
+          background-image: radial-gradient(rgba(175,195,221,.16) 1.2px, transparent 1.3px);
+          background-size: 28px 28px; }
+  #wipe { position: absolute; top: 0; bottom: 0; width: 34%; left: -40%;
+          background: linear-gradient(90deg, transparent, var(--td-cyan) 35%, var(--td-violet) 70%, transparent);
+          filter: blur(2px); opacity: .9; }
+  #kicker { position: absolute; display: flex; align-items: center; gap: 10px;
+            font-weight: 800; letter-spacing: .16em; color: var(--td-cyan); }
+  #kicker i { display: block; width: 10px; height: 10px; border-radius: 50%;
+              background: var(--td-cyan); box-shadow: 0 0 14px var(--td-cyan); }
+  #brand { position: absolute; font-weight: 800; letter-spacing: .04em; color: var(--td-subt); }
+  #brand b { background: linear-gradient(90deg, var(--td-cyan), var(--td-violet));
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #title { position: absolute; font-weight: 900; line-height: 1.08; letter-spacing: -.01em;
+           color: var(--td-ink); }
+  #rule { position: absolute; height: 4px; border-radius: 2px;
+          background: linear-gradient(90deg, var(--td-cyan), var(--td-violet)); }
+  svg#wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .card { position: absolute; box-sizing: border-box; border-radius: 16px;
+          background: linear-gradient(180deg, rgba(36,75,121,.92), rgba(23,45,78,.92));
+          border: 2px solid rgba(175,195,221,.38);
+          box-shadow: 0 18px 40px rgba(0,0,0,.35); overflow: hidden; }
+  .card .num { position: absolute; display: flex; align-items: center; justify-content: center;
+               border-radius: 50%; font-weight: 900; color: var(--td-bg);
+               background: linear-gradient(135deg, var(--td-cyan), var(--td-blue)); }
+  .card .label { font-weight: 800; color: var(--td-ink); line-height: 1.12; }
+  .card .detail { font-weight: 500; color: var(--td-mist); line-height: 1.28; margin-top: 8px; }
+  #laser { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+           background: var(--td-red); box-shadow: 0 0 12px 4px rgba(224,32,42,.75), 0 0 34px 8px rgba(224,32,42,.35); }
+  #ring { position: absolute; width: 14px; height: 14px; margin: -9px 0 0 -9px; border-radius: 50%;
+          border: 2px solid var(--td-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="grid"></div>
+  <svg id="wires"></svg>
+  <div id="kicker"><i></i><span id="kickertext"></span></div>
+  <div id="brand"></div>
+  <div id="title"></div><div id="rule"></div>
+  <div id="cards"></div>
+  <div id="ring"></div><div id="laser"></div>
+  <div id="wipe"></div>
+</div>
+<script>
+(() => {
+  // ---- easing: OpenMAIC's primitives (schema.ts) as plain functions -------------------
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const power2Out = x => 1 - Math.pow(1 - clamp(x), 3);            // gsap power2.out
+  const power1InOut = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  const outExpo = x => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  // locked timings (spec "Explainer" table)
+  const WIPE = 0.45, TITLE_AT = 0.15, TITLE_S = 0.5, REVEAL_S = 0.5, DRAW_S = 0.55,
+        FOCUS_S = 0.3, DIM = 0.5, LASER_S = 0.5, RING_PERIOD = 1.8, RING_SCALE = 2.8, OUTRO_S = 0.8;
+
+  const $ = id => document.getElementById(id);
+  let B = null, L = null;   // board, layout
+
+  function fitText(el, startPx, floorPx, maxH) {
+    // measured, never sized by character count (CLAUDE.md); element is visible while measured
+    let px = startPx;
+    el.style.fontSize = px + "px";
+    while (el.scrollHeight > maxH && px > floorPx) { px -= 1; el.style.fontSize = px + "px"; }
+    return el.scrollHeight <= maxH;
+  }
+
+  function layout() {
+    const vw = innerWidth, vh = innerHeight, V = B.vertical;
+    const n = B.steps.length;
+    const pad = V ? 80 : 56;
+    $("kicker").style.cssText += `;left:${pad}px;top:${V ? 150 : 34}px;font-size:${V ? 30 : 17}px`;
+    $("kickertext").textContent = B.kicker;
+    $("brand").innerHTML = `<b>${B.brand}</b>`;
+    // long-form: the source chip owns the top-right corner (captions._citation_filters)
+    $("brand").style.display = V ? "block" : "none";
+    $("brand").style.cssText += `;right:${pad}px;top:${V ? 150 : 34}px;font-size:${V ? 30 : 17}px`;
+    const title = $("title");
+    title.textContent = B.title;
+    const titleTop = V ? 210 : 64, titleW = vw - 2 * pad;
+    title.style.cssText += `;left:${pad}px;top:${titleTop}px;width:${titleW}px`;
+    const titleOk = fitText(title, V ? 84 : 46, V ? 56 : 32, V ? 220 : 60);
+    const th = title.scrollHeight;
+    $("rule").style.cssText += `;left:${pad}px;top:${titleTop + th + (V ? 22 : 12)}px;width:${V ? 220 : 140}px`;
+    const top = titleTop + th + (V ? 80 : 46);
+    // captions own the bottom band: 720 layout keeps y > 560 clear; 1920 keeps y > 1440 clear
+    const bottom = V ? 1400 : 556;
+    const unfit = titleOk ? [] : [-1];
+    const cards = $("cards");
+    cards.innerHTML = "";
+    const boxes = [];
+    const flowRow = B.kind === "flow" && !V;
+    if (flowRow) {
+      const gap = 72, w = (vw - 2 * pad - gap * (n - 1)) / n, h = bottom - top - 40;
+      const cy = top + 20;
+      B.steps.forEach((s, k) => boxes.push({ x: pad + k * (w + gap), y: cy, w, h }));
+    } else {
+      const gap = V ? 34 : 14, h = (bottom - top - gap * (n - 1)) / n;
+      const x = pad + (V ? 0 : 70), w = vw - x - pad;
+      B.steps.forEach((s, k) => boxes.push({ x, y: top + k * (h + gap), w, h }));
+    }
+    L = { boxes, cards: [], flowRow, V };
+    B.steps.forEach((s, k) => {
+      const b = boxes[k];
+      const c = document.createElement("div");
+      c.className = "card";
+      c.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+      const numPx = V ? 64 : (flowRow ? 42 : 40);
+      const inset = V ? 28 : 18;
+      const textLeft = flowRow ? inset : inset + numPx + (V ? 26 : 16);
+      c.innerHTML = `<div class="num" style="width:${numPx}px;height:${numPx}px;font-size:${Math.round(numPx * .5)}px;` +
+        `left:${inset}px;top:${flowRow ? inset : (b.h - numPx) / 2}px">${k + 1}</div>` +
+        `<div class="txt" style="position:absolute;left:${textLeft}px;right:${inset}px;` +
+        (flowRow ? `top:${inset + numPx + 14}px;bottom:${inset}px` : `top:${V ? 22 : 10}px;bottom:${V ? 22 : 10}px;display:flex;flex-direction:column;justify-content:center`) + `">` +
+        `<div class="label"></div><div class="detail"></div></div>`;
+      c.querySelector(".label").textContent = s.label;
+      c.querySelector(".detail").textContent = s.detail;
+      if (!s.detail) c.querySelector(".detail").style.display = "none";
+      cards.appendChild(c);
+      const txt = c.querySelector(".txt");
+      const lab = c.querySelector(".label"), det = c.querySelector(".detail");
+      // shrink both together until the text block fits its box
+      let lp = V ? 50 : (flowRow ? 27 : 30), dp = V ? 36 : (flowRow ? 18 : 21);
+      const lf = V ? 36 : 20, df = V ? 26 : 14;
+      const maxH = txt.clientHeight;
+      const used = () => lab.offsetHeight + (s.detail ? det.offsetHeight + 8 : 0);
+      lab.style.fontSize = lp + "px"; det.style.fontSize = dp + "px";
+      while (used() > maxH && (lp > lf || dp > df)) {
+        if (lp > lf) lp -= 1; if (dp > df) dp -= 1;
+        lab.style.fontSize = lp + "px"; det.style.fontSize = dp + "px";
+      }
+      if (used() > maxH || lab.scrollWidth > txt.clientWidth + 1) unfit.push(k);
+      L.cards.push(c);
+      c._need = inset + numPx + 14 + used() + inset;   // content height of a flow card
+    });
+    if (flowRow) {
+      // cards are as tall as the tallest text (never a mostly empty box), centred in the band
+      const avail = bottom - top - 40;
+      const h = Math.min(avail, Math.max(V ? 300 : 190, ...L.cards.map(c => c._need)) + 10);
+      const y = top + 20 + (avail - h) / 2;
+      L.cards.forEach((c, k) => { boxes[k].y = y; boxes[k].h = h; c.style.top = y + "px"; c.style.height = h + "px"; });
+    }
+    // connectors (OpenMAIC "draw": stroke-dashoffset) between consecutive steps
+    const svg = $("wires");
+    svg.innerHTML = `<defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto">` +
+      `<path d="M0,1 L15,8 L0,15 z" fill="#8B5CF6"/></marker>` +
+      `<linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>`;
+    L.wires = [];
+    for (let k = 1; k < n; k++) {
+      const a = boxes[k - 1], b = boxes[k];
+      let d;
+      if (flowRow) {
+        const y = a.y + a.h / 2;
+        d = `M${a.x + a.w + 6},${y} L${b.x - 10},${y}`;
+      } else {
+        const x = a.x + (V ? 60 : 38);
+        d = `M${x},${a.y + a.h + 2} L${x},${b.y - 6}`;
+        if (!V) d = `M${a.x - 34},${a.y + a.h / 2} L${b.x - 34},${b.y + b.h / 2 - 12}`;
+      }
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      // a gradient stroke on a zero-width (vertical) path renders NOTHING (objectBoundingBox)
+      p.setAttribute("stroke", flowRow ? "url(#wg)" : "#22D3EE");
+      p.setAttribute("stroke-width", V ? 5 : 4);
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke-linecap", "round");
+      if (flowRow || V) p.setAttribute("marker-end", "url(#ah)");
+      svg.appendChild(p);
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = `${len} ${len}`;
+      L.wires.push({ p, len });
+    }
+    if (!flowRow && !V) {
+      // the steps rail: a dot per step on the left edge
+      B.steps.forEach((s, k) => {
+        const b = boxes[k];
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", b.x - 34); c.setAttribute("cy", b.y + b.h / 2); c.setAttribute("r", 7);
+        c.setAttribute("fill", "#22D3EE");
+        svg.appendChild(c);
+        (L.dots = L.dots || []).push(c);
+      });
+    }
+    return unfit;
+  }
+
+  function laserTarget(k) {
+    const b = L.boxes[k];
+    return L.flowRow ? { x: b.x + b.w - 30, y: b.y + 34 } : { x: b.x + b.w - (L.V ? 46 : 30), y: b.y + b.h / 2 };
+  }
+
+  window.__load = board => {
+    B = board;
+    return layout();
+  };
+
+  window.__seek = t => {
+    if (!B) return;
+    const len = B.length, R = B.reveals, n = B.steps.length;
+    // brand wipe: the gradient bar crosses once, revealing the board behind it
+    const w = power1InOut(t / WIPE);
+    $("wipe").style.left = lerp(-40, 110, w) + "%";
+    $("wipe").style.opacity = t < WIPE ? .9 : 0;
+    const boardIn = power2Out(t / (WIPE * .8));
+    $("bg").style.opacity = $("grid").style.opacity = boardIn * 1;
+    const tk = power2Out((t - TITLE_AT) / TITLE_S);
+    for (const id of ["kicker", "brand"]) $(id).style.opacity = tk;
+    const title = $("title");
+    title.style.opacity = tk;
+    title.style.transform = `translateY(${(1 - tk) * 18}px)`;
+    title.style.clipPath = `inset(0 ${(1 - power2Out((t - TITLE_AT) / (TITLE_S + .15))) * 100}% 0 0)`;
+    $("rule").style.transform = `scaleX(${power2Out((t - TITLE_AT - .2) / .5)})`;
+    $("rule").style.transformOrigin = "left center";
+    // which step is in focus: the newest one revealed; in the outro every step is lit again
+    let cur = -1;
+    for (let k = 0; k < n; k++) if (t >= R[k]) cur = k;
+    const recap = t >= len - OUTRO_S;
+    L.cards.forEach((c, k) => {
+      const r = power2Out((t - R[k]) / REVEAL_S);
+      // focus: OpenMAIC dims the others to 0.5 over 0.3 s
+      let dim = 1;
+      if (cur > k && !recap) {
+        const since = t - R[cur];
+        dim = lerp(1, DIM, power1InOut(since / FOCUS_S));
+      } else if (recap && cur > k) {
+        dim = lerp(DIM, 1, power1InOut((t - (len - OUTRO_S)) / FOCUS_S));
+      }
+      c.style.opacity = (r * dim).toFixed(3);
+      c.style.transform = `translateY(${(1 - r) * 26}px) scale(${lerp(.96, 1, r)})`;
+      const focus = (k === cur && !recap) ? power1InOut((t - R[k]) / FOCUS_S) : 0;
+      c.style.borderColor = focus > 0 ? `rgba(245,187,85,${lerp(.38, 1, focus)})` : "rgba(175,195,221,.38)";
+      c.style.boxShadow = focus > 0
+        ? `0 0 0 ${3 * focus}px rgba(245,187,85,.18), 0 0 ${36 * focus}px rgba(245,187,85,.28), 0 18px 40px rgba(0,0,0,.35)`
+        : "0 18px 40px rgba(0,0,0,.35)";
+    });
+    (L.wires || []).forEach((wr, j) => {
+      // connector j joins step j -> j+1 and draws while step j+1 arrives
+      const d = power1InOut((t - R[j + 1] + .1) / DRAW_S);
+      wr.p.style.strokeDashoffset = (wr.len * (1 - d)).toFixed(1);
+      wr.p.style.opacity = d > 0 ? 1 : 0;
+    });
+    (L.dots || []).forEach((c, k) => c.setAttribute("opacity", power2Out((t - R[k]) / REVEAL_S)));
+    // laser: flies from the nearest corner to the first step, then step to step
+    const laser = $("laser"), ring = $("ring");
+    if (cur < 0 || recap) {
+      laser.style.opacity = ring.style.opacity = 0;
+    } else {
+      const to = laserTarget(cur);
+      const from = cur === 0 ? { x: innerWidth, y: innerHeight } : laserTarget(cur - 1);
+      const m = outExpo((t - R[cur]) / LASER_S);
+      const x = lerp(from.x, to.x, m), y = lerp(from.y, to.y, m);
+      laser.style.left = ring.style.left = x + "px";
+      laser.style.top = ring.style.top = y + "px";
+      laser.style.opacity = cur === 0 ? clamp((t - R[0]) / .15) : 1;
+      const ph = ((t - R[cur]) % RING_PERIOD) / RING_PERIOD;
+      ring.style.transform = `scale(${lerp(1, RING_SCALE, ph)})`;
+      ring.style.opacity = ((1 - ph) * .8).toFixed(3);
+    }
+  };
+
+  document.fonts.load('800 20px "Board Inter"').then(() => document.fonts.ready).then(() => {
+    window.__ready = true;
+  });
+})();
+</script>
+</body>
+</html>

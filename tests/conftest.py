@@ -42,3 +42,15 @@ def _r2_cohort_off(monkeypatch):
     behaviour without it, so it is OFF here; tests/test_r2_cohort.py turns it on
     per test (the same env override fv.flag honours)."""
     monkeypatch.setenv("RECOVERY_COHORT", "0")
+
+
+@pytest.fixture(autouse=True)
+def _maic_switches_off(monkeypatch):
+    """spec ai-pulse-maic: `explainers` and `brand_pack` are ON in config.json and
+    reach every render path (explainer.place, brandpack.apply_lower_third, the sting
+    in branding.ensure_assets) — those launch Chromium and ffmpeg, which tests never
+    run. `edge_voice_b` would send every older dialogue fixture through the edge
+    two-voice join (ffmpeg). Off here; tests/test_maic_explainers.py turns them on."""
+    for name in ("EXPLAINERS", "BRAND_PACK"):
+        monkeypatch.setenv(name, "0")
+    monkeypatch.setenv("EDGE_VOICE_B", "")
