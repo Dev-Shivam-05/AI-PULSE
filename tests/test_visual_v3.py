@@ -117,3 +117,13 @@ def test_encode_args_swap_to_nvenc_only_when_asked():
 def test_srt_has_one_cue_per_scene():
     s = proto.srt([{"narration": "One."}, {"narration": "Two."}], [2.0, 3.5])
     assert s.count("-->") == 2 and "00:00:02,000 --> 00:00:05,150" in s
+
+
+def test_master_second_pass_uses_the_measurement_and_a_limiter():
+    err = 'x\n{\n "input_i" : "-15.10",\n "input_tp" : "-1.30",\n "input_lra" : "2.50",\n' \
+          ' "input_thresh" : "-25.4",\n "target_offset" : "0.4"\n}\n'
+    m = snd.parse_loudnorm(err)
+    assert m["input_i"] == "-15.10"
+    f = snd.master_pass2_args("a.wav", "b.wav", m)[5]
+    assert "linear=true" in f and "measured_I=-15.10" in f and "alimiter" in f
+    assert snd.parse_loudnorm("no json") is None

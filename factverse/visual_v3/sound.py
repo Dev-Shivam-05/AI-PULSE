@@ -106,3 +106,40 @@ def mix_args(voice: str, bed_wav: str, fx_wav: str, out: str) -> list[str]:
           f"loudnorm=I={MASTER_LUFS}:TP={TRUE_PEAK}:LRA=11,aresample={SR}[m]")
     return ["ffmpeg", "-y", "-i", voice, "-i", bed_wav, "-i", fx_wav, "-filter_complex", fc,
             "-map", "[m]", "-c:a", "pcm_s16le", out]
+
+
+def parse_loudnorm(stderr: str) -> dict | None:
+    """The JSON block loudnorm prints with print_format=json, or None. PURE."""
+    import json
+    import re
+    m = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", stderr or "")
+    if not m:
+        return None
+    try:
+        return json.loads(m[-1])
+    except ValueError:
+        return None
+
+
+def master_pass2_args(src: str, out: str, measured: dict) -> list[str]:
+    """Second loudnorm pass in linear mode from the first pass's measurement: one-pass dynamic
+    loudnorm landed at -15.1 LUFS / -1.3 dBTP on the 2026-12-04 prototype (spec: -14 +-1,
+    <= -1.5 dBTP). PURE."""
+    m = measured
+    f = (f"loudnorm=I={MASTER_LUFS}:TP={TRUE_PEAK - 0.3}:LRA=11:linear=true:"
+         f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+         f"measured_thresh={m['input_thresh']}:offset={m['target_offset']},"
+         f"alimiter=limit={10 ** ((TRUE_PEAK - 0.3) / 20):.4f}:level=disabled,aresample={SR}")
+    return ["ffmpeg", "-y", "-v", "error", "-i", src, "-af", f, "-c:a", "pcm_s16le", out]
+
+
+def master_two_pass(src: str, out: str) -> bool:
+    """Measure, then normalise linearly. Fail soft: False keeps the one-pass master."""
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-af",
+                        f"loudnorm=I={MASTER_LUFS}:TP={TRUE_PEAK}:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = parse_loudnorm(r.stderr)
+    if not m:
+        return False
+    return subprocess.run(master_pass2_args(src, out, m)).returncode == 0

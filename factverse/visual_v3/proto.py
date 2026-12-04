@@ -213,8 +213,10 @@ def render(desk: Path, work: Path, channel: str = "cl-history") -> dict:
     secs = total_f / FPS
     bed = snd.write_wav(work / "bed.wav", snd.bed(secs))
     fx = snd.write_wav(work / "fx.wav", snd.place(cues, secs))
-    subprocess.run(snd.mix_args(str(voice), bed, fx, str(work / "master.wav")), check=True,
+    subprocess.run(snd.mix_args(str(voice), bed, fx, str(work / "mix.wav")), check=True,
                    capture_output=True)
+    if not snd.master_two_pass(str(work / "mix.wav"), str(work / "master.wav")):
+        os.replace(work / "mix.wav", work / "master.wav")
     final = work / "segment.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(work / "video.mp4"), "-i",
                     str(work / "master.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
