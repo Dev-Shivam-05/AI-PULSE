@@ -225,9 +225,23 @@ def test_anchored_query_puts_the_subject_first_and_keeps_the_scene_noun():
 def test_candidate_queries_order_and_no_anchor():
     from factverse import sources
     assert sources.candidate_queries("container ship", "Suez Canal") == \
-        ["Suez Canal container ship", "container ship"]
+        ["Suez Canal container ship"]
     assert sources.candidate_queries("container ship", "") == ["container ship"]
     assert sources.candidate_queries("Suez Canal", "Suez Canal") == ["Suez Canal"]
+
+
+def test_every_anchored_query_carries_the_subject_and_needs_two_subject_words():
+    """5 Dec: 'red dirt road' and a stormy ship got into the Silk Road video through the
+    bare scene query and a one-word ('road') match."""
+    from factverse import sources
+    for q in ("red dirt road", "ship in stormy sea", "oasis town caravan", ""):
+        assert all("Silk Road" in c for c in sources.candidate_queries(q, "Silk Road"))
+    w = sources.topic_words("Silk Road")
+    assert sources.min_relevance(w) == 2
+    assert sources.relevance("File:Red dirt road in rural area.jpg", w) < sources.min_relevance(w)
+    assert sources.relevance("Caravan on the Silk Road near Kashgar", w) >= sources.min_relevance(w)
+    assert sources.min_relevance(sources.topic_words("Battle of Ain Jalut")) == 2
+    assert sources.min_relevance(["moon"]) == 1 and sources.min_relevance([]) == 0
 
 
 def test_relevance_counts_topic_words_at_word_starts():
@@ -261,7 +275,8 @@ def test_commons_filter_refuses_off_topic_files_and_ranks_by_topic_words(monkeyp
     monkeypatch.setattr(sources, "_json",
                         lambda url, params: {"query": {"pages": {str(p["index"]): p for p in pages}}})
     got = sources.commons_images("lime", n=5, topic=["roman", "concrete"])
-    assert [g["url"].rsplit("/", 1)[-1] for g in got] == ["4.jpg", "2.jpg"]   # both words first
+    # a two-word subject needs both words: "A Roman harbour" is not Roman concrete
+    assert [g["url"].rsplit("/", 1)[-1] for g in got] == ["4.jpg"]
     # without a topic the old behaviour is unchanged (ToolDojo never passes one)
     assert len(sources.commons_images("lime", n=5)) == 5
 
@@ -280,7 +295,8 @@ def test_scene_candidates_falls_back_to_the_topic_pool_never_to_a_bare_query(mon
     monkeypatch.setattr(sources, "commons_images", finder)
     monkeypatch.setattr(sources, "article_images", lambda t, n=40: [])   # no network in tests
     got = sources.scene_candidates("volcanic rock", "Roman concrete", "commons", want=3)
-    assert [q for q, _ in calls] == ["Roman concrete volcanic rock", "volcanic rock", "Roman concrete"]
+    # the subject is in every search: the bare scene query is never sent
+    assert [q for q, _ in calls] == ["Roman concrete volcanic rock", "Roman concrete"]
     assert all(t == ("roman", "concrete") for _, t in calls)      # every search is filtered
     assert len(got) == 3
     # a pool still is handed out once per video

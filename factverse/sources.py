@@ -158,6 +158,13 @@ def relevance(text: str, words: list[str]) -> int:
     return sum(1 for w in words if re.search(rf"\b{re.escape(w)}", t))
 
 
+def min_relevance(words: list[str]) -> int:
+    """Topic words a still must mention: two when the subject has two or more. One word of a
+    two-word subject is often a common noun ('road' of Silk Road, 'roman' of Roman concrete)
+    and let a dirt road and a Roman harbour into those videos (2026-12-05). PURE."""
+    return min(2, len(words or []))
+
+
 def _commons_text(page: dict, meta: dict) -> str:
     keys = ("ObjectName", "ImageDescription", "Categories")
     return " ".join([str(page.get("title") or "")] +
@@ -188,7 +195,7 @@ def commons_images(query: str, n: int = 3, topic: list[str] | None = None) -> li
         if not url.startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")):
             continue
         score = relevance(_commons_text(p, meta), topic) if topic else 0
-        if topic and score == 0:
+        if topic and score < min_relevance(topic):
             continue
         artist = _strip_html((meta.get("Artist") or {}).get("value"))[:80] or "Unknown author"
         out.append({"url": url, "credit": f"{artist} / Wikimedia Commons", "licence": lic,
@@ -360,15 +367,15 @@ _POOLS: dict = {}                # (provider, anchor) -> topic-only candidates, 
 
 
 def candidate_queries(query: str, anchor: str) -> list[str]:
-    """Search order for one scene: '<subject> <key noun>', then the scene's own query
-    (still filtered by the subject's words). Without an anchor, the query alone. PURE."""
+    """Search order for one scene: '<subject> <key noun>' only; without an anchor, the query
+    alone. PURE. The scene's bare query used to be the second search, and with the one-word
+    filter it let a dirt road and a ship into a Silk Road video (5 of 24 frames off topic,
+    2026-12-05). With an anchor the subject is in every search; a scene with no hit takes the
+    video's topic pool instead."""
     if not str(anchor or "").strip():
         return [str(query or "").strip()]
-    out = []
-    for q in (anchored_query(query, anchor), str(query or "").strip()):
-        if q and q not in out:
-            out.append(q)
-    return out
+    q = anchored_query(query, anchor)
+    return [q] if q else []
 
 
 ENTITY_MAX = 5                  # named people/places/groups per video used as image sources
@@ -425,8 +432,8 @@ def _entity_pool(entity: str) -> list[dict]:
 def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
                      want: int = 5, entities: list[str] | None = None,
                      narration: str = "") -> list[dict]:
-    """On-topic, not-yet-used candidates for one scene: anchored search, then the raw
-    query filtered by the subject, then the article images of the entities THIS scene
+    """On-topic, not-yet-used candidates for one scene: anchored search (the subject is in
+    every query), then the article images of the entities THIS scene
     names, then the video's topic pool, then the other entities' article images."""
     finder = nasa_images if provider == "nasa" else commons_images
     words = topic_words(anchor)
