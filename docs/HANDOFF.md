@@ -1,3 +1,48 @@
+# HANDOFF — Clone channels v3-CL.2a on-topic stills (branch `v3-clones-clean`) — 2026-12-04
+
+Director order: the Roman-concrete QA sheet was half off-topic; target >= 10 of 12 QA frames
+on topic per clone, fix the silent script-lengthen step, re-render one clone at a time on nvenc.
+
+## Done
+- **Root cause.** Commons got the model's bare `visual_query` ("lime chemical reaction",
+  "volcanic rock") with no subject and no relevance check; an empty scene then retried the
+  query's last two words. Captions were never the query.
+- **Fix (`factverse/sources.py`, spec v3cl §4):** subject = grounding Wikipedia article title
+  ("Battle of X" -> X); per scene: `"<subject> <scene words>"`, then the raw query, both refused
+  unless file name/description/categories name the subject; then the Wikipedia article images of
+  the entities THIS scene names, then a topic pool (subject article images + subject search),
+  then the other entities. A URL is used once per video. NASA filtered the same way.
+- **Length:** the full re-emit pass failed silently; a clone now asks for the missing scenes only
+  (grounded) and the pass logs when it fails. Live: cl-space 990 -> 1294 words.
+- **`FV_ENCODER=nvenc`** swaps libx264 for h264_nvenc in local renders (CI untouched); a 9-min
+  clone renders in ~10 min of encode. **`clone_dryrun.py`** now keeps `script.json`.
+- **QA frames on topic (strict count, read by eye):**
+  | Clone | Before (CL.1 sheet) | After | Notes |
+  |---|---|---|---|
+  | cl-history | 3/12 (Roman concrete) | attempt 1 **0/12** (Ain Jalut: "battle" matched any battle, 3 stills for 24 scenes) -> attempt 2 **11/12** (Actium) | 5 of 12 frames are busts; Short crops them to nose close-ups |
+  | cl-world | 3/12 (Suez) | **8/12** (Panama Canal) | off: Caspian satellite + generic lake (the "Lake"/"River" entities, fixed after this render), a navy crowd. Replay of the fixed picker on the same script: ~45/48 stills on topic BY FILE NAME, not re-rendered |
+  | cl-space | 3/12 (Moon) | (rendering at handoff time; see the next commit) | attempt 1 blocked by the fact-check gate (scene-1 hook claim, not an added scene) |
+  Samples: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\<id>-v2\` (cl-history attempt 1 sheet kept in
+  `attempt1-0of12\`).
+- **Tests:** full suite **1014 passed, 0 failed** on HEAD 3092931 + this branch's other session's commits (it adds tests on
+  this branch too); `tests/test_clones.py` 44 passed.
+
+## Known broken / skipped
+- cl-world was not re-rendered after the multi-word-entity fix; >= 10/12 there is unproven.
+- Weak entities still get through: "Roman", "Republic", "Earth", "Kelvin", "Sun Earth" (a
+  capitalised word that is a class, not a name, fetches a generic article).
+- Visual variety: a person-heavy subject gives many busts in a row; crop Shorts of a bust are
+  nose close-ups. Signature visuals (v3-CL.2/CL.3) are the real fix.
+- A junction whose C: target folder was deleted fails `config.py`'s mkdir with WinError 183
+  (`temp/cl-space` today); recreate the target folder.
+- Another Claude session commits on this same branch in this worktree (visual_v3, ai_desk).
+
+## Next session starts here
+- Re-render cl-world and cl-space with HEAD and count; then v3-CL.3 visuals.
+- First command: `git log --oneline -12` (two sessions commit here).
+
+---
+
 # HANDOFF — Clone channels v3-CL.1 (branch `v3-clones`) — 2026-12-04
 
 Director order: 2-3 clones of the pipeline (long-form + Shorts + live) for NEW channels in

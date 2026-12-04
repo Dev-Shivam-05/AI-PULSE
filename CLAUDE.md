@@ -273,6 +273,13 @@ name that is not written there. If a decision is missing, add a row and get one 
   "Reconfiguring filter graph"). The change is inside a segment, not between two of them. Find it
   with `ffprobe -show_entries frame=color_space` per segment. A JPEG also decodes full-range
   (yuvj420p), so convert it with `scale=out_range=tv`.
+- **A free-image search needs the video's SUBJECT in it, and a filter on the subject's NAME.**
+  Commons full-text search on a model's 2-4 word `visual_query` returned lumber, a baseball crowd
+  and a nicotine molecule for a Roman-concrete video. The first fix filtered on every title word,
+  and "Battle of Ain Jalut" then admitted any battle: 0 of 12 frames on topic. `sources.topic_words`
+  keeps only X of "<Class> of X"; a narrow subject needs the Wikipedia articles of the people it
+  names (`script_entities`, multi-word names kept whole: "Lake" alone is the generic article).
+  Count on-topic frames on the QA sheet after every change; file names lie less than tests do.
 - **Wording fixed by contract is recomputed where it is RENDERED, never carried in a dict.**
   The evidence `label` / status `wording`, and every catalog href, are rebuilt at render time.
   A clean merge of P.1 into K.1 silently swapped K.1's recompute for P.1's pass-through, so a
