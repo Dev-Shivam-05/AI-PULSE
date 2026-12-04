@@ -305,7 +305,7 @@ def run_channel(cid: str, args, styles: dict, day: str) -> dict:
         if args.dry_run:
             print(f"[dry] {cid} img_{il['ref']}: {req[:120]}...")
             continue
-        # strictly one at a time: make_image returns only after save + chat delete
+        # strictly one at a time: make_image returns only after save + chat delete + Library purge
         res = desk.make_image(req, out / f"img_{il['ref']}")
         rep["images"].append({"ref": il["ref"], "subject": il["subject"], "prompt": req,
                               "provenance": f"ChatGPT image, generated {day} for {cid}",

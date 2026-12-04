@@ -1,6 +1,6 @@
 # Nightly AI desk - Windows scheduled task (spec docs/spec/v3-CL.3-engaging-visuals.md section 8).
-# NOT registered by default: run with -Register only after the owner has decided the ToS point
-# in docs/CLONES-OWNER-TODO.md. Without -Register it only prints what it would create.
+# Owner chose AUTO on 2026-12-04 (docs/CLONES-OWNER-TODO.md step 4) and the task is registered.
+# Without -Register this only prints what it would create; -Register overwrites the existing task.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\ai_desk\register_task.ps1            # preview
 #   powershell -ExecutionPolicy Bypass -File scripts\ai_desk\register_task.ps1 -Register  # create

@@ -302,6 +302,67 @@ def delete_chat(page, cid: str | None) -> bool:
     return ok
 
 
+# Deleting a conversation does NOT remove its generated image from the Library ("Space" ->
+# Images), verified 2026-12-04: 3 of the day's images were still listed after their chats were
+# gone. Every Library item carries `origination_thread_id` (= the chat id), so only the images
+# of OUR chat are matched, then removed with the same call the Library's own delete makes,
+# `soft_delete=false` (permanent, not Trash). The token stays inside the page.
+_LIB_PURGE_JS = """async ([prefixes, waitMs]) => {
+  const s = await (await fetch('/api/auth/session', {credentials: 'include'})).json();
+  if (!s || !s.accessToken) return {ok: false, why: 'no session'};
+  const h = {'Authorization': 'Bearer ' + s.accessToken, 'Content-Type': 'application/json'};
+  const mine = it => prefixes.some(p => (it.origination_thread_id || '').startsWith(p));
+  const list = async () => {
+    let items = [], cursor = null;
+    for (let page = 0; page < 4; page++) {
+      const r = await fetch('/backend-api/files/library', {method: 'POST', headers: h,
+                            body: JSON.stringify({limit: 50, cursor})});
+      if (!r.ok) return {status: r.status, items: null};
+      const j = await r.json(); items = items.concat(j.items || []);
+      if (!j.cursor) break; cursor = j.cursor;
+    }
+    return {status: 200, items};
+  };
+  let found = [], t0 = Date.now(), last = null;
+  do {   // a new image can take a few seconds to be indexed into the Library
+    last = await list();
+    if (last.items) found = last.items.filter(mine);
+    if (found.length || Date.now() - t0 > waitMs) break;
+    await new Promise(r => setTimeout(r, 3000));
+  } while (true);
+  if (!last.items) return {ok: false, why: 'list status ' + last.status};
+  const deleted = [];
+  for (const it of found) {
+    const r = await fetch('/backend-api/files/library/files/' + it.id + '?soft_delete=false',
+                          {method: 'DELETE', headers: h});
+    deleted.push({status: r.status, image: it.library_file_category === 'image'});
+  }
+  const after = await list();
+  const left = after.items ? after.items.filter(mine).length : null;
+  const tr = await fetch('/backend-api/files/library/trash', {method: 'POST', headers: h,
+                         body: JSON.stringify({limit: 50, include_files: true, include_pages: false})});
+  let inTrash = null;
+  if (tr.ok) { const j = await tr.json(); inTrash = (j.items || []).filter(mine).length; }
+  return {ok: deleted.every(d => d.status < 300) && left === 0 && !inTrash,
+          found: found.length, deleted, left, in_trash: inTrash};
+}"""
+
+
+def purge_library(page, cids: list[str], wait_s: float = 30) -> dict:
+    """Permanently delete the Library media of the given chats (ids or 8+ char prefixes).
+    {"ok", "found", "left", "in_trash"}; ok=False when the list call failed (unverified)."""
+    prefixes = [c for c in cids if c and len(c) >= 8]
+    if not prefixes:
+        return {"ok": True, "found": 0}
+    try:
+        r = page.evaluate(_LIB_PURGE_JS, [prefixes, int(wait_s * 1000)])
+    except Exception as e:
+        return {"ok": False, "why": type(e).__name__}
+    print(f"[desk] library media: found={r.get('found')} left={r.get('left')} "
+          f"in_trash={r.get('in_trash')} ok={r.get('ok')} {r.get('why') or ''}".rstrip())
+    return r
+
+
 # ------------------------------------------------------------------ public seams
 
 def ask_text(prompt: str, limit_s: float = TEXT_WAIT_S) -> str | None:
@@ -321,8 +382,9 @@ def ask_text(prompt: str, limit_s: float = TEXT_WAIT_S) -> str | None:
 
 def make_image(prompt: str, out_base: Path, limit_s: float = IMAGE_WAIT_S,
                aspect: str = "landscape 16:9 (wide)") -> dict | None:
-    """Exactly one image: generate -> save -> delete the chat -> close. Returns
-    {"path", "w", "h", "seconds", "chat_deleted"} or None. `out_base` gets the real extension."""
+    """Exactly one image: generate -> save -> delete the chat -> delete its Library media -> close.
+    Returns {"path", "w", "h", "seconds", "chat_deleted", "library_deleted", "library_found"}
+    or None. `out_base` gets the real extension."""
     with image_lock(wait_s=limit_s) as held:
         if not held:
             print("[desk] another image job holds the lock - skipped (never two in parallel)")
@@ -355,10 +417,13 @@ def make_image(prompt: str, out_base: Path, limit_s: float = IMAGE_WAIT_S,
                 finally:
                     cid = cid or conversation_id(page.url)
                     deleted = delete_chat(page, cid)
+                    # owner rule 2026-12-04: the chat goes WITH its media - Library copy too
+                    lib = purge_library(page, [cid]) if cid else {"ok": True, "found": 0}
                 if not saved:
                     return None
                 return {"path": str(saved), "w": best["w"], "h": best["h"],
-                        "seconds": round(time.monotonic() - t0, 1), "chat_deleted": deleted}
+                        "seconds": round(time.monotonic() - t0, 1), "chat_deleted": deleted,
+                        "library_deleted": bool(lib.get("ok")), "library_found": lib.get("found")}
         except Exception as e:
             print(f"[desk] make_image failed: {type(e).__name__}: {str(e)[:200]}")
             return None

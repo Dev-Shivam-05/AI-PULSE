@@ -107,13 +107,13 @@ before unattended publishing. After publish: CTR >= 4 %, 30-s retention >= 65 %,
 |---|---|
 | Browser | the shared /debate Chrome (`~/.claude-os/debate/browser.json` port), started by `start-chatgpt-browser.ps1`; a NEW window per job, closed after |
 | Text | `ask_text`: one TEMPORARY chat per request (topic pick, script JSON) |
-| Images | `make_image`: one NORMAL chat, exactly one image; saved to disk the moment it is finished, then the chat is deleted (sidebar "Delete" call, token stays in the page), then the window closes. A lock file (`~/.claude-os/ai-desk-image.lock`, stale after 20 min) makes two desk processes impossible to overlap |
+| Images | `make_image`: one NORMAL chat, exactly one image; saved to disk the moment it is finished, then the chat is deleted (sidebar "Delete" call, token stays in the page), then its Library copy is deleted permanently (`purge_library`: `DELETE /backend-api/files/library/files/<id>?soft_delete=false` for every Library item whose `origination_thread_id` is that chat - deleting a chat leaves the image in Space -> Images, verified 2026-12-04), then the window closes. A lock file (`~/.claude-os/ai-desk-image.lock`, stale after 20 min) makes two desk processes impossible to overlap |
 | Fallback | script: Aaziko Qwen (`AAZIKO_OLLAMA_URL`, Bearer key from env, never printed); images: none (shot falls back to a crop of another illustration) |
 | RAM guard | refuse when free RAM < 3 GB or free commit < 4 GB (Radar Live died at 1.6 GB free commit, 2026-11-26); `--force` only for supervised runs |
 | Output | `C:\Users\A\AI-PULSE-desk\<channel>\<date>\` script.json, grounding.txt, img_<ref>.*, manifest.json (prompt + provenance + chat_deleted per image). Never in the repo |
-| Schedule | `register_task.ps1` (NOT registered yet): daily 01:30 local, only if on AC power, wake not required, stops after 4 h |
+| Schedule | `register_task.ps1`, REGISTERED 2026-12-04 as `AI-PULSE Nightly AI Desk` (current user, Interactive logon, no admin): daily 01:30 local, only if on AC power, wake not required, stops after 4 h |
 | Dry run | `--dry-run` writes the prompts and opens no browser |
-| **Open risk** | OpenAI Terms of Use (eff. 2026-01-01) forbid "automatically or programmatically extract data or Output". ChatGPT ranked owner-staged batches first, a licensed local model second, an authorised API third. Owner decides (`docs/CLONES-OWNER-TODO.md`) |
+| Mode | **AUTO**, chosen by the owner 2026-12-04 after being told the OpenAI Terms of Use (eff. 2026-01-01) forbid "automatically or programmatically extract data or Output"; the risk is his own ChatGPT account. Owner-staged batches or a licensed local model remain the fallbacks if the account is warned |
 
 ## 9. Prototype (2026-12-04)
 cl-history, "The Library of Alexandria: The Fire That Wasn't the End": script by the desk

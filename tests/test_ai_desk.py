@@ -105,3 +105,56 @@ def test_dry_run_writes_prompts_and_opens_no_browser(tmp_path, monkeypatch):
     rc = nightly.main(["--dry-run", "--channels", "cl-history", "--root", str(tmp_path), "--day", "d"])
     assert rc == 0 and called == []
     assert (tmp_path / "cl-history" / "d" / "script_prompt.txt").is_file()
+
+
+class _DeskLibPage:
+    """Stands in for the Playwright page; records what make_image asks of it."""
+    url = "https://chatgpt.com/c/6b12a6e2-0000-4000-8000-000000000000"
+
+    def __init__(self, calls):
+        self.calls = calls
+
+    def evaluate(self, js, arg=None):
+        if js is desk._FETCH_JS:
+            self.calls.append("fetch")
+            import base64
+            png = bytes([0x89]) + b"PNG" + bytes([13, 10, 26, 10]) + b"0" * 64
+            return {"ok": True, "b64": base64.b64encode(png).decode()}
+        if js is desk._LIB_PURGE_JS:
+            self.calls.append(("purge", arg))
+            return {"ok": True, "found": 1, "left": 0, "in_trash": 0}
+        raise AssertionError("unexpected evaluate")
+
+
+def test_purge_library_never_sends_a_short_or_empty_prefix():
+    class Boom:
+        def evaluate(self, *a):
+            raise AssertionError("must not reach the page")
+    assert desk.purge_library(Boom(), ["", None, "6b12a6e"]) == {"ok": True, "found": 0}
+
+
+def test_purge_library_fails_soft_and_says_so():
+    class Raises:
+        def evaluate(self, *a):
+            raise RuntimeError("page closed")
+    r = desk.purge_library(Raises(), ["6b12a6e2"])
+    assert r["ok"] is False                     # unverified is never reported as deleted
+
+
+def test_make_image_saves_then_deletes_chat_then_library_media(tmp_path, monkeypatch):
+    import contextlib
+    calls = []
+    page = _DeskLibPage(calls)
+    monkeypatch.setattr(desk, "LOCK", tmp_path / "img.lock")
+    monkeypatch.setattr(desk, "_window", lambda url: contextlib.nullcontext(page))
+    monkeypatch.setattr(desk, "_logged_out", lambda p: False)
+    monkeypatch.setattr(desk, "_type_and_send", lambda p, t: True)
+    monkeypatch.setattr(desk, "_wait_image", lambda p, s: {"src": "blob:x", "w": 1672, "h": 941})
+    monkeypatch.setattr(desk, "delete_chat",
+                        lambda p, cid: calls.append(("delete", (tmp_path / "img.png").is_file())) or True)
+    r = desk.make_image("a scroll", tmp_path / "img")
+    assert [c if isinstance(c, str) else c[0] for c in calls] == ["fetch", "delete", "purge"]
+    assert calls[1] == ("delete", True)          # file on disk before the chat is touched
+    prefixes, wait_ms = calls[2][1]
+    assert prefixes == ["6b12a6e2-0000-4000-8000-000000000000"] and wait_ms > 0
+    assert r["library_deleted"] is True and r["library_found"] == 1 and r["chat_deleted"] is True

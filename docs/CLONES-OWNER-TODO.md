@@ -32,18 +32,14 @@ profile folder, so the three accounts never mix with each other or with your own
 That's all. If Google asks for a phone code or a "Is it you?" tap while Claude is working, Claude
 stops and asks you to tap it. Claude never types a password.
 
-### Step 4: Decide the image desk (one word)
+### Step 4: Image desk - DONE (you chose **auto**, 2026-12-04)
 ChatGPT itself warned us (debate round 2): OpenAI's Terms of Use (effective 2026-01-01) say you
-may not "automatically or programmatically extract data or Output". The nightly desk does exactly
-that with your ChatGPT account, so the risk is to **your ChatGPT account** (warning or ban).
-Reply with one word:
-- **auto**: run the nightly desk as built (script types the prompts, saves each image, deletes
-  the chat). Your account, your risk.
-- **staged**: the desk only prepares the prompt list each evening; you make the images yourself
-  in ChatGPT and drop them into a folder, and everything after that is automatic. (ChatGPT's
-  first choice.)
-- **local**: Claude benchmarks a free, commercially licensed local image model on this PC,
-  only if it does not hurt the 24 h live stream.
+may not "automatically or programmatically extract data or Output". You accepted that risk for
+your own ChatGPT account. Your rule, as built: each image is made in a normal chat, one image per
+chat; the moment it is finished it is saved to disk, then the chat is deleted, and then its copy
+in ChatGPT's Library (Space -> Images) is deleted permanently too, because deleting a chat does
+NOT remove its image from the Library (checked live 2026-12-04).
+To stop the desk: `Unregister-ScheduledTask -TaskName "AI-PULSE Nightly AI Desk" -Confirm:$false`.
 
 ## What Claude does after "logins done"
 1. **YouTube channel** in each Gmail: create the channel with its name and handle (or the
