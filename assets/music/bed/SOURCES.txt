@@ -29,3 +29,4 @@ Tracks
 ------
 title | artist | source URL | license | integrated loudness (LUFS)
 (none yet)
+AI Pulse pad 01 (aipulse_pad_01.mp3) | AI Pulse (synthesised by factverse/sounddesign.make_bed via scripts/make_bed.py, no samples) | this repository | CC0 (own work, dedicated to the public domain) | -20.4
