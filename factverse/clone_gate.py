@@ -10,6 +10,7 @@ An answer that did not arrive is never a pass.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import subprocess
@@ -37,6 +38,20 @@ def sentences(text: str) -> list[str]:
         t = re.sub(rf"(?<![A-Za-z]){re.escape(a)}", a.replace(".", "\x00"), t)
     parts = re.split(r"(?<=[.!?])\s+(?=[\"“'(]?[A-Z0-9])", t)
     return [p.replace("\x00", ".").strip() for p in parts if p.strip()]
+
+
+_PLAN = re.compile(r"\b(scheduled|slated|upcoming|(due|planned|set) (to|for) (launch|arrive|fly)|"
+                   r"will (launch|arrive)|on (its|their) way to|next mission|as of 20\d\d|"
+                   r"currently (planned|en route))\b", re.I)
+
+
+def dated(sentence: str, today: dt.date | None = None) -> bool:
+    """A plan, or something from this year or later: an encyclopedia article can say it and it
+    can still be wrong by the time it is watched ("scheduled for 2026", first Venus render,
+    2026-12-05, when the maker's own date was "to be confirmed")."""
+    year = (today or dt.date.today()).year
+    return bool(_PLAN.search(sentence)) or any(
+        year <= int(y) <= year + 30 for y in re.findall(r"\b(20\d\d)\b", sentence))
 
 
 def _words(text: str) -> set:
@@ -88,7 +103,8 @@ def verdicts(batch: list[str], source: str, asker) -> list[str] | None:
 
 
 def check_sentences(items: list[str], source: str, asker=None, cache: dict | None = None) -> tuple:
-    """({sentence: verdict}, answered). A sentence with no answer is 'unverified'."""
+    """({sentence: verdict}, answered). A sentence with no answer is 'unverified'; a dated one
+    is 'dated' whatever the source says."""
     asker = asker or vision.ask
     cache = {} if cache is None else cache
     todo = [s for s in dict.fromkeys(items) if s not in cache]
@@ -101,7 +117,7 @@ def check_sentences(items: list[str], source: str, asker=None, cache: dict | Non
             answered = False
             continue
         cache.update(zip(batch, got))
-    return {s: cache.get(s, "unverified") for s in items}, answered
+    return {s: "dated" if dated(s) else cache.get(s, "unverified") for s in items}, answered
 
 
 def prune_script(script: dict, source: str, asker=None, cache: dict | None = None) -> tuple:
@@ -253,7 +269,8 @@ def build_record(script: dict, claims: dict | None, conf: dict, long_url: str, v
         if board:
             entry.update(kind="board", claims=board)
         shorts.append(entry)
-    return {"title": title, "source_url": source,
+    narration = [str(sc.get("narration") or "") for sc in script.get("scenes") or []]
+    return {"title": title, "source_url": source, "narration": narration,
             "subject": f"{title} (source article: {article})" if article else title,
             "grounding": str(script.get("grounding") or ""), "claims": claims or {},
             "routing": str((conf or {}).get("routing") or ""),

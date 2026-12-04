@@ -1,4 +1,5 @@
 """v3-CL.6: sentence check, frame QA verdicts and the picture screen. No model, no ffmpeg."""
+import datetime as dt
 from pathlib import Path
 
 from factverse import clone_gate, sources, vision
@@ -149,3 +150,17 @@ def test_cl6_still_check_drops_wrong_pictures_and_keeps_two(tmp_path):
 def test_cl6_record_write_never_raises(tmp_path):
     assert clone_gate.write_record({"long": {"id": "abcdefghijk"}}, tmp_path).exists()
     assert clone_gate.write_record({}, tmp_path) is None
+
+
+def test_cl6_a_dated_plan_is_cut_even_when_the_source_says_it():
+    today = dt.date(2026, 12, 5)
+    for s in ("The Venus Life Finder is scheduled for 2026.", "A probe is on its way to Venus.",
+              "It will launch soon.", "As of 2025 nothing has landed.", "By 2031 it ends."):
+        assert clone_gate.dated(s, today), s
+    for s in ("Venera 7 landed in 1970.", "The Sun will become a red giant in 5 billion years.",
+              "Its year lasts 225 days.", "Magellan mapped it from 1990 to 1994.",
+              "It reaches 2000 kelvin."):
+        assert not clone_gate.dated(s, today), s
+    got, answered = clone_gate.check_sentences(["It is scheduled for launch.", "It is hot."], "s",
+                                               _asker())
+    assert answered and got == {"It is scheduled for launch.": "dated", "It is hot.": "supported"}

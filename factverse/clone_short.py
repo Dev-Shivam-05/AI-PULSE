@@ -16,7 +16,7 @@ from factverse import captions, clone_gate, explainer, llm
 from factverse import config as fv
 
 MIN_SPOKEN, MAX_SPOKEN = 55, 140          # words after the check (the writer is asked 90-110)
-TRIES = 2
+TRIES = 3
 KICKER = "HOW IT WORKS"
 CAPTION_MARGIN_V = 380                    # captions sit below the board (it ends at y=1400)
 
@@ -28,8 +28,11 @@ It answers ONE concrete how or why question from the SOURCE with a drawn board.
 Rules:
 - Every fact, name, date and number MUST be stated in the SOURCE. Never add one.
 - Say it in your own words, in short spoken sentences. Never copy a sentence from the SOURCE.
-- narration: 90-110 words. Start with the question. Explain the steps in order. End with a
+- narration: 100-120 words. Start with the question. Explain the steps in order. End with a
   short check question the viewer can answer ("Which step ...?").
+- Nothing about plans, schedules or future missions.
+- A number may appear in title, label or detail only if the narration says that same number
+  in digits. Simplest: put no numbers there.
 - title: the board's headline, at most 6 words.
 - steps: 3 to 5. label at most 4 words, detail at most 10 words, cue = 2 consecutive words
   copied exactly from the narration where that step is first said.
