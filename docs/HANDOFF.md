@@ -22,7 +22,11 @@ monetization, run space and history once for real (private), make cl-world ready
 |---|---|---|---|
 | cl-space | `-X_LM1gFEm4` (8.1 min) | `GKMCTXsoEtE` | **review these**; confidence 0.79, 1 soft claim unsupported |
 | cl-history | `8PHSUXiSEnI` (9.1 min) | `1jlCdtLB8NQ` | confidence 0.62, **6 soft claims unsupported: watch before publishing** |
+| cl-world | `057emorCoqE` (11.0 min) | `gyjgLaYIwrg` | confidence 0.92; about 3 of 15 sampled stills off topic; channel name still `worldmechanisms` |
 | cl-space (old) | `R_t92-TSs-g` | `s5QwjbATUKY` | **do not publish**: cut-off cards in the Short, credits incomplete |
+
+cl-world was set up by another session the same evening (`docs/CLONES-SETUP-LOG.md`); its run here
+used the shared Ollama writer.
 
 - Live test: `clone_live.py cl-space --stream --minutes 5 --privacy unlisted` exit 3, "live streaming
   is not enabled". No test URL exists. cl-history has no board; its marathon needs 3 h public.
