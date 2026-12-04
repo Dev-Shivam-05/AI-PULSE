@@ -117,23 +117,62 @@ needs the NEW token files.
   customisation page has three image slots (banner, picture, video watermark), so check the
   crop dialog's title.
 
-## cl-world (World Mechanisms): prepared, not run
+## cl-world: World Mechanisms (done 2026-12-04, 22:10-22:40 IST)
 
-Port 9243, profile `C:\Users\A\.claude-os\yt-profiles\cl-world`. AI: the self-hosted Qwen
-(`AAZIKO_OLLAMA_URL`/`_API_KEY`, already on this machine) plus an OpenRouter free key as
-fallback (`CL_WORLD_OPENROUTER_API_KEY`, from openrouter.ai/keys, "Continue with Google").
-Brand files are ready in `assets/channels/cl-world/brand/`.
+Gmail worldmechanisms.explained@gmail.com. Port **9253**, profile
+`C:\Users\A\.claude-os\channel-profiles\cl-world` (opened by
+`scripts\ai_desk\open_channel_profile.ps1 -Channel cl-world`).
 
-```powershell
-cd E:\House\E\YOUTUBE\AI-PULSE-clones
-$a = "--channel","cl-world","--port","9243","--email","<world gmail>"
-py -3 channels\_setup\clone_setup.py @a channel        # prints the UC... id and the handle used
-py -3 channels\_setup\clone_setup.py @a --ucid UC... description
-py -3 channels\_setup\clone_setup.py @a --ucid UC... branding
-py -3 channels\_setup\clone_setup.py @a cloud          # project cl-world-yt + YouTube Data API v3
-py -3 channels\_setup\clone_setup.py @a consent        # consent + Desktop client + test user
-py -3 channels\_setup\clone_setup.py @a --python "C:\Users\A\AppData\Local\Programs\Python\Python312\python.exe" token
+| Step | Status | Detail |
+|---|---|---|
+| YouTube channel | done | `UCkOr1BfYUqdM45g-wtH-ZNQ` (main account). https://www.youtube.com/@world.mechanisms |
+| Handle | done, changed | `@world.mechanisms`. `@worldmechanisms` was taken |
+| Channel name | **open** | Shows `worldmechanisms`. YouTube refused "World Mechanisms" (see below) |
+| Description | done | Built from `channels/cl-world.json` fields. Text below |
+| Profile picture and banner | done | `logo_800.png`, `banner_2560x1440.jpg`. Checked logged out and through the API |
+| Links | none | No link is written down for any clone channel |
+| Cloud project | done | `cl-world-yt`, with YouTube Data API v3 enabled |
+| OAuth consent | **In production** | External, app name "World Mechanisms", home/privacy/terms and authorised domain set. Not submitted for verification |
+| Test user | done | worldmechanisms.explained@gmail.com |
+| Desktop OAuth client | done | `channels/cl-world/client_secret.json` (gitignored) |
+| YouTube token | done | `channels/cl-world/youtube_token.pickle` (gitignored), issued under production consent. `channels.list(mine)` returns the channel. Refresh token present, 4 scopes |
+| OpenRouter key | done | "Continue with Google", no payment method added. Key `cl-world-writer`, $1 limit, no expiry, saved to `channels/cl-world/.env` as `OPENROUTER_API_KEY`. `GET /api/v1/key` returns 200 |
+| Gemini key | skipped | cl-world's writer chain is `ollama` then `openrouter`, so a Gemini key would never be called |
+| Legal pages | done | World Mechanisms named on all three pages; redeployed to `starward-chronicle-legal` (branch `main`) |
+| Readiness | done | `py -3 scripts\clone_run.py cl-world --check` exits 0. Nothing was rendered or uploaded |
+
 ```
-Afterwards, check each step in Studio and through the API (`channels.list(mine)` with the new
-token). Then create the OpenRouter key by hand and save it to `channels/cl-world/.env` as
-`OPENROUTER_API_KEY`.
+How the world actually works.
+
+Documentary explainers on geography, trade and infrastructure: canals and shipping lanes, ports, borders, megaprojects, energy grids, rivers and dams, why cities are where they are, trade routes, railways.
+
+New documentaries every week.
+```
+
+### Open
+1. **Channel name.** The creation form said "This name can't be used" for "World Mechanisms", so
+   the channel was created with the account's default name. The rename in Studio then answered
+   "You entered too many names that can't be used. Try again in 24 hours." Try once more after
+   **2026-12-05 22:45 IST** (Studio, Customisation, Name). If it is refused again, the owner
+   picks another name. Do not keep retrying.
+2. **Phone verification** (`youtube.com/verify`, owner's phone). The API shows
+   `longUploadsStatus: eligible`, which means not verified yet.
+3. **The OpenRouter fallback model in code is dead.** `factverse/llm.py` defaults to
+   `nvidia/nemotron-3-super-120b-a12b:free`, which now returns HTTP 404 ("unavailable for
+   free"). With the new key, `nvidia/nemotron-3-ultra-550b-a55b:free` and
+   `nvidia/nemotron-3.5-lightning:free` returned HTTP 200. Until the default changes, cl-world
+   has no working fallback. The primary writer is fine: Ollama `/api/tags` returns 200 and
+   lists `qwen3.8:27b`.
+4. GitHub secrets were not set (no GitHub login on this PC). The local runner does not need them.
+
+### Findings
+- `clone_setup.py` printed `published: True` for branding, but nothing had been saved.
+  `_publish` treats a disabled Publish button as success. Check Studio or the API after each
+  step. A second run that waited for `update_channel_page_settings` saved both images.
+- `scripts/world_setup.ps1` and `docs/CLONES-WORLD-RUNBOOK.md` still say port 9243 and
+  `yt-profiles\cl-world`. The logged-in window is port 9253, `channel-profiles\cl-world`.
+- On the "Google hasn't verified this app" screen, `clone_setup.py token` has no handling for
+  Advanced, so the consent was clicked through by a separate one-off script.
+- OpenRouter's onboarding made two unused `Default key` entries ($100 limit, expire 2027-06-02),
+  and a first `cl-world-fallback` key whose value was never read. None is stored anywhere.
+  They can be deleted at openrouter.ai/keys.
