@@ -133,3 +133,64 @@ def test_realism_finish_off_is_todays_mux():
 def test_realism_switches_are_off_in_tests():
     assert fv.flag("realism", True) is False
     assert fv.flag("camera_moves", True) is False
+
+
+# ------------------------------------------------------------------ voice v2
+from factverse import tts_chatterbox as tc          # noqa: E402
+from factverse import ai_pipeline as ap             # noqa: E402
+
+
+def test_realism_chatterbox_job_reads_the_settings(monkeypatch):
+    monkeypatch.setenv("CHATTERBOX_MODEL", "original")
+    monkeypatch.setenv("CHATTERBOX_SPEED", "1.0")
+    j = tc.job("Hi . . . there")
+    assert j["model"] == "original" and j["speed"] == 1.0
+    assert j["sentence_gap"] == 0.16 and j["scene_gap"] == 0.45
+    assert j["exaggeration"] == 0.5 and j["cfg_weight"] == 0.5
+
+
+def test_realism_chatterbox_unavailable_without_an_interpreter(monkeypatch, tmp_path):
+    monkeypatch.setenv("CHATTERBOX_PYTHON", "")
+    assert tc.available() is False and tc.synth("x", str(tmp_path / "v.wav")) is None
+    monkeypatch.setenv("CHATTERBOX_PYTHON", str(tmp_path / "nope.exe"))
+    assert tc.available() is False
+
+
+def test_realism_chatterbox_falls_back_to_edge(monkeypatch):
+    monkeypatch.setattr(fv, "TTS_PROVIDER", "chatterbox")
+    monkeypatch.setenv("CHATTERBOX_PYTHON", "")
+    seen = {}
+
+    def _edge(text, voice, rate, out):
+        seen["voice"] = voice
+        return [(0.0, 0.3, "hi")]
+    monkeypatch.setattr(ap.captions, "synth_with_words", _edge)
+    monkeypatch.setattr(ap.tts_eleven, "available", lambda: False)
+    audio, words = ap.synthesize_voice("hi", {})
+    assert audio and words == [(0.0, 0.3, "hi")] and seen["voice"] == fv.VOICE
+
+
+def test_realism_chatterbox_used_when_installed(monkeypatch):
+    monkeypatch.setattr(fv, "TTS_PROVIDER", "chatterbox")
+    monkeypatch.setattr(tc, "available", lambda: True)
+    monkeypatch.setattr(tc, "synth", lambda text, out: out)
+    monkeypatch.setattr(ap.tts_eleven, "available", lambda: False)
+    monkeypatch.setattr(ap.captions, "synth_with_words",
+                        lambda *a: (_ for _ in ()).throw(AssertionError("edge must not run")))
+    audio, words = ap.synthesize_voice("one sentence.", {})
+    assert audio.endswith("voice.wav") and words is None
+
+
+def test_realism_word_factor_follows_the_voice_that_speaks(monkeypatch, tmp_path):
+    monkeypatch.delenv("VOICE_WORD_FACTOR", raising=False)
+    monkeypatch.setenv("TTS_PROVIDER", "chatterbox")
+    monkeypatch.setenv("VOICE", "en-US-EmmaMultilingualNeural")
+    monkeypatch.setenv("VOICE_RATE", "+10%")
+    monkeypatch.setenv("CHATTERBOX_PYTHON", "")
+    assert fv.voice_word_factor() == round(3.64 / 3.21, 3)            # CI: edge speaks
+    py = tmp_path / "python.exe"
+    py.write_text("")
+    monkeypatch.setenv("CHATTERBOX_PYTHON", str(py))
+    monkeypatch.setenv("CHATTERBOX_MODEL", "original")
+    monkeypatch.setenv("CHATTERBOX_SPEED", "1.0")
+    assert fv.voice_word_factor() == round(3.89 / 3.21, 3)

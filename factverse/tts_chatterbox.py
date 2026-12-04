@@ -33,7 +33,7 @@ def available() -> bool:
 def job(text: str) -> dict:
     """The worker's job file. PURE (reads settings only)."""
     return {"text": str(text),
-            "model": str(fv.setting("chatterbox_model", "turbo") or "turbo"),
+            "model": str(fv.setting("chatterbox_model", "original") or "original"),
             "exaggeration": float(fv.setting("chatterbox_exaggeration", 0.5) or 0.5),
             "cfg_weight": float(fv.setting("chatterbox_cfg", 0.5) or 0.5),
             "speed": float(fv.setting("chatterbox_speed", 1.0) or 1.0),

@@ -1611,7 +1611,7 @@ def synthesize_voice(narration: str, script: dict | None = None):
     if provider == "chatterbox":
         from factverse import tts_chatterbox
         if tts_chatterbox.available() and not _dialogue_segments(script or {}, narration, edge=True):
-            print(f"  🎙️  Chatterbox voice ({fv.setting('chatterbox_model', 'turbo')}, local, MIT)...")
+            print(f"  🎙️  Chatterbox voice ({fv.setting('chatterbox_model', 'original')}, local, MIT)...")
             out = tts_chatterbox.synth(narration, str(fv.TEMP / "voice.wav"))
             if out:
                 return out, None

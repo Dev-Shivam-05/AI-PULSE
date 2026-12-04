@@ -125,6 +125,8 @@ MEASURED_WPS = {
     ("edge", "en-US-AvaMultilingualNeural", "+10%"): 3.40,
     ("edge", "en-IN-NeerjaExpressiveNeural", "+10%"): 2.79,
     ("edge", "en-US-GuyNeural", "+5%"): 3.07,
+    # MAIC.1b (scripts/voice_compare_v2.py, output/voice_compare_v2/report.json)
+    ("chatterbox", "original", "1.0"): 3.89,
 }
 BUDGET_BASE = ("kokoro", "af_heart", "1.0")
 
@@ -145,6 +147,12 @@ def voice_word_factor() -> float:
     elif prov in ("kokoro", "clone"):
         key = ("kokoro", str(setting("kokoro_voice", "af_heart")),
                str(float(setting("voice_speed", 1.0) or 1.0)))
+    elif prov == "chatterbox" and Path(str(setting("chatterbox_python", "") or "")).is_file():
+        key = ("chatterbox", str(setting("chatterbox_model", "original")),
+               str(float(setting("chatterbox_speed", 1.0) or 1.0)))
+    elif prov == "chatterbox":
+        # no Chatterbox interpreter here (CI): edge speaks, so edge's pace sizes the words
+        key = ("edge", str(setting("voice", "en-US-GuyNeural")), str(setting("voice_rate", "+5%")))
     else:
         return 1.0
     wps = MEASURED_WPS.get(key)

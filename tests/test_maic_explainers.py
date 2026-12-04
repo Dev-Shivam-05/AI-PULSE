@@ -200,8 +200,10 @@ def test_maic_sting_args_pad_audio_to_length():
 
 # ------------------------------------------------------------------ voice
 def test_maic_config_default_is_the_edge_human_voice():
+    """MAIC.1b: Chatterbox is the provider; the edge voice below stays the fallback
+    (and is what speaks wherever `chatterbox_python` is not installed, e.g. CI)."""
     cfg = json.loads((Path(fv.BASE) / "config.json").read_text(encoding="utf-8"))
-    assert cfg["tts_provider"] == "edge"
+    assert cfg["tts_provider"] == "chatterbox" and cfg["chatterbox_python"] == ""
     assert cfg["voice"].endswith("Neural")
     rate = int(cfg["voice_rate"].strip("%+"))
     assert 8 <= rate <= 15
