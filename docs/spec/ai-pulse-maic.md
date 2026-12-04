@@ -87,5 +87,48 @@ config.json and OFF in `tests/conftest.py`. Every value below is a named constan
 | R6 | Music bed (`factverse/sounddesign.py`, `scripts/make_bed.py`) | the channel's OWN synthesised loop `assets/music/bed/aipulse_pad_01.mp3` (84 BPM, Am7-Fmaj7-Cmaj7-G6 pad + plucked arpeggio + sub, -20.4 LUFS, 91 s, CC0) |
 | R7 | Ducking | bed gain 0.16 before ducking (was a flat 0.07), `sidechaincompress` keyed by the voice: threshold 0.03, ratio 6, attack 15 ms, release 380 ms; fade in 1.0 s / out 2.0 s; voice at unity (`normalize=0`) |
 | R8 | Whooshes | 0.55 s filtered-noise sweep (400 Hz -> 4 kHz, panned L->R), loudest at 70 % of its length, peak 0.22; one per scene boundary except boundary 0 (the sting brings its own sound), none within 0.55 s of either end, at least 2.0 s apart. Learning Short: one per step reveal |
-| R9 | Captions | unchanged: karaoke (`\k`, active word gold), boxed when the pack is on (B9) |
+| R9 | Captions | karaoke (`\k`, active word gold), boxed when the pack is on (B9); with `realism` a pause of 0.3 s (`captions.PHRASE_GAP`, was 0.7) starts a new phrase, so phrases break at sentences and commas (measured: sentence ends 0.32-0.6 s, commas 0.28-0.44 s) |
 | R10 | Local whisper | `captions._decode16k` hands whisper ffmpeg-decoded samples, so local runs get real word timings (the PyAV 19 `metadata_errors` fallback is gone); CI unchanged |
+
+## Voice v2 (v3-MAIC.1b, `scripts/voice_compare_v2.py`, `factverse/tts_chatterbox.py`)
+
+Criteria written BEFORE picking: (1) the owner hears today's voices as synthetic, and the measurable
+sign of that is a flat read, so **pitch movement** decides among voices that (2) keep predicted MOS
+(UTMOS22 strong) >= 4.2, (3) say ChatGPT / Gemini / API / Claude right (whisper-small WER <= 0.05),
+(4) run "a bit faster" (3.6-4.0 words/s), (5) are licensed for commercial use. One passage, ~24 s.
+Clips: `output/voice_compare_v2/top1_chatterbox.mp3`, `top2_edge_emma.mp3`, `top3_kokoro_af_heart.mp3`.
+
+| Voice | Licence | UTMOS | WER | tech words | words/s | pitch st | pause share | CPU RTF |
+|---|---|---|---|---|---|---|---|---|
+| **Chatterbox original, exag 0.5 / cfg 0.5 (production worker)** | MIT | 4.25 | **0.011** | 4/4 | 3.89 | 5.01 | 0.22 | ~10 |
+| Chatterbox original, same settings, raw take | MIT | 4.48 | 0.033* | 4/4* | 3.76 | **5.79** | 0.29 | 8.8 |
+| Chatterbox original, exag 0.65 / cfg 0.35 | MIT | 4.25 | 0.022 | 4/4 | 3.79 | 5.16 | 0.28 | 7.2 |
+| Chatterbox Turbo | MIT | 4.36 | 0.044 | 3/4 | 3.24 | 2.58 | 0.44 | 16.0 |
+| edge Emma Multilingual +10% (MAIC.1 default) | free service | 4.45 | 0.022 | 4/4 | 3.72 | 4.50 | 0.28 | 0.3 |
+| edge Ava Multilingual +10% | free service | 4.44 | 0.033 | 3/4 | 3.60 | 3.15 | 0.32 | 1.2 |
+| edge Andrew Multilingual +10% | free service | 4.21 | 0.033 | 4/4 | 3.51 | 3.97 | 0.34 | 1.6 |
+| Kokoro af_heart x1.12 | Apache-2.0 | **4.51** | 0.011 | 4/4 | 3.84 | 2.67 | 0.30 | 0.5 |
+| Kokoro af_bella x1.12 | Apache-2.0 | 4.25 | 0.011 | 4/4 | 3.86 | 2.29 | 0.36 | 0.4 |
+| Kokoro am_michael x1.12 | Apache-2.0 | 4.31 | 0.011 | 4/4 | 3.54 | 3.00 | 0.35 | 0.5 |
+| Kokoro bf_emma x1.12 | Apache-2.0 | 4.32 | 0.011 | 4/4 | 4.12 | 1.92 | 0.28 | 0.4 |
+
+\* whisper wrote the spoken "Claude too" as "Claude2"; the voice said it right.
+Not tested: F5-TTS (pretrained weights CC-BY-NC, non-commercial), XTTS-v2 (CPML, non-commercial),
+Orpheus 3B (Apache-2.0, but a 3B Llama + SNAC decoder is far slower than Chatterbox on this CPU and
+needs a llama.cpp build; it cannot fit either budget below).
+
+Decision: `tts_provider` = `chatterbox`, `chatterbox_model` = `original`, exaggeration 0.5, cfg 0.5,
+speed 1.0 (1.05 measured 4.12 w/s: too fast once silences are trimmed), sentence breath 0.22 s,
+scene pause 0.45 s, each sentence generated alone with its own leading/trailing silence trimmed
+(-42 dB, 40 ms kept), one loudnorm to -18 LUFS. Pick reason: the highest pitch movement of every
+voice in every take (5.0-5.8 st vs Emma 4.5, Kokoro <= 3.0) at MOS 4.25-4.48 and near-zero WER;
+Kokoro's top MOS comes with the flattest read, which is the quality the owner rejects.
+
+How it runs: torch is NOT a pipeline dependency. The model runs in its own interpreter named by
+`chatterbox_python` (empty in config.json; set per machine, e.g. env `CHATTERBOX_PYTHON`).
+**On CPU it is ~9-10x slower than real time** (a 4-min narration = ~40 min on this laptop), so it
+does NOT fit the CI publish job (4 vCPU, 90 min with the render). Where `chatterbox_python` is
+unset or the worker fails, `synthesize_voice` falls through to edge Emma +10% (the fallback), and
+`voice_word_factor` sizes the script for the voice that actually speaks. The GPU on this PC
+(RTX 3070 Ti, 8 GB) had 2.2 GB free on 2026-12-04, held by the PIS project's Indic ASR server,
+so nothing here was measured on GPU.

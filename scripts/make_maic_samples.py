@@ -151,7 +151,11 @@ def short_sample() -> int:
     tmp = fv.TEMP / "learning_short"
     tmp.mkdir(parents=True, exist_ok=True)
     from factverse import ai_pipeline as ap
-    voice, edge_words = ap.synthesize_voice(HACK["narration"], {})
+    reuse = fv.TEMP / "voice.wav"
+    if os.environ.get("MAIC_REUSE_VOICE") == "1" and reuse.exists():   # re-mux only
+        voice, edge_words = str(reuse), None
+    else:
+        voice, edge_words = ap.synthesize_voice(HACK["narration"], {})
     if not voice:
         print("voice failed")
         return 1
@@ -169,7 +173,8 @@ def short_sample() -> int:
         print("board or end card failed")
         return 1
     ass = captions.build_ass(words, str(tmp / "captions.ass"), play_w=1080, play_h=1920,
-                             fontsize=66, max_words=3, margin_v=380, box=True)
+                             fontsize=66, max_words=3, margin_v=380, box=True,
+                             max_gap=captions.PHRASE_GAP)
     out = OUT / "sample_learning_short.mp4"
     # MAIC.1b: the bed ducked under the voice, a whoosh on each step reveal, one grade.
     from factverse import camera, sounddesign as sd

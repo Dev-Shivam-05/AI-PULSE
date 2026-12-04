@@ -172,6 +172,12 @@ def boxed_style(font: str, fontsize: int, margin_v: int) -> str:
             f"-1,0,0,0,100,100,0,0,3,9,0,2,80,80,{margin_v},1\n\n")
 
 
+# v3-MAIC.1b (spec R9): with `realism` on, a pause of PHRASE_GAP s starts a new caption
+# phrase. Measured on the Chatterbox learning Short: sentence ends leave 0.32-0.6 s, commas
+# 0.28-0.44 s, so 0.7 s never split and phrases ran across sentences ("would Step two").
+PHRASE_GAP = 0.3
+
+
 def build_ass(words, out_ass: str, play_w: int = LAYOUT_W, play_h: int = LAYOUT_H,
               font: str = "Arial", fontsize: int = 50, max_words: int = 4,
               max_gap: float = 0.7, margin_v: int = 70, box: bool = False) -> str:

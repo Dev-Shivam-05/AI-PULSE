@@ -126,7 +126,7 @@ MEASURED_WPS = {
     ("edge", "en-IN-NeerjaExpressiveNeural", "+10%"): 2.79,
     ("edge", "en-US-GuyNeural", "+5%"): 3.07,
     # MAIC.1b (scripts/voice_compare_v2.py, output/voice_compare_v2/report.json)
-    ("chatterbox", "original", "1.0"): 3.89,
+    ("chatterbox", "original", "1.0"): 3.72,   # learning Short, 170 words, 0.22 s breaths
 }
 BUDGET_BASE = ("kokoro", "af_heart", "1.0")
 

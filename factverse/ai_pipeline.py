@@ -2696,7 +2696,8 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
     # the LAYOUT space, not the 1080p canvas: libass scales it (v3-G.4 decision 3)
     ass = captions.build_ass(words, str(fv.TEMP / "captions.ass"),
                              play_w=captions.LAYOUT_W, play_h=captions.LAYOUT_H,
-                             box=brandpack.on())   # spec ai-pulse-maic: a backing strip
+                             box=brandpack.on(),   # spec ai-pulse-maic: a backing strip
+                             max_gap=captions.PHRASE_GAP if fv.flag("realism", True) else 0.7)
     # on-screen source chips during fact delivery (content timeline; frames carry
     # the overlay through the cold-open re-order untouched)
     cites = []

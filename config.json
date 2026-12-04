@@ -9,7 +9,7 @@
     "chatterbox_exaggeration": 0.5,
     "chatterbox_cfg": 0.5,
     "chatterbox_speed": 1.0,
-    "chatterbox_sentence_gap": 0.16,
+    "chatterbox_sentence_gap": 0.22,
     "chatterbox_scene_gap": 0.45,
     "kokoro_voice": "af_heart",
     "voice_speed": 1.0,

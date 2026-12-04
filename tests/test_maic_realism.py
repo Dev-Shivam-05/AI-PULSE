@@ -145,7 +145,7 @@ def test_realism_chatterbox_job_reads_the_settings(monkeypatch):
     monkeypatch.setenv("CHATTERBOX_SPEED", "1.0")
     j = tc.job("Hi . . . there")
     assert j["model"] == "original" and j["speed"] == 1.0
-    assert j["sentence_gap"] == 0.16 and j["scene_gap"] == 0.45
+    assert j["sentence_gap"] == 0.22 and j["scene_gap"] == 0.45
     assert j["exaggeration"] == 0.5 and j["cfg_weight"] == 0.5
 
 
@@ -193,4 +193,14 @@ def test_realism_word_factor_follows_the_voice_that_speaks(monkeypatch, tmp_path
     monkeypatch.setenv("CHATTERBOX_PYTHON", str(py))
     monkeypatch.setenv("CHATTERBOX_MODEL", "original")
     monkeypatch.setenv("CHATTERBOX_SPEED", "1.0")
-    assert fv.voice_word_factor() == round(3.89 / 3.21, 3)
+    assert fv.voice_word_factor() == round(3.72 / 3.21, 3)
+
+
+def test_realism_phrase_gap_splits_at_sentence_pauses(tmp_path):
+    from factverse import captions
+    words = [(0.0, 0.3, "would"), (0.62, 0.9, "Step"), (0.9, 1.2, "two")]   # 0.32 s pause
+    old = captions.build_ass(words, str(tmp_path / "a.ass"), max_words=3)
+    new = captions.build_ass(words, str(tmp_path / "b.ass"), max_words=3,
+                             max_gap=captions.PHRASE_GAP)
+    assert Path(old).read_text(encoding="utf-8").count("Dialogue:") == 1
+    assert Path(new).read_text(encoding="utf-8").count("Dialogue:") == 2

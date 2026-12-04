@@ -37,7 +37,7 @@ def job(text: str) -> dict:
             "exaggeration": float(fv.setting("chatterbox_exaggeration", 0.5) or 0.5),
             "cfg_weight": float(fv.setting("chatterbox_cfg", 0.5) or 0.5),
             "speed": float(fv.setting("chatterbox_speed", 1.0) or 1.0),
-            "sentence_gap": float(fv.setting("chatterbox_sentence_gap", 0.16) or 0.16),
+            "sentence_gap": float(fv.setting("chatterbox_sentence_gap", 0.22) or 0.22),
             "scene_gap": float(fv.setting("chatterbox_scene_gap", 0.45) or 0.45),
             "ffmpeg": fv.FFMPEG or "ffmpeg"}
 
@@ -49,7 +49,8 @@ def synth(text: str, out_wav: str) -> str | None:
         jf = Path(out_wav).with_suffix(".job.json")
         jf.write_text(json.dumps(job(text)), encoding="utf-8")
         r = subprocess.run([python(), str(WORKER), str(jf), str(out_wav)],
-                           capture_output=True, text=True, timeout=TIMEOUT_S)
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=TIMEOUT_S)
         if r.returncode == 0 and Path(out_wav).exists() and Path(out_wav).stat().st_size > 10000:
             print(f"   chatterbox: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ''}")
             return str(out_wav)
