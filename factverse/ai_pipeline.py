@@ -48,6 +48,8 @@ from factverse import branding
 from factverse import voice
 from factverse import tts_kokoro
 from factverse import tts_eleven
+from factverse import explainer
+from factverse import brandpack
 from factverse import thumbnail
 from factverse import infographics
 from factverse import screencap
@@ -579,6 +581,10 @@ def _output_contract(scene_range: str, words_per_scene: str, tool: bool = False,
                "still have AFTER this video and that it does NOT answer (a setup case, a limit, "
                "a comparison). Never a question the video answers.")
         mem_json = '"question_answered":"...","questions_open":["..."],\n'
+    if fv.flag("explainers", False):
+        # spec ai-pulse-maic: one OpenMAIC-style board per long-form (explainer.place)
+        mem += "\n" + explainer.WRITER_RULE
+        mem_json += explainer.WRITER_JSON
     return f"""OUTPUT FIELDS:
 - titles: 3 DIFFERENT title options, each <=60 chars, the key ENTITY (model/company/tool name)
   in the first 30 chars, ONE concrete number where honest, consequence framing over event
@@ -1313,7 +1319,10 @@ _CARRY = ("format", "grounding", "roundup_items", "signal_title", "synthesis_cla
           # reset them to empty; "followup" is run()'s and is popped in _validate_script
           "question_answered", "questions_open", "followup",
           # v3-R D11: the one-line answer — description line 1 and the channel comment
-          "answer_line")
+          "answer_line",
+          # spec ai-pulse-maic: the writer's "how it works" board - model-authored, so
+          # CARRIED (a rewrite pass that drops it silently removes the explainer)
+          "explainer")
 
 
 def _carry_over(src: dict, dst: dict) -> dict:
@@ -1551,13 +1560,18 @@ Return ONLY the full tightened JSON (same schema)."""
 
 
 # --------------------------------------------------------------- voice
-def _dialogue_segments(script: dict, narration: str):
+def _dialogue_segments(script: dict, narration: str, edge: bool = False):
     """(voice, text) segments for the two-voice show; None when not a dialogue."""
     scenes = script.get("scenes", [])
     if not any(sc.get("speaker") for sc in scenes):
         return None
     voice_a = fv.KOKORO_VOICE
     voice_b = str(fv.setting("kokoro_voice_b", fv.setting("kokoro_voice_analyst", "am_michael")))
+    if edge:
+        # spec ai-pulse-maic "Voice": the edge route's second voice (none -> one voice)
+        voice_a, voice_b = str(fv.VOICE), str(fv.setting("edge_voice_b", "") or "")
+        if not voice_b or voice_b == voice_a:
+            return None
     segs, cur_v, cur_t = [], None, []
     for sc in scenes:
         v = voice_b if sc.get("speaker") in ("b", "analyst") else voice_a
@@ -1607,8 +1621,46 @@ def synthesize_voice(narration: str, script: dict | None = None):
         print("   ⚠️ Kokoro unavailable — falling back to edge-tts.")
 
     audio = str(fv.TEMP / "voice.mp3")
+    if provider == "edge":
+        segs = _dialogue_segments(script or {}, narration, edge=True)
+        if segs:
+            print(f"  🎙️  Two-voice narration, edge neural ({len(segs)} turns)...")
+            out = _edge_multi(segs, audio)
+            if out:
+                return out, None
+        print(f"  🎙️  Edge neural voice '{fv.VOICE}' at {fv.RATE} (free)...")
     words = captions.synth_with_words(narration, fv.VOICE, fv.RATE, audio)
     return (audio, words) if words else (None, None)
+
+
+def _edge_concat_args(parts: list, out: str) -> list:
+    """One mp3 from the turns, a 0.18 s breath after each (tts_kokoro._GAP_SECONDS)."""
+    args = [fv.FFMPEG or "ffmpeg", "-y", "-loglevel", "error"]
+    for p in parts:
+        args += ["-i", p]
+    chains = "".join(f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur=0.18[a{i}];"
+                     for i in range(len(parts)))
+    graph = chains + "".join(f"[a{i}]" for i in range(len(parts))) + \
+        f"concat=n={len(parts)}:v=0:a=1[a]"
+    return args + ["-filter_complex", graph, "-map", "[a]", "-c:a", "libmp3lame", "-q:a", "2", out]
+
+
+def _edge_multi(segs: list, out: str):
+    """The two-voice show on the edge route: each turn spoken by its own voice, then
+    joined. Word timings come from whisper on the joined file (as for kokoro)."""
+    try:
+        import subprocess
+        parts = []
+        for k, (v, text) in enumerate(segs):
+            part = str(fv.TEMP / f"voice_turn_{k:02d}.mp3")
+            if not captions.synth_with_words(text, v, fv.RATE, part):
+                return None
+            parts.append(part)
+        r = subprocess.run(_edge_concat_args(parts, out), capture_output=True, text=True, timeout=600)
+        return out if r.returncode == 0 and Path(out).exists() else None
+    except Exception as e:  # noqa: BLE001 - fall back to the single voice
+        print(f"   ⚠️ two-voice edge narration failed: {type(e).__name__}")
+        return None
 
 
 def _tool_short_name(script: dict) -> str:
@@ -2598,6 +2650,11 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         if evidence.admissible(script.get("evidence")) and evidence.place_clip(
                 script, scene_clips, shares) is None:
             print("  ⚠️ evidence clip could not be placed — scene 1 keeps its recording.")
+    if not arm:
+        # spec ai-pulse-maic: the "how it works" board REPLACES one scene's clips (never
+        # stacks), rendered to that scene's exact length - after every inject_* and
+        # BEFORE recut, which then skips the replaced recording slots. Fail soft.
+        explainer.place(script, scene_clips, durs, words)
     if cap:
         # spec v3-B.5: the recording was chunked before the narration existed, so
         # step5_build looped every chunk shorter than its slot. Recut it now, to the
@@ -2636,6 +2693,10 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
             cites.append((starts[i] + 0.4, starts[i] + 6.4, src_chip))
     cites = cohort_label_chip(script, starts) + cites
     video = captions.burn_ass(video, ass, citations=cites)
+    if not arm:
+        # spec ai-pulse-maic brand pack: the lower third, once, early in scene 2 (content
+        # timeline - the sting / cold-open reorder below carries it along)
+        video = brandpack.apply_lower_third(video, brandpack.lower_third_at(starts))
 
     if arm or cohort_on():
         # round 3 §2: NO brand-only sting anywhere in a pilot video, and the human
