@@ -465,13 +465,29 @@ def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
     return found[:want]
 
 
+def screen_still(path: str, subject: str, narration: str = "", judge=None) -> bool:
+    """v3-CL.6: a still that names the subject can still be the wrong picture (a coast
+    satellite shot in a wetlands video) or a diagram nobody can read. No answer keeps the
+    still: the finished video is judged again and that gate is the one that blocks."""
+    from factverse import vision
+    v = (judge or vision.judge_still)(path, subject, narration)
+    if v is None:
+        return True
+    ok = v["relevant"] and not v["text_heavy"]
+    if not ok:
+        print(f"[skip still: {v.get('shows', '')[:40]}]", end=" ")
+    return ok
+
+
 def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "commons",
                 credits: list | None = None, anchor: str = "",
-                entities: list[str] | None = None, narration: str = "") -> list[str]:
+                entities: list[str] | None = None, narration: str = "",
+                screen=None) -> list[str]:
     """Stills -> Ken Burns clips for one scene. Credits are appended to `credits`.
     With an `anchor` (the video's subject) every still must name it or come from the
     Wikipedia article of the subject or of an entity the script names (v3-CL.2)."""
-    found = scene_candidates(query, anchor, provider, want=count + 3,
+    # v3-CL.6: `screen(path) -> bool` looks at the picture itself; ask for spares
+    found = scene_candidates(query, anchor, provider, want=count + (6 if screen else 3),
                              entities=entities, narration=narration)
     clips = []
     for i, im in enumerate(found):
@@ -484,6 +500,8 @@ def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "comm
             continue
         h = dhash(str(img))
         if is_duplicate(h):
+            continue
+        if screen and not screen(str(img)):
             continue
         if h is not None:
             _SEEN_HASHES.append(h)

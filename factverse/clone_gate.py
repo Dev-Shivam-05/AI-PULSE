@@ -1,0 +1,247 @@
+"""v3-CL.6: what a clone video must pass before it may go public (spec
+docs/spec/v3-CL.6-release-gate.md).
+
+  1. Facts, before the render: EVERY spoken sentence is checked against the source article.
+     An unsupported sentence is removed, never published.
+  2. Pictures, after the render: sampled frames are judged; too many off topic, or any cut-off
+     text, keeps the video private.
+
+An answer that did not arrive is never a pass.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from factverse import config as fv
+from factverse import vision
+
+BATCH = 12                    # sentences per verifier call
+EXCERPT_CHARS = 12000
+MAX_REMOVED_SHARE = 0.40      # more than this removed: what is left no longer holds together
+LONG_FRAMES, SHORT_FRAMES = 24, 8
+LONG_MAX_OFF, SHORT_MAX_OFF = 4, 1      # v3-CL.2's bar, "at least 10 of 12 frames on topic"
+GOOD = ("supported", "no_claim")
+
+_ABBREV = ("St.", "Mt.", "Mr.", "Mrs.", "Dr.", "vs.", "ca.", "c.", "e.g.", "i.e.", "U.S.", "No.")
+
+
+def sentences(text: str) -> list[str]:
+    t = " ".join(str(text or "").split())
+    if not t:
+        return []
+    for a in _ABBREV:
+        t = re.sub(rf"(?<![A-Za-z]){re.escape(a)}", a.replace(".", "\x00"), t)
+    parts = re.split(r"(?<=[.!?])\s+(?=[\"“'(]?[A-Z0-9])", t)
+    return [p.replace("\x00", ".").strip() for p in parts if p.strip()]
+
+
+def _words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9]+", str(text).lower().replace(",", ""))
+            if len(w) > 3 or w.isdigit()}
+
+
+def excerpts(source: str, about: str, budget: int = EXCERPT_CHARS) -> str:
+    """The paragraphs of the source that share the most words with `about`, in article order.
+    The old check read only the first 12,000 characters, so a true fact from a later section
+    was called unsupported."""
+    paras = [p.strip() for p in str(source or "").split("\n") if p.strip()]
+    if sum(len(p) + 1 for p in paras) <= budget:
+        return "\n".join(paras)
+    want = _words(about)
+    score = {i: sum(3 if w.isdigit() else 1 for w in want & _words(p)) for i, p in enumerate(paras)}
+    picked, used = [], 0
+    for i in [0] + sorted(range(1, len(paras)), key=lambda i: (-score[i], i)):
+        if used + len(paras[i]) + 1 <= budget:
+            picked.append(i)
+            used += len(paras[i]) + 1
+    return "\n".join(paras[i] for i in sorted(picked))
+
+
+def verdicts(batch: list[str], source: str, asker) -> list[str] | None:
+    """One verdict per sentence, matched by NUMBER (matching by text lost verdicts whenever the
+    model re-typed a space). None when the verifier did not answer at all."""
+    numbered = "\n".join(f"{i + 1}. {s}" for i, s in enumerate(batch))
+    d = asker(
+        "Check each numbered sentence of a documentary script against the SOURCE.\n"
+        "supported: every fact in it (name, number, date, cause, event) is stated in the source or "
+        "follows directly from it.\n"
+        "no_claim: a question, a transition, an address to the viewer, or an interpretation that "
+        "adds no new fact.\n"
+        "unsupported: it states a fact the source does not contain.\n"
+        "contradicted: the source says otherwise.\n"
+        'Return ONLY JSON {"results":[{"n":1,"verdict":"supported|no_claim|unsupported|contradicted"}]} '
+        "with one entry per sentence.\n\n"
+        f"SENTENCES:\n{numbered}\n\nSOURCE:\n{excerpts(source, ' '.join(batch))}")
+    if not isinstance(d, dict) or not isinstance(d.get("results"), list):
+        return None
+    got = {}
+    for r in d["results"]:
+        try:
+            got[int(r["n"])] = str(r["verdict"]).strip().lower()
+        except (KeyError, TypeError, ValueError):
+            continue
+    return [got.get(i + 1, "unverified") for i in range(len(batch))]
+
+
+def check_sentences(items: list[str], source: str, asker=None, cache: dict | None = None) -> tuple:
+    """({sentence: verdict}, answered). A sentence with no answer is 'unverified'."""
+    asker = asker or vision.ask
+    cache = {} if cache is None else cache
+    todo = [s for s in dict.fromkeys(items) if s not in cache]
+    answered = True
+    for i in range(0, len(todo), BATCH):
+        batch = todo[i:i + BATCH]
+        got = verdicts(batch, source, asker)
+        if got is None:
+            answered = False
+            continue
+        cache.update(zip(batch, got))
+    return {s: cache.get(s, "unverified") for s in items}, answered
+
+
+def prune_script(script: dict, source: str, asker=None, cache: dict | None = None) -> tuple:
+    """Remove every spoken sentence the source does not support. Returns (script, report).
+    With no source or no verifier the script is returned unchanged and report['verified'] is
+    False, which the release gate reads as 'stays private'."""
+    per_scene = [sentences(sc.get("narration", "")) for sc in script.get("scenes") or []]
+    flat = [s for group in per_scene for s in group]
+    report = {"checked": len(flat), "removed": [], "verified": False, "share_removed": 0.0}
+    if not str(source or "").strip() or not flat:
+        report["why"] = "no source text" if flat else "no narration"
+        return script, report
+    got, answered = check_sentences(flat, source, asker, cache)
+    if not answered:
+        report["why"] = "verifier did not answer"
+        return script, report
+    scenes = []
+    for sc, group in zip(script["scenes"], per_scene):
+        keep = [s for s in group if got[s] in GOOD]
+        report["removed"] += [s for s in group if got[s] not in GOOD]
+        if keep:
+            scenes.append(dict(sc, narration=" ".join(keep)))
+    report["share_removed"] = round(len(report["removed"]) / len(flat), 3)
+    if len(scenes) < 3 or report["share_removed"] > MAX_REMOVED_SHARE:
+        report["why"] = "too much of the script is unsupported"
+        return script, report
+    for i, sc in enumerate(scenes, 1):
+        sc["scene_num"] = i
+    report["verified"] = True
+    return dict(script, scenes=scenes), report
+
+
+def check_packaging(script: dict, source: str, asker=None) -> list[str]:
+    """Title and thumbnail words the source does not support (non-empty = stays private).
+    Unsupported sentences of the description's first paragraph are simply removed."""
+    head = [str(script.get(k) or "").strip() for k in ("title", "thumb_text")]
+    head = [h for h in head if h]
+    desc = str(script.get("description") or "")
+    first, sep, rest = desc.partition("\n\n")
+    parts = sentences(first)
+    got, answered = check_sentences(head + parts, source, asker)
+    if not answered:
+        return ["packaging could not be verified"]
+    if parts:
+        script["description"] = " ".join(p for p in parts if got[p] in GOOD) + sep + rest
+    return [h for h in head if got[h] not in GOOD]
+
+
+def _word_count(script: dict) -> int:
+    return sum(len(str(sc.get("narration", "")).split()) for sc in script.get("scenes") or [])
+
+
+def prepare_script(script: dict, min_words: int, grow, asker=None) -> tuple:
+    """The whole pre-render check: cut unsupported sentences, grow a script that got too
+    short (and check what was added), then check title and thumbnail. Never raises."""
+    source = str(script.get("grounding") or "")
+    try:
+        cache: dict = {}
+        out, report = prune_script(script, source, asker, cache)
+        if report["verified"] and _word_count(out) < 0.85 * min_words:
+            grown = grow(out, min_words)
+            if grown is not out:
+                again, second = prune_script(grown, source, asker, cache)
+                if second["verified"]:
+                    out = again
+                    report["removed"] += second["removed"]
+                    report["checked"] = max(report["checked"] + len(second["removed"]),
+                                            second["checked"])
+        out = dict(out)
+        report["unsupported_packaging"] = check_packaging(out, source, asker)
+        return out, report
+    except Exception as e:  # noqa: BLE001 — unverified means private, never a lost day
+        return script, {"checked": 0, "removed": [], "verified": False, "share_removed": 0.0,
+                        "unsupported_packaging": [], "why": f"check failed: {type(e).__name__}"}
+
+
+# ------------------------------------------------------------------ frames
+def frame_times(duration: float, n: int) -> list[float]:
+    return [round((i + 0.5) * duration / n, 2) for i in range(n)] if duration > 0 else []
+
+
+def _duration(path: str) -> float:
+    try:
+        r = subprocess.run([fv.FFPROBE or "ffprobe", "-v", "error", "-show_entries",
+                            "format=duration", "-of", "csv=p=0", str(path)],
+                           capture_output=True, text=True, timeout=60)
+        return float(r.stdout.strip())
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def frame_qa(video: str, subject: str, n: int, work: Path, judge=None, workers: int = 3) -> dict:
+    judge = judge or vision.judge_frame
+    work.mkdir(parents=True, exist_ok=True)
+    times = frame_times(_duration(video), n)
+    frames = []
+    for i, t in enumerate(times):
+        out = work / f"qa_{i:02d}.jpg"
+        out.unlink(missing_ok=True)
+        subprocess.run([fv.FFMPEG or "ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i",
+                        str(video), "-frames:v", "1", "-vf", "scale=768:-2", str(out)],
+                       capture_output=True, timeout=120)
+        frames.append((t, out))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        got = list(pool.map(lambda f: judge(str(f[1]), subject) if f[1].exists() else None, frames))
+    res = {"video": str(video), "frames": n, "judged": 0, "off_topic": [], "cut_text": []}
+    for (t, _), v in zip(frames, got):
+        if v is None:
+            continue
+        res["judged"] += 1
+        if not v["on_topic"] and not v["card"]:
+            res["off_topic"].append({"t": t, "shows": v["shows"]})
+        if v["cut_text"]:
+            res["cut_text"].append({"t": t, "shows": v["shows"]})
+    return res
+
+
+def qa_reasons(qa: dict | None, kind: str) -> list[str]:
+    """Why a video may not go public on its pictures; [] = pass."""
+    if not qa:
+        return ["no frame check"]
+    limit = LONG_MAX_OFF if kind == "long" else SHORT_MAX_OFF
+    out = []
+    if qa["judged"] < qa["frames"] or not qa["frames"]:
+        out.append(f"only {qa['judged']} of {qa['frames']} frames judged")
+    if len(qa["off_topic"]) > limit:
+        out.append(f"{len(qa['off_topic'])} of {qa['frames']} frames off topic (limit {limit})")
+    if qa["cut_text"]:
+        out.append(f"{len(qa['cut_text'])} frame(s) with cut-off text")
+    return out
+
+
+# ------------------------------------------------------------------ the run's record
+def write_record(record: dict, out_dir: Path | None = None) -> Path | None:
+    """output/<channel>/gate/<video id>.json. Called after the upload, so it may never raise."""
+    try:
+        d = out_dir or (fv.OUTPUT / "gate")
+        d.mkdir(parents=True, exist_ok=True)
+        path = d / f"{record['long']['id']}.json"
+        path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+        return path
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ gate record not written ({type(e).__name__}) — the video stays private")
+        return None

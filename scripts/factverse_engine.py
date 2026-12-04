@@ -227,13 +227,16 @@ def _channel_clips(q, sd, anchor="", entities=None, narration=""):
         return None
     from factverse import sources
     clips = []
+    screen = ((lambda p: sources.screen_still(p, anchor or q, narration))
+              if fv.CHANNEL_ID else None)
     if prov == "nasa":
         clips = sources.image_clips(q, sd, 2, provider="nasa", credits=IMAGE_CREDITS,
-                                    anchor=anchor, entities=entities, narration=narration)
+                                    anchor=anchor, entities=entities, narration=narration,
+                                    screen=screen)
     if len(clips) < 2:
         clips += sources.image_clips(q, sd, 2 - len(clips), provider="commons",
                                      credits=IMAGE_CREDITS, anchor=anchor,
-                                     entities=entities, narration=narration)
+                                     entities=entities, narration=narration, screen=screen)
     return clips
 
 

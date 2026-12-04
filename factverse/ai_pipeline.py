@@ -45,6 +45,7 @@ from factverse import config as fv
 from factverse import llm
 from factverse import sources
 from factverse import clone_ops
+from factverse import clone_gate
 from factverse import captions
 from factverse import branding
 from factverse import voice
@@ -3036,6 +3037,19 @@ def run(publish: bool = False, force_format: str | None = None,
         return _fall_back(publish, fmt, force_format, fallback, attempt)
     if fc.get("soft_failures"):
         print(f"  ⚠️ {len(fc['soft_failures'])} soft claim(s) unsupported — confidence reduced.")
+
+    # v3-CL.6: a clone speaks only sentences its source supports; the rest are cut here,
+    # before anything is rendered, and the report travels to the release gate
+    cl6 = None
+    if CLONE_LANE:
+        script, cl6 = clone_gate.prepare_script(
+            script, MIN_WORDS.get(script.get("format", fmt), 620), top_up)
+        print(f"  🔬 Sentence check: {cl6['checked']} checked, {len(cl6['removed'])} removed, "
+              f"{'verified' if cl6['verified'] else 'NOT verified: ' + cl6.get('why', '')}")
+        if cl6["verified"]:
+            fc = dict(fc, soft_failures=[])      # the unsupported sentences are gone
+        narration = " . . . ".join(sc["narration"] for sc in script["scenes"])
+        words_total = sum(len(sc["narration"].split()) for sc in script["scenes"])
 
     # Originality gates (the monetization-policy clause, machine-checkable)
     syn = gates.verify_synthesis(script, script.get("grounding", ""))
