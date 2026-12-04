@@ -191,6 +191,125 @@ def test_wiki_extract_fails_soft_offline(monkeypatch):
     assert sources.commons_images("x") == [] and sources.nasa_images("x") == []
 
 
+# ------------------------------------------------------------------ v3-CL.2 topic anchoring
+def test_topic_anchor_is_the_wikipedia_article_title():
+    from factverse import sources
+    assert sources.topic_anchor({"source_url": "https://en.wikipedia.org/wiki/Roman_concrete"}) \
+        == "Roman concrete"
+    assert sources.topic_anchor({"source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)"}) \
+        == "Mercury"
+    assert sources.topic_anchor({"source_url": "https://en.wikipedia.org/wiki/Caf%C3%A9_Royal"}) \
+        == "Café Royal"
+    assert sources.topic_anchor({"source_url": "https://example.com/wiki/Roman_concrete"}) == ""
+    assert sources.topic_anchor({}) == "" and sources.topic_anchor(None) == ""
+
+
+def test_topic_words_drop_short_and_stop_words():
+    from factverse import sources
+    assert sources.topic_words("Orbit of the Moon") == ["orbit", "moon"]
+    assert sources.topic_words("History of the Suez Canal") == ["suez", "canal"]
+    assert sources.topic_words("") == []
+
+
+def test_anchored_query_puts_the_subject_first_and_keeps_the_scene_noun():
+    from factverse import sources
+    # the 2026-12-04 dry run sent "volcanic rock" alone and got a balancing rock
+    assert sources.anchored_query("volcanic rock", "Roman concrete") == "Roman concrete volcanic rock"
+    # filler and words already in the subject are dropped, at most 2 scene words kept
+    assert sources.anchored_query("ancient Roman harbor breakwater photo", "Roman concrete") \
+        == "Roman concrete harbor breakwater"
+    assert sources.anchored_query("close up of concrete", "Roman concrete") == "Roman concrete"
+    assert sources.anchored_query("container ship", "") == "container ship"
+
+
+def test_candidate_queries_order_and_no_anchor():
+    from factverse import sources
+    assert sources.candidate_queries("container ship", "Suez Canal") == \
+        ["Suez Canal container ship", "container ship"]
+    assert sources.candidate_queries("container ship", "") == ["container ship"]
+    assert sources.candidate_queries("Suez Canal", "Suez Canal") == ["Suez Canal"]
+
+
+def test_relevance_counts_topic_words_at_word_starts():
+    from factverse import sources
+    w = ["roman", "concrete"]
+    assert sources.relevance("File:Ancient Roman concrete vault.jpg", w) == 2
+    assert sources.relevance("Romans built harbours", w) == 1        # plural still counts
+    assert sources.relevance("Lumber planks in a yard; Category:Wood", w) == 0
+    assert sources.relevance("Nicotine molecule ball and stick", w) == 0
+    assert sources.relevance("anything", []) == 0
+
+
+def _commons_page(i, title, desc="", cats="", lic="CC BY-SA 4.0"):
+    return {"index": i, "title": f"File:{title}",
+            "imageinfo": [{"width": 3000, "thumburl": f"https://upload.wikimedia.org/{i}.jpg",
+                           "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{title}",
+                           "extmetadata": {"LicenseShortName": {"value": lic},
+                                           "Artist": {"value": "A"},
+                                           "ImageDescription": {"value": desc},
+                                           "Categories": {"value": cats}}}]}
+
+
+def test_commons_filter_refuses_off_topic_files_and_ranks_by_topic_words(monkeypatch):
+    """The off-topic frames of the Roman-concrete dry run, as Commons answers."""
+    from factverse import sources
+    pages = [_commons_page(1, "Lumber planks.jpg", "Stacked pine boards", "Wood"),
+             _commons_page(2, "Pozzuoli harbour.jpg", "A Roman harbour", "Roman harbours"),
+             _commons_page(3, "Baseball crowd 1924.jpg", "Fans", "Baseball"),
+             _commons_page(4, "Opus caementicium.jpg", "Ancient Roman concrete wall", "Roman concrete"),
+             _commons_page(5, "Nicotine 3D.png", "ball and stick model", "Molecules")]
+    monkeypatch.setattr(sources, "_json",
+                        lambda url, params: {"query": {"pages": {str(p["index"]): p for p in pages}}})
+    got = sources.commons_images("lime", n=5, topic=["roman", "concrete"])
+    assert [g["url"].rsplit("/", 1)[-1] for g in got] == ["4.jpg", "2.jpg"]   # both words first
+    # without a topic the old behaviour is unchanged (ToolDojo never passes one)
+    assert len(sources.commons_images("lime", n=5)) == 5
+
+
+def test_scene_candidates_falls_back_to_the_topic_pool_never_to_a_bare_query(monkeypatch):
+    from factverse import sources
+    monkeypatch.setattr(sources, "_SEEN_URLS", set())
+    monkeypatch.setattr(sources, "_POOLS", {})
+    calls = []
+
+    def finder(q, n=3, topic=None):
+        calls.append((q, tuple(topic or ())))
+        if q == "Roman concrete":                      # the subject alone: the pool
+            return [{"url": f"https://upload.wikimedia.org/p{i}.jpg", "score": 2} for i in range(4)]
+        return []                                      # the scene's searches find nothing
+    monkeypatch.setattr(sources, "commons_images", finder)
+    got = sources.scene_candidates("volcanic rock", "Roman concrete", "commons", want=3)
+    assert [q for q, _ in calls] == ["Roman concrete volcanic rock", "volcanic rock", "Roman concrete"]
+    assert all(t == ("roman", "concrete") for _, t in calls)      # every search is filtered
+    assert len(got) == 3
+    # a pool still is handed out once per video
+    sources._SEEN_URLS.update(c["url"] for c in got)
+    again = sources.scene_candidates("harbour", "Roman concrete", "commons", want=3)
+    assert [c["url"] for c in again] == ["https://upload.wikimedia.org/p3.jpg"]
+    assert calls.count(("Roman concrete", ("roman", "concrete"))) == 1   # pool fetched once
+
+
+def test_nasa_filter_uses_title_description_and_keywords(monkeypatch):
+    from factverse import sources
+    items = [{"href": "https://images-assets.nasa.gov/a/collection.json",
+              "data": [{"title": "Shuttle launch", "description": "STS-1", "keywords": ["launch"]}]},
+             {"href": "https://images-assets.nasa.gov/b/collection.json",
+              "data": [{"title": "Apollo 11 retroreflector", "description": "",
+                        "keywords": ["Moon", "laser ranging"]}]}]
+    monkeypatch.setattr(sources, "_json", lambda url, params: {"collection": {"items": items}})
+    monkeypatch.setattr(sources, "_nasa_rendition", lambda href: href.replace("collection.json", "x~large.jpg"))
+    got = sources.nasa_images("q", n=3, topic=["orbit", "moon"])
+    assert len(got) == 1 and "/b/" in got[0]["url"]
+
+
+def test_engine_passes_the_subject_to_every_clone_image_search():
+    """The engine's 'last two words' retry sent an unanchored query; it must be gone."""
+    src = (ROOT / "scripts" / "factverse_engine.py").read_text(encoding="utf-8")
+    body = src[src.index("def _channel_clips"):src.index("def step3_download")]
+    assert body.count("anchor=anchor") == 2 and 'q.split()[-2:]' not in body
+    assert "sources.topic_anchor(script)" in src
+
+
 # ------------------------------------------------------------------ explainer lane
 def test_image_credit_block_dedupes_and_cuts_by_whole_lines():
     from factverse import ai_pipeline as ap

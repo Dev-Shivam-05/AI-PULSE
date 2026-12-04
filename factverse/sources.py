@@ -99,11 +99,72 @@ def _strip_html(s) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
 
 
-def commons_images(query: str, n: int = 3) -> list[dict]:
-    """[{url, credit, licence, page}] — bitmap files only, licence-checked."""
+# ------------------------------------------------------------------ topic anchoring
+# v3-CL.2: the model's visual_query alone ("lime chemical reaction", "volcanic rock") sent
+# Commons' full-text search anywhere — the Roman-concrete dry run showed lumber, a baseball
+# crowd and a nicotine molecule in 7 of 12 frames. Every query now carries the video's
+# subject (its Wikipedia article title), and a candidate whose file name, description and
+# categories never name that subject is refused.
+_ANCHOR_STOP = {"the", "and", "for", "with", "from", "into", "list", "history", "of", "in",
+                "on", "at", "to", "a", "an", "by", "its", "their"}
+# words that say nothing about WHAT is pictured; dropped from a scene's key noun
+_QUERY_FILLER = {"the", "and", "with", "from", "into", "view", "photo", "image", "picture",
+                 "close", "closeup", "macro", "shot", "scene", "footage", "aerial", "detail",
+                 "modern", "ancient", "old", "new", "large", "small", "big", "people", "person",
+                 "showing", "being", "made", "using", "of", "in", "on", "at", "a", "an", "to"}
+TOPIC_POOL_N = 40               # topic-only stills kept per video for scenes with no anchored hit
+
+
+def topic_anchor(script: dict) -> str:
+    """The video's subject: the title of the Wikipedia article that grounds it
+    ("https://en.wikipedia.org/wiki/Roman_concrete" -> "Roman concrete"). "" when the
+    script has no Wikipedia source. PURE."""
+    from urllib.parse import unquote
+    url = str((script or {}).get("source_url") or "")
+    m = re.match(r"https://en\.wikipedia\.org/wiki/([^?#]+)", url)
+    if not m:
+        return ""
+    title = unquote(m.group(1)).replace("_", " ")
+    title = re.sub(r"\s*\([^)]*\)\s*$", "", title)       # "Mercury (planet)" -> "Mercury"
+    return re.sub(r"\s+", " ", title).strip()[:80]
+
+
+def topic_words(anchor: str) -> list[str]:
+    """The words a relevant still must mention (any one of them). PURE."""
+    words = re.findall(r"[a-z0-9]+", str(anchor or "").lower())
+    return [w for w in words if len(w) >= 3 and w not in _ANCHOR_STOP]
+
+
+def anchored_query(visual_query: str, anchor: str) -> str:
+    """'<subject> <scene key noun>': the scene's own subject words (at most 2, filler and
+    words already in the anchor dropped) after the video's subject. PURE."""
+    anchor = str(anchor or "").strip()
+    have = set(topic_words(anchor))
+    words = [w for w in re.findall(r"[A-Za-z0-9]+", str(visual_query or ""))
+             if w.lower() not in _QUERY_FILLER and w.lower() not in have and len(w) >= 3]
+    return " ".join([anchor] + words[-2:]).strip()
+
+
+def relevance(text: str, words: list[str]) -> int:
+    """How many topic words `text` mentions (word start, so 'canal' matches 'canals'). PURE."""
+    t = str(text or "").lower()
+    return sum(1 for w in words if re.search(rf"\b{re.escape(w)}", t))
+
+
+def _commons_text(page: dict, meta: dict) -> str:
+    keys = ("ObjectName", "ImageDescription", "Categories")
+    return " ".join([str(page.get("title") or "")] +
+                    [_strip_html((meta.get(k) or {}).get("value")) for k in keys])
+
+
+def commons_images(query: str, n: int = 3, topic: list[str] | None = None) -> list[dict]:
+    """[{url, credit, licence, page, score}] — bitmap files only, licence-checked. With
+    `topic` words, a file whose name/description/categories mention none of them is
+    refused and the rest are ranked by how many they mention."""
     d = _json(COMMONS_API, {
         "action": "query", "format": "json", "generator": "search",
-        "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 12,
+        "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6,
+        "gsrlimit": min(50, max(12, n * 3)),
         "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920})
     out = []
     pages = sorted(((d.get("query") or {}).get("pages") or {}).values(),
@@ -119,12 +180,14 @@ def commons_images(query: str, n: int = 3) -> list[dict]:
         url = str(ii.get("thumburl") or ii.get("url") or "")
         if not url.startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")):
             continue
+        score = relevance(_commons_text(p, meta), topic) if topic else 0
+        if topic and score == 0:
+            continue
         artist = _strip_html((meta.get("Artist") or {}).get("value"))[:80] or "Unknown author"
         out.append({"url": url, "credit": f"{artist} / Wikimedia Commons", "licence": lic,
-                    "page": str(ii.get("descriptionurl") or "")})
-        if len(out) >= n:
-            break
-    return out
+                    "page": str(ii.get("descriptionurl") or ""), "score": score})
+    out.sort(key=lambda c: -c["score"])            # stable: search order within a score
+    return out[:n]
 
 
 def _nasa_rendition(collection_url: str) -> str:
@@ -154,21 +217,28 @@ def nasa_owned(data: dict) -> bool:
     return not re.search(r"\u00a9|\(c\)\s*\d{4}|copyright", blurb, re.I)
 
 
-def nasa_images(query: str, n: int = 3) -> list[dict]:
+def nasa_images(query: str, n: int = 3, topic: list[str] | None = None) -> list[dict]:
     d = _json(NASA_API, {"q": query, "media_type": "image"})
     out = []
-    for item in ((d.get("collection") or {}).get("items") or [])[:12]:
+    for item in ((d.get("collection") or {}).get("items") or [])[:max(12, n * 3)]:
         data = (item.get("data") or [{}])[0]
         if not nasa_owned(data):
+            continue
+        text = " ".join([str(data.get("title") or ""), str(data.get("description") or ""),
+                         " ".join(str(k) for k in (data.get("keywords") or []))])
+        score = relevance(text, topic) if topic else 0
+        if topic and score == 0:
             continue
         link = _nasa_rendition(str(item.get("href") or ""))
         if not link:
             continue
         centre = str(data.get("center") or "NASA")[:20]
         out.append({"url": link, "credit": f"{centre} / NASA", "licence": "NASA media (public domain)",
-                    "page": f"https://images.nasa.gov/details/{data.get('nasa_id', '')}"})
+                    "page": f"https://images.nasa.gov/details/{data.get('nasa_id', '')}",
+                    "score": score})
         if len(out) >= n:
             break
+    out.sort(key=lambda c: -c["score"])
     return out
 
 
@@ -241,15 +311,57 @@ def is_duplicate(h: int | None, seen: list[int] | None = None) -> bool:
     return h is not None and any(bin(h ^ s).count("1") <= DUP_BITS for s in seen)
 
 
-def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "commons",
-                credits: list | None = None) -> list[str]:
-    """Stills -> Ken Burns clips for one scene. Credits are appended to `credits`."""
+_SEEN_URLS: set = set()          # this process (= one video): a pool still is handed out once
+_POOLS: dict = {}                # (provider, anchor) -> topic-only candidates, fetched once
+
+
+def candidate_queries(query: str, anchor: str) -> list[str]:
+    """Search order for one scene: '<subject> <key noun>', then the scene's own query
+    (still filtered by the subject's words). Without an anchor, the query alone. PURE."""
+    if not str(anchor or "").strip():
+        return [str(query or "").strip()]
+    out = []
+    for q in (anchored_query(query, anchor), str(query or "").strip()):
+        if q and q not in out:
+            out.append(q)
+    return out
+
+
+def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
+                     want: int = 5) -> list[dict]:
+    """On-topic, not-yet-used candidates for one scene: anchored search, then the raw
+    query filtered by the subject, then the video's topic pool."""
     finder = nasa_images if provider == "nasa" else commons_images
-    found = finder(query, n=count + 3)
+    words = topic_words(anchor)
+    found: list[dict] = []
+
+    def _add(items):
+        for c in items:
+            if c["url"] not in _SEEN_URLS and all(c["url"] != f["url"] for f in found):
+                found.append(c)
+
+    for q in candidate_queries(query, anchor):
+        if len(found) >= want:
+            break
+        _add(finder(q, n=want, topic=words or None))
+    if len(found) < want and words:
+        key = (provider, anchor)
+        if key not in _POOLS:
+            _POOLS[key] = finder(anchor, n=TOPIC_POOL_N, topic=words)
+        _add(_POOLS[key])
+    return found[:want]
+
+
+def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "commons",
+                credits: list | None = None, anchor: str = "") -> list[str]:
+    """Stills -> Ken Burns clips for one scene. Credits are appended to `credits`.
+    With an `anchor` (the video's subject) every still must name it (v3-CL.2)."""
+    found = scene_candidates(query, anchor, provider, want=count + 3)
     clips = []
     for i, im in enumerate(found):
         if len(clips) >= count:
             break
+        _SEEN_URLS.add(im["url"])
         ext = ".png" if im["url"].lower().endswith(".png") else ".jpg"
         img = download(im["url"], out_dir / f"still_{i}{ext}")
         if not img:
