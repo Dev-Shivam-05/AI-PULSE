@@ -26,7 +26,7 @@ PUSH_END = 1.10            # zoom at the end of a still (1.0 = full page view)
 GLIDE_START = 0.30         # s into a still when the cursor starts to move
 GLIDE_S = 0.90             # s the cursor takes to reach its target
 CLICK_S = 0.35             # s the click ring takes to expand and fade
-CURSOR_H = 40              # px, arrow height on the 1920x1080 canvas
+CURSOR_H = 54              # px, arrow height: the page is drawn at 3x, so is the pointer
 THREADS, BATCH = 4, 8      # frame-render threads, frames in flight per batch
 FOCUS_PRIORITY = ("pre", "h2", "h3", "table", "img", "h1")
 
@@ -64,12 +64,14 @@ def ease(t: float) -> float:
 
 
 def cursor_target(focus: dict | None) -> tuple[float, float]:
-    """Where the cursor rests: just inside the block's top-left text, the way a person
-    points at what they are reading. Centre of the frame when there is no block. PURE."""
+    """Where the cursor rests: at the block's left edge, the way a person points at
+    what they are reading. Centre of the frame when there is no block. PURE."""
     if not focus:
         return W * 0.5, H * 0.5
-    x = focus["x"] + min(focus["w"] * 0.12, 120)
-    y = focus["y"] + min(focus["h"] * 0.5, 60)
+    # tip in the block's left margin, low on its first lines: it points AT the text
+    # without sitting on a letter
+    x = focus["x"] + min(focus["w"] * 0.04, 24)
+    y = focus["y"] + min(focus["h"] * 0.75, 90)
     return min(W - 60, max(40, x)), min(H - 60, max(40, y))
 
 

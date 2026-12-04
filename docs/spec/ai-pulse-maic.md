@@ -71,3 +71,21 @@ At 3.64 w/s the same script is shorter; re-tune from the first CI day.
 45-60 s, 1080x1920: the board (kicker "AI HACK"), the default voice, karaoke captions (66 px,
 3 words, margin 380), brand end card 1.6 s. Answer-first: the hook sentence names the payoff.
 A scheduled lane is v3-MAIC.2 (needs a slot decision).
+
+## Realism (v3-MAIC.1b, owner 2026-12-04: "voice and video can be much more REALISTIC")
+
+Switches: `realism` (grade, grain, ducked bed, whooshes) and `camera_moves` (stills) are ON in
+config.json and OFF in `tests/conftest.py`. Every value below is a named constant in the file given.
+
+| # | Rule | Value |
+|---|---|---|
+| R1 | Camera on page stills (`factverse/camera.py`) | every readable still gets an eased push-in 1.00 -> `PUSH_END` 1.10 toward its focus block; Pillow `resize(box=floats)` per frame (sub-pixel, no zoompan shimmer); 4 threads, 8 frames in flight |
+| R2 | Focus block | first present of `pre`, `h2`, `h3`, `table`, `img`, `h1` in the viewport (largest of that tag), read by `FOCUS_JS` at screenshot time into `still_NNNN.json`; none = centre push |
+| R3 | Cursor | arrow 54 px tall drawn in code (the page is drawn at 3x); glides from where it stopped on the previous still to the block's left edge (x + min(4 % of w, 24), y + min(75 % of h, 90)), starting 0.30 s in, over 0.90 s (cubic ease), then a cyan click ring for 0.35 s |
+| R4 | Fallback | any camera failure -> the plain still-to-still video (D9 unchanged: no scroll, hard cuts between stills) |
+| R5 | Grade (`camera.GRADE_VF`) | eq contrast 1.05 / saturation 1.08 / gamma 0.98, colorbalance shadows teal (rs -0.02, bs +0.03) highlights warm (rh +0.02, bh -0.02), vignette PI/7, temporal grain `noise=alls=3` — one look over stock, stills, cards and the board |
+| R6 | Music bed (`factverse/sounddesign.py`, `scripts/make_bed.py`) | the channel's OWN synthesised loop `assets/music/bed/aipulse_pad_01.mp3` (84 BPM, Am7-Fmaj7-Cmaj7-G6 pad + plucked arpeggio + sub, -20.4 LUFS, 91 s, CC0) |
+| R7 | Ducking | bed gain 0.16 before ducking (was a flat 0.07), `sidechaincompress` keyed by the voice: threshold 0.03, ratio 6, attack 15 ms, release 380 ms; fade in 1.0 s / out 2.0 s; voice at unity (`normalize=0`) |
+| R8 | Whooshes | 0.55 s filtered-noise sweep (400 Hz -> 4 kHz, panned L->R), loudest at 70 % of its length, peak 0.22; one per scene boundary except boundary 0 (the sting brings its own sound), none within 0.55 s of either end, at least 2.0 s apart. Learning Short: one per step reveal |
+| R9 | Captions | unchanged: karaoke (`\k`, active word gold), boxed when the pack is on (B9) |
+| R10 | Local whisper | `captions._decode16k` hands whisper ffmpeg-decoded samples, so local runs get real word timings (the PyAV 19 `metadata_errors` fallback is gone); CI unchanged |
