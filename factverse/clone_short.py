@@ -67,8 +67,35 @@ def check(raw, grounding: str, asker=None) -> tuple:
         return None, "", dict(report, why=f"{len(narration.split())} supported words")
     if not explainer.numbers_ok(board, narration):
         return None, "", dict(report, why="a number on the board is not spoken")
+    if not cues_in_order(board, narration):
+        return None, "", dict(report, why="a step's cue is not spoken in order")
     report["verified"] = True
     return board, narration, report
+
+
+def _toks(text: str) -> list[str]:
+    return [t.strip(".'") for t in explainer._norm_words(text) if t.strip(".'")]
+
+
+def cues_in_order(board: dict, narration: str) -> bool:
+    """Every step's cue is spoken, in step order, before the closing question. A step whose
+    cue is missing is revealed on the even fallback slot, and the last slot is the board's
+    end: in bPnOu3z8KpM (2026-12-05) step 4's cue was in a sentence the check had cut, so
+    the fourth box appeared only as the Short ended. PURE."""
+    said = clone_gate.sentences(narration)
+    if len(said) > 1 and said[-1].endswith("?"):
+        said = said[:-1]                     # the check question repeats step words
+    toks, pos = _toks(" ".join(said)), 0
+    for s in board.get("steps") or []:
+        cue = _toks(s.get("cue", ""))
+        if not cue:
+            return False
+        hit = next((i for i in range(pos, len(toks) - len(cue) + 1)
+                    if toks[i:i + len(cue)] == cue), None)
+        if hit is None:
+            return False
+        pos = hit + len(cue)
+    return True
 
 
 def _copied(narration: str, grounding: str) -> bool:

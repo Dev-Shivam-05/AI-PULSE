@@ -16,14 +16,16 @@ def _verifier(bad=()):
     return ask
 
 
-def _raw(extra="", detail="light from hot stars"):
+def _raw(extra="", detail="light from hot stars", glow="Then the gas glows with light we can see."):
     narration = ("Why does a nebula glow? " + "Hot stars send out strong ultraviolet light into "
-                 "the cloud around them every single moment. " * 4 + extra +
-                 " Which step makes the gas shine?")
+                 "the cloud around them every single moment. " * 4 +
+                 "The light knocks electrons off the gas. " + glow + " " + extra +
+                 " Which step makes the gas glow?")
     return {"title": "Why nebulae glow", "narration": narration,
             "steps": [{"label": "Hot stars", "detail": detail, "cue": "hot stars"},
-                      {"label": "Gas ionized", "detail": "electrons knocked off"},
-                      {"label": "Gas glows", "detail": "light we can see"}]}
+                      {"label": "Gas ionized", "detail": "electrons knocked off",
+                       "cue": "knocks electrons"},
+                      {"label": "Gas glows", "detail": "light we can see", "cue": "gas glows"}]}
 
 
 def test_cl6_a_supported_board_passes():
@@ -67,3 +69,22 @@ def test_cl6_mux_keeps_the_board_length_and_burns_captions():
     args = clone_short.mux_args("b.mp4", "v.mp3", "learn.ass", 38.2, "o.mp4")
     assert "[0:v]ass=learn.ass[v];[1:a]apad,atrim=0:38.200[a]" in args
     assert args[args.index("-t") + 1] == "38.200" and args[-1] == "o.mp4"
+
+
+def test_cl6_a_step_whose_cue_was_cut_refuses_the_board():
+    """bPnOu3z8KpM (5 Dec): step 4's cue sat in a sentence the check cut, so the fourth box
+    was revealed on the fallback slot - the board's last second."""
+    board, _, report = clone_short.check(_raw(glow="Dragons say the gas glows now."), SOURCE,
+                                         _verifier(("Dragons",)))
+    assert board is None and "cue" in report["why"]
+
+
+def test_cl6_cues_must_be_spoken_in_order_and_not_only_in_the_closing_question():
+    board = {"steps": [{"cue": "hot stars"}, {"cue": "knocks electrons"}, {"cue": "gas glows"}]}
+    ok = "Hot stars shine. The light knocks electrons off. The gas glows. Which step?"
+    assert clone_short.cues_in_order(board, ok)
+    swapped = "The light knocks electrons off. Hot stars shine. The gas glows. Which step?"
+    assert not clone_short.cues_in_order(board, swapped)
+    only_q = "Hot stars shine. The light knocks electrons off. Why does the gas glows?"
+    assert not clone_short.cues_in_order(board, only_q)
+    assert not clone_short.cues_in_order({"steps": [{"cue": ""}]}, ok)
