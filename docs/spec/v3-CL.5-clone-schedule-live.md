@@ -26,6 +26,7 @@ Ordered by the owner through the Director, 2026-12-04. Why each number is here:
 | 10 | The channel's keys come from `channels/<id>/.env` (cl-world also the shared Ollama secrets file). ToolDojo's keys are blanked |
 | 11 | Scheduled tasks `AI-PULSE Clone <id>`: Mon, Tue, Thu, Sat at 06:00 / 07:30 / 09:00 IST (`scripts/clone_schedule.ps1`) |
 | 12 | `clones.yml` has no cron: the PC is the one publisher. It stays as a manual fallback. Never arm both |
+| 23 | A fact-check block gets up to 3 attempts in one run (nothing was uploaded yet). No other status is retried |
 
 ## 3. Live
 

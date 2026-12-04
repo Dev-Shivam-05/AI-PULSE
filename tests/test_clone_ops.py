@@ -194,3 +194,20 @@ def test_cl_run_world_reads_the_shared_ollama_file(tmp_path):
     keys = clone_run.own_keys("cl-world", tmp_path, shared)
     assert set(keys) == {"AAZIKO_OLLAMA_URL", "AAZIKO_OLLAMA_API_KEY", "OPENROUTER_API_KEY"}
     assert clone_run.own_keys("cl-space", tmp_path, shared) == {}
+
+
+def test_cl_run_retries_only_a_fact_check_block():
+    def _drive(statuses, results):
+        calls = {"n": 0}
+
+        def _once():
+            calls["n"] += 1
+            return results[calls["n"] - 1]
+
+        got = clone_run.run_with_retries(_once, lambda: statuses[calls["n"] - 1])
+        return got, calls["n"]
+
+    ok = {"status": "PUBLISHED"}
+    assert _drive(["FACTCHECK_BLOCKED", "PUBLISHED"], [None, ok]) == (ok, 2)
+    assert _drive(["FACTCHECK_BLOCKED"] * 3, [None] * 3) == (None, 3)
+    assert _drive(["UPLOAD_FAILED"], [None]) == (None, 1)

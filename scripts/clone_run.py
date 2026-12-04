@@ -148,6 +148,21 @@ def nvenc_available() -> bool:
         return False
 
 
+MAX_ATTEMPTS = 3        # the pipeline's own MAX_DAY_ATTEMPTS
+
+
+def run_with_retries(run_once, last_status, attempts: int = MAX_ATTEMPTS):
+    """A forced format has no fallback inside the pipeline, so one blocked script would cost the
+    day. Retry ONLY a fact-check block: it happens before any upload, so a retry can never
+    publish a second copy."""
+    for n in range(1, attempts + 1):
+        res = run_once()
+        if res or n == attempts or last_status() != "FACTCHECK_BLOCKED":
+            return res
+        print(f"  ↪️  script blocked by the fact check — attempt {n + 1} of {attempts}", flush=True)
+    return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="render + upload one clone video")
     ap.add_argument("channel", choices=CLONES)
@@ -193,7 +208,9 @@ def main(argv=None) -> int:
         from factverse import ai_pipeline as pipeline
         mode = "PRIVATE" if clone_ops.private_only() else "SCHEDULED (public at the slot)"
         print(f"  ▶ {cid} {dt.datetime.now():%Y-%m-%d %H:%M} — uploads will be {mode}", flush=True)
-        res = pipeline.run(publish=True, force_format="evergreen")
+        res = run_with_retries(
+            lambda: pipeline.run(publish=True, force_format="evergreen"),
+            lambda: (pipeline.learn.read_runs(pipeline.RUNS_LOG) or [{}])[-1].get("status"))
         if not res:
             return 1
         print("  RESULT " + json.dumps(
