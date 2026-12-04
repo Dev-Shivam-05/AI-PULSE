@@ -331,9 +331,11 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default=str(DEFAULT_ROOT))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="skip the RAM guard (supervised runs only)")
+    ap.add_argument("--min-commit-gb", type=float, default=MIN_COMMIT_GB,
+                    help="supervised runs may lower the commit floor; never below 2.0 (stream dies ~1.6)")
     args = ap.parse_args(argv)
 
-    ok, why = ram_ok(memory_gb())
+    ok, why = ram_ok(memory_gb(), min_commit=max(args.min_commit_gb, 2.0))
     print(f"[desk] RAM guard: {'OK' if ok else 'REFUSED'} - {why}")
     if not ok and not args.force and not args.dry_run:
         return 3
