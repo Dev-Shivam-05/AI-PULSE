@@ -124,6 +124,7 @@ def test_master_second_pass_uses_the_measurement_and_a_limiter():
           ' "input_thresh" : "-25.4",\n "target_offset" : "0.4"\n}\n'
     m = snd.parse_loudnorm(err)
     assert m["input_i"] == "-15.10"
-    f = snd.master_pass2_args("a.wav", "b.wav", m)[5]
+    a = snd.master_pass2_args("a.wav", "b.wav", m)
+    f = a[a.index("-af") + 1]
     assert "linear=true" in f and "measured_I=-15.10" in f and "alimiter" in f
     assert snd.parse_loudnorm("no json") is None
