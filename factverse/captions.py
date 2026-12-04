@@ -147,9 +147,17 @@ def _ts(t: float) -> str:
 LAYOUT_W, LAYOUT_H = 1280, 720
 
 
+def boxed_style(font: str, fontsize: int, margin_v: int) -> str:
+    """spec ai-pulse-maic (review item 3): captions over a screen recording collided with
+    page text and avatars. BorderStyle 3 draws an opaque box behind each line in the
+    OUTLINE colour (libass): black at alpha 0x50 (~69% opaque), padding 9."""
+    return (f"Style: Live,{font},{fontsize},&H0000D7FF,&H00FFFFFF,&H50000000,&H00000000,"
+            f"-1,0,0,0,100,100,0,0,3,9,0,2,80,80,{margin_v},1\n\n")
+
+
 def build_ass(words, out_ass: str, play_w: int = LAYOUT_W, play_h: int = LAYOUT_H,
               font: str = "Arial", fontsize: int = 50, max_words: int = 4,
-              max_gap: float = 0.7, margin_v: int = 70) -> str:
+              max_gap: float = 0.7, margin_v: int = 70, box: bool = False) -> str:
     """Group words into short phrases and write a karaoke ASS (active word = cyan)."""
     lines, cur = [], []
     for (st, en, w) in words:
@@ -170,8 +178,9 @@ def build_ass(words, out_ass: str, play_w: int = LAYOUT_W, play_h: int = LAYOUT_
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
         "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
         "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Live,{font},{fontsize},&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,"
-        f"-1,0,0,0,100,100,0,0,1,4,1,2,80,80,{margin_v},1\n\n"
+        + (boxed_style(font, fontsize, margin_v) if box else
+           f"Style: Live,{font},{fontsize},&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,"
+           f"-1,0,0,0,100,100,0,0,1,4,1,2,80,80,{margin_v},1\n\n") +
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text\n"
     )
