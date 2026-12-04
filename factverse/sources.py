@@ -194,11 +194,13 @@ def still_clip_args(image: str, out: str, seconds: float, variant: int = 0,
     x = ["iw/2-(iw/zoom/2)", "0", "iw-iw/zoom"][variant % 3]
     vf = (f"scale={w * 2}:{h * 2}:force_original_aspect_ratio=increase,crop={w * 2}:{h * 2},"
           f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps={fps},"
-          # a JPEG decodes full-range (yuvj420p, "pc"); every other clip is limited
-          # range, and one full-range segment turns the dissolve join's output into
-          # yuvj444p and dropped it to hard cuts (cl-world dry run, 2026-12-04)
+          # Converted to limited range (a JPEG decodes full-range, yuvj420p) and then
+          # left UNTAGGED, like the generated stat card and the stock clips. A single
+          # segment whose colour tags differ makes ffmpeg reconfigure the dissolve
+          # graph mid-join, and the output stops early: 247 of 540 s on the cl-space
+          # dry run (2026-12-04), so every clone video fell back to hard cuts.
           f"scale=out_range=tv,format=yuv420p,"
-          f"setparams=range=tv:colorspace=bt470bg:color_primaries=bt470bg:color_trc=smpte170m")
+          f"setparams=range=unknown:colorspace=unknown:color_primaries=unknown:color_trc=unknown")
     return [fv.FFMPEG or "ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", image,
             "-vf", vf, "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast",
             "-crf", "20", "-pix_fmt", "yuv420p", "-an", out]

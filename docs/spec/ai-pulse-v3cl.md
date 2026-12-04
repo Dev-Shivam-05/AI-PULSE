@@ -35,7 +35,9 @@ long-form, every ToolDojo surface/experiment flag false (list: `OFF` in the gene
   replication gates all run on it. A topic without an article is skipped.
 
 ## 4. Visuals
-- Stills -> Ken Burns clips 14.0 s (`STILL_S`), 1920x1080, cover-scaled to 2x first, tagged bt470bg.
+- Stills -> Ken Burns clips 14.0 s (`STILL_S`), 1920x1080, cover-scaled to 2x first, converted to
+  limited range and left UNTAGGED, matching the generated stat card they can share a scene with
+  (a tagged still beside the untagged card cut the dissolve join to 247 of 540 s, 2026-12-04).
 - Commons: bitmap, width >= 1,000 px, licence PD / CC0 / CC BY / CC BY-SA only (NC, ND refused).
 - NASA: refused when the photographer / secondary creator is not NASA/JPL or the description
   carries a copyright notice; rendition ~large, else ~medium, else ~orig.

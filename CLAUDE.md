@@ -267,7 +267,12 @@ name that is not written there. If a decision is missing, add a row and get one 
 
 - **Mixed colour tags inside a scene make the dissolve join drop frames.** v3-P.2's untagged
   stills next to recording pieces lost 9 s and fell back to hard cuts. Opening clips are tagged
-  `bt470bg`; tag any new generated clip the same way.
+  `bt470bg`; tag any new generated clip the same way. **But a clip must match what shares its
+  SCENE:** the stat card and stock clips are untagged, so the v3-CL Ken Burns stills are untagged
+  too (tagged, they cut a clone dissolve join to 247 of 540 s, with ffmpeg reporting
+  "Reconfiguring filter graph"). The change is inside a segment, not between two of them. Find it
+  with `ffprobe -show_entries frame=color_space` per segment. A JPEG also decodes full-range
+  (yuvj420p), so convert it with `scale=out_range=tv`.
 - **Wording fixed by contract is recomputed where it is RENDERED, never carried in a dict.**
   The evidence `label` / status `wording`, and every catalog href, are rebuilt at render time.
   A clean merge of P.1 into K.1 silently swapped K.1's recompute for P.1's pass-through, so a
