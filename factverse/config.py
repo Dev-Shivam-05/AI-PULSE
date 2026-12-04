@@ -101,6 +101,32 @@ if CHANNEL_ID:
     CONFIG.update({k: v for k, v in _overlay.items() if not str(k).startswith("_")})
 
 
+def gpu_args(cmd: list, encoder: str | None = None) -> list:
+    """v3-CL.2: `FV_ENCODER=nvenc` (a LOCAL render on a machine with an NVIDIA GPU) swaps
+    every '-c:v libx264 [-preset P] [-crf N]' for '-c:v h264_nvenc -cq N -b:v 0' (N kept;
+    nvenc's own default preset, since x264 preset names do not exist there). Unset, the
+    command is returned unchanged: CI runners have no GPU, so ToolDojo never sees this.
+    PURE."""
+    enc = (os.environ.get("FV_ENCODER", "") if encoder is None else encoder).strip().lower()
+    cmd = list(cmd)
+    if enc != "nvenc" or "libx264" not in cmd:
+        return cmd
+    out, i = [], 0
+    while i < len(cmd):
+        a = cmd[i]
+        if a == "libx264" and out and out[-1] in ("-c:v", "-vcodec"):
+            out.append("h264_nvenc")
+        elif a == "-preset" and i + 1 < len(cmd):
+            i += 1                                   # x264 preset name: dropped
+        elif a == "-crf" and i + 1 < len(cmd):
+            out += ["-cq", str(cmd[i + 1]), "-b:v", "0"]
+            i += 1
+        else:
+            out.append(a)
+        i += 1
+    return out
+
+
 def setting(name: str, default=None):
     """Return a config.json value, overridable by an UPPER_CASE env var."""
     env = os.environ.get(name.upper())

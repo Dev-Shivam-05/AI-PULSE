@@ -333,9 +333,9 @@ def make_shorts(content_video, script, words, scene_starts=None,
             vf = f"crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale={VW}:{VH},setsar=1,{overlays}"
             # -ss BEFORE -i (input seeking): timestamps reset to 0, so the drawtext
             # enable= windows (hook first 3.5s, CTA last 6s) land where intended.
-            rc = subprocess.run([_ff(), "-y", "-ss", str(start), "-i", str(content_video), "-t", str(length),
+            rc = subprocess.run(fv.gpu_args([_ff(), "-y", "-ss", str(start), "-i", str(content_video), "-t", str(length),
                                  "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "22",
-                                 "-c:a", "aac", "-b:a", "128k", str(raw)],
+                                 "-c:a", "aac", "-b:a", "128k", str(raw)]),
                                 cwd=str(fonts_dir), capture_output=True, text=True, timeout=600)
         if not raw.exists() or raw.stat().st_size < 10000:
             try:

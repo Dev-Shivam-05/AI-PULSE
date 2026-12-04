@@ -244,10 +244,10 @@ def burn_ass(video: str, ass: str, citations=None) -> str:
     ff = fv.FFMPEG or "ffmpeg"
     try:
         vf = f"ass={ap.name}" + _citation_filters(citations, ap.parent)
-        r = subprocess.run(
+        r = subprocess.run(fv.gpu_args(
             [ff, "-y", "-i", str(video), "-vf", vf,
              "-c:v", "libx264", "-preset", "fast", "-crf", "21",
-             "-c:a", "copy", "-movflags", "+faststart", out],
+             "-c:a", "copy", "-movflags", "+faststart", out]),
             cwd=str(ap.parent), capture_output=True, text=True, timeout=1800)
         if r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 100000:
             os.replace(out, video)  # atomic: never leaves us with zero copies

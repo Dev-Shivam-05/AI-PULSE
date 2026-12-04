@@ -67,6 +67,7 @@ PRESET = "ultrafast"  # 10x faster than "fast" on CPU
 def safe_run(cmd, timeout=600, label=""):
     """Run subprocess safely — returns True/False, never crashes"""
     try:
+        cmd = fv.gpu_args(cmd)          # v3-CL.2: FV_ENCODER=nvenc on a local GPU render
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         if r.returncode != 0:
             # keep the last failure's stderr so unattended failures are diagnosable
@@ -666,11 +667,11 @@ def step5b_subs(video, srt):
 
     ok = False
     try:
-        r = subprocess.run(
+        r = subprocess.run(fv.gpu_args(
             ["ffmpeg","-y","-i",str(video),
              "-vf",f"subtitles={rel}:force_style='{style}'",
              "-c:v","libx264","-preset","fast","-crf","22",
-             "-c:a","copy","-movflags","+faststart", out],
+             "-c:a","copy","-movflags","+faststart", out]),
             cwd=work, capture_output=True, text=True, timeout=1200)
         ok = r.returncode == 0
         if not ok:

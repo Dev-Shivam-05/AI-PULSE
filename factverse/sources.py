@@ -278,7 +278,7 @@ def still_clip_args(image: str, out: str, seconds: float, variant: int = 0,
 
 def still_clip(image: str, out: str, seconds: float = 8.0, variant: int = 0) -> str | None:
     try:
-        r = subprocess.run(still_clip_args(image, out, seconds, variant),
+        r = subprocess.run(fv.gpu_args(still_clip_args(image, out, seconds, variant)),
                            capture_output=True, text=True, timeout=300)
         return out if r.returncode == 0 and Path(out).exists() and Path(out).stat().st_size > 20_000 else None
     except Exception:
