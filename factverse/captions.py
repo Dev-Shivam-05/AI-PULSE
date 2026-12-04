@@ -75,6 +75,22 @@ def synth_with_words(text: str, voice: str, rate: str, out_mp3: str):
 _WMODEL = None
 
 
+def _decode16k(path: str):
+    """The audio as 16 kHz mono float32 via ffmpeg, so whisper never opens the file
+    with PyAV: on this PC PyAV 19 rejects faster-whisper 1.2.1's `metadata_errors`
+    argument and every caption fell back to the edge estimate (MAIC.1 known issue).
+    Any decode failure returns the path, i.e. today's behaviour."""
+    try:
+        import numpy as np
+        r = subprocess.run([fv.FFMPEG or "ffmpeg", "-v", "error", "-i", str(path), "-ac", "1",
+                            "-ar", "16000", "-f", "f32le", "-"], capture_output=True, timeout=600)
+        if r.returncode == 0 and len(r.stdout) > 16000:
+            return np.frombuffer(r.stdout, dtype=np.float32).copy()
+    except Exception:
+        pass
+    return str(path)
+
+
 def transcribe_words(mp3: str):
     """Accurate word timings by transcribing the audio itself (free, local whisper).
 
@@ -86,7 +102,8 @@ def transcribe_words(mp3: str):
         if _WMODEL is None:
             from faster_whisper import WhisperModel
             _WMODEL = WhisperModel("base", device="cpu", compute_type="int8")
-        segments, _ = _WMODEL.transcribe(str(mp3), word_timestamps=True, beam_size=1)
+        segments, _ = _WMODEL.transcribe(_decode16k(str(mp3)), word_timestamps=True,
+                                         beam_size=1)
         words = []
         for seg in segments:
             for w in (getattr(seg, "words", None) or []):
