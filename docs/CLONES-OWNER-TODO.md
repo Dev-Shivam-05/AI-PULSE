@@ -12,6 +12,21 @@ window on this PC.
 | `cl-history` | history documentaries | **Chronicle Lane** @chroniclelane | Groq free tier (key from its own Gmail) | nightly AI desk |
 | `cl-world` | how the world works | **World Mechanisms** @worldmechanisms | Qwen 27B server, OpenRouter free as fallback | nightly AI desk |
 
+## Open now (2026-12-04, night)
+
+1. **Phone-verify cl-space and cl-history** at youtube.com/verify, each in its own channel
+   window. Without it there is no live, no custom thumbnail and no video over 15 minutes. Google
+   allows two channels per phone number per year, so cl-world needs a second number. Live can
+   take 24 hours to switch on after that; then say "verify ho gaya" and Claude runs the 5-minute
+   unlisted test.
+2. **Decide about publishing.** The first uploads are private (ids in docs/HANDOFF.md). To let
+   the schedule publish by itself, set `"upload_privacy": "schedule"` in `channels\<id>.json`.
+3. **cl-world:** make its Gmail, then `docs\CLONES-WORLD-RUNBOOK.md`.
+4. Keep `E:\House\E\YOUTUBE\AI-PULSE-clones`: the tokens, ledgers and scheduled tasks live there.
+
+Plan and dates: `docs\strategy\CLONES-MONETIZATION-PLAN.md`. Steps 1-3 below are done for
+cl-space and cl-history.
+
 ## What you do (about 10 minutes per channel)
 
 ### Step 1: Make 3 new Gmail accounts
@@ -60,8 +75,9 @@ To stop the desk: `Unregister-ScheduledTask -TaskName "AI-PULSE Nightly AI Desk"
 7. **Nightly AI desk**: after your Step 4 answer, Claude registers the scheduled task
    (`scripts\ai_desk\register_task.ps1 -Register`, daily 01:30, only on AC power, refuses when
    free RAM < 3 GB or free commit < 4 GB so the live stream is safe).
-8. **First supervised run** per channel in Actions (`Clone channels — Auto Publish`, channel =
-   `<id>`). Uploads go out PRIVATE and turn public at the channel's slot.
+8. **Publishing runs on this PC**, not in Actions: `scripts\clone_run.py <id>` and the tasks from
+   `scripts\clone_schedule.ps1` (spec `docs/spec/v3-CL.5-clone-schedule-live.md`). GitHub secrets
+   (step 6) are only needed if the manual Actions workflow is used.
 
 ## How the videos will look (spec `docs/spec/v3-CL.3-engaging-visuals.md`)
 Not stock photos + voice + captions any more: one illustration style per channel (ChatGPT
@@ -70,11 +86,11 @@ timelines (history), scale comparisons (space) and route/flow maps (world), a sh
 every 20-35 s instead of full captions, a hook in the first 30 s, and an original generated
 sound bed with cues. Prototype: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\cl-history-v3-proto\`.
 
-## Starward live board (unchanged, after the channel exists)
-Stream key into `E:\House\E\YOUTUBE\AI-PULSE\.env` as `CL_SPACE_STREAM_KEY=...` (Claude reads it
-from Studio in the cl-space profile, never prints it); test with
-`python scripts\clone_live.py cl-space --preflight`; sessions under 12 h, 2 windows a day.
-Only one encoder per upload line: ToolDojo's 24 h stream already uses this PC.
+## Live (after phone verification)
+No stream key to copy: `scripts\clone_live.py` creates the stream and broadcast through the API
+with the channel's own token. Test: `py -3 scripts\clone_live.py cl-space --stream --minutes 5
+--privacy unlisted`. Sessions are capped at 11.5 h. ToolDojo's 24 h stream already uses this PC's
+upload line, so add one clone stream first and watch it.
 
 ## Not built yet (docs/PHASES.md v3-CL rows)
 Space and world signature engines, the history atlas, wiring `visual_v3` into the full render,
