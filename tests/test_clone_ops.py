@@ -183,3 +183,14 @@ def test_cl_gemini_answer_split_over_parts_is_read_whole():
     assert llm._strip_json(llm._gemini_text(parts)) == {"title": "AB"}
     assert llm._gemini_text([]) is None
     assert llm._gemini_text(None) is None
+
+
+def test_cl_run_world_reads_the_shared_ollama_file(tmp_path):
+    shared = tmp_path / "ollama.env"
+    shared.write_text("AAZIKO_OLLAMA_URL=http://x\nAAZIKO_OLLAMA_API_KEY=k\n", encoding="utf-8")
+    d = tmp_path / "channels" / "cl-world"
+    d.mkdir(parents=True)
+    (d / ".env").write_text("OPENROUTER_API_KEY=o\n", encoding="utf-8")
+    keys = clone_run.own_keys("cl-world", tmp_path, shared)
+    assert set(keys) == {"AAZIKO_OLLAMA_URL", "AAZIKO_OLLAMA_API_KEY", "OPENROUTER_API_KEY"}
+    assert clone_run.own_keys("cl-space", tmp_path, shared) == {}

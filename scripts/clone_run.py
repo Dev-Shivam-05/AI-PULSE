@@ -33,6 +33,7 @@ from nightly import memory_gb, ram_ok  # noqa: E402 — one RAM rule for the who
 CLONES = ("cl-space", "cl-history", "cl-world")
 STATE_DIR = Path.home() / "AI-PULSE-desk"
 LOCK = STATE_DIR / "render.lock"
+SHARED_OLLAMA = Path.home() / ".claude-os" / "secrets" / "aaziko-ollama.env"
 # ToolDojo's secrets in <repo>/.env: config.py only fills what is missing, so an empty value
 # set first is what keeps them out of a clone's process
 TOOLDOJO_ONLY = ("GEMINI_API_KEY", "PEXELS_API_KEY", "YT_STREAM_KEY", "YT_STREAM_URL")
@@ -59,6 +60,14 @@ def channel_env(cid: str, base: dict, own: dict) -> dict:
     env["FV_CHANNEL"] = cid
     env["PYTHONIOENCODING"] = "utf-8"
     return env
+
+
+def own_keys(cid: str, root: Path = ROOT, shared: Path = SHARED_OLLAMA) -> dict:
+    """The channel's keys. cl-world's writer is the shared Ollama server, whose address and key
+    are not in the Windows environment: a scheduled task has to read them from the secrets file."""
+    keys = read_env_file(shared) if cid == "cl-world" else {}
+    keys.update(read_env_file(root / "channels" / cid / ".env"))
+    return keys
 
 
 def missing_steps(cid: str, root: Path = ROOT) -> list:
@@ -155,7 +164,7 @@ def main(argv=None) -> int:
             print(f"     - {g}")
         print("     See docs/CLONES-WORLD-RUNBOOK.md")
         return 3
-    env = channel_env(cid, dict(os.environ), read_env_file(ROOT / "channels" / cid / ".env"))
+    env = channel_env(cid, dict(os.environ), own_keys(cid))
     if a.shorts is not None:
         env["SHORTS_PER_DAY"] = str(max(0, a.shorts))
     if nvenc_available():

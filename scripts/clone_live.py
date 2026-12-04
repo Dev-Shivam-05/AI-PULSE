@@ -382,8 +382,7 @@ def main(argv=None) -> int:
         print(f"  ⛔ unknown clone {a.channel!r}")
         return 2
     # BEFORE any factverse import: the clone's own keys, ToolDojo's blanked
-    env = clone_run.channel_env(a.channel, dict(os.environ),
-                                clone_run.read_env_file(ROOT / "channels" / a.channel / ".env"))
+    env = clone_run.channel_env(a.channel, dict(os.environ), clone_run.own_keys(a.channel))
     if clone_run.nvenc_available():
         env.setdefault("FV_ENCODER", "nvenc")
     os.environ.update(env)
