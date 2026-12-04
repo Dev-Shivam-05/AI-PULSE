@@ -73,6 +73,8 @@
     "transitions": true,
     "explainers": true,
     "brand_pack": true,
+    "realism": true,
+    "camera_moves": true,
     "music_bed": true,
     "site_pages": true,
     "telegram": true,

@@ -315,17 +315,36 @@ def pick_bed(tracks, day_of_year: int):
     return tracks[day_of_year % len(tracks)] if tracks else None
 
 
-def mux_args(joined, audio_path, adur, final, bgm=None):
+def mux_args(joined, audio_path, adur, final, bgm=None, sfx=None, finish=False):
     """Final mux: video trimmed to the narration, voice, and the optional bed.
 
     amix's default normalize=1 divides every input by the input count, so the
     VOICE was mixed at half gain whenever a bed existed (measured -19.8 -> -25.7
     LUFS). normalize=0 keeps the voice at unity and the bed at MUSIC_VOLUME.
+
+    v3-MAIC.1b (`finish`, spec ai-pulse-maic "Realism"): the picture gets the one
+    colour grade + film grain (camera.GRADE_VF), the bed is DUCKED under the voice
+    (sounddesign.duck_graph) instead of a flat 0.07, and the optional `sfx` track
+    (whooshes on the transitions) is mixed on top. finish=False is today's mux.
     """
     tail = ["-map", "[v]", "-map", "[a]",
             "-c:v", "libx264", "-preset", "fast", "-crf", "22",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest",
             str(final)]
+    if finish:
+        from factverse import camera, sounddesign
+        ins = ["-i", str(joined), "-i", str(audio_path)]
+        bed_l = sfx_l = None
+        if bgm:
+            ins += ["-i", str(bgm)]
+            bed_l = f"{len(ins) // 2 - 1}:a"
+        if sfx:
+            ins += ["-i", str(sfx)]
+            sfx_l = f"{len(ins) // 2 - 1}:a"
+        graph = (f"[0:v]trim=0:{adur},setpts=PTS-STARTPTS,{camera.GRADE_VF}[v];"
+                 + sounddesign.duck_graph("1:a", bed_l, sfx_l, adur,
+                                          BED_FADE_IN_S, BED_FADE_OUT_S))
+        return ["ffmpeg", "-y", *ins, "-filter_complex", graph, *tail]
     if bgm:
         fade_out_at = max(0.0, float(adur) - BED_FADE_OUT_S)
         return ["ffmpeg", "-y", "-i", str(joined), "-i", str(audio_path), "-i", str(bgm),
@@ -596,7 +615,22 @@ def step5_build(script, scene_clips, audio_path, srt_path, scene_durs=None):
     else:
         print("  music: bed off (music_bed=false)")
 
-    ok = safe_run(mux_args(joined, audio_path, adur, final, bgm), timeout=1200)
+    # v3-MAIC.1b: grade + grain, ducked bed, a whoosh on every dissolve/cut between
+    # scenes (not on the sting boundary, which brings its own sound).
+    finish = fv.flag("realism", True)
+    sfx = None
+    if finish:
+        from factverse import sounddesign
+        bounds, acc = [], 0.0
+        for k, d_ in enumerate(scene_durs[:-1]):
+            acc += float(d_)
+            if k > 0:
+                bounds.append(acc)
+        sfx = sounddesign.sfx_track(bounds, adur, str(TEMP / "sfx.wav"))
+        print(f"  realism: grade + grain, ducked bed, "
+              f"{len(sounddesign.sfx_times(bounds, adur))} transition whooshes")
+    ok = safe_run(mux_args(joined, audio_path, adur, final, bgm, sfx=sfx, finish=finish),
+                  timeout=1200)
     
     if ok and final.exists() and final.stat().st_size > 100000:
         mb = final.stat().st_size/(1024*1024)

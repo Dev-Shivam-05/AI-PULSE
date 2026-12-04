@@ -381,6 +381,7 @@ def _shoot_pages(urls: list[str], out_dir: str,
                     page.screenshot(path=png)
                 except Exception:
                     break
+                _save_focus(page, png)
                 stills.append(png)
                 taken += 1
                 try:
@@ -400,14 +401,34 @@ def _shoot_pages(urls: list[str], out_dir: str,
     return stills, stills[0]
 
 
+def _save_focus(page, png: str) -> None:
+    """v3-MAIC.1b: the visible blocks (code, headings, tables, images) next to the still,
+    so camera.render_moves knows where to push in and point. Never raises."""
+    try:
+        from factverse import camera
+        rects = page.evaluate(camera.FOCUS_JS)
+        Path(png).with_suffix(".json").write_text(camera.focus_meta(rects, STILL_DSF),
+                                                  encoding="utf-8")
+    except Exception:
+        pass
+
+
 def _readable_recording(urls: list[str], rec_dir: Path, target_seconds: float):
-    """D9: stills -> recording.mp4. (recording path, screenshot, page count) or None."""
+    """D9: stills -> recording.mp4. (recording path, screenshot, page count) or None.
+    v3-MAIC.1b: with `camera_moves` on, each still gets a push-in and a cursor
+    (camera.render_moves); any failure there falls back to the plain still video."""
     try:
         stills, shot = _shoot_pages(urls, str(rec_dir), target_seconds)
         lst = rec_dir / "stills.txt"
         lst.write_text(stills_list(stills), encoding="utf-8")
         dst = str(rec_dir / "recording.mp4")
-        if not _ffmpeg(_stills_args(str(lst), dst), timeout=900):
+        moved = None
+        if fv.flag("camera_moves", True):
+            from factverse import camera
+            moved = camera.render_moves(stills, STILL_SECONDS, dst)
+            if moved:
+                print(f"  🎥 Camera moves: push-in + cursor on {len(stills)} stills")
+        if not moved and not _ffmpeg(_stills_args(str(lst), dst), timeout=900):
             return None
         return dst, shot, len(stills)
     except Exception as e:

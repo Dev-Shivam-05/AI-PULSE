@@ -50,8 +50,9 @@ def _maic_switches_off(monkeypatch):
     reach every render path (explainer.place, brandpack.apply_lower_third, the sting
     in branding.ensure_assets) — those launch Chromium and ffmpeg, which tests never
     run. `edge_voice_b` would send every older dialogue fixture through the edge
-    two-voice join (ffmpeg). Off here; tests/test_maic_explainers.py turns them on."""
-    for name in ("EXPLAINERS", "BRAND_PACK"):
+    two-voice join (ffmpeg). MAIC.1b's `realism` (grade, ducked bed, whooshes) and
+    `camera_moves` (Pillow frames piped to ffmpeg) are render paths too. Off here; tests/test_maic_explainers.py turns them on."""
+    for name in ("EXPLAINERS", "BRAND_PACK", "REALISM", "CAMERA_MOVES"):
         monkeypatch.setenv(name, "0")
     monkeypatch.setenv("EDGE_VOICE_B", "")
 
