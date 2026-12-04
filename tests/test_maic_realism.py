@@ -193,7 +193,7 @@ def test_realism_word_factor_follows_the_voice_that_speaks(monkeypatch, tmp_path
     monkeypatch.setenv("CHATTERBOX_PYTHON", str(py))
     monkeypatch.setenv("CHATTERBOX_MODEL", "original")
     monkeypatch.setenv("CHATTERBOX_SPEED", "1.0")
-    assert fv.voice_word_factor() == round(3.72 / 3.21, 3)
+    assert fv.voice_word_factor() == round(3.44 / 3.21, 3)
 
 
 def test_realism_phrase_gap_splits_at_sentence_pauses(tmp_path):

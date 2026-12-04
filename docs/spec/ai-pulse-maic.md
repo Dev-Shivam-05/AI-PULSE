@@ -117,6 +117,10 @@ Not tested: F5-TTS (pretrained weights CC-BY-NC, non-commercial), XTTS-v2 (CPML,
 Orpheus 3B (Apache-2.0, but a 3B Llama + SNAC decoder is far slower than Chatterbox on this CPU and
 needs a llama.cpp build; it cannot fit either budget below).
 
+Pace on real narrations (production settings): learning Short 170 words in 45.7 s (3.72 w/s), news
+sample 257 words in 78.3 s (3.28 w/s with 7 scene pauses). `config.MEASURED_WPS` uses the pooled
+3.44 w/s (427 words / 124.1 s); compute was 7.1x (news) to 19.5x (Short, PC busy) real time.
+
 Decision: `tts_provider` = `chatterbox`, `chatterbox_model` = `original`, exaggeration 0.5, cfg 0.5,
 speed 1.0 (1.05 measured 4.12 w/s: too fast once silences are trimmed), sentence breath 0.22 s,
 scene pause 0.45 s, each sentence generated alone with its own leading/trailing silence trimmed

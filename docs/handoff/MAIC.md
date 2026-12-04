@@ -35,6 +35,36 @@ Linked from one line in `docs/HANDOFF.md`, so this branch and `v3-clones` merge 
   README footage + a fixture script) and `output/maic/sample_learning_short.mp4` (1080x1920). Sheets
   `output/maic/qa_news_sheet.png`, `qa_short_sheet.png` (in the `AI-PULSE-maic` worktree).
 
+## v3-MAIC.1b realism (2026-12-05) — owner: "voice and video can be much more REALISTIC"
+- **Voice v2** (`scripts/voice_compare_v2.py`, table in spec "Voice v2"): Chatterbox original (MIT),
+  Chatterbox Turbo, Kokoro v1 x4, edge x3 scored by UTMOS22, whisper-small WER, tech words, pitch,
+  energy, pauses, CPU RTF. **Pick: Chatterbox original** (exag 0.5 / cfg 0.5, speed 1.0, 0.22 s
+  breaths, 0.45 s scene pauses): highest pitch movement in every take (5.0-5.8 st vs Emma 4.5,
+  Kokoro <= 3.0), MOS 4.25-4.48, WER 0.011. Top-3 clips: `output/voice_compare_v2/top1_chatterbox.mp3`,
+  `top2_edge_emma.mp3`, `top3_kokoro_af_heart.mp3`.
+- **How it runs:** `factverse/tts_chatterbox.py` calls `scripts/tts_chatterbox_worker.py` in the
+  interpreter named by `chatterbox_python` (config "" = off). On THIS PC that is the venv
+  `E:\House\E\YOUTUBEoice-labenv` (torch 2.6 CPU, chatterbox-tts 0.1.7, setuptools<81 for
+  perth's pkg_resources) with `HF_HOME=E:\House\E\YOUTUBEoice-lab\hf`. CPU is 7-20x slower
+  than real time, so **CI keeps speaking edge Emma +10%** (fallback) and the word budget follows
+  whichever voice actually speaks.
+- **Video:** camera moves on readable stills (push-in to the code block/heading + gliding cursor +
+  click ring, `factverse/camera.py`, ~49 fps render); one grade + vignette + light grain on the
+  final mux; own synthesised bed (`assets/music/bed/aipulse_pad_01.mp3`, CC0) ducked under the voice
+  (measured ~27 dB under speech, ~20 dB in pauses); whoosh per scene boundary / step reveal; captions
+  break phrases at 0.3 s pauses. Local whisper fixed (`captions._decode16k`).
+- **Proof:** `output/maic/sample_news_explainer.mp4` (84.8 s, real README capture with camera moves),
+  `output/maic/sample_learning_short.mp4` (47.8 s); sheets `output/maic/qa_news_sheet_v2.png`,
+  `qa_short_sheet_v2.png` (worktree `AI-PULSE-maic`, not committed). Both mixes -18.2 LUFS.
+- **Known / skipped:** no 2.5D parallax and no board push-in (the board renders sparse idle frames,
+  a continuous move would stutter); F5-TTS / XTTS skipped (non-commercial weights), Orpheus skipped
+  (3B, cannot fit either budget); the GPU (2.2 GB free, held by the PIS Indic ASR server) was not used;
+  the source chip still overlaps GitHub's top-right icons on screen footage (pre-existing); one Short
+  caption still runs across a sentence ("first For example") where the pause was short.
+- **Owner next:** listen to the three top clips and the two samples; one word to keep Chatterbox
+  or switch (`tts_provider: edge` / `kokoro`). For Chatterbox in daily uploads a GPU path is needed
+  (this PC's GPU when the ASR server is off, or a paid GPU runner) — a v3-MAIC.3 decision.
+
 ## Known broken / deliberately skipped
 - **Whisper is broken on THIS PC** (PyAV 19 vs faster-whisper 1.2.1: `metadata_errors`), so local samples
   time captions from edge's own word boundaries. CI installs fresh and is unaffected. Not fixed: it would
