@@ -9,6 +9,7 @@ explainer board (seek t, screenshot, encode):
                  `brand_pack` switch is on; same sting audio
   * lower third- channel name + tagline, bottom-left above the caption band, once,
                  0.5 s into scene 2 (overlaid after the captions are burned)
+  * outro      - replaces the Pillow outro the same way
   * end card   - closes the learning Short
 
 Transitions: the scene dissolves already exist (`transitions`); the explainer opens
@@ -30,7 +31,8 @@ STING_S = 2.0               # spec "Brand pack" table
 LOWER_S = 4.5
 LOWER_AT = 0.5              # seconds into scene 2
 END_S = 1.6
-PACK_VERSION = "pack2"      # branding's asset stamp: a pack change re-renders the bumper
+OUTRO_S = 4.5               # the Pillow outro's length, kept
+PACK_VERSION = "pack2b"     # branding's asset stamp: a pack change re-renders the bumper
 
 
 def on() -> bool:
@@ -51,8 +53,9 @@ def payload(mode: str, length: float, vertical: bool = False) -> dict:
     if mode == "lower":
         # the lower third reads as a name, not a logo: the configured name as written
         a, b = str(fv.CHANNEL_NAME), ""
+    from factverse import branding
     return {"mode": mode, "name": a, "accent": b, "tagline": str(fv.TAGLINE),
-            "vertical": vertical, "length": length}
+            "line": branding.OUTRO_LINE, "vertical": vertical, "length": length}
 
 
 def frame_times(length: float, fps: int = FPS) -> list[float]:
@@ -132,6 +135,35 @@ def make_sting(out, vertical: bool = False) -> str | None:
             return None
         print(f"  ✨ Brand sting rendered ({time.monotonic() - t0:.0f}s)")
         return str(out)
+    finally:
+        shutil.rmtree(fd, ignore_errors=True)
+
+
+def _outro_audio(length: float) -> str | None:
+    from factverse import branding
+    try:
+        return str(branding._audio("outro.mp3", length, [
+            "-f", "lavfi", "-i",
+            "aevalsrc='0.11*sin(2*PI*261.63*t)+0.09*sin(2*PI*392.0*t)+0.07*sin(2*PI*523.25*t)'"
+            f":d={length}:s=44100",
+            "-af", f"afade=t=in:st=0:d=0.6,afade=t=out:st={length - 0.7}:d=0.6"]))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def make_outro(out, vertical: bool = False) -> str | None:
+    """The long-form outro in the pack's style (the Pillow one used another font and
+    emblem, so a pack video ended off-brand). Same length and sound. out or None."""
+    w, h = (1080, 1920) if vertical else (int(fv.VIDEO_W), int(fv.VIDEO_H))
+    vw, vh, dpr = (1080, 1920, 1) if vertical else (1280, 720, w / 1280)
+    fd = fv.TEMP / "brand_outro"
+    try:
+        frames = _render("outro", OUTRO_S, fd, vw, vh, dpr, vertical=vertical)
+        if not frames:
+            return None
+        r = subprocess.run(sting_args(str(fd), _outro_audio(OUTRO_S), str(out), w, h, OUTRO_S),
+                           capture_output=True, text=True, timeout=600)
+        return str(out) if r.returncode == 0 and Path(out).exists() else None
     finally:
         shutil.rmtree(fd, ignore_errors=True)
 

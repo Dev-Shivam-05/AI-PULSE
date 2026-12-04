@@ -366,6 +366,13 @@ def _make_intro_any(out):
     return make_intro(out)
 
 
+def _make_outro_any(out):
+    from factverse import brandpack
+    if brandpack.on() and brandpack.make_outro(out):
+        return out
+    return make_outro(out)
+
+
 def ensure_assets(force=False):
     # spec v3-E #10: a Studio rename or tagline change must apply itself on the next
     # run — the stamp records which brand the bumpers were rendered for.
@@ -379,7 +386,7 @@ def ensure_assets(force=False):
     if force or not bumper_ok(intro):
         _make_intro_any(intro)
     if force or not bumper_ok(outro):
-        make_outro(outro)
+        _make_outro_any(outro)
     try:
         stamp.write_text(_brand_stamp(), encoding="utf-8")
     except Exception:
