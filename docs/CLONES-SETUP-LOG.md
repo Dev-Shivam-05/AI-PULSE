@@ -55,9 +55,27 @@ Documentary explainers on history: ancient Rome, ancient Egypt, the Middle Ages,
 New documentaries every week.
 ```
 
+## Update 2026-12-04 17:00 IST: both apps are In production
+
+The legal pages from `site/legal/` are live on Cloudflare Pages, project
+`starward-chronicle-legal`:
+- Home: https://starward-chronicle-legal.pages.dev/
+- Privacy: https://starward-chronicle-legal.pages.dev/privacy
+- Terms: https://starward-chronicle-legal.pages.dev/terms
+
+I set all three links on both Branding pages, with `starward-chronicle-legal.pages.dev` as the
+authorised domain. Then I published both projects. Nothing was submitted for verification.
+The audience page now says **In production** for each project.
+
+The refresh tokens were issued again under production consent. The old Testing-mode tokens
+are kept as the gitignored `youtube_token.testing-old.pickle`. The consent screen now shows
+"Google hasn't verified this app" and you continue through Advanced. That is expected for an
+unverified app used only by its owner. Item 1 below is resolved. Item 2 still applies, and it
+needs the NEW token files.
+
 ## Blocked: needs the owner
 
-1. **Publish app (both projects).** The Google Auth Platform greys out "Publish app" with the
+1. **(Resolved 17:00, see above) Publish app (both projects).** The Google Auth Platform greys out "Publish app" with the
    message "To publish your app, you must complete your configuration on the Branding page".
    App name, support email and developer contact are all filled in. What the page still lacks is
    an Application home page and a privacy policy link. No privacy-policy URL exists for these
