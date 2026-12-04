@@ -88,6 +88,10 @@ def verdicts(batch: list[str], source: str, asker) -> list[str] | None:
         "adds no new fact.\n"
         "unsupported: it states a fact the source does not contain.\n"
         "contradicted: the source says otherwise.\n"
+        "Be strict about these. A cause must be the cause the source gives: if the source says X "
+        "causes A and Y causes B, then 'X causes B' is contradicted. A size comparison, or a "
+        "claim about what an old object can still do today, is a fact: unsupported unless the "
+        "source says it.\n"
         'Return ONLY JSON {"results":[{"n":1,"verdict":"supported|no_claim|unsupported|contradicted"}]} '
         "with one entry per sentence.\n\n"
         f"SENTENCES:\n{numbered}\n\nSOURCE:\n{excerpts(source, ' '.join(batch))}")
