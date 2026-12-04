@@ -151,6 +151,8 @@ def test_still_clip_args_tag_bt470bg_and_render_the_exact_length():
     assert "colorspace=bt470bg" in vf and "s=1920x1080" in vf
     assert a[a.index("-frames:v") + 1] == "300"
     assert "scale=3840:2160" in vf          # cover-scaled first: zoompan never upscales
+    # JPEG stills decode full-range; the clip must leave converted AND tagged limited
+    assert "out_range=tv" in vf and "range=tv" in vf.split("setparams=")[1]
 
 
 def test_licence_filter_refuses_nc_and_nd():
