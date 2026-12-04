@@ -102,7 +102,7 @@ CHANNELS = {
         "llm_provider": "groq",
         "llm_models": ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"],
         "llm_reasoning_effort": "low",
-        "llm_fallback": [],
+        "llm_fallback": ["ollama"],      # Groq's 200K tokens a day ran out (2026-12-05)
         "brand_colors": {"bg": [24, 18, 12], "accent": [212, 166, 82], "accent2": [176, 74, 46],
                          "accent3": [230, 214, 180]},
         "longform_slot_utc": "15:00",

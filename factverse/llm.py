@@ -120,6 +120,12 @@ def _clean_text(text) -> str | None:
     return s or None
 
 
+def _hopeless(retry_after, text) -> bool:
+    """PURE. A 429 that no short wait can clear (Groq: tokens per day; request too large)."""
+    ra = str(retry_after or "")
+    return (ra.isdigit() and int(ra) > 120) or "Request too large" in str(text or "")
+
+
 def _post(url: str, body: dict, headers: dict, retries: int, label: str):
     """POST with backoff on 429/5xx; the parsed JSON or None. Never raises."""
     for attempt in range(retries):
@@ -127,6 +133,11 @@ def _post(url: str, body: dict, headers: dict, retries: int, label: str):
             r = requests.post(url, json=body, headers=headers, timeout=_TIMEOUT)
             if r.status_code in _RETRYABLE:
                 ra = r.headers.get("Retry-After")
+                if r.status_code == 429 and _hopeless(ra, r.text):
+                    # a spent daily quota or an oversized request: waiting a minute cannot
+                    # help, and the next model or provider in the chain can answer now
+                    print(f"   ⚠️ {label} HTTP 429 (quota or size limit) — trying the next one")
+                    return None
                 wait = min(60, int(ra)) if (ra and ra.isdigit()) else min(45, (2 ** attempt) * 5)
                 time.sleep(wait)
                 continue

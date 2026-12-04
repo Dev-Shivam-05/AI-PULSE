@@ -64,10 +64,20 @@ def channel_env(cid: str, base: dict, own: dict) -> dict:
     return env
 
 
+def uses_ollama(cid: str, root: Path = ROOT) -> bool:
+    try:
+        cfg = json.loads((root / "channels" / f"{cid}.json").read_text(encoding="utf-8"))
+        chain = [cfg.get("llm_provider")] + list(cfg.get("llm_fallback") or [])
+    except (OSError, ValueError, TypeError, AttributeError):
+        return cid == "cl-world"
+    return "ollama" in chain
+
+
 def own_keys(cid: str, root: Path = ROOT, shared: Path = SHARED_OLLAMA) -> dict:
-    """The channel's keys. cl-world's writer is the shared Ollama server, whose address and key
-    are not in the Windows environment: a scheduled task has to read them from the secrets file."""
-    keys = read_env_file(shared) if cid == "cl-world" else {}
+    """The channel's keys. A channel that writes with the shared Ollama server (first or as a
+    fallback) needs its address and key from the secrets file: they are not in the Windows
+    environment a scheduled task gets."""
+    keys = read_env_file(shared) if uses_ollama(cid, root) else {}
     keys.update(read_env_file(root / "channels" / cid / ".env"))
     return keys
 

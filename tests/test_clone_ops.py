@@ -273,3 +273,12 @@ Second  line here."""
             return _Button()
 
     assert mod._publish(_Page()) is False
+
+
+def test_cl6_a_spent_quota_moves_on_at_once_and_history_can_fall_back():
+    import clone_run
+    from factverse import llm
+    assert llm._hopeless("1498", "") and llm._hopeless(None, "Request too large for model")
+    assert not llm._hopeless("7", "rate limit") and not llm._hopeless(None, "slow down")
+    assert clone_run.uses_ollama("cl-history") and clone_run.uses_ollama("cl-world")
+    assert not clone_run.uses_ollama("cl-space")
