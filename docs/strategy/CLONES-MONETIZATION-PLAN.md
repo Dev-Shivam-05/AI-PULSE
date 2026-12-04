@@ -13,7 +13,7 @@ an assumption** until they have two weeks of their own data.
 | cl-space | ~378 days | **~712 days** | ~267 days | not within 3 years |
 | cl-world | ~395 days | **not within 3 years** (about 745 days for the old 4,000 h only) | ~278 days | not within 3 years |
 
-- Days are counted from the **first public upload**. Today nothing on these channels is public.
+- Days are counted from the **first public upload**: Saturday 2026-12-05 (owner order).
 - "Base case" is not a forecast. It assumes each explainer gets 250-300 views, about **2-3 times
   AI Pulse's measured average (107) and over 30 times its median (8)**.
 - Reproduce or change the assumptions: `py -3 scripts/ypp_model.py`.
@@ -87,7 +87,7 @@ Four days a week, one long explainer and two Shorts per run: **4 long + 8 Shorts
 channel**. Not daily: one PC renders everything, and mass daily template output is exactly what
 the "inauthentic content" rule targets.
 
-| Channel | Render starts (IST), Mon Tue Thu Sat | Public slot when `schedule` is on | Task name |
+| Channel | Render starts (IST), Mon Tue Thu Sat | Public slot (after the release gate) | Task name |
 |---|---|---|---|
 | cl-space | 06:00 | 14:00 UTC (19:30 IST) | `AI-PULSE Clone cl-space` |
 | cl-history | 07:30 | 15:00 UTC (20:30 IST) | `AI-PULSE Clone cl-history` |
@@ -96,7 +96,11 @@ the "inauthentic content" rule targets.
 - Registered on this PC on 2026-12-04 (`scripts\clone_schedule.ps1 -Register`; `-Remove` deletes).
 - One render at a time (lock file) and only with 3 GB free RAM and 4 GB free commit.
 - The PC must be on, on mains power, with the user logged in.
-- **Uploads are private** until `channels/<id>.json` says `"upload_privacy": "schedule"`.
+- **Every upload is private.** All three channel files say `"upload_privacy": "schedule"` since
+  2026-12-05, so the release gate (`docs/spec/v3-CL.6-release-gate.md`) then schedules what
+  passed its fact and frame checks. The rest stays private with its reason in
+  `state/<id>/release.jsonl`.
+- The second Short is a board explainer (the OpenMAIC idea).
 - `.github/workflows/clones.yml` is manual only, so a channel never has two publishers.
 
 **Quota** (each channel has its own Cloud project): one run uses 3 uploads of the 100 a day in
@@ -112,10 +116,11 @@ measure the upload line for 3 days, then decide on a second. Never judge a strea
 | | cl-space | cl-history | cl-world |
 |---|---|---|---|
 | Format | Live data board: ISS position, solar wind, next launch, close asteroids | Documentary marathon of its own videos, labelled REPLAY | Same marathon, "how it works" |
-| Start condition | live enabled (phone verify + 24 h) and one 5-minute unlisted test | 3 hours of its own **public** videos (about 5-6 weeks) | same, plus phone verification |
-| Window (IST) | 06:30-18:00 | 18:00-05:30, alternating with space | weekends first |
+| Start condition | live enabled (phone verify + 24 h); the task itself runs one 5-minute unlisted test first | 3 hours of its own **public** videos (about 5-6 weeks) | same, plus phone verification |
+| Slot (IST) | every day 06:30-18:00 | Mon Wed Fri Sun 18:30-06:00 | Tue Thu Sat 18:30-06:00 |
+| Task (registered 2026-12-05) | `AI-PULSE Clone live cl-space` | `AI-PULSE Clone live cl-history` | `AI-PULSE Clone live cl-world` |
 | Hours | 11.5 | 11.5 | 11.5 |
-| Command | `clone_live.py cl-space --stream --hours 11.5 --privacy public` | `clone_live.py cl-history --marathon --hours 11.5 --privacy public` | `clone_live.py cl-world --marathon ...` |
+| Command | `clone_live.py cl-space --auto` | `clone_live.py cl-history --auto` | `clone_live.py cl-world --auto` |
 
 Start times assume a US evening and night audience. Move them after two weeks using Studio's
 "when your viewers are on YouTube".
@@ -130,8 +135,9 @@ Watch it for two weeks; if the average stays near zero, stop it and spend the PC
 - The space board has **no narration**, only a generated music pad. A silent data screen for 11
   hours is the weakest case for monetization review. Add spoken event updates (v3-CL.4) before
   running it public for long.
-- Live sessions are **not** on a scheduled task yet; that waits for the first successful test.
-- The runner has not yet run against the real API: live is not enabled on either channel.
+- The live tasks stop with exit code 3 ("owner step") until the phone is verified, and 2 while a
+  marathon has under 3 h of public videos.
+- 2026-12-05: a private `liveBroadcasts.insert` was refused on all three channels (not enabled).
 
 ## 7. The three levers, in order (not built yet)
 
@@ -166,7 +172,6 @@ Watch it for two weeks; if the average stays near zero, stop it and spend the PC
 
 1. **Phone-verify** cl-space and cl-history at youtube.com/verify. Google allows two channels per
    number per year, so cl-world needs a second number.
-2. **Public or not.** Look at the private uploads; then set `"upload_privacy": "schedule"`.
-   Nothing counts while videos are private.
+2. **Public: decided 2026-12-05.** Posting is on for all three; the release gate decides per video.
 3. cl-world's name still shows `worldmechanisms` (YouTube refused the rename on 2026-12-04).
    Retry after 2026-12-05 22:45 IST or pick another name.

@@ -1,5 +1,8 @@
 # v3-CL.5: clone scheduling, private-first uploads and live sessions
 
+> Rows 1-3 are replaced by `v3-CL.6-release-gate.md` (2026-12-05): uploads are always
+> private and `schedule` arms the release gate.
+
 Ordered by the owner through the Director, 2026-12-04. Why each number is here:
 `docs/strategy/CLONES-MONETIZATION-PLAN.md`.
 

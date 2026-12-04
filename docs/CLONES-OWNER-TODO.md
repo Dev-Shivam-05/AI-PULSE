@@ -19,8 +19,9 @@ window on this PC.
    allows two channels per phone number per year, so cl-world needs a second number. Live can
    take 24 hours to switch on after that; then say "verify ho gaya" and Claude runs the 5-minute
    unlisted test.
-2. **Decide about publishing.** The first uploads are private (ids in docs/HANDOFF.md). To let
-   the schedule publish by itself, set `"upload_privacy": "schedule"` in `channels\<id>.json`.
+2. **Publishing is ON** (your order, 5 Dec). A video goes public only if it passes the fact and
+   frame checks; `state\<id>\release.jsonl` says why one stayed private. To stop a channel, set
+   `"upload_privacy": "private"` in `channels\<id>.json`.
 3. **cl-world** is set up. Its channel name still shows `worldmechanisms`: if the rename is
    refused again after 2026-12-05 22:45 IST, pick another name.
 4. Keep `E:\House\E\YOUTUBE\AI-PULSE-clones`: the tokens, ledgers and scheduled tasks live there.
@@ -88,6 +89,8 @@ every 20-35 s instead of full captions, a hook in the first 30 s, and an origina
 sound bed with cues. Prototype: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\cl-history-v3-proto\`.
 
 ## Live (after phone verification)
+The slots are scheduled (`AI-PULSE Clone live <id>`): once a channel is verified and YouTube has
+switched live on, its next slot runs a 5-minute unlisted test and then goes public by itself.
 No stream key to copy: `scripts\clone_live.py` creates the stream and broadcast through the API
 with the channel's own token. Test: `py -3 scripts\clone_live.py cl-space --stream --minutes 5
 --privacy unlisted`. Sessions are capped at 11.5 h. ToolDojo's 24 h stream already uses this PC's
