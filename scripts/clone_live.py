@@ -1,25 +1,28 @@
 """
-v3-CL: a clone's live stream — the live board (factverse/live_board.py) as a 1080p30 feed.
+v3-CL / v3-CL.5: a clone's live stream (spec docs/spec/v3-CL.5-clone-schedule-live.md).
 
-    python scripts/clone_live.py cl-space --preflight            # 20 s local encode + checks
-    python scripts/clone_live.py cl-space --stream --hours 8      # goes LIVE (needs the key)
+    python scripts/clone_live.py cl-space --preflight                  # local encode + checks
+    python scripts/clone_live.py cl-space --stream --minutes 5 --privacy unlisted   # live test
+    python scripts/clone_live.py cl-space --stream --hours 11.5 --privacy public    # board session
+    python scripts/clone_live.py cl-history --marathon --hours 11.5 --privacy public # own-video replay
 
---preflight renders the board from the real feeds, encodes N seconds to a LOCAL .flv with
-the exact live settings (live_preflight.py: 2 s GOP, CBR, AAC 44.1 kHz stereo), re-renders
-the board half-way, and checks: the encoder keeps up, the YouTube ingest settings hold, and
-the frame really CHANGES when the board file is replaced (a frozen board is a dead stream).
-Nothing connects to YouTube. Report: output/<id>/live/preflight.json + board.png + frames.
+Sources: the space channel's data board (factverse/live_board.py), or a "marathon" that replays
+the channel's OWN videos that are already public, labelled REPLAY.
 
---stream polls the feeds on their own intervals, re-renders the board every RENDER_S, and
-streams it with a generated ambient bed (no third-party music) to
-$YT_STREAM_URL/$<ID>_STREAM_KEY (e.g. CL_SPACE_STREAM_KEY). Sessions are capped below 12 h
-because YouTube may not archive a longer stream (debate 2026-12-04, row 3). The key is never
-printed. A clone without a live board (live_board = "") refuses to start.
+--stream / --marathon use the channel's own token: they create or reuse its encoder stream and a
+broadcast (auto-stop off, DVR on), restart the encoder if it dies, check the PUBLIC watch page,
+and end the broadcast at the end so the archive exists. Sessions are capped below 12 h because
+a longer stream may not be archived. The stream key stays in memory and is never printed.
+
+--preflight encodes the board to a LOCAL .flv with the live settings and checks it. Nothing
+connects to YouTube.
 """
 import argparse
+import collections
+import datetime as dt
 import json
 import os
-import re
+import pickle
 import subprocess
 import sys
 import threading
@@ -29,7 +32,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RENDER_S = 10                 # the ISS moves ~76 km in 10 s: the map visibly advances
 MAX_HOURS = 11.5              # < 12 h so the archive exists
-INGEST = "rtmp://a.rtmp.youtube.com/live2"
+LIVE_KBPS = 6000              # spec v3-CL.5: the upload line is shared with ToolDojo's stream
+CHECK_S = 300                 # spec v3-CL.5: public-page check interval
+RESTART_WAIT_S = 15
+FAST_DEATH_S = 120            # an encoder that dies sooner than this is not "running"
+MAX_FAST_DEATHS = 5
+MARATHON_MIN_HOURS = 3.0      # spec v3-CL.5: less than this is a short loop, not a marathon
 # A quiet generated pad: three low sines with slow, unrelated swells. Generated, so it
 # carries no licence; quiet, because the board is the content, not the music.
 BED = ("aevalsrc='0.05*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.031*t))"
@@ -138,57 +146,258 @@ def _differs(a: str, b: str) -> bool:
         return ImageChops.difference(x.convert("RGB"), y.convert("RGB")).getbbox() is not None
 
 
-def stream(cid: str, hours: float, kbps: int) -> int:
+def marathon_args(playlist: str, out: str, kbps: int, seconds: int, encoder: str = "libx264",
+                  label: str = "REPLAY", font: str = "assets/fonts/Inter-Black.ttf",
+                  ffmpeg: str = "ffmpeg") -> list:
+    """Pure: loop the channel's own videos with the live ingest settings and a REPLAY label."""
+    k = f"{kbps}k"
+    text = "".join(c for c in label if c.isalnum() or c in " .-")
+    vf = ("scale=1920:1080:force_original_aspect_ratio=decrease,"
+          "pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p,"
+          f"drawtext=fontfile={font}:text='{text}':x=w-tw-32:y=32:fontsize=30:"
+          "fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=12")
+    codec = (["-c:v", "h264_nvenc", "-rc", "cbr", "-no-scenecut", "1", "-forced-idr", "1"]
+             if encoder == "nvenc" else
+             ["-c:v", "libx264", "-preset", "veryfast", "-sc_threshold", "0"])
+    return [ffmpeg, "-hide_banner", "-loglevel", "warning", "-nostats", "-y", "-re",
+            "-stream_loop", "-1", "-f", "concat", "-safe", "0", "-i", playlist,
+            "-t", str(seconds), "-map", "0:v:0", "-map", "0:a:0", "-vf", vf, *codec,
+            "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "60", "-keyint_min", "60",
+            "-b:v", k, "-maxrate", k, "-bufsize", k,
+            "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-f", "flv", out]
+
+
+def concat_list(paths: list) -> str:
+    """ffmpeg concat-demuxer list. A quote in a path closes and reopens the quoted string."""
+    return "".join("file '%s'\n" % str(p).replace("\\", "/").replace("'", "'\\''") for p in paths)
+
+
+def public_library(log: list, statuses: dict, root: Path) -> list:
+    """[(local file, title)] of the long videos that are PUBLIC on YouTube right now and still on
+    disk. Pure. A private or scheduled upload is never replayed: going public is the owner's call."""
+    out = []
+    for e in log:
+        url = str((e or {}).get("youtube_url") or "")
+        vid = url.split("v=")[-1].split("&")[0] if "v=" in url else ""
+        rel = str((e or {}).get("video") or "")
+        if not vid or not rel or statuses.get(vid) != "public":
+            continue
+        path = Path(rel) if Path(rel).is_absolute() else root / rel
+        if path.exists():
+            out.append((path, str(e.get("title") or "")))
+    return out
+
+
+def keep_encoder(command: list, key: str, seconds: float, on_check=None, popen=subprocess.Popen,
+                 clock=time.monotonic, sleep=time.sleep, check_s: float = CHECK_S,
+                 rebuild=None) -> dict:
+    """Run the encoder until `seconds` are up, restarting it if it dies. Gives up after
+    MAX_FAST_DEATHS short lives in a row. `rebuild(left)` returns a command for the time left."""
+    end = clock() + seconds
+    starts, fast, tail = 0, 0, collections.deque(maxlen=40)
+    while clock() < end - 5:
+        proc = popen(rebuild(int(end - clock())) if rebuild else command,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                     errors="replace")
+        starts += 1
+        born, last_check = clock(), clock()
+        if proc.stderr is not None:
+            threading.Thread(target=lambda p=proc: tail.extend(redact(x.rstrip(), key) for x in p.stderr),
+                             daemon=True).start()
+        while proc.poll() is None:
+            sleep(5)
+            if clock() >= end + 60:          # -t should have ended it
+                proc.kill()
+                break
+            if on_check and clock() - last_check >= check_s:
+                last_check = clock()
+                on_check()
+        if clock() >= end - 5:
+            return {"ok": True, "starts": starts, "tail": list(tail)}
+        fast = fast + 1 if clock() - born < FAST_DEATH_S else 0
+        print(f"  ⚠️ encoder stopped after {clock() - born:.0f} s (exit {proc.poll()})", flush=True)
+        if fast >= MAX_FAST_DEATHS:
+            return {"ok": False, "starts": starts, "tail": list(tail)}
+        sleep(RESTART_WAIT_S)
+    return {"ok": True, "starts": starts, "tail": list(tail)}
+
+
+def _youtube(fv):
+    """The channel's own API client (channels/<id>/youtube_token.pickle)."""
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    tok = fv.DATA / "youtube_token.pickle"
+    creds = pickle.loads(tok.read_bytes())
+    if not creds.valid and creds.refresh_token:
+        creds.refresh(Request())
+        tok.write_bytes(pickle.dumps(creds))
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def _statuses(yt, log: list) -> dict:
+    ids = [str(e.get("youtube_url") or "").split("v=")[-1] for e in log if "v=" in str(e.get("youtube_url") or "")]
+    out = {}
+    for i in range(0, len(ids), 50):
+        r = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
+        out.update({v["id"]: (v.get("status") or {}).get("privacyStatus") for v in r.get("items", [])})
+    return out
+
+
+def _live_text(fv, kind: str) -> tuple:
+    """(title, description) built from the channel's own fields. No claim a viewer could not check."""
+    name, niche = fv.CHANNEL_NAME, str(fv.setting("niche", ""))
+    if kind == "board":
+        return (f"LIVE: ISS position, solar wind and next launches | {name}",
+                f"A live data board about {niche}. ISS position from wheretheiss.at, space weather "
+                "from NOAA SWPC, launches from Launch Library 2, asteroid close approaches from "
+                "NASA JPL. Data only: no host, and chat is not watched during the stream.")
+    return (f"REPLAY marathon: {niche} documentaries | {name}",
+            f"Documentaries already published on {name}, replayed back to back. This is a replay, "
+            "not a live recording. Image credits are in each video's own description.")
+
+
+def session(cid: str, kind: str, minutes: float, privacy: str, kbps: int,
+            min_hours: float = MARATHON_MIN_HOURS) -> int:
+    """One live session. Exit codes: 0 done, 1 failed, 2 nothing to stream, 3 owner step."""
+    from factverse import clone_broadcast as cb
     from factverse import config as fv
-    from factverse import live_board as lb
-    key_env = re.sub(r"[^A-Z0-9]", "_", cid.upper()) + "_STREAM_KEY"
-    key = os.environ.get(key_env, "").strip()
-    if not key:
-        print(f"  ❌ {key_env} is not set — nothing to stream to.")
-        return 2
-    url = os.environ.get("YT_STREAM_URL", INGEST).rstrip("/")
-    hours = min(float(hours), MAX_HOURS)
+    sys.path.insert(0, str(ROOT / "scripts" / "ai_desk"))
+    from nightly import memory_gb, ram_ok
+
+    seconds = int(min(minutes, MAX_HOURS * 60) * 60)
+    ok, why = ram_ok(memory_gb())
+    if not ok:
+        print(f"  ⛔ not starting a stream: {why}")
+        return 1
+    ff = fv.FFMPEG or "ffmpeg"
     out_dir = fv.TEMP / "live"
     out_dir.mkdir(parents=True, exist_ok=True)
-    board = str(out_dir / "board.png")
-    feeds = lb.Feeds()
-    feeds.poll()
-    lb.render(feeds, board)
-    stop = threading.Event()
-    threading.Thread(target=_renderer, args=(lb, feeds, board, stop), daemon=True).start()
-    print(f"  🔴 {fv.CHANNEL_NAME}: streaming the board for {hours:g} h")
     try:
-        r = subprocess.run(stream_args(board, f"{url}/{key}", kbps, int(hours * 3600), True,
-                                       fv.FFMPEG or "ffmpeg"),
-                           capture_output=True, text=True, timeout=int(hours * 3600) + 600)
-        tail = redact((r.stderr or "")[-1500:], key)
-        (fv.LOGS / "clone_live.log").write_text(tail, encoding="utf-8")
-        print(f"  ffmpeg exit {r.returncode}")
-        return r.returncode
-    except subprocess.TimeoutExpired:
+        yt = _youtube(fv)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ⛔ no usable YouTube token for {cid}: {type(exc).__name__}")
+        return 3
+
+    stop = threading.Event()
+    files: list = []
+    if kind == "marathon":
+        try:
+            log = json.loads((fv.OUTPUT / "production_log.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            log = []
+        files = public_library(log, _statuses(yt, log), ROOT)
+        dur = sum(_duration(fv.FFPROBE or "ffprobe", p) for p, _ in files)
+        if dur < min_hours * 3600:
+            print(f"  ⛔ marathon needs {min_hours:g} h of PUBLIC videos; {cid} has "
+                  f"{dur / 3600:.2f} h in {len(files)} video(s).")
+            return 2
+
+    title, desc = _live_text(fv, kind)
+    try:
+        stream_id, ingest = cb.ensure_stream(yt, fv.CHANNEL_NAME)
+        bid = cb.open_broadcast(yt, stream_id, title, desc, privacy, dt.datetime.now(dt.timezone.utc))
+    except Exception as exc:  # noqa: BLE001
+        if cb.not_enabled(exc):
+            print(f"  ⛔ OWNER STEP: live streaming is not enabled on {fv.CHANNEL_NAME}. In that "
+                  "channel's Chrome window open youtube.com/verify, verify the phone, then wait "
+                  "up to 24 h and run this again.")
+            return 3
+        print(f"  ❌ could not open a broadcast: {type(exc).__name__}: {str(exc)[:200]}")
         return 1
+    key = ingest.rsplit("/", 1)[-1]
+
+    if kind == "marathon":
+        playlist = out_dir / "marathon.txt"
+        playlist.write_text(concat_list([p for p, _ in files]), encoding="utf-8")
+        enc = os.environ.get("FV_ENCODER", "")
+
+        def rebuild(left):
+            return marathon_args(str(playlist), ingest, kbps, left, enc, f"REPLAY - {fv.CHANNEL_NAME}",
+                                 ffmpeg=ff)
+    else:
+        from factverse import live_board as board_mod
+        board = str(out_dir / "board.png")
+        feeds = board_mod.Feeds()
+        feeds.poll()
+        board_mod.render(feeds, board)
+        threading.Thread(target=_renderer, args=(board_mod, feeds, board, stop), daemon=True).start()
+
+        def rebuild(left):
+            return stream_args(board, ingest, kbps, left, True, ff)
+
+    seen = []
+
+    def check():
+        live = cb.public_is_live(bid)
+        seen.append({"at": dt.datetime.now().isoformat(timespec="seconds"), "public_live": live})
+        print(f"  👀 {seen[-1]['at']} public page says live: {live}", flush=True)
+
+    print(f"  🔴 {fv.CHANNEL_NAME}: {kind} for {seconds / 60:g} min, {privacy}: {cb.watch_url(bid)}",
+          flush=True)
+    res = {"ok": False, "starts": 0, "tail": []}
+    try:
+        res = keep_encoder(None, key, seconds, on_check=check, rebuild=rebuild,
+                           check_s=min(CHECK_S, max(45, seconds / 5)))
     finally:
         stop.set()
+        ended = cb.close_broadcast(yt, bid)
+        report = {"channel": cid, "kind": kind, "privacy": privacy, "watch_url": cb.watch_url(bid),
+                  "seconds": seconds, "encoder_starts": res["starts"], "checks": seen,
+                  "ever_public_live": any(c["public_live"] for c in seen), "ended": ended}
+        fv.LOGS.mkdir(parents=True, exist_ok=True)
+        stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+        (fv.LOGS / f"live_{stamp}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        (fv.LOGS / "clone_live.log").write_text("\n".join(res["tail"]), encoding="utf-8")
+        print("  RESULT " + json.dumps({k: report[k] for k in
+                                       ("watch_url", "encoder_starts", "ever_public_live", "ended")}))
+    return 0 if res["ok"] and report["ever_public_live"] else 1
+
+
+def _duration(ffprobe: str, path: Path) -> float:
+    r = subprocess.run([ffprobe, "-v", "error", "-show_entries", "format=duration", "-of",
+                        "csv=p=0", str(path)], capture_output=True, text=True, timeout=60)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="clone live board")
+    ap = argparse.ArgumentParser(description="clone live stream")
     ap.add_argument("channel")
     ap.add_argument("--preflight", action="store_true")
-    ap.add_argument("--stream", action="store_true")
-    ap.add_argument("--seconds", type=int, default=20)
-    ap.add_argument("--hours", type=float, default=8.0)
-    # default = the spec §5 number in live_preflight.PROFILES (14 Mbps at 1080p30)
-    ap.add_argument("--kbps", type=int, default=14000)
+    ap.add_argument("--stream", action="store_true", help="the data board (space only)")
+    ap.add_argument("--marathon", action="store_true", help="replay of the channel's public videos")
+    ap.add_argument("--seconds", type=int, default=20, help="preflight length")
+    ap.add_argument("--hours", type=float, default=MAX_HOURS)
+    ap.add_argument("--minutes", type=float, default=None, help="overrides --hours (for tests)")
+    # public is the owner's call, so it is never the default
+    ap.add_argument("--privacy", choices=("unlisted", "private", "public"), default="unlisted")
+    ap.add_argument("--min-hours", type=float, default=MARATHON_MIN_HOURS)
+    ap.add_argument("--kbps", type=int, default=LIVE_KBPS)
     a = ap.parse_args(argv)
-    os.environ["FV_CHANNEL"] = a.channel          # BEFORE any factverse import
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import clone_run
+    if a.channel not in clone_run.CLONES:
+        print(f"  ⛔ unknown clone {a.channel!r}")
+        return 2
+    # BEFORE any factverse import: the clone's own keys, ToolDojo's blanked
+    env = clone_run.channel_env(a.channel, dict(os.environ),
+                                clone_run.read_env_file(ROOT / "channels" / a.channel / ".env"))
+    if clone_run.nvenc_available():
+        env.setdefault("FV_ENCODER", "nvenc")
+    os.environ.update(env)
     sys.path.insert(0, str(ROOT))
+    os.chdir(ROOT)
     from factverse import config as fv
-    if str(fv.setting("live_board", "") or "") != "space":
-        print(f"  ⛔ {a.channel} has no live board (debate 2026-12-04: live for space only).")
+    board = str(fv.setting("live_board", "") or "") == "space"
+    if (a.stream or a.preflight) and not board:
+        print(f"  ⛔ {a.channel} has no live data board: use --marathon.")
         return 3
-    if a.stream:
-        return stream(a.channel, a.hours, a.kbps)
+    if a.stream or a.marathon:
+        minutes = a.minutes if a.minutes is not None else a.hours * 60
+        return session(a.channel, "marathon" if a.marathon else "board", minutes, a.privacy,
+                       a.kbps, a.min_hours)
     return preflight(a.channel, a.seconds, a.kbps)
 
 
