@@ -214,6 +214,8 @@ def test_cl_run_retries_only_a_fact_check_block():
     assert _drive(["FACTCHECK_BLOCKED", "PUBLISHED"], [None, ok]) == (ok, 2)
     assert _drive(["FACTCHECK_BLOCKED"] * 3, [None] * 3) == (None, 3)
     assert _drive(["UPLOAD_FAILED"], [None]) == (None, 1)
+    assert _drive(["POLICY_BLOCKED", "NO_SCRIPT", "PUBLISHED"], [None, None, ok]) == (ok, 3)
+    assert _drive(["QA_FAILED"], [None]) == (None, 1)
 
 
 def test_cl_router_reads_the_recheck_after_a_passed_rewrite(monkeypatch):

@@ -1650,7 +1650,8 @@ def add_scenes(script: dict, missing_words: int) -> dict | None:
     numbered = "\n".join(f"{sc['scene_num']}. {sc['narration']}" for sc in script["scenes"])
     prompt = f"""This documentary script is {missing_words} words too short. Write {need} NEW
 scenes of {wps} words each that deepen it (a mechanism, an example, a consequence the script
-skips). Never repeat a point already made. Never invent numbers.
+skips). Never repeat a point already made. Never invent numbers. Use your own words: never
+copy a sentence or a long phrase from the source.
 {src}
 CURRENT SCENES:
 {numbered}

@@ -153,15 +153,20 @@ def nvenc_available() -> bool:
 MAX_ATTEMPTS = 3        # the pipeline's own MAX_DAY_ATTEMPTS
 
 
+# each of these is decided before anything is rendered or uploaded, so a retry costs a few
+# model calls and can never publish a second copy
+RETRY_STATUSES = ("FACTCHECK_BLOCKED", "POLICY_BLOCKED", "ADVICE_BLOCKED", "NO_SCRIPT")
+
+
 def run_with_retries(run_once, last_status, attempts: int = MAX_ATTEMPTS):
     """A forced format has no fallback inside the pipeline, so one blocked script would cost the
-    day. Retry ONLY a fact-check block: it happens before any upload, so a retry can never
-    publish a second copy."""
+    day."""
     for n in range(1, attempts + 1):
         res = run_once()
-        if res or n == attempts or last_status() != "FACTCHECK_BLOCKED":
+        status = None if res else last_status()
+        if res or n == attempts or status not in RETRY_STATUSES:
             return res
-        print(f"  ↪️  script blocked by the fact check — attempt {n + 1} of {attempts}", flush=True)
+        print(f"  ↪️  script stopped ({status}) — attempt {n + 1} of {attempts}", flush=True)
     return None
 
 
