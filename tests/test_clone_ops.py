@@ -211,3 +211,30 @@ def test_cl_run_retries_only_a_fact_check_block():
     assert _drive(["FACTCHECK_BLOCKED", "PUBLISHED"], [None, ok]) == (ok, 2)
     assert _drive(["FACTCHECK_BLOCKED"] * 3, [None] * 3) == (None, 3)
     assert _drive(["UPLOAD_FAILED"], [None]) == (None, 1)
+
+
+def test_cl_router_reads_the_recheck_after_a_passed_rewrite(monkeypatch):
+    first, recheck = {"advice": True}, {"advice": False}
+    _cl_channel(monkeypatch)
+    assert clone_ops.advice_verdict(first, recheck) is recheck
+    _cl_channel(monkeypatch, cid="")
+    assert clone_ops.advice_verdict(first, recheck) is first     # ToolDojo unchanged
+
+
+def test_cl_top_up_asks_until_long_enough_or_stuck(monkeypatch):
+    from factverse import ai_pipeline as ap
+    sizes = []
+
+    def _grow(script, missing):
+        sizes.append(missing)
+        if len(script["scenes"]) >= 3:
+            return None
+        return dict(script, scenes=script["scenes"] + [{"narration": "w " * 100}])
+
+    monkeypatch.setattr(ap, "add_scenes", _grow)
+    start = {"scenes": [{"narration": "w " * 100}]}
+    out = ap.top_up(start, 1000)
+    assert len(out["scenes"]) == 3 and sizes == [900, 800, 700]
+    assert ap.top_up(start, 100) is start                          # already long enough
+    monkeypatch.setattr(ap, "add_scenes", lambda s, m: None)
+    assert ap.top_up(start, 1000) is start

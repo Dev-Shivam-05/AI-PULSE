@@ -23,6 +23,14 @@ def private_only() -> bool:
     return str(fv.setting("upload_privacy", "") or "").strip().lower() != "schedule"
 
 
+def advice_verdict(first: dict, recheck: dict) -> dict:
+    """Which advice-gate answer the confidence router reads after a rewrite that PASSED. The
+    router was reading the answer from before the rewrite, so a repaired script was always
+    held (first real cl-history render, 2026-12-04). ToolDojo (FV_CHANNEL unset) keeps its
+    behaviour until its owner decides."""
+    return recheck if fv.CHANNEL_ID else first
+
+
 def category_id() -> str:
     if not fv.CHANNEL_ID:
         return TOOLDOJO_CATEGORY

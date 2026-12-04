@@ -1564,19 +1564,43 @@ Return ONLY the full expanded JSON (same schema)."""
             if new_words > words:
                 _carry_over(script, bigger)
                 print(f"  ✍️  Expanded {words} -> {new_words} words.")
-                return bigger
+                return top_up(bigger, min_words) if CLONE_LANE else bigger
         if CLONE_LANE:
             # v3-CL.2: 2 of 4 qwen dry runs came back no longer (or not JSON) when asked
             # to re-emit the whole script, and the pass said nothing. A clone asks for
             # the NEW scenes only — a short answer a small model gets right.
-            added = add_scenes(script, min_words - words)
-            if added:
-                new_words = sum(len(sc["narration"].split()) for sc in added["scenes"])
-                print(f"  ✍️  Expanded {words} -> {new_words} words (new scenes only).")
-                return added
+            grown = top_up(script, min_words)
+            if grown is not script:
+                return grown
         print(f"  ⚠️ length pass: the model returned nothing longer ({words} < {min_words} words).")
     except Exception as e:
         print(f"   ⚠️ length pass skipped: {e}")
+    return script
+
+
+TOP_UP_ROUNDS = 3       # spec v3-CL.5 row 25
+
+
+def top_up(script: dict, min_words: int) -> dict:
+    """v3-CL.5: ask a clone's writer for more NEW scenes until the script reaches its length,
+    stops growing, or has had TOP_UP_ROUNDS asks. One pass left the first real uploads at 671
+    and 948 words against a 1250 floor. Fail soft: returns the longest script it has."""
+    for _ in range(TOP_UP_ROUNDS):
+        words = sum(len(sc["narration"].split()) for sc in script["scenes"])
+        if words >= min_words:
+            break
+        try:
+            added = add_scenes(script, min_words - words)
+        except Exception as e:  # noqa: BLE001
+            print(f"   ⚠️ length top-up skipped: {type(e).__name__}")
+            break
+        if not added:
+            break
+        new_words = sum(len(sc["narration"].split()) for sc in added["scenes"])
+        if new_words <= words:
+            break
+        print(f"  ✍️  Expanded {words} -> {new_words} words (new scenes only).")
+        script = added
     return script
 
 
@@ -2970,11 +2994,13 @@ def run(publish: bool = False, force_format: str | None = None,
         if fixed:
             script = _carry_over(script, fixed)
             narration = " . . . ".join(sc["narration"] for sc in script["scenes"])
-        if gates.advice_framing(narration).get("advice"):
+        recheck = gates.advice_framing(narration)
+        if recheck.get("advice"):
             print("  🛑 Advice framing persists — publishing nothing is better. Aborting.")
             record_run(status="ADVICE_BLOCKED", format=fmt, title=script["title"])
             mark_failed(script.get("signal_title", script["title"]))
             return _fall_back(publish, fmt, force_format, fallback, attempt)
+        adv = clone_ops.advice_verdict(adv, recheck)
 
     # v3-H #9: after every rewrite pass (critique, length, advice), a debate may
     # only quote what a model actually said. A reworded quote is a misattribution.
