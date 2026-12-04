@@ -145,6 +145,11 @@ def _openai_once(provider: str, prompt: str, model: str, temperature: float,
         return None
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "temperature": temperature, "max_tokens": max_tokens}
+    # reasoning models (gpt-oss, qwen3) think before answering; a channel may cap it
+    # ("low" for gpt-oss on Groq, "none" for qwen) — unset = the provider's default
+    effort = str(fv.setting("llm_reasoning_effort", "") or "").strip()
+    if effort and provider == globals()["provider"]():
+        body["reasoning_effort"] = effort
     d = _post(f"{base}/chat/completions", body,
               {"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
               retries, f"{provider} {model}")

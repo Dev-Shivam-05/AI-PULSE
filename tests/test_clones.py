@@ -299,3 +299,20 @@ def test_live_board_reads_rtsw_rows_and_survives_garbage():
     assert lb.solar(f)["speed"] is None and lb.asteroids(f) == []
     assert lb.countdown("2026-12-04T12:55:00Z", __import__("datetime").datetime(
         2026, 12, 4, 6, 18, 16, tzinfo=__import__("datetime").timezone.utc)) == "T-06:36:44"
+
+
+def test_reasoning_effort_is_sent_only_when_the_channel_sets_it(monkeypatch):
+    from factverse import llm
+    bodies = []
+
+    def post(url, json=None, headers=None, timeout=None):
+        bodies.append(json)
+        return _Resp(200, {"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setattr(llm.requests, "post", post)
+    llm.generate("x")
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    llm.generate("x")
+    assert "reasoning_effort" not in bodies[0] and bodies[1]["reasoning_effort"] == "low"
