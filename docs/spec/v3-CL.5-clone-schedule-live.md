@@ -14,6 +14,8 @@ Ordered by the owner through the Director, 2026-12-04. Why each number is here:
 | 5 | A clone's one playlist is named by its `channel_tagline` |
 | 6 | Shorts metadata is built from the hook, the video title and its source URL, with the image credits. No model writes it |
 | 7 | The one-video-per-day guard reads the channel's own ledger (`state/<id>/runs.jsonl`) |
+| 21 | A clone video has no stat card: its Short is a centre crop of the same picture and cut the card's number and label (seen on the first real upload, 2026-12-04) |
+| 22 | Image credits get up to 3600 bytes, and the whole description stays under 4900 bytes (YouTube refuses over 5000). The old 900-character cut dropped CC BY authors |
 
 ## 2. Rendering on this PC
 

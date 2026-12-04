@@ -434,6 +434,14 @@ def test_image_credit_block_dedupes_and_cuts_by_whole_lines():
     out = ap.image_credit_block("d", many)
     assert len(out) < ap.IMAGE_CREDITS_MAX + 200 and out.rstrip().endswith("(Wikimedia Commons / NASA)")
     assert ap.image_credit_block("d", []) == "d"
+    # every author of a real-sized video fits (the old 900 cap dropped CC BY names)
+    forty = [f"Author {i:02d} / Wikimedia Commons (CC BY-SA 4.0)" for i in range(40)]
+    out = ap.image_credit_block("d", forty)
+    assert all(c in out for c in forty)
+    # a long description keeps the total under YouTube's 5000 BYTES, in non-ASCII too
+    out = ap.image_credit_block("é" * 2000, [f"Autor {i} é / Commons (CC BY 4.0)" for i in range(80)])
+    assert len(out.encode("utf-8")) <= ap.YT_DESC_BYTES
+    assert "<" not in ap.image_credit_block("d", ["A <b> / Commons"])
 
 
 def test_clone_lane_always_runs_the_explainer(monkeypatch):

@@ -2016,22 +2016,26 @@ def cohort_short_blocked(script, long_publish_at, rows: list | None = None) -> b
 
 
 # --------------------------------------------------------------- orchestrate
-IMAGE_CREDITS_MAX = 900     # chars; _MAX_DESC keeps the whole description under YouTube's cap
+IMAGE_CREDITS_MAX = 3600    # bytes of credits; CC BY needs the names, so room for all of them
+YT_DESC_BYTES = 4900        # YouTube refuses a description over 5000 BYTES: the upload fails
 
 
 def image_credit_block(desc: str, credits: list) -> str:
     """Append a de-duplicated 'Images:' credit block, cut by whole lines (never mid-credit)."""
     seen, lines, size = set(), [], 0
+    # what is left after the description itself, the heading and the "and more" line
+    room = min(IMAGE_CREDITS_MAX, YT_DESC_BYTES - len(str(desc).encode("utf-8")) - 60)
     for c in credits:
-        c = re.sub(r"\s+", " ", str(c)).strip()
+        c = re.sub(r"\s+", " ", re.sub(r"[<>]", "", str(c))).strip()
         if not c or c in seen:
             continue
-        if size + len(c) + 3 > IMAGE_CREDITS_MAX:
+        cost = len(c.encode("utf-8")) + 5          # "• " (4 bytes) and the newline
+        if size + cost > room:
             lines.append("…and more (Wikimedia Commons / NASA)")
             break
         seen.add(c)
         lines.append(f"• {c}")
-        size += len(c) + 3
+        size += cost
     if not lines:
         return desc
     return str(desc).rstrip() + "\n\nImages:\n" + "\n".join(lines)
@@ -2732,6 +2736,10 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         # spec v3-R D5: no popularity counter anywhere in a cohort video — the stat
         # card counts up from 0, so a scene-1 card opened gpu-unlock on "0 stars"
         print("  🧮 Stat cards: none (recovery cohort D5)")
+    elif CLONE_LANE:
+        # spec v3-CL.5 row 21: a clone's Short is a centre crop of this picture, and the
+        # crop cut the card's number and label off both sides ("1,258" / "ume compared")
+        print("  🧮 Stat cards: none (clone: the Short's crop cuts them)")
     else:
         infographics.inject_cards(script, scene_clips, source_domain=src_domain, scene_durs=shares)
     if script.get("format") == "debate":
