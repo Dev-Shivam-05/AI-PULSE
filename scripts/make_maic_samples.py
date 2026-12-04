@@ -2,7 +2,7 @@
 Proof renders for spec docs/spec/ai-pulse-maic.md. Nothing is uploaded, no state or
 ledger file is written.
 
-  py -3 scripts/make_maic_samples.py long  [clips_dir]
+  py -3 scripts/make_maic_samples.py long  [clips_dir | capture]
       A news-format long-form through the REAL render path (_render_longform):
       voice (config default) -> whisper timings -> explainer.place -> step5_build ->
       captions -> lower third -> brand sting. The script is a fixture written from
@@ -102,11 +102,29 @@ def _clips(clips_dir: Path, n: int) -> list:
     return [[str(found[i % len(found)])] for i in range(n)]
 
 
+def _captured(script: dict) -> list:
+    """MAIC.1b: the page footage the way the readable path makes it - phone-readable
+    stills of the README with camera moves (push-in + cursor), cut per scene."""
+    from factverse import screencap
+    os.environ["RECOVERY_COHORT"] = "1"          # readable stills ride this switch
+    try:
+        cap = screencap.capture(script)
+    finally:
+        os.environ["RECOVERY_COHORT"] = "0"
+    if not cap:
+        raise SystemExit("capture failed")
+    return cap["scene_clips"]
+
+
 def long_sample(clips_dir: Path) -> int:
     from factverse import ai_pipeline as ap
     script = json.loads(json.dumps(NEWS))
     narration = " . . . ".join(s["narration"] for s in script["scenes"])
-    ap.eng.step3_download = lambda s: _clips(clips_dir, len(s["scenes"]))
+    if str(clips_dir) == "capture":
+        clips = _captured(script)
+        ap.eng.step3_download = lambda s: clips
+    else:
+        ap.eng.step3_download = lambda s: _clips(clips_dir, len(s["scenes"]))
     ap.l2.inject = lambda video, at, cold_open=True: (video, {})          # no L2 batch use
     ap.record_run = lambda **k: print("  (record_run skipped in sample)", k.get("status"))
     ap.mark_failed = lambda *a, **k: None
@@ -132,12 +150,13 @@ def short_sample() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = fv.TEMP / "learning_short"
     tmp.mkdir(parents=True, exist_ok=True)
-    voice = str(tmp / "voice.mp3")
-    edge_words = captions.synth_with_words(HACK["narration"], fv.VOICE, fv.RATE, voice)
-    if not edge_words:
+    from factverse import ai_pipeline as ap
+    voice, edge_words = ap.synthesize_voice(HACK["narration"], {})
+    if not voice:
         print("voice failed")
         return 1
-    words = captions.correct_words(captions.transcribe_words(voice) or edge_words, HACK["narration"])
+    words = captions.correct_words(captions.transcribe_words(voice) or edge_words or [],
+                                   HACK["narration"])
     ff, fp = fv.FFMPEG or "ffmpeg", fv.FFPROBE or "ffprobe"
     adur = float(subprocess.run([fp, "-v", "error", "-show_entries", "format=duration", "-of",
                                  "csv=p=0", voice], capture_output=True, text=True).stdout.strip())
@@ -152,12 +171,27 @@ def short_sample() -> int:
     ass = captions.build_ass(words, str(tmp / "captions.ass"), play_w=1080, play_h=1920,
                              fontsize=66, max_words=3, margin_v=380, box=True)
     out = OUT / "sample_learning_short.mp4"
-    # board + voice (padded to the board), captions burned, then the silent end card
-    graph = (f"[0:v]ass=captions.ass[bv];[1:a]apad,atrim=0:{length:.3f}[va];"
-             f"[2:v]setsar=1[ev];anullsrc=r=24000:cl=mono,atrim=0:{brandpack.END_S:.3f}[ea];"
-             "[bv][va][ev][ea]concat=n=2:v=1:a=1[v][a]")
-    r = subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(tmp / "board.mp4"), "-i", voice,
-                        "-i", str(tmp / "end.mp4"), "-filter_complex", graph,
+    # MAIC.1b: the bed ducked under the voice, a whoosh on each step reveal, one grade.
+    from factverse import camera, sounddesign as sd
+    eng = ap.eng
+    total = length + brandpack.END_S
+    bed = eng.pick_bed(eng.bed_tracks(), 0)
+    sfx = sd.sfx_track([r_ for r_ in (reveals or []) if isinstance(r_, (int, float))],
+                       length, str(tmp / "sfx.wav"))
+    ins = ["-i", str(tmp / "board.mp4"), "-i", voice, "-i", str(tmp / "end.mp4")]
+    bed_l = sfx_l = None
+    if bed:
+        ins += ["-i", bed]
+        bed_l = f"{len(ins) // 2 - 1}:a"
+    if sfx:
+        ins += ["-i", sfx]
+        sfx_l = f"{len(ins) // 2 - 1}:a"
+    # board + voice (padded to the board), captions burned, then the end card; the
+    # mixed audio runs over both (the bed fades out under the end card)
+    graph = (f"[0:v]ass=captions.ass[bv];[2:v]setsar=1[ev];[bv][ev]concat=n=2:v=1:a=0,"
+             f"{camera.GRADE_VF}[v];[1:a]apad,atrim=0:{total:.3f}[vpad];"
+             + sd.duck_graph("vpad", bed_l, sfx_l, total))
+    r = subprocess.run([ff, "-y", "-loglevel", "error", *ins, "-filter_complex", graph,
                         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
                         str(out)], cwd=str(tmp), capture_output=True, text=True, timeout=900)

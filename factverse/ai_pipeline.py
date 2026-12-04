@@ -1606,6 +1606,17 @@ def synthesize_voice(narration: str, script: dict | None = None):
             print("  🎙️  ElevenLabs voice (verdict-window flag).")
             return out
         print("   ⚠️ ElevenLabs unavailable — falling back to the free chain.")
+    # spec ai-pulse-maic "Voice v2": Chatterbox (MIT) runs in its own interpreter and
+    # fails soft into edge — also for two-voice scripts, which edge's join handles.
+    if provider == "chatterbox":
+        from factverse import tts_chatterbox
+        if tts_chatterbox.available() and not _dialogue_segments(script or {}, narration, edge=True):
+            print(f"  🎙️  Chatterbox voice ({fv.setting('chatterbox_model', 'turbo')}, local, MIT)...")
+            out = tts_chatterbox.synth(narration, str(fv.TEMP / "voice.wav"))
+            if out:
+                return out, None
+        print("   ⚠️ Chatterbox unavailable — falling back to edge-tts.")
+        provider = "edge"
     if provider in ("kokoro", "clone"):
         if tts_kokoro.available():
             segs = _dialogue_segments(script or {}, narration)

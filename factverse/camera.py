@@ -27,6 +27,7 @@ GLIDE_START = 0.30         # s into a still when the cursor starts to move
 GLIDE_S = 0.90             # s the cursor takes to reach its target
 CLICK_S = 0.35             # s the click ring takes to expand and fade
 CURSOR_H = 40              # px, arrow height on the 1920x1080 canvas
+THREADS, BATCH = 4, 8      # frame-render threads, frames in flight per batch
 FOCUS_PRIORITY = ("pre", "h2", "h3", "table", "img", "h1")
 
 # Visible blocks in the viewport, in CSS px. Run by screencap before each screenshot.
@@ -137,7 +138,7 @@ def _ring(img, x: float, y: float, p: float) -> None:
 def _ffmpeg_pipe_args(dst: str, fps: int = FPS) -> list[str]:
     return [fv.FFMPEG or "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo",
             "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
-            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18",
             "-pix_fmt", "yuv420p", dst]
 
 
@@ -152,6 +153,8 @@ def render_moves(stills: list[str], seconds: float, dst: str) -> str | None:
         proc = subprocess.Popen(_ffmpeg_pipe_args(dst), stdin=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL)
         cursor = (W * 0.62, H * 0.78)
+        from concurrent.futures import ThreadPoolExecutor
+        pool = ThreadPoolExecutor(max_workers=THREADS)
         for png in stills:
             img = Image.open(png).convert("RGB")
             if img.size != (W, H):
@@ -160,14 +163,24 @@ def render_moves(stills: list[str], seconds: float, dst: str) -> str | None:
             meta = json.loads(side.read_text(encoding="utf-8")) if side.exists() else {}
             focus = pick_focus(meta.get("rects") or [], float(meta.get("scale", 1.0)))
             plan = move_plan(n, focus, cursor)
-            for f in plan:
-                fr = img.transform((W, H), Image.EXTENT, f["box"], Image.BILINEAR).convert("RGBA")
+
+            def _frame(f, img=img):
+                # resize(box=floats) keeps the sub-pixel crop and is ~3x faster than
+                # transform(EXTENT); RGB all the way, the cursor pasted through its alpha.
+                fr = img.resize((W, H), Image.BICUBIC, box=f["box"])
                 cx, cy = f["cursor"]
                 if f["ring"] is not None:
                     _ring(fr, cx, cy, f["ring"])
-                fr.alpha_composite(sprite, (int(round(cx)) - 2, int(round(cy)) - 2))
-                proc.stdin.write(fr.convert("RGB").tobytes())
+                fr.paste(sprite, (int(round(cx)) - 2, int(round(cy)) - 2), sprite)
+                return fr.tobytes()
+
+            # Pillow releases the GIL in resize, so a few threads render frames in
+            # parallel; batches keep at most BATCH frames (~6 MB each) in memory.
+            for b in range(0, len(plan), BATCH):
+                for raw in pool.map(_frame, plan[b:b + BATCH]):
+                    proc.stdin.write(raw)
             cursor = plan[-1]["rest"]
+        pool.shutdown()
         proc.stdin.close()
         rc = proc.wait(timeout=900)
         ok = rc == 0 and Path(dst).exists() and Path(dst).stat().st_size > 1000
