@@ -28,19 +28,21 @@ def test_cl_tooldojo_is_never_forced_private(monkeypatch):
     assert clone_ops.playlist_title("Free AI Tools, Tested") == "Free AI Tools, Tested"
 
 
-@pytest.mark.parametrize("value,private", [("private", True), ("", True), ("public", True),
-                                           ("schedul", True), ("schedule", False),
-                                           (" Schedule ", False)])
-def test_cl_upload_privacy_fails_closed(monkeypatch, value, private):
+@pytest.mark.parametrize("value,armed", [("private", False), ("", False), ("public", False),
+                                         ("schedul", False), ("schedule", True),
+                                         (" Schedule ", True)])
+def test_cl_uploads_are_private_and_only_the_word_schedule_arms_release(monkeypatch, value, armed):
     _cl_channel(monkeypatch, upload_privacy=value)
-    assert clone_ops.private_only() is private
+    assert clone_ops.private_only() is True
+    assert clone_ops.armed() is armed
 
 
-def test_cl_every_generated_channel_file_starts_private():
+def test_cl_every_channel_file_is_armed_by_the_owners_order():
+    """2026-12-05: the owner ordered public posting; the release gate still decides per video."""
     import json
     for cid in clone_run.CLONES:
         cfg = json.loads((ROOT / "channels" / f"{cid}.json").read_text(encoding="utf-8"))
-        assert cfg["upload_privacy"] == "private", cid
+        assert cfg["upload_privacy"] == "schedule", cid
         assert cfg["youtube_category"].isdigit(), cid
 
 
@@ -67,8 +69,9 @@ def _cl_fake_youtube(monkeypatch, sent):
     monkeypatch.setitem(sys.modules, "googleapiclient.http", http)
 
 
-@pytest.mark.parametrize("mode,want_publish_at", [("private", False), ("schedule", True)])
-def test_cl_engine_upload_body(monkeypatch, mode, want_publish_at):
+@pytest.mark.parametrize("mode", ["private", "schedule"])
+def test_cl_engine_upload_body(monkeypatch, mode):
+    """Even an armed channel uploads private with no publish time: the release gate sets it."""
     from factverse import ai_pipeline as ap
     _cl_channel(monkeypatch, upload_privacy=mode, youtube_category="27")
     sent = []
@@ -78,7 +81,7 @@ def test_cl_engine_upload_body(monkeypatch, mode, want_publish_at):
     assert url.endswith("abcdefghijk")
     status = sent[0]["status"]
     assert status["privacyStatus"] == "private"
-    assert ("publishAt" in status) is want_publish_at
+    assert "publishAt" not in status
     assert sent[0]["snippet"]["categoryId"] == "27"
 
 

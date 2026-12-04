@@ -19,8 +19,9 @@ COMMON = {
     "voice_rate": "+0%",
     "shorts_per_day": 2,
     "videos_per_run": 1,
-    # v3-CL.5: "private" until the owner says go public, then "schedule"
-    "upload_privacy": "private",
+    # v3-CL.6: uploads are always private; "schedule" lets the release gate publish what passes
+    # (owner order 2026-12-05)
+    "upload_privacy": "schedule",
     "transitions": True,
     "music_bed": True,
     "honest_titles": True,

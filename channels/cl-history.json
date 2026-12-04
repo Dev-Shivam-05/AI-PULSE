@@ -5,7 +5,7 @@
   "voice_rate": "+0%",
   "shorts_per_day": 2,
   "videos_per_run": 1,
-  "upload_privacy": "private",
+  "upload_privacy": "schedule",
   "transitions": true,
   "music_bed": true,
   "honest_titles": true,

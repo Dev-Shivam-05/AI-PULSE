@@ -4,8 +4,9 @@
     py -3 scripts/clone_run.py cl-space --shorts 1      # long-form + one Short
     py -3 scripts/clone_run.py cl-space --check         # preconditions only, renders nothing
 
-Uploads are PRIVATE unless channels/<id>.json says "upload_privacy": "schedule" (the owner's
-call; spec docs/spec/v3-CL.5-clone-schedule-live.md).
+Every upload is PRIVATE. When channels/<id>.json says "upload_privacy": "schedule", the release
+gate (scripts/clone_release.py) then gives what passed its fact and frame checks a publish time
+(spec docs/spec/v3-CL.6-release-gate.md).
 
 What it guards, because this PC also carries a live stream and other work:
   - one clone render at a time (a lock file outside the repo);
@@ -27,6 +28,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "ai_desk"))
 from nightly import memory_gb, ram_ok  # noqa: E402 — one RAM rule for the whole desk
 
@@ -163,12 +165,28 @@ def run_with_retries(run_once, last_status, attempts: int = MAX_ATTEMPTS):
     return None
 
 
+def release_after(gate_dir: Path, url) -> None:
+    """Gate this run's uploads. A failure here leaves them private and is only printed."""
+    vid = str(url or "").rsplit("v=", 1)[-1].split("&")[0].rsplit("/", 1)[-1]
+    record = gate_dir / f"{vid}.json"
+    if not url or not record.exists():
+        print("  ⚠️ no gate record for this run — everything stays private")
+        return
+    try:
+        import clone_release as release_cli
+        release_cli.gate_and_release(record)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ release step failed ({type(e).__name__}: {str(e)[:200]}) — private")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="render + upload one clone video")
     ap.add_argument("channel", choices=CLONES)
     ap.add_argument("--shorts", type=int, default=None, help="Shorts to make (default: channel file)")
     ap.add_argument("--wait-minutes", type=float, default=90.0)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="render even if today's slot already has a scheduled video")
     a = ap.parse_args(argv)
     cid = a.channel
 
@@ -204,9 +222,16 @@ def main(argv=None) -> int:
         os.environ.update(env)                      # BEFORE any factverse import
         sys.path.insert(0, str(ROOT))
         os.chdir(ROOT)
-        from factverse import clone_ops
+        from factverse import clone_ops, clone_release, scheduling
         from factverse import ai_pipeline as pipeline
-        mode = "PRIVATE" if clone_ops.private_only() else "SCHEDULED (public at the slot)"
+        from factverse import config as fv
+        mode = ("PRIVATE, then the release gate" if clone_ops.armed() else "PRIVATE")
+        day = scheduling.long_slot()[:10]
+        held = clone_release.scheduled_long(clone_release.read_log(), day)
+        if held and not a.force:
+            print(f"  ⏭️ {held} is already scheduled for {day} — nothing to render (--force to "
+                  f"render anyway)")
+            return 0
         print(f"  ▶ {cid} {dt.datetime.now():%Y-%m-%d %H:%M} — uploads will be {mode}", flush=True)
         res = run_with_retries(
             lambda: pipeline.run(publish=True, force_format="evergreen"),
@@ -217,6 +242,7 @@ def main(argv=None) -> int:
             {"channel": cid, "mode": mode, "status": res.get("status"),
              "youtube_url": res.get("youtube_url"), "shorts": res.get("youtube_shorts")},
             ensure_ascii=False, default=str))
+        release_after(fv.OUTPUT / "gate", res.get("youtube_url"))
         return 0
     finally:
         LOCK.unlink(missing_ok=True)

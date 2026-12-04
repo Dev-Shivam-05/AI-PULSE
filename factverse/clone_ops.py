@@ -4,9 +4,9 @@ Kept out of ai_pipeline so ToolDojo's publish path stays as it is: with FV_CHANN
 function here returns ToolDojo's existing value.
 
 Rules (spec docs/spec/v3-CL.5-clone-schedule-live.md):
-  - A clone uploads PRIVATE unless its channel file says exactly `"upload_privacy": "schedule"`.
-    Going public is the owner's decision, so anything else fails closed to private.
-  - A private clone upload gets no publishAt, no public playlist and no comment.
+  - A clone ALWAYS uploads private (v3-CL.6). `"upload_privacy": "schedule"` in its channel
+    file arms the release gate, which may then give a passed video a publish time.
+  - The upload itself gets no publishAt, no public playlist and no comment.
   - Shorts metadata is assembled from the video's own fields. The generic metadata prompt has no
     source text and invented a wrong opponent for the Battle of Actium (2026-12-04 dry run).
 """
@@ -18,9 +18,17 @@ TOOLDOJO_CATEGORY = "28"      # Science & Technology: the value the engine alway
 
 
 def private_only() -> bool:
+    """v3-CL.6: EVERY clone upload is private. A publish time is set afterwards, by the
+    release gate, on what passed (factverse/clone_release.py)."""
+    return bool(fv.CHANNEL_ID)
+
+
+def armed() -> bool:
+    """May the release gate publish for this channel? Only the exact word 'schedule' arms
+    it; anything else fails closed."""
     if not fv.CHANNEL_ID:
         return False
-    return str(fv.setting("upload_privacy", "") or "").strip().lower() != "schedule"
+    return str(fv.setting("upload_privacy", "") or "").strip().lower() == "schedule"
 
 
 def advice_verdict(first: dict, recheck: dict) -> dict:

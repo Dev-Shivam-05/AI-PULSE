@@ -2523,6 +2523,10 @@ def already_published_today() -> bool:
                 continue
             if not isinstance(d, dict) or d.get("status") != "PUBLISHED":
                 continue
+            # v3-CL.6: a clone's upload is private until the release gate schedules it, and
+            # the gate's own log keeps it to one public long a day
+            if fv.CHANNEL_ID and not d.get("publish_at"):
+                continue
             if str(d.get("timestamp", "")).startswith(today):
                 print(f"  ⏭️  Already published today ({str(d.get('title', ''))[:60]}) — skipping.")
                 return True
@@ -3236,6 +3240,7 @@ def run(publish: bool = False, force_format: str | None = None,
 
     status, yt_url, yt_shorts = "RENDER_ONLY", None, []
     short_rows = []          # v3-G.1: [{"url", "engine"}] for the A/B readout
+    short_files = []         # v3-CL.6: (url, file, index) for the release gate
     long_publish_at = None
     if publish and fv.flag("auto_upload_youtube"):
         if conf["routing"] == "hold" and not __import__("os").environ.get("FORCE_PUBLISH"):
@@ -3313,6 +3318,7 @@ def run(publish: bool = False, force_format: str | None = None,
                               publish_at=(slots[i] if i < len(slots) else None))
             if u:
                 yt_shorts.append(u)
+                short_files.append((u, sp, i))
                 # v3-G.1 row 13: which arm drew this Short (post-upload zone:
                 # storyboard.engine_of is a substring test on our own name, cannot raise)
                 short_rows.append({"url": u, "engine": shorts_mod.sb.engine_of(sp),
@@ -3395,6 +3401,9 @@ def run(publish: bool = False, force_format: str | None = None,
                publish_at=long_publish_at,
                quota_units=1600 * (1 + len(yt_shorts)) + 250 if yt_url else 0,
                **_ledger_memory)
+    if CLONE_LANE and yt_url:       # v3-CL.6: what the release gate reads; never raises
+        clone_gate.record_run_files(script, cl6, conf, yt_url, video, short_files, short_hooks,
+                                    shorts_mod.last_boards)
     eng.cleanup()
     print(f"\n  ✅ DONE [{status}] → {video}")
     # save_report may have been the thing that failed above; a published video

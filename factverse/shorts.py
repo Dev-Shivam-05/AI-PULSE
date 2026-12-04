@@ -135,6 +135,7 @@ last_hooks: list[str] = []   # v3-G.3a: set by make_shorts, read by ai_pipeline.
 # v3-S.1: the narration each output Short carries, in output order — the native
 # concept Short is written to answer the crop control's own question
 last_windows: list[str] = []
+last_boards: dict = {}      # v3-CL.6: board Short file -> its fact report (clone_short)
 HOOK_SIZES = (64, 50)     # the two sizes the overlay has always used
 
 
@@ -281,6 +282,7 @@ def make_shorts(content_video, script, words, scene_starts=None,
     # fallback title when the metadata model reaches for hype
     last_hooks.clear()
     last_windows.clear()
+    last_boards.clear()
     # v3-G.1 row 2: one Short a day is drawn from its own narration (the A/B arm).
     # v3-S.1: run() passes storyboard=False when the native concept Short takes
     # that slot, so both rendered Shorts here are crop excerpts.

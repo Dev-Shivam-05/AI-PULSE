@@ -234,6 +234,39 @@ def qa_reasons(qa: dict | None, kind: str) -> list[str]:
 
 
 # ------------------------------------------------------------------ the run's record
+def build_record(script: dict, claims: dict | None, conf: dict, long_url: str, video: str,
+                 short_files: list, hooks: list, boards: dict) -> dict:
+    """PURE. `short_files` is [(url, file, index)]; `boards` maps a board Short's file to its
+    own fact report (clone_short)."""
+    from factverse import learn
+    title = str(script.get("title") or "")
+    source = str(script.get("source_url") or "")
+    article = source.rsplit("/", 1)[-1].replace("_", " ") if "/wiki/" in source else ""
+    shorts = []
+    for url, path, i in short_files:
+        entry = {"id": learn.video_id(url), "url": url, "file": str(path),
+                 "hook": str(hooks[i]) if i < len(hooks) else "", "kind": "crop"}
+        board = (boards or {}).get(str(path))
+        if board:
+            entry.update(kind="board", claims=board)
+        shorts.append(entry)
+    return {"title": title, "source_url": source,
+            "subject": f"{title} (source article: {article})" if article else title,
+            "grounding": str(script.get("grounding") or ""), "claims": claims or {},
+            "routing": str((conf or {}).get("routing") or ""),
+            "long": {"id": learn.video_id(long_url), "url": long_url, "file": str(video)},
+            "shorts": shorts}
+
+
+def record_run_files(*args) -> Path | None:
+    """Called after the upload: it may never raise."""
+    try:
+        return write_record(build_record(*args))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ gate record not built ({type(e).__name__}) — the video stays private")
+        return None
+
+
 def write_record(record: dict, out_dir: Path | None = None) -> Path | None:
     """output/<channel>/gate/<video id>.json. Called after the upload, so it may never raise."""
     try:
