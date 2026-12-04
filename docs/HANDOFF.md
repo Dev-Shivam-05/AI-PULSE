@@ -1,51 +1,9 @@
-# HANDOFF — ToolDojo — v3-MAIC.1 explainers, brand pack v2, human voice (branch `feat/maic-explainers`) — 2026-12-04
-
-The previous handoff (v3-L live 12 h, 2026-11-26) follows below, unchanged.
-
-## Done
-- **OpenMAIC analysed** -> `docs/research/OPENMAIC-FOR-AI-PULSE.md` (pipeline, timings, visual language,
-  what is reused and what is not, decided design). Contract: `docs/spec/ai-pulse-maic.md`.
-- **Explainer board** (`factverse/explainer.py`, `assets/explainer/explainer.html`): the writer returns one
-  `explainer` field (in `_CARRY`); `explainer.place` picks the scene by word overlap (never the hook or
-  the close), refuses the BOARD if a number on it is not spoken, renders it to the scene's exact length
-  and REPLACES that scene's clips. Called in `_render_longform` after every inject_* and before recut;
-  skipped for Pilot A arms. Same page renders 1080x1920 for the learning Short.
-- **Brand pack v2** (`factverse/brandpack.py`, `assets/brand/`): tokens.css colour system (branding.py +
-  OpenMAIC lesson colours only), HTML sting 2.0 s and outro 4.5 s replacing the Pillow bumpers (Pillow
-  is the fallback), lower third once 0.5 s into scene 2, end card. `assets/intro.mp4` / `outro.mp4`
-  re-rendered and committed; stamp `pack2b`.
-- **Voice**: measured shoot-out (`scripts/voice_compare.py`, table in the spec). Default is now edge
-  `en-US-EmmaMultilingualNeural` at +10% (3.64 words/s, WER 0.034, 4.51 st pitch movement); Sitara's
-  Neerja Expressive was the most expressive but slowest and misheard "ChatGPT/Gemini". `edge_voice_b` =
-  Andrew Multilingual for two-voice scripts (new `_edge_multi`). `tts_provider: kokoro` switches back.
-- **Proof**: `output/maic/sample_news_explainer.mp4` (88.3 s, 1920x1080, real `_render_longform` path,
-  RemoveMacAI README footage + a fixture script) and `output/maic/sample_learning_short.mp4` (48.7 s,
-  1080x1920). Sheets `output/maic/qa_news_sheet.png`, `qa_short_sheet.png` read; 3 defects found by
-  looking and fixed (old outro after the new sting, board text too small, a 19 s still stretch in the Short).
-
-## Known broken / deliberately skipped
-- **Whisper is broken on THIS PC** (PyAV 19 vs faster-whisper 1.2.1: `metadata_errors`), so local samples
-  time captions from edge's own word boundaries. CI installs fresh and is unaffected. Not fixed: it would
-  change the shared system Python.
-- **Pilot A / cohort word budgets assumed Kokoro speed.** The same script is ~25% shorter with Emma +10%.
-  Watch the first CI run's duration; re-tune or set `voice_rate` lower if a length gate refuses.
-- The sample's footage is a screen recording, not stock (no Pexels key locally); its script is a fixture,
-  not a Gemini answer (no key) — the writer rule itself is only covered by tests.
-- Vertical bumpers (`intro_v.mp4`/`outro_v.mp4`) are still the Pillow style.
-- The learning Short's first ~4 s show only the title (no step yet). Lane scheduling = v3-MAIC.2.
-- Sample MP4s are NOT committed (16 MB); they live in the worktree's `output/maic/`.
-
-## Next session starts here
-- Owner: listen to `output/voice_compare/*.mp3` and the two samples; one word to change the voice.
-- Push `feat/maic-explainers`, open a PR; the first CI run shows `🧑‍🏫 Explainer ...` and `✨ Lower third`.
-- Then v3-MAIC.2 (learning lane) needs a slot decision.
-
----
-
 # HANDOFF — ToolDojo — Radar Live 12 h days (branch `v3-live-12h`) — 2026-11-26
 
 The previous handoff on this branch (v3-R.2 to R.4, 2026-11-12) is in git history:
 `git show 198e9fb:docs/HANDOFF.md`. Its owner items (A2 retitle text, D7 reserve) still stand.
+
+Branch `feat/maic-explainers` (v3-MAIC.1, 2026-12-04) keeps its handoff in [`docs/handoff/MAIC.md`](handoff/MAIC.md).
 
 ## Done
 - **Status check, 2026-11-26 21:27 IST.** The owner asked for Radar Live until 02:00 IST on
