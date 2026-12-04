@@ -13,7 +13,7 @@ All three are ON / `edge` in config.json and OFF in `tests/conftest.py`.
 | # | Rule | Value |
 |---|---|---|
 | E1 | Source of the board | One `explainer` field in the existing writer call (zero extra LLM calls); in `_CARRY` |
-| E2 | Shape | `kind` flow \| steps; title <= 6 words; 3-5 steps; label <= 4 words; detail <= 12 words; cue 1-3 words from the narration |
+| E2 | Shape | `kind` flow \| steps; title <= 6 words; 3-5 steps (learning Short: up to 6, a beat every ~10 s — its first render held one board still for 19 s); label <= 4 words; detail <= 12 words; cue 1-3 words from the narration |
 | E3 | Which scene | Most word overlap with the board, never scene 1, never the last scene; the writer's `scene_num` is a 0.5 tie-break only (rewrites renumber) |
 | E4 | Truth gate (the only refusal; refuses the BOARD, never the video) | every digit-number on the board is spoken in that scene |
 | E5 | Scene length | 6-45 s, else no board |

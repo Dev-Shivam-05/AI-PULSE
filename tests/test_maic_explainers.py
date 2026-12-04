@@ -245,3 +245,26 @@ def test_maic_edge_multi_falls_back_when_a_turn_fails(monkeypatch):
     dialogue = {"scenes": [{"narration": "a", "speaker": "a"}, {"narration": "b", "speaker": "b"}]}
     audio, words = ap.synthesize_voice("a . . . b", dialogue)
     assert words == [(0.0, 0.5, "one")]
+
+
+def test_maic_outro_follows_the_pack(monkeypatch, tmp_path):
+    """The sheet of the first sample ended on the Pillow outro (another font and
+    emblem) after a pack sting — the outro must follow the same switch."""
+    from factverse import branding
+    made = []
+    monkeypatch.setattr(branding, "make_outro", lambda out: made.append("pillow") or out)
+    monkeypatch.setenv("BRAND_PACK", "1")
+    monkeypatch.setattr(brandpack, "make_outro", lambda out: None)
+    branding._make_outro_any(str(tmp_path / "o.mp4"))
+    monkeypatch.setattr(brandpack, "make_outro", lambda out: out)
+    branding._make_outro_any(str(tmp_path / "o.mp4"))
+    assert made == ["pillow"]
+    monkeypatch.setenv("BRAND_PACK", "0")
+    branding._make_outro_any(str(tmp_path / "o.mp4"))
+    assert made == ["pillow", "pillow"]
+
+
+def test_maic_vertical_board_takes_six_steps():
+    six = [{"label": f"s{i}"} for i in range(6)]
+    assert ex.normalize(_maic_board(steps=six)) is None
+    assert len(ex.normalize(_maic_board(steps=six), max_steps=ex.MAX_STEPS_V)["steps"]) == 6

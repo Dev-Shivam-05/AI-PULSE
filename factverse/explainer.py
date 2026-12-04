@@ -35,6 +35,7 @@ FPS = 30
 CRF, PRESET = "18", "veryfast"
 KINDS = ("flow", "steps")
 MIN_STEPS, MAX_STEPS = 3, 5
+MAX_STEPS_V = 6             # the learning Short: one board for ~50 s needs a beat every ~10 s
 TITLE_WORDS, LABEL_WORDS, DETAIL_WORDS = 6, 4, 12
 MIN_SCENE_S, MAX_SCENE_S = 6.0, 45.0
 INTRO_S = 0.9               # wipe + title draw before step 1 may appear
@@ -52,7 +53,7 @@ def _text(v, max_words: int) -> str:
     return " ".join(s.split()[:max_words]) if s else ""
 
 
-def normalize(raw) -> dict | None:
+def normalize(raw, max_steps: int = MAX_STEPS) -> dict | None:
     """Coerce the writer's `explainer` field (raw LLM output is never type-safe).
     Returns {kind, title, scene_num, steps:[{label, detail, cue}]} or None."""
     if not isinstance(raw, dict):
@@ -73,7 +74,7 @@ def normalize(raw) -> dict | None:
             continue
         steps.append({"label": label, "detail": _text(s.get("detail"), DETAIL_WORDS),
                       "cue": _text(s.get("cue"), 4)})
-    if not (MIN_STEPS <= len(steps) <= MAX_STEPS):
+    if not (MIN_STEPS <= len(steps) <= max_steps):
         return None
     title = _text(raw.get("title"), TITLE_WORDS)
     if not title:

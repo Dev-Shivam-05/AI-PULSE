@@ -121,7 +121,7 @@
       const cy = top + 20;
       B.steps.forEach((s, k) => boxes.push({ x: pad + k * (w + gap), y: cy, w, h }));
     } else {
-      const gap = V ? 34 : 14, h = (bottom - top - gap * (n - 1)) / n;
+      const gap = V ? (n > 5 ? 20 : 34) : 14, h = (bottom - top - gap * (n - 1)) / n;
       const x = pad + (V ? 0 : 70), w = vw - x - pad;
       B.steps.forEach((s, k) => boxes.push({ x, y: top + k * (h + gap), w, h }));
     }
@@ -131,13 +131,13 @@
       const c = document.createElement("div");
       c.className = "card";
       c.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
-      const numPx = V ? 64 : (flowRow ? 42 : 40);
+      const numPx = V ? 64 : (flowRow ? 44 : 52);
       const inset = V ? 28 : 18;
       const textLeft = flowRow ? inset : inset + numPx + (V ? 26 : 16);
       c.innerHTML = `<div class="num" style="width:${numPx}px;height:${numPx}px;font-size:${Math.round(numPx * .5)}px;` +
         `left:${inset}px;top:${flowRow ? inset : (b.h - numPx) / 2}px">${k + 1}</div>` +
         `<div class="txt" style="position:absolute;left:${textLeft}px;right:${inset}px;` +
-        (flowRow ? `top:${inset + numPx + 14}px;bottom:${inset}px` : `top:${V ? 22 : 10}px;bottom:${V ? 22 : 10}px;display:flex;flex-direction:column;justify-content:center`) + `">` +
+        (flowRow ? `top:${inset + numPx + 14}px;bottom:${inset}px` : `top:${V ? (n > 5 ? 12 : 22) : 10}px;bottom:${V ? (n > 5 ? 12 : 22) : 10}px;display:flex;flex-direction:column;justify-content:center`) + `">` +
         `<div class="label"></div><div class="detail"></div></div>`;
       c.querySelector(".label").textContent = s.label;
       c.querySelector(".detail").textContent = s.detail;
@@ -146,8 +146,8 @@
       const txt = c.querySelector(".txt");
       const lab = c.querySelector(".label"), det = c.querySelector(".detail");
       // shrink both together until the text block fits its box
-      let lp = V ? 50 : (flowRow ? 27 : 30), dp = V ? 36 : (flowRow ? 18 : 21);
-      const lf = V ? 36 : 20, df = V ? 26 : 14;
+      let lp = V ? 50 : (flowRow ? 30 : 40), dp = V ? 36 : (flowRow ? 20 : 27);
+      const lf = V ? 36 : 22, df = V ? 26 : 15;
       const maxH = txt.clientHeight;
       const used = () => lab.offsetHeight + (s.detail ? det.offsetHeight + 8 : 0);
       lab.style.fontSize = lp + "px"; det.style.fontSize = dp + "px";
