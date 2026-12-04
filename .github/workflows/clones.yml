@@ -1,0 +1,153 @@
+name: Clone channels — Auto Publish
+
+# v3-CL: the three clone channels (channels/cl-*.json), one matrix job each, same pipeline
+# as ToolDojo under FV_CHANNEL=<id>. Debate 2026-12-04 row 9: 4 long-forms a week in the
+# first two weeks (Mon, Tue, Thu, Sat), the daily target is a maximum, never an obligation.
+# Two crons: GitHub's cron fires hours late, and the duplicate guard (per channel ledger)
+# makes the second firing a no-op once a channel has published that day.
+#
+# A channel whose YouTube token secret is not set yet is SKIPPED (exit 0), so this
+# workflow can be merged before the owner has created the channels.
+on:
+  schedule:
+    - cron: "17 3 * * 1,2,4,6"     # 03:17 UTC — early (survives a long cron delay)
+    - cron: "47 9 * * 1,2,4,6"     # 09:47 UTC — retry
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "One clone only (cl-space | cl-history | cl-world), blank = all"
+        required: false
+        default: ""
+
+permissions:
+  contents: write              # save each channel's topic memory + ledger back to the repo
+  issues: write                # failure alerts
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1          # one render at a time; state pushes never race each other
+      matrix:
+        include:
+          - channel: cl-space
+            prefix: CL_SPACE
+          - channel: cl-history
+            prefix: CL_HISTORY
+          - channel: cl-world
+            prefix: CL_WORLD
+    concurrency:
+      group: clone-${{ matrix.channel }}
+      cancel-in-progress: false
+    env:
+      FV_CHANNEL: ${{ matrix.channel }}
+    steps:
+      - name: Is this channel selected and connected?
+        id: gate
+        env:
+          PICK: ${{ github.event.inputs.channel }}
+          TOKEN: ${{ secrets[format('{0}_YT_TOKEN_B64', matrix.prefix)] }}
+        run: |
+          if [ -n "$PICK" ] && [ "$PICK" != "${{ matrix.channel }}" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "not selected"; exit 0
+          fi
+          if [ -z "$TOKEN" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=${{ matrix.channel }}::${{ matrix.prefix }}_YT_TOKEN_B64 is not set - channel skipped (see docs/CLONES-OWNER-TODO.md)"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg + fonts
+        if: steps.gate.outputs.run == 'true'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Cache whisper model
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-v1
+
+      - name: Install Python deps
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r requirements-ci.txt
+
+      - name: Write credentials from secrets
+        if: steps.gate.outputs.run == 'true'
+        env:
+          # each clone has its OWN AI key (a shared quota would take two channels down)
+          GEMINI_API_KEY: ${{ secrets[format('{0}_GEMINI_API_KEY', matrix.prefix)] }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CLIENT_B64: ${{ secrets[format('{0}_YT_CLIENT_SECRET_B64', matrix.prefix)] }}
+          SHARED_CLIENT_B64: ${{ secrets.YT_CLIENT_SECRET_B64 }}
+          TOKEN_B64: ${{ secrets[format('{0}_YT_TOKEN_B64', matrix.prefix)] }}
+        run: |
+          printf 'GEMINI_API_KEY=%s\nPEXELS_API_KEY=%s\n' "$GEMINI_API_KEY" "$PEXELS_API_KEY" > .env
+          mkdir -p "channels/$FV_CHANNEL"
+          # the channel's own OAuth client if it has one, else the shared one
+          echo "${CLIENT_B64:-$SHARED_CLIENT_B64}" | base64 -d > "channels/$FV_CHANNEL/client_secret.json"
+          echo "$TOKEN_B64" | base64 -d > "channels/$FV_CHANNEL/youtube_token.pickle"
+
+      - name: Generate + publish (long-form + Shorts)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets[format('{0}_GROQ_API_KEY', matrix.prefix)] }}
+          OPENROUTER_API_KEY: ${{ secrets[format('{0}_OPENROUTER_API_KEY', matrix.prefix)] }}
+          AAZIKO_OLLAMA_URL: ${{ secrets.AAZIKO_OLLAMA_URL }}
+          AAZIKO_OLLAMA_API_KEY: ${{ secrets.AAZIKO_OLLAMA_API_KEY }}
+        run: python -m factverse.ai_pipeline publish
+
+      # Same rule as publish.yml: runs even when publishing failed, because losing the
+      # topic memory causes duplicate videos. Only THIS channel's files are touched.
+      - name: Save state back to repo
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "ai-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f "channels/$FV_CHANNEL/client_secret.json" "channels/$FV_CHANNEL/youtube_token.pickle"
+          ok=0
+          for i in 1 2 3; do
+            mkdir -p /tmp/state_incoming
+            for f in "channels/$FV_CHANNEL/used_topics.json" "channels/$FV_CHANNEL/used_urls.json" \
+                     "output/$FV_CHANNEL/production_log.json" \
+                     "state/$FV_CHANNEL/failed_topics.json" "state/$FV_CHANNEL/runs.jsonl" \
+                     "state/$FV_CHANNEL/stock_ledger.json"; do
+              [ -f "$f" ] && cp "$f" /tmp/state_incoming/ || true
+            done
+            git commit -am "wip: run artifacts [skip ci]" --quiet || true
+            git fetch origin main --quiet
+            git checkout -B main origin/main --quiet
+            python -m factverse.state_merge /tmp/state_incoming
+            git add "channels/$FV_CHANNEL" "state/$FV_CHANNEL" "output/$FV_CHANNEL/production_log.json" 2>/dev/null || true
+            if git commit -m "state update ($FV_CHANNEL) [skip ci]" --quiet; then
+              if git push origin main; then ok=1; break; fi
+            else
+              echo "no state change"; ok=1; break
+            fi
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::state push failed for $FV_CHANNEL - duplicate topics possible"
+            exit 1
+          fi
+
+      - name: Alert on failure
+        if: failure() && steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "🔴 Clone ${{ matrix.channel }} publish failed — $(date -u +%Y-%m-%d)" \
+            --body "Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            || echo "issue creation failed"

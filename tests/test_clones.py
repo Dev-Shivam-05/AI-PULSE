@@ -263,3 +263,39 @@ def test_l2_store_is_never_spliced_into_a_clone(monkeypatch):
     monkeypatch.setenv("L2_INJECTION", "0")
     monkeypatch.setattr(l2, "next_clip", lambda kind: pytest.fail("L2 store read"))
     assert l2.inject("v.mp4", 12.0) == ("v.mp4", {"cold_open": None, "insight": None})
+
+
+# ------------------------------------------------------------------ CI state + live board
+def test_state_merge_maps_a_clone_to_its_own_files():
+    from factverse import state_merge as sm
+    assert sm.channel_path("used_topics.json", "cl-space") == "channels/cl-space/used_topics.json"
+    assert sm.channel_path("state/runs.jsonl", "cl-space") == "state/cl-space/runs.jsonl"
+    assert sm.channel_path("output/production_log.json", "cl-world") == "output/cl-world/production_log.json"
+    assert sm.channel_path("state/runs.jsonl") == "state/runs.jsonl"          # ToolDojo unchanged
+
+
+def test_clone_live_stream_args_keep_the_ingest_settings():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import clone_live
+    a = clone_live.stream_args("board.png", "rtmp://x/live2/KEY", 6000, None, True)
+    assert a[a.index("-g") + 1] == "60" and a[a.index("-keyint_min") + 1] == "60"
+    assert a[a.index("-b:v") + 1] == "6000k" == a[a.index("-maxrate") + 1]
+    assert a[a.index("-ar") + 1] == "44100" and a[a.index("-ac") + 1] == "2"
+    assert "-re" in a and a[a.index("-loop") + 1] == "1"
+    assert clone_live.redact("failed rtmp://x/live2/KEY", "KEY") == "failed rtmp://x/live2/***"
+
+
+def test_live_board_reads_rtsw_rows_and_survives_garbage():
+    from factverse import live_board as lb
+    f = lb.Feeds()
+    f.data["plasma"] = [{"time_tag": "2026-12-04T06:13:00", "active": True, "proton_speed": 532.3,
+                         "proton_density": 2.5},
+                        {"time_tag": "2026-12-04T06:13:00", "active": False, "proton_speed": 999}]
+    f.data["mag"] = [{"time_tag": "2026-12-04T06:13:00", "active": True, "bz_gsm": -3.17}]
+    f.data["kp"] = [{"estimated_kp": 2.67}]
+    s = lb.solar(f)
+    assert (s["speed"], s["density"], s["bz"], s["kp"]) == (532.0, 2.5, -3.2, 2.7)
+    f.data.update(plasma="garbage", mag=None, kp={"x": 1}, cad={"fields": ["des"], "data": [["x"]]})
+    assert lb.solar(f)["speed"] is None and lb.asteroids(f) == []
+    assert lb.countdown("2026-12-04T12:55:00Z", __import__("datetime").datetime(
+        2026, 12, 4, 6, 18, 16, tzinfo=__import__("datetime").timezone.utc)) == "T-06:36:44"

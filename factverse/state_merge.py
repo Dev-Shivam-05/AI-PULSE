@@ -275,17 +275,29 @@ def merge_file(rel: str, ours_text: str | None, theirs_text: str | None) -> str 
     return json.dumps(merged, ensure_ascii=False, indent=(2 if "production_log" in rel else None))
 
 
+def channel_path(rel: str, cid: str = "") -> str:
+    """v3-CL: where a clone keeps the file ToolDojo keeps at `rel` (fv.DATA / STATE /
+    OUTPUT): used_topics.json -> channels/<id>/used_topics.json, state/x -> state/<id>/x,
+    output/x -> output/<id>/x. The merge SEMANTICS stay keyed by the canonical `rel`."""
+    cid = cid if cid else fv.CHANNEL_ID
+    if not cid:
+        return rel
+    top, _, rest = rel.partition("/")
+    return f"channels/{cid}/{rel}" if not rest else f"{top}/{cid}/{rest}"
+
+
 def main(incoming_dir: str) -> int:
     inc = Path(incoming_dir)
     base = fv.BASE
     changed = 0
     for rel in FILES:
+        path = channel_path(rel)
         ours = _read_text(inc / Path(rel).name)          # this run's version (saved aside)
-        theirs = _read_text(base / rel)                   # origin/main's version (checked out)
+        theirs = _read_text(base / path)                  # origin/main's version (checked out)
         merged = merge_file(rel, ours, theirs)
         if merged is None:
             continue
-        dest = base / rel
+        dest = base / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if _read_text(dest) != merged:
             dest.write_text(merged, encoding="utf-8")

@@ -983,7 +983,11 @@ def yt_auth():
               "https://www.googleapis.com/auth/yt-analytics.readonly"]
     creds = None
     tok = fv.DATA/"youtube_token.pickle"   # v3-CL: each channel has its own token
-    secret = BASE/"client_secret.json"
+    # v3-CL: a clone may bring its own OAuth client (its own Cloud project = its own
+    # 10,000-unit Data API quota); otherwise the shared one at BASE is used
+    secret = fv.DATA/"client_secret.json"
+    if not secret.exists():
+        secret = BASE/"client_secret.json"
     
     if tok.exists():
         with open(tok,"rb") as f: creds = pickle.load(f)

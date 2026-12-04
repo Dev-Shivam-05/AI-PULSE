@@ -52,3 +52,12 @@ assets/voice_clone_test.wav
 
 # Radar Live music bed (v3-L.3): local, owner-downloaded, ~40 MB - never committed
 assets/music/radar/*.mp3
+
+# v3-CL clone channels: rendered media per channel (dry-run reports, QA sheets and the
+# description text stay committable as evidence); bumpers are re-rendered from the brand
+output/cl-*/videos/
+output/cl-*/shorts/
+output/cl-*/thumbnails/
+output/cl-*/**/*.mp4
+output/cl-*/**/*.flv
+assets/channels/

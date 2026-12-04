@@ -2190,6 +2190,11 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         return build_script("news", ranked, viral_hint)
     print(f"  🌲 Evergreen: {topic['title_idea']}")
     s = script_evergreen(topic)
+    if not s and CLONE_LANE:
+        # v3-CL: a clone has no other lane to fall to, and a shared or free-tier model
+        # returns unparseable JSON now and then — one more try costs ~40 s
+        print("   ↻ explainer script did not validate — one retry")
+        s = script_evergreen(topic)
     if s:
         s["signal_title"] = topic["title_idea"]
     else:
