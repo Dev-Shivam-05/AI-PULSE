@@ -131,7 +131,8 @@ def judge_stills(items: list, subject: str, asker=None) -> list:
             "Would a careful editor use each picture? 'relevant' is true only if it shows the "
             "subject, or a place, object, person or process that its narration or the subject is "
             "about. A generic landscape or plant, a random street or statue, an unrelated map, "
-            "another era or another topic is false.\n"
+            "another era or another topic is false. A flat political or flag-coloured country map "
+            "is false unless it shows the very region and period of the narration.\n"
             "'text_heavy' is true if it is a diagram, chart, labelled map, document, poster or "
             "screenshot where words must be read to understand it.\n"
             'Return ONLY JSON {"frames":[{"n":1,"shows":"<max 8 words>","relevant":true|false,'

@@ -30,6 +30,9 @@ GOOD = ("supported", "no_claim")
 _ABBREV = ("St.", "Mt.", "Mr.", "Mrs.", "Dr.", "vs.", "ca.", "c.", "e.g.", "i.e.", "U.S.", "No.")
 
 
+_ROLE_LABEL = re.compile(r"^(filter|hook|intro|outro|cta|narrator)\s*:\s*", re.I)
+
+
 def sentences(text: str) -> list[str]:
     t = " ".join(str(text or "").split())
     if not t:
@@ -37,7 +40,10 @@ def sentences(text: str) -> list[str]:
     for a in _ABBREV:
         t = re.sub(rf"(?<![A-Za-z]){re.escape(a)}", a.replace(".", "\x00"), t)
     parts = re.split(r"(?<=[.!?])\s+(?=[\"“'(]?[A-Z0-9])", t)
-    return [p.replace("\x00", ".").strip() for p in parts if p.strip()]
+    # a writer sometimes types the scene's role into the narration, and the voice reads it
+    # out ("Filter: It is not a single road", 2026-12-05)
+    parts = (_ROLE_LABEL.sub("", p.replace("\x00", ".").strip()) for p in parts)
+    return [p for p in parts if p]
 
 
 _PLAN = re.compile(r"\b(scheduled|slated|upcoming|(due|planned|set) (to|for) (launch|arrive|fly)|"

@@ -164,3 +164,9 @@ def test_cl6_a_dated_plan_is_cut_even_when_the_source_says_it():
     got, answered = clone_gate.check_sentences(["It is scheduled for launch.", "It is hot."], "s",
                                                _asker())
     assert answered and got == {"It is scheduled for launch.": "dated", "It is hot.": "supported"}
+
+
+def test_cl6_a_typed_role_label_is_never_spoken():
+    assert clone_gate.sentences("Filter: It is not a single road. Hook: Why so far?") == [
+        "It is not a single road.", "Why so far?"]
+    assert clone_gate.sentences("The filter: a sieve.") == ["The filter: a sieve."]
