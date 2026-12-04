@@ -93,9 +93,10 @@ def check_sentences(items: list[str], source: str, asker=None, cache: dict | Non
     cache = {} if cache is None else cache
     todo = [s for s in dict.fromkeys(items) if s not in cache]
     answered = True
-    for i in range(0, len(todo), BATCH):
-        batch = todo[i:i + BATCH]
-        got = verdicts(batch, source, asker)
+    batches = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
+    with ThreadPoolExecutor(max_workers=vision.WORKERS) as pool:
+        results = list(pool.map(lambda b: verdicts(b, source, asker), batches))
+    for batch, got in zip(batches, results):
         if got is None:
             answered = False
             continue
@@ -192,8 +193,9 @@ def _duration(path: str) -> float:
         return 0.0
 
 
-def frame_qa(video: str, subject: str, n: int, work: Path, judge=None, workers: int = 3) -> dict:
-    judge = judge or vision.judge_frame
+def frame_qa(video: str, subject: str, n: int, work: Path, judge=None) -> dict:
+    """`judge(paths, subject) -> [verdict or None]`."""
+    judge = judge or vision.judge_frames
     work.mkdir(parents=True, exist_ok=True)
     times = frame_times(_duration(video), n)
     frames = []
@@ -204,8 +206,9 @@ def frame_qa(video: str, subject: str, n: int, work: Path, judge=None, workers: 
                         str(video), "-frames:v", "1", "-vf", "scale=768:-2", str(out)],
                        capture_output=True, timeout=120)
         frames.append((t, out))
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        got = list(pool.map(lambda f: judge(str(f[1]), subject) if f[1].exists() else None, frames))
+    made = [str(f) for _, f in frames if f.exists()]
+    verdict = dict(zip(made, judge(made, subject)))
+    got = [verdict.get(str(f)) for _, f in frames]
     res = {"video": str(video), "frames": n, "judged": 0, "off_topic": [], "cut_text": []}
     for (t, _), v in zip(frames, got):
         if v is None:

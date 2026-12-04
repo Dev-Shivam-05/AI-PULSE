@@ -465,29 +465,42 @@ def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
     return found[:want]
 
 
-def screen_still(path: str, subject: str, narration: str = "", judge=None) -> bool:
-    """v3-CL.6: a still that names the subject can still be the wrong picture (a coast
-    satellite shot in a wetlands video) or a diagram nobody can read. No answer keeps the
-    still: the finished video is judged again and that gate is the one that blocks."""
+def screen_clips(scene_clips: list, narrations: list, subject: str, keep: int = 2,
+                 judge=None) -> list:
+    """v3-CL.6: a still that names the subject can still be the wrong picture (a wetland
+    diagram in a seaway video). Look at every downloaded still, drop the wrong ones and keep
+    at most `keep` per scene. No answer keeps the still: the finished video is judged again
+    and that gate is the one that blocks."""
     from factverse import vision
-    v = (judge or vision.judge_still)(path, subject, narration)
-    if v is None:
-        return True
-    ok = v["relevant"] and not v["text_heavy"]
-    if not ok:
-        print(f"[skip still: {v.get('shows', '')[:40]}]", end=" ")
-    return ok
+    flat = []                                       # (scene index, clip, still)
+    for i, clips in enumerate(scene_clips):
+        for clip in clips:
+            still = next((s for s in (Path(clip).with_suffix(e) for e in (".jpg", ".png"))
+                          if s.exists()), None)
+            flat.append((i, clip, still))
+    seen = [(str(s), narrations[i] if i < len(narrations) else "") for i, _, s in flat if s]
+    verdict = dict(zip((p for p, _ in seen), (judge or vision.judge_stills)(seen, subject)))
+    out: list = [[] for _ in scene_clips]
+    dropped = []
+    for i, clip, still in flat:
+        v = verdict.get(str(still)) if still else None
+        if v is not None and (not v["relevant"] or v["text_heavy"]):
+            dropped.append(str(v.get("shows", ""))[:40])
+            continue
+        if len(out[i]) < keep:
+            out[i].append(clip)
+    print(f"  👀 still check: {len(seen)} looked at, {len(dropped)} dropped"
+          + (f" ({'; '.join(dropped[:6])})" if dropped else ""))
+    return out
 
 
 def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "commons",
                 credits: list | None = None, anchor: str = "",
-                entities: list[str] | None = None, narration: str = "",
-                screen=None) -> list[str]:
+                entities: list[str] | None = None, narration: str = "") -> list[str]:
     """Stills -> Ken Burns clips for one scene. Credits are appended to `credits`.
     With an `anchor` (the video's subject) every still must name it or come from the
     Wikipedia article of the subject or of an entity the script names (v3-CL.2)."""
-    # v3-CL.6: `screen(path) -> bool` looks at the picture itself; ask for spares
-    found = scene_candidates(query, anchor, provider, want=count + (6 if screen else 3),
+    found = scene_candidates(query, anchor, provider, want=count + 3,
                              entities=entities, narration=narration)
     clips = []
     for i, im in enumerate(found):
@@ -500,8 +513,6 @@ def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "comm
             continue
         h = dhash(str(img))
         if is_duplicate(h):
-            continue
-        if screen and not screen(str(img)):
             continue
         if h is not None:
             _SEEN_HASHES.append(h)

@@ -227,16 +227,17 @@ def _channel_clips(q, sd, anchor="", entities=None, narration=""):
         return None
     from factverse import sources
     clips = []
-    screen = ((lambda p: sources.screen_still(p, anchor or q, narration))
-              if fv.CHANNEL_ID else None)
+    want = 3                       # v3-CL.6: one spare, the still check drops wrong pictures
     if prov == "nasa":
-        clips = sources.image_clips(q, sd, 2, provider="nasa", credits=IMAGE_CREDITS,
-                                    anchor=anchor, entities=entities, narration=narration,
-                                    screen=screen)
-    if len(clips) < 2:
-        clips += sources.image_clips(q, sd, 2 - len(clips), provider="commons",
+        clips = sources.image_clips(q, sd, want, provider="nasa", credits=IMAGE_CREDITS,
+                                    anchor=anchor, entities=entities, narration=narration)
+    if len(clips) < want:
+        # NASA and Commons both number their files from 0: a second folder keeps them apart
+        extra = sd / "commons" if clips else sd
+        extra.mkdir(parents=True, exist_ok=True)
+        clips += sources.image_clips(q, extra, want - len(clips), provider="commons",
                                      credits=IMAGE_CREDITS, anchor=anchor,
-                                     entities=entities, narration=narration, screen=screen)
+                                     entities=entities, narration=narration)
     return clips
 
 
@@ -274,7 +275,13 @@ def step3_download(script):
         if clips: scene_clips.append(clips); print(f"✅ ({len(clips)})")
         else: scene_clips.append([]); print("⚠️")
         time.sleep(0.3)
-    
+
+    if fv.CHANNEL_ID:                # v3-CL.6: look at the stills before they are used
+        from factverse import sources
+        scene_clips = sources.screen_clips(
+            scene_clips, [sc.get("narration", "") for sc in script["scenes"]],
+            f"{script.get('title', '')} ({anchor})")
+
     all_c = [c for cl in scene_clips for c in cl]
     for i in range(len(scene_clips)):
         if not scene_clips[i] and all_c:

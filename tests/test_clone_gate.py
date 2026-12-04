@@ -1,4 +1,6 @@
 """v3-CL.6: sentence check, frame QA verdicts and the picture screen. No model, no ffmpeg."""
+from pathlib import Path
+
 from factverse import clone_gate, sources, vision
 
 SOURCE = "The battle was fought in 31 BC.\nOctavian's fleet was led by Agrippa."
@@ -115,19 +117,33 @@ def test_cl6_frame_thresholds():
     assert clone_gate.qa_reasons(_qa(frames=0, judged=0), "long")
 
 
-def test_cl6_judges_need_real_booleans():
-    assert vision.judge_frame("x", "s", asker=lambda *a, **k: {"on_topic": "yes"}) is None
-    assert vision.judge_still("x", "s", asker=lambda *a, **k: {"relevant": "true"}) is None
-    got = vision.judge_frame("x", "s", asker=lambda *a, **k: {"on_topic": True, "cut_text": False})
-    assert got["on_topic"] is True and got["card"] is False
+def test_cl6_judges_need_real_booleans_and_match_by_number():
+    def say(*rows):
+        return lambda *a, **k: {"frames": list(rows)}
+    assert vision.judge_frames(["x"], "s", asker=say({"n": 1, "on_topic": "yes"})) == [None]
+    assert vision.judge_stills([("x", "")], "s", asker=say({"n": 1, "relevant": "true"})) == [None]
+    got = vision.judge_frames(["a", "b"], "s", asker=say(
+        {"n": 2, "on_topic": True, "cut_text": False}, {"n": 9, "on_topic": True, "cut_text": False}))
+    assert got[0] is None and got[1]["on_topic"] is True and got[1]["card"] is False
+    assert vision.judge_frames([], "s", asker=say()) == []
+    assert vision.judge_frames(["a"] * 13, "s", asker=lambda *a, **k: None) == [None] * 13
 
 
-def test_cl6_still_screen():
-    say = lambda rel, txt: (lambda *a, **k: {"relevant": rel, "text_heavy": txt, "shows": "x"})
-    assert sources.screen_still("p", "s", judge=say(True, False)) is True
-    assert sources.screen_still("p", "s", judge=say(False, False)) is False
-    assert sources.screen_still("p", "s", judge=say(True, True)) is False
-    assert sources.screen_still("p", "s", judge=lambda *a, **k: None) is True
+def test_cl6_still_check_drops_wrong_pictures_and_keeps_two(tmp_path):
+    clips = []
+    for name in ("good", "wrong", "diagram", "unanswered", "extra"):
+        (tmp_path / f"{name}.jpg").write_bytes(b"x")
+        clips.append(str(tmp_path / f"{name}.mp4"))
+
+    def judge(items, subject):
+        say = {"good": (True, False), "wrong": (False, False), "diagram": (True, True),
+               "extra": (True, False)}
+        return [None if Path(p).stem not in say else
+                {"relevant": say[Path(p).stem][0], "text_heavy": say[Path(p).stem][1], "shows": "x"}
+                for p, _ in items]
+
+    out = sources.screen_clips([clips, []], ["n", "m"], "s", judge=judge)
+    assert [Path(c).stem for c in out[0]] == ["good", "unanswered"] and out[1] == []
 
 
 def test_cl6_record_write_never_raises(tmp_path):
