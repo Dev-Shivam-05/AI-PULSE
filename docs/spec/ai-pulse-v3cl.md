@@ -42,6 +42,22 @@ long-form, every ToolDojo surface/experiment flag false (list: `OFF` in the gene
 - NASA: refused when the photographer / secondary creator is not NASA/JPL or the description
   carries a copyright notice; rendition ~large, else ~medium, else ~orig.
 - Every still is credited in the description (`Images:` block, max 900 chars, cut by whole lines).
+- **Topic anchor (v3-CL.2).** The video's subject is the grounding Wikipedia article's title
+  (`sources.topic_anchor`, "(…)" suffix dropped). Per scene the search order is
+  `"<subject> <scene words>"` (at most 2 scene words, filler and subject words dropped), then the
+  scene's own `visual_query`, then a topic pool (one `"<subject>"` search per video, 40 stills,
+  each handed out once). Every candidate — Commons file name + description + object name +
+  categories, NASA title + description + keywords — must contain one of the subject's words
+  (>= 3 letters, stop words dropped) at a word start, or it is refused; the rest are ranked by how
+  many subject words they contain. The old unanchored "last two words" retry is gone.
+  Measured 2026-12-04 before the fix: on-topic QA frames cl-history 5/12, cl-world 6/12,
+  cl-space 6/12. Target: >= 10/12.
+- **Too-short script (clones only).** When the full-script expand pass returns nothing longer,
+  the model is asked for the missing scenes only (`add_scenes`: `ceil(missing words / top of
+  words_per_scene)`, at least 2, grounded in the same source text), merged in after the scene
+  numbers it names; an unknown position goes before the final scene.
+- **Local GPU encode.** `FV_ENCODER=nvenc` (env, local runs only) turns `-c:v libx264 -preset P
+  -crf N` into `-c:v h264_nvenc -cq N -b:v 0` (`config.gpu_args`). Unset (CI) = unchanged.
 
 ## 5. Space live board
 | Feed | Interval | Stale after |
