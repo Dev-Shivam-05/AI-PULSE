@@ -112,7 +112,7 @@ measure the upload line for 3 days, then decide on a second. Never judge a strea
 | | cl-space | cl-history | cl-world |
 |---|---|---|---|
 | Format | Live data board: ISS position, solar wind, next launch, close asteroids | Documentary marathon of its own videos, labelled REPLAY | Same marathon, "how it works" |
-| Start condition | live enabled (phone verify + 24 h) and one 5-minute unlisted test | 3 hours of its own **public** videos (about 5-6 weeks) | same, after the Gmail and token |
+| Start condition | live enabled (phone verify + 24 h) and one 5-minute unlisted test | 3 hours of its own **public** videos (about 5-6 weeks) | same, plus phone verification |
 | Window (IST) | 06:30-18:00 | 18:00-05:30, alternating with space | weekends first |
 | Hours | 11.5 | 11.5 | 11.5 |
 | Command | `clone_live.py cl-space --stream --hours 11.5 --privacy public` | `clone_live.py cl-history --marathon --hours 11.5 --privacy public` | `clone_live.py cl-world --marathon ...` |
@@ -168,4 +168,5 @@ Watch it for two weeks; if the average stays near zero, stop it and spend the PC
    number per year, so cl-world needs a second number.
 2. **Public or not.** Look at the private uploads; then set `"upload_privacy": "schedule"`.
    Nothing counts while videos are private.
-3. Make the cl-world Gmail ([runbook](../CLONES-WORLD-RUNBOOK.md)).
+3. cl-world's name still shows `worldmechanisms` (YouTube refused the rename on 2026-12-04).
+   Retry after 2026-12-05 22:45 IST or pick another name.

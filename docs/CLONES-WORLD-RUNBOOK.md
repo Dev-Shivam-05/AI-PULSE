@@ -1,5 +1,9 @@
 # cl-world (World Mechanisms): from "Gmail made" to first upload
 
+**Status 2026-12-04: set up** (channel `@world.mechanisms`, Cloud project, token, fallback key;
+details and open items in `docs/CLONES-SETUP-LOG.md`). Still open: the channel name (retry after
+2026-12-05 22:45 IST) and phone verification. The steps below are only needed to redo a part.
+
 All commands run in PowerShell on the desktop, in `E:\House\E\YOUTUBE\AI-PULSE-clones`.
 Never send the password to anyone; type it only into the Chrome window.
 

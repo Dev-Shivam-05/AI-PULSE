@@ -1,5 +1,5 @@
 # v3-CL.5: one command for cl-world (World Mechanisms) once the owner has made its Gmail.
-# (docs/CLONES-WORLD-RUNBOOK.md). It opens the channel's own Chrome profile on port 9243, then
+# (docs/CLONES-WORLD-RUNBOOK.md). It opens the channel's own Chrome profile on port 9253, then
 # runs channels/_setup/clone_setup.py step by step and stops at the first step that fails or that
 # needs the owner. Safe to re-run with -From <step>.
 #
@@ -14,8 +14,8 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
-$port = 9243
-$profileDir = Join-Path $env:USERPROFILE ".claude-os\yt-profiles\cl-world"
+$port = 9253
+$profileDir = Join-Path $env:USERPROFILE ".claude-os\channel-profiles\cl-world"
 
 try {
     Invoke-RestMethod "http://127.0.0.1:$port/json/version" -TimeoutSec 2 | Out-Null

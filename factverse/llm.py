@@ -99,7 +99,9 @@ OPENAI_COMPAT = {
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY",
              ("openai/gpt-oss-120b", "qwen/qwen3.8-27b")),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY",
-                   ("nvidia/nemotron-3-super-120b-a12b:free",)),
+                   # free rosters move: super-120b:free was gone on 2026-12-04
+                   ("nvidia/nemotron-3-ultra-550b-a55b:free",
+                    "nvidia/nemotron-3.5-lightning:free")),
     "cerebras": ("https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ("gpt-oss-120b",)),
     "mistral": ("https://api.mistral.ai/v1", "MISTRAL_API_KEY", ("mistral-small-latest",)),
     "deepseek": ("https://api.deepseek.com", "DEEPSEEK_API_KEY", ("deepseek-chat",)),

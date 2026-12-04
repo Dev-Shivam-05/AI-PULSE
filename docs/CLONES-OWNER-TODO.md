@@ -21,7 +21,8 @@ window on this PC.
    unlisted test.
 2. **Decide about publishing.** The first uploads are private (ids in docs/HANDOFF.md). To let
    the schedule publish by itself, set `"upload_privacy": "schedule"` in `channels\<id>.json`.
-3. **cl-world:** make its Gmail, then `docs\CLONES-WORLD-RUNBOOK.md`.
+3. **cl-world** is set up. Its channel name still shows `worldmechanisms`: if the rename is
+   refused again after 2026-12-05 22:45 IST, pick another name.
 4. Keep `E:\House\E\YOUTUBE\AI-PULSE-clones`: the tokens, ledgers and scheduled tasks live there.
 
 Plan and dates: `docs\strategy\CLONES-MONETIZATION-PLAN.md`. Steps 1-3 below are done for
