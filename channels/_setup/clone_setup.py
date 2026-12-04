@@ -106,7 +106,12 @@ def _studio(page, ucid, tail="editing/profile"):
 
 
 def _publish(page):
+    """False when there is nothing to publish: a disabled button BEFORE the click means Studio
+    never registered the change (it used to read as success on cl-world, 2026-12-04)."""
     pub = page.locator("#publish-button")
+    pub.wait_for(timeout=20000)
+    if pub.get_attribute("aria-disabled") == "true":
+        return False
     pub.click(timeout=10000)
     for _ in range(40):
         time.sleep(2)
@@ -123,7 +128,21 @@ def step_description(page, cid, cfg, email, ucid):
     for j, line in enumerate(description(cfg).split("\n")):
         if j: page.keyboard.press("Enter")
         if line: page.keyboard.insert_text(line)
-    print("published:", _publish(page))
+    sent = _publish(page)
+    _studio(page, ucid)                       # reload: only what Studio shows again was saved
+    again = page.locator("[aria-label*='Tell viewers']").first
+    again.wait_for(timeout=20000)
+    saved = description_saved(description(cfg), again.inner_text())
+    print("published:", sent, "| read back after reload:", saved)
+    if not saved:
+        raise SystemExit("description NOT saved - open Studio > Customisation and check")
+
+
+def description_saved(wanted: str, shown: str) -> bool:
+    """PURE: every line we typed is on the reloaded page."""
+    have = " ".join(str(shown).split())
+    lines = [" ".join(x.split()) for x in str(wanted).splitlines() if x.strip()]
+    return bool(lines) and all(x in have for x in lines)
 
 
 def _dialogs(page):
@@ -161,7 +180,17 @@ def step_branding(page, cid, cfg, email, ucid):
     b1 = _btns(page)
     i = [k for k, (_, t) in enumerate(b1) if t == "Remove"][0]   # the button after the banner's Remove
     _upload(page, b1[i + 1][0], logo, "picture")
-    print("published:", _publish(page), "| banner:", banner.name, "| picture:", logo.name)
+    sent = _publish(page)
+    _studio(page, ucid)                       # reload: an unsaved image is gone after this
+    for _ in range(10):
+        kept = sum(1 for _, t in _btns(page) if t == "Remove")
+        if kept >= 2:                         # banner and picture both hold an image
+            break
+        time.sleep(2)
+    print("published:", sent, "| image slots filled after reload:", kept,
+          "| banner:", banner.name, "| picture:", logo.name)
+    if not sent or kept < 2:
+        raise SystemExit("branding NOT saved - open Studio > Customisation and check")
 
 
 def step_cloud(page, cid, cfg, email):

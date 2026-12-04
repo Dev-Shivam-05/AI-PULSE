@@ -241,3 +241,33 @@ def test_cl_top_up_asks_until_long_enough_or_stuck(monkeypatch):
     assert ap.top_up(start, 100) is start                          # already long enough
     monkeypatch.setattr(ap, "add_scenes", lambda s, m: None)
     assert ap.top_up(start, 1000) is start
+
+
+def test_cl_setup_calls_a_description_saved_only_when_every_line_reads_back():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("clone_setup",
+                                                  ROOT / "channels" / "_setup" / "clone_setup.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    wanted = """First line.
+
+Second  line here."""
+    assert mod.description_saved(wanted, "First line.   Second line here. extra") is True
+    assert mod.description_saved(wanted, "First line.") is False
+    assert mod.description_saved("", "anything") is False
+
+    class _Button:
+        def wait_for(self, **_):
+            pass
+
+        def get_attribute(self, _):
+            return "true"
+
+        def click(self, **_):
+            raise AssertionError("a disabled Publish button must not count as published")
+
+    class _Page:
+        def locator(self, _):
+            return _Button()
+
+    assert mod._publish(_Page()) is False
