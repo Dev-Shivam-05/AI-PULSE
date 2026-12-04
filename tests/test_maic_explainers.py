@@ -335,13 +335,14 @@ def test_maic_board_never_waits_for_its_first_cue():
 def test_maic_vertical_bumpers_use_the_pack_and_fall_back(monkeypatch, tmp_path):
     from factverse import shorts
     calls = []
-    monkeypatch.setattr(shorts.fv, "ASSETS", tmp_path)
-    monkeypatch.setattr(shorts.br, "bumper_ok", lambda p: False)
     monkeypatch.setattr(brandpack, "on", lambda: True)
-    monkeypatch.setattr(brandpack, "make_sting", lambda out, vertical=False: calls.append(("sting", vertical)) or None)
+    monkeypatch.setattr(brandpack, "make_sting", lambda out, vertical=False: calls.append(("sting", vertical)) or out)
     monkeypatch.setattr(brandpack, "make_outro", lambda out, vertical=False: calls.append(("outro", vertical)) or out)
-    monkeypatch.setattr(shorts, "_make_vintro", lambda out: calls.append(("pil_intro", None)))
-    monkeypatch.setattr(shorts, "_make_voutro", lambda out: calls.append(("pil_outro", None)))
-    shorts.ensure_vertical_bumpers()
-    assert calls == [("sting", True), ("pil_intro", None), ("outro", True)]
-    assert (tmp_path / ".brand_v").read_text(encoding="utf-8") == shorts.br._brand_stamp()
+    assert shorts._make_vintro(str(tmp_path / "i.mp4")) == str(tmp_path / "i.mp4")
+    assert shorts._make_voutro(str(tmp_path / "o.mp4")) == str(tmp_path / "o.mp4")
+    assert calls == [("sting", True), ("outro", True)]
+    # a failed or switched-off pack hands the job to the Pillow body (never no bumper)
+    monkeypatch.setattr(brandpack, "make_sting", lambda out, vertical=False: None)
+    assert shorts._pack_bumper("intro", "x") is None
+    monkeypatch.setattr(brandpack, "on", lambda: False)
+    assert shorts._pack_bumper("outro", "x") is None and calls == [("sting", True), ("outro", True)]

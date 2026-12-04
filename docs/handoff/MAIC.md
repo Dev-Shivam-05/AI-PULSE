@@ -13,8 +13,7 @@ Linked from one line in `docs/HANDOFF.md`, so this branch and `v3-clones` merge 
 - **Brand pack v2** (`factverse/brandpack.py`, `assets/brand/`): tokens.css colour system (branding.py +
   OpenMAIC lesson colours only), HTML sting 2.0 s and outro 4.5 s replacing the Pillow bumpers (Pillow
   is the fallback), lower third once 0.5 s into scene 2, end card. `assets/intro.mp4` / `outro.mp4`
-  and the vertical `intro_v.mp4` / `outro_v.mp4` re-rendered and committed; stamps `.brand` / `.brand_v`
-  = `pack2b`.
+  and the vertical `intro_v.mp4` / `outro_v.mp4` re-rendered and committed; stamp `.brand` = `pack2b`.
 - **Voice**: measured shoot-out (`scripts/voice_compare.py`, table in the spec). Default is now edge
   `en-US-EmmaMultilingualNeural` at +10% (3.64 words/s, WER 0.034, 4.51 st pitch movement); Sitara's
   Neerja Expressive was the most expressive but slowest and misheard "ChatGPT/Gemini". `edge_voice_b` =
@@ -28,9 +27,10 @@ Linked from one line in `docs/HANDOFF.md`, so this branch and `v3-clones` merge 
   4. Word budgets follow the active voice: `config.MEASURED_WPS` / `word_budget()` scale MIN/MAX words,
      the per-scene range, Pilot A's 400-500 and the native Short's 65 by 3.64/3.21 = 1.134 for
      Emma +10% (620 -> 703 words). An unmeasured voice gets 1.0. Tests pin the factor to 1.0 suite-wide.
-  5. Learning Short: first step on screen at 0.6 s; vertical bumpers in the pack style (B10). Note:
-     nothing calls `shorts.ensure_vertical_bumpers` today (Shorts have no bumpers by spec), so this
-     refreshes the files only.
+  5. Learning Short: first step on screen at 0.6 s; vertical bumpers in the pack style (B10) via
+     `shorts._pack_bumper`. Note: nothing calls `shorts.ensure_vertical_bumpers` today (Shorts have no
+     bumpers by spec), so this refreshes the committed files only; that function is left untouched
+     because `v3-clones` rewrites its first line.
 - **Proof**: `output/maic/sample_news_explainer.mp4` (1920x1080, real `_render_longform` path, RemoveMacAI
   README footage + a fixture script) and `output/maic/sample_learning_short.mp4` (1080x1920). Sheets
   `output/maic/qa_news_sheet.png`, `qa_short_sheet.png` (in the `AI-PULSE-maic` worktree).

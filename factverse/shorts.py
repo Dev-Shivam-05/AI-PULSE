@@ -70,7 +70,20 @@ def _overlay_font(size):
 
 
 # --------------------------------------------------------------- vertical bumpers
+def _pack_bumper(kind, out):
+    """spec ai-pulse-maic B10: with the brand pack on, the vertical bumpers are the
+    pack's sting / outro at 1080x1920; the Pillow versions below are the fallback when
+    the switch is off or the browser render fails. Returns out or None."""
+    from factverse import brandpack
+    if not brandpack.on():
+        return None
+    make = brandpack.make_sting if kind == "intro" else brandpack.make_outro
+    return make(out, vertical=True)
+
+
 def _make_vintro(out):
+    if _pack_bumper("intro", out):
+        return out
     dur, n = 1.3, int(br.FPS * 1.3)
     fr = br._frames_dir("vintro_fr")
     logo = br._logo(int(VW * 0.84))
@@ -89,6 +102,8 @@ def _make_vintro(out):
 
 
 def _make_voutro(out):
+    if _pack_bumper("outro", out):
+        return out
     dur, n = 2.6, int(br.FPS * 2.6)
     fr = br._frames_dir("voutro_fr")
     logo = br._logo(int(VW * 0.72))
@@ -115,39 +130,12 @@ def _make_voutro(out):
     br._encode(fr, audio, out, dur, VW, VH)
 
 
-def _make_vintro_any(out):
-    """spec ai-pulse-maic B10: the pack's sting at 1080x1920 when the switch is on;
-    the Pillow vertical intro otherwise or when the browser render fails."""
-    from factverse import brandpack
-    if brandpack.on() and brandpack.make_sting(out, vertical=True):
-        return out
-    return _make_vintro(out)
-
-
-def _make_voutro_any(out):
-    from factverse import brandpack
-    if brandpack.on() and brandpack.make_outro(out, vertical=True):
-        return out
-    return _make_voutro(out)
-
-
 def ensure_vertical_bumpers():
     intro, outro = fv.ASSETS / "intro_v.mp4", fv.ASSETS / "outro_v.mp4"
-    # the same stamp as ensure_assets, kept apart so a vertical render that has not
-    # happened yet is not hidden by the horizontal one having already rewritten .brand
-    stamp, force = fv.ASSETS / ".brand_v", False
-    try:
-        force = stamp.read_text(encoding="utf-8") != br._brand_stamp()
-    except Exception:
-        force = True
-    if force or not br.bumper_ok(intro):
-        _make_vintro_any(intro)
-    if force or not br.bumper_ok(outro):
-        _make_voutro_any(outro)
-    try:
-        stamp.write_text(br._brand_stamp(), encoding="utf-8")
-    except Exception:
-        pass
+    if not br.bumper_ok(intro):
+        _make_vintro(intro)
+    if not br.bumper_ok(outro):
+        _make_voutro(outro)
     return intro, outro
 
 
