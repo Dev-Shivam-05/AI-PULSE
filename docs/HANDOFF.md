@@ -21,7 +21,7 @@ on topic per clone, fix the silent script-lengthen step, re-render one clone at 
   |---|---|---|---|
   | cl-history | 3/12 (Roman concrete) | attempt 1 **0/12** (Ain Jalut: "battle" matched any battle, 3 stills for 24 scenes) -> attempt 2 **11/12** (Actium) | 5 of 12 frames are busts; Short crops them to nose close-ups |
   | cl-world | 3/12 (Suez) | **8/12** (Panama Canal) | off: Caspian satellite + generic lake (the "Lake"/"River" entities, fixed after this render), a navy crowd. Replay of the fixed picker on the same script: ~45/48 stills on topic BY FILE NAME, not re-rendered |
-  | cl-space | 3/12 (Moon) | (rendering at handoff time; see the next commit) | attempt 1 blocked by the fact-check gate (scene-1 hook claim, not an added scene) |
+  | cl-space | 3/12 (Moon) | **11/12** (James Webb Space Telescope, 9.8 min, -20.2 LUFS) | attempt 1 (Sun) blocked by the fact-check gate on a scene-1 hook claim, not an added scene; off frame: a "stress area" map; frame 3 is the stat card |
   Samples: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\<id>-v2\` (cl-history attempt 1 sheet kept in
   `attempt1-0of12\`).
 - **Tests:** full suite **1014 passed, 0 failed** on HEAD 3092931 + this branch's other session's commits (it adds tests on
@@ -38,7 +38,7 @@ on topic per clone, fix the silent script-lengthen step, re-render one clone at 
 - Another Claude session commits on this same branch in this worktree (visual_v3, ai_desk).
 
 ## Next session starts here
-- Re-render cl-world and cl-space with HEAD and count; then v3-CL.3 visuals.
+- Re-render cl-world with HEAD and count; then v3-CL.3 visuals.
 - First command: `git log --oneline -12` (two sessions commit here).
 
 ---
