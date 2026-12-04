@@ -73,7 +73,8 @@ def test_maic_reveal_times_follow_cues_and_stay_ordered():
     words = [(10.0, 10.3, "You"), (10.3, 10.6, "ask"), (12.0, 12.5, "searches"),
              (15.0, 15.4, "answers")]
     rv = ex.reveal_times(b, 9.0, words, 9.0)
-    assert rv == [1.0, 3.0, 6.0]
+    assert rv == [ex.INTRO_S, 3.0, 6.0]       # step 1 is pinned, the rest follow cues
+    assert ex.INTRO_S <= 0.6
     even = ex.reveal_times(b, 9.0)
     assert even[0] == ex.INTRO_S and even == sorted(even)
     assert even[-1] <= 9.0 - ex.OUTRO_S - ex.STEP_ANIM_S + 1e-6
@@ -268,3 +269,79 @@ def test_maic_vertical_board_takes_six_steps():
     six = [{"label": f"s{i}"} for i in range(6)]
     assert ex.normalize(_maic_board(steps=six)) is None
     assert len(ex.normalize(_maic_board(steps=six), max_steps=ex.MAX_STEPS_V)["steps"]) == 6
+
+
+# ------------------------------------------------------------------ word budgets (review item 4)
+def test_maic_word_budgets_follow_the_measured_voice(monkeypatch):
+    """Emma +10% reads 3.64 w/s against Kokoro 1.0's 3.21 on the same passage, so every
+    budget grows by 1.134 and the video lands at the length the budgets were tuned for."""
+    monkeypatch.delenv("VOICE_WORD_FACTOR", raising=False)
+    monkeypatch.setenv("TTS_PROVIDER", "edge")
+    monkeypatch.setenv("VOICE", "en-US-EmmaMultilingualNeural")
+    monkeypatch.setenv("VOICE_RATE", "+10%")
+    assert fv.voice_word_factor() == 1.134
+    assert fv.word_budget(620) == 703 and fv.word_budget(900) == 1021
+    assert fv.word_range("55-80") == "62-91"
+    from factverse import opening, native_short
+    assert opening.pilot_words() == (454, 567)
+    # seconds stay where they were: words / wps is the same within 1 %
+    for base in (620, 900, 400, 500):
+        kokoro_s = base / fv.MEASURED_WPS[fv.BUDGET_BASE]
+        emma_s = fv.word_budget(base) / 3.64
+        assert abs(emma_s - kokoro_s) / kokoro_s < 0.01
+    assert "62-91 words each" in ap._output_contract("14-18", "55-80")
+    assert fv.word_budget(native_short.MAX_WORDS) == 74
+    import inspect
+    assert "fv.word_budget(MAX_WORDS)" in inspect.getsource(native_short)
+
+
+def test_maic_word_factor_is_one_for_kokoro_and_unknown_voices(monkeypatch):
+    monkeypatch.delenv("VOICE_WORD_FACTOR", raising=False)
+    monkeypatch.setenv("TTS_PROVIDER", "kokoro")
+    monkeypatch.setenv("KOKORO_VOICE", "af_heart")
+    monkeypatch.setenv("VOICE_SPEED", "1.0")
+    assert fv.voice_word_factor() == 1.0
+    monkeypatch.setenv("TTS_PROVIDER", "edge")
+    monkeypatch.setenv("VOICE", "xx-Unmeasured")
+    assert fv.voice_word_factor() == 1.0           # never a guess
+    monkeypatch.setenv("VOICE_WORD_FACTOR", "oops")
+    assert fv.voice_word_factor() == 1.0
+
+
+# ------------------------------------------------------------------ review of MAIC.1
+def test_maic_captions_get_a_backing_box_only_with_the_pack(tmp_path):
+    from factverse import captions
+    words = [(0.0, 0.4, "Terminal."), (0.4, 0.8, "The"), (0.8, 1.2, "script")]
+    plain = captions.build_ass(words, str(tmp_path / "a.ass"), play_w=1280, play_h=720)
+    boxed = captions.build_ass(words, str(tmp_path / "b.ass"), play_w=1280, play_h=720, box=True)
+    style = lambda path: next(l for l in open(path, encoding="utf-8") if l.startswith("Style: Live"))
+    assert ",1,4,1,2," in style(plain)                 # default unchanged: outline 4, shadow 1
+    sb = style(boxed).split(",")
+    # BorderStyle 3 = opaque box in the outline colour; black at alpha 0x50
+    assert sb[15] == "3" and sb[16] == "9" and sb[17] == "0" and sb[5] == "&H50000000"
+
+
+def test_maic_board_never_waits_for_its_first_cue():
+    b = ex.normalize(_maic_board())
+    late = [(9.0 + 5.0, 9.0 + 5.3, "You"), (9.0 + 5.3, 9.0 + 5.6, "ask")]
+    for rv in (ex.reveal_times(b, 9.0), ex.reveal_times(b, 9.0, late, 9.0),
+               ex.reveal_times(b, 30.0)):
+        assert rv[0] == ex.INTRO_S <= 0.6
+    page = ex.PAGE.read_text(encoding="utf-8")
+    assert "WIPE = 0.45" in page and "GHOST_AT = 0.3" in page      # wipe done before step 1
+    assert "SAFE_TOP = 0.061" in page                              # title-safe top >= 5 %
+
+
+def test_maic_vertical_bumpers_use_the_pack_and_fall_back(monkeypatch, tmp_path):
+    from factverse import shorts
+    calls = []
+    monkeypatch.setattr(shorts.fv, "ASSETS", tmp_path)
+    monkeypatch.setattr(shorts.br, "bumper_ok", lambda p: False)
+    monkeypatch.setattr(brandpack, "on", lambda: True)
+    monkeypatch.setattr(brandpack, "make_sting", lambda out, vertical=False: calls.append(("sting", vertical)) or None)
+    monkeypatch.setattr(brandpack, "make_outro", lambda out, vertical=False: calls.append(("outro", vertical)) or out)
+    monkeypatch.setattr(shorts, "_make_vintro", lambda out: calls.append(("pil_intro", None)))
+    monkeypatch.setattr(shorts, "_make_voutro", lambda out: calls.append(("pil_outro", None)))
+    shorts.ensure_vertical_bumpers()
+    assert calls == [("sting", True), ("pil_intro", None), ("outro", True)]
+    assert (tmp_path / ".brand_v").read_text(encoding="utf-8") == shorts.br._brand_stamp()

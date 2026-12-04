@@ -38,7 +38,7 @@ MIN_STEPS, MAX_STEPS = 3, 5
 MAX_STEPS_V = 6             # the learning Short: one board for ~50 s needs a beat every ~10 s
 TITLE_WORDS, LABEL_WORDS, DETAIL_WORDS = 6, 4, 12
 MIN_SCENE_S, MAX_SCENE_S = 6.0, 45.0
-INTRO_S = 0.9               # wipe + title draw before step 1 may appear
+INTRO_S = 0.6               # spec E7: the wipe (0.45 s) is done and step 1 is ON at 0.6 s
 OUTRO_S = 0.8               # every step lit, nothing new, before the cut
 STEP_ANIM_S = 0.55          # one step's reveal (card rise + connector draw)
 IDLE_FPS = 6                # still stretches are captured sparsely; ffmpeg holds frames
@@ -138,7 +138,9 @@ def _cue_time(cue: str, sw: list, start: float) -> float | None:
 def reveal_times(ex: dict, dur: float, sw: list | None = None, start: float = 0.0) -> list[float]:
     """When each step appears, in seconds from the board's first frame. A cue spoken in
     the scene wins; otherwise the steps share [INTRO_S, dur - OUTRO_S - STEP_ANIM_S]
-    evenly. Always increasing, never before INTRO_S, never after the last slot."""
+    evenly. Always increasing, never before INTRO_S, never after the last slot.
+    Step 1 is pinned to INTRO_S: a board that waits for its first cue is an empty board
+    (review of MAIC.1: 1.5 s of title + wipe bar)."""
     n = len(ex["steps"])
     lo, hi = INTRO_S, max(INTRO_S, dur - OUTRO_S - STEP_ANIM_S)
     even = [lo + (hi - lo) * k / max(1, n - 1) for k in range(n)] if n > 1 else [lo]
@@ -146,6 +148,8 @@ def reveal_times(ex: dict, dur: float, sw: list | None = None, start: float = 0.
     for k, s in enumerate(ex["steps"]):
         t = _cue_time(s.get("cue", ""), sw or [], start) if sw else None
         t = even[k] if t is None or not (lo <= t <= hi) else t
+        if k == 0:
+            t = lo
         t = max(t, prev + 0.35 if prev >= 0 else lo)
         out.append(round(min(t, hi), 3))
         prev = out[-1]

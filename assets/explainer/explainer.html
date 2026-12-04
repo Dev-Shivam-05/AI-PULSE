@@ -78,7 +78,9 @@
   const lerp = (a, b, k) => a + (b - a) * k;
   // locked timings (spec "Explainer" table)
   const WIPE = 0.45, TITLE_AT = 0.15, TITLE_S = 0.5, REVEAL_S = 0.5, DRAW_S = 0.55,
-        FOCUS_S = 0.3, DIM = 0.5, LASER_S = 0.5, RING_PERIOD = 1.8, RING_SCALE = 2.8, OUTRO_S = 0.8;
+        FOCUS_S = 0.3, DIM = 0.5, LASER_S = 0.5, RING_PERIOD = 1.8, RING_SCALE = 2.8, OUTRO_S = 0.8,
+        // spec E7: every step's outline is on the board from GHOST_AT, so it is never empty
+        GHOST_AT = 0.3, GHOST_S = 0.3, GHOST = 0.35;
 
   const $ = id => document.getElementById(id);
   let B = null, L = null;   // board, layout
@@ -91,19 +93,23 @@
     return el.scrollHeight <= maxH;
   }
 
+  // spec E13: nothing is drawn above 6% of the frame height (title-safe), both shapes
+  const SAFE_TOP = 0.061;
+
   function layout() {
     const vw = innerWidth, vh = innerHeight, V = B.vertical;
+    const safe = Math.round(vh * SAFE_TOP);
     const n = B.steps.length;
     const pad = V ? 80 : 56;
-    $("kicker").style.cssText += `;left:${pad}px;top:${V ? 150 : 34}px;font-size:${V ? 30 : 17}px`;
+    $("kicker").style.cssText += `;left:${pad}px;top:${V ? Math.max(150, safe) : safe}px;font-size:${V ? 30 : 17}px`;
     $("kickertext").textContent = B.kicker;
     $("brand").innerHTML = `<b>${B.brand}</b>`;
     // long-form: the source chip owns the top-right corner (captions._citation_filters)
     $("brand").style.display = V ? "block" : "none";
-    $("brand").style.cssText += `;right:${pad}px;top:${V ? 150 : 34}px;font-size:${V ? 30 : 17}px`;
+    $("brand").style.cssText += `;right:${pad}px;top:${V ? Math.max(150, safe) : safe}px;font-size:${V ? 30 : 17}px`;
     const title = $("title");
     title.textContent = B.title;
-    const titleTop = V ? 210 : 64, titleW = vw - 2 * pad;
+    const titleTop = V ? Math.max(210, safe + 60) : safe + 30, titleW = vw - 2 * pad;
     title.style.cssText += `;left:${pad}px;top:${titleTop}px;width:${titleW}px`;
     const titleOk = fitText(title, V ? 84 : 46, V ? 56 : 32, V ? 220 : 60);
     const th = title.scrollHeight;
@@ -251,8 +257,11 @@
       } else if (recap && cur > k) {
         dim = lerp(DIM, 1, power1InOut((t - (len - OUTRO_S)) / FOCUS_S));
       }
-      c.style.opacity = (r * dim).toFixed(3);
-      c.style.transform = `translateY(${(1 - r) * 26}px) scale(${lerp(.96, 1, r)})`;
+      // ghost: the outline and number sit on the board before the step is spoken
+      const g = power2Out((t - GHOST_AT) / GHOST_S) * GHOST;
+      c.style.opacity = (lerp(g, 1, r) * dim).toFixed(3);
+      c.style.transform = `scale(${lerp(.97, 1, r)})`;
+      c.querySelector(".txt").style.opacity = r.toFixed(3);
       const focus = (k === cur && !recap) ? power1InOut((t - R[k]) / FOCUS_S) : 0;
       c.style.borderColor = focus > 0 ? `rgba(245,187,85,${lerp(.38, 1, focus)})` : "rgba(175,195,221,.38)";
       c.style.boxShadow = focus > 0
