@@ -379,6 +379,13 @@ name that is not written there. If a decision is missing, add a row and get one 
   committed (12 GB fixed page file) gave `Page.screenshot` / `TargetClosedError` four times on
   2026-11-26, and Git Bash "fork: Resource temporarily unavailable". Check
   `Win32_OperatingSystem.FreeVirtualMemory` before a live day; do not run the full suite while live.
+- **A clone that reads a ToolDojo path inherits ToolDojo's state.** The one-video-a-day guard read
+  `origin/main:state/runs.jsonl`, so a clone would have skipped every day ToolDojo published. Any
+  new `state/…`, `output/…` or env-key read must go through the channel (`fv.CHANNEL_ID`,
+  `channels/<id>/.env`); `scripts/clone_run.py` blanks ToolDojo's keys for the same reason.
+- **Gemini 3.x splits one answer over several `parts`.** Reading `parts[0]` returned 242
+  characters and "No script produced" on the first real clone run. `llm._gemini_text` joins every
+  non-thought part.
 
 ## Definition of done here
 A phase is done when the tests pass AND the artifact was produced and inspected — watch the
