@@ -389,6 +389,10 @@ def test_script_entities_are_repeated_proper_nouns_not_sentence_starts():
     # Hulagu: once at a sentence start, once mid-sentence -> 1, so dropped
     assert got == ["Mamluks", "Qutuz"]
     assert sources.script_entities([], "x") == []
+    # a multi-word name stays whole: 'Lake' alone would fetch the generic Lake article
+    narr = ["Ships climb to Gatun Lake first. Water from Gatun Lake fills each lock.",
+            "The Chagres River feeds it, and the Chagres River floods. The Panama Canal works."]
+    assert sources.script_entities(narr, "Panama Canal") == ["Gatun Lake", "Chagres River"]
 
 
 def _ent_page(i, title, lic="CC BY-SA 4.0", width=3000):

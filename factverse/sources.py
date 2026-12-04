@@ -382,14 +382,35 @@ def script_entities(narrations: list[str], anchor: str = "") -> list[str]:
     capitalised word of 4+ letters that is NOT the first word of a sentence, said at least
     twice, not part of the subject's own title; the ENTITY_MAX most frequent, ties by first
     appearance. Their Wikipedia articles are on-topic image sources. PURE."""
-    skip = set(re.findall(r"[a-z0-9]+", str(anchor or "").lower())) | _ENTITY_STOP
+    anchor_words = set(re.findall(r"[a-z0-9]+", str(anchor or "").lower()))
     counts: dict = {}
+
+    def _count(run: list, at_start: bool):
+        # leading 'The'/'This'... are not part of a name
+        while run and run[0].lower() in _ENTITY_STOP | {"the", "and", "but"}:
+            run, at_start = run[1:], False
+        if not run or (at_start and len(run) == 1):
+            return                                  # one capitalised word opening a sentence
+        name = " ".join(run)
+        if len(name) < 4 or all(w.lower() in anchor_words for w in run):
+            return
+        counts[name] = counts.get(name, 0) + 1
+
     for text in narrations or []:
         for sent in re.split(r"(?<=[.!?:;\"])\s+", str(text or "")):
-            for w in re.findall(r"[A-Za-z][A-Za-z'-]*", sent)[1:]:
+            # consecutive capitalised words are ONE name: 'Gatun Lake', not 'Gatun' + 'Lake'
+            # (2026-12-04 cl-world: 'Lake' and 'River' alone would fetch generic articles)
+            run, start = [], False
+            for i, w in enumerate(re.findall(r"[A-Za-z][A-Za-z'-]*", sent)):
                 w = w.strip("'-")
-                if len(w) >= 4 and w[0].isupper() and not w.isupper() and w.lower() not in skip:
-                    counts[w] = counts.get(w, 0) + 1
+                if w and w[0].isupper() and not w.isupper():
+                    if not run:
+                        start = i == 0
+                    run.append(w)
+                else:
+                    _count(run, start)
+                    run = []
+            _count(run, start)
     ranked = sorted((w for w, c in counts.items() if c >= 2), key=lambda w: -counts[w])
     return ranked[:ENTITY_MAX]
 
