@@ -1,0 +1,8 @@
+# private: the owner's debate prompt (packed into 01_claude.md), browser state, screenshots
+system.md
+01_claude.md
+tab.json
+stop-awake
+SESSION.md
+shots/
+send*.log
