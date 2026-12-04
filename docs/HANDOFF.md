@@ -31,6 +31,11 @@ used the shared Ollama writer.
 - Live test: `clone_live.py cl-space --stream --minutes 5 --privacy unlisted` exit 3, "live streaming
   is not enabled". No test URL exists. cl-history has no board; its marathon needs 3 h public.
 
+## Tests
+Full suite at 00:15 IST 2026-12-05: **1048 passed, 2 failed**. Both failures are
+`test_k1_catalogue.py::test_task_alert_*` and come from the local date (IST) being one day ahead
+of the UTC date; with `TZ=UTC0` that file passes 22/22. ToolDojo test, not changed here.
+
 ## Known broken / skipped
 - Live runner and marathon have never run against real YouTube (live not enabled).
 - Custom thumbnails are refused until phone verification; the picked frames are weak anyway.
