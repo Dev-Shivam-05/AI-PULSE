@@ -30,6 +30,7 @@ COMMON = {
     "thumb_rule": ("It MUST contain one concrete number, date or name taken from the SOURCE EXCERPT\n"
                    "  (e.g. \"4.6 BILLION YEARS\", \"ROME, 476 AD\", \"72-YEAR RULE\")."),
     "critique_thumb_rule": "does it contain one concrete number, date or name from the script?",
+    "banner_promise": "NEW DOCUMENTARIES EVERY WEEK",
     # debate 2026-12-04 row 10: 8-12 min documentaries (150 wpm), past the 8-min mid-roll line
     "min_words": 1250,
     "max_words": 1800,

@@ -267,7 +267,7 @@ def _frames_dir(name):
 def make_channel_banner(out=None):
     """YouTube channel banner: 2560x1440, all critical content inside the
     1546x423 'TV-safe' center area (what every device is guaranteed to show)."""
-    out = out or (fv.ASSETS / "banner_youtube.png")
+    out = out or (fv.BRAND_ASSETS / "banner_youtube.png")   # v3-CL: per channel
     BW, BH = 2560, 1440
     img = Image.new("RGB", (BW, BH))
     d = ImageDraw.Draw(img)
@@ -287,7 +287,8 @@ def make_channel_banner(out=None):
     canvas = img.convert("RGBA")
     canvas.alpha_composite(logo, ((BW - logo.width) // 2, BH // 2 - logo.height + 30))
     ft = _font(54)
-    tag = _white_text(f"{fv.TAGLINE}  ·  NEW VIDEO EVERY DAY", ft, color=SUBT)
+    # v3-CL: a clone publishes 4 long-forms a week at first, so it must not promise "every day"
+    tag = _white_text(f"{fv.TAGLINE}  ·  {fv.setting('banner_promise', 'NEW VIDEO EVERY DAY')}", ft, color=SUBT)
     canvas.alpha_composite(tag, ((BW - tag.width) // 2, BH // 2 + 158))
     canvas.convert("RGB").save(str(out), "PNG")
     print(f"  ✅ Channel banner: {out}")
