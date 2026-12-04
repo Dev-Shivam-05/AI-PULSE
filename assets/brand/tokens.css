@@ -1,0 +1,22 @@
+/*
+  ToolDojo brand pack v2 — the colour system (spec docs/spec/ai-pulse-maic.md, "Brand pack").
+  Every value is taken from an existing source, none is new:
+    bg / cyan / blue / violet / ink / subt / red  -> factverse/branding.py constants
+    board / node / mist / amber / green           -> the OpenMAIC lesson the owner liked
+                                                     (lesson.animated.json, 2026-12-04 run)
+  Used by assets/explainer/explainer.html and assets/brand/brand.html.
+*/
+:root {
+  --td-bg: #090D18;      /* branding.BG (9,13,24) */
+  --td-board: #0B162B;   /* OpenMAIC lesson background */
+  --td-node: #244B79;    /* OpenMAIC node fill */
+  --td-cyan: #22D3EE;    /* branding.CYAN */
+  --td-blue: #3B82F6;    /* branding.BLUE */
+  --td-violet: #8B5CF6;  /* branding.VIOLET */
+  --td-ink: #F4F7FF;     /* branding.WHITE = OpenMAIC lesson text */
+  --td-subt: #96AACD;    /* branding.SUBT */
+  --td-mist: #AFC3DD;    /* OpenMAIC muted node text */
+  --td-amber: #F5BB55;   /* OpenMAIC highlight = focus ring */
+  --td-green: #39D5A1;   /* OpenMAIC "correct" */
+  --td-red: #E0202A;     /* branding.RED = laser dot */
+}

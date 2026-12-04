@@ -46,6 +46,7 @@ from factverse import llm
 from factverse import sources
 from factverse import clone_ops
 from factverse import clone_gate
+from factverse import clone_short
 from factverse import captions
 from factverse import branding
 from factverse import voice
@@ -2696,9 +2697,18 @@ def _make_extras(video: str, script: dict, words, starts, src_domain: str, tool_
         # spec v3-R D2: no crop and no storyboard Shorts — the day's one Short is
         # the native concept Short, made by _s1_native_day
         return thumb, []
+    # v3-CL.6: a clone's second Short is a checked board explainer; when it cannot be made,
+    # a second cut of the long video takes its place
+    board = clone_short.make(script) if CLONE_LANE and shorts_n >= 2 else None
     shorts = shorts_mod.make_shorts(video, script, words, scene_starts=starts,
-                                    max_count=min(shorts_n, 4), source_domain=src_domain,
+                                    max_count=min(shorts_n, 4) - (1 if board else 0),
+                                    source_domain=src_domain,
                                     storyboard=(False if native_on else None))
+    if board:                  # after make_shorts: it clears the per-run lists
+        shorts = list(shorts) + [board["path"]]
+        shorts_mod.last_hooks.append(board["hook"])
+        shorts_mod.last_windows.append(board["window"])
+        shorts_mod.last_boards[str(board["path"])] = board["report"]
     return thumb, shorts
 
 
