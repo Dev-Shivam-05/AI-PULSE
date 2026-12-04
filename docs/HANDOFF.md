@@ -1,3 +1,96 @@
+# HANDOFF — Clone channels v3-CL.1 (branch `v3-clones`) — 2026-12-04
+
+Director order: 2-3 clones of the pipeline (long-form + Shorts + live) for NEW channels in
+big-audience niches, each on a different free AI API. ToolDojo's own run is unchanged when
+`FV_CHANNEL` is unset. The ToolDojo Live 24h stream on this desktop was not touched.
+
+## Done
+- **Niches, decided by research + 2 ChatGPT rounds** (`docs/debate/2026-12-04-clone-niches/`,
+  RESULT.md, "approved for pilot"):
+  - space / astronomy: "space documentary" 1.05M searches/mo, comp 60, overall 70; small-channel outlier 87x.
+  - history documentaries: "history documentary" 5.70M/mo, comp 53, overall 79 (best measured).
+  - How the World Works (geography, trade, infrastructure): "country comparison" 158.5K/mo, comp 39;
+    the 8 seed keywords were not measured (vidIQ credits ran out).
+  - Personal finance = reserve 4th (YMYL risk); true crime rejected (policy + low-RPM audience).
+- **Clones** (spec `docs/spec/ai-pulse-v3cl.md`, generator `scripts/make_clone_channels.py`):
+  | id | Channel | LLM | Visuals | Live |
+  |---|---|---|---|---|
+  | `cl-space` | Starward Explained | Gemini (new project key) | NASA, then Commons | space data board |
+  | `cl-history` | Chronicle Lane | Groq gpt-oss-120b / qwen3.8-27b | Commons | - |
+  | `cl-world` | World Mechanisms | Ollama qwen3.8:27b, OpenRouter free fallback | Commons | - |
+- **Code:** `FV_CHANNEL` overlay (config.py), Ollama + OpenAI-compatible providers (llm.py),
+  Wikipedia-grounded explainer lane (the fact check now runs on every clone video),
+  `factverse/sources.py` (Commons/NASA licence filter, credits, Ken Burns, dHash dedupe),
+  `factverse/live_board.py` + `scripts/clone_live.py`, `scripts/clone_dryrun.py`,
+  `.github/workflows/clones.yml` (Mon/Tue/Thu/Sat, skips a channel without its token),
+  `state_merge.channel_path`. 25 test functions in `tests/test_clones.py`.
+- **Dry runs on this desktop** (render only, no upload; QA sheets read frame by frame):
+  | Clone | LLM actually used | Title | Long | Short | Confidence |
+  |---|---|---|---|---|---|
+  | cl-space | Ollama (Gemini key at its daily cap) | Sun-Mass Black Hole: 10^67 Years to Vanish | 9.1 min, -20.2 LUFS | 35 s x2, -20.3 | 0.79 NOTIFY |
+  | cl-history | Groq code path against Ollama /v1 (no Groq key here) | Why Roman Concrete Beats Modern Cement | 9.3 min, -21.3 | 35 s x2, -21.2 | 0.82 AUTO |
+  | cl-world | Ollama | Suez Canal: 193km Trade Shortcut | 7.4 min, -20.5 | 35 s x2, -20.4 | 0.94 AUTO |
+  Sample renders: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\<id>\` (long.mp4, short.mp4,
+  thumb.jpg, qa_long.jpg, qa_short.jpg, description.txt, report.json).
+- **Live preflight (cl-space), 60 s local encode, no YouTube:** 10/10 checks pass (1080p30, h264,
+  2 s GOP, AAC 44.1k stereo, 0 dropped, real time 60.2 s for 60 s, board changes while
+  streaming). 6/7 feeds on the first fetch; the ISS panel filled in later (see Known broken).
+- **Dissolve join fixed for clones.** The Ken Burns stills were tagged bt470bg while the stat
+  card is untagged; one scene holding both changed colour tags mid-segment, ffmpeg reconfigured
+  the dissolve graph and the join stopped at 247 of 540 s, so all 3 dry runs fell back to hard
+  cuts. Stills are now limited-range and untagged (reproduced and fixed on the saved segments:
+  14.5 -> 26.5 of 26.5 s). CLAUDE.md trap updated.
+
+## Files changed
+- `factverse/`: config.py, llm.py, ai_pipeline.py, sources.py (new), live_board.py (new),
+  branding.py, shorts.py, l2.py, state_merge.py; `scripts/factverse_engine.py`.
+- `scripts/`: make_clone_channels.py, clone_live.py, clone_dryrun.py (all new);
+  `channels/cl-*.json` (generated).
+- `.github/workflows/clones.yml`, `.gitignore`, `tests/test_clones.py`,
+  `tests/test_pipeline_logic.py` (one patch for BRAND_ASSETS).
+- Docs: spec v3cl, `docs/CLONES-OWNER-TODO.md`, debate folder, PHASES rows v3-CL.1-4,
+  CLAUDE.md (colour-tag trap), this file.
+
+## Decisions made
+- 4 long-forms a week per clone to start, 8-12 min scripts (min 1,250 / max 1,800 words), crop
+  Shorts x2. Live only on Starward, 2 x 8 h windows (streams over 12 h may not archive).
+- Cerebras dropped (one-time credit, not a free tier); OpenRouter free (50 req/day) is a
+  fallback only.
+- The owner's private debate prompt and the ChatGPT screenshots are NOT in this branch's
+  history (the branch was rebuilt from origin/main as one tree), because the repo is public.
+
+## Known broken / deliberately skipped
+- **Visual relevance is the biggest quality gap.** About half of each long-form's QA frames are
+  off-topic (cl-world 6/12 relevant, cl-history 5/12, cl-space 6/12; the cl-space Short and
+  thumbnail backgrounds are weak). Commons/NASA keyword search returns loosely related photos.
+  This is v3-CL.2 (signature visuals + a measured relevance check), not built.
+- **cl-world came out at 7.4 min**, under the 8-min target: the expand pass (qwen) returned
+  nothing usable and the floor is soft by design.
+- **Whisper alignment is off locally** (`open() got an unexpected keyword argument
+  'metadata_errors'`: faster-whisper 1.2.1 + PyAV 19). CI installs both unpinned, so ToolDojo's
+  CI runs may have the same fallback. Existing code, not changed here. Check a CI log.
+- **wheretheiss.at answers in 7-20 s from this PC** (1 of 3 probes timed out); the ISS panel
+  shows its stale badge when it misses. Add a second keyless ISS source in v3-CL.4.
+- **The local Gemini key is at its free-tier daily cap** (ToolDojo's live narration uses it), so
+  the cl-space dry run used Ollama; Gemini itself was not exercised for clones today.
+- **No real Groq or OpenRouter call was made** (no keys here); the OpenAI-compatible code path
+  was exercised against Ollama's /v1 endpoint.
+- **The dissolve fix is verified on saved segments, not yet on a full fresh render**
+  (see Verification below for the result of the re-run, if it finished).
+- Owner steps (channels, Cloud projects, tokens, keys, secrets, stream key) are not done:
+  `docs/CLONES-OWNER-TODO.md`. Handle availability is unchecked.
+
+## Next session starts here
+- Phase v3-CL.2: visual relevance first. Measure on the 3 dry-run scripts how many stills match
+  their scene, then add the per-channel signature visual (space scale simulator, history atlas,
+  world route map) rendered to the scene's exact share.
+- First command: `git log --oneline origin/main..v3-clones` and read `docs/CLONES-OWNER-TODO.md`
+  to see which owner steps are done (secrets present = clones.yml will publish).
+- Watch out for: the E: drive is a busy HDD here; a 9-min render's join read at ~0.5 MB/s and
+  timed out. Point `temp/<id>` and `output/<id>` at the C: SSD with a junction for local runs.
+
+---
+
 # HANDOFF — ToolDojo — Radar Live 12 h days (branch `v3-live-12h`) — 2026-11-26
 
 The previous handoff on this branch (v3-R.2 to R.4, 2026-11-12) is in git history:
