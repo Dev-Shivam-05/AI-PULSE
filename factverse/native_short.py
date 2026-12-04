@@ -146,7 +146,7 @@ TODAY'S VIDEO NARRATION (context): {narration}
 {_excerpt_block(hook, excerpt)}
 RULES
 - "headline": at most {HEADLINE_WORDS} words; names the subject. No hype words, no all-caps.
-- "sentences": the spoken narration, a list of COMPLETE sentences, at most {MAX_WORDS} words in total.
+- "sentences": the spoken narration, a list of COMPLETE sentences, at most {fv.word_budget(MAX_WORDS)} words in total.
 - Sentence 1 has at most {FIRST_SENTENCE_WORDS} words and states the answer itself, never a promise to explain later.
 - The core answer is sentence 1 or 2; "answer" is its number.
 - "diagram": ONE of
@@ -211,8 +211,8 @@ def validate(raw, source: str, strict: bool = True) -> tuple[dict | None, list[s
     if n1 > FIRST_SENTENCE_WORDS:
         f.append(f"sentence 1 has {n1} words (max {FIRST_SENTENCE_WORDS})")
     total = spoken_words(sentences)
-    if total > MAX_WORDS:
-        f.append(f"{total} spoken words (max {MAX_WORDS}); drop a sentence, never cut one")
+    if total > fv.word_budget(MAX_WORDS):
+        f.append(f"{total} spoken words (max {fv.word_budget(MAX_WORDS)}); drop a sentence, never cut one")
     answer = _as_index(raw.get("answer"), len(sentences), 1) or 1
     qual = _as_index(raw.get("qualification"), len(sentences), 0)
     if qual and qual == len(sentences) and len(sentences) > 1:
@@ -429,8 +429,8 @@ def gate(m: dict, spec: dict, meta: dict | None) -> list[str]:
         f.append(f"the answer (sentence {a}) ends after {ANSWER_BY_S}s")
     if not (MIN_LEN_S - FRAME_S <= dur <= MAX_LEN_S + FRAME_S):
         f.append(f"duration {dur:.2f}s (must be {MIN_LEN_S:.0f}-{MAX_LEN_S:.0f}s)")
-    if int(m.get("script_words") or 0) > MAX_WORDS:
-        f.append(f"{m['script_words']} spoken words (max {MAX_WORDS})")
+    if int(m.get("script_words") or 0) > fv.word_budget(MAX_WORDS):
+        f.append(f"{m['script_words']} spoken words (max {fv.word_budget(MAX_WORDS)})")
     if ends[-1] > dur - END_MARGIN_S:
         f.append(f"the takeaway ends at {ends[-1]:.2f}s, after duration - {END_MARGIN_S:.0f}s")
     q = int(spec.get("qualification") or 0)

@@ -54,3 +54,11 @@ def _maic_switches_off(monkeypatch):
     for name in ("EXPLAINERS", "BRAND_PACK"):
         monkeypatch.setenv(name, "0")
     monkeypatch.setenv("EDGE_VOICE_B", "")
+
+
+@pytest.fixture(autouse=True)
+def _maic_word_factor_pinned(monkeypatch):
+    """spec ai-pulse-maic: word budgets scale with the active voice's measured speed
+    (fv.voice_word_factor). Older tests pin the Kokoro-tuned numbers, so the factor is
+    1.0 here; tests/test_maic_explainers.py removes the pin."""
+    monkeypatch.setenv("VOICE_WORD_FACTOR", "1.0")

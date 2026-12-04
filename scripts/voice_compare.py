@@ -44,6 +44,7 @@ CANDIDATES = {
     "andrew_multilingual": ("edge", "en-US-AndrewMultilingualNeural", "+10%"),
     "emma_multilingual":   ("edge", "en-US-EmmaMultilingualNeural", "+10%"),
     "kokoro_af_heart":     ("kokoro", "af_heart", "1.10"),
+    "kokoro_af_heart_1.0": ("kokoro", "af_heart", "1.0"),   # the configured speed (voice_speed)
 }
 
 

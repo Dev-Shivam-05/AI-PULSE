@@ -597,7 +597,7 @@ def _output_contract(scene_range: str, words_per_scene: str, tool: bool = False,
 - tags: 8-12 relevant tags.
 - synthesis_claim: ONE sentence stating an insight, connection, or implication that is YOURS —
   NOT stated in any source. This is mandatory; a video without genuine synthesis is not ready.
-- scenes: {scene_range} scenes, {words_per_scene} words each. Each scene: scene_num, narration,
+- scenes: {scene_range} scenes, {fv.word_range(words_per_scene)} words each. Each scene: scene_num, narration,
   visual_query. Include one mid-video FILTER segment (what does NOT matter and why) — mark that
   scene with "filter": true.{mem}
 
@@ -2684,7 +2684,8 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
     print("  📝 Burning live word-by-word captions...")
     # the LAYOUT space, not the 1080p canvas: libass scales it (v3-G.4 decision 3)
     ass = captions.build_ass(words, str(fv.TEMP / "captions.ass"),
-                             play_w=captions.LAYOUT_W, play_h=captions.LAYOUT_H)
+                             play_w=captions.LAYOUT_W, play_h=captions.LAYOUT_H,
+                             box=brandpack.on())   # spec ai-pulse-maic: a backing strip
     # on-screen source chips during fact delivery (content timeline; frames carry
     # the overlay through the cold-open re-order untouched)
     cites = []
@@ -2806,14 +2807,14 @@ def run(publish: bool = False, force_format: str | None = None,
             # writer produced under the cohort contract is put back after them.
             keep = {k: script.get(k) for k in ("title", "titles", "thumb_text", "answer_line")
                     if script.get(k)}
-            script = enforce_length(script, MIN_WORDS.get(script.get("format", fmt), 620))
-            script = enforce_max_length(script, MAX_WORDS)
+            script = enforce_length(script, fv.word_budget(MIN_WORDS.get(script.get("format", fmt), 620)))
+            script = enforce_max_length(script, fv.word_budget(MAX_WORDS))
             script.update(keep)
             cohort_packaging(script, script.get("signal_title") or script["title"])
         else:
             script = critique_pass(script)
-            script = enforce_length(script, MIN_WORDS.get(script.get("format", fmt), 620))
-            script = enforce_max_length(script, MAX_WORDS)
+            script = enforce_length(script, fv.word_budget(MIN_WORDS.get(script.get("format", fmt), 620)))
+            script = enforce_max_length(script, fv.word_budget(MAX_WORDS))
 
     # spec v3-P.2 row 13: query-map packaging for a tool video with admissible evidence
     if (fv.flag("query_map", False) and script.get("format") == "tool"

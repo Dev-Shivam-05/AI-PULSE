@@ -51,6 +51,12 @@ CONTEXT_RESULT_FROM, CONTEXT_RESULT_TO = 15.0, 16.0
 # ------------------------------------------------------------- delegated (spec)
 WPS = 2.5                       # narration words per second the budgets assume (150 wpm)
 PILOT_MIN_WORDS, PILOT_MAX_WORDS = 400, 500     # 160-200 s at WPS: inside 150-210 with margin
+
+
+def pilot_words() -> tuple[int, int]:
+    """spec ai-pulse-maic: the 400-500 budget was tuned on Kokoro; scaled to the active
+    voice's measured speed so the encoded file still lands in 150-210 s."""
+    return fv.word_budget(PILOT_MIN_WORDS), fv.word_budget(PILOT_MAX_WORDS)
 WRITER_FIRST_SENTENCE = 13      # asked of the writer: ends ~5.4 s, under the 6.5 s rule
 PROOF_OPEN_WORDS = 36           # scenes 1+2 (proof): the limitation lands by ~14.4 s
 CONTEXT_S1_WORDS = (28, 42)     # context scene 1 fills ~11-17 s of task context
@@ -121,7 +127,7 @@ def writer_block(arm: str, ev: dict, intent: str = "") -> str:
             f"- Scenes 5-6 (DETAIL, 50-80 words each): useful details; one of them is {rest}.\n"
             f"- Final scene (DECISION, 30-50 words): the practical decision, \"the exact command is "
             f"in the description\", one genuinely relevant question. No subscribe line.\n"
-            f"- 7-9 scenes, {PILOT_MIN_WORDS}-{PILOT_MAX_WORDS} words in total. No padding, no "
+            f"- 7-9 scenes, {pilot_words()[0]}-{pilot_words()[1]} words in total. No padding, no "
             f"greetings, no channel intro.\n"
             f"- Add a top-level field \"task\": the task the tool does, 2-5 words (e.g. \"Rotate "
             f"Images\"), no numbers.\n")
@@ -189,7 +195,8 @@ def lint(script, arm: str) -> list[str]:
     if limitation(script, arm) is None:
         issues.append("limitation_missing")
     total = sum(len(_words(s.get("narration", ""))) for s in sc)
-    if not PILOT_MIN_WORDS - 30 <= total <= PILOT_MAX_WORDS + 30:
+    lo, hi = pilot_words()
+    if not lo - 30 <= total <= hi + 30:
         issues.append("length")
     return issues
 
@@ -210,8 +217,8 @@ def fix_prompt(script: dict, issues: list[str], arm: str) -> str:
                               + ("in scene 1" if arm == "context" else "in scene 2"),
         "limitation_late": "move the prerequisite or limitation earlier and shorten scenes 1-2",
         "step_late": "shorten scenes 1 and 2 so the first step (scene 3) starts sooner",
-        "length": f"bring the total to {PILOT_MIN_WORDS}-{PILOT_MAX_WORDS} words by editing scenes 5+",
-        "duration": f"bring the total to {PILOT_MIN_WORDS}-{PILOT_MAX_WORDS} words by editing scenes 5+",
+        "length": f"bring the total to {pilot_words()[0]}-{pilot_words()[1]} words by editing scenes 5+",
+        "duration": f"bring the total to {pilot_words()[0]}-{pilot_words()[1]} words by editing scenes 5+",
         "pair_duration": "adjust scenes 5+ so the length matches its pair partner",
     }
     asks = [want[i] for i in issues if i in want] or ["tighten scenes 1-3"]

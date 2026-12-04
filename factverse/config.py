@@ -16,6 +16,7 @@ before `pip install -r requirements.txt` has run.
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import sys
@@ -111,6 +112,52 @@ VOICE = setting("voice", "en-US-GuyNeural")
 RATE = setting("voice_rate", "+5%")
 KOKORO_VOICE = setting("kokoro_voice", "af_heart")
 VOICE_SPEED = setting("voice_speed", 1.0)
+
+
+# spec ai-pulse-maic "Voice": words per second MEASURED on one passage by
+# scripts/voice_compare.py (output/voice_compare/report.json). Every word budget in the
+# repo was tuned for Kokoro at voice_speed 1.0; a faster voice needs proportionally more
+# words or every video lands shorter. Key: (provider, voice, rate).
+MEASURED_WPS = {
+    ("kokoro", "af_heart", "1.0"): 3.21,
+    ("edge", "en-US-EmmaMultilingualNeural", "+10%"): 3.64,
+    ("edge", "en-US-AndrewMultilingualNeural", "+10%"): 3.40,
+    ("edge", "en-US-AvaMultilingualNeural", "+10%"): 3.40,
+    ("edge", "en-IN-NeerjaExpressiveNeural", "+10%"): 2.79,
+    ("edge", "en-US-GuyNeural", "+5%"): 3.07,
+}
+BUDGET_BASE = ("kokoro", "af_heart", "1.0")
+
+
+def voice_word_factor() -> float:
+    """How many more words the active voice needs to fill the same seconds as the voice
+    the budgets were tuned on. An explicit `voice_word_factor` setting wins (tests pin
+    1.0); an unmeasured voice gets 1.0 — never a guess."""
+    forced = setting("voice_word_factor", None)
+    if forced not in (None, ""):
+        try:
+            return float(forced)
+        except (TypeError, ValueError):
+            return 1.0
+    prov = str(setting("tts_provider", "edge") or "edge").lower()
+    if prov == "edge":
+        key = ("edge", str(setting("voice", "en-US-GuyNeural")), str(setting("voice_rate", "+5%")))
+    elif prov in ("kokoro", "clone"):
+        key = ("kokoro", str(setting("kokoro_voice", "af_heart")),
+               str(float(setting("voice_speed", 1.0) or 1.0)))
+    else:
+        return 1.0
+    wps = MEASURED_WPS.get(key)
+    return round(wps / MEASURED_WPS[BUDGET_BASE], 3) if wps else 1.0
+
+
+def word_budget(n: int) -> int:
+    return int(round(int(n) * voice_word_factor()))
+
+
+def word_range(spec: str) -> str:
+    """"55-80" -> the same range in words for the active voice."""
+    return re.sub(r"\d+", lambda m: str(word_budget(int(m.group()))), str(spec))
 
 
 def flag(name: str, default: bool = False) -> bool:

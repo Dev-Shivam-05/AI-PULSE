@@ -72,6 +72,18 @@
       "wer": 0.051,
       "pitch_std_st": 2.95,
       "silence_share": 0.271
+    },
+    "kokoro_af_heart_1.0": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "rate": "1.0",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\kokoro_af_heart_1.0.wav",
+      "seconds": 18.39,
+      "words_per_s": 3.21,
+      "wer": 0.051,
+      "pitch_std_st": 2.94,
+      "silence_share": 0.263
     }
   }
 }
