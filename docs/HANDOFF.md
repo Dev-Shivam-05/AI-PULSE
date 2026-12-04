@@ -63,7 +63,9 @@ big-audience niches, each on a different free AI API. ToolDojo's own run is unch
 - Cerebras dropped (one-time credit, not a free tier); OpenRouter free (50 req/day) is a
   fallback only.
 - The owner's private debate prompt and the ChatGPT screenshots are NOT in this branch's
-  history (the branch was rebuilt from origin/main as one tree), because the repo is public.
+  history, because the repo is public: the same commits were replayed onto origin/main's base
+  with those paths filtered out (local branch `v3-clones-clean`, pushed as `v3-clones`).
+  The unfiltered local branch `v3-clones` must never be pushed.
 
 ## Known broken / deliberately skipped
 - **Visual relevance is the biggest quality gap.** About half of each long-form's QA frames are
