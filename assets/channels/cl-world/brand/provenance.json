@@ -1,0 +1,5 @@
+{
+ "art_mark.jpg": "ChatGPT image, generated 2026-12-04 by scripts/ai_desk/brand.py (prompt: brand.mark_prompt), chat deleted after save",
+ "art_banner.jpg": "ChatGPT image, generated 2026-12-04 by scripts/ai_desk/brand.py (prompt: brand.banner_prompt with styles.json prefix), chat deleted after save",
+ "logo_800.png, banner_2560x1440.jpg": "composed by brand.py compose; all lettering drawn by code (Inter Black / Georgia Bold)"
+}

@@ -24,6 +24,7 @@ SAFE = (1546, 423)            # YouTube's all-device safe area, centred
 TITLE_PX = (100, 120)         # debate R2 Q6
 TAG_PX = (44, 52)
 LOGO = 800                    # YouTube profile picture upload size
+LOGO_FILL = 0.82              # mark size inside the circular avatar crop
 
 BRAND = {
     "cl-space": {"mark": "A gold planet with a single blue orbital ring sweeping around it",
@@ -87,8 +88,12 @@ def compose(cid: str) -> dict:
         m = Image.open(mark).convert("RGB")
         s = min(m.size)
         m = m.crop(((m.width - s) // 2, (m.height - s) // 2, (m.width + s) // 2, (m.height + s) // 2))
-        m.resize((LOGO, LOGO), Image.LANCZOS).save(out / "logo_800.png")
-        m.resize((48, 48), Image.LANCZOS).resize((192, 192), Image.NEAREST).save(out / "logo_48_preview.png")
+        # YouTube shows the avatar as a circle: keep the mark inside it with an 18 % margin
+        logo = Image.new("RGB", (LOGO, LOGO), m.getpixel((4, 4)))
+        inner = int(LOGO * LOGO_FILL)
+        logo.paste(m.resize((inner, inner), Image.LANCZOS), ((LOGO - inner) // 2, (LOGO - inner) // 2))
+        logo.save(out / "logo_800.png")
+        logo.resize((48, 48), Image.LANCZOS).resize((192, 192), Image.NEAREST).save(out / "logo_48_preview.png")
         rep["logo"] = str(out / "logo_800.png")
     if art:
         b = cover(Image.open(art), *BANNER)
@@ -119,8 +124,8 @@ def compose(cid: str) -> dict:
         d.text((x0 + logo_w, ty), name, font=tf, fill=(*col["accent3"], 255) if cid == "cl-history" else (255, 255, 255, 255))
         gw = d.textlength(tag, font=gf)
         d.text(((BANNER[0] - gw) / 2, ty + tf.size * 1.35), tag, font=gf, fill=(*col["accent"], 235))
-        b.save(out / "banner_2560x1440.png")
-        rep.update(banner=str(out / "banner_2560x1440.png"), title_fits=ok1, tagline_fits=ok2,
+        b.save(out / "banner_2560x1440.jpg", quality=92)   # YouTube cap 6 MB; PNG was 5.7 MB
+        rep.update(banner=str(out / "banner_2560x1440.jpg"), title_fits=ok1, tagline_fits=ok2,
                    title_px=tf.size, tagline_px=gf.size)
     return rep
 
