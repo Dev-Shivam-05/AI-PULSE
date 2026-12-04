@@ -6495,5 +6495,56 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-04T03:39:26.131587",
+    "title": "AI Training Data: Sources and Biases",
+    "description": "Discover the sources of AI training data and how AI learns. This video explains the raw material powering AI models, from internet scraping to proprietary datasets and synthetic generation. We'll also cover the critical role of data labeling, the challenges of data quality, and the ethical implications of AI bias. Understand how the data shapes AI's capabilities and its impact on fairness and equity. \n#AI #MachineLearning #DataScience #ArtificialIntelligence #BigData #TechExplained #ToolDojo\n\nChapters:\n0:00 Data Sources For AI\n0:41 How Models Learn\n1:30 Human Data Labeling\n2:18 Data Curation Challenges\n3:13 AI Bias Origins\n\n▶ Watch next: https://youtube.com/watch?v=tXPQBPeqzFE",
+    "tags": [
+      "AI training data",
+      "how AI learns",
+      "machine learning data",
+      "data collection",
+      "AI bias",
+      "AI ethics",
+      "artificial intelligence explained",
+      "dataset sources",
+      "AI fundamentals",
+      "tech explainer",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/AI_Training_Data_Sources_and_Biases_20261204_032624_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261204_033142.mp4",
+      "output/shorts/short_1_20261204_033038.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261204_032920.jpg",
+    "youtube_url": "https://youtube.com/watch?v=fcNc3rY7vmI",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=hs6xqaHxeeU",
+      "https://youtube.com/watch?v=aG-zRw6SstE"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI Training Data: Real-World Examples #Shorts",
+        "description": "This clip shows examples of real-world data used for AI training, including images and text, and discusses potential biases.",
+        "instagram_caption": "👀 See how AI learns from the world around us. Understanding data sources is key to recognizing potential biases. Follow @tooldojo!\n#AITraining #MachineLearning #DataScience #AI #BigData #DataBias #AIethics #Tech #Innovation #FutureofAI #ArtificialIntelligence #Datadriven #ML #DeepLearning #AIcommunity #ResponsibleAI #TechTrends #Coding #Software #Algorithms"
+      },
+      {
+        "title": "Sources of Bias in AI Training Data #Shorts",
+        "description": "This clip explains how biases can enter AI training data from various sources and impact model fairness.",
+        "instagram_caption": "🤖 Ever wonder why AI can be biased? It often starts with the data it's trained on. Learn about common data bias sources. Follow @tooldojo!\n#AIbias #DataBias #MachineLearningBias #FairAI #EthicalAI #AIexplained #TechEducation #DataAnalysis #AIdevelopment #TechInsights #BiasinTech #AIforgood #ComputerScience #DataQuality #AIgovernance #MachineLearningEngineer #AIdeveloper #TechNews #Innovation #Data"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
