@@ -1,0 +1,77 @@
+{
+  "passage": "Here is a trick most people miss. When a chatbot gives you a vague answer, do not ask it again. Ask it to list the three things it is least sure about. Suddenly you can see exactly where it is guessing, and you fix only that part. It takes ten seconds, and it works in ChatGPT, Gemini and Claude.",
+  "voices": {
+    "baseline_guy": {
+      "engine": "edge",
+      "voice": "en-US-GuyNeural",
+      "rate": "+5%",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\baseline_guy.mp3",
+      "seconds": 19.25,
+      "words_per_s": 3.07,
+      "wer": 0.034,
+      "pitch_std_st": 3.66,
+      "silence_share": 0.36
+    },
+    "neerja_expressive": {
+      "engine": "edge",
+      "voice": "en-IN-NeerjaExpressiveNeural",
+      "rate": "+10%",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\neerja_expressive.mp3",
+      "seconds": 21.17,
+      "words_per_s": 2.79,
+      "wer": 0.119,
+      "pitch_std_st": 4.56,
+      "silence_share": 0.371
+    },
+    "ava_multilingual": {
+      "engine": "edge",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "+10%",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\ava_multilingual.mp3",
+      "seconds": 17.38,
+      "words_per_s": 3.4,
+      "wer": 0.051,
+      "pitch_std_st": 3.0,
+      "silence_share": 0.275
+    },
+    "andrew_multilingual": {
+      "engine": "edge",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "+10%",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\andrew_multilingual.mp3",
+      "seconds": 17.38,
+      "words_per_s": 3.4,
+      "wer": 0.068,
+      "pitch_std_st": 3.74,
+      "silence_share": 0.29
+    },
+    "emma_multilingual": {
+      "engine": "edge",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "rate": "+10%",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\emma_multilingual.mp3",
+      "seconds": 16.22,
+      "words_per_s": 3.64,
+      "wer": 0.034,
+      "pitch_std_st": 4.51,
+      "silence_share": 0.25
+    },
+    "kokoro_af_heart": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "rate": "1.10",
+      "ok": true,
+      "file": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\voice_compare\\kokoro_af_heart.wav",
+      "seconds": 17.41,
+      "words_per_s": 3.39,
+      "wer": 0.051,
+      "pitch_std_st": 2.95,
+      "silence_share": 0.271
+    }
+  }
+}
