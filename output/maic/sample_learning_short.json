@@ -1,0 +1,17 @@
+{
+  "video": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\maic\\sample_learning_short.mp4",
+  "voice_seconds": 46.608,
+  "board_seconds": 47.108,
+  "total_seconds": 48.71,
+  "reveals": [
+    4.068,
+    7.295,
+    11.75,
+    16.716,
+    27.102,
+    36.114
+  ],
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+10%",
+  "words": 169
+}

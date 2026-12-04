@@ -72,7 +72,12 @@ HACK = {
                   "Step one. Get your answer the way you normally would. "
                   "Step two. Ask it, which three parts of this are you least sure about, and why? "
                   "Step three. Check only those parts, or ask it to show a source for each one. "
-                  "You stop re-reading the whole answer, and you fix just the weak spots. "
+                  "Here is why it works. A chatbot sounds just as confident when it is guessing as when "
+                  "it knows, so you cannot tell the difference from the tone. When you ask it to rank "
+                  "its own doubts, the weak spots usually come up first. For example, ask for a travel "
+                  "plan, then ask what it is least sure about. It will often point at opening hours and "
+                  "prices, which are exactly the things that change. "
+                  "So you stop re-reading the whole answer, and you fix just the weak spots. "
                   "It works the same way in ChatGPT, Gemini and Claude. "
                   "Save this for the next time an answer sounds a little too confident."),
     "board": {"kind": "steps", "title": "Find where the AI is guessing",
@@ -80,7 +85,13 @@ HACK = {
                         {"label": "Ask what is shaky", "detail": "which three parts are you least sure about?",
                          "cue": "step two"},
                         {"label": "Check only those", "detail": "or ask for a source for each one",
-                         "cue": "step three"}]},
+                         "cue": "step three"},
+                        {"label": "Why it works", "detail": "a guess sounds as confident as a fact",
+                         "cue": "why it works"},
+                        {"label": "Try a travel plan", "detail": "it flags opening hours and prices",
+                         "cue": "for example"},
+                        {"label": "Fix the weak spots", "detail": "in ChatGPT, Gemini or Claude",
+                         "cue": "so you stop"}]},
 }
 
 
@@ -130,7 +141,7 @@ def short_sample() -> int:
     ff, fp = fv.FFMPEG or "ffmpeg", fv.FFPROBE or "ffprobe"
     adur = float(subprocess.run([fp, "-v", "error", "-show_entries", "format=duration", "-of",
                                  "csv=p=0", voice], capture_output=True, text=True).stdout.strip())
-    board = ex.normalize(HACK["board"])
+    board = ex.normalize(HACK["board"], max_steps=ex.MAX_STEPS_V)
     length = round(adur + 0.5, 3)
     reveals = ex.reveal_times(board, length, words, 0.0)
     clip = ex.render(board, length, str(tmp / "board.mp4"), reveals, vertical=True, kicker=HACK["kicker"])
