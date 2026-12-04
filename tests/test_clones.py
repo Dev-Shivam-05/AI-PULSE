@@ -316,3 +316,20 @@ def test_reasoning_effort_is_sent_only_when_the_channel_sets_it(monkeypatch):
     monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
     llm.generate("x")
     assert "reasoning_effort" not in bodies[0] and bodies[1]["reasoning_effort"] == "low"
+
+
+def test_the_same_photo_under_two_names_is_used_once(tmp_path):
+    from PIL import Image, ImageDraw
+    from factverse import sources
+    a, b, c = tmp_path / "a.png", tmp_path / "b.png", tmp_path / "c.png"
+    im = Image.new("RGB", (400, 300), (20, 40, 90))
+    ImageDraw.Draw(im).rectangle((50, 50, 200, 250), fill=(240, 200, 60))
+    im.save(a)
+    im.resize((800, 600)).save(b)                       # a re-upload at another size
+    other = Image.new("RGB", (400, 300), (200, 30, 30))
+    ImageDraw.Draw(other).ellipse((150, 20, 390, 280), fill=(10, 10, 10))
+    other.save(c)
+    seen = [sources.dhash(str(a))]
+    assert sources.is_duplicate(sources.dhash(str(b)), seen)
+    assert not sources.is_duplicate(sources.dhash(str(c)), seen)
+    assert not sources.is_duplicate(None, seen)

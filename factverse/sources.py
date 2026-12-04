@@ -209,11 +209,37 @@ def still_clip(image: str, out: str, seconds: float = 8.0, variant: int = 0) -> 
         return None
 
 
+_SEEN_HASHES: list[int] = []     # this process (= one video): no still twice, even re-uploaded
+DUP_BITS = 6                     # dHash distance at or below which two stills are "the same photo"
+
+
+def dhash(path: str) -> int | None:
+    """64-bit difference hash. Commons often holds the same photo under 2-3 file names
+    (crops, re-uploads); their URLs differ, their dHash does not."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            g = im.convert("L").resize((9, 8))
+            px = list(g.getdata())
+        bits = 0
+        for r in range(8):
+            for c in range(8):
+                bits = (bits << 1) | (px[r * 9 + c] > px[r * 9 + c + 1])
+        return bits
+    except Exception:
+        return None
+
+
+def is_duplicate(h: int | None, seen: list[int] | None = None) -> bool:
+    seen = _SEEN_HASHES if seen is None else seen
+    return h is not None and any(bin(h ^ s).count("1") <= DUP_BITS for s in seen)
+
+
 def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "commons",
                 credits: list | None = None) -> list[str]:
     """Stills -> Ken Burns clips for one scene. Credits are appended to `credits`."""
     finder = nasa_images if provider == "nasa" else commons_images
-    found = finder(query, n=count + 2)
+    found = finder(query, n=count + 3)
     clips = []
     for i, im in enumerate(found):
         if len(clips) >= count:
@@ -222,6 +248,11 @@ def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "comm
         img = download(im["url"], out_dir / f"still_{i}{ext}")
         if not img:
             continue
+        h = dhash(str(img))
+        if is_duplicate(h):
+            continue
+        if h is not None:
+            _SEEN_HASHES.append(h)
         clip = still_clip(str(img), str(out_dir / f"still_{i}.mp4"), STILL_S, variant=i)
         if clip:
             clips.append(clip)
