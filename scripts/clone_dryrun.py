@@ -80,6 +80,18 @@ def main(argv) -> int:
     out = fv.OUTPUT / "dryrun"
     out.mkdir(parents=True, exist_ok=True)
     print(f"== {fv.CHANNEL_NAME} ({cid}) — LLM {fv.setting('llm_provider')} — dry run, no upload")
+    # run() empties temp/ (eng.cleanup) before it returns, so the script — the only
+    # record of each scene's visual_query — is copied out first (v3-CL.2)
+    _cleanup = ap.eng.cleanup
+
+    def _keep_script_then_cleanup(*a, **k):
+        try:
+            if (fv.TEMP / "script.json").exists():
+                shutil.copy2(fv.TEMP / "script.json", out / "script.json")
+        except OSError:
+            pass
+        return _cleanup(*a, **k)
+    ap.eng.cleanup = _keep_script_then_cleanup
     report = ap.run(publish=False, force_format="evergreen")
     if not report or not report.get("video"):
         print("❌ the pipeline produced no video — read the gate messages above")

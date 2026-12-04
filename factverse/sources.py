@@ -130,8 +130,15 @@ def topic_anchor(script: dict) -> str:
 
 
 def topic_words(anchor: str) -> list[str]:
-    """The words a relevant still must mention (any one of them). PURE."""
-    words = re.findall(r"[a-z0-9]+", str(anchor or "").lower())
+    """The words a relevant still must mention (any one of them). In a Wikipedia title of
+    the form '<Class> of <Name>' ('Battle of Ain Jalut', 'Orbit of the Moon') only the
+    name identifies the subject: 'battle' alone admitted a Philippine battle painting and a
+    Desert Storm soldier into the Ain Jalut dry run (0 of 12 frames on topic). PURE."""
+    a = str(anchor or "")
+    m = re.match(r"^\s*\w+(?:\s+\w+)?\s+of\s+(.+)$", a, re.I)
+    if m:
+        a = m.group(1)
+    words = re.findall(r"[a-z0-9]+", a.lower())
     return [w for w in words if len(w) >= 3 and w not in _ANCHOR_STOP]
 
 
@@ -187,6 +194,43 @@ def commons_images(query: str, n: int = 3, topic: list[str] | None = None) -> li
         out.append({"url": url, "credit": f"{artist} / Wikimedia Commons", "licence": lic,
                     "page": str(ii.get("descriptionurl") or ""), "score": score})
     out.sort(key=lambda c: -c["score"])            # stable: search order within a score
+    return out[:n]
+
+
+def _usable_file(p: dict) -> dict | None:
+    """One API page -> {url, credit, licence, page, score} if a bitmap, wide enough,
+    hosted on upload.wikimedia.org and under a licence we can use; else None."""
+    title = str(p.get("title") or "")
+    if title.lower().endswith((".svg", ".gif", ".webm", ".ogv", ".pdf", ".djvu")):
+        return None                       # logos, maps-as-icons, animations, scans
+    ii = (p.get("imageinfo") or [{}])[0]
+    meta = ii.get("extmetadata") or {}
+    lic = _strip_html((meta.get("LicenseShortName") or {}).get("value"))
+    if not OK_LICENCES.match(lic) or int(ii.get("width") or 0) < 1000:
+        return None
+    url = str(ii.get("thumburl") or ii.get("url") or "")
+    if not url.startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")):
+        return None
+    artist = _strip_html((meta.get("Artist") or {}).get("value"))[:80] or "Unknown author"
+    return {"url": url, "credit": f"{artist} / Wikimedia Commons", "licence": lic,
+            "page": str(ii.get("descriptionurl") or ""), "score": 99}
+
+
+def article_images(anchor: str, n: int = TOPIC_POOL_N) -> list[dict]:
+    """v3-CL.2: the stills the grounding Wikipedia article itself uses — on topic by
+    construction, and often the only ones a narrow subject has (Commons holds almost
+    nothing tagged 'Ain Jalut'). Same licence / size rules as commons_images; a
+    non-free (fair-use) file fails the licence check."""
+    if not str(anchor or "").strip():
+        return []
+    d = _json(WIKI_API, {"action": "query", "format": "json", "titles": anchor, "redirects": 1,
+                         "generator": "images", "gimlimit": 50, "prop": "imageinfo",
+                         "iiprop": "url|extmetadata|size", "iiurlwidth": 1920})
+    out = []
+    for p in ((d.get("query") or {}).get("pages") or {}).values():
+        c = _usable_file(p) if isinstance(p, dict) else None
+        if c:
+            out.append(c)
     return out[:n]
 
 
@@ -327,10 +371,42 @@ def candidate_queries(query: str, anchor: str) -> list[str]:
     return out
 
 
+ENTITY_MAX = 5                  # named people/places/groups per video used as image sources
+_ENTITY_STOP = {"this", "that", "these", "those", "there", "they", "their", "then", "when",
+                "what", "which", "while", "where", "with", "from", "into", "after", "before",
+                "today", "even", "only", "every", "here", "some", "most", "many", "imagine"}
+
+
+def script_entities(narrations: list[str], anchor: str = "") -> list[str]:
+    """The proper nouns a script keeps returning to ('Hulagu', 'Mamluks', 'Qutuz'): a
+    capitalised word of 4+ letters that is NOT the first word of a sentence, said at least
+    twice, not part of the subject's own title; the ENTITY_MAX most frequent, ties by first
+    appearance. Their Wikipedia articles are on-topic image sources. PURE."""
+    skip = set(re.findall(r"[a-z0-9]+", str(anchor or "").lower())) | _ENTITY_STOP
+    counts: dict = {}
+    for text in narrations or []:
+        for sent in re.split(r"(?<=[.!?:;\"])\s+", str(text or "")):
+            for w in re.findall(r"[A-Za-z][A-Za-z'-]*", sent)[1:]:
+                w = w.strip("'-")
+                if len(w) >= 4 and w[0].isupper() and not w.isupper() and w.lower() not in skip:
+                    counts[w] = counts.get(w, 0) + 1
+    ranked = sorted((w for w, c in counts.items() if c >= 2), key=lambda w: -counts[w])
+    return ranked[:ENTITY_MAX]
+
+
+def _entity_pool(entity: str) -> list[dict]:
+    key = ("entity", entity)
+    if key not in _POOLS:
+        _POOLS[key] = article_images(entity)
+    return _POOLS[key]
+
+
 def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
-                     want: int = 5) -> list[dict]:
+                     want: int = 5, entities: list[str] | None = None,
+                     narration: str = "") -> list[dict]:
     """On-topic, not-yet-used candidates for one scene: anchored search, then the raw
-    query filtered by the subject, then the video's topic pool."""
+    query filtered by the subject, then the article images of the entities THIS scene
+    names, then the video's topic pool, then the other entities' article images."""
     finder = nasa_images if provider == "nasa" else commons_images
     words = topic_words(anchor)
     found: list[dict] = []
@@ -344,19 +420,38 @@ def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
         if len(found) >= want:
             break
         _add(finder(q, n=want, topic=words or None))
+    ents = list(entities or [])
+    here = [e for e in ents if re.search(rf"\b{re.escape(e)}\b", str(narration or ""))]
+    for e in here:
+        if len(found) >= want:
+            break
+        _add(_entity_pool(e))
     if len(found) < want and words:
         key = (provider, anchor)
         if key not in _POOLS:
-            _POOLS[key] = finder(anchor, n=TOPIC_POOL_N, topic=words)
+            # the article's own images first, then a search for the subject itself
+            pool = article_images(anchor)
+            for c in finder(anchor, n=TOPIC_POOL_N, topic=words):
+                if all(c["url"] != p["url"] for p in pool):
+                    pool.append(c)
+            _POOLS[key] = pool
         _add(_POOLS[key])
+    for e in ents:
+        if len(found) >= want:
+            break
+        if e not in here:
+            _add(_entity_pool(e))
     return found[:want]
 
 
 def image_clips(query: str, out_dir: Path, count: int = 2, provider: str = "commons",
-                credits: list | None = None, anchor: str = "") -> list[str]:
+                credits: list | None = None, anchor: str = "",
+                entities: list[str] | None = None, narration: str = "") -> list[str]:
     """Stills -> Ken Burns clips for one scene. Credits are appended to `credits`.
-    With an `anchor` (the video's subject) every still must name it (v3-CL.2)."""
-    found = scene_candidates(query, anchor, provider, want=count + 3)
+    With an `anchor` (the video's subject) every still must name it or come from the
+    Wikipedia article of the subject or of an entity the script names (v3-CL.2)."""
+    found = scene_candidates(query, anchor, provider, want=count + 3,
+                             entities=entities, narration=narration)
     clips = []
     for i, im in enumerate(found):
         if len(clips) >= count:

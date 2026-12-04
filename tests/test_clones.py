@@ -206,7 +206,7 @@ def test_topic_anchor_is_the_wikipedia_article_title():
 
 def test_topic_words_drop_short_and_stop_words():
     from factverse import sources
-    assert sources.topic_words("Orbit of the Moon") == ["orbit", "moon"]
+    assert sources.topic_words("Orbit of the Moon") == ["moon"]
     assert sources.topic_words("History of the Suez Canal") == ["suez", "canal"]
     assert sources.topic_words("") == []
 
@@ -278,6 +278,7 @@ def test_scene_candidates_falls_back_to_the_topic_pool_never_to_a_bare_query(mon
             return [{"url": f"https://upload.wikimedia.org/p{i}.jpg", "score": 2} for i in range(4)]
         return []                                      # the scene's searches find nothing
     monkeypatch.setattr(sources, "commons_images", finder)
+    monkeypatch.setattr(sources, "article_images", lambda t, n=40: [])   # no network in tests
     got = sources.scene_candidates("volcanic rock", "Roman concrete", "commons", want=3)
     assert [q for q, _ in calls] == ["Roman concrete volcanic rock", "volcanic rock", "Roman concrete"]
     assert all(t == ("roman", "concrete") for _, t in calls)      # every search is filtered
@@ -364,7 +365,60 @@ def test_engine_passes_the_subject_to_every_clone_image_search():
     src = (ROOT / "scripts" / "factverse_engine.py").read_text(encoding="utf-8")
     body = src[src.index("def _channel_clips"):src.index("def step3_download")]
     assert body.count("anchor=anchor") == 2 and 'q.split()[-2:]' not in body
-    assert "sources.topic_anchor(script)" in src
+    assert body.count("entities=entities") == 2
+    assert "sources.topic_anchor(script)" in src and "sources.script_entities(" in src
+
+
+def test_topic_words_keep_only_the_name_in_a_class_of_name_title():
+    """'battle' alone admitted three unrelated battles into the Ain Jalut dry run."""
+    from factverse import sources
+    assert sources.topic_words("Battle of Ain Jalut") == ["ain", "jalut"]
+    assert sources.topic_words("First Battle of Bull Run") == ["bull", "run"]
+    assert sources.topic_words("Suez Canal") == ["suez", "canal"]
+    w = sources.topic_words("Battle of Ain Jalut")
+    assert sources.relevance("File:Battle of Mactan painting.jpg; Category:Battles", w) == 0
+    assert sources.relevance("File:Ain Jalud in the PEF Survey of Palestine.jpg", w) == 1
+
+
+def test_script_entities_are_repeated_proper_nouns_not_sentence_starts():
+    from factverse import sources
+    narr = ["Hulagu sacked Baghdad. Then the army of Hulagu turned west.",
+            "The Mamluks waited. Their leader Qutuz led the Mamluks, and Qutuz chose the valley.",
+            "Every soldier knew it. Baghdad had fallen; Battle lines formed near Ain Jalut."]
+    got = sources.script_entities(narr, "Battle of Ain Jalut")
+    # Hulagu: once at a sentence start, once mid-sentence -> 1, so dropped
+    assert got == ["Mamluks", "Qutuz"]
+    assert sources.script_entities([], "x") == []
+
+
+def _ent_page(i, title, lic="CC BY-SA 4.0", width=3000):
+    return {"title": f"File:{title}",
+            "imageinfo": [{"width": width, "thumburl": f"https://upload.wikimedia.org/e{i}.jpg",
+                           "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{title}",
+                           "extmetadata": {"LicenseShortName": {"value": lic},
+                                           "Artist": {"value": "A"}}}]}
+
+
+def test_article_images_apply_the_licence_size_and_bitmap_rules(monkeypatch):
+    from factverse import sources
+    pages = {"1": _ent_page(1, "HulaguInBagdad.jpg"), "2": _ent_page(2, "Flag.svg"),
+             "3": _ent_page(3, "Poster.jpg", lic="Fair use"), "4": _ent_page(4, "Tiny.jpg", width=400)}
+    monkeypatch.setattr(sources, "_json", lambda url, params: {"query": {"pages": pages}})
+    got = sources.article_images("Hulagu Khan")
+    assert [g["url"] for g in got] == ["https://upload.wikimedia.org/e1.jpg"]
+    assert sources.article_images("") == []
+
+
+def test_a_scene_gets_the_images_of_the_entity_it_names_first(monkeypatch):
+    from factverse import sources
+    monkeypatch.setattr(sources, "_SEEN_URLS", set())
+    monkeypatch.setattr(sources, "_POOLS", {})
+    monkeypatch.setattr(sources, "commons_images", lambda q, n=3, topic=None: [])
+    monkeypatch.setattr(sources, "article_images",
+                        lambda t, n=40: [{"url": f"https://upload.wikimedia.org/{t}.jpg", "score": 99}])
+    got = sources.scene_candidates("army", "Battle of Ain Jalut", "commons", want=3,
+                                   entities=["Mamluks", "Hulagu"], narration="Hulagu sacked Baghdad.")
+    assert [g["url"].rsplit("/", 1)[-1] for g in got] ==         ["Hulagu.jpg", "Battle of Ain Jalut.jpg", "Mamluks.jpg"]
 
 
 # ------------------------------------------------------------------ explainer lane

@@ -214,7 +214,7 @@ def dl_clips(query, out_dir, count=2):
 IMAGE_CREDITS: list = []   # v3-CL: author/licence lines for the stills used this run
 
 
-def _channel_clips(q, sd, anchor=""):
+def _channel_clips(q, sd, anchor="", entities=None, narration=""):
     """v3-CL: a clone's own visual source. Returns None when the channel uses Pexels
     (ToolDojo, unchanged), else a list of Ken Burns clips made from licence-clean
     stills: NASA first for `nasa`, Wikimedia Commons for both. Without a Pexels key a
@@ -228,10 +228,11 @@ def _channel_clips(q, sd, anchor=""):
     clips = []
     if prov == "nasa":
         clips = sources.image_clips(q, sd, 2, provider="nasa", credits=IMAGE_CREDITS,
-                                    anchor=anchor)
+                                    anchor=anchor, entities=entities, narration=narration)
     if len(clips) < 2:
         clips += sources.image_clips(q, sd, 2 - len(clips), provider="commons",
-                                     credits=IMAGE_CREDITS, anchor=anchor)
+                                     credits=IMAGE_CREDITS, anchor=anchor,
+                                     entities=entities, narration=narration)
     return clips
 
 
@@ -239,11 +240,13 @@ def step3_download(script):
     # 3 clips/scene ≈ a visual cut every 5-7s — modern retention pacing
     print("\n[3/10] 📥 Downloading stock videos (3 clips per scene)...")
     scene_clips = []
-    anchor = ""
+    anchor, entities = "", []
     if fv.CHANNEL_ID:                # v3-CL.2: the clone video's subject (ToolDojo: none)
         from factverse import sources
         anchor = sources.topic_anchor(script)
-        print(f"  🎯 image subject: {anchor!r}")
+        entities = sources.script_entities([sc.get("narration", "") for sc in script["scenes"]],
+                                           anchor)
+        print(f"  🎯 image subject: {anchor!r} | entities: {entities}")
 
     for i, sc in enumerate(script["scenes"]):
         q = sc.get("visual_query","nature")
@@ -251,7 +254,7 @@ def step3_download(script):
         sd.mkdir(exist_ok=True)
         print(f"  📥 {i+1}/{len(script['scenes'])}: '{q}'", end=" ")
 
-        clips = _channel_clips(q, sd, anchor)
+        clips = _channel_clips(q, sd, anchor, entities, sc.get("narration", ""))
         if clips is None:            # the channel uses Pexels (ToolDojo)
             clips = dl_clips(q, sd, count=3)
         if not clips and PEXELS_KEY:
