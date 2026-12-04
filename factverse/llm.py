@@ -199,6 +199,8 @@ def _models_for(prov: str, model: str | None) -> list[str]:
         ms = [model] if model else []
         return ms + [m for m in _FALLBACK_MODELS if m not in ms]
     cfg = fv.setting("llm_models", None) if prov == provider() else None
+    if isinstance(cfg, str):
+        cfg = [m.strip() for m in cfg.split(",") if m.strip()]
     own = list(cfg) if isinstance(cfg, list) and cfg else list(
         OLLAMA_MODELS if prov == "ollama" else OPENAI_COMPAT.get(prov, ("", "", ()))[2])
     if model and not model.startswith("gemini") and model not in own:

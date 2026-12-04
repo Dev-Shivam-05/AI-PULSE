@@ -1221,7 +1221,7 @@ TIMELESSNESS RULES:
 {source_block}{_RETENTION_RULES}
 {_VISUAL_RULES}
 
-{_output_contract("16-20", "60-85")}"""
+{_output_contract(str(fv.setting("scene_range", "16-20")), str(fv.setting("words_per_scene", "60-85")))}"""
     s = llm.generate_json(prompt, max_tokens=8192)
     s = _validate_script(s, topic.get("title_idea", ""), source_url)
     if s:
@@ -2202,6 +2202,11 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
 # catches truly thin scripts; the CAP is what fights padding.
 MIN_WORDS = {"news": 620, "evergreen": 620, "roundup": 620, "tool": 600, "debate": 620}
 MAX_WORDS = 900
+# v3-CL (debate 2026-12-04 row 10): documentary clones run 8-12 min, past YouTube's
+# 8-minute mid-roll line. A channel file sets both; ToolDojo keeps the numbers above.
+if fv.setting("min_words"):
+    MIN_WORDS = {k: int(fv.setting("min_words")) for k in MIN_WORDS}
+MAX_WORDS = int(fv.setting("max_words", MAX_WORDS))
 MAX_OVERLAP = 0.08
 
 # binge sequencing: every long-form belongs to exactly one topic playlist

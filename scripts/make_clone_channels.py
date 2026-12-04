@@ -30,6 +30,11 @@ COMMON = {
     "thumb_rule": ("It MUST contain one concrete number, date or name taken from the SOURCE EXCERPT\n"
                    "  (e.g. \"4.6 BILLION YEARS\", \"ROME, 476 AD\", \"72-YEAR RULE\")."),
     "critique_thumb_rule": "does it contain one concrete number, date or name from the script?",
+    # debate 2026-12-04 row 10: 8-12 min documentaries (150 wpm), past the 8-min mid-roll line
+    "min_words": 1250,
+    "max_words": 1800,
+    "scene_range": "20-24",
+    "words_per_scene": "60-80",
 }
 
 CHANNELS = {
@@ -101,9 +106,9 @@ CHANNELS = {
         "_about": ("Clone 3: how-the-world-works explainers (geography, trade, infrastructure, energy). "
                    "AI = the self-hosted Qwen on Ollama (AAZIKO_OLLAMA_URL); OpenRouter free as fallback "
                    "because that server may go offline."),
-        "channel_name": "Atlas Mechanics",
-        "youtube_channel_name": "Atlas Mechanics",
-        "channel_handle": "atlasmechanics",
+        "channel_name": "World Mechanisms",
+        "youtube_channel_name": "World Mechanisms",
+        "channel_handle": "worldmechanisms",
         "channel_tagline": "How the world actually works",
         "tagline": "HOW THE WORLD WORKS",
         "outro_line": "for how the world works",
