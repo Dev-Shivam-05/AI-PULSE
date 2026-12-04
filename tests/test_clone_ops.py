@@ -174,3 +174,12 @@ def test_cl_run_waits_then_gives_up():
     assert (ok, why) == (False, "busy") and slept == [300, 300]
     ok, _ = clone_run.wait_until(lambda: (True, ""), 10, 300, _sleep, lambda: t["now"])
     assert ok and len(slept) == 2
+
+
+def test_cl_gemini_answer_split_over_parts_is_read_whole():
+    from factverse import llm
+    parts = [{"text": '{"title": "A', "x": 1}, {"text": 'B"}', "thoughtSignature": "s"},
+             {"text": "private reasoning", "thought": True}]
+    assert llm._strip_json(llm._gemini_text(parts)) == {"title": "AB"}
+    assert llm._gemini_text([]) is None
+    assert llm._gemini_text(None) is None

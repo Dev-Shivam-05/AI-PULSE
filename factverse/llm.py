@@ -44,6 +44,17 @@ def _strip_json(text: str | None):
     return None
 
 
+def _gemini_text(parts) -> str | None:
+    """The whole answer. Gemini 3.x splits one answer over several parts: reading only the
+    first cut a script's JSON after 242 characters (cl-space, 2026-12-04). Thought parts are
+    not the answer."""
+    if not isinstance(parts, list):
+        return None
+    text = "".join(str(p.get("text") or "") for p in parts
+                   if isinstance(p, dict) and not p.get("thought"))
+    return text or None
+
+
 def _gemini_once(prompt: str, model: str, temperature: float, max_tokens: int, retries: int) -> str | None:
     """Call a single Gemini model with backoff on 429/5xx. None on give-up."""
     key = fv.GEMINI_KEY
@@ -72,8 +83,7 @@ def _gemini_once(prompt: str, model: str, temperature: float, max_tokens: int, r
             cands = r.json().get("candidates", [])
             if not cands:
                 return None
-            parts = cands[0].get("content", {}).get("parts", [])
-            return parts[0].get("text") if parts else None
+            return _gemini_text(cands[0].get("content", {}).get("parts", []))
         except requests.RequestException:
             time.sleep(min(30, (2 ** attempt) * 3))
         except Exception:
