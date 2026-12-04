@@ -27,11 +27,14 @@ big-audience niches, each on a different free AI API. ToolDojo's own run is unch
 - **Dry runs on this desktop** (render only, no upload; QA sheets read frame by frame):
   | Clone | LLM actually used | Title | Long | Short | Confidence |
   |---|---|---|---|---|---|
-  | cl-space | Ollama (Gemini key at its daily cap) | Sun-Mass Black Hole: 10^67 Years to Vanish | 9.1 min, -20.2 LUFS | 35 s x2, -20.3 | 0.79 NOTIFY |
+  | cl-space run 1 | Ollama (Gemini key at its daily cap) | Sun-Mass Black Hole: 10^67 Years to Vanish | 9.1 min, -20.2 LUFS | 35 s x2, -20.3 | 0.79 NOTIFY |
+  | cl-space run 2 (after the fix) | Ollama | Moon Retreating: 3.8cm/Year | 6.8 min, -20.0, **21 dissolves applied** | 35 s x2, -20.0 | 0.69 NOTIFY |
   | cl-history | Groq code path against Ollama /v1 (no Groq key here) | Why Roman Concrete Beats Modern Cement | 9.3 min, -21.3 | 35 s x2, -21.2 | 0.82 AUTO |
   | cl-world | Ollama | Suez Canal: 193km Trade Shortcut | 7.4 min, -20.5 | 35 s x2, -20.4 | 0.94 AUTO |
   Sample renders: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\<id>\` (long.mp4, short.mp4,
-  thumb.jpg, qa_long.jpg, qa_short.jpg, description.txt, report.json).
+  thumb.jpg, qa_long.jpg, qa_short.jpg, description.txt, report.json); `cl-space-run1\`,
+  `cl-space-live\` (board + preflight frames). Run 2's packaging gate caught a title number the
+  script never says and swapped in the alternate: the existing gates do run on clone scripts.
 - **Live preflight (cl-space), 60 s local encode, no YouTube:** 10/10 checks pass (1080p30, h264,
   2 s GOP, AAC 44.1k stereo, 0 dropped, real time 60.2 s for 60 s, board changes while
   streaming). 6/7 feeds on the first fetch; the ISS panel filled in later (see Known broken).
@@ -39,7 +42,10 @@ big-audience niches, each on a different free AI API. ToolDojo's own run is unch
   card is untagged; one scene holding both changed colour tags mid-segment, ffmpeg reconfigured
   the dissolve graph and the join stopped at 247 of 540 s, so all 3 dry runs fell back to hard
   cuts. Stills are now limited-range and untagged (reproduced and fixed on the saved segments:
-  14.5 -> 26.5 of 26.5 s). CLAUDE.md trap updated.
+  14.5 -> 26.5 of 26.5 s), and a fresh cl-space render with a stat-card scene then logged
+  "transitions: 21 applied". CLAUDE.md trap updated.
+- **Verification:** full suite 968 passed in 181 s (Python312 on this desktop), merge-tree
+  with origin/main clean, no Ollama host/key or API-key pattern in the branch diff.
 
 ## Files changed
 - `factverse/`: config.py, llm.py, ai_pipeline.py, sources.py (new), live_board.py (new),
@@ -61,11 +67,11 @@ big-audience niches, each on a different free AI API. ToolDojo's own run is unch
 
 ## Known broken / deliberately skipped
 - **Visual relevance is the biggest quality gap.** About half of each long-form's QA frames are
-  off-topic (cl-world 6/12 relevant, cl-history 5/12, cl-space 6/12; the cl-space Short and
-  thumbnail backgrounds are weak). Commons/NASA keyword search returns loosely related photos.
-  This is v3-CL.2 (signature visuals + a measured relevance check), not built.
-- **cl-world came out at 7.4 min**, under the 8-min target: the expand pass (qwen) returned
-  nothing usable and the floor is soft by design.
+  off-topic (relevant: cl-world 6/12, cl-history 5/12, cl-space 6/12 and 7/12; both cl-space
+  Shorts and its first thumbnail background are weak). Commons/NASA keyword search returns
+  loosely related photos. This is v3-CL.2 (signature visuals + a measured relevance check).
+- **2 of 4 Ollama scripts came out under 8 min** (cl-world 7.4, cl-space run 2 6.8): the
+  expand pass (qwen) returned nothing usable and the floor is soft by design. Not investigated.
 - **Whisper alignment is off locally** (`open() got an unexpected keyword argument
   'metadata_errors'`: faster-whisper 1.2.1 + PyAV 19). CI installs both unpinned, so ToolDojo's
   CI runs may have the same fallback. Existing code, not changed here. Check a CI log.
@@ -75,8 +81,8 @@ big-audience niches, each on a different free AI API. ToolDojo's own run is unch
   the cl-space dry run used Ollama; Gemini itself was not exercised for clones today.
 - **No real Groq or OpenRouter call was made** (no keys here); the OpenAI-compatible code path
   was exercised against Ollama's /v1 endpoint.
-- **The dissolve fix is verified on saved segments, not yet on a full fresh render**
-  (see Verification below for the result of the re-run, if it finished).
+- `origin/v3-fix-publish-day-guard` conflicts with this branch on CLAUDE.md and PHASES.md, but it
+  already conflicts with origin/main on its own (stale since 11-12). Not caused here.
 - Owner steps (channels, Cloud projects, tokens, keys, secrets, stream key) are not done:
   `docs/CLONES-OWNER-TODO.md`. Handle availability is unchecked.
 
