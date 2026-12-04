@@ -23,7 +23,7 @@ import numpy as np
 
 SR = 44100
 BPM = 84
-BED_GAIN = 0.16            # bed gain before ducking (was a flat 0.07 under the voice)
+BED_GAIN = 0.25            # bed gain before ducking (was a flat 0.07 under the voice)
 DUCK = {"threshold": 0.03, "ratio": 6, "attack": 15, "release": 380}
 WHOOSH_S = 0.55            # length of one whoosh
 WHOOSH_PEAK = 0.7          # share of WHOOSH_S where it is loudest
