@@ -27,6 +27,7 @@ private and the run logs why. This replaces v3-CL.5 rows 2 and 3 (private vs sch
 | 16 | Never | `R_t92-TSs-g` and `s5QwjbATUKY` are never published. |
 | 17 | Proof | After `videos.update` the video is read back; a publish time that was not kept is recorded as `kept_private`. |
 | 18 | By hand | `clone_release.py <id> --approve long:ID --approved-by "..."` for a video a person has checked; `--cancel ID` takes a schedule back. Both are logged. |
+| 18a | Dated claims | A sentence that states a plan ("scheduled", "upcoming", "on its way", "as of 20xx") or names a year from this one onward counts as `dated` and is removed, even when the source article says it. |
 
 ## What is logged
 
@@ -40,6 +41,6 @@ frames are in `output/<id>/gate/frames/<video id>/`.
 | # | Rule | Value |
 |---|---|---|
 | 19 | Which | The second of the two Shorts is a board explainer; the first stays a cut of the long video. |
-| 20 | Content | One question, 3-6 steps on a drawn board, 70-120 spoken words, ending in a check question. |
+| 20 | Content | One question, 3-6 steps on a drawn board, ending in a check question. The writer is asked for 100-120 words; 55-140 words must survive the check. Three tries. |
 | 21 | Facts | Rule 4 applies to its narration and every board label; a number on the board must be spoken (`explainer.numbers_ok`). Anything unsupported drops the board Short and keeps the second cut. |
 | 22 | Frame | 1080x1920, captions below the board, channel name on top. |

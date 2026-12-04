@@ -1,3 +1,30 @@
+# HANDOFF — Clone channels v3-CL.6 release gate and public posting (branch `v3-clones-clean`) — 2026-12-05
+
+Owner order (through the Director): from 5 Dec every channel posts; a video goes public only if it
+passes the fact and frame checks. Spec `docs/spec/v3-CL.6-release-gate.md`.
+
+## Done
+- Sentence check before the render, still screen, frame check after it
+  (`factverse/vision.py`, `clone_gate.py`); private upload, then `clone_release.py` schedules a pass.
+- All three channel files say `upload_privacy: schedule`. Board explainer is the second Short.
+- Live slots registered (`AI-PULSE Clone live <id>`); live is not enabled on any channel yet.
+- Dated plans are cut even when the source states them (rule 18a).
+
+## What is public
+Read `state/<id>/release.jsonl`; it is the record. 5 Dec long videos that stay private:
+history `8PHSUXiSEnI` (6 unconfirmed claims), world `057emorCoqE` (6 of 24 frames off topic).
+
+## Known broken / skipped
+- Board Short can be refused by its own check; the second cut Short is used then.
+- Live waits for the owner's phone verification at youtube.com/verify.
+
+## Next session starts here
+- `Get-ScheduledTask -TaskName "AI-PULSE*" | Get-ScheduledTaskInfo`, then the newest
+  `state/<id>/release.jsonl` lines.
+- Keep this worktree: tokens, ledgers and the scheduled tasks live here.
+
+---
+
 # HANDOFF — Clone channels v3-CL.5 schedule, private uploads, live, plan (branch `v3-clones-clean`) — 2026-12-04
 
 Director order: automate the clone channels like AI Pulse, plan live and the fastest honest path to
