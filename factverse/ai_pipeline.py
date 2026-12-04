@@ -44,6 +44,7 @@ import requests
 from factverse import config as fv
 from factverse import llm
 from factverse import sources
+from factverse import clone_ops
 from factverse import captions
 from factverse import branding
 from factverse import voice
@@ -2471,7 +2472,10 @@ def already_published_today() -> bool:
     try:
         _sp.run(["git", "fetch", "origin", "main", "--quiet"], cwd=str(fv.BASE),
                 capture_output=True, timeout=60)
-        r = _sp.run(["git", "show", "origin/main:state/runs.jsonl"], cwd=str(fv.BASE),
+        # v3-CL.5: THIS channel's ledger. The fixed path made a clone skip its day whenever
+        # ToolDojo had published.
+        rel = f"state/{fv.CHANNEL_ID}/runs.jsonl" if fv.CHANNEL_ID else "state/runs.jsonl"
+        r = _sp.run(["git", "show", f"origin/main:{rel}"], cwd=str(fv.BASE),
                     capture_output=True, text=True, timeout=30)
         if r.returncode == 0:
             texts.append(r.stdout)
@@ -3150,8 +3154,13 @@ def run(publish: bool = False, force_format: str | None = None,
     # v3-CL: every Commons / NASA still used on screen is credited (CC BY needs it)
     if getattr(eng, "IMAGE_CREDITS", None):
         script["description"] = image_credit_block(script["description"], eng.IMAGE_CREDITS)
-    meta = normalize_shorts_meta(eng.step8_meta(script, len(shorts)), len(shorts), script,
-                                 hooks=short_hooks)
+    raw_meta = (clone_ops.shorts_meta(script, short_hooks, len(shorts), CORE_TAGS)
+                if CLONE_LANE else eng.step8_meta(script, len(shorts)))
+    meta = normalize_shorts_meta(raw_meta, len(shorts), script, hooks=short_hooks)
+    if CLONE_LANE and getattr(eng, "IMAGE_CREDITS", None):
+        # a crop Short shows the same licensed stills, so it carries the same credits
+        for m in meta:
+            m["description"] = image_credit_block(m["description"], eng.IMAGE_CREDITS)
     _s1_native_title(s1_plan, shorts, meta)
     # Trip the re-hook tripwire HERE, while nothing is uploaded and aborting is
     # still free. It used to run after the long-form was already on YouTube.
@@ -3189,12 +3198,14 @@ def run(publish: bool = False, force_format: str | None = None,
 
         print("\n  📤 Publishing...")
         # decouple render from publish: upload private, publish at the fixed slot
-        long_publish_at = scheduling.long_slot()
+        # v3-CL.5: a private clone upload has no publish slot at all
+        long_publish_at = None if clone_ops.private_only() else scheduling.long_slot()
         if _ledger_ts:
             _p2_ledger["t_publication"] = str(long_publish_at or "")
         # chain design: the description carries a watch-next link to the previous
         # episode; comments stitch the chain in both directions after upload
-        prev_url = _last_published_url()
+        # a clone's previous upload may still be private: no link to it
+        prev_url = "" if CLONE_LANE else _last_published_url()
         if prev_url:
             script["description"] = (script["description"].rstrip()
                                      + f"\n\n▶ Watch next: {prev_url}")
@@ -3211,9 +3222,11 @@ def run(publish: bool = False, force_format: str | None = None,
             _notify_review(script, thumb, yt_url, long_publish_at, conf)
 
         # binge architecture: every long-form lands in exactly one topic playlist
-        eng.yt_playlist_add(yt_url, PLAYLIST_BY_FORMAT.get(script.get("format", fmt),
-                                                           "AI News, Decoded"))
-        eng.yt_comment(yt_url, pinned_comment(script, prev_url))
+        if not clone_ops.private_only():          # a public playlist is publishing too
+            eng.yt_playlist_add(yt_url, clone_ops.playlist_title(
+                PLAYLIST_BY_FORMAT.get(script.get("format", fmt), "AI News, Decoded")))
+        if not CLONE_LANE:
+            eng.yt_comment(yt_url, pinned_comment(script, prev_url))
         if prev_url:
             eng.yt_comment(prev_url, f"📢 The next episode is live: {yt_url}")
 
@@ -3222,7 +3235,8 @@ def run(publish: bool = False, force_format: str | None = None,
         # this point the long-form is live and raising would hide it from the
         # ledger, so nothing here may throw.
         try:
-            slots = scheduling.shorts_slots_after_long(len(shorts), long_publish_at) if shorts else []
+            slots = (scheduling.shorts_slots_after_long(len(shorts), long_publish_at)
+                     if shorts and long_publish_at else [])
         except Exception as e:
             print(f"  ⚠️ Shorts scheduling failed ({e}) — publishing them unscheduled.")
             slots = []
@@ -3258,7 +3272,8 @@ def run(publish: bool = False, force_format: str | None = None,
                                    "slot": scheduling.slot_label(slots[i] if i < len(slots) else None)})
                 # visible path from the Short to the full video (description links
                 # are hidden on the Shorts player; a channel comment is tappable)
-                eng.yt_comment(u, f"▶️ Full breakdown: {yt_url}")
+                if not CLONE_LANE:
+                    eng.yt_comment(u, f"▶️ Full breakdown: {yt_url}")
         status = "PUBLISHED"
         # v3-S.1: every assigned pair is recorded, a skipped native included. Never raises.
         pilot_b.record(s1_plan, short_rows, yt_url, s1_slots_ok)

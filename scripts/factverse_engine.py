@@ -30,6 +30,7 @@ from pathlib import Path
 # See factverse/config.py. No more hard-coded C:/FactVerse.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from factverse import config as fv
+from factverse import clone_ops
 
 CONFIG     = fv.CONFIG
 GEMINI_KEY = fv.GEMINI_KEY
@@ -1052,7 +1053,7 @@ def yt_upload(path, title, desc, tags, thumb=None, is_short=False, retries=3, pu
         desc = desc_b.decode("utf-8", errors="ignore")
 
         body = {"snippet":{"title":title[:100],"description":desc,
-                           "tags":clean_tags,"categoryId":"28",
+                           "tags":clean_tags,"categoryId":clone_ops.category_id(),
                            "defaultLanguage":"en","defaultAudioLanguage":"en"},
                 "status":{"privacyStatus":"public","selfDeclaredMadeForKids":False}}
         # HARD RULE: containsSyntheticMedia stays OFF. YouTube requires that
@@ -1060,7 +1061,10 @@ def yt_upload(path, title, desc, tags, thumb=None, is_short=False, retries=3, pu
         # events); narrated explainers over licensed stock footage do not meet
         # that bar, and the "AI" badge suppresses click-through. If the channel
         # ever ships realistic synthetic VISUALS, revisit this line.
-        if publish_at:
+        if clone_ops.private_only():
+            # v3-CL.5: the one choke point. Private means private, whatever slot was passed.
+            body["status"]["privacyStatus"] = "private"
+        elif publish_at:
             body["status"]["privacyStatus"] = "private"
             body["status"]["publishAt"] = str(publish_at)
 

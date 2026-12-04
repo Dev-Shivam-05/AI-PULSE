@@ -19,6 +19,8 @@ COMMON = {
     "voice_rate": "+0%",
     "shorts_per_day": 2,
     "videos_per_run": 1,
+    # v3-CL.5: "private" until the owner says go public, then "schedule"
+    "upload_privacy": "private",
     "transitions": True,
     "music_bed": True,
     "honest_titles": True,
@@ -69,6 +71,7 @@ CHANNELS = {
         "brand_colors": {"bg": [6, 10, 28], "accent": [255, 196, 77], "accent2": [94, 140, 255],
                          "accent3": [170, 120, 255]},
         "longform_slot_utc": "14:00",
+        "youtube_category": "28",
         "live_board": "space",
     },
     "cl-history": {
@@ -102,6 +105,7 @@ CHANNELS = {
         "brand_colors": {"bg": [24, 18, 12], "accent": [212, 166, 82], "accent2": [176, 74, 46],
                          "accent3": [230, 214, 180]},
         "longform_slot_utc": "15:00",
+        "youtube_category": "27",
         "live_board": "",
     },
     "cl-world": {
@@ -138,6 +142,7 @@ CHANNELS = {
         "brand_colors": {"bg": [8, 20, 26], "accent": [45, 212, 191], "accent2": [56, 189, 248],
                          "accent3": [250, 204, 21]},
         "longform_slot_utc": "16:00",
+        "youtube_category": "27",
         "live_board": "",
     },
 }

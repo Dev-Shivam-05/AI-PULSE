@@ -1,0 +1,176 @@
+"""v3-CL.5: private-first clone uploads, honest Shorts metadata and the local render runner."""
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from factverse import clone_ops  # noqa: E402
+from factverse import config as fv  # noqa: E402
+
+import clone_run  # noqa: E402
+
+
+def _cl_channel(monkeypatch, cid="cl-space", **settings):
+    monkeypatch.delenv("UPLOAD_PRIVACY", raising=False)
+    monkeypatch.delenv("YOUTUBE_CATEGORY", raising=False)
+    monkeypatch.setattr(fv, "CHANNEL_ID", cid)
+    for k, v in settings.items():
+        monkeypatch.setitem(fv.CONFIG, k, v)
+
+
+def test_cl_tooldojo_is_never_forced_private(monkeypatch):
+    _cl_channel(monkeypatch, cid="", upload_privacy="private", youtube_category="27")
+    assert clone_ops.private_only() is False
+    assert clone_ops.category_id() == "28"
+    assert clone_ops.playlist_title("Free AI Tools, Tested") == "Free AI Tools, Tested"
+
+
+@pytest.mark.parametrize("value,private", [("private", True), ("", True), ("public", True),
+                                           ("schedul", True), ("schedule", False),
+                                           (" Schedule ", False)])
+def test_cl_upload_privacy_fails_closed(monkeypatch, value, private):
+    _cl_channel(monkeypatch, upload_privacy=value)
+    assert clone_ops.private_only() is private
+
+
+def test_cl_every_generated_channel_file_starts_private():
+    import json
+    for cid in clone_run.CLONES:
+        cfg = json.loads((ROOT / "channels" / f"{cid}.json").read_text(encoding="utf-8"))
+        assert cfg["upload_privacy"] == "private", cid
+        assert cfg["youtube_category"].isdigit(), cid
+
+
+def _cl_fake_youtube(monkeypatch, sent):
+    """Stub the Google client the way the engine imports it (inside the function)."""
+    import types
+
+    class _Req:
+        def next_chunk(self):
+            return None, {"id": "abcdefghijk"}
+
+    class _Videos:
+        def insert(self, part, body, media_body):
+            sent.append(body)
+            return _Req()
+
+    discovery = types.ModuleType("googleapiclient.discovery")
+    discovery.build = lambda *a, **k: types.SimpleNamespace(videos=lambda: _Videos())
+    http = types.ModuleType("googleapiclient.http")
+    http.MediaFileUpload = lambda *a, **k: object()
+    pkg = types.ModuleType("googleapiclient")
+    monkeypatch.setitem(sys.modules, "googleapiclient", pkg)
+    monkeypatch.setitem(sys.modules, "googleapiclient.discovery", discovery)
+    monkeypatch.setitem(sys.modules, "googleapiclient.http", http)
+
+
+@pytest.mark.parametrize("mode,want_publish_at", [("private", False), ("schedule", True)])
+def test_cl_engine_upload_body(monkeypatch, mode, want_publish_at):
+    from factverse import ai_pipeline as ap
+    _cl_channel(monkeypatch, upload_privacy=mode, youtube_category="27")
+    sent = []
+    _cl_fake_youtube(monkeypatch, sent)
+    monkeypatch.setattr(ap.eng, "yt_auth", lambda: object())
+    url = ap.eng.yt_upload("v.mp4", "T", "D", ["a b"], publish_at="2026-12-06T14:00:00Z")
+    assert url.endswith("abcdefghijk")
+    status = sent[0]["status"]
+    assert status["privacyStatus"] == "private"
+    assert ("publishAt" in status) is want_publish_at
+    assert sent[0]["snippet"]["categoryId"] == "27"
+
+
+def test_cl_engine_private_even_without_a_slot(monkeypatch):
+    from factverse import ai_pipeline as ap
+    _cl_channel(monkeypatch, upload_privacy="private")
+    sent = []
+    _cl_fake_youtube(monkeypatch, sent)
+    monkeypatch.setattr(ap.eng, "yt_auth", lambda: object())
+    ap.eng.yt_upload("v.mp4", "T", "D", [], is_short=True)
+    assert sent[0]["status"]["privacyStatus"] == "private"     # the engine's default is public
+
+
+def test_cl_shorts_meta_says_only_what_the_video_checked():
+    script = {"title": "Actium: How Land Power Won", "source_url": "https://en.wikipedia.org/wiki/Battle_of_Actium"}
+    meta = clone_ops.shorts_meta(script, ["400 ships at Actium"], 2, "#History")
+    assert meta[0]["title"] == "400 ships at Actium #Shorts"
+    assert meta[1]["title"] == "Actium: How Land Power Won Part 2 #Shorts"
+    for m in meta:
+        assert script["source_url"] in m["description"]
+        assert "#History #Shorts" in m["description"]
+        assert len(m["title"]) <= 100
+    assert clone_ops.shorts_meta(script, [], 1, "")[0]["title"] == "Actium: How Land Power Won #Shorts"
+    assert clone_ops.shorts_meta(script, None, 0, "") == []
+
+
+def test_cl_duplicate_guard_reads_this_channels_ledger(monkeypatch, tmp_path):
+    """ToolDojo publishing today must not make a clone skip its own day."""
+    from factverse import ai_pipeline as ap
+    asked = []
+
+    class _R:
+        returncode = 1
+        stdout = ""
+
+    def _run(cmd, **k):
+        asked.append(cmd)
+        return _R()
+
+    import subprocess
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    monkeypatch.setattr(subprocess, "run", _run)
+    monkeypatch.setattr(ap, "RUNS_LOG", tmp_path / "none.jsonl")
+    for cid, rel in (("", "state/runs.jsonl"), ("cl-space", "state/cl-space/runs.jsonl")):
+        asked.clear()
+        monkeypatch.setattr(ap.fv, "CHANNEL_ID", cid)
+        assert ap.already_published_today() is False
+        assert ["git", "show", f"origin/main:{rel}"] in asked
+
+
+# ------------------------------------------------------------------ the local runner
+
+def test_cl_run_env_keeps_tooldojo_secrets_out():
+    base = {"PATH": "x", "GEMINI_API_KEY": "tooldojo", "YT_STREAM_KEY": "tooldojo-key"}
+    env = clone_run.channel_env("cl-history", base, {"GROQ_API_KEY": "g"})
+    assert env["GEMINI_API_KEY"] == "" and env["YT_STREAM_KEY"] == ""
+    assert env["GROQ_API_KEY"] == "g" and env["FV_CHANNEL"] == "cl-history" and env["PATH"] == "x"
+    env = clone_run.channel_env("cl-space", base, {"GEMINI_API_KEY": "own"})
+    assert env["GEMINI_API_KEY"] == "own"
+
+
+def test_cl_run_env_file(tmp_path):
+    f = tmp_path / ".env"
+    f.write_bytes('﻿# c\nGROQ_API_KEY="abc"\nEMPTY=\n'.encode("utf-8"))
+    assert clone_run.read_env_file(f) == {"GROQ_API_KEY": "abc", "EMPTY": ""}
+    assert clone_run.read_env_file(tmp_path / "nope") == {}
+
+
+def test_cl_run_names_the_missing_owner_steps(tmp_path):
+    (tmp_path / "channels" / "cl-world").mkdir(parents=True)
+    assert len(clone_run.missing_steps("cl-world", tmp_path)) == 2
+    for n in ("client_secret.json", "youtube_token.pickle"):
+        (tmp_path / "channels" / "cl-world" / n).write_text("x")
+    assert clone_run.missing_steps("cl-world", tmp_path) == []
+
+
+def test_cl_run_lock_is_exclusive_and_survives_a_dead_owner(tmp_path):
+    lock = tmp_path / "render.lock"
+    assert clone_run.take_lock(lock, alive=lambda pid: True)
+    assert not clone_run.take_lock(lock, alive=lambda pid: True)
+    assert clone_run.take_lock(lock, alive=lambda pid: False)      # power cut: taken over
+
+
+def test_cl_run_waits_then_gives_up():
+    t = {"now": 0.0}
+    slept = []
+
+    def _sleep(s):
+        slept.append(s)
+        t["now"] += s
+
+    ok, why = clone_run.wait_until(lambda: (False, "busy"), 10, 300, _sleep, lambda: t["now"])
+    assert (ok, why) == (False, "busy") and slept == [300, 300]
+    ok, _ = clone_run.wait_until(lambda: (True, ""), 10, 300, _sleep, lambda: t["now"])
+    assert ok and len(slept) == 2

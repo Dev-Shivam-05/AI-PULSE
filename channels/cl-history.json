@@ -5,6 +5,7 @@
   "voice_rate": "+0%",
   "shorts_per_day": 2,
   "videos_per_run": 1,
+  "upload_privacy": "private",
   "transitions": true,
   "music_bed": true,
   "honest_titles": true,
@@ -125,5 +126,6 @@
     ]
   },
   "longform_slot_utc": "15:00",
+  "youtube_category": "27",
   "live_board": ""
 }
