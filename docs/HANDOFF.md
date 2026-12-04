@@ -10,12 +10,29 @@ passes the fact and frame checks. Spec `docs/spec/v3-CL.6-release-gate.md`.
 - Live slots registered (`AI-PULSE Clone live <id>`); live is not enabled on any channel yet.
 - Dated plans are cut even when the source states them (rule 18a).
 
-## What is public
-Read `state/<id>/release.jsonl`; it is the record. 5 Dec long videos that stay private:
-history `8PHSUXiSEnI` (6 unconfirmed claims), world `057emorCoqE` (6 of 24 frames off topic).
+## Scheduled for 5 Dec (IST), read back from YouTube at 05:10
+| Channel | Long | Shorts |
+|---|---|---|
+| cl-space | `-X_LM1gFEm4` 19:30 (approved by the Director) | `GKMCTXsoEtE` 21:30 |
+| cl-history | `plg60HrLYdE` 20:30 | `HjE5NKIfx4I` 22:30, board `v0jgfR_oPik` 6 Dec 07:00 |
+| cl-world | `d9zN0HYePVQ` 21:30 | `IU-Dy4c6R-k` 23:30, board `bPnOu3z8KpM` 6 Dec 07:00 |
+
+`state/<id>/release.jsonl` is the record. Kept private after reading them by hand: history
+`wO1t15RoEvQ` + `ubNt2MbcPpc` (false gear claims the first judge passed), world `jtc5rJefWuU` +
+`Od9wlDgKsNY` (wrong cause on a board label; replaced), space Venus `wKqAjox9vSg` (a 2026 launch plan
+nobody confirms).
 
 ## Known broken / skipped
-- Board Short can be refused by its own check; the second cut Short is used then.
+- **The automatic gate is not proof.** It passed a false gear claim, a wrong cause, a Soviet-looking
+  map and a spoken "Filter:" label before the rules were tightened. Read narration and frame sheet.
+- `plg60HrLYdE` still has the spoken "Filter:" and, by eye, 5 of 24 frames off topic (gate said 2).
+- `d9zN0HYePVQ` repeats its financing paragraph three times (padding from the length top-up).
+- Board Short can be refused by its own check; the second cut Short is used then. In `bPnOu3z8KpM`
+  step 4 appears only at the end.
+- Groq's free quota (200K tokens a day) covers about two history renders; the writer then falls
+  back to the shared Ollama server.
+- Full test suite not rerun (ToolDojo was live); clone and writer tests only.
+- Nightly AI desk, cl-world: `no Wikipedia article ... for 'ChatGPT said:'` (5 Dec log).
 - Live waits for the owner's phone verification at youtube.com/verify.
 
 ## Next session starts here
