@@ -27,14 +27,22 @@ def reveal_times(n: int, seconds: float) -> list[float]:
     return [LEAD_S + i * step for i in range(n)]
 
 
+def gap_for(n: int, width: int = W) -> float:
+    """Event spacing so ALL events fit inside 78 % of the frame (a half-visible label at the edge
+    read as a rendering bug on the 2026-12-04 QA sheet). PURE."""
+    return GAP if n <= 1 else min(GAP, width * 0.78 / (n - 1))
+
+
 def camera_x(t: float, times: list[float], xs: list[float]) -> float:
-    """Track x the frame centres on at time t: eases from event to event as each reveals. PURE."""
+    """Track x the frame centres on at time t: the midpoint between the first event and the
+    newest revealed one, eased as each reveals - the camera moves, nothing leaves the frame. PURE."""
     if not xs:
         return 0.0
     x = xs[0]
     for i in range(1, len(xs)):
         if t >= times[i]:
-            x = xs[i - 1] + (xs[i] - xs[i - 1]) * smoothstep((t - times[i]) / 0.9)
+            a, b = (xs[0] + xs[i - 1]) / 2, (xs[0] + xs[i]) / 2
+            x = a + (b - a) * smoothstep((t - times[i]) / 0.9)
     return x
 
 
@@ -54,7 +62,8 @@ class Timeline:
         self.title = title
         self.serif, self.sans = serif, sans
         self.times = reveal_times(len(self.ev), seconds)
-        self.xs = [i * GAP for i in range(len(self.ev))]
+        self.gap = gap_for(len(self.ev))
+        self.xs = [i * self.gap for i in range(len(self.ev))]
         bg = self.c["bg"]
         base = Image.new("RGB", (W, H), bg)
         glow = Image.new("L", (W, H), 0)
@@ -63,12 +72,12 @@ class Timeline:
         glow = glow.filter(ImageFilter.GaussianBlur(160))
         warm = Image.new("RGB", (W, H), tuple(min(255, int(v * 0.5 + 40)) for v in self.c["accent3"]))
         self.base = Image.composite(warm, base, glow)
-        self.f_date = font(self.serif, 54)
+        self.f_date = font(self.serif, 64)
         self.f_title = font(self.serif, 64)
         self.f_note = font(self.sans, 26)
         self.labels = []
         for e in self.ev:
-            size, lines = wrap_fit(e["event"], self.serif, 40, 30, GAP - 80, max_lines=2)
+            size, lines = wrap_fit(e["event"], self.serif, 42, 32, min(self.gap - 60, 520), max_lines=2)
             self.labels.append((font(self.serif, size), lines))
 
     def frame(self, t: float):
@@ -81,13 +90,13 @@ class Timeline:
         y = int(H * 0.56)
         # the line draws itself up to the newest revealed event, plus a short lead
         shown = [i for i, tt in enumerate(self.times) if t >= tt]
-        end = (self.xs[shown[-1]] + GAP * 0.45) if shown else self.xs[0] - GAP * 0.4
-        x_from = self.xs[0] - GAP * 0.6 + off
+        end = (self.xs[shown[-1]] + self.gap * 0.45) if shown else self.xs[0] - self.gap * 0.4
+        x_from = self.xs[0] - self.gap * 0.6 + off
         d.line((x_from, y, end + off, y), fill=(*cream, 150), width=4)
         for i in shown:
             k = smoothstep((t - self.times[i]) / POP_S)
             x = self.xs[i] + off
-            if x < -GAP or x > W + GAP:
+            if x < -self.gap or x > W + self.gap:
                 continue
             r = 18 * k
             if self.ev[i]["status"] == "disputed":

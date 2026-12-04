@@ -28,6 +28,9 @@ DISSOLVE_F = 9          # spec §3: 300 ms at 30 fps, centred on the cut
 KEY_GAP_S = 8.0         # a SEGMENT shows more key lines than a long-form (spec §5 note)
 CROPS = [(0.5, 0.5, 1.0), (0.36, 0.46, 1.22), (0.64, 0.52, 1.18), (0.5, 0.40, 1.30)]
 RECON_LABEL = "Historical reconstruction - AI illustration"
+MAX_STILL_S = 10.0       # spec §2: typical shot 7-10 s; §7: never static > 12 s
+NEXT_MOVE = {"push": "pan_right", "pull": "pan_left", "pan_left": "push", "pan_right": "pull"}
+VOICE_RATE = "+5%"      # Ryan reads ~2.2 words/s; +5 % keeps a 190-word segment inside 90 s
 
 
 def shot_plan(scenes: list[dict], scene_secs: list[float]) -> list[dict]:
@@ -39,12 +42,20 @@ def shot_plan(scenes: list[dict], scene_secs: list[float]) -> list[dict]:
         total = sum(planned)
         for s, p in zip(sc["shots"] or [{"visual_type": "illustration"}], planned):
             s = dict(s)
-            s["dur"] = secs * p / total
-            ref = s.get("image_ref")
-            if s.get("visual_type") == "illustration" and ref:
-                s["crop"] = CROPS[uses.get(ref, 0) % len(CROPS)]
-                uses[ref] = uses.get(ref, 0) + 1
-            shots.append(s)
+            dur = secs * p / total
+            # spec §7 row 3: no static composition over 12 s -> a long illustration shot becomes
+            # two shots of the same art (other crop, other move); the code engines may run longer
+            parts = 2 if s.get("visual_type") == "illustration" and dur > MAX_STILL_S else 1
+            for k in range(parts):
+                s2 = dict(s, dur=dur / parts)
+                if k:
+                    s2["key_text"] = None
+                    s2["camera"] = NEXT_MOVE.get(s.get("camera") or "push", "pan_right")
+                ref = s2.get("image_ref")
+                if s2.get("visual_type") == "illustration" and ref:
+                    s2["crop"] = CROPS[uses.get(ref, 0) % len(CROPS)]
+                    uses[ref] = uses.get(ref, 0) + 1
+                shots.append(s2)
     return shots
 
 
@@ -84,7 +95,7 @@ def _probe_s(path: Path) -> float:
 
 async def _tts(text: str, voice: str, out: Path):
     import edge_tts
-    await edge_tts.Communicate(text, voice).save(str(out))
+    await edge_tts.Communicate(text, voice, rate=VOICE_RATE).save(str(out))
 
 
 def voice_track(scenes, voice: str, work: Path) -> tuple[Path, list[float]]:

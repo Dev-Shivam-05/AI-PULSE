@@ -42,11 +42,21 @@ def test_timeline_reveals_every_2_to_3_s():
     assert times[-1] < 12
 
 
-def test_timeline_camera_tracks_to_the_newest_event():
+def test_timeline_camera_tracks_but_keeps_every_event_in_frame():
     times, xs = [1, 3, 5], [0, 560, 1120]
     assert tl.camera_x(0.5, times, xs) == 0
-    assert tl.camera_x(4.5, times, xs) == 560
-    assert tl.camera_x(9, times, xs) == 1120
+    assert tl.camera_x(4.5, times, xs) == 280          # midpoint of first and newest
+    assert tl.camera_x(9, times, xs) == 560
+    for n in range(2, 6):                               # all events fit in 78 % of the width
+        assert tl.gap_for(n) * (n - 1) <= cam.W * 0.78 + 1e-9
+
+
+def test_long_illustration_shot_is_split_with_a_new_crop_and_move():
+    shots = proto.shot_plan([{"shots": [{"visual_type": "illustration", "image_ref": "A",
+                                         "seconds": 9, "camera": "push", "key_text": "K"}]}], [14.0])
+    assert [s["dur"] for s in shots] == [7.0, 7.0]
+    assert shots[0]["crop"] != shots[1]["crop"] and shots[1]["camera"] == "pan_right"
+    assert shots[1]["key_text"] is None
 
 
 def test_wrap_fit_measures_every_line():
