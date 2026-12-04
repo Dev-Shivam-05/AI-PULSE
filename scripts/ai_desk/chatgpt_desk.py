@@ -120,7 +120,9 @@ def _window(url: str):
     pw = sync_playwright().start()
     page = None
     try:
-        browser = pw.chromium.connect_over_cdp(f"http://127.0.0.1:{cdp_port()}", timeout=30000)
+        # 90 s: Playwright attaches to EVERY target, and a throttled background tab of another
+        # session took 31 s to answer on 2026-12-04 (30 s failed all 6 brand images)
+        browser = pw.chromium.connect_over_cdp(f"http://127.0.0.1:{cdp_port()}", timeout=90000)
         ctx = browser.contexts[0]
         cdp = browser.new_browser_cdp_session()
         with ctx.expect_page(timeout=30000) as info:
