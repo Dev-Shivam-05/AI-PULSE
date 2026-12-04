@@ -24,7 +24,7 @@ def main() -> int:
     sd.write_wav(str(wav), sd.make_bed())
     mp3 = out_dir / "aipulse_pad_01.mp3"
     subprocess.run([fv.FFMPEG or "ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
-                    "-af", "loudnorm=I=-20:TP=-2:LRA=7", "-c:a", "libmp3lame", "-b:a", "128k",
+                    "-af", "highpass=f=90,loudnorm=I=-20:TP=-2:LRA=7", "-c:a", "libmp3lame", "-b:a", "128k",
                     "-ar", "44100", "-ac", "2", str(mp3)], check=True)
     r = subprocess.run([fv.FFMPEG or "ffmpeg", "-i", str(mp3), "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True)

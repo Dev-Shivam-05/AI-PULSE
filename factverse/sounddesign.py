@@ -88,8 +88,8 @@ def make_bed(cycles: int = 4, seed: int = 7) -> np.ndarray:
             sub = np.sin(2 * np.pi * _hz(chord[0] - 12) * tb)
             sub *= 0.5 + 0.5 * np.minimum(1, (tb % beat) / 0.25) * np.exp(-(tb % beat) / 0.6)
             sub *= np.minimum(1, tb / 0.05) * np.minimum(1, (chord_len - tb) / 0.05)
-            _add(L, s0, 0.10 * sub)
-            _add(R, s0, 0.10 * sub)
+            _add(L, s0, 0.05 * sub)
+            _add(R, s0, 0.05 * sub)
             # arpeggio: eighth notes over the chord tones, an octave up, quiet
             tones = [chord[1], chord[2], chord[3], chord[4], chord[3], chord[2]]
             for e in range(16):
