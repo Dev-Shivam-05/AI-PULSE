@@ -362,8 +362,28 @@ def _duration(ffprobe: str, path: Path) -> float:
         return 0.0
 
 
+TEST_MINUTES = 5
+
+
+def auto_session(cid: str, kind: str, hours: float, kbps: int, min_hours: float,
+                 marker: Path, run=None) -> int:
+    """v3-CL.6: what the scheduled live slot runs. Until one unlisted test has been seen live
+    from outside, run only that; after it, the public session. Exit codes as session()."""
+    run = run or session
+    if not marker.exists():
+        rc = run(cid, kind, TEST_MINUTES, "unlisted", kbps, min_hours)
+        if rc != 0:
+            return rc
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(json.dumps({"passed_at": dt.datetime.now().isoformat(timespec="seconds")}),
+                          encoding="utf-8")
+    return run(cid, kind, hours * 60, "public", kbps, min_hours)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="clone live stream")
+    ap.add_argument("--auto", action="store_true",
+                    help="the scheduled slot: first a 5-min unlisted test, then public")
     ap.add_argument("channel")
     ap.add_argument("--preflight", action="store_true")
     ap.add_argument("--stream", action="store_true", help="the data board (space only)")
@@ -390,6 +410,9 @@ def main(argv=None) -> int:
     os.chdir(ROOT)
     from factverse import config as fv
     board = str(fv.setting("live_board", "") or "") == "space"
+    if a.auto:
+        return auto_session(a.channel, "board" if board else "marathon", a.hours, a.kbps,
+                            a.min_hours, fv.STATE / "live_tested.json")
     if (a.stream or a.preflight) and not board:
         print(f"  ⛔ {a.channel} has no live data board: use --marathon.")
         return 3

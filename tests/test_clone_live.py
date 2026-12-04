@@ -186,3 +186,23 @@ def test_cl_live_sessions_stay_under_twelve_hours_and_default_to_unlisted():
     assert clone_live.MAX_HOURS < 12
     src = inspect.getsource(clone_live.main)
     assert 'default="unlisted"' in src
+
+
+def test_cl6_auto_slot_tests_once_before_it_goes_public(tmp_path):
+    import clone_live
+    calls, marker = [], tmp_path / "live_tested.json"
+    result = {"rc": 3}
+
+    def run(cid, kind, minutes, privacy, kbps, min_hours):
+        calls.append((minutes, privacy))
+        return result["rc"]
+
+    assert clone_live.auto_session("cl-space", "board", 11.5, 3000, 3, marker, run) == 3
+    assert calls == [(5, "unlisted")] and not marker.exists()
+    calls.clear()
+    result["rc"] = 0
+    assert clone_live.auto_session("cl-space", "board", 11.5, 3000, 3, marker, run) == 0
+    assert calls == [(5, "unlisted"), (690.0, "public")] and marker.exists()
+    calls.clear()
+    clone_live.auto_session("cl-space", "board", 11.5, 3000, 3, marker, run)
+    assert calls == [(690.0, "public")]
