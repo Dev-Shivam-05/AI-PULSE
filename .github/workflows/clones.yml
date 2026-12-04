@@ -1,17 +1,14 @@
 name: Clone channels — Auto Publish
 
 # v3-CL: the three clone channels (channels/cl-*.json), one matrix job each, same pipeline
-# as ToolDojo under FV_CHANNEL=<id>. Debate 2026-12-04 row 9: 4 long-forms a week in the
-# first two weeks (Mon, Tue, Thu, Sat), the daily target is a maximum, never an obligation.
-# Two crons: GitHub's cron fires hours late, and the duplicate guard (per channel ledger)
-# makes the second firing a no-op once a channel has published that day.
+# as ToolDojo under FV_CHANNEL=<id>.
+# v3-CL.5: NO cron. The desktop is the one publisher (scripts/clone_schedule.ps1); a cron here
+# as well would publish every channel twice. Manual runs only, as a fallback when the desktop
+# is off - never on a day the desktop task already ran.
 #
 # A channel whose YouTube token secret is not set yet is SKIPPED (exit 0), so this
 # workflow can be merged before the owner has created the channels.
 on:
-  schedule:
-    - cron: "17 3 * * 1,2,4,6"     # 03:17 UTC — early (survives a long cron delay)
-    - cron: "47 9 * * 1,2,4,6"     # 09:47 UTC — retry
   workflow_dispatch:
     inputs:
       channel:
