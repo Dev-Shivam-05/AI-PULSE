@@ -119,5 +119,19 @@ before unattended publishing. After publish: CTR >= 4 %, 30-s retention >= 65 %,
 cl-history, "The Library of Alexandria: The Fire That Wasn't the End": script by the desk
 (ChatGPT, grounded in the Wikipedia article), illustrations by the desk, rendered by
 `py -3 -m factverse.visual_v3.proto <desk dir> <work dir>` with `FV_ENCODER=nvenc`.
-Result and QA: section "Prototype result" of `docs/HANDOFF.md` and the folder
-`C:\Users\A\Videos\AI-PULSE-clone-dryruns\cl-history-v3-proto\`.
+Output: `C:\Users\A\Videos\AI-PULSE-clone-dryruns\cl-history-v3-proto\` (segment.mp4, .srt,
+qa_sheet.jpg, qa.json, the 5 illustrations, script.json, manifest.json).
+
+Measured (read from the files, not assumed):
+| Check | Result | Spec |
+|---|---|---|
+| Length | 87.8 s, 2,633 frames counted (2,634 planned) | 60-90 s |
+| Encode | h264_nvenc 1920x1080 30 fps, AAC 48 kHz | |
+| Shots | 13, 8.9 shots/min; longest 13.3 s = the timeline (an engine, allowed) | 6-8/min (a segment runs hotter) |
+| On-topic QA frames | 12/12 | >= 10/12 (was 5/12 with Commons stills) |
+| Loudness | -14.7 LUFS-I, true peak -1.7 dBTP (two-pass; one pass gave -15.1 / -1.3) | -14 ±1, <= -1.5 |
+| Illustrations | 5 ChatGPT images, 64-96 s each, one at a time, every chat deleted (HTTP 200) | |
+| Render time | ~10 min for 88 s on the CPU (PIL frames) - too slow for 10-min videos as is | |
+Weak points seen in the frames: illustration D carries 2 scenes back to back (3 of 12 sheet frames
+are the same painting); the timeline background is a plain dark field; only 2 key lines in 88 s
+(the script supplied 2 and the hook had none); brass globes in two paintings are period-doubtful.
