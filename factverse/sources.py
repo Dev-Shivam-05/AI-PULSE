@@ -38,7 +38,7 @@ WIKI_MIN_CHARS = 1500           # below this an article cannot ground a 600-word
 STILL_S = 14.0                  # longer than a scene share (20-27 s / 2 clips) so step5 cuts, never loops
 WIKI_MAX_CHARS = 14000          # fact_check reads [:12000]; the writer gets the same text
 # Licences an automated channel can use with a credit line. NC / ND are excluded.
-OK_LICENCES = re.compile(r"^(public domain|pd|cc0|cc[- ]by(?:[- ]sa)?(?:[- ][\d.]+)?)", re.I)
+OK_LICENCES = re.compile(r"^(?!.*\b(?:nc|nd)\b)(?:public domain|pd\b|cc0|cc[- ]by\b)", re.I)
 
 
 def _get(url: str, params: dict | None = None, max_bytes: int = JSON_MAX_BYTES,
