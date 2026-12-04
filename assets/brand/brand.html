@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  ToolDojo brand pack v2 (spec docs/spec/ai-pulse-maic.md, "Brand pack").
+  Three deterministic pieces on one page, each a pure function of t:
+    sting  - the intro sting: pulse line draws, wordmark rises, tagline, light sweep
+    lower  - the lower third (transparent background, overlaid on the video)
+    end    - the end card of the learning Short
+  Contract: window.__ready, window.__load({mode, name, accent, tagline, vertical}),
+  window.__seek(t).
+-->
+<link rel="stylesheet" href="tokens.css">
+<style>
+  @font-face { font-family: "Brand Inter"; src: url("../explainer/inter-var.woff2") format("woff2");
+               font-weight: 100 900; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden;
+           font-family: "Brand Inter", "Segoe UI", Arial, sans-serif; color: var(--td-ink); }
+  .full { position: absolute; inset: 0; }
+  #bg { background:
+          radial-gradient(ellipse 55% 55% at 50% 45%, rgba(59,130,246,.22), transparent 65%),
+          radial-gradient(ellipse 40% 40% at 70% 30%, rgba(139,92,246,.18), transparent 70%),
+          var(--td-bg); }
+  #grid { opacity: .5; background-image: radial-gradient(rgba(175,195,221,.14) 1.2px, transparent 1.3px);
+          background-size: 28px 28px; }
+  svg.full { overflow: visible; }
+  #word { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900;
+          letter-spacing: -.02em; white-space: nowrap; }
+  #word .a { color: var(--td-ink); }
+  #word .b { background: linear-gradient(90deg, var(--td-cyan), var(--td-violet));
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #tag { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700;
+         letter-spacing: .32em; color: var(--td-subt); }
+  #sweep { position: absolute; top: 0; bottom: 0; width: 18%;
+           background: linear-gradient(100deg, transparent, rgba(244,247,255,.10), transparent); }
+  /* lower third */
+  #lt { position: absolute; display: none; }
+  #lt .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; border-radius: 4px;
+             background: linear-gradient(180deg, var(--td-cyan), var(--td-violet)); }
+  #lt .box { position: absolute; left: 14px; top: 0; bottom: 0; border-radius: 12px;
+             background: rgba(9,13,24,.86); border: 1px solid rgba(175,195,221,.25);
+             box-shadow: 0 12px 30px rgba(0,0,0,.4); overflow: hidden; }
+  #lt .l1 { position: absolute; font-weight: 900; color: var(--td-ink); white-space: nowrap; }
+  #lt .l2 { position: absolute; font-weight: 700; letter-spacing: .2em; color: var(--td-cyan);
+            white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="full"></div><div id="grid" class="full"></div>
+  <svg id="pulse" class="full"></svg>
+  <div id="word"><span class="a"></span><span class="b"></span></div>
+  <div id="tag"></div>
+  <div id="sweep"></div>
+  <div id="lt"><div class="bar"></div><div class="box"><div class="l1"></div><div class="l2"></div></div></div>
+</div>
+<script>
+(() => {
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const power2Out = x => 1 - Math.pow(1 - clamp(x), 3);
+  const power1InOut = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  const backOut = x => { x = clamp(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const $ = id => document.getElementById(id);
+  let C = null, pulsePath = null, pulseLen = 0, ltW = 0;
+
+  function pulseD(w, y, amp) {
+    // the channel's pulse line (branding._pulse_pts): flat, one heartbeat, flat
+    const m = w / 2;
+    return `M${-20},${y} L${m - 170},${y} L${m - 120},${y - amp * .35} L${m - 80},${y + amp * .25} ` +
+           `L${m - 30},${y - amp} L${m + 20},${y + amp * .8} L${m + 60},${y - amp * .2} L${m + 100},${y} L${w + 20},${y}`;
+  }
+
+  window.__load = cfg => {
+    C = cfg;
+    const W = innerWidth, H = innerHeight, V = !!cfg.vertical;
+    const solid = cfg.mode !== "lower";
+    // an opaque piece fades over the brand navy, never over the page's white
+    document.documentElement.style.background = document.body.style.background = solid ? "#090D18" : "transparent";
+    for (const id of ["bg", "grid", "pulse", "word", "tag", "sweep"]) $(id).style.display = solid ? "block" : "none";
+    $("lt").style.display = solid ? "none" : "block";
+    if (solid) {
+      const word = $("word");
+      word.querySelector(".a").textContent = cfg.name;
+      word.querySelector(".b").textContent = cfg.accent;
+      const px = V ? 150 : 118;
+      word.style.fontSize = px + "px";
+      // measure the TEXT (the spans), not the full-width block that holds it
+      const textW = () => word.querySelector(".a").offsetWidth + word.querySelector(".b").offsetWidth;
+      while (textW() > W * .86 && parseFloat(word.style.fontSize) > 40)
+        word.style.fontSize = (parseFloat(word.style.fontSize) - 2) + "px";
+      const fs = parseFloat(word.style.fontSize);
+      const cy = H * (V ? .44 : .45);
+      word.style.top = (cy - fs * .62) + "px";
+      $("tag").textContent = cfg.tagline;
+      $("tag").style.fontSize = (V ? 38 : 24) + "px";
+      $("tag").style.top = (cy + fs * .62) + "px";
+      $("sweep").style.top = (cy - fs * .62) + "px";
+      $("sweep").style.bottom = "auto";
+      $("sweep").style.height = (fs * 1.3) + "px";
+      const svg = $("pulse");
+      const y = cy + fs * .62 + (V ? 140 : 96);
+      svg.innerHTML = `<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#22D3EE"/>` +
+        `<stop offset="1" stop-color="#8B5CF6"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="6"/></filter></defs>` +
+        `<path id="pglow" d="${pulseD(W, y, V ? 90 : 60)}" stroke="#3B82F6" stroke-width="10" fill="none" filter="url(#gl)" opacity=".7"/>` +
+        `<path id="pline" d="${pulseD(W, y, V ? 90 : 60)}" stroke="url(#pg)" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+      pulsePath = [$("pglow"), $("pline")];
+      pulseLen = $("pline").getTotalLength();
+      pulsePath.forEach(p => p.style.strokeDasharray = `${pulseLen} ${pulseLen}`);
+    } else {
+      // lower third: left edge, ABOVE the caption band (captions sit at y > 600 of 720)
+      const k = H / 720;
+      const lt = $("lt"), l1 = lt.querySelector(".l1"), l2 = lt.querySelector(".l2");
+      l1.textContent = cfg.name; l2.textContent = cfg.tagline;
+      l1.style.fontSize = (30 * k) + "px"; l2.style.fontSize = (14 * k) + "px";
+      l1.style.left = l2.style.left = (20 * k) + "px";
+      l1.style.top = (12 * k) + "px"; l2.style.top = (52 * k) + "px";
+      ltW = Math.max(l1.scrollWidth, l2.scrollWidth) + 44 * k;
+      lt.style.cssText += `;display:block;left:${48 * k}px;top:${476 * k}px;height:${86 * k}px;width:${ltW + 14}px`;
+      lt.querySelector(".box").style.width = ltW + "px";
+    }
+    return [];
+  };
+
+  window.__seek = t => {
+    if (!C) return;
+    const len = C.length;
+    if (C.mode === "lower") {
+      const IN = .6, OUT = .5;
+      const a = power2Out(t / IN), b = power1InOut((t - (len - OUT)) / OUT);
+      const lt = $("lt");
+      lt.style.opacity = (a * (1 - b)).toFixed(3);
+      lt.querySelector(".bar").style.transform = `scaleY(${power2Out(t / .35)})`;
+      lt.querySelector(".box").style.clipPath = `inset(0 ${(1 - power2Out((t - .12) / .5)) * 100}% 0 0)`;
+      lt.style.transform = `translateX(${(-(1 - a) * 30) + (-b * 30)}px)`;
+      return;
+    }
+    // sting / end card: pulse draws (0-0.7 s), wordmark rises (0.35-0.95), tagline (0.8-1.3),
+    // light sweep (1.0-1.6), the whole card dips at the very end so the cut lands on dark
+    const draw = power1InOut(t / .7);
+    pulsePath.forEach(p => p.style.strokeDashoffset = (pulseLen * (1 - draw)).toFixed(1));
+    const w = backOut((t - .35) / .6);
+    $("word").style.opacity = clamp((t - .35) / .3);
+    $("word").style.transform = `translateY(${(1 - w) * 40}px) scale(${lerp(.92, 1, clamp(w))})`;
+    const g = power2Out((t - .8) / .5);
+    $("tag").style.opacity = g;
+    $("tag").style.letterSpacing = lerp(.5, .32, g) + "em";
+    const s = power1InOut((t - 1.0) / .6);
+    $("sweep").style.left = lerp(-20, 110, s) + "%";
+    $("sweep").style.opacity = t > 1.0 && t < 1.6 ? 1 : 0;
+    const out = power1InOut((t - (len - .25)) / .25);
+    $("stage").style.opacity = (1 - out * .85).toFixed(3);
+  };
+
+  document.fonts.load('900 40px "Brand Inter"').then(() => document.fonts.ready).then(() => {
+    window.__ready = true;
+  });
+})();
+</script>
+</body>
+</html>

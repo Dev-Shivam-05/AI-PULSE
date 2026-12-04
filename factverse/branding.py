@@ -349,7 +349,21 @@ def make_outro(out):
 
 
 def _brand_stamp() -> str:
-    return f"{fv.CHANNEL_NAME}|{fv.TAGLINE}"
+    # brand pack v2 (spec ai-pulse-maic.md): switching the pack on or off re-renders
+    # the bumper, so a cached Pillow intro never outlives the switch (and vice versa)
+    from factverse import brandpack
+    base = f"{fv.CHANNEL_NAME}|{fv.TAGLINE}"
+    return f"{base}|{brandpack.PACK_VERSION}" if brandpack.on() else base
+
+
+def _make_intro_any(out):
+    """The brand-pack sting when the switch is on; the Pillow intro otherwise or when
+    the sting fails (no browser on the runner) — a missing intro would leave the
+    video unbranded, never broken."""
+    from factverse import brandpack
+    if brandpack.on() and brandpack.make_sting(out):
+        return out
+    return make_intro(out)
 
 
 def ensure_assets(force=False):
@@ -363,7 +377,7 @@ def ensure_assets(force=False):
     except Exception:
         force = True
     if force or not bumper_ok(intro):
-        make_intro(intro)
+        _make_intro_any(intro)
     if force or not bumper_ok(outro):
         make_outro(outro)
     try:
