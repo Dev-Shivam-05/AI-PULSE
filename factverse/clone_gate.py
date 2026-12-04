@@ -46,6 +46,62 @@ def sentences(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
+# ------------------------------------------------------------------ spoken text clean-up
+_LABEL_IN_TEXT = re.compile(r"(^|[.!?]\s+)(?:filter|hook|intro|outro|cta|narrator)\s*:\s*", re.I)
+_DUP_STOP = {"that", "this", "with", "from", "into", "were", "have", "their", "they", "them",
+             "then", "than", "when", "what", "which", "while", "where", "there", "these",
+             "those", "been", "being", "also", "only", "just", "more", "most", "such", "very",
+             "over", "under", "about", "after", "before", "between", "through", "because",
+             "could", "would", "should", "will", "other", "some", "each", "every", "both"}
+DUP_SHARED, DUP_OVERLAP = 12, 0.45   # 5 Dec calibration: the Aswan money paragraph x3 = 14-29
+                                      # shared stems at 0.45-0.76; no real scene pair >= both
+
+
+def strip_labels(text: str) -> str:
+    """Role labels the writer typed into the narration, wherever a sentence starts. The
+    sentence check strips them only from a script it verified; a script that went out
+    unverified still had them, and the voice said "Filter:" (plg60HrLYdE, 2026-12-05). PURE."""
+    return _LABEL_IN_TEXT.sub(lambda m: m.group(1), str(text or "")).strip()
+
+
+def _stems(text: str) -> set:
+    return {w[:6] for w in re.findall(r"[a-z]+", str(text).lower())
+            if len(w) > 3 and w not in _DUP_STOP}
+
+
+def repeats(earlier: str, later: str) -> bool:
+    """`later` says again what `earlier` said: enough shared content words, and most of the
+    shorter one. PURE."""
+    a, b = _stems(earlier), _stems(later)
+    if not a or not b:
+        return False
+    shared = len(a & b)
+    return shared >= DUP_SHARED and shared / min(len(a), len(b)) >= DUP_OVERLAP
+
+
+def clean_scenes(script: dict) -> tuple:
+    """(script, dropped scene numbers). Strips spoken role labels and drops a scene that
+    repeats an earlier one — the length top-up wrote the Aswan financing paragraph three
+    times (d9zN0HYePVQ, 2026-12-05). Scene 1 is never dropped. PURE, never raises."""
+    try:
+        kept, dropped = [], []
+        for i, sc in enumerate(script.get("scenes") or [], 1):
+            if not isinstance(sc, dict):
+                continue
+            text = strip_labels(sc.get("narration", ""))
+            if not text or (kept and any(repeats(k["narration"], text) for k in kept)):
+                dropped.append(i)
+                continue
+            kept.append(dict(sc, narration=text))
+        if not kept:
+            return script, []
+        for n, sc in enumerate(kept, 1):
+            sc["scene_num"] = n
+        return dict(script, scenes=kept), dropped
+    except Exception:  # noqa: BLE001 — a clean-up must never cost the run
+        return script, []
+
+
 _PLAN = re.compile(r"\b(scheduled|slated|upcoming|(due|planned|set) (to|for) (launch|arrive|fly)|"
                    r"will (launch|arrive)|on (its|their) way to|next mission|as of 20\d\d|"
                    r"currently (planned|en route))\b", re.I)

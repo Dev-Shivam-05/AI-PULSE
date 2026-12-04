@@ -170,3 +170,58 @@ def test_cl6_a_typed_role_label_is_never_spoken():
     assert clone_gate.sentences("Filter: It is not a single road. Hook: Why so far?") == [
         "It is not a single road.", "Why so far?"]
     assert clone_gate.sentences("The filter: a sieve.") == ["The filter: a sieve."]
+
+
+
+ASWAN_MONEY = [
+    "The financial burden on Egypt was surprisingly light. Soviet credits covered nearly all "
+    "foreign exchange needs, including imported power equipment. With favorable repayment terms, "
+    "the debt service was modest. Meanwhile, export earnings from crops grown on newly reclaimed "
+    "land largely offset these payments, preventing the project from severely straining the "
+    "national economy.",
+    "The economic outcome defied expectations. Despite massive construction costs, the project "
+    "did not strain Egypt's balance of payments. Export revenues from newly reclaimed farmland "
+    "largely covered debt service. This financial resilience ensured the dam remained a net "
+    "economic asset rather than a burden on the state budget.",
+    "The financial impact was surprisingly manageable for Egypt. Soviet credits covered most "
+    "foreign exchange costs, including imported power equipment. Repayment terms were favorable, "
+    "with low interest rates over twelve years. Export earnings from newly reclaimed farmland "
+    "largely offset these debt payments. This balance prevented the project from severely "
+    "burdening the national economy.",
+]
+
+
+def test_cl6_a_paragraph_the_top_up_wrote_three_times_is_spoken_once():
+    """d9zN0HYePVQ (5 Dec): the money paragraph, three times, as the top-up wrote it."""
+    scenes = [{"scene_num": 1, "narration": "By the end, you will understand the Aswan High Dam."},
+              {"scene_num": 2, "narration": "The cotton crop was a major driver of the economy, "
+               "and consistent irrigation gave better control over growth and harvest times."}]
+    scenes += [{"scene_num": 3 + i, "narration": t, "visual_query": "q"}
+               for i, t in enumerate(ASWAN_MONEY)]
+    scenes.append({"scene_num": 6, "narration": "The grout curtain stops water from leaking."})
+    out, dropped = clone_gate.clean_scenes({"title": "t", "scenes": scenes})
+    assert dropped == [4, 5]
+    said = [sc["narration"] for sc in out["scenes"]]
+    assert said[2] == ASWAN_MONEY[0] and len(said) == 4
+    assert [sc["scene_num"] for sc in out["scenes"]] == [1, 2, 3, 4]
+    assert out["scenes"][2]["visual_query"] == "q"
+
+
+def test_cl6_a_role_label_is_stripped_from_the_spoken_scene_even_unverified():
+    """plg60HrLYdE (5 Dec) said "Filter:" - the label strip lived only in the verified path."""
+    sc = {"scene_num": 1, "narration": "Filter: It is not a single road. It was a network. "
+          "Hook: Why so far? The filter: a sieve."}
+    out, dropped = clone_gate.clean_scenes({"scenes": [sc]})
+    text = out["scenes"][0]["narration"]
+    assert not dropped and text == ("It is not a single road. It was a network. Why so far? "
+                                    "The filter: a sieve.")
+    assert clone_gate.strip_labels("narrator : Hello.") == "Hello."
+
+
+def test_cl6_real_scenes_that_share_a_subject_are_not_duplicates():
+    a = ("The Parthian Empire provided a vital bridge, connecting the eastern networks of the "
+         "Silk Road to the Mediterranean world, while Rome rose in the west.")
+    b = ("Plague spread along the Silk Road, possibly contributing to the Black Death; the "
+         "connectivity that made the network an economic engine also made it a vector.")
+    assert not clone_gate.repeats(a, b)
+    assert clone_gate.clean_scenes({"scenes": "junk"}) == ({"scenes": "junk"}, [])

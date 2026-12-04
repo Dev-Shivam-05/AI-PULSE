@@ -3063,6 +3063,10 @@ def run(publish: bool = False, force_format: str | None = None,
               f"{'verified' if cl6['verified'] else 'NOT verified: ' + cl6.get('why', '')}")
         if cl6["verified"]:
             fc = dict(fc, soft_failures=[])      # the unsupported sentences are gone
+        # spoken labels ("Filter:") and scenes the top-up wrote twice never reach the voice
+        script, _dups = clone_gate.clean_scenes(script)
+        if _dups:
+            print(f"  ✂️ Dropped {len(_dups)} scene(s) that repeat an earlier one: {_dups}")
         narration = " . . . ".join(sc["narration"] for sc in script["scenes"])
         words_total = sum(len(sc["narration"].split()) for sc in script["scenes"])
 
