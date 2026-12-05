@@ -1,0 +1,2054 @@
+{
+ "slug": "pluto_not_planet",
+ "channel": "cl-space",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "3bmqfrEhDfg",
+  "uploaded": "2026-12-06 02:13:56",
+  "publish_at": "2026-12-09T14:00:00Z",
+  "channel": "cl-space",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=3bmqfrEh",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-09T14:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T20:43:57Z",
+   "video_id": "3bmqfrEhDfg",
+   "kind": "long",
+   "publish_at": "2026-12-09T14:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-09T14:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the script against its two-source claims and the verifier fixes (incl. the Arrokoth/largest-object wording fix); contact sheet read frame by frame, card-only black segments, thumbnail at 168 px, loudness (-15.3 LUFS, -0.3 dBTP), ASR read-back >=0.967 per chapter",
+   "evidence": "growth/explainers/pluto_not_planet.json"
+  }
+ },
+ "qa": {
+  "duration_min": 10.74,
+  "integrated_lufs": "-15.3",
+  "true_peak_dbfs": "-0.3",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "45.766667",
+    "49.033333"
+   ],
+   [
+    "398.532682",
+    "401.799349"
+   ],
+   [
+    "639.598698",
+    "644.565365"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\pluto_not_planet\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.996,
+     "diffs": [
+      [
+       "eleven",
+       "11"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.985,
+     "diffs": [
+      [
+       "studying",
+       "seeing"
+      ],
+      [
+       "christy",
+       "christie"
+      ],
+      [
+       "christy",
+       "christie"
+      ],
+      [
+       "ferryman",
+       "pheromone"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.967,
+     "diffs": [
+      [
+       "jewitt",
+       "jewett"
+      ],
+      [
+       "luu",
+       "lew"
+      ],
+      [
+       "belong",
+       "belonged"
+      ],
+      [
+       "kuiper",
+       "kewipper"
+      ],
+      [
+       "kuiper",
+       "kewipper"
+      ],
+      [
+       "s own",
+       "owned"
+      ],
+      [
+       "tenth",
+       "10th"
+      ],
+      [
+       "let",
+       "led"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.991,
+     "diffs": [
+      [
+       "twenty fourth",
+       "24"
+      ],
+      [
+       "kuiper",
+       "kewapper"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.977,
+     "diffs": [
+      [
+       "five percent",
+       "5"
+      ],
+      [
+       "regio",
+       "reggio"
+      ],
+      [
+       "plain",
+       "plane"
+      ],
+      [
+       "plain",
+       "plane"
+      ],
+      [
+       "ten",
+       "10"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "At the United States Naval Observatory station in Flagstaff, James Christy noticed that Pluto's image looked oddly stretched.",
+    "severity": "high",
+    "problem": "Place shift. Christy was a U.S. Naval Observatory astronomer in Washington, D.C. He spotted the elongation there on June 22, 1978, on photographic plates that had been TAKEN with the 61-inch telescope at the Flagstaff station. The writer's own Wikipedia source says so ('discovered in 1978 at the United States Naval Observatory in Washington, D.C., using photographic plates taken at the United States Naval Observatory Flagstaff Station'). NASA's Charon page says 'in Flagstaff', but NASA's own history page says he 'reviewed photographs of the planet taken with the 61-inch telescope at the observatory's Flagstaff Station in Arizona'. The astronomy.com interview says the Flagstaff staff had marked the plates 'image defective' before they reached him. Saying where the plates were taken is true under every source.",
+    "fix": "Studying photographs taken at the United States Naval Observatory station in Flagstaff, astronomer James Christy noticed that Pluto's image looked oddly stretched.",
+    "source": "https://en.wikipedia.org/wiki/Charon_(moon) : 'It was discovered in 1978 at the United States Naval Observatory in Washington, D.C., using photographic plates taken at the United States Naval Observatory Flagstaff Station (NOFS).' ; https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon : Christy 'reviewed photographs of the planet taken with the 61-inch telescope at the observatory's Flagstaff Station in Arizona.'"
+   },
+   {
+    "sentence": "The answer came in June 1978, from the same Arizona town.",
+    "severity": "medium",
+    "problem": "This goes with the issue above. The discovery was made in Washington, D.C. Only the photographs came from Flagstaff.",
+    "fix": "The answer came in June 1978, from photographs taken in the same Arizona town.",
+    "source": "https://en.wikipedia.org/wiki/Charon_(moon) : 'discovered in 1978 at the United States Naval Observatory in Washington, D.C., using photographic plates taken at the United States Naval Observatory Flagstaff Station'"
+   },
+   {
+    "sentence": "On the last day, the members present voted on a definition of the word planet.",
+    "severity": "medium",
+    "problem": "The 26th General Assembly ran from August 14 to 25, 2006. The vote was held at the Closing Ceremony on August 24, the official IAU release (iau0603) is dated '24. August 2006, Prague', and Wikipedia gives 'passed on 24 August 2006 under the Resolution 5A'. So 'the last day' is shaky, while the exact date is well sourced. The NASA Eris timeline's 'Aug. 26, 2006', which the writer used as the reason to cut the date, is wrong. The EurekAlert/ESA Hubble copy is dated 25 August only because that is when it was posted. Its text matches iau0603 (definition, eight planets, 'two distinct classes', first members, Pluto as prototype).",
+    "fix": "On August twenty-fourth, at the closing ceremony, the members present voted on a definition of the word planet.",
+    "source": "https://www.astro.com/swisseph/iau_pr.htm?nhor=1 (mirror of IAU press release iau0603): '24. August 2006, Prague' ... 'six IAU Resolutions were also passed at the Closing Ceremony of the General Assembly'; https://en.wikipedia.org/wiki/IAU_definition_of_planet : 'passed on 24 August 2006 under the Resolution 5A of the 26th General Assembly'; https://cordis.europa.eu/event/id/26114-26th-general-assembly-of-the-international-astronomical-union : held in Prague 'from 14 to 25 August 2006'"
+   },
+   {
+    "sentence": "It is about the same size as Pluto, but it has slightly more mass.",
+    "severity": "medium",
+    "problem": "'Slightly' understates the gap. Eris is about 27 percent more massive than Pluto (1.65 versus 1.30 times ten to the twenty-two kilograms). NASA's Kuiper belt page does say 'slightly higher mass', but a quarter more is not slight to a listener.",
+    "fix": "It is about the same size as Pluto, but it has about a quarter more mass.",
+    "source": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet) : 'Eris is 27% more massive than Pluto' ; 'a little smaller than Pluto, which is 2376.6±1.6 km across, although Eris is more massive.'"
+   },
+   {
+    "sentence": "Pluto spins once every 6.4 Earth days, and Charon circles it in the same time, so Charon hangs over one spot in Pluto's sky.",
+    "severity": "low",
+    "problem": "The figure is correct (6.387 days, 6 days 9 hours 17 minutes) but reads poorly for TTS. 'About six and a half Earth days' would be WRONG: 6.5 is about 2.7 hours too long. Use days and hours. Also, NASA's wording is 'hovers over the same spot on Pluto's SURFACE'. 'One spot in Pluto's sky' only holds for the hemisphere facing Charon.",
+    "fix": "Pluto spins once every six days and nine hours, and Charon circles it in the same time, so Charon hovers over the same spot on Pluto's surface.",
+    "source": "https://en.wikipedia.org/wiki/Charon_(moon) : orbital period '6.387 days (6 d, 9 h, 17 m, 35.89 s)'; https://science.nasa.gov/dwarf-planets/pluto/moons/charon/ : 'Charon neither rises nor sets, but hovers over the same spot on Pluto's surface'"
+   },
+   {
+    "sentence": "Pluto circles the Sun exactly twice for every three orbits of Neptune, and that rhythm keeps them apart.",
+    "severity": "low",
+    "problem": "'Exactly' overstates it. The orbital periods are about 247.9 and 164.8 years, a ratio of about 1.505. The 3:2 lock holds on average and oscillates; it is not an exact ratio. Britannica uses 'exactly', but NASA does not.",
+    "fix": "Pluto circles the Sun twice for every three orbits of Neptune, and that locked rhythm keeps them apart.",
+    "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/ : 'For every three orbits completed by Neptune, Pluto makes two orbits. In this situation, Pluto never comes close enough to Neptune to be affected much by its gravity.'"
+   },
+   {
+    "sentence": "A whole group of them moves in step with Neptune exactly the way Pluto does, and astronomers call them the plutinos.",
+    "severity": "low",
+    "problem": "Same 'exactly' overstatement. Plutinos share Pluto's 3:2 resonance. Their orbits are not the same as Pluto's.",
+    "fix": "A whole group of them moves in the same rhythm with Neptune as Pluto does, and astronomers call them the plutinos.",
+    "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/ : 'there are enough objects on orbits with this 3:2 resonance, along with Pluto, that astronomers have given them their own category among the resonant KBOs: the plutinos.'"
+   },
+   {
+    "sentence": "It was the first of many such discoveries.",
+    "severity": "low",
+    "problem": "This contradicts a later sentence in the same chapter: 'It was simply the first Kuiper belt object anyone had found' (Pluto). Calling 1992 QB1 'the first' and then Pluto 'the first' confuses the listener.",
+    "fix": "Many more soon followed.",
+    "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/ : 'In 1930, Pluto became the first Kuiper Belt object to be discovered.'"
+   },
+   {
+    "sentence": "Brown's team had found several other large worlds beyond Neptune too, and each one raised the same problem.",
+    "severity": "low",
+    "problem": "'Each one' is an overreach. Of Brown's finds, only Eris was larger than Pluto. Quaoar, Orcus, Sedna, Makemake and Haumea are smaller, and Haumea's credit is disputed. The sources support only 'several massive objects' that created the need for a definition.",
+    "fix": "Brown's team had found several other large worlds beyond Neptune too, and more seemed sure to follow.",
+    "source": "https://www.scientificamerican.com/article/astronomers-relegate-plut/ : 'Mike Brown ... who created the need for a stricter definition through his discovery of several massive objects in orbits beyond Pluto's.'"
+   },
+   {
+    "sentence": "Only 424 astronomers took part, out of a membership of about 9,000.",
+    "severity": "low",
+    "problem": "The 424 figure is widely reported (Wikipedia, Space.com), but the IAU never counted the 5A vote: it was 'passed with a great majority' by raised cards. The one counted tally, Resolution 6A, totals 411. Phrase it as approximate.",
+    "fix": "Only about 424 astronomers were in the hall for the vote, out of a membership of about 9,000.",
+    "source": "https://en.wikipedia.org/wiki/IAU_definition_of_planet : 'Only 424 astronomers were present for the vote'; https://www.space.com/pluto-planet-debate-2019-alan-stern-iau.html : '424 voting members (out of a total membership of 9,000)'"
+   },
+   {
+    "sentence": "They rejected a broader draft written by a special committee.",
+    "severity": "low",
+    "problem": "Read straight after the vote, this implies the 424 voters threw out the committee draft in that vote. In fact the draft was abandoned during the week, after the August 22 open meetings, before the final vote.",
+    "fix": "Earlier that week, members had already turned against a broader draft written by a special committee.",
+    "source": "https://en.wikipedia.org/wiki/IAU_definition_of_planet : 'Later on August 22, two open meetings were held which ended in an abrupt about-face on the basic planetary definition.'"
+   },
+   {
+    "sentence": "Bodies that are round and orbit the Sun, but have not cleared their neighborhood, received a new name: dwarf planets.",
+    "severity": "low",
+    "problem": "This leaves out the IAU's fourth condition: a dwarf planet 'is not a satellite'. As worded, the Moon would qualify.",
+    "fix": "Bodies that are round and orbit the Sun, but have not cleared their neighborhood and are not moons, received a new name: dwarf planets.",
+    "source": "https://www.astro.com/swisseph/iau_pr.htm?nhor=1 (iau0603 mirror): 'A \"dwarf planet\" is a celestial body that (a) is in orbit around the Sun, (b) has sufficient mass ... (c) has not cleared the neighbourhood around its orbit, and (d) is not a satellite.'"
+   },
+   {
+    "sentence": "Many planetary scientists, including Stern, prefer a simpler rule: a body made round by its own gravity, but too small to be a star, is a planet.",
+    "severity": "low",
+    "problem": "The paraphrase is fair, but its only source is a CBC summary (the page returned 403 here). The proposal is Runyon et al. 2017, with Stern as co-author. Its 2018 wording is 'a substellar-mass body that has never undergone nuclear fusion' and round, regardless of orbit, so large moons count as planets too. Cite the primary text. The fix is optional, but it stops viewers from thinking the rule only adds Pluto.",
+    "fix": "Many planetary scientists, including Stern, prefer a simpler rule: anything made round by its own gravity, but too small to be a star, is a planet, even a large moon.",
+    "source": "https://en.wikipedia.org/wiki/Geophysical_planet_definition : 2018 wording 'a substellar-mass body that has never undergone nuclear fusion' with 'enough gravitation to be round', authors Runyon (lead), Stern et al.; planetary-mass moons count; https://www.space.com/pluto-planet-debate-2019-alan-stern-iau.html : Stern 'argued in favor of using a geophysical definition to define planethood.'"
+   },
+   {
+    "sentence": "We will follow it from a telescope in Arizona, to a small moon that revealed Pluto's true mass, to a crowd of icy worlds beyond Neptune.",
+    "severity": "low",
+    "problem": "Continuity. The script later calls Charon 'half the size of Pluto' and part of 'a double system', so 'small moon' contradicts it.",
+    "fix": "We will follow it from a telescope in Arizona, to a moon that revealed Pluto's true mass, to a crowd of icy worlds beyond Neptune.",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/ : 'Charon is about half the size of Pluto itself, making it the largest satellite relative to the planet it orbits in our solar system.'"
+   },
+   {
+    "sentence": "New Horizons found no impact craters on this plain, so its surface must be younger than about 10 million years.",
+    "severity": "low",
+    "problem": "Trilling (2016) calls this an order-of-magnitude upper limit (no craters 'down to the detection limit'). 'Must be' is the paper's title, but the narration should signal an estimate. The 'ten million' should be in words for TTS.",
+    "fix": "New Horizons found no impact craters on this plain, which means its surface is probably less than about ten million years old.",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4720356/ : 'no craters on Sputnik Planum down to the detection limit' ... 'an order of magnitude estimate that the surface age of Sputnik Planum must be less than 10 million years.'"
+   }
+  ],
+  "checked_urls": 29,
+  "notes": "1) Every fact-bearing sentence is in claims. The only two sentences not in claims, 'That vote was the end of a long story.' and 'Not everyone accepted the result.', are framing and are backed by later claims. 2) Checks the writer asked for, which hold: Tombaugh found Pluto on February 18, 1930, on plates from January 23 and 29; Lowell Observatory announced it on March 13, 1930; the search began April 6, 1929 (he was born February 4, 1906, so 'twenty-three' is right for the search; he was 22 on arrival in January 1929). Charon was found in June 1978 (the place issue is above). Jewitt and Luu found 1992 QB1 in 1992, 62 years after 1930. Eris was found January 5, 2005, from images of October 21, 2003; JPL's 'Tenth Planet' release is dated July 29, 2005. The three criteria match the iau0603 text word for word, and so does the EurekAlert/ESA Hubble copy. New Horizons launched January 19, 2006 and flew past Pluto July 14, 2015 (3,462 days, 'more than nine years' is right). Pluto was inside Neptune's orbit February 1979 to February 1999. Sputnik Planitia is the western lobe of Tombaugh Regio, about 1,000 kilometers (600 miles) per NASA. The current Wikipedia Sputnik Planitia article gives the basin as about 1,400 by 1,200 kilometers, so keep 'about' and do not tighten the number. Pluto is about 2,377 kilometers, about two thirds of the Moon's diameter and about one sixth of its mass, at a 5.9 billion kilometer mean distance; all verified. 3) Vote date: use August 24, 2006 (iau0603 is dated 24 August, Prague, Closing Ceremony). NASA's Eris timeline 'Aug 26' is an error, so the cut item's reasoning was wrong, and the date can come back. 4) Pages that failed to load: CBC (403), Britannica Pluto and Kuiper belt (403), iau.org iau0603 and the resolution PDF (404), iauarchive.eso.org (502), JHU Hub (403), SpaceNews (429). Britannica quotes were not confirmed on the page; each Britannica claim has a second source that was confirmed. checked_urls counts pages that loaded and were read: 29."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the script against its two-source claims and the verifier fixes (incl. the Arrokoth/largest-object wording fix); contact sheet read frame by frame, card-only black segments, thumbnail at 168 px, loudness (-15.3 LUFS, -0.3 dBTP), ASR read-back >=0.967 per chapter",
+  "date": "2026-12-06 02:14 IST"
+ },
+ "script": {
+  "slug": "pluto_not_planet",
+  "search_question": "why is pluto not a planet anymore",
+  "youtube_title": "Why Pluto Is Not a Planet Anymore: The 2006 Vote Explained",
+  "alt_titles": [
+   "Why Isn't Pluto a Planet? The Three Tests It Failed",
+   "How Pluto Became a Dwarf Planet, From Tombaugh to New Horizons"
+  ],
+  "thumb_text": [
+   "NOT A PLANET?",
+   "THE 3RD TEST"
+  ],
+  "description_intro": "Pluto stopped being called a planet in 2006, when the International Astronomical Union voted on a formal definition with three tests, and Pluto failed the one about clearing its orbital neighborhood. This video follows the story from Clyde Tombaugh's 1930 discovery at Lowell Observatory, through the moon Charon, the Kuiper belt and Eris, to the vote in Prague, the ongoing debate, and New Horizons' close look at Pluto's frozen heart.",
+  "tags": [
+   "why is pluto not a planet anymore",
+   "why is pluto not a planet",
+   "is pluto a planet",
+   "pluto dwarf planet",
+   "IAU definition of a planet",
+   "pluto 2006 vote",
+   "clyde tombaugh pluto discovery",
+   "kuiper belt",
+   "eris dwarf planet",
+   "new horizons pluto",
+   "sputnik planitia",
+   "pluto heart"
+  ],
+  "chapters": [
+   {
+    "title": "Why Pluto Is Not a Planet",
+    "wiki": "Pluto",
+    "image_queries": [
+     "Pluto New Horizons true color",
+     "Pluto global mosaic New Horizons",
+     "Pluto and Charon New Horizons composite",
+     "IAU 2006 General Assembly Prague"
+    ],
+    "topic_words": [
+     "Pluto",
+     "New Horizons",
+     "dwarf planet"
+    ],
+    "text": "Pluto is not a planet anymore because in 2006 the International Astronomical Union defined the word planet, and Pluto fails one of its three tests. It orbits the Sun and it is round, but it has not cleared the neighborhood around its orbit. Since that decision, Pluto has been classified as a dwarf planet.\n\nThat vote was the end of a long story. We will follow it from a telescope in Arizona, to a moon that revealed Pluto's true mass, to a crowd of icy worlds beyond Neptune. Then we will sit in on the vote in Prague, hear from scientists who still disagree, and fly past Pluto's great frozen heart."
+   },
+   {
+    "title": "The Hunt for Planet X",
+    "wiki": "Clyde_Tombaugh",
+    "image_queries": [
+     "Clyde Tombaugh",
+     "Pluto discovery plates 1930",
+     "Lowell Observatory Pluto telescope dome",
+     "Percival Lowell"
+    ],
+    "topic_words": [
+     "Tombaugh",
+     "Lowell",
+     "Pluto discovery",
+     "Planet X"
+    ],
+    "text": "In the early 1900s, the wealthy Bostonian Percival Lowell became convinced that an unseen planet lay beyond Neptune. He believed its gravity explained small oddities in the orbits of Uranus and Neptune. He called it Planet X, and his observatory in Flagstaff, Arizona, searched for it until his death in 1916.\n\nThe search resumed in 1929 with a new assistant, Clyde Tombaugh. He was a 23-year-old farm boy from Kansas who had largely taught himself astronomy. He had mailed the observatory his drawings of Jupiter and Mars, and it offered him a job.\n\nHis method was simple but tedious. On clear nights, he photographed each patch of sky twice, several days apart, on large glass plates. By day, he examined each pair with a blink comparator, a device that flipped his view rapidly back and forth between them. Each plate held thousands of stars, and he worked through them section by section. Distant stars stayed in place. Anything that had moved would seem to jump.\n\nOn February 18, 1930, after nearly a year of searching, Tombaugh found a faint dot that had shifted between plates taken in late January. It was a tiny point of light, with no visible disk. But it lay beyond Neptune, roughly where Lowell's predicted planet should have been.\n\nLowell Observatory announced the discovery on March 13, 1930, and the new world was hailed as the ninth planet.\n\nIts name came from Venetia Burney, an eleven-year-old schoolgirl in Oxford, England. She suggested Pluto, the Roman god of the underworld."
+   },
+   {
+    "title": "The Moon That Weighed Pluto",
+    "wiki": "Charon_(moon)",
+    "image_queries": [
+     "Charon discovery image 1978 Christy",
+     "Charon New Horizons enhanced color",
+     "Pluto and Charon Hubble",
+     "Pluto Charon Moon Earth size comparison"
+    ],
+    "topic_words": [
+     "Charon",
+     "Pluto",
+     "moon"
+    ],
+    "text": "For decades after its discovery, even Pluto's basic size and mass were difficult to determine. Some astronomers already doubted that something so faint could pull on Uranus and Neptune.\n\nThe answer came in June 1978, from photographs taken at the United States Naval Observatory station in the same Arizona town. Studying them in Washington, astronomer James Christy noticed that Pluto's image looked oddly stretched. The bulge came and went in a regular cycle, and it turned out to be a moon. Christy named it Charon, after the ferryman of the underworld in Greek myth. Charon is about half the size of Pluto, so the two are often described as a double system. Pluto spins once every six days and nine hours, and Charon circles it in the same time, so Charon hovers over the same spot on Pluto's surface.\n\nA moon is a gift to astronomers, because its orbit reveals the mass of the world it circles. Charon's orbit showed that Pluto has only about two tenths of one percent of Earth's mass. That is far too little to disturb the orbits of Uranus or Neptune. Tombaugh had found a real world, but not the massive Planet X that Lowell had imagined.\n\nToday we know Pluto is about 2,377 kilometers across. That is only about two thirds the width of our Moon. Pluto's mass is even more modest, about one sixth of the Moon's.\n\nPicture a world smaller than our Moon, sharing its sky with a companion half its size, nearly six billion kilometers from the Sun on average."
+   },
+   {
+    "title": "A Crowd Beyond Neptune",
+    "wiki": "Kuiper_belt",
+    "image_queries": [
+     "Kuiper belt diagram",
+     "1992 QB1 discovery",
+     "Eris and Dysnomia Hubble",
+     "Eris discovery images Palomar"
+    ],
+    "topic_words": [
+     "Kuiper belt",
+     "Eris",
+     "trans-Neptunian"
+    ],
+    "text": "For 62 years after its discovery, Pluto seemed to travel alone beyond Neptune. Then, in 1992, astronomers David Jewitt and Jane Luu found a small icy body orbiting even farther from the Sun.\n\nMany more soon followed. Within about 20 years, astronomers had found more than a thousand others. Together they belong to the Kuiper belt, a vast ring of icy bodies beyond Neptune, left over from the birth of the solar system. Astronomers now think it holds millions of small icy objects. A whole group of them moves in the same rhythm with Neptune as Pluto does, and astronomers call them the plutinos. So Pluto was never a lonely outpost at the edge of the solar system. It was simply the first Kuiper belt object anyone had found, and it is still the largest one known.\n\nIn January 2005, a team led by Mike Brown of Caltech found another distant world in survey images from Palomar Observatory. Its discovery images had been taken back in 2003. NASA's own news release called it the tenth planet. Today we call it Eris. It is about the same size as Pluto, but it has about a quarter more mass. Eris has a small moon, Dysnomia, and its orbit let astronomers weigh Eris, just as Charon had weighed Pluto.\n\nEris made one question impossible to avoid: what exactly is a planet? Brown's team had found several other large worlds beyond Neptune too, and more seemed sure to follow. Astronomers needed a clear rule, and the job fell to the International Astronomical Union."
+   },
+   {
+    "title": "The Vote in Prague",
+    "wiki": "IAU_definition_of_planet",
+    "image_queries": [
+     "IAU 2006 General Assembly Prague",
+     "IAU planet definition vote 2006",
+     "Pluto orbit Neptune orbit diagram",
+     "dwarf planets size comparison Ceres Pluto Eris"
+    ],
+    "topic_words": [
+     "IAU",
+     "planet definition",
+     "dwarf planet",
+     "Pluto orbit"
+    ],
+    "text": "In August 2006, the International Astronomical Union held its General Assembly in Prague. On August twenty-fourth, at the closing ceremony, the members present voted on a definition of the word planet. Only about 424 astronomers were in the hall for the vote, out of a membership of about 9,000. Earlier that week, members had already turned against a broader draft written by a special committee.\n\nUnder the definition they passed, a planet must do three things. It must orbit the Sun. It must have enough mass for its own gravity to pull it into a nearly round shape. And it must have cleared the neighborhood around its orbit. That left eight planets, from Mercury out to Neptune.\n\nPluto passes the orbit test and the roundness test. It fails the last one. Pluto shares its region with many Kuiper belt objects, and it does not dominate them. In other words, Pluto is a large member of a crowd, not the ruler of its own lane. Its orbit even crosses Neptune's. From 1979 to 1999, Pluto was actually closer to the Sun than Neptune was.\n\nThe two will never collide, though. Pluto circles the Sun twice for every three orbits of Neptune, and that locked rhythm keeps them apart.\n\nBodies that are round and orbit the Sun, but have not cleared their neighborhood and are not moons, received a new name: dwarf planets. The IAU stated that dwarf planets are a separate class, not a kind of planet. The first members were Ceres, Pluto, and the world soon named Eris. Pluto was also named the prototype of a new family of icy worlds beyond Neptune."
+   },
+   {
+    "title": "The Debate and the Frozen Heart",
+    "wiki": "New_Horizons",
+    "image_queries": [
+     "Alan Stern New Horizons",
+     "New Horizons spacecraft",
+     "Tombaugh Regio Pluto heart",
+     "Sputnik Planitia close-up New Horizons"
+    ],
+    "topic_words": [
+     "New Horizons",
+     "Sputnik Planitia",
+     "Tombaugh Regio",
+     "Pluto"
+    ],
+    "text": "Not everyone accepted the result. Alan Stern, the principal investigator of NASA's New Horizons mission, noted that less than five percent of the world's astronomers had voted. He called the definition sloppy and technically incorrect. He also argued that Earth and Jupiter have not fully cleared their orbits either. Many planetary scientists, including Stern, prefer a simpler rule: anything made round by its own gravity, but too small to be a star, is a planet, even a large moon. Others, including Mike Brown, who found Eris, support the IAU decision. More than a decade later, the debate was still going.\n\nWhile astronomers argued, a spacecraft was already on its way. New Horizons had launched months before the vote, carrying a small portion of Clyde Tombaugh's ashes. After a journey of more than nine years, it flew past Pluto on July 14, 2015. It was the first spacecraft to explore Pluto up close.\n\nThe images showed a far more active world than scientists had expected. Across one side stretches a bright, heart-shaped region called Tombaugh Regio. Its western lobe, Sputnik Planitia, is a vast plain of nitrogen ice about 1,000 kilometers across, or roughly 600 miles. The ice slowly overturns in huge cells, a little like a simmering pot of soup. New Horizons found no impact craters on this plain, which means its surface is probably less than about ten million years old.\n\nSo Pluto is not a planet because it has not cleared its orbital neighborhood, yet up close it proved to be a strikingly active world."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "Pluto is not a planet anymore because in 2006 the International Astronomical Union defined the word planet, and Pluto fails one of its three tests.",
+    "sources": [
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "In August 2006, the International Astronomical Union (IAU) adopted a new definition of the term planet"
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "In 2006, much to the disappointment of children around the world, the International Astronomical Union redefined the term “planet.” The new definition of a planet requires an object to orbit a star, be large enough to be made round by gravity, and have cleared its orbit of other debris. The third criterion disqualifies Pluto, which is now known as a dwarf planet."
+     }
+    ]
+   },
+   {
+    "sentence": "It orbits the Sun and it is round, but it has not cleared the neighborhood around its orbit.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "According to the 2006 IAU Resolution, \"a dwarf planet is an object in orbit around the Sun that is large enough to pull itself into a nearly round shape but has not been able to clear its orbit of debris.\" The IAU stated that Pluto falls into the dwarf planet category"
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto fails to meet the third condition."
+     }
+    ]
+   },
+   {
+    "sentence": "Since that decision, Pluto has been classified as a dwarf planet.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/",
+      "quote": "Pluto was long considered our ninth planet, but the International Astronomical Union reclassified Pluto as a dwarf planet in 2006."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "In August 2006 the International Astronomical Union (IAU), the organization charged by the scientific community with classifying astronomical objects, voted to remove Pluto from the list of planets and give it the new classification of dwarf planet ."
+     }
+    ]
+   },
+   {
+    "sentence": "We will follow it from a telescope in Arizona, to a moon that revealed Pluto's true mass, to a crowd of icy worlds beyond Neptune.",
+    "sources": [
+     {
+      "name": "Lowell Observatory: Pluto Discovery Dome",
+      "url": "https://lowell.edu/discover/pluto-discovery/",
+      "quote": "Take a self-guided tour through the dome that houses the 13-inch Lawrence Lowell Astrograph, the historic instrument used by observatory assistant Clyde Tombaugh to discover Pluto in 1930."
+     },
+     {
+      "name": "Lowell Observatory: Pluto Discovery Dome",
+      "url": "https://lowell.edu/discover/pluto-discovery/",
+      "quote": "Lowell Observatory is a 501(c)(3) nonprofit research institution located in Flagstaff, Arizona."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Pluto’s mass was not known until 1978, when its moon Charon was discovered."
+     },
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "The Kuiper Belt is located in the outer reaches of our solar system beyond the orbit of Neptune."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "In 1978, the discovery of Pluto's moon Charon allowed the measurement of Pluto's mass for the first time"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/dwarf-planets/pluto/facts/ : 'Charon is about half the size of Pluto itself, making it the largest satellite relative to the planet it orbits in our solar system.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Then we will sit in on the vote in Prague, hear from scientists who still disagree, and fly past Pluto's great frozen heart.",
+    "sources": [
+     {
+      "name": "PBS NOVA: In Defense of Pluto",
+      "url": "https://www.pbs.org/wgbh/nova/space/defense-pluto.html",
+      "quote": "At a meeting in Prague, the International Astronomical Union, or IAU, adopted a new definition for planethood, leaving the solar system with only eight planets."
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "Many astronomers were also unable or chose not to make the trip to Prague and, thus, cast no vote."
+     },
+     {
+      "name": "CBC News: The politics of Pluto (2017)",
+      "url": "https://www.cbc.ca/news/science/pluto-scientists-battle-planet-definition-1.4032382",
+      "quote": "More than 10 years after Pluto was demoted from planet to dwarf planet, the debate continues"
+     },
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "Stunning photographs showed a vast heart-shaped nitrogen glacier (named Sputnik Planitia for Sputnik 1, Earth’s first artificial satellite) on the surface."
+     }
+    ]
+   },
+   {
+    "sentence": "In the early 1900s, the wealthy Bostonian Percival Lowell became convinced that an unseen planet lay beyond Neptune.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "In 1906, Percival Lowell—a wealthy Bostonian who had founded Lowell Observatory in Flagstaff, Arizona, in 1894—started an extensive project in search of a possible ninth planet, which he termed \"Planet X\"."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Lowell had observed some peculiarity in the orbits of Neptune and Uranus and figured there must be another planet with a mass comparable to Neptune’s orbiting the sun beyond Neptune."
+     }
+    ]
+   },
+   {
+    "sentence": "He believed its gravity explained small oddities in the orbits of Uranus and Neptune.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Lowell had observed some peculiarity in the orbits of Neptune and Uranus and figured there must be another planet"
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Astronomers initially calculated its mass based on its presumed effect on Neptune and Uranus."
+     }
+    ]
+   },
+   {
+    "sentence": "He called it Planet X, and his observatory in Flagstaff, Arizona, searched for it until his death in 1916.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Lowell and his observatory conducted his search, using mathematical calculations made by Elizabeth Williams, until his death in 1916, but to no avail."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Lowell searched for the planet, which he called Planet X, from 1905 to his death in 1916."
+     },
+     {
+      "name": "Lowell Observatory: Pluto Discovery Dome",
+      "url": "https://lowell.edu/discover/pluto-discovery/",
+      "quote": "Lowell Observatory is a 501(c)(3) nonprofit research institution located in Flagstaff, Arizona."
+     }
+    ]
+   },
+   {
+    "sentence": "The search resumed in 1929 with a new assistant, Clyde Tombaugh.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "the search for Planet X did not resume until 1929. Vesto Melvin Slipher, the observatory director, gave the job of locating Planet X to 23-year-old Clyde Tombaugh"
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Slipher assigned the task to Tombaugh, who arrived in Flagstaff in January 1929."
+     },
+     {
+      "name": "Lowell Observatory: Pluto Discovery Dome",
+      "url": "https://lowell.edu/discover/pluto-discovery/",
+      "quote": "the historic instrument used by observatory assistant Clyde Tombaugh to discover Pluto in 1930."
+     }
+    ]
+   },
+   {
+    "sentence": "He was a 23-year-old farm boy from Kansas who had largely taught himself astronomy.",
+    "sources": [
+     {
+      "name": "Wikipedia: Clyde Tombaugh",
+      "url": "https://en.wikipedia.org/wiki/Clyde_Tombaugh",
+      "quote": "Born in Illinois, and raised on farms in Kansas, Tombaugh was largely self-taught in astronomy and optical engineering"
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "In early 1930, Pluto was discovered by a farm boy from Kansas with no formal training in astronomy."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "gave the job of locating Planet X to 23-year-old Clyde Tombaugh"
+     }
+    ]
+   },
+   {
+    "sentence": "He had mailed the observatory his drawings of Jupiter and Mars, and it offered him a job.",
+    "sources": [
+     {
+      "name": "Wikipedia: Clyde Tombaugh",
+      "url": "https://en.wikipedia.org/wiki/Clyde_Tombaugh",
+      "quote": "He sent drawings of Jupiter and Mars to the Lowell Observatory, at Flagstaff, Arizona, which offered him a job."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "By 1928 Tombaugh had built his third backyard telescope and used it to make drawings of Mars and Jupiter. He sent these to Vesto M. Slipher, the director of the Lowell Observatory in Flagstaff, Arizona, asking for comments. After a short correspondence, Slipher offered him a job at the observatory."
+     }
+    ]
+   },
+   {
+    "sentence": "His method was simple but tedious.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "It was incredibly tedious work requiring intense concentration"
+     },
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "spending weeks and months searching vast depths of space looking for something moving among the thousands of stars exposed on those plates."
+     }
+    ]
+   },
+   {
+    "sentence": "On clear nights, he photographed each patch of sky twice, several days apart, on large glass plates.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "For each region, Tombaugh made two photos, taken several days apart."
+     },
+     {
+      "name": "Lowell Observatory: Pluto Discovery Dome",
+      "url": "https://lowell.edu/discover/pluto-discovery/",
+      "quote": "See how Tombaugh captured wide-field images using 14″ x 17″ glass photographic plates"
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Tombaugh's task was to systematically image the night sky in pairs of photographs"
+     }
+    ]
+   },
+   {
+    "sentence": "By day, he examined each pair with a blink comparator, a device that flipped his view rapidly back and forth between them.",
+    "sources": [
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "He then developed those plates, and during the day compared them"
+     },
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "Tombaugh operated the instrument, built by the Zeiss company and popularly called a “blink comparator,” by rotating a small dial that flipped a mirror back and forth between the beams from two microscopes."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Using a blink comparator, he rapidly shifted back and forth between views of each of the plates to create the illusion of movement of any objects that had changed position or appearance between photographs."
+     }
+    ]
+   },
+   {
+    "sentence": "Distant stars stayed in place.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Distant stars would appear in the same position on both plates, but a planet would have moved in the several days between the two exposures."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "then examine each pair and determine whether any objects had shifted position."
+     }
+    ]
+   },
+   {
+    "sentence": "Anything that had moved would seem to jump.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "if an object had moved between the two exposures, Tombaugh would see a blink."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "to create the illusion of movement of any objects that had changed position or appearance between photographs."
+     }
+    ]
+   },
+   {
+    "sentence": "On February 18, 1930, after nearly a year of searching, Tombaugh found a faint dot that had shifted between plates taken in late January.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "On February 18, 1930, after nearly a year's search, Tombaugh discovered a possible moving object on photographic plates taken on January 23 and 29."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Amateur American astronomer Clyde Tombaugh found Pluto in the constellation Gemini on February 18, 1930."
+     },
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "Blinking between two plates taken on January 23 and 29, 1930, he found something."
+     }
+    ]
+   },
+   {
+    "sentence": "It was a tiny point of light, with no visible disk.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Though exciting, the planet was tiny, just a dot on the photograph"
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Once Pluto was found, its faintness and lack of a viewable disc cast doubt on the idea that it was Lowell's Planet X."
+     }
+    ]
+   },
+   {
+    "sentence": "Lowell Observatory announced the discovery on March 13, 1930, and the new world was hailed as the ninth planet.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Tombaugh told Slipher he had found Planet X, and on March 13, 1930, the Observatory announced the finding of the new object."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "news of the discovery was telegraphed to the Harvard College Observatory on March 13, 1930."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "The object was immediately hailed as the ninth planet."
+     },
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "Discovered in 1930, Pluto was long considered our solar system's ninth planet."
+     }
+    ]
+   },
+   {
+    "sentence": "Its name came from Venetia Burney, an eleven-year-old schoolgirl in Oxford, England.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "The first had been from Venetia Burney (1918–2009), an eleven-year-old schoolgirl in Oxford, England, who was interested in classical mythology."
+     },
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "In 1930, Venetia Burney of Oxford, England, suggested to her grandfather that the new discovery be named for the Roman god of the underworld."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "The name was suggested by an 11 year old girl in England."
+     }
+    ]
+   },
+   {
+    "sentence": "She suggested Pluto, the Roman god of the underworld.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "In 1930, Venetia Burney of Oxford, England, suggested to her grandfather that the new discovery be named for the Roman god of the underworld."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Later that month the object was officially named Pluto, after the Roman god of the underworld, who could make himself invisible."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "The first had been from Venetia Burney"
+     }
+    ]
+   },
+   {
+    "sentence": "For decades after its discovery, even Pluto's basic size and mass were difficult to determine.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Indeed, for decades, such basic information as its radius and mass had been difficult to determine."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Estimates of Pluto's mass were revised downward throughout the 20th century."
+     }
+    ]
+   },
+   {
+    "sentence": "Some astronomers already doubted that something so faint could pull on Uranus and Neptune.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "some astronomers doubted whether it was massive enough to affect the orbit of Uranus and Neptune."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Once Pluto was found, its faintness and lack of a viewable disc cast doubt on the idea that it was Lowell's Planet X."
+     }
+    ]
+   },
+   {
+    "sentence": "The answer came in June 1978, from photographs taken in the same Arizona town.",
+    "sources": [
+     {
+      "name": "NASA Science: Charon",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+      "quote": "Charon was discovered in June 1978 by James Christy and Robert Harrington at the U.S. Naval Observatory in Flagstaff, Arizona – about six miles from where Pluto was discovered at the Lowell Observatory."
+     },
+     {
+      "name": "Wikipedia: Charon (moon)",
+      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
+      "quote": "It was discovered in 1978 at the United States Naval Observatory in Washington, D.C., using photographic plates taken at the United States Naval Observatory Flagstaff Station (NOFS)."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Charon_(moon) : 'discovered in 1978 at the United States Naval Observatory in Washington, D.C., using photographic plates taken at the United States Naval Observatory Flagstaff Station'"
+     }
+    ]
+   },
+   {
+    "sentence": "Studying photographs taken at the United States Naval Observatory station in Flagstaff, astronomer James Christy noticed that Pluto's image looked oddly stretched.",
+    "sources": [
+     {
+      "name": "NASA Science: Charon",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+      "quote": "Christy noticed images of Pluto were strangely elongated."
+     },
+     {
+      "name": "Wikipedia: Charon (moon)",
+      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
+      "quote": "Charon was discovered by United States Naval Observatory astronomer James Christy, using the 1.55-meter (61 in) telescope at United States Naval Observatory Flagstaff Station (NOFS)."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Charon_(moon) : 'It was discovered in 1978 at the United States Naval Observatory in Washington, D.C., using photographic plates taken at the United States Naval Observatory Flagstaff Station (NOFS).' ; https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon : Christy 'reviewed photographs of the planet taken with the 61-inch telescope at the observatory's Flagstaff Station in Arizona.'"
+     }
+    ]
+   },
+   {
+    "sentence": "The bulge came and went in a regular cycle, and it turned out to be a moon.",
+    "sources": [
+     {
+      "name": "NASA Science: Charon",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+      "quote": "The direction of elongation cycled back and forth over 6.39 days – Pluto's rotation period."
+     },
+     {
+      "name": "NASA Science: Charon",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+      "quote": "Additional images confirmed he had discovered the first known moon of Pluto."
+     },
+     {
+      "name": "Wikipedia: Charon (moon)",
+      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
+      "quote": "Christy noticed that a slight elongation appeared periodically."
+     }
+    ]
+   },
+   {
+    "sentence": "Christy named it Charon, after the ferryman of the underworld in Greek myth.",
+    "sources": [
+     {
+      "name": "NASA Science: Charon",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+      "quote": "Christy proposed the name Charon after the mythological ferryman who carried souls across the river Acheron, one of the five mythical rivers that surrounded Pluto's underworld."
+     },
+     {
+      "name": "Wikipedia: Charon (moon)",
+      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
+      "quote": "Charon (; Ancient Greek: Χάρων) is the ferryman of the underworld in Greek mythology, closely associated with the god Pluto."
+     }
+    ]
+   },
+   {
+    "sentence": "Charon is about half the size of Pluto, so the two are often described as a double system.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "Charon is about half the size of Pluto itself, making it the largest satellite relative to the planet it orbits in our solar system. Pluto and Charon are often referred to as a \"double planet.\""
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Its largest moon , Charon , is close enough in size to Pluto that it has become common to refer to the two bodies as a double system."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Charon (the largest and the diameter of which is just over half that of Pluto)"
+     }
+    ]
+   },
+   {
+    "sentence": "A moon is a gift to astronomers, because its orbit reveals the mass of the world it circles.",
+    "sources": [
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Dysnomia and other small moons around planets and dwarf planets allow astronomers to calculate the mass of the parent body."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "The discovery of Pluto's satellite Charon in 1978 enabled a determination of the mass of the Pluto–Charon system by application of Newton's formulation of Kepler's third law."
+     }
+    ]
+   },
+   {
+    "sentence": "Charon's orbit showed that Pluto has only about two tenths of one percent of Earth's mass.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "In 1978, the discovery of Pluto's moon Charon allowed the measurement of Pluto's mass for the first time: roughly 0.2% that of Earth"
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "Pluto’s mass was not known until 1978, when its moon Charon was discovered. Pluto’s mass is about 0.002 that of Earth"
+     }
+    ]
+   },
+   {
+    "sentence": "That is far too little to disturb the orbits of Uranus or Neptune.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "far too small to account for the discrepancies in the orbit of Uranus."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "making it much too small to influence the orbit of Neptune."
+     }
+    ]
+   },
+   {
+    "sentence": "Tombaugh had found a real world, but not the massive Planet X that Lowell had imagined.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "figured there must be another planet with a mass comparable to Neptune’s orbiting the sun beyond Neptune."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "As of 2000 the majority of scientists agreed that Planet X, as Lowell defined it, does not exist."
+     }
+    ]
+   },
+   {
+    "sentence": "Today we know Pluto is about 2,377 kilometers across.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "Pluto has an equatorial diameter of about 1,477 miles (2,377 kilometers)."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto's diameter is 2,376.6±1.6 km"
+     }
+    ]
+   },
+   {
+    "sentence": "That is only about two thirds the width of our Moon.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "Pluto is about two-thirds the diameter of Earth's Moon"
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "it is only about two-thirds the size of Earth’s Moon ."
+     }
+    ]
+   },
+   {
+    "sentence": "Pluto's mass is even more modest, about one sixth of the Moon's.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "Due to its lower density, Pluto's mass is about one-sixth that of Earth's Moon."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "its mass is (1.303±0.003)×1022 kg, 17.7% that of the Moon (0.22% that of Earth)."
+     }
+    ]
+   },
+   {
+    "sentence": "Picture a world smaller than our Moon, sharing its sky with a companion half its size, nearly six billion kilometers from the Sun on average.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "But on average, Pluto is 3.7 billion miles (5.9 billion kilometers) away from the Sun, or 39 AU."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Pluto’s mean distance from the Sun , about 5.9 billion km (3.7 billion miles or 39.5 astronomical units ), gives it an orbit larger than that of the outermost planet , Neptune ."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Charon is by far the largest, being fully half the size of Pluto."
+     }
+    ]
+   },
+   {
+    "sentence": "For 62 years after its discovery, Pluto seemed to travel alone beyond Neptune.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "Evidence mounted that Pluto was a KBO that just happened to have been discovered 62 years before 1992 QB 1"
+     },
+     {
+      "name": "Wikipedia: Kuiper belt",
+      "url": "https://en.wikipedia.org/wiki/Kuiper_belt",
+      "quote": "In 1987, astronomer David C. Jewitt, then at MIT, became increasingly puzzled by \"the apparent emptiness of the outer Solar System\"."
+     }
+    ]
+   },
+   {
+    "sentence": "Then, in 1992, astronomers David Jewitt and Jane Luu found a small icy body orbiting even farther from the Sun.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "In 1992 American astronomer David Jewitt and graduate student Jane Luu discovered (15760) 1992 QB 1 , which was considered the first KBO."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "This is outside the orbit of Pluto , which has a mean radius of 39.5 AU"
+     },
+     {
+      "name": "Wikipedia: Kuiper belt",
+      "url": "https://en.wikipedia.org/wiki/Kuiper_belt",
+      "quote": "Finally, after five years of searching, Jewitt and Luu announced on 30 August 1992 the \"Discovery of the candidate Kuiper belt object 1992 QB1\"."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto's true place in the Solar System began to reveal itself only in 1992, when astronomers began to find small icy objects beyond Neptune"
+     }
+    ]
+   },
+   {
+    "sentence": "Many more soon followed.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "The discovery of 1992 QB 1 alerted astronomers to the feasibility of detecting other KBOs, and within 20 years about 1,500 had been discovered."
+     },
+     {
+      "name": "Wikipedia: Kuiper belt",
+      "url": "https://en.wikipedia.org/wiki/Kuiper_belt",
+      "quote": "Over one thousand bodies were found in a belt in the twenty years (1992–2012), after finding 1992 QB1"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/solar-system/kuiper-belt/facts/ : 'In 1930, Pluto became the first Kuiper Belt object to be discovered.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Within about 20 years, astronomers had found more than a thousand others.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "within 20 years about 1,500 had been discovered."
+     },
+     {
+      "name": "Wikipedia: Kuiper belt",
+      "url": "https://en.wikipedia.org/wiki/Kuiper_belt",
+      "quote": "Over one thousand bodies were found in a belt in the twenty years (1992–2012), after finding 1992 QB1"
+     }
+    ]
+   },
+   {
+    "sentence": "Together they belong to the Kuiper belt, a vast ring of icy bodies beyond Neptune, left over from the birth of the solar system.",
+    "sources": [
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "The Kuiper Belt is an enormous, donut-shaped volume of space in the outer solar system."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Pluto is a large member of the Kuiper belt , a collection of debris of ice and rock left over from the formation of the solar system and now revolving around the Sun beyond Neptune’s orbit ."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto (minor-planet number 134340) is a dwarf planet in the Kuiper belt, a ring of bodies beyond the orbit of Neptune."
+     }
+    ]
+   },
+   {
+    "sentence": "So Pluto was never a lonely outpost at the edge of the solar system.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "From 1992 onward, many bodies were discovered orbiting in the same volume as Pluto, showing that Pluto is part of a population of objects called the Kuiper belt."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "The change reflects astronomers’ realization that Pluto is a large member of the Kuiper belt"
+     }
+    ]
+   },
+   {
+    "sentence": "It was simply the first Kuiper belt object anyone had found, and it is still the largest one known.",
+    "sources": [
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "In 1930, Pluto became the first Kuiper Belt object to be discovered."
+     },
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "and it's the largest object in the region, even though another object similar in size, called Eris, has a slightly higher mass."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto was discovered in 1930 by Clyde W. Tombaugh, making it the first known object in the Kuiper belt."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto is the largest member of the Kuiper belt"
+     }
+    ]
+   },
+   {
+    "sentence": "In January 2005, a team led by Mike Brown of Caltech found another distant world in survey images from Palomar Observatory.",
+    "sources": [
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Eris was discovered on Jan. 5, 2005, from data obtained on Oct. 21, 2003, during a Palomar Observatory survey of the outer solar system by Mike Brown, a professor of planetary astronomy at the California Institute of Technology"
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "Eris was discovered in January 2005 by a Palomar Observatory–based team led by Mike Brown and verified later that year."
+     }
+    ]
+   },
+   {
+    "sentence": "NASA's own news release called it the tenth planet.",
+    "sources": [
+     {
+      "name": "NASA JPL news release, July 2005",
+      "url": "https://www.jpl.nasa.gov/news/nasa-funded-scientists-discover-tenth-planet/",
+      "quote": "NASA-Funded Scientists Discover Tenth Planet"
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "Because Eris appeared to be larger than Pluto, NASA initially described it as the Solar System's tenth planet."
+     }
+    ]
+   },
+   {
+    "sentence": "Today we call it Eris.",
+    "sources": [
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Sep 14, 2006: The International Astronomical Union (IAU) announces that the dwarf planet known as Xena will be called Eris, after the Greek goddess of discord."
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "It was named in September 2006 after the Greco-Roman goddess of strife and discord."
+     }
+    ]
+   },
+   {
+    "sentence": "It is about the same size as Pluto, but it has about a quarter more mass.",
+    "sources": [
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "another object similar in size, called Eris, has a slightly higher mass."
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "This makes Eris a little smaller than Pluto, which is 2376.6±1.6 km across, although Eris is more massive."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet) : 'Eris is 27% more massive than Pluto' ; 'a little smaller than Pluto, which is 2376.6±1.6 km across, although Eris is more massive.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Eris made one question impossible to avoid: what exactly is a planet?",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "The debate became unavoidable when, in July 2005, these astronomers announced the discovery of a new object, Eris"
+     },
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "The discovery of Eris help trigger a debate in the scientific community that led to the International Astronomical Union's decision in 2006 to clarify the definition of a planet."
+     }
+    ]
+   },
+   {
+    "sentence": "Brown's team had found several other large worlds beyond Neptune too, and more seemed sure to follow.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "says Mike Brown, an astronomer at the California Institute of Technology who created the need for a stricter definition through his discovery of several massive objects in orbits beyond Pluto's."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Many of these objects were initially measured as larger than or equal in size to Pluto, igniting a debate over whether or not to consider them planets."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.scientificamerican.com/article/astronomers-relegate-plut/ : 'Mike Brown ... who created the need for a stricter definition through his discovery of several massive objects in orbits beyond Pluto's.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Astronomers needed a clear rule, and the job fell to the International Astronomical Union.",
+    "sources": [
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "After months of debate about how to classify Eris, the International Astronomical Union votes to change the definition of a planet."
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "the IAU delegated a group of astronomers to develop a sufficiently precise definition of the term planet to decide the issue."
+     }
+    ]
+   },
+   {
+    "sentence": "In August 2006, the International Astronomical Union held its General Assembly in Prague.",
+    "sources": [
+     {
+      "name": "Space.com: Should Pluto Be a Planet Again? (2019)",
+      "url": "https://www.space.com/pluto-planet-debate-2019-alan-stern-iau.html",
+      "quote": "The vote took place at the August 2006 IAU meeting in Prague"
+     },
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "The IAU members gathered at the 2006 General Assembly agreed that a \"planet\" is defined as"
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "Many astronomers were also unable or chose not to make the trip to Prague and, thus, cast no vote."
+     }
+    ]
+   },
+   {
+    "sentence": "On August twenty-fourth, at the closing ceremony, the members present voted on a definition of the word planet.",
+    "sources": [
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "the final vote was taken on the last day of the 10-day event"
+     },
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "six IAU Resolutions were also passed at the Closing Ceremony of the General Assembly"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.astro.com/swisseph/iau_pr.htm?nhor=1 (mirror of IAU press release iau0603): '24. August 2006, Prague' ... 'six IAU Resolutions were also passed at the Closing Ceremony of the General Assembly'; https://en.wikipedia.org/wiki/IAU_definition_of_planet : 'passed on 24 August 2006 under the Resolution 5A of the 26th General Assembly'; https://cordis.europa.eu/event/id/26114-26th-general-assembly-of-the-international-astronomical-union : held in Prague 'from 14 to 25 August 2006'"
+     }
+    ]
+   },
+   {
+    "sentence": "Only about 424 astronomers were in the hall for the vote, out of a membership of about 9,000.",
+    "sources": [
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "Only 424 astronomers were present for the vote"
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "the relatively small percentage of the 9000-strong IAU membership who participated."
+     },
+     {
+      "name": "Space.com: Should Pluto Be a Planet Again? (2019)",
+      "url": "https://www.space.com/pluto-planet-debate-2019-alan-stern-iau.html",
+      "quote": "which included 424 voting members (out of a total membership of 9,000)."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/IAU_definition_of_planet : 'Only 424 astronomers were present for the vote'; https://www.space.com/pluto-planet-debate-2019-alan-stern-iau.html : '424 voting members (out of a total membership of 9,000)'"
+     }
+    ]
+   },
+   {
+    "sentence": "Under the definition they passed, a planet must do three things.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "agreed that a \"planet\" is defined as a celestial body that (a) is in orbit around the Sun, (b) has sufficient mass for its self-gravity to overcome rigid body forces so that it assumes a hydrostatic equilibrium (nearly round) shape, and (c) has cleared the neighbourhood around its orbit."
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "(1) A planet [1] is a celestial body that (a) is in orbit around the Sun, (b) has sufficient mass for its self-gravity to overcome rigid body forces so that it assumes a hydrostatic equilibrium (nearly round) shape, and (c) has cleared the neighbourhood around its orbit."
+     }
+    ]
+   },
+   {
+    "sentence": "It must orbit the Sun.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "(a) is in orbit around the Sun"
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "(a) is in orbit around the Sun"
+     }
+    ]
+   },
+   {
+    "sentence": "It must have enough mass for its own gravity to pull it into a nearly round shape.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "(b) has sufficient mass for its self-gravity to overcome rigid body forces so that it assumes a hydrostatic equilibrium (nearly round) shape"
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "(b) has sufficient mass for its self-gravity to overcome rigid body forces so that it assumes a hydrostatic equilibrium (nearly round) shape"
+     }
+    ]
+   },
+   {
+    "sentence": "And it must have cleared the neighborhood around its orbit.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "(c) has cleared the neighbourhood around its orbit."
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "(c) has cleared the neighbourhood around its orbit."
+     }
+    ]
+   },
+   {
+    "sentence": "That left eight planets, from Mercury out to Neptune.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "This means that the Solar System consists of eight \"planets\" Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune."
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "[1] The eight planets are: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune."
+     }
+    ]
+   },
+   {
+    "sentence": "Pluto passes the orbit test and the roundness test.",
+    "sources": [
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "A non-satellite body fulfilling only the first two of these criteria (such as Pluto, which had hitherto been considered a planet) is classified as a dwarf planet and not a planet."
+     },
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "\"a dwarf planet is an object in orbit around the Sun that is large enough to pull itself into a nearly round shape but has not been able to clear its orbit of debris.\" The IAU stated that Pluto falls into the dwarf planet category"
+     }
+    ]
+   },
+   {
+    "sentence": "It fails the last one.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "The third criterion disqualifies Pluto, which is now known as a dwarf planet."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto fails to meet the third condition."
+     }
+    ]
+   },
+   {
+    "sentence": "Pluto shares its region with many Kuiper belt objects, and it does not dominate them.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "On the strength of puny Pluto's inability to dominate nearby Neptune, whose orbit it crosses, as well as to clear out the Kuiper belt of many Pluto-size objects, it fails to qualify as a planet under the new definition."
+     },
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "because it is located in a part of our solar system known as the Trans-Neptunian region (beyond Neptune) where other objects might cross Pluto's orbital path."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Its mass is substantially less than the combined mass of the other objects in its orbit"
+     }
+    ]
+   },
+   {
+    "sentence": "Its orbit even crosses Neptune's.",
+    "sources": [
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "In fact, even though its orbit crosses Neptune's orbit, Pluto gets physically closer to Uranus than it ever does to Neptune."
+     },
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "puny Pluto's inability to dominate nearby Neptune, whose orbit it crosses"
+     }
+    ]
+   },
+   {
+    "sentence": "From 1979 to 1999, Pluto was actually closer to the Sun than Neptune was.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "From 1979 to 1999, Pluto was near perihelion, when it is closest to the Sun. During this time, Pluto was actually closer to the Sun than Neptune."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "was last closer to the Sun than Neptune between February 7, 1979, and February 11, 1999."
+     }
+    ]
+   },
+   {
+    "sentence": "The two will never collide, though.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Nevertheless, the two bodies will never collide, because Pluto is locked in a stabilizing 3:2 resonance with Neptune"
+     },
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "In this situation, Pluto never comes close enough to Neptune to be affected much by its gravity."
+     }
+    ]
+   },
+   {
+    "sentence": "Pluto circles the Sun twice for every three orbits of Neptune, and that locked rhythm keeps them apart.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "it completes two orbits around the Sun in exactly the time it takes Neptune to complete three. This gravitational interaction affects their orbits such that they can never pass closer than about 17 AU."
+     },
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "For every three orbits completed by Neptune, Pluto makes two orbits. In this situation, Pluto never comes close enough to Neptune to be affected much by its gravity."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/solar-system/kuiper-belt/facts/ : 'For every three orbits completed by Neptune, Pluto makes two orbits. In this situation, Pluto never comes close enough to Neptune to be affected much by its gravity.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Bodies that are round and orbit the Sun, but have not cleared their neighborhood and are not moons, received a new name: dwarf planets.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "The IAU further decided that bodies that, like Pluto, meet criteria 1 and 2, but do not meet criterion 3 would be called dwarf planets."
+     },
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "A new distinct class of objects called \"dwarf planets\" was also decided."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.astro.com/swisseph/iau_pr.htm?nhor=1 (iau0603 mirror): 'A \"dwarf planet\" is a celestial body that (a) is in orbit around the Sun, (b) has sufficient mass ... (c) has not cleared the neighbourhood around its orbit, and (d) is not a satellite.'"
+     }
+    ]
+   },
+   {
+    "sentence": "The IAU stated that dwarf planets are a separate class, not a kind of planet.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "It was agreed that \"planets\" and \"dwarf planets\" are two distinct classes of objects."
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "An alternate proposal included dwarf planets as a subcategory of planets, but IAU members voted against this proposal."
+     }
+    ]
+   },
+   {
+    "sentence": "The first members were Ceres, Pluto, and the world soon named Eris.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "The first members of the \"dwarf planet\" category are Ceres, Pluto and 2003 UB313 (temporary name)."
+     },
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Sep 14, 2006: The International Astronomical Union (IAU) announces that the dwarf planet known as Xena will be called Eris, after the Greek goddess of discord."
+     },
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Originally designated 2003 UB 313 – and nicknamed for the television warrior Xena by its discovery team – Eris is named for the ancient Greek goddess of discord and strife."
+     }
+    ]
+   },
+   {
+    "sentence": "Alan Stern, the principal investigator of NASA's New Horizons mission, noted that less than five percent of the world's astronomers had voted.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "\"I think it's embarrassing. Less than 5 percent of the world's astronomers voted in a split vote for a definition that is sloppy and technically incorrect,\" he complains."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Alan Stern, principal investigator with NASA's New Horizons mission to Pluto, derided the IAU resolution. He also stated that because less than five percent of astronomers voted for it, the decision was not representative of the entire astronomical community."
+     }
+    ]
+   },
+   {
+    "sentence": "He also argued that Earth and Jupiter have not fully cleared their orbits either.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "And some have noted that other planets fail to clear their neighborhoods as well: Jupiter moves in lockstep with thousands of Trojan asteroids and Earth hasn't exactly eliminated the possibility of being struck by one of many NEOs (near-Earth objects) lurking about its orbital track, notes Alan Stern"
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "Alan Stern, the lead scientist on NASA's robotic mission to Pluto, contended that Earth, Mars, Jupiter, and Neptune have not fully cleared their orbital zones, just like Pluto."
+     }
+    ]
+   },
+   {
+    "sentence": "Many planetary scientists, including Stern, prefer a simpler rule: anything made round by its own gravity, but too small to be a star, is a planet, even a large moon.",
+    "sources": [
+     {
+      "name": "CBC News: The politics of Pluto (2017)",
+      "url": "https://www.cbc.ca/news/science/pluto-scientists-battle-planet-definition-1.4032382",
+      "quote": "But Stern's new simplified definition says a planet only has to form a sphere under its own gravity and hasn't undergone fusion, like a star."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "planetary scientists often continue to reject it, considering Pluto, Charon, and Eris to be planets for the same reason they do so for Ceres. In effect, this amounts to accepting only the second clause of the IAU definition."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Geophysical_planet_definition : 2018 wording 'a substellar-mass body that has never undergone nuclear fusion' with 'enough gravitation to be round', authors Runyon (lead), Stern et al.; planetary-mass moons count; https://www.space.com/pluto-planet-debate-2019-alan-stern-iau.html : Stern 'argued in favor of using a geophysical definition to define planethood.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Others, including Mike Brown, who found Eris, support the IAU decision.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Others have supported the IAU, for example Mike Brown, the astronomer who discovered Eris."
+     },
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "It is the right scientific decision."
+     }
+    ]
+   },
+   {
+    "sentence": "More than a decade later, the debate was still going.",
+    "sources": [
+     {
+      "name": "CBC News: The politics of Pluto (2017)",
+      "url": "https://www.cbc.ca/news/science/pluto-scientists-battle-planet-definition-1.4032382",
+      "quote": "More than 10 years after Pluto was demoted from planet to dwarf planet, the debate continues"
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Many planetary astronomers, however, continue to consider Pluto and other dwarf planets to be planets."
+     }
+    ]
+   },
+   {
+    "sentence": "While astronomers argued, a spacecraft was already on its way.",
+    "sources": [
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "Launch Date and Time Jan. 19, 2006"
+     },
+     {
+      "name": "Wikipedia: New Horizons",
+      "url": "https://en.wikipedia.org/wiki/New_Horizons",
+      "quote": "On January 19, 2006, New Horizons was launched from Cape Canaveral Space Force Station"
+     }
+    ]
+   },
+   {
+    "sentence": "New Horizons had launched months before the vote, carrying a small portion of Clyde Tombaugh's ashes.",
+    "sources": [
+     {
+      "name": "Wikipedia: New Horizons",
+      "url": "https://en.wikipedia.org/wiki/New_Horizons",
+      "quote": "About 30 grams (1 oz) of Clyde Tombaugh's ashes are aboard the spacecraft, to commemorate his discovery of Pluto in 1930."
+     },
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "After all, a portion of Tombaugh’s ashes were sent aboard New Horizons to meet the planet he discovered."
+     },
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "Launch Date and Time Jan. 19, 2006"
+     }
+    ]
+   },
+   {
+    "sentence": "After a journey of more than nine years, it flew past Pluto on July 14, 2015.",
+    "sources": [
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "By the time it reached the Pluto system, the spacecraft had traveled farther away and for a longer time period (more than nine years) than any previous deep space spacecraft ever launched."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "New Horizons made its closest approach to Pluto on July 14, 2015, after a 3,462-day journey across the Solar System."
+     }
+    ]
+   },
+   {
+    "sentence": "It was the first spacecraft to explore Pluto up close.",
+    "sources": [
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "NASA's New Horizons spacecraft was the first spacecraft to explore Pluto up close, flying by the dwarf planet and its moons on July 14, 2015."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "New Horizons was the first spacecraft to visit Pluto and its moons, making a flyby on July 14, 2015"
+     }
+    ]
+   },
+   {
+    "sentence": "The images showed a far more active world than scientists had expected.",
+    "sources": [
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "Data from New Horizons clearly indicated that Pluto and its satellites were far more complex than imagined, and scientists were particularly surprised by the degree of current activity on Pluto’s surface."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "\"Pluto displays a surprisingly wide variety of geological landforms, including those resulting from glaciological and surface–atmosphere interactions as well as impact, tectonic, possible cryovolcanic, and mass-wasting processes.\""
+     }
+    ]
+   },
+   {
+    "sentence": "Across one side stretches a bright, heart-shaped region called Tombaugh Regio.",
+    "sources": [
+     {
+      "name": "NASA JPL: Frozen Plains in the Heart of Pluto's 'Heart' (PIA19841)",
+      "url": "https://www.jpl.nasa.gov/images/pia19841-frozen-plains-in-the-heart-of-plutos-heart",
+      "quote": "In the center left of Pluto's vast heart-shaped feature -- informally named \"Tombaugh Regio\""
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Notable geographical features include Tombaugh Regio, or the \"Heart\" (a large bright area on the side opposite Charon)"
+     }
+    ]
+   },
+   {
+    "sentence": "Its western lobe, Sputnik Planitia, is a vast plain of nitrogen ice about 1,000 kilometers across, or roughly 600 miles.",
+    "sources": [
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "Stunning photographs showed a vast heart-shaped nitrogen glacier (named Sputnik Planitia for Sputnik 1, Earth’s first artificial satellite) on the surface. It’s about 600 miles wide (1,000 kilometers)"
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Sputnik Planitia, the western lobe of the \"Heart\", is a 1,000 km-wide 3 km-deep impact basin partially flooded with frozen nitrogen and carbon monoxide ices"
+     }
+    ]
+   },
+   {
+    "sentence": "The ice slowly overturns in huge cells, a little like a simmering pot of soup.",
+    "sources": [
+     {
+      "name": "NASA Science: Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "quote": "These plains do show structures suggesting convection (blobs of material circulating up and down)."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "divided into polygonal cells, which are interpreted as convection cells that carry floating blocks of water ice crust and sublimation pits towards their margins"
+     }
+    ]
+   },
+   {
+    "sentence": "New Horizons found no impact craters on this plain, which means its surface is probably less than about ten million years old.",
+    "sources": [
+     {
+      "name": "Trilling 2016, PLoS ONE: The Surface Age of Sputnik Planum, Pluto, Must Be Less than 10 Million Years (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4720356/",
+      "quote": "Data from the New Horizons mission to Pluto show no craters on Sputnik Planum down to the detection limit (2 km for low resolution data, 625 m for high resolution data)."
+     },
+     {
+      "name": "Trilling 2016, PLoS ONE: The Surface Age of Sputnik Planum, Pluto, Must Be Less than 10 Million Years (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4720356/",
+      "quote": "We combine these geological and telescopic observations to make an order of magnitude estimate that the surface age of Sputnik Planum must be less than 10 million years."
+     },
+     {
+      "name": "Wikipedia: Sputnik Planitia",
+      "url": "https://en.wikipedia.org/wiki/Sputnik_Planitia",
+      "quote": "No craters were detectable by New Horizons, implying a surface less than 10 million years old."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4720356/ : 'no craters on Sputnik Planum down to the detection limit' ... 'an order of magnitude estimate that the surface age of Sputnik Planum must be less than 10 million years.'"
+     }
+    ]
+   },
+   {
+    "sentence": "So Pluto is not a planet because it has not cleared its orbital neighborhood, yet up close it proved to be a strikingly active world.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "The third criterion disqualifies Pluto, which is now known as a dwarf planet."
+     },
+     {
+      "name": "NASA Science: New Horizons mission page",
+      "url": "https://science.nasa.gov/mission/new-horizons/",
+      "quote": "scientists were particularly surprised by the degree of current activity on Pluto’s surface."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Pluto fails to meet the third condition."
+     }
+    ]
+   },
+   {
+    "sentence": "Each plate held thousands of stars, and he worked through them section by section.",
+    "sources": [
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "spending weeks and months searching vast depths of space looking for something moving among the thousands of stars exposed on those plates."
+     },
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "The device would present him with sections of the two photo plates to be compared, shifting between the two several times a second."
+     }
+    ]
+   },
+   {
+    "sentence": "But it lay beyond Neptune, roughly where Lowell's predicted planet should have been.",
+    "sources": [
+     {
+      "name": "APS News (American Physical Society): This Month in Physics History, Tombaugh discovers Pluto",
+      "url": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930",
+      "quote": "indicating an orbital distance of about 40-43 AU, putting it outside the orbit of Neptune at about the right place to be the predicted planet."
+     },
+     {
+      "name": "Smithsonian National Air and Space Museum: Finding Pluto with the Blink Comparator",
+      "url": "https://airandspace.si.edu/stories/editorial/finding-pluto-blink-comparator",
+      "quote": "If it was a planet, it was farther than Neptune, just as Lowell predicted."
+     }
+    ]
+   },
+   {
+    "sentence": "Pluto spins once every six days and nine hours, and Charon circles it in the same time, so Charon hovers over the same spot on Pluto's surface.",
+    "sources": [
+     {
+      "name": "NASA Science: Charon",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+      "quote": "Charon's orbit around Pluto takes 6.4 Earth days, and one Pluto rotation (a Pluto day) takes 6.4 Earth days. Charon neither rises nor sets, but hovers over the same spot on Pluto's surface, and the same side of Charon always faces Pluto."
+     },
+     {
+      "name": "Wikipedia: Charon (moon)",
+      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
+      "quote": "The two objects are gravitationally locked to one another, so each keeps the same face towards the other."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "Observations from Earth have revealed that Pluto’s brightness varies with a period of 6.3873 Earth days, which is now well established as its rotation period (sidereal day )."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Charon_(moon) : orbital period '6.387 days (6 d, 9 h, 17 m, 35.89 s)'; https://science.nasa.gov/dwarf-planets/pluto/moons/charon/ : 'Charon neither rises nor sets, but hovers over the same spot on Pluto's surface'"
+     }
+    ]
+   },
+   {
+    "sentence": "Astronomers now think it holds millions of small icy objects.",
+    "sources": [
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "Astronomers think there are millions of small, icy objects in this region"
+     },
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "The Kuiper belt contains millions of objects thought to be leftovers from the formation of the outer planets."
+     }
+    ]
+   },
+   {
+    "sentence": "Its discovery images had been taken back in 2003.",
+    "sources": [
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Eris was discovered on Jan. 5, 2005, from data obtained on Oct. 21, 2003"
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "Eris was discovered by the team of Mike Brown, Chad Trujillo and David Rabinowitz on January 5, 2005, from images taken on October 21, 2003."
+     }
+    ]
+   },
+   {
+    "sentence": "Eris has a small moon, Dysnomia, and its orbit let astronomers weigh Eris, just as Charon had weighed Pluto.",
+    "sources": [
+     {
+      "name": "NASA Science: Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/",
+      "quote": "Dysnomia and other small moons around planets and dwarf planets allow astronomers to calculate the mass of the parent body. Dysnomia plays a role in determining how comparable Pluto and Eris are to each other."
+     },
+     {
+      "name": "Wikipedia: Eris (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+      "quote": "Based on the accepted value for Dysnomia's period at the time—15.774 days—Eris is 27% more massive than Pluto."
+     }
+    ]
+   },
+   {
+    "sentence": "Earlier that week, members had already turned against a broader draft written by a special committee.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "Rejecting an expansive definition proposed by a special committee, the astronomers of the International Astronomical Union (IAU) defined a planet as"
+     },
+     {
+      "name": "Wikipedia: IAU definition of planet",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "quote": "Later on August 22, two open meetings were held which ended in an abrupt about-face on the basic planetary definition."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/IAU_definition_of_planet : 'Later on August 22, two open meetings were held which ended in an abrupt about-face on the basic planetary definition.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Pluto was also named the prototype of a new family of icy worlds beyond Neptune.",
+    "sources": [
+     {
+      "name": "IAU press release IAU0603, 'Result of the IAU resolution votes' (ESA/Hubble copy on EurekAlert)",
+      "url": "https://www.eurekalert.org/news-releases/608461",
+      "quote": "The \"dwarf planet\" Pluto is recognised as an important proto-type of a new class of trans-Neptunian objects."
+     },
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "The IAU has designated Pluto as the first of a new category of objects still searching for a name"
+     }
+    ]
+   },
+   {
+    "sentence": "A whole group of them moves in the same rhythm with Neptune as Pluto does, and astronomers call them the plutinos.",
+    "sources": [
+     {
+      "name": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "quote": "In fact, there are enough objects on orbits with this 3:2 resonance, along with Pluto, that astronomers have given them their own category among the resonant KBOs: the plutinos."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Kuiper belt",
+      "url": "https://www.britannica.com/place/Kuiper-belt",
+      "quote": "For example, Pluto is in the 3:2 Neptune MMR, completing two orbits around the Sun in the time it takes Neptune to complete three. In fact, nearly one-quarter of all MMR objects are in the 3:2 resonance. In recognition of this kinship , these objects have been dubbed Plutinos ."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/solar-system/kuiper-belt/facts/ : 'there are enough objects on orbits with this 3:2 resonance, along with Pluto, that astronomers have given them their own category among the resonant KBOs: the plutinos.'"
+     }
+    ]
+   },
+   {
+    "sentence": "In other words, Pluto is a large member of a crowd, not the ruler of its own lane.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Pluto",
+      "url": "https://www.britannica.com/place/Pluto-dwarf-planet",
+      "quote": "The change reflects astronomers’ realization that Pluto is a large member of the Kuiper belt"
+     },
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "On the strength of puny Pluto's inability to dominate nearby Neptune, whose orbit it crosses, as well as to clear out the Kuiper belt of many Pluto-size objects, it fails to qualify as a planet under the new definition."
+     }
+    ]
+   },
+   {
+    "sentence": "He called the definition sloppy and technically incorrect.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Relegate Pluto to Dwarf Status",
+      "url": "https://www.scientificamerican.com/article/astronomers-relegate-plut/",
+      "quote": "Less than 5 percent of the world's astronomers voted in a split vote for a definition that is sloppy and technically incorrect,\" he complains."
+     },
+     {
+      "name": "Wikipedia: Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "Alan Stern, principal investigator with NASA's New Horizons mission to Pluto, derided the IAU resolution."
+     }
+    ]
+   },
+   {
+    "sentence": "The answer came in June 1978, from photographs taken at the United States Naval Observatory station in the same Arizona town. Studying them in Washington, astronomer James Christy noticed that Pluto's image looked oddly stretched.",
+    "sources": [
+     {
+      "name": "independent verifier (Pluto issue 0/1)",
+      "note": "NASA history + Wikipedia Charon: plates from USNO Flagstaff station, Christy at USNO Washington"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "In 1931 Pluto's mass was calculated as roughly Earth's, and by 1948 roughly Mars's (Wikipedia only; no independent source opened).",
+   "Pluto's mass is only 0.07 times the combined mass of other objects in its orbit, versus Earth at 1.7 million times (Wikipedia only).",
+   "Eris lies about three times farther from the Sun than Pluto (NASA says so for current positions, but its average distance is about 68 AU versus Pluto's 39, so it was dropped as misleading).",
+   "The exact IAU vote day, 24 August 2006 (NASA's Eris timeline says Aug. 26, so the script says only 'August 2006').",
+   "The New Horizons closest-approach distance (NASA's mission page gives both 12,500 kilometers 'of Pluto' and 7,800 kilometers 'above the surface'; contradictory, so dropped).",
+   "The 2008 'Great Planet Debate' conference at Johns Hopkins APL (Wikipedia only).",
+   "Pluto is about half the width of the United States (NASA only; it also conflicts with NASA's own 1,400 and 1,477 mile figures).",
+   "Sputnik Planitia's modeled surface age of about 180,000 years (Wikipedia only)."
+  ]
+ }
+}
