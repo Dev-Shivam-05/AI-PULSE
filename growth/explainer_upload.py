@@ -94,6 +94,7 @@ def main(argv=None) -> int:
     ap.add_argument("--work", required=True, type=Path)
     ap.add_argument("--date", required=True, help="publish date YYYY-MM-DD (channel slot time)")
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--supersedes", default="", help="id of the held video this corrected render replaces")
     a = ap.parse_args(argv)
     prof = ex.PROFILES[a.channel]
     plan = json.loads((a.work / "plan.json").read_text(encoding="utf-8"))
@@ -198,6 +199,10 @@ def main(argv=None) -> int:
            "verified_by": ver.get("verified_by"), "evidence": f"growth/explainers/{plan['slug']}.json"}
     with open(log_p, "a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        if ok and a.supersedes:   # the held original stays private; this row says why
+            f.write(json.dumps({"at": row["at"], "video_id": a.supersedes, "kind": "long",
+                                "action": "kept_private", "source": "growth A3 explainer",
+                                "reasons": [f"superseded by corrected re-render {vid}"]}) + "\n")
     rec["release_row"] = row
     rec_p.write_text(json.dumps(rec, indent=2), encoding="utf-8")
     print(json.dumps(rec, indent=2))
