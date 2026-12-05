@@ -143,6 +143,31 @@ def render_board(old: str) -> int:
     return 0
 
 
+def render_board_from(old: str, spec_file: str) -> int:
+    """Re-render a board that already passed the check (same title, labels and kept
+    narration, read off the old Short) with a cue for every step. Refuses it unless every
+    cue is spoken in order and every number on the board is spoken."""
+    from factverse import clone_short, explainer
+    from factverse import config as fv
+    spec = json.loads(Path(spec_file).read_text(encoding="utf-8"))
+    board = explainer.normalize(dict(spec, kind="steps"), max_steps=explainer.MAX_STEPS_V)
+    narration = str(spec.get("narration") or "")
+    if not board or not explainer.numbers_ok(board, narration)             or not clone_short.cues_in_order(board, narration):
+        print("  ⛔ board spec refused (cues or numbers)")
+        return 1
+    path, window = clone_short._render(board, narration)
+    if not path:
+        print("  ❌ board render failed")
+        return 1
+    first = narration.split("?")[0] + "?"
+    st = load_state(fv, old)
+    st["board"] = {"file": path, "hook": first if len(first) <= 80 else board["title"],
+                   "window": window, "from_spec": spec_file, "board": board}
+    save_state(fv, old, st)
+    print(f"  ✅ board Short {path}")
+    return 0
+
+
 def _old_publish_at(rows: list, vid: str) -> str:
     at = ""
     for r in rows:
@@ -242,16 +267,17 @@ def main(argv=None) -> int:
     ap_.add_argument("old_id")
     ap_.add_argument("--long", action="store_true")
     ap_.add_argument("--board", action="store_true")
+    ap_.add_argument("--board-json", default="")
     ap_.add_argument("--upload", choices=("long", "board"))
     ap_.add_argument("--relink", action="store_true")
     a = ap_.parse_args(argv)
     if not _ID.match(a.old_id):
         ap_.error("old_id must be an 11-character video id")
     env = clone_run.channel_env(a.channel, dict(os.environ), clone_run.own_keys(a.channel))
-    heavy = a.long or a.board
+    heavy = a.long or a.board or bool(a.board_json)
     if heavy:
         ok, why = clone_run.wait_until(
-            lambda: (clone_run.take_lock(), "another clone render holds the lock"), 30, every_s=60)
+            lambda: (clone_run.take_lock(), "another clone render holds the lock"), 45, every_s=3)
         if not ok:
             print(f"  ⛔ {why}")
             return 4
@@ -267,6 +293,8 @@ def main(argv=None) -> int:
             rc |= render_long(a.old_id)
         if a.board:
             rc |= render_board(a.old_id)
+        if a.board_json:
+            rc |= render_board_from(a.old_id, a.board_json)
         if a.upload:
             rc |= upload(a.old_id, a.upload)
         if a.relink:
