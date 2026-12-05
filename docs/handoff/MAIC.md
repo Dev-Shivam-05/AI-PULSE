@@ -78,7 +78,8 @@ Linked from one line in `docs/HANDOFF.md`, so this branch and `v3-clones` merge 
 - **Proof** (worktree, not committed):
   - `output/quality_v3/sample_long.mp4` (130.3 s) and `sample_short.mp4` (36.7 s).
   - Sheets: `contact_long.png`, `contact_short.png`.
-- **Full suite NOT run:** Radar Live was streaming on this PC. Run `py -3 -m pytest tests/ -q` before merging.
+- **Tests:** quality_v3 + maic_explainers + pipeline_logic + r2_cohort = 377 passed.
+  **The full suite was NOT run** because Radar Live was streaming on this PC. Run `py -3 -m pytest tests/ -q` before merging.
 - **Dev only:** `output/quality_v3/dev/` (scratch scripts, ablation variants).
 
 ## Known broken / deliberately skipped

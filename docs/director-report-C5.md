@@ -67,8 +67,9 @@ For Chatterbox the final chain is the best result measured (+0.16 over raw). For
 **Not tested:** Piper. Kokoro had already scored lower in the MAIC.1b shoot-out.
 
 ## Checks that pass
-- `tests/test_quality_v3.py` 21/21 and `tests/test_maic_explainers.py`: 48 passed together (no ffmpeg, LLM or network).
-  The test files that touch the changed engine/pipeline code were also run (see the handoff for the exact result).
+- `test_quality_v3` (21 tests) + `test_maic_explainers` + `test_pipeline_logic` + `test_r2_cohort`:
+  **377 passed, 0 failed** (2 min 13 s). These are the files that cover the changed engine and pipeline
+  code. The tests run no ffmpeg, LLM or network.
 - **The full suite was NOT run:** Radar Live (`run_long.py`) was streaming on this PC, and the project
   rule forbids the full suite while live (commit memory).
 - Strict text check on both samples: diagram texts and captions pass.
