@@ -1,0 +1,1692 @@
+{
+ "slug": "stlawrence_fix",
+ "channel": "cl-world",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "VQaV96IYzVc",
+  "uploaded": "2026-12-06 02:31:49",
+  "publish_at": "2026-12-11T16:00:00Z",
+  "channel": "cl-world",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=VQaV96IY",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-11T16:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T21:01:50Z",
+   "video_id": "VQaV96IYzVc",
+   "kind": "long",
+   "publish_at": "2026-12-11T16:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-11T16:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the corrected script against its two-source claims (Welland history 1829/1840s/1913-1932, 1941 agreement wording, lock counts and agencies); contact sheet read frame by frame, every still checked by its Commons title, card-only black segments, thumbnail (ocean-going Federal Margaree) at 168 px, loudness (-15.1 LUFS, -0.4 dBTP), ASR read-back >=0.95 per chapter",
+   "evidence": "growth/explainers/stlawrence_fix.json"
+  }
+ },
+ "qa": {
+  "duration_min": 9.61,
+  "integrated_lufs": "-15.1",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "342.3",
+    "345.533333"
+   ],
+   [
+    "571.366667",
+    "576.333333"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\stlawrence_fix\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 0.991,
+     "diffs": [
+      [
+       "st",
+       "scent"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.95,
+     "diffs": [
+      [
+       "st",
+       "scent"
+      ],
+      [
+       "st",
+       "scent"
+      ],
+      [
+       "sixty nine",
+       "69"
+      ],
+      [
+       "seventy five",
+       "75"
+      ],
+      [
+       "fifteen",
+       "15"
+      ],
+      [
+       "on to",
+       "onto"
+      ],
+      [
+       "soo",
+       "sioux"
+      ],
+      [
+       "st",
+       "scent"
+      ],
+      [
+       "thirteen",
+       "13"
+      ],
+      [
+       "fifteen",
+       "15"
+      ],
+      [
+       "st",
+       "scent"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.989,
+     "diffs": [
+      [
+       "as",
+       "once"
+      ],
+      [
+       "salties",
+       "salty s"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.973,
+     "diffs": [
+      [
+       "ships",
+       "ship s"
+      ],
+      [
+       "4 5",
+       "four five"
+      ],
+      [
+       "6",
+       "six"
+      ],
+      [
+       "fifteen",
+       "15"
+      ],
+      [
+       "cross",
+       "crossed"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.955,
+     "diffs": [
+      [
+       "st",
+       "scent"
+      ],
+      [
+       "mackenzie",
+       "mckenzie"
+      ],
+      [
+       "louis st",
+       "louisant"
+      ],
+      [
+       "dondero",
+       "dendaro"
+      ],
+      [
+       "two u",
+       "to you"
+      ],
+      [
+       "",
+       "the act also created the to you s locks"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.966,
+     "diffs": [
+      [
+       "st",
+       "scent"
+      ],
+      [
+       "six thousand five hundred",
+       "6 500"
+      ],
+      [
+       "d iberville",
+       "diberville"
+      ],
+      [
+       "diefenbaker",
+       "deafenbaker"
+      ],
+      [
+       "st",
+       "scent"
+      ],
+      [
+       "fifteen",
+       "15"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "The trouble comes in two places.",
+    "severity": "medium",
+    "problem": "Not in claims. The paragraph before it frames the whole Atlantic-to-Duluth trip, and on that trip there is a third obstacle: the St. Marys River rapids between Lake Huron and Lake Superior, which need the Soo Locks. The script mentions those locks itself a few lines later, so 'two places' contradicts the script's own route. It holds only for the Seaway proper (Montreal to Lake Erie).",
+    "fix": "Between Montreal and Lake Erie, the trouble comes in two places.",
+    "source": "https://greatlakes-seaway.com/en/the-seaway/ - \"The 'Soo' Locks, managed by the U.S. Army Corps of Engineers, enable ships to reach Lake Superior, which is 183 metres above sea level.\"; Seaway Fact Sheet July 2011 (Wayback copy http://web.archive.org/web/20260103014047/https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf) - \"St. Mary's Canal ... (Four parallel locks at Sault Ste. Marie) links Lake Huron to Lake Superior\""
+   },
+   {
+    "sentence": "The zebra mussel, most likely carried in a cargo ship's ballast water, has done the most damage.",
+    "severity": "medium",
+    "problem": "Only one source (Wikipedia) supports the superlative 'has done the most damage'. The USGS quote supports only the ballast-water route. The USGS page itself makes a weaker claim, 'one of the most important', so the sentence states a superlative that the second source does not.",
+    "fix": "The zebra mussel, most likely carried in a cargo ship's ballast water, became one of the most damaging.",
+    "source": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=5 - \"Zebra mussels represent one of the most important biological invasions into North America\"; https://en.wikipedia.org/wiki/St._Lawrence_Seaway - \"The zebra mussel has been most damaging in the Great Lakes\""
+   },
+   {
+    "sentence": "About 6,500 people had to move.",
+    "severity": "low",
+    "problem": "All three sources limit the 6,500 to the Canadian side: Wikipedia (Moses-Saunders) says '6,500 people in Eastern Ontario', and the Canadian Encyclopedia says 'in the Canadian rehabilitation'. Wikipedia (Seaway) adds that the New York side was flooded too ('the village of Louisville Landing was submerged'). The sentence reads as the project total.",
+    "fix": "On the Canadian side alone, about six thousand five hundred people had to move.",
+    "source": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages - \"In total, 6,500 people and over 500 buildings were moved in the Canadian rehabilitation.\"; https://en.wikipedia.org/wiki/Moses-Saunders_Power_Dam - \"6,500 people in Eastern Ontario were displaced to construct the dam\""
+   },
+   {
+    "sentence": "They lift ships to Lake Ontario, which sits roughly 75 meters above sea level.",
+    "severity": "low",
+    "problem": "The figure is correct (operator: 75 m; Wikipedia: 74.1 m), but the arithmetic the viewer hears does not add up. Lake Ontario at 75 m plus 'nearly 100 meters' to Lake Erie makes about 175 m, yet the fifteen locks 'raise a ship about 168 meters'. The gap exists because Montreal is about 6 m above sea level, which the script never says. Giving the river locks' own lift (about 69 m) makes 69 + 99 = 168 add up.",
+    "fix": "Together they lift ships about sixty-nine meters, up to Lake Ontario, which sits roughly seventy-five meters above sea level.",
+    "source": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway - \"Together, all the locks between Lake Ontario and Montréal lift a westbound vessel about 69 m.\" and \"Its eight locks lift a westbound vessel 99.4 m over a distance of 43.5 km.\""
+   },
+   {
+    "sentence": "The Seaway's locks fill and empty by gravity.",
+    "severity": "low",
+    "problem": "The fact is true, and both quotes are on their pages (the DOT PDF answers 403 to scripts, so I checked it through the Wayback copy). As the writer admitted, the two sources are not independent: the 2011 fact sheet is the U.S. operating agency's own document and carries the joint greatlakes-seaway.com address. An independent source confirms it for the Welland locks. Keep the sentence and add the independent source.",
+    "fix": "The Seaway's locks fill and empty by gravity.",
+    "source": "https://www.worldatlas.com/lakes/how-ships-climb-around-niagara-falls.html - \"The locks are filled and emptied entirely by gravity.\" / \"There is not a single pump anywhere in the system.\" (Welland Canal)"
+   },
+   {
+    "sentence": "Supporters argued that ocean ships on the lakes would link North America's industrial heartland directly to world markets.",
+    "severity": "low",
+    "problem": "The Gale quote describes what the seaway did after it opened ('linked ... to the rest of the world's markets'), not what supporters argued beforehand. The Wikipedia quote about proponents speaks of regional development, not world markets. The idea is reasonable, but the wording presents the outcome as a pre-1954 argument, and the word 'directly' is not in either source.",
+    "fix": "Supporters argued that letting ocean ships onto the lakes would help the cities and economies of the Great Lakes grow.",
+    "source": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway - \"Beukema and St. Lawrence Seaway proponents were convinced a nautical link would lead to the development of the communities and economies of the Great Lakes region by permitting the passage of oceangoing ships.\""
+   },
+   {
+    "sentence": "The rise of container shipping left it mainly a route for bulk goods.",
+    "severity": "low",
+    "problem": "Gale supports the cause, but 'left it' suggests the seaway was once something other than a bulk route. In fact it has always been mostly bulk: the DOT fact sheet puts bulk at over 80 percent. Gale's actual point is that container cargo moves just as easily by rail or truck.",
+    "fix": "And because container cargo can travel just as easily by train or truck, the seaway has stayed mainly a route for bulk goods.",
+    "source": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway - \"But the development of container ships whose cargo can be carried just as easily by train or truck has made the route primarily one for bulk cargo\""
+   }
+  ],
+  "checked_urls": 18,
+  "notes": "I fetched all 18 cited URLs and checked all 168 quotes across the 81 claims against the page text. Every quote is on its page. The Wikipedia quotes matched once citation markers were removed. The DOT fact sheet blocks scripts (HTTP 403) and was read from its Wayback snapshot of 2026-01-03. Extra pages read: Wikipedia Lost Villages, Eisenhower Lock and Snell Lock, WorldAtlas (Welland), and the SLSMC 2024 tonnage PDF. WRITER'S SOFT SPOTS: (1) Gravity: true; independent source added above. (2) Lake Ontario about 75 m: operator says 75 m, Wikipedia 74.1 m, so 'roughly 75' is fine; see the arithmetic note above. (3) 15 locks and 168 m: operator 'a difference in elevation of 168 metres'; the Canadian Encyclopedia's 69 m + 99.4 m = 168.4 m confirms it independently. 7 river locks, 5 Canadian and 2 U.S., confirmed by the DOT lock list (St. Lambert, Cote Ste. Catherine, Lower and Upper Beauharnois, Snell, Eisenhower, Iroquois). (4) Dimensions: lock 233.5 by 24.4 m, max ship 225.5 by 23.77 m (rounded to 23.8), draft 8.08 m (about 8.1), channel 8.2 m and air draft 35.5 m all match the operator's Facts and Figures and Wikipedia. Note the 2011 DOT sheet's own '227.7 meters (740 feet)' is a conversion error in that sheet; the script correctly uses 225.5. (5) April 25, 1959 (d'Iberville) and June 26, 1959 (Queen, Eisenhower, Diefenbaker, Britannia): confirmed. (6) Season: operator 'third week of March to late December', DOT 'late March to late December'; acceptable. (7) 2024 tonnage: SLSMC final 2024 total is 36,967 thousand tonnes, so 'about 37 million metric tons' is right (2023 was 37,561). ORIGINAL ERRORS: none survived. The first canal now opens in 1829, not 1824 (Wikipedia: completed November 30, 1829). Rebuilt three times in about a century matches Second 1845, Third 1887 and Fourth 1932, and 'two centuries' is gone. Beukema and Danelian appear nowhere in the narration; Beukema is named only inside a source quote for claim 52. The 1941 executive agreement is now stated as failing in Congress, which matches Wikipedia. The 3,700 km figure is now the whole trip only; the 'largest project', Erie Canal, Brockel, cost-figure, Massena-groundbreaking and 1951-Authority lines are all cut. Unclaimed sentences ('First comes...', 'Picture a ship...', 'Two kinds of ship...', 'So the newest part of the staircase is the river section.', 'That is why all fifteen Seaway locks share the same size limit.', 'But not everyone wanted it.') are signposts or follow directly from claimed facts, so they are fine, except 'The trouble comes in two places', flagged above. Lost Villages: Wikipedia's own Lost Villages page counts ten (nine villages plus populated Sheek Island), but the Canadian Encyclopedia and Wikipedia's Seaway article both say nine (six villages and three hamlets), and both confirm the sites now lie under Lake St. Lawrence, so 'nine' is acceptable. Hands-free mooring: the operator says each lock is fitted with HFM units, so 'most' is conservative and fine."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the corrected script against its two-source claims (Welland history 1829/1840s/1913-1932, 1941 agreement wording, lock counts and agencies); contact sheet read frame by frame, every still checked by its Commons title, card-only black segments, thumbnail (ocean-going Federal Margaree) at 168 px, loudness (-15.1 LUFS, -0.4 dBTP), ASR read-back >=0.95 per chapter",
+  "date": "2026-12-06 02:27 IST"
+ },
+ "script": {
+  "slug": "stlawrence_fix",
+  "search_question": "how does the st lawrence seaway work",
+  "youtube_title": "How Do Ocean Ships Reach the Great Lakes? The St. Lawrence Seaway",
+  "alt_titles": [
+   "How the St. Lawrence Seaway Works: 15 Locks From Montreal to Lake Erie",
+   "How Ships Climb From the Atlantic to the Great Lakes"
+  ],
+  "thumb_text": [
+   "OCEAN SHIPS",
+   "TO THE LAKES"
+  ],
+  "description_intro": "How do ocean ships get from the Atlantic to the Great Lakes? This explainer follows the St. Lawrence Seaway's fifteen locks from Montreal to Lake Erie, shows how a lock lifts a ship and how the Welland Canal climbs around Niagara Falls, and explains why the United States and Canada argued for decades before opening it in 1959.",
+  "tags": [
+   "st lawrence seaway",
+   "how does the st lawrence seaway work",
+   "how do ships get to the great lakes",
+   "welland canal",
+   "how do canal locks work",
+   "great lakes shipping",
+   "eisenhower lock",
+   "lost villages ontario",
+   "moses-saunders power dam",
+   "seaway locks explained"
+  ],
+  "chapters": [
+   {
+    "title": "Ocean Ships in the Great Lakes",
+    "wiki": "St._Lawrence_Seaway",
+    "image_queries": [
+     "St. Lawrence Seaway ship",
+     "Saint Lawrence Seaway map",
+     "Eisenhower Lock ship",
+     "Saint-Lambert Lock"
+    ],
+    "topic_words": [
+     "Seaway",
+     "St. Lawrence",
+     "lock",
+     "ship"
+    ],
+    "text": "Ocean ships reach the Great Lakes through the St. Lawrence Seaway, a chain of river channels, canals and locks. The locks lift each ship, step by step, from Montreal up to Lake Erie.\n\nFrom there, ships can sail on as far as Duluth, Minnesota, at the western end of Lake Superior. By then, the ship is floating about 183 meters above sea level.\n\nFirst comes the route and its obstacles. Then we watch how a lock actually lifts a ship, and how the Welland Canal climbs around Niagara Falls. After that comes the politics, because the United States and Canada argued for decades before they built it."
+   },
+   {
+    "title": "The Route and Its Obstacles",
+    "wiki": "Great_Lakes_Waterway",
+    "image_queries": [
+     "Great Lakes St. Lawrence Seaway map",
+     "Lachine Rapids",
+     "Beauharnois Locks",
+     "Soo Locks ship"
+    ],
+    "topic_words": [
+     "Seaway",
+     "Great Lakes",
+     "lock",
+     "rapids"
+    ],
+    "text": "The whole trip, from the Atlantic Ocean to Duluth, covers about 3,700 kilometers, or roughly 2,300 miles. The route follows the St. Lawrence River and then crosses the Great Lakes.\n\nBetween Montreal and Lake Erie, the trouble comes in two places. Between Montreal and Lake Ontario, the St. Lawrence River drops through rapids. And between Lake Erie and Lake Ontario, the Niagara River cannot be navigated because of Niagara Falls.\n\nInstead of one long canal, the seaway uses a series of short canals and locks to carry ships around those obstacles.\n\nBetween Montreal and Lake Ontario there are seven locks, five Canadian and two American.\n\nTogether they lift ships about sixty-nine meters, up to Lake Ontario, which sits roughly seventy-five meters above sea level.\n\nThe Welland Canal then adds eight more locks, up to Lake Erie. Together, those fifteen locks raise a ship about 168 meters.\n\nBeyond Lake Erie, ships sail on to Lake Huron, and the Soo Locks, run by the U.S. Army Corps of Engineers, carry them up into Lake Superior. Lake Superior lies about 183 meters above sea level.\n\nThe Welland Canal section was finished in 1932, and the Montreal to Lake Ontario section in 1959. So the newest part of the staircase is the river section.\n\nThe seaway itself is run by a pair of agencies. Canada's St. Lawrence Seaway Management Corporation runs thirteen of the fifteen locks, and the U.S. Great Lakes St. Lawrence Seaway Development Corporation runs the other two."
+   },
+   {
+    "title": "How a Lock Lifts a Ship",
+    "wiki": "Lock_(water_navigation)",
+    "image_queries": [
+     "Eisenhower Lock Massena",
+     "Snell Lock St. Lawrence Seaway",
+     "Saint-Lambert Lock ship",
+     "Welland Canal lock ship"
+    ],
+    "topic_words": [
+     "lock",
+     "Seaway",
+     "ship",
+     "chamber"
+    ],
+    "text": "A lock is a watertight chamber with a gate at each end, where the water level can be raised or lowered. Each Seaway lock is 233.5 meters long and 24.4 meters wide.\n\nPicture a ship heading upstream. Once it is inside and the gates are closed, valves on the upstream side open and water flows into the chamber. The Seaway's locks fill and empty by gravity. As the chamber fills, the ship floats upward with the water.\n\nWhen the water reaches the upper level, the gates ahead open and the ship carries on. A ship heading downstream does the reverse: downstream valves open, and water drains out.\n\nIn most Seaway locks, the ship is now held in place by mooring arms with vacuum pads instead of ropes.\n\nBecause the locks set the limit, the largest ship allowed is a little smaller: 225.5 meters long and 23.8 meters wide. A loaded ship may sit no more than about 8.1 meters deep in the water.\n\nUpstream of Montreal, the channels are kept at least 8.2 meters deep.\n\nTwo kinds of ship are a common sight in these locks. Lakers are bulk carriers built for the Great Lakes, and they rarely leave them. Many have boxy hulls and blunt bows, shaped to carry as much cargo as the locks allow. Salties are ocean-going ships that carry trade to and from overseas."
+   },
+   {
+    "title": "Climbing Around Niagara Falls",
+    "wiki": "Welland_Canal",
+    "image_queries": [
+     "Welland Canal flight locks Thorold",
+     "Welland Canal Lock 3 St. Catharines",
+     "Welland Canal ship",
+     "Port Colborne Lock 8"
+    ],
+    "topic_words": [
+     "Welland",
+     "canal",
+     "lock",
+     "Thorold"
+    ],
+    "text": "Lake Erie sits nearly 100 meters higher than Lake Ontario. The Welland Canal is the ships' way around Niagara Falls. It crosses the Niagara Peninsula from Port Weller on Lake Ontario to Port Colborne on Lake Erie.\n\nSeven lift locks carry ships up the Niagara Escarpment, and an eighth, a guard lock at Port Colborne, adjusts for the changing level of Lake Erie.\n\nAt Thorold, locks 4, 5 and 6 are twinned flight locks, joined end to end like a staircase.\n\nToday's canal is the fourth Welland Canal. The first canal opened in 1829 and needed 40 locks to make the climb. Bigger canals replaced it in the 1840s and again later in that century.\n\nWork on today's canal began in 1913 and was finished in 1932. It cut the number of locks to just eight.\n\nSo in about a century, the canal was rebuilt three times, each time for bigger ships.\n\nWhen the seaway was built in the 1950s, the canal was deepened to a new standard of 8.2 meters. The new river locks were built to the same size as the Welland locks. That is why all fifteen Seaway locks share the same size limit.\n\nRoads and railways cross the canal on lift bridges, through tunnels and over one high-level bridge. That high bridge sets a height limit: a ship can stand no more than 35.5 meters above the water."
+   },
+   {
+    "title": "Decades of Arguing",
+    "wiki": "St._Lawrence_Seaway",
+    "image_queries": [
+     "Louis St. Laurent",
+     "Dwight D. Eisenhower 1954",
+     "Harry S. Truman portrait",
+     "St. Lawrence Seaway construction 1950s"
+    ],
+    "topic_words": [
+     "St. Lawrence",
+     "Seaway",
+     "Eisenhower",
+     "St. Laurent"
+    ],
+    "text": "Proposals for a joint deep waterway along the St. Lawrence go back to the 1890s. By the early 1920s, a joint commission had recommended the project.\n\nIn 1932, the United States and Canada signed a treaty to build it. The U.S. Senate rejected it in 1934.\n\nSupporters argued that letting ocean ships onto the lakes would help the cities and economies of the Great Lakes grow. But not everyone wanted it.\n\nMuch of the opposition came from railroads and from ports on the Atlantic coast. The railroads hauled freight between the coast and the Great Lakes, and a seaway would compete with them.\n\nLater attempts in the 1930s and early 1940s also stalled. Even a 1941 agreement between President Franklin Roosevelt and Prime Minister Mackenzie King failed to win the approval of the U.S. Congress.\n\nPresidents Franklin Roosevelt and Harry Truman both favored the seaway, but Congress kept saying no.\n\nIn 1951, Prime Minister Louis St. Laurent told President Harry Truman that Canada would build the seaway alone if the Americans would not help. That threat led to a final agreement in 1954.\n\nIron ore also helped tip the balance, because rich deposits in Quebec and Labrador needed a cheap route to steel mills.\n\nOn May 13, 1954, President Dwight D. Eisenhower signed the Wiley-Dondero Act, which authorized joint construction with Canada. The act also created the American agency that would run the two U.S. locks."
+   },
+   {
+    "title": "Building It and the Seaway Today",
+    "wiki": "Moses-Saunders_Power_Dam",
+    "image_queries": [
+     "Moses-Saunders Power Dam",
+     "Lake St. Lawrence Lost Villages",
+     "Saint Lawrence Seaway opening 1959 Britannia",
+     "Zebra mussel Dreissena polymorpha"
+    ],
+    "topic_words": [
+     "Moses-Saunders",
+     "Lake St. Lawrence",
+     "Seaway",
+     "Lost Villages"
+    ],
+    "text": "Construction began on August 10, 1954.\n\nSome 22,000 workers took part, and the work was finished in about five years.\n\nCanada paid the larger share of the construction bill.\n\nThe locks were built together with a hydroelectric dam, as one combined seaway and power project. The Moses-Saunders Power Dam stands between Massena, New York, and Cornwall, Ontario. Behind it, a new reservoir called Lake St. Lawrence was flooded in July 1958.\n\nOn the Canadian side alone, about six thousand five hundred people had to move. Nine Ontario communities, now called the Lost Villages, lie under the lake.\n\nOn April 25, 1959, the Canadian icebreaker d'Iberville began the first transit of the new seaway.\n\nOn June 26, 1959, Queen Elizabeth II, President Eisenhower and Prime Minister John Diefenbaker formally opened it. The Queen and the President sailed on the royal yacht Britannia.\n\nThe seaway still closes every winter, and its shipping season usually runs from late March to late December. In 2024, about 37 million metric tons of cargo moved through it. Most of it is bulk cargo, such as grain, iron ore and coal. And because container cargo can travel just as easily by train or truck, the seaway has stayed mainly a route for bulk goods.\n\nOcean ships also brought invasive species into the Great Lakes. The zebra mussel, most likely carried in a cargo ship's ballast water, became one of the most damaging.\n\nIn short, the St. Lawrence Seaway is a water staircase of fifteen locks that lifts ocean ships from Montreal to Lake Erie, and opens the Great Lakes to the sea."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "Ocean ships reach the Great Lakes through the St. Lawrence Seaway, a chain of river channels, canals and locks.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The St Lawrence Seaway (Great Lakes Waterway) is the system of locks, canals and channels linking the Great Lakes and the St Lawrence River with the Atlantic Ocean."
+     }
+    ]
+   },
+   {
+    "sentence": "The locks lift each ship, step by step, from Montreal up to Lake Erie.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "the binational St. Lawrence Seaway’s 15 locks (13 Canadian and 2 American) allow ships to transit between Montreal and Lake Erie, a difference in elevation of 168 metres."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Together, all the locks between Lake Ontario and Montréal lift a westbound vessel about 69 m."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "It overcomes a height difference of 99.4 m between the two lakes"
+     }
+    ]
+   },
+   {
+    "sentence": "From there, ships can sail on as far as Duluth, Minnesota, at the western end of Lake Superior.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "as far inland as Duluth, Minnesota, at the western end of Lake Superior."
+     },
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "extending from the Gulf of St. Lawrence at the Atlantic Ocean to the western end of Lake Superior at the twin ports of Duluth, Minnesota, and Superior, Wisconsin."
+     }
+    ]
+   },
+   {
+    "sentence": "By then, the ship is floating about 183 meters above sea level.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "The “Soo” Locks, managed by the U.S. Army Corps of Engineers, enable ships to reach Lake Superior, which is 183 metres above sea level."
+     },
+     {
+      "name": "Wikipedia: Lake Superior",
+      "url": "https://en.wikipedia.org/wiki/Lake_Superior",
+      "quote": "The lake's average surface elevation is 600 feet (183 m) above sea level."
+     }
+    ]
+   },
+   {
+    "sentence": "After that comes the politics, because the United States and Canada argued for decades before they built it.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The first proposals for a binational comprehensive deep waterway along the St. Lawrence were made in the 1890s."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "it was the culmination of a project that had been discussed for almost 70 years."
+     }
+    ]
+   },
+   {
+    "sentence": "The whole trip, from the Atlantic Ocean to Duluth, covers about 3,700 kilometers, or roughly 2,300 miles.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Facts & Figures",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/facts-figures/",
+      "quote": "Distance from the Atlantic Ocean to Duluth, Minnesota on Lake Superior = 2,038 nautical miles (2,342 statute miles or 3,700 kilometres), 8.5 sailing days."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The waterway, some 3,700 km long from Île d’Anticosti to the head of Lake Superior"
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "a 3,700-kilometre-long (2,300 mi) superhighway for ocean freighters."
+     }
+    ]
+   },
+   {
+    "sentence": "The route follows the St. Lawrence River and then crosses the Great Lakes.",
+    "sources": [
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "The Seaway System encompasses the St. Lawrence River and the five Great Lakes, extending from the Gulf of St. Lawrence at the Atlantic Ocean to the western end of Lake Superior"
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway."
+     }
+    ]
+   },
+   {
+    "sentence": "Between Montreal and Lake Ontario, the St. Lawrence River drops through rapids.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "a number of locks, and canals along the banks of the St. Lawrence River to bypass several rapids and dams."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The Lachine section includes the 33 km South Shore Canal, with the St Lambert and Côte Ste Catherine locks bypassing the Lachine Rapids."
+     }
+    ]
+   },
+   {
+    "sentence": "And between Lake Erie and Lake Ontario, the Niagara River cannot be navigated because of Niagara Falls.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "was built because the Niagara River—the only natural waterway connecting the lakes—was unnavigable due to Niagara Falls."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "It overcomes a height difference of 99.4 m between the two lakes and bypasses the turbulent Niagara River and Niagara Falls ."
+     }
+    ]
+   },
+   {
+    "sentence": "Instead of one long canal, the seaway uses a series of short canals and locks to carry ships around those obstacles.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The St. Lawrence River portion of the seaway is not a continuous waterway; rather, it consists of several stretches of navigable channels within the river, a number of locks, and canals along the banks of the St. Lawrence River to bypass several rapids and dams."
+     },
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Our Locks and Channels",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/our-locks-and-channels/",
+      "quote": "The Seaway system is connected by 5 short canals. They include 15 locks, filled and emptied by gravity."
+     }
+    ]
+   },
+   {
+    "sentence": "Between Montreal and Lake Ontario there are seven locks, five Canadian and two American.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "seven locks were built, five Canadian and two U.S., in order to lift vessels 246 feet (75 meters) above sea level as they transit from Montreal to Lake Ontario."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "including the locks in Canadian territory (five of the seven)"
+     }
+    ]
+   },
+   {
+    "sentence": "Together they lift ships about sixty-nine meters, up to Lake Ontario, which sits roughly seventy-five meters above sea level.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "seven locks were built, five Canadian and two U.S., in order to lift vessels 246 feet (75 meters) above sea level as they transit from Montreal to Lake Ontario."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Lake Ontario is 243 ft (74.1 m) above sea level."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway - \"Together, all the locks between Lake Ontario and Montréal lift a westbound vessel about 69 m.\" and \"Its eight locks lift a westbound vessel 99.4 m over a distance of 43.5 km.\""
+     }
+    ]
+   },
+   {
+    "sentence": "The Welland Canal then adds eight more locks, up to Lake Erie.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "Combined with the eight locks of the Welland Canal, which link Lake Ontario to Lake Erie"
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "There are eight locks on the Welland Canal."
+     }
+    ]
+   },
+   {
+    "sentence": "Together, those fifteen locks raise a ship about 168 meters.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "the binational St. Lawrence Seaway’s 15 locks (13 Canadian and 2 American) allow ships to transit between Montreal and Lake Erie, a difference in elevation of 168 metres."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Together, all the locks between Lake Ontario and Montréal lift a westbound vessel about 69 m."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Its eight locks lift a westbound vessel 99.4 m over a distance of 43.5 km."
+     }
+    ]
+   },
+   {
+    "sentence": "Beyond Lake Erie, ships sail on to Lake Huron, and the Soo Locks, run by the U.S. Army Corps of Engineers, carry them up into Lake Superior.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "The “Soo” Locks, managed by the U.S. Army Corps of Engineers, enable ships to reach Lake Superior, which is 183 metres above sea level."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Between Lakes Erie and Huron , the US deepened the Detroit River , the St Clair River and Lake St Clair . The St Marys River Canal links Lakes Huron and Superior."
+     }
+    ]
+   },
+   {
+    "sentence": "Lake Superior lies about 183 meters above sea level.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "The “Soo” Locks, managed by the U.S. Army Corps of Engineers, enable ships to reach Lake Superior, which is 183 metres above sea level."
+     },
+     {
+      "name": "Wikipedia: Lake Superior",
+      "url": "https://en.wikipedia.org/wiki/Lake_Superior",
+      "quote": "The lake's average surface elevation is 600 feet (183 m) above sea level."
+     }
+    ]
+   },
+   {
+    "sentence": "The Welland Canal section was finished in 1932, and the Montreal to Lake Ontario section in 1959.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "Welland Canal Section (consisting of eight locks) was completed in 1932."
+     },
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "The Montreal – Lake Ontario Section (consisting of seven locks) was completed in 1959."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "and the modern or Fourth Canal (opened 1932)"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The Seaway was opened to commercial traffic 25 April 1959."
+     }
+    ]
+   },
+   {
+    "sentence": "The seaway itself is run by a pair of agencies.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "Administration of the waterway is shared by two entities, the Great Lakes St. Lawrence Seaway Development Corporation in the U.S., a federal agency within the U.S. Department of Transportation, and The St. Lawrence Seaway Management Corporation in Canada, a not-for-profit corporation established by the Government of Canada."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "A number of the locks are managed by the St. Lawrence Seaway Management Corporation in Canada, and others in the United States by the Great Lakes St. Lawrence Seaway Development Corporation"
+     }
+    ]
+   },
+   {
+    "sentence": "Canada's St. Lawrence Seaway Management Corporation runs thirteen of the fifteen locks, and the U.S. Great Lakes St. Lawrence Seaway Development Corporation runs the other two.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "the binational St. Lawrence Seaway’s 15 locks (13 Canadian and 2 American)"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The US government formed the St Lawrence Seaway Development Corp to operate the two locks near Massena, New York."
+     }
+    ]
+   },
+   {
+    "sentence": "A lock is a watertight chamber with a gate at each end, where the water level can be raised or lowered.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lock (water navigation)",
+      "url": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+      "quote": "A watertight chamber connecting the upper and lower canals, and large enough to enclose one or more boats. The position of the chamber is fixed, but its water level can vary."
+     },
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "The locks use the law of gravity to fill and empty. To raise a ship, the upstream lock valves are opened and the water flows in. To lower a vessel, the downstream valves are opened and the water flows out."
+     }
+    ]
+   },
+   {
+    "sentence": "Each Seaway lock is 233.5 meters long and 24.4 meters wide.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Our Locks and Channels",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/our-locks-and-channels/",
+      "quote": "Each lock is 233.5 metres long (766 feet), 24.4 metres wide (80 feet) and 9.1 metres deep (30 feet) over the sill."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Those on the St. Lawrence and the Welland Canal are 766 ft (233.5 m) long, 80 ft (24.4 m) wide, and 30 ft (9.14 m) deep."
+     }
+    ]
+   },
+   {
+    "sentence": "Once it is inside and the gates are closed, valves on the upstream side open and water flows into the chamber.",
+    "sources": [
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "To raise a ship, the upstream lock valves are opened and the water flows in."
+     },
+     {
+      "name": "Wikipedia: Lock (water navigation)",
+      "url": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+      "quote": "If the water in the chamber is low, the boat waits while the chamber is filled by the upstream valve."
+     }
+    ]
+   },
+   {
+    "sentence": "The Seaway's locks fill and empty by gravity.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Our Locks and Channels",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/our-locks-and-channels/",
+      "quote": "The Seaway system is connected by 5 short canals. They include 15 locks, filled and emptied by gravity."
+     },
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "The locks use the law of gravity to fill and empty."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.worldatlas.com/lakes/how-ships-climb-around-niagara-falls.html - \"The locks are filled and emptied entirely by gravity.\" / \"There is not a single pump anywhere in the system.\" (Welland Canal)"
+     }
+    ]
+   },
+   {
+    "sentence": "As the chamber fills, the ship floats upward with the water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lock (water navigation)",
+      "url": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+      "quote": "A lock is a device used for raising and lowering boats, ships and other watercraft between stretches of water of different levels on river and canal waterways."
+     },
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Our Locks and Channels",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/our-locks-and-channels/",
+      "quote": "Ships measuring up to 225.5 metres in length (or 740 feet) and 23.8 metres (or 78 feet), in the beam are routinely raised to more than 180 metres above sea level"
+     }
+    ]
+   },
+   {
+    "sentence": "When the water reaches the upper level, the gates ahead open and the ship carries on.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lock (water navigation)",
+      "url": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+      "quote": "The downstream gates are opened and the boat moves out. For a boat travelling upstream, the process is reversed."
+     },
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "Once the ship is at the desired level, the mooring units release their grip, allowing the ship to proceed on its journey."
+     }
+    ]
+   },
+   {
+    "sentence": "A ship heading downstream does the reverse: downstream valves open, and water drains out.",
+    "sources": [
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "To lower a vessel, the downstream valves are opened and the water flows out."
+     },
+     {
+      "name": "Wikipedia: Lock (water navigation)",
+      "url": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+      "quote": "The chamber is drained through the downstream valve until the water level matches the downstream water level."
+     }
+    ]
+   },
+   {
+    "sentence": "In most Seaway locks, the ship is now held in place by mooring arms with vacuum pads instead of ropes.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "Each lock is equipped with three HFM units, which reach out to secure a ship during a lockage, utilizing vacuum pads instead of traditional wire or rope lines."
+     },
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The Welland Canal's first \"hands-free\" vacuum mooring was tested in Lock 7 prior to 2014."
+     }
+    ]
+   },
+   {
+    "sentence": "Because the locks set the limit, the largest ship allowed is a little smaller: 225.5 meters long and 23.8 meters wide.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Facts & Figures",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/facts-figures/",
+      "quote": "Vessel maximum: 225.5 m (740 ft.) length; 23.77 m (78 ft.) beam"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "permits vessels of up to 225.5 m long, 23.8 m wide and a maximum draft (i.e., the distance between the top of the water and the bottom of the ship) of 8.1 m"
+     }
+    ]
+   },
+   {
+    "sentence": "A loaded ship may sit no more than about 8.1 meters deep in the water.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Facts & Figures",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/facts-figures/",
+      "quote": "8.08 m (26 ft., 6 in.) draft"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "permits vessels of up to 225.5 m long, 23.8 m wide and a maximum draft (i.e., the distance between the top of the water and the bottom of the ship) of 8.1 m"
+     }
+    ]
+   },
+   {
+    "sentence": "Upstream of Montreal, the channels are kept at least 8.2 meters deep.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Facts & Figures",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/facts-figures/",
+      "quote": "Channels maintained at 8.2 m (27 ft.) minimum depth."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "and 27 ft (8.2 m) upstream of Montreal."
+     }
+    ]
+   },
+   {
+    "sentence": "Lakers are bulk carriers built for the Great Lakes, and they rarely leave them.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "“Lakers” are built specifically for use within the Great Lakes / Seaway System, and rarely exit the waterway."
+     },
+     {
+      "name": "Wikipedia: Lake freighter",
+      "url": "https://en.wikipedia.org/wiki/Lake_freighter",
+      "quote": "Lake freighters, also called lakers, are bulk carriers operating on the Great Lakes of North America."
+     }
+    ]
+   },
+   {
+    "sentence": "Many have boxy hulls and blunt bows, shaped to carry as much cargo as the locks allow.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "They are characterized by a design that includes vertical sides and a snub-nosed bow, to maximize cargo carrying capacity within the confines of the Seaway‘s lock dimensions."
+     },
+     {
+      "name": "Wikipedia: Lake freighter",
+      "url": "https://en.wikipedia.org/wiki/Lake_freighter",
+      "quote": "Therefore, ship designers have favored bluff bows over streamlined bows."
+     }
+    ]
+   },
+   {
+    "sentence": "Salties are ocean-going ships that carry trade to and from overseas.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "“Salties” are ocean going ships that enable trade with nations overseas."
+     },
+     {
+      "name": "Wikipedia: Lake freighter",
+      "url": "https://en.wikipedia.org/wiki/Lake_freighter",
+      "quote": "Saltie – ocean-going, seawaymax vessels that access the Great Lakes through the Saint Lawrence Seaway."
+     }
+    ]
+   },
+   {
+    "sentence": "Lake Erie sits nearly 100 meters higher than Lake Ontario.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The southern terminus of the canal on Lake Erie is 99.5 metres (326 feet) higher than the northern terminus on Lake Ontario."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "It overcomes a height difference of 99.4 m between the two lakes"
+     }
+    ]
+   },
+   {
+    "sentence": "The Welland Canal is the ships' way around Niagara Falls.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "It overcomes a height difference of 99.4 m between the two lakes and bypasses the turbulent Niagara River and Niagara Falls ."
+     },
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "was built because the Niagara River—the only natural waterway connecting the lakes—was unnavigable due to Niagara Falls."
+     }
+    ]
+   },
+   {
+    "sentence": "It crosses the Niagara Peninsula from Port Weller on Lake Ontario to Port Colborne on Lake Erie.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The canal traverses the Niagara Peninsula between Port Weller on Lake Ontario and Port Colborne on Lake Erie"
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "crossing the Niagara Peninsula of southwestern Ontario from Port Weller on Lake Ontario to Port Colborne on Lake Erie ."
+     }
+    ]
+   },
+   {
+    "sentence": "Seven lift locks carry ships up the Niagara Escarpment, and an eighth, a guard lock at Port Colborne, adjusts for the changing level of Lake Erie.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "there are eight locks, seven at the Niagara Escarpment and the eighth, a guard lock, at Port Colborne to adjust with the varying water depth in Lake Erie."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "the canal has seven lift locks between Thorold and Lake Ontario along its northern length, and one guard lock at Port Colborne near the southern entrance."
+     }
+    ]
+   },
+   {
+    "sentence": "At Thorold, locks 4, 5 and 6 are twinned flight locks, joined end to end like a staircase.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "Locks 4, 5 and 6 comprise the world-famous series of twinned flight locks, with a length of 1249.7 m and a rise of 42.5 m."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "There are four locks in Thorold, Ontario, including twin-flight locks 4, 5 and 6, with Lock 7 leading up to the main channel."
+     }
+    ]
+   },
+   {
+    "sentence": "Today's canal is the fourth Welland Canal.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The Fourth Welland Canal, which remains in operation, began construction in 1913"
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "and the modern or Fourth Canal (opened 1932)"
+     }
+    ]
+   },
+   {
+    "sentence": "The first canal opened in 1829 and needed 40 locks to make the climb.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: The St Lawrence Seaway (James H. Marsh)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-st-lawrence-seaway-feature",
+      "quote": "With great ingenuity and ambition, Upper Canada completed the first Welland Canal in November 1829. Forty locks raised or lowered the vessels"
+     },
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "it reduced the number of locks to eight, as compared with the 40 locks of the First Canal."
+     }
+    ]
+   },
+   {
+    "sentence": "Bigger canals replaced it in the 1840s and again later in that century.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The Second Welland Canal, built between 1841 and 1845"
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "Remnants of the Second Canal (opened 1845) and the Third Canal (opened 1887)"
+     }
+    ]
+   },
+   {
+    "sentence": "Work on today's canal began in 1913 and was finished in 1932.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The Fourth Welland Canal, which remains in operation, began construction in 1913 and, after a delay due to World War I, was completed in 1932."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Between 1913 and 1932, the Welland Canal (between Lakes Erie and Ontario ) was rebuilt"
+     }
+    ]
+   },
+   {
+    "sentence": "It cut the number of locks to just eight.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "it reduced the number of locks to eight, as compared with the 40 locks of the First Canal."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "the canal has seven lift locks between Thorold and Lake Ontario along its northern length, and one guard lock at Port Colborne near the southern entrance."
+     }
+    ]
+   },
+   {
+    "sentence": "So in about a century, the canal was rebuilt three times, each time for bigger ships.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "Since its initial opening on November 30, 1829, the canal has been reconstructed numerous times to accommodate larger vessels and provide for quicker navigation."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "Remnants of the Second Canal (opened 1845) and the Third Canal (opened 1887), and the modern or Fourth Canal (opened 1932)"
+     }
+    ]
+   },
+   {
+    "sentence": "When the seaway was built in the 1950s, the canal was deepened to a new standard of 8.2 meters.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "In the 1950s, with the building of the present St. Lawrence Seaway, a standard depth of 8.2 m (27 ft) was adopted."
+     },
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "The canal has a depth of 8.2 m"
+     }
+    ]
+   },
+   {
+    "sentence": "The new river locks were built to the same size as the Welland locks.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Instead, the seaway locks were built to match the smaller locks of Welland Canal, which opened in 1932."
+     },
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "LOCK SYSTEMS: All of the 15 U.S. and Canadian Seaway locks have the following dimensions"
+     }
+    ]
+   },
+   {
+    "sentence": "Roads and railways cross the canal on lift bridges, through tunnels and over one high-level bridge.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: Welland Canal (Gayler and Jackson)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/welland-canal",
+      "quote": "The canal is crossed by 11 lift-bridges, 3 tunnels, one high-level bridge and a seasonal pedestrian ferry."
+     },
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "All other highway or railroad crossings of the Welland Canal are either movable bridges (of the vertical lift or bascule bridge types) or tunnels."
+     }
+    ]
+   },
+   {
+    "sentence": "That high bridge sets a height limit: a ship can stand no more than 35.5 meters above the water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The Garden City Skyway passes over the canal, which means the masts of ships passing through the canal can be no higher than 35.5 m (116 ft)."
+     },
+     {
+      "name": "Great Lakes St. Lawrence Seaway System: Facts & Figures",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/facts-figures/",
+      "quote": "35.5 m (116.5 ft.) height above water."
+     }
+    ]
+   },
+   {
+    "sentence": "Proposals for a joint deep waterway along the St. Lawrence go back to the 1890s.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The first proposals for a binational comprehensive deep waterway along the St. Lawrence were made in the 1890s."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "In the 1890s Minnesota Congressman John Lind sponsored a resolution to look into a joint Canadian-American waterway"
+     }
+    ]
+   },
+   {
+    "sentence": "By the early 1920s, a joint commission had recommended the project.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "By the early 1920s, both the Wooten-Bowden Report  and the International Joint Commission recommended the project."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "In 1921 a joint commission issued a report recommending that the United States and Canada enter into a treaty to improve passage through the St. Lawrence River between Montreal and Lake Ontario ."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1932, the United States and Canada signed a treaty to build it.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "in 1932 he and the U.S. representative signed a treaty of intent."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "In 1932 Canadian Prime Minister R. B. Bennett and U.S. President Herbert Hoover (1929 – 1933) signed a treaty which agreed to build a seaway to the Atlantic Ocean."
+     }
+    ]
+   },
+   {
+    "sentence": "The U.S. Senate rejected it in 1934.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "hearings continued until a vote was taken on March 14, 1934. The majority voted in favor of the treaty, but it failed to gain the necessary two-thirds vote for ratification."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "The U.S. Senate, however, rejected the treaty in 1934."
+     }
+    ]
+   },
+   {
+    "sentence": "Supporters argued that letting ocean ships onto the lakes would help the cities and economies of the Great Lakes grow.",
+    "sources": [
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "the St. Lawrence Seaway linked North America 's industrial heartland to the rest of the world's markets"
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Beukema and St. Lawrence Seaway proponents were convinced a nautical link would lead to the development of the communities and economies of the Great Lakes region by permitting the passage of oceangoing ships."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway - \"Beukema and St. Lawrence Seaway proponents were convinced a nautical link would lead to the development of the communities and economies of the Great Lakes region by permitting the passage of oceangoing ships.\""
+     }
+    ]
+   },
+   {
+    "sentence": "Much of the opposition came from railroads and from ports on the Atlantic coast.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "the primary opposition came from interests representing harbors on the Atlantic and Gulf Coasts and internal waterways and from the railroad associations."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The construction of the Seaway was considered by the railways and East Coast ports to be unfair subsidized competition."
+     }
+    ]
+   },
+   {
+    "sentence": "The railroads hauled freight between the coast and the Great Lakes, and a seaway would compete with them.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The railroads carried freight and goods between the coastal ports and the Great Lakes cities."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "But interests such as railroads, which were in competition with the shipping industry, opposed the seaway project."
+     }
+    ]
+   },
+   {
+    "sentence": "Later attempts in the 1930s and early 1940s also stalled.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Later attempts between the governments in the 1930s to forge an agreement came to naught due to opposition by the Ontario government of Mitchell Hepburn and the government of Quebec."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "The issue remained unsettled until the early 1950s"
+     }
+    ]
+   },
+   {
+    "sentence": "Even a 1941 agreement between President Franklin Roosevelt and Prime Minister Mackenzie King failed to win the approval of the U.S. Congress.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "By 1941, President Roosevelt and Prime Minister Mackenzie King made an executive agreement to build the joint hydro and navigation works, but this failed to receive the assent of the U.S. Congress."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "But both the U.S House of Representatives and the Senate resisted approval of St. Lawrence Seaway bills."
+     }
+    ]
+   },
+   {
+    "sentence": "Presidents Franklin Roosevelt and Harry Truman both favored the seaway, but Congress kept saying no.",
+    "sources": [
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "As his predecessor Franklin D. Roosevelt (1933 – 1945) had been, President Harry S. Truman (1945 – 1953) was in favor of the seaway project. But both the U.S House of Representatives and the Senate resisted approval of St. Lawrence Seaway bills."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "After 1945, proposals to introduce tolls to the seaway were not sufficient to gain support for the project by the U.S. Congress."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1951, Prime Minister Louis St. Laurent told President Harry Truman that Canada would build the seaway alone if the Americans would not help.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: The St Lawrence Seaway (James H. Marsh)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-st-lawrence-seaway-feature",
+      "quote": "In 1951 Prime Minister Louis St. Laurent succeeded in twisting President Harry Truman's reluctant arm by telling him that if the Americans did not want to help build the Seaway, Canada would build it alone."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "On September 28, 1951, Canadian prime minister Louis St. Laurent advised U.S. president Harry S. Truman that Canada was unwilling to wait for the United States and would build a seaway alone"
+     }
+    ]
+   },
+   {
+    "sentence": "That threat led to a final agreement in 1954.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "A threat by the Canadian government in 1951 to build a seaway entirely within Canadian territory resulted in a final agreement in 1954."
+     },
+     {
+      "name": "Wikipedia: Moses-Saunders Power Dam",
+      "url": "https://en.wikipedia.org/wiki/Moses-Saunders_Power_Dam",
+      "quote": "The United States considered this a security threat and asked Canada to accept a shared Seaway."
+     }
+    ]
+   },
+   {
+    "sentence": "Iron ore also helped tip the balance, because rich deposits in Quebec and Labrador needed a cheap route to steel mills.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The need for cheap haulage of Quebec-Labrador iron ore was one of the arguments that finally swung the balance in favor of the seaway."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "The issue remained unsettled until the early 1950s, when vast fields of iron ore were discovered in Canada. A complete seaway along the St. Lawrence was supported as the best way to transport the ore to U.S. and Canadian steel mills."
+     }
+    ]
+   },
+   {
+    "sentence": "On May 13, 1954, President Dwight D. Eisenhower signed the Wiley-Dondero Act, which authorized joint construction with Canada.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "when U.S. president Dwight D. Eisenhower signed the Wiley-Dondero Seaway Act to authorize joint construction and establish the St. Lawrence Seaway Development Corporation as the U.S. authority."
+     },
+     {
+      "name": "Dwight D. Eisenhower Presidential Library: St. Lawrence Seaway",
+      "url": "https://www.eisenhowerlibrary.gov/research/online-documents/st-lawrence-seaway",
+      "quote": "it was not until May 13, 1954 when the Wiley-Dander Seaway Act was signed into law by President Dwight D. Eisenhower that this important waterway became a reality. The Act authorized the U.S. government to work jointly with the government of Canada"
+     }
+    ]
+   },
+   {
+    "sentence": "The act also created the American agency that would run the two U.S. locks.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "establish the St. Lawrence Seaway Development Corporation as the U.S. authority."
+     },
+     {
+      "name": "Dwight D. Eisenhower Presidential Library: St. Lawrence Seaway",
+      "url": "https://www.eisenhowerlibrary.gov/research/online-documents/st-lawrence-seaway",
+      "quote": "Senate Bill S.2150, provides for creation of the St. Lawrence Seaway Development, January 6, 1954"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The US government formed the St Lawrence Seaway Development Corp to operate the two locks near Massena, New York."
+     }
+    ]
+   },
+   {
+    "sentence": "Construction began on August 10, 1954.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Groundbreaking ceremonies took place in Massena, New York, on August 10, 1954."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Construction on the St Lawrence Seaway and Power Project began on 10 August 1954."
+     }
+    ]
+   },
+   {
+    "sentence": "Some 22,000 workers took part, and the work was finished in about five years.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "22,000 workers were employed at one time or another on the project"
+     },
+     {
+      "name": "The Canadian Encyclopedia: The St Lawrence Seaway (James H. Marsh)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-st-lawrence-seaway-feature",
+      "quote": "The completion of the Seaway in only five years was a phenomenal engineering and construction achievement. Some 500 engineers and 22 000 workers completed the work"
+     }
+    ]
+   },
+   {
+    "sentence": "Canada paid the larger share of the construction bill.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The original St Lawrence section of the Seaway cost Canada $330 million and the US $130 million."
+     },
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "The project cost Canada $336.5 million and the United States $133.8 million."
+     }
+    ]
+   },
+   {
+    "sentence": "The locks were built together with a hydroelectric dam, as one combined seaway and power project.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "Construction on the St Lawrence Seaway and Power Project began on 10 August 1954. In addition to the building of seven locks and deepening navigation channels to a depth of 8.2 m, the project also included the construction of the 2,090 megawatt Moses-Saunders Powerhouse near Cornwall , Ontario."
+     },
+     {
+      "name": "Wikipedia: Moses-Saunders Power Dam",
+      "url": "https://en.wikipedia.org/wiki/Moses-Saunders_Power_Dam",
+      "quote": "Constructed between 1954 and 1958 as part of the larger Saint Lawrence Seaway project, the dam created Lake St. Lawrence."
+     }
+    ]
+   },
+   {
+    "sentence": "The Moses-Saunders Power Dam stands between Massena, New York, and Cornwall, Ontario.",
+    "sources": [
+     {
+      "name": "Wikipedia: Moses-Saunders Power Dam",
+      "url": "https://en.wikipedia.org/wiki/Moses-Saunders_Power_Dam",
+      "quote": "It is located between Massena in New York and Cornwall in Ontario."
+     },
+     {
+      "name": "The Canadian Encyclopedia: The Lost Villages (Maggie Wheeler)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages",
+      "quote": "the Robert H. Saunders/Robert M. Moses Power Dam across the St. Lawrence River between Cornwall, Ontario , and Massena, New York."
+     }
+    ]
+   },
+   {
+    "sentence": "Behind it, a new reservoir called Lake St. Lawrence was flooded in July 1958.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The area was flooded beginning on July 1, 1958, creating the lake."
+     },
+     {
+      "name": "The Canadian Encyclopedia: The Lost Villages (Maggie Wheeler)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages",
+      "quote": "Ontario Hydro had chosen Dominion Day, 1 July 1958 (now Canada Day), as the date for the completion of the head pond."
+     }
+    ]
+   },
+   {
+    "sentence": "On the Canadian side alone, about six thousand five hundred people had to move.",
+    "sources": [
+     {
+      "name": "Wikipedia: Moses-Saunders Power Dam",
+      "url": "https://en.wikipedia.org/wiki/Moses-Saunders_Power_Dam",
+      "quote": "it required the relocation of 6,500 people"
+     },
+     {
+      "name": "The Canadian Encyclopedia: The Lost Villages (Maggie Wheeler)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages",
+      "quote": "In total, 6,500 people and over 500 buildings were moved in the Canadian rehabilitation."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages - \"In total, 6,500 people and over 500 buildings were moved in the Canadian rehabilitation.\"; https://en.wikipedia.org/wiki/Moses-Saunders_Power_Dam - \"6,500 people in Eastern Ontario were displaced to construct the dam\""
+     }
+    ]
+   },
+   {
+    "sentence": "Nine Ontario communities, now called the Lost Villages, lie under the lake.",
+    "sources": [
+     {
+      "name": "The Canadian Encyclopedia: The Lost Villages (Maggie Wheeler)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages",
+      "quote": "The Lost Villages are nine Canadian communities that were destroyed through the unprecedented land expropriation and construction of the St. Lawrence Seaway and Power Project in the 1950s."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "This required the condemnation and acquisition by the government of all the properties of six villages and three hamlets in Ontario; these are now collectively known as The Lost Villages."
+     }
+    ]
+   },
+   {
+    "sentence": "On April 25, 1959, the Canadian icebreaker d'Iberville began the first transit of the new seaway.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "On April 25, 1959, the icebreaker “D’IBERVILLE” began the first through transit of the St. Lawrence Seaway"
+     },
+     {
+      "name": "The Canadian Encyclopedia: The St Lawrence Seaway (James H. Marsh)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-st-lawrence-seaway-feature",
+      "quote": "The Canadian Coast Guard icebreaker d'Iberville, was first vessel to enter the St. Lambert lock, on April 25, 1959."
+     }
+    ]
+   },
+   {
+    "sentence": "On June 26, 1959, Queen Elizabeth II, President Eisenhower and Prime Minister John Diefenbaker formally opened it.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Elizabeth II, Queen of Canada, Prime Minister John Diefenbaker, and President Eisenhower formally opened the seaway on June 26, 1959"
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The official opening on 26 June 1959 was attended by Prime Minister John Diefenbaker , President Dwight D. Eisenhower and Queen Elizabeth II ."
+     }
+    ]
+   },
+   {
+    "sentence": "The Queen and the President sailed on the royal yacht Britannia.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "with a short cruise aboard the royal yacht HMY Britannia after addressing crowds in Saint-Lambert, Quebec."
+     },
+     {
+      "name": "The Canadian Encyclopedia: The St Lawrence Seaway (James H. Marsh)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/the-st-lawrence-seaway-feature",
+      "quote": "The Royal yacht Britannia sailed in June 26, carrying Queen Elizabeth and President Eisenhower."
+     }
+    ]
+   },
+   {
+    "sentence": "The seaway still closes every winter, and its shipping season usually runs from late March to late December.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "the Seaway’s navigation window by incrementally adding days to the season, which today typically extends from the third week of March to late December."
+     },
+     {
+      "name": "Wikipedia: Welland Canal",
+      "url": "https://en.wikipedia.org/wiki/Welland_Canal",
+      "quote": "The canal regularly opens late March through December, with closure in the winter due to hazardous weather."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2024, about 37 million metric tons of cargo moved through it.",
+    "sources": [
+     {
+      "name": "St. Lawrence Seaway Management Corporation: Seaway Monthly Traffic Results, Navigation 2024 - Final (figures in thousands of tonnes)",
+      "url": "https://greatlakes-seaway.com/wp-content/uploads/2025/02/tonnage2024_en.pdf",
+      "quote": "Navigation 2024 - Final 2023 2024 Tonnes % Total Cargo 37 561 36 967"
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "in 2024, 37 million tons of cargo was moved through it."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of it is bulk cargo, such as grain, iron ore and coal.",
+    "sources": [
+     {
+      "name": "U.S. Saint Lawrence Seaway Development Corporation (U.S. DOT): Seaway Fact Sheet, July 2011",
+      "url": "https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf",
+      "quote": "Over 80 percent of seaway traffic is made up of bulk cargoes such as grains, iron ore, coal, chemicals and oil."
+     },
+     {
+      "name": "The Canadian Encyclopedia: St. Lawrence Seaway (Shaw and Kaczkowski)",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/st-lawrence-seaway",
+      "quote": "The majority of the cargo moving through the Seaway is iron ore , coal and other mine products, followed by agricultural goods"
+     }
+    ]
+   },
+   {
+    "sentence": "And because container cargo can travel just as easily by train or truck, the seaway has stayed mainly a route for bulk goods.",
+    "sources": [
+     {
+      "name": "Gale Encyclopedia of U.S. Economic History (via Encyclopedia.com): Saint Lawrence Seaway",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway",
+      "quote": "But the development of container ships whose cargo can be carried just as easily by train or truck has made the route primarily one for bulk cargo, such as grains and minerals, reducing potential business."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "While the seaway is (as of 2010) mostly used for shipping bulk cargo"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/saint-lawrence-seaway - \"But the development of container ships whose cargo can be carried just as easily by train or truck has made the route primarily one for bulk cargo\""
+     }
+    ]
+   },
+   {
+    "sentence": "Ocean ships also brought invasive species into the Great Lakes.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "A notable adverse environmental effect of the operation of the seaway has been the introduction of numerous invasive species of aquatic animals into the Great Lakes Basin."
+     },
+     {
+      "name": "U.S. Geological Survey, Nonindigenous Aquatic Species: Zebra mussel fact sheet",
+      "url": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=5",
+      "quote": "A release of larval mussels during the ballast exchange of a single commercial cargo ship traveling from the north shore of the Black Sea to the Great Lakes has been deduced as the likely vector of introduction to North America (McMahon 1996)."
+     }
+    ]
+   },
+   {
+    "sentence": "The zebra mussel, most likely carried in a cargo ship's ballast water, became one of the most damaging.",
+    "sources": [
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "The zebra mussel has been most damaging in the Great Lakes"
+     },
+     {
+      "name": "U.S. Geological Survey, Nonindigenous Aquatic Species: Zebra mussel fact sheet",
+      "url": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=5",
+      "quote": "A release of larval mussels during the ballast exchange of a single commercial cargo ship traveling from the north shore of the Black Sea to the Great Lakes has been deduced as the likely vector of introduction to North America (McMahon 1996)."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=5 - \"Zebra mussels represent one of the most important biological invasions into North America\"; https://en.wikipedia.org/wiki/St._Lawrence_Seaway - \"The zebra mussel has been most damaging in the Great Lakes\""
+     }
+    ]
+   },
+   {
+    "sentence": "In short, the St. Lawrence Seaway is a water staircase of fifteen locks that lifts ocean ships from Montreal to Lake Erie, and opens the Great Lakes to the sea.",
+    "sources": [
+     {
+      "name": "Great Lakes St. Lawrence Seaway System (SLSMC and GLS joint site): The Seaway",
+      "url": "https://greatlakes-seaway.com/en/the-seaway/",
+      "quote": "the binational St. Lawrence Seaway’s 15 locks (13 Canadian and 2 American) allow ships to transit between Montreal and Lake Erie, a difference in elevation of 168 metres."
+     },
+     {
+      "name": "Wikipedia: St. Lawrence Seaway",
+      "url": "https://en.wikipedia.org/wiki/St._Lawrence_Seaway",
+      "quote": "Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway."
+     }
+    ]
+   },
+   {
+    "sentence": "Between Montreal and Lake Erie, the trouble comes in two places.",
+    "sources": [
+     {
+      "name": "independent verifier",
+      "note": "https://greatlakes-seaway.com/en/the-seaway/ - \"The 'Soo' Locks, managed by the U.S. Army Corps of Engineers, enable ships to reach Lake Superior, which is 183 metres above sea level.\"; Seaway Fact Sheet July 2011 (Wayback copy http://web.archive.org/web/20260103014047/https://www.seaway.dot.gov/sites/seaway.dot.gov/files/docs/Seaway%20Fact%20Sheet.pdf) - \"St. Mary's Canal ... (Four parallel locks at Sault Ste. Marie) links Lake Huron to Lake Superior\""
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "The original title figure '2300mi Ocean Route' and the framing of the whole 3,700 km as 'the St. Lawrence Seaway': the 3,700 km is the full Atlantic-to-Duluth system; the Seaway proper runs Montreal to Lake Erie. Kept only as the length of the whole trip.",
+   "Total cost 'C$470 million, of which 336.2 million was paid by Canada': sources disagree (Wikipedia C$470M/336.2M; Canadian Encyclopedia Canada $330M + US $130M; Gale Canada $336.5M + US $133.8M).",
+   "Groundbreaking 'in Massena, New York': Wikipedia says Massena, the Canadian Encyclopedia feature says the first sod was turned near Cornwall; only the date (August 10, 1954) is kept.",
+   "Canadian Parliament authorized the St. Lawrence Seaway Authority in December 1951: Wikipedia says 1951, the Canadian Encyclopedia says the Authority was established by Act of Parliament in 1954.",
+   "Port of Milwaukee director Harry C. Brockel's 1959 quotation: only one source (Wikipedia).",
+   "Seaway made the Erie Canal obsolete and caused the decline of upstate New York cities: Wikipedia itself says the Erie Canal had already been largely supplanted by railroads and the decline had numerous causes.",
+   "Supported by every U.S. administration from Woodrow Wilson through Eisenhower: only one source (Wikipedia).",
+   "John C. Beukema lobbied for 15 years: false; Wikipedia attributes the 15 years of perseverance to N. R. Danelian, and no second source was found.",
+   "Section from Montreal to the Atlantic regulated by Transport Canada offices in the Port of Quebec: only one source (Wikipedia).",
+   "First Welland Canal minimum lock size 110 by 22 feet (33.5 by 6.7 m): only Wikipedia (two articles = one source).",
+   "Lock fills with about 91 million litres in 7 to 10 minutes and a lockage takes about 45 minutes: official sources disagree with each other (the 2011 U.S. fact sheet says 21 million gallons and about 30 minutes).",
+   "Only about 10 percent of today's ocean-going ships can traverse the whole seaway: only one source (Wikipedia).",
+   "The 1934 Senate vote had a majority in favor but missed two thirds: only Wikipedia quoted; the second source says only that the Senate rejected the treaty.",
+   "Lake St. Lawrence gives a deep channel through the former Long Sault Rapids / dam water maintains navigation depth: only Wikipedia articles.",
+   "Each Welland lift lock raises ships 13 to 15 metres; flight locks rise 42.5 m: one source each.",
+   "Share of cargo going overseas (about 25 percent per the Seaway corporations vs about 50 percent per Wikipedia): sources disagree."
+  ]
+ }
+}
