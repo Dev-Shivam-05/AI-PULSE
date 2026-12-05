@@ -56,7 +56,10 @@ RADAR_SPAM_NAME = ("cheat", "aimbot", "silent-aim", "unlocked", "unlocker", "key
 NARRATION_WORDS = (100, 160)                                     # v3l3 row 3 (asked of the model)
 GATE_WORDS = (70, 200)                                           # v3l3 row 3 (accepted)
 NARRATION_CHARS = 1400                                           # v3l3 row 3 (model text cap)
-NARRATION_MODEL = "gemini-3.5-flash-lite"                        # v3l3 row 1 (asked first)
+# v3l3 row 1 (asked first). growth C6 2026-12-05: overridable (RADAR_NARRATION_MODEL env) because
+# this PC's key had 3.5-flash-lite over quota and the 429 back-offs tripped the "slow" breaker,
+# so every session ran on template narration.
+NARRATION_MODEL = str(fv.setting("radar_narration_model", "gemini-3.5-flash-lite"))
 PHRASE_WORDS = 6                                                 # row 18
 MIN_FRESH = 10                                                   # row 5
 README_CHARS = 6000          # grounding handed to the model; READMEs run long
