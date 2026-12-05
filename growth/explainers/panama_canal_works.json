@@ -1,0 +1,1957 @@
+{
+ "slug": "panama_canal_works",
+ "channel": "cl-world",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "DRDnhHX08-U",
+  "uploaded": "2026-12-06 02:37:45",
+  "publish_at": "2026-12-09T16:00:00Z",
+  "channel": "cl-world",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=DRDnhHX0",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-09T16:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T21:07:46Z",
+   "video_id": "DRDnhHX08-U",
+   "kind": "long",
+   "publish_at": "2026-12-09T16:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-09T16:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the script against its two-source claims and the verifier fixes; contact sheet read frame by frame (chapters 1, 3 and 4 re-rendered with per-sentence stills), card-only black segments, thumbnail at 168 px, loudness (-15.1 LUFS, -0.4 dBTP), ASR read-back >=0.952 per chapter",
+   "evidence": "growth/explainers/panama_canal_works.json"
+  }
+ },
+ "qa": {
+  "duration_min": 9.45,
+  "integrated_lufs": "-15.1",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "561.733008",
+    "566.699674"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\panama_canal_works\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.965,
+     "diffs": [
+      [
+       "pinay",
+       "p ne"
+      ],
+      [
+       "culebra",
+       "killebruch"
+      ],
+      [
+       "twenty thousand",
+       "20 000"
+      ],
+      [
+       "chagres",
+       "chaggers"
+      ],
+      [
+       "pinay",
+       "pne"
+      ],
+      [
+       "gatun",
+       "gatton"
+      ],
+      [
+       "chagres",
+       "chaggers"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.964,
+     "diffs": [
+      [
+       "eighty",
+       "80"
+      ],
+      [
+       "fifty",
+       "50"
+      ],
+      [
+       "chagres",
+       "chaggers"
+      ],
+      [
+       "culebra",
+       "kilibre"
+      ],
+      [
+       "twelve",
+       "12"
+      ],
+      [
+       "miraflores",
+       "muraflores"
+      ],
+      [
+       "miraflores",
+       "muraflores"
+      ],
+      [
+       "miraflores",
+       "muraflores"
+      ],
+      [
+       "twelve",
+       "12"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.987,
+     "diffs": [
+      [
+       "gatun",
+       "gatton"
+      ],
+      [
+       "one hundred thousand",
+       "100 000"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.952,
+     "diffs": [
+      [
+       "two hundred",
+       "200"
+      ],
+      [
+       "fresh water",
+       "freshwater"
+      ],
+      [
+       "seventy five",
+       "75"
+      ],
+      [
+       "eighty",
+       "80"
+      ],
+      [
+       "fourteen thousand",
+       "14 000"
+      ],
+      [
+       "gatun",
+       "gatton"
+      ],
+      [
+       "alajuela",
+       "allejuela"
+      ],
+      [
+       "alajuela",
+       "allejuela"
+      ],
+      [
+       "gatun",
+       "gatton"
+      ],
+      [
+       "a hundred",
+       "100"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.983,
+     "diffs": [
+      [
+       "agua clara",
+       "aguaclera"
+      ],
+      [
+       "cocol",
+       "cacali"
+      ],
+      [
+       "seven",
+       "7"
+      ],
+      [
+       "gatun",
+       "gaten"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "Each time a ship passes, the water it used flows downhill and is lost to the sea.",
+    "severity": "medium",
+    "problem": "Stated as a rule for every lock, but chapter five says the 2016 locks reuse 60 percent of their water through the basins. The two chapters contradict each other. The 52 million gallons (about 200 million liters) lost per transit is the figure for the original locks.",
+    "fix": "In the original locks, each time a ship passes, the water it used flows downhill and is lost to the sea.",
+    "source": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf lists 'Water: 52 million gallons lost to sea per transit' under CURRENT LOCKS and 'Water: 60% recycled, less lost to sea than now' under NEW LOCKS"
+   },
+   {
+    "sentence": "The same study warned that the canal's own demand for water keeps growing.",
+    "severity": "low",
+    "problem": "The World Weather Attribution page puts the growing demand on urban expansion, population growth and ageing infrastructure, not only on the canal. Only Carbon Brief's summary says the canal's own water use should double by 2050. 'The canal's own demand' is narrower than the study.",
+    "fix": "The same study warned that demand for the lake's water, from the canal and from Panama's growing cities, keeps rising.",
+    "source": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/ says 'Urban expansion and population growth, combined with aging infrastructure' raise demand; https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/ says 'by 2050, the canal's water use is expected to be more than double 2015 levels.'"
+   },
+   {
+    "sentence": "In August, well over a hundred ships sat waiting at the two ends of the canal.",
+    "severity": "low",
+    "problem": "This comes right after 'By December 2023', so 'In August' with no year reads as a later month, possibly August 2024. The queue was in August 2023, before the December cut.",
+    "fix": "Back in August 2023, well over a hundred ships sat waiting at the two ends of the canal.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/panama-canal-traffic-backup-151778 (published 1 September 2023): 'At one point in early August, the ensuing backup reached as high as 160 total vessels waiting on one side or the other.'"
+   },
+   {
+    "sentence": "Normally about 36 ships cross daily.",
+    "severity": "low",
+    "problem": "36 is the canal's normal number of daily booking slots, not a measured average. In fiscal 2025, after restrictions were lifted, the average was 33 a day. The sentence is close enough but would be more exact phrased as capacity.",
+    "fix": "Normally the canal allows about 36 crossings a day.",
+    "source": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/ table 'Regular Scenario': 36 daily slots (10 Neopanamax, 26 Panamax); https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/ : 'Under normal circumstances, the Panama Canal allows 36 transits every day.'"
+   },
+   {
+    "sentence": "Around fourteen thousand ships cross each year.",
+    "severity": "low",
+    "problem": "Present tense for a normal-year figure. The ACP counted 14,080 transits in fiscal 2023, 11,240 in fiscal 2024 (the drought year) and 13,404 in fiscal 2025. 'Around fourteen thousand' fits a normal year, not every year.",
+    "fix": "In a normal year, around fourteen thousand ships cross.",
+    "source": "https://pancanal.com/en/panama-canal-maintains-operational-and-financial-strength/ (FY2025: 13,404 transits, up from 11,240 in FY2024); NASA Earth Observatory: 'for up to 14,000 ships each year.'"
+   },
+   {
+    "sentence": "Even in a normal year, the lake runs short of water in the dry season.",
+    "severity": "low",
+    "problem": "'Runs short' overstates normal dry seasons. Usually the lake is held at about 85 feet with water released from Madden (Alajuela) Dam. Draft limits are needed only on 'relatively rare occasions'.",
+    "fix": "Even in a normal year, the lake drops in the dry season, and Lake Alajuela upstream has to top it up.",
+    "source": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf : 'During periods of sparse rainfall, Gatun Lake is maintained to the 85 foot by releasing water through Madden Dam ... During those relatively rare occasions, it has been necessary to limit the draft of transiting vessels.'"
+   },
+   {
+    "sentence": "The canal authority says the basins let the new locks reuse 60 percent of their water.",
+    "severity": "low",
+    "problem": "Accurate as worded. But the chapter title and the intro ('how the bigger locks opened in 2016 save water') can leave listeners thinking the new locks use far less water than the old ones. Because the chambers are so much bigger, a transit uses only about 7 percent less water than an old lock lane. Adding that comparison would prevent the misreading. Optional.",
+    "fix": "The canal authority says the basins let the new locks reuse 60 percent of their water. Because the chambers are so much bigger, that still leaves a crossing using only about seven percent less water than in the old locks.",
+    "source": "https://en.wikipedia.org/wiki/Panama_Canal : 'the new locks consequently use 7 percent less water per transit than each of the existing lock lanes.'; https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/ : 'reuse 60 percent of the water used per lockage, saving 7 percent more than the existing locks do.'"
+   },
+   {
+    "sentence": "When a chamber empties, part of its water drains sideways into these basins instead of going to the sea.",
+    "severity": "low",
+    "problem": "Only the lowest chamber of a flight drains to the sea. The upper chambers drain into the next chamber down. 'Instead of flowing on downhill' is accurate for every chamber.",
+    "fix": "When a chamber empties, part of its water drains sideways into these basins instead of flowing on downhill.",
+    "source": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project : the top three slices are 'emptied, one by one, into three basins'; slices 4 and 5 go to the next chamber and are 'lost' as in the original locks."
+   }
+  ],
+  "checked_urls": 22,
+  "notes": "All 93 claims were checked against their quoted sources. The 22 distinct URLs were opened, covering every claim with a number or a date. No high-severity errors. Focus items: lock dimensions (33.5 m wide, 305 m usable; new 55 x 427 x 18.3 m), Gatun Lake at 26 m / 85 ft, lift split (Gatun 25.9 m in three steps, Pedro Miguel 9.4 m, Miraflores 16 m varying 13 to 20 m with the tide), the gravity culvert mechanism (upper valves open to fill, lower to drain, 100 floor holes) and 101,000 cubic meters per chamber fill all confirmed. The 2016 basins (3 per chamber, 18 total, 60 percent reuse, gravity only) are confirmed. The 2023 drought sequence is also confirmed: draft cuts from 1 March 2023 (50 to 44 feet for the largest class), a daily cap from 30 July (32, then 31, then 25 in November), 22 a day by December (ACP, 15 December 2023), a peak queue of 160 in early August and about 135 in late August. Writer's soft spots: (1) 75 to 80 Olympic pools is correct arithmetic. An Olympic pool is 2,500 cubic meters (ACP: 3 cubic hectometers = 1,200 pools). 200 million liters gives 80 pools, and CFR's 50 million gallons gives almost 76. (2) 36 a day is the ACP's regular-scenario slot count; rephrasing is optional. (3) 'Twenty thousand or more' is supported: State Dept, Linda Hall and the UF sheet say about 20,000; Wikipedia says over 22,000 from 1881 to 1889. (4) The UF fact sheet (PDF dated March 2016) is a weak source. It has internal errors ('Amount of water filling each lock 52 million gallons', 'Locks, usable width 164 square miles'), and it gives 8 to 10 hours, not 8 to 12. The 8 to 12 hours is still supported by ASME and by Wikipedia's 2017 average of 11.38 hours. The tide figures (Pacific 20 ft, Atlantic 2.5 ft) agree with Wikipedia's Miraflores lift range. Other observations: the ASME line '52 million gallons ... of which 22 million gallons is released into the sea' conflicts with the other sources and is not used in the script, so nothing needs changing. The NASA URL and panama.lindahall.org/french-attempt both redirect (301) to new addresses with the same quotes; the cited URLs are stale but still resolve. The State Department page does not mention the 40 million dollars, but claim 19 has Wikipedia, UF and Linda Hall for that. The Wikipedia Panama Canal page now reads '200,000,000 litres (52 million US gallons)', not '200 million liters', so the quote is a paraphrase of the same figure. Indio River reservoir: per Wikipedia (March 2026), relocations start in 2027 and construction runs 2028 to 2031, so 'has planned' is accurate. The unclaimed sentences are all rhetorical or transitional; none states an unsupported fact. No merged-sequence, wrong-year or inverted-outcome errors found."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the script against its two-source claims and the verifier fixes; contact sheet read frame by frame (chapters 1, 3 and 4 re-rendered with per-sentence stills), card-only black segments, thumbnail at 168 px, loudness (-15.1 LUFS, -0.4 dBTP), ASR read-back >=0.952 per chapter",
+  "date": "2026-12-06 02:34 IST"
+ },
+ "script": {
+  "slug": "panama_canal_works",
+  "search_question": "how does the panama canal work",
+  "youtube_title": "How Does the Panama Canal Work? The Water Staircase Explained",
+  "alt_titles": [
+   "How Panama Canal Locks Lift Ships 26 Meters With No Pumps",
+   "Panama Canal Explained: Locks, Gatun Lake and the Water Problem"
+  ],
+  "thumb_text": [
+   "NO PUMPS",
+   "26 METERS UP"
+  ],
+  "description_intro": "How the Panama Canal lifts ships 26 meters up to Gatun Lake and back down again using gravity alone. Follow one ship from the Atlantic to the Pacific, see why the French sea-level plan failed, and learn why a dry 2023 forced the canal to cut its daily crossings.",
+  "tags": [
+   "how does the panama canal work",
+   "how do panama canal locks work",
+   "panama canal explained",
+   "panama canal locks",
+   "gatun lake",
+   "culebra cut",
+   "miraflores locks",
+   "panama canal drought 2023",
+   "panama canal expansion",
+   "neopanamax locks",
+   "water saving basins",
+   "how canal locks work"
+  ],
+  "chapters": [
+   {
+    "title": "How the Panama Canal Works",
+    "wiki": "Panama_Canal",
+    "image_queries": [
+     "Panama Canal aerial view",
+     "Miraflores Locks ship",
+     "Gatun Locks ship",
+     "Panama Canal lock chamber"
+    ],
+    "topic_words": [
+     "Panama Canal",
+     "locks",
+     "Miraflores",
+     "Gatun"
+    ],
+    "text": "The Panama Canal works like a staircase made of water. Locks lift ships about 26 meters, or 85 feet, to a man-made lake inside Panama, then lower them to the other ocean.\n\nNo pumps do that lifting. Gravity and rainwater do all of it. But every lift spends fresh water, and that water has to fall as rain first.\n\nHere is how the whole system fits together. First, why the builders chose locks instead of a channel at sea level. Then one ship's crossing, step by step. Then what happens inside a lock, why one dry year can choke traffic, and how the bigger locks opened in 2016 save water."
+   },
+   {
+    "title": "Why Locks and Not Sea Level",
+    "wiki": "History_of_the_Panama_Canal",
+    "image_queries": [
+     "Ferdinand de Lesseps Panama",
+     "French Panama Canal excavation",
+     "Culebra Cut construction 1907",
+     "Gatun Dam construction"
+    ],
+    "topic_words": [
+     "Panama Canal",
+     "construction",
+     "Culebra",
+     "Lesseps"
+    ],
+    "text": "The French began with no locks at all. In the 1880s, a French company led by Ferdinand de Lesseps, the builder of the Suez Canal, began digging across Panama. His plan copied Suez: a sea-level canal, one long trench from ocean to ocean.\n\nOne French engineer, Adolphe Godin de Lépinay, had argued for something else at a congress in Paris in 1879. He wanted dams to create artificial lakes, with locks to lift ships up to them. His idea was brushed aside.\n\nThen Panama fought back. The deep cut through the mountains at Culebra kept sliding in, and the deeper the French dug, the worse the slides became. Malaria and yellow fever killed workers by the thousands. Nobody yet knew that mosquitoes spread both diseases.\n\nIn 1887, the company finally gave up on sea level and switched to a lock design. By then it was too late. The company collapsed in 1889, and an estimated twenty thousand or more people had died.\n\nThe United States took over in 1904. It bought the French company's equipment and diggings for 40 million dollars. Many people still favored a sea-level canal. But chief engineer John Stevens had seen the Chagres River in full flood, and he pushed hard for locks. In 1906, the lock plan won.\n\nThe American plan looked strikingly like de Lépinay's old idea. A dam at Gatun would tame the Chagres and form a huge lake, and locks meant far less digging. The canal opened on August 15, 1914."
+   },
+   {
+    "title": "One Ship, Ocean to Ocean",
+    "wiki": "Culebra_Cut",
+    "image_queries": [
+     "Gatun Locks aerial",
+     "Gatun Lake ship",
+     "Culebra Cut ship",
+     "Pedro Miguel Locks",
+     "Miraflores Locks"
+    ],
+    "topic_words": [
+     "Gatun",
+     "Culebra",
+     "Pedro Miguel",
+     "Miraflores"
+    ],
+    "text": "Picture a ship arriving from the Atlantic side. Ahead lies a waterway roughly eighty kilometers long, about fifty miles, from ocean to ocean. Its first job is to climb.\n\nAt the Gatun Locks, the ship enters three chambers in a row, like a flight of giant steps. Together they raise it about 26 meters to the surface of Gatun Lake.\n\nGatun Lake is not natural. It formed in 1913, when the Gatun Dam blocked the Chagres River. At the time, it was the largest artificial lake in the world. It is also the canal's water supply, and that matters later.\n\nThe ship crosses the lake and enters the Culebra Cut, a man-made valley sliced through the Continental Divide. The Cut runs about twelve and a half kilometers. Digging it was one of the hardest parts of the whole project, because landslides kept pouring back in.\n\nAfter the Cut, the ship starts down. At Pedro Miguel, a single lock lowers it about 9.4 meters into little Miraflores Lake.\n\nFinally, the Miraflores Locks lower the ship in two steps to the Pacific. That last drop is about 16 meters, but it varies with the tide. Pacific tides are far bigger than Atlantic ones.\n\nThe original locks are built in pairs, two lanes side by side. Ships bound for the Atlantic make the same trip in reverse, climbing at Miraflores and Pedro Miguel and descending at Gatun.\n\nEnd to end, the crossing usually takes about eight to twelve hours."
+   },
+   {
+    "title": "Inside a Lock: Gravity Only",
+    "wiki": "Panama_Canal_locks",
+    "image_queries": [
+     "Panama Canal lock gates",
+     "Miraflores Locks gates",
+     "Panama Canal mule locomotive",
+     "Gatun Locks construction culvert"
+    ],
+    "topic_words": [
+     "lock",
+     "gate",
+     "mule",
+     "Panama Canal"
+    ],
+    "text": "Here is the clever part. The canal uses no pumps to move water through its locks. Gravity does the work, because Gatun Lake sits at the top of the staircase.\n\nGiant tunnels called culverts run inside the lock walls. To fill a chamber, valves at its upper end open, and lake water pours down through the culverts. It wells up through many holes spread across the chamber floor, so the water rises evenly instead of churning. As the water rises, the ship rises with it.\n\nTo lower a ship, the process runs in reverse. The upper valves close, the lower ones open, and the water drains to the next chamber down, or out to sea.\n\nEach original chamber is about 33.5 meters wide, with 305 meters of usable length. Filling one takes about one hundred thousand cubic meters of water.\n\nThe chambers are closed by miter gates, which swing like double doors and meet in a wide V. The gates are hollow and partly float, and the tallest stand about 25 meters high.\n\nSafety was built in. At the top of each flight, the gates are doubled, so a single failure cannot let the lake pour through. And for shorter ships, extra gates can split a chamber in two, which saves water.\n\nElectric locomotives called mules run on tracks along the lock walls. They hold each ship steady with lines, so it does not drift into the walls.\n\nThe control system was built to prevent mistakes. Originally, one operator could run nearly every step of a lockage from a control house, using a working model of the locks that mirrored every gate and valve."
+   },
+   {
+    "title": "Water Costs and the 2023 Drought",
+    "wiki": "Gatun_Lake",
+    "image_queries": [
+     "Gatun Lake aerial",
+     "Gatun Lake low water",
+     "Panama Canal ships waiting anchorage",
+     "Gatun Dam spillway"
+    ],
+    "topic_words": [
+     "Gatun Lake",
+     "Gatún",
+     "Panama Canal",
+     "water"
+    ],
+    "text": "Gravity is free, but water is not. In the original locks, each time a ship passes, the water it used flows downhill and is lost to the sea. A single crossing uses about two hundred million liters of fresh water.\n\nThat is roughly seventy-five to eighty Olympic swimming pools for a single ship. In a normal year, around fourteen thousand ships cross.\n\nAll that water comes from Gatun Lake, backed up by Lake Alajuela upstream, and both are filled by rain. The same lake supplies drinking water to about half of Panama's people. Even in a normal year, the lake drops in the dry season, and Lake Alajuela upstream has to top it up.\n\nIn 2023, an El Niño year, the rains came up short. A later scientific study concluded that El Niño made such a drought more likely. The same study warned that demand for the lake's water, from the canal and from Panama's growing cities, keeps rising. Gatun Lake fell to record or near-record lows.\n\nTo save water, the canal authority first limited how deep ships could sit in the water. Shallower limits meant some ships had to lighten their loads. Then it limited how many could cross each day. Normally the canal allows about 36 crossings a day. By December 2023, the limit was 22.\n\nBack in August 2023, well over a hundred ships sat waiting at the two ends of the canal. To prepare for future dry years, the canal authority has planned a new reservoir on the Indio River. The canal's capacity, in other words, now rides on the weather."
+   },
+   {
+    "title": "The 2016 Locks That Save Water",
+    "wiki": "Panama_Canal_expansion_project",
+    "image_queries": [
+     "Agua Clara Locks",
+     "Cocoli Locks",
+     "Neopanamax ship Panama Canal",
+     "Panama Canal expansion water saving basins"
+    ],
+    "topic_words": [
+     "Agua Clara",
+     "Cocolí",
+     "Neopanamax",
+     "expansion"
+    ],
+    "text": "By the early 2000s, many new ships were too big for the original locks. In 2006, Panama approved a plan for a third set of locks, and they opened in 2016.\n\nThe new locks are Agua Clara on the Atlantic side and Cocolí on the Pacific side. Each has three chambers that take ships straight from sea level up to Gatun Lake. The old locks still run alongside them.\n\nThey are much bigger. Each chamber is 55 meters wide, 427 meters long and about 18 meters deep.\n\nInstead of swinging gates, they use rolling gates that slide across the chamber. And tugboats, not mules, guide the ships. Ships built to this larger size are called Neopanamax ships.\n\nBigger chambers would mean a bigger water bill. So each chamber got three water-saving basins beside it, 18 in all. When a chamber empties, part of its water drains sideways into these basins instead of flowing on downhill. Each basin sits at a different height, so the water steps down into them one level at a time. The next fill takes that water back, again by gravity alone.\n\nThe canal authority says the basins let the new locks reuse 60 percent of their water. Because the chambers are so much bigger, that still leaves a crossing using only about seven percent less water than in the old locks. Even so, the 2023 drought restricted the new locks as well.\n\nSo the Panama Canal is a rain-fed water staircase, where gravity lifts each ship 26 meters to Gatun Lake and lowers it again on the far side."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "Locks lift ships about 26 meters, or 85 feet, to a man-made lake inside Panama, then lower them to the other ocean.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Locks at each end lift ships up to Gatun Lake, an artificial fresh water lake 26 meters (85 ft) above sea level, created by damming the Chagres River and Lake Alajuela to reduce the amount of excavation work required for the canal."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Water lifts ships 85 feet above sea level to the surface of Gatun Lake, floats them across the Continental Divide and lowers them again to sea level in the opposite ocean."
+     }
+    ]
+   },
+   {
+    "sentence": "No pumps do that lifting.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "No pumps are used at the Panama Canal, the water does its work by force of gravity alone."
+     },
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "Just like the original locks, the new locks and their basins are filled and emptied by gravity, without the use of pumps."
+     }
+    ]
+   },
+   {
+    "sentence": "Gravity and rainwater do all of it.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "No pumps are used at the Panama Canal, the water does its work by force of gravity alone."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Gatun Lake is filled with rainwater, and the lake accumulates excess water during wet months."
+     },
+     {
+      "name": "Council on Foreign Relations: What's Causing the Panama Canal Logjam",
+      "url": "https://www.cfr.org/in-brief/whats-causing-panama-canal-logjam",
+      "quote": "The canal relies primarily on rainwater from Gatún Lake, a nearby artificial reservoir, to feed its lock system"
+     }
+    ]
+   },
+   {
+    "sentence": "But every lift spends fresh water, and that water has to fall as rain first.",
+    "sources": [
+     {
+      "name": "Wikipedia: Gatun Lake",
+      "url": "https://en.wikipedia.org/wiki/Gatun_Lake",
+      "quote": "Created in 1913 by damming the Chagres River, Gatun Lake is a key part of the Panama Canal, providing the millions of litres of water necessary to operate its locks each time a ship passes through."
+     },
+     {
+      "name": "Council on Foreign Relations: What's Causing the Panama Canal Logjam",
+      "url": "https://www.cfr.org/in-brief/whats-causing-panama-canal-logjam",
+      "quote": "The canal relies primarily on rainwater from Gatún Lake, a nearby artificial reservoir, to feed its lock system"
+     }
+    ]
+   },
+   {
+    "sentence": "Then what happens inside a lock, why one dry year can choke traffic, and how the bigger locks opened in 2016 save water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "The expanded canal began commercial operation on 26 June 2016."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Water-saving basins were built for the new locks that allowed 60 percent of the water used in each lock to be reused on the next ship passage"
+     }
+    ]
+   },
+   {
+    "sentence": "The French began with no locks at all.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "However, Lépinay's plan was dismissed in favour of Lessep's proposal for a sea level canal, although the locks plan would later be implemented under US control."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "De Lesseps, however, rejected all of these plans because they contained the construction of tunnels and locks."
+     }
+    ]
+   },
+   {
+    "sentence": "Gatun Lake is not natural.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Locks at each end lift ships up to Gatun Lake, an artificial fresh water lake 26 meters (85 ft) above sea level"
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Gatun Lake was, at the time, the largest man-made lake in the world."
+     }
+    ]
+   },
+   {
+    "sentence": "In the 1880s, a French company led by Ferdinand de Lesseps, the builder of the Suez Canal, began digging across Panama.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The French diplomat and entrepreneur Ferdinand de Lesseps and engineer Philippe Bunau-Varilla were the driving forces behind the French attempts to construct the Panama Canal (1881–1889)."
+     },
+     {
+      "name": "US Department of State, Office of the Historian: Building the Panama Canal, 1903–1914",
+      "url": "https://history.state.gov/milestones/1899-1913/panama-canal",
+      "quote": "Led by Ferdinand de Lesseps—the builder of the Suez Canal in Egypt—the French began excavating in 1880."
+     }
+    ]
+   },
+   {
+    "sentence": "His plan copied Suez: a sea-level canal, one long trench from ocean to ocean.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "who used the congress to promote fundraising for his preferred scheme, which was to build a sea-level canal across Panama, similar in manner to the Suez Canal."
+     },
+     {
+      "name": "Linda Hall Library: The French Plan",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/06-the-french-plan/",
+      "quote": "The plan that ultimately won the approval of the Congress and of Ferdinand de Lesseps was that presented by Lucien Wyse and Armand Réclus for a sea-level canal in Panama."
+     }
+    ]
+   },
+   {
+    "sentence": "One French engineer, Adolphe Godin de Lépinay, had argued for something else at a congress in Paris in 1879.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "At the conference, the chief engineer of the French Department of Bridges and Highways, Baron Godin de Lépinay proposed a canal plan consisting of locks, the flooding and use of lakes (at Gatun) and a cut through the hilly terrain at Culebra."
+     },
+     {
+      "name": "Linda Hall Library: The French Plan",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/06-the-french-plan/",
+      "quote": "The International Congress for Study of an Interoceanic Canal met in Paris in 1879, to consider various proposals for a canal across the Isthmus of Panama."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "At the congress, he made a forceful presentation in favor of a lock canal."
+     }
+    ]
+   },
+   {
+    "sentence": "He wanted dams to create artificial lakes, with locks to lift ships up to them.",
+    "sources": [
+     {
+      "name": "Linda Hall Library: The French Plan",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/06-the-french-plan/",
+      "quote": "His plan called for sets of locks which, like stairs, would lead to two man-made lakes. The lakes would be created by dams, one on the Atlantic side at Gatun to control the Chagres River, and the other on the Rio Grande on the Pacific side."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "The approximately 80-foot height of the artificial lake thus created would be accessed by locks."
+     }
+    ]
+   },
+   {
+    "sentence": "His idea was brushed aside.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "However, Lépinay's plan was dismissed in favour of Lessep's proposal for a sea level canal, although the locks plan would later be implemented under US control."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "As it was, however, the de Lépinay design received no serious attention."
+     }
+    ]
+   },
+   {
+    "sentence": "The deep cut through the mountains at Culebra kept sliding in, and the deeper the French dug, the worse the slides became.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "The deeper the excavation, the worse the slides."
+     },
+     {
+      "name": "Linda Hall Library: The French Attempt",
+      "url": "https://panama.lindahall.org/french-attempt/",
+      "quote": "they faced insurmountable obstacles: inadequate equipment, landslides, floods, searing heat, and the ravages of malaria and yellow fever."
+     }
+    ]
+   },
+   {
+    "sentence": "Malaria and yellow fever killed workers by the thousands.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The dense jungle was alive with venomous snakes, insects, and spiders, but the worst challenges were yellow fever, malaria, and other tropical diseases, which killed thousands of workers; by 1884, the death rate was over 200 per month."
+     },
+     {
+      "name": "US Department of State, Office of the Historian: Building the Panama Canal, 1903–1914",
+      "url": "https://history.state.gov/milestones/1899-1913/panama-canal",
+      "quote": "Malaria, yellow fever, and other tropical diseases conspired against the de Lesseps campaign and after 9 years and a loss of approximately 20,000 lives, the French attempt went bankrupt."
+     }
+    ]
+   },
+   {
+    "sentence": "Nobody yet knew that mosquitoes spread both diseases.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Public health measures were ineffective because the role of the mosquito as a disease vector was then unknown."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "With the information on the mosquito connection in the transmission of yellow fever and malaria not yet discovered, the French and the good sisters unwittingly committed a number of errors that were to cost dearly in human life and suffering."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1887, the company finally gave up on sea level and switched to a lock design.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In January 1906 the panel, in a majority of eight to five, recommended to President Roosevelt a sea-level canal, as had been attempted by the French and temporarily abandoned by them in 1887 for a ten locks system designed by Philippe Bunau-Varilla"
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "The French company would use these concepts as a basis for the lock canal they would eventually adopt in 1887 following the failure of their sea level attempt."
+     }
+    ]
+   },
+   {
+    "sentence": "By then it was too late.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "But it was already too late, and the work gradually ground to a halt."
+     },
+     {
+      "name": "Linda Hall Library: The French Attempt",
+      "url": "https://panama.lindahall.org/french-attempt/",
+      "quote": "The dangerous, difficult work and insurmountable financial problems ultimately doomed the French effort to build a sea-level canal and the investors were financially devastated when the company liquidated in 1889."
+     }
+    ]
+   },
+   {
+    "sentence": "The company collapsed in 1889, and an estimated twenty thousand or more people had died.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The death toll from 1881 to 1889 was estimated at over 22,000, of whom as many as 5,000 were French citizens."
+     },
+     {
+      "name": "Linda Hall Library: The French Attempt",
+      "url": "https://panama.lindahall.org/french-attempt/",
+      "quote": "the investors were financially devastated when the company liquidated in 1889. Workers lost even more with an estimated 20,000 dead."
+     },
+     {
+      "name": "US Department of State, Office of the Historian: Building the Panama Canal, 1903–1914",
+      "url": "https://history.state.gov/milestones/1899-1913/panama-canal",
+      "quote": "after 9 years and a loss of approximately 20,000 lives, the French attempt went bankrupt."
+     }
+    ]
+   },
+   {
+    "sentence": "The United States took over in 1904.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The US took over the project in 1904 and opened the canal in 1914."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Whether to build a sea-level canal or a system of locks had not been decided when the U.S. began digging in 1904."
+     }
+    ]
+   },
+   {
+    "sentence": "It bought the French company's equipment and diggings for 40 million dollars.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In 1904, the United States purchased the French equipment and excavations, including the Panama Railroad, for US$40 million"
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Amount United States paid French for their rights and property $40,000,000"
+     },
+     {
+      "name": "Linda Hall Library: The French Attempt",
+      "url": "https://panama.lindahall.org/french-attempt/",
+      "quote": "The price for the French company, meanwhile, dropped to $40,000,000 and on June 19, 1902, the Senate approved the Panama route and the purchase of the French company, including all the equipment and buildings."
+     }
+    ]
+   },
+   {
+    "sentence": "Many people still favored a sea-level canal.",
+    "sources": [
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Support was strong for a sea-level canal, but it would cost more and take longer than building a locks system."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In January 1906 the panel, in a majority of eight to five, recommended to President Roosevelt a sea-level canal"
+     }
+    ]
+   },
+   {
+    "sentence": "But chief engineer John Stevens had seen the Chagres River in full flood, and he pushed hard for locks.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "But in 1906 Stevens, who had seen the Chagres in full flood, was summoned to Washington; he declared a sea-level approach to be \"an entirely untenable proposition\"."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Chief Engineer Stevens weighed in strongly for a locks system after seeing the raging Chagres River in flood."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1906, the lock plan won.",
+    "sources": [
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "In 1906, by a narrow vote, the Senate agreed."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Unlike Godin de Lépinay with the Congrès International d'Etudes du Canal Interocéanique, Stevens successfully convinced Roosevelt of the necessity and feasibility of this alternative scheme."
+     }
+    ]
+   },
+   {
+    "sentence": "The American plan looked strikingly like de Lépinay's old idea.",
+    "sources": [
+     {
+      "name": "Linda Hall Library: The French Plan",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/06-the-french-plan/",
+      "quote": "Ironically, the main points of this rejected plan were essentially the same as those in the final American plan for the canal."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "The de Lépinay design contained all of the basic elements ultimately designed into the current Panama Canal."
+     }
+    ]
+   },
+   {
+    "sentence": "A dam at Gatun would tame the Chagres and form a huge lake, and locks meant far less digging.",
+    "sources": [
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "The plan depended on building a dam at Gatun, on the Atlantic side of the Isthmus, to control the river and create a large lake that would cover much of the Canal route."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Locks at each end lift ships up to Gatun Lake, an artificial fresh water lake 26 meters (85 ft) above sea level, created by damming the Chagres River and Lake Alajuela to reduce the amount of excavation work required for the canal."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "The principal advantages of the plan would be the reduction in the amount of digging that would have to be done and the elimination of flood danger from the Chagres."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal opened on August 15, 1914.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The canal was formally opened on 15 August 1914, with the passage of the cargo ship SS Ancon."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "The S.S. Ancon made the first official transit through the Canal on August 15,1914, though with the outbreak of World War I, the celebration was somewhat subdued."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Date of official opening August 15, 1914"
+     }
+    ]
+   },
+   {
+    "sentence": "Ahead lies a waterway roughly eighty kilometers long, about fifty miles, from ocean to ocean.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "The Panama Canal is an 80-kilometer (50-mile) artificial waterway across the Isthmus of Panama, providing a vital connection between the Atlantic and Pacific Oceans for up to 14,000 ships each year."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Length of Canal from Atlantic to Pacific 51 miles"
+     }
+    ]
+   },
+   {
+    "sentence": "At the Gatun Locks, the ship enters three chambers in a row, like a flight of giant steps.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Gatun Locks consists of three steps or pairs of chambers, there is one step at Pedro Miguel and two at Miraflores, making six pairs, 12 chambers in all."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The total lift (the amount by which a ship is raised or lowered) in the three steps of the Gatun locks is 85 ft (25.9 m); the lift of the two-step Miraflores locks is 54 ft (16 m)."
+     }
+    ]
+   },
+   {
+    "sentence": "Together they raise it about 26 meters to the surface of Gatun Lake.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The total lift (the amount by which a ship is raised or lowered) in the three steps of the Gatun locks is 85 ft (25.9 m)"
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Ships entering from the Atlantic side sail at sea level to Gatun Locks, where they are lifted 85 feet in three steps to Gatun Lake, a large freshwater reservoir in the middle of the isthmus."
+     }
+    ]
+   },
+   {
+    "sentence": "It formed in 1913, when the Gatun Dam blocked the Chagres River.",
+    "sources": [
+     {
+      "name": "Wikipedia: Gatun Lake",
+      "url": "https://en.wikipedia.org/wiki/Gatun_Lake",
+      "quote": "It was created June 27, 1913 when the gates of the spillway at Gatun Dam were closed."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Guard gates at Gatun performed flawlessly the second week of June 1913, and on June 27, the last of the Gatun Dam spillway gates was closed, allowing the lake to now rise to full height."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Gatun Dam harnessed the Chagres River, generating power for the Canal operation and creating a lake that would carry ships most of the way across the Isthmus."
+     }
+    ]
+   },
+   {
+    "sentence": "At the time, it was the largest artificial lake in the world.",
+    "sources": [
+     {
+      "name": "Wikipedia: Gatun Lake",
+      "url": "https://en.wikipedia.org/wiki/Gatun_Lake",
+      "quote": "When constructed, Gatun Lake was the largest artificial lake in the world."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Gatun Lake was, at the time, the largest man-made lake in the world."
+     }
+    ]
+   },
+   {
+    "sentence": "It is also the canal's water supply, and that matters later.",
+    "sources": [
+     {
+      "name": "Wikipedia: Gatun Lake",
+      "url": "https://en.wikipedia.org/wiki/Gatun_Lake",
+      "quote": "Created in 1913 by damming the Chagres River, Gatun Lake is a key part of the Panama Canal, providing the millions of litres of water necessary to operate its locks each time a ship passes through."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "The lake also provided the water to a system of locks to lift ships up from the sea to the lake for the trip through the Canal."
+     }
+    ]
+   },
+   {
+    "sentence": "The ship crosses the lake and enters the Culebra Cut, a man-made valley sliced through the Continental Divide.",
+    "sources": [
+     {
+      "name": "Wikipedia: Culebra Cut",
+      "url": "https://en.wikipedia.org/wiki/Culebra_Cut",
+      "quote": "The Culebra Cut, formerly called Gaillard Cut, is an artificial valley that cuts through the Continental Divide in Panama."
+     },
+     {
+      "name": "Panama Canal Authority: The French Canal Construction",
+      "url": "https://pancanal.com/en/the-french-canal-construction/",
+      "quote": "In approving a sea level canal, the commission reported no significant construction difficulty in cutting the deep channel through the Continental Divide at Culebra Cut"
+     }
+    ]
+   },
+   {
+    "sentence": "The Cut runs about twelve and a half kilometers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Culebra Cut",
+      "url": "https://en.wikipedia.org/wiki/Culebra_Cut",
+      "quote": "It is 12.6 kilometres (7.8 mi) from the Pedro Miguel lock on the Pacific side to the Chagres River arm of Lake Gatun, with a water level 26 metres (85 ft) above sea level."
+     },
+     {
+      "name": "Panama Canal Authority: Culebra Cut Widening Completed",
+      "url": "https://pancanal.com/en/culebra-cut-widening-completed/",
+      "quote": "This part of the navigational channel is approximately 12.5 kilometers long, and here mostly rock and slate were excavated during the waterway’s construction."
+     }
+    ]
+   },
+   {
+    "sentence": "Digging it was one of the hardest parts of the whole project, because landslides kept pouring back in.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The Central Division, under Major David du Bose Gaillard of the United States Army Corps of Engineers, was assigned one of the most difficult parts: excavating the Culebra Cut through the continental divide to connect Gatun Lake to the Pacific Panama Canal locks."
+     },
+     {
+      "name": "Wikipedia: Culebra Cut (landslides)",
+      "url": "https://en.wikipedia.org/wiki/Culebra_Cut",
+      "quote": "Some 23 million m3 (30 million cu yd) of this material was additional to the planned excavation, having been brought into the cut by the landslides."
+     },
+     {
+      "name": "Panama Canal Authority: Culebra Cut Widening Completed",
+      "url": "https://pancanal.com/en/culebra-cut-widening-completed/",
+      "quote": "During the Canal’s construction, the Culebra Cut was the portion which required the greatest volume of excavation and it has been the site where the biggest landslides have occurred throughout its history."
+     },
+     {
+      "name": "Wikipedia: Culebra Cut",
+      "url": "https://en.wikipedia.org/wiki/Culebra_Cut",
+      "quote": "The excavation of the cut was one of the greatest areas of uncertainty in the creation of the canal, due to the unpredicted large landslides."
+     }
+    ]
+   },
+   {
+    "sentence": "At Pedro Miguel, a single lock lowers it about 9.4 meters into little Miraflores Lake.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "For Panamax ships, the single-stage Pedro Miguel Lock, which is 1.4 km (7⁄8 mi) long, is the first part of the descent with a lift of 9.4 m (31 ft)."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Ships then sail for approximately 30 miles 85 feet above sea level to Pedro Miguel Locks, and then are lowered 31 feet to Miraflores Lake."
+     }
+    ]
+   },
+   {
+    "sentence": "Finally, the Miraflores Locks lower the ship in two steps to the Pacific.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "the lift of the two-step Miraflores locks is 54 ft (16 m)."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "After sailing another mile to Miraflores Locks, they are lowered 54 feet in two steps to the Pacific Ocean level, and sail four miles to reach the sea."
+     }
+    ]
+   },
+   {
+    "sentence": "That last drop is about 16 meters, but it varies with the tide.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The lift at Miraflores actually varies due to the extreme tides on the Pacific side, between 43 ft (13 m) at extreme high tide and 64.5 ft (20 m) at extreme low tide; tidal differences on the Atlantic side are very small."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "For example, the Miraflores Locks lower chamber gates are the highest because of the extreme variation in the Pacific tides."
+     }
+    ]
+   },
+   {
+    "sentence": "Pacific tides are far bigger than Atlantic ones.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The lift at Miraflores actually varies due to the extreme tides on the Pacific side, between 43 ft (13 m) at extreme high tide and 64.5 ft (20 m) at extreme low tide; tidal differences on the Atlantic side are very small."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Tide on the Pacific side 20 feet Tide on the Atlantic side 2.5 feet"
+     }
+    ]
+   },
+   {
+    "sentence": "The original locks are built in pairs, two lanes side by side.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "That is, two lanes of chambers run side by side to accommodate two lanes of traffic, either in opposite directions at the same time or in the same direction, depending on transit needs."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "There are twelve locks (six pairs) in total."
+     }
+    ]
+   },
+   {
+    "sentence": "Ships bound for the Atlantic make the same trip in reverse, climbing at Miraflores and Pedro Miguel and descending at Gatun.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "A two-step flight at Miraflores and a single pair at Pedro Miguel lift ships from the Pacific up to Gatun Lake; then a triple flight at Gatun lowers them to the Atlantic side."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Water lifts ships 85 feet above sea level to the surface of Gatun Lake, floats them across the Continental Divide and lowers them again to sea level in the opposite ocean."
+     }
+    ]
+   },
+   {
+    "sentence": "End to end, the crossing usually takes about eight to twelve hours.",
+    "sources": [
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "The trip takes anywhere from eight to 12 hours, saving the otherwise 22 days of voyage around Cape Horn."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Time to transit Canal 8-10 hours"
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In 2017, it took ships an average of 11.38 hours to pass between the canal's two outer locks."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal uses no pumps to move water through its locks.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "No pumps are used at the Panama Canal, the water does its work by force of gravity alone."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The water is moved by gravity and is controlled by huge valves in the culverts."
+     }
+    ]
+   },
+   {
+    "sentence": "Gravity does the work, because Gatun Lake sits at the top of the staircase.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The water to refill the locks would be taken from Gatun Lake by opening and closing enormous gates and valves and letting gravity propel the water from the lake."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "To raise a ship, fresh water is pumped via gravity through culverts that were built into the side and center walls of the locks."
+     }
+    ]
+   },
+   {
+    "sentence": "Giant tunnels called culverts run inside the lock walls.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Water is admitted or released through giant tunnels, or culverts, eighteen feet in diameter, running lengthwise within the center and side walls of the locks."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "Embedded in the side and center walls are three large water culverts that are used to carry water from the lake into the chambers to raise them, and from each chamber down to the next, or to the sea, to lower them."
+     }
+    ]
+   },
+   {
+    "sentence": "To fill a chamber, valves at its upper end open, and lake water pours down through the culverts.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "To fill a lock, the main valves at the lower end of the chamber are closed, while those at the upper end are opened. The water pours from the lake through the large culverts into the cross culverts and up through the holes in the chamber floor."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The water is moved by gravity and is controlled by huge valves in the culverts."
+     }
+    ]
+   },
+   {
+    "sentence": "It wells up through many holes spread across the chamber floor, so the water rises evenly instead of churning.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Each cross culvert has five openings for a total of 100 holes in each chamber for the water to enter or drain, depending on which valves are opened or closed. This large number of holes distributes the water evenly over the full floor area to control turbulence"
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "Cross culverts branch off from these main culverts, running under the lock chambers to openings in the floors."
+     }
+    ]
+   },
+   {
+    "sentence": "The upper valves close, the lower ones open, and the water drains to the next chamber down, or out to sea.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "To release the water from the lock, the valves at the upper end are closed, while those at the lower end are opened."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "Embedded in the side and center walls are three large water culverts that are used to carry water from the lake into the chambers to raise them, and from each chamber down to the next, or to the sea, to lower them."
+     }
+    ]
+   },
+   {
+    "sentence": "Each original chamber is about 33.5 meters wide, with 305 meters of usable length.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The lock chambers are 110 ft (33.53 m) wide by 1,050 ft (320 m) long, with a usable length of 1,000 ft (305 m)."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "All lock chambers have the same 110 by 1,000 feet dimensions, and they are built in pairs."
+     }
+    ]
+   },
+   {
+    "sentence": "Filling one takes about one hundred thousand cubic meters of water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "Each lock chamber requires 26,700,000 US gal (101,000 m3) of water to fill it from the lowered to the raised position; the same amount of water must be drained from the chamber to lower it again."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "The lake also provided the 26,700,000 gallons of water required to fill a lock."
+     }
+    ]
+   },
+   {
+    "sentence": "The chambers are closed by miter gates, which swing like double doors and meet in a wide V.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "The lock gates, or miter gates as they are known because they close in a wide V, are the Canal’s most dramatic moving parts. The gates swing like double doors."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "They operate with rolling gates, as opposed to the original gates that swing open and close like double doors."
+     }
+    ]
+   },
+   {
+    "sentence": "The gates are hollow and partly float, and the tallest stand about 25 meters high.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "These gates range from 47 to 82 ft (14.33 to 24.99 m) high, depending on position, and are 7 ft (2.13 m) thick."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "The steel gates are hollow and built as a series of water-tight compartments like a ship, so when the locks are filled, the gates are buoyant."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "However, they vary in height from 47 to 82 feet, depending on their position."
+     }
+    ]
+   },
+   {
+    "sentence": "At the top of each flight, the gates are doubled, so a single failure cannot let the lake pour through.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "Extra precaution against this is provided by doubling the gates at both ends of the upper chamber in each flight of locks; hence, there are always at least two gates in each flight of locks that would have to fail to allow the higher level of water to pass downstream."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "One measure was to have double gates ahead of the vessel, an operating gate and a guard gate, at points where damage to a gate could join the two levels, that is, at the upper and lower ends of the upper lock in each flight and at both ends of the Pedro Miguel single-step lock."
+     }
+    ]
+   },
+   {
+    "sentence": "And for shorter ships, extra gates can split a chamber in two, which saves water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "All but one chamber contains a pair of auxiliary gates, which can be used to divide the chamber in two."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "Engineers installed intermediate gates that allowed the use of 400- or 600-foot lockages, minimizing the amount of fresh water used during a transit."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "The purpose of these is to conserve water by reducing the size of the chamber, if the ship in transit is not one of the Panamax giants and be accommodated by a 600-foot chamber."
+     }
+    ]
+   },
+   {
+    "sentence": "Electric locomotives called mules run on tracks along the lock walls.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "From the outset, it was considered an important safety feature that ships be guided through the lock chambers by electric locomotives, known as mulas (mules, named after the animals traditionally used to cross the isthmus of Panama), running on the lock walls."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Designed by Schildhauer, the locomotives work on track built atop the lock walls operating at a speed of about 2 miles per hour."
+     }
+    ]
+   },
+   {
+    "sentence": "They hold each ship steady with lines, so it does not drift into the walls.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "These mules are used for side-to-side and braking control in the locks, which are narrow relative to modern-day ships."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "The electric towing locomotive system was designed to provide complete control over the movement of vessels transiting the locks."
+     }
+    ]
+   },
+   {
+    "sentence": "Originally, one operator could run nearly every step of a lockage from a control house, using a working model of the locks that mirrored every gate and valve.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Here, from an unobstructed view of the entire locks flight and a cleverly designed control board, a single person can run every operation in the passage of a ship, except towing locomotive movement."
+     },
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The controls were designed from the outset to minimize the chance of operator error and include a complete model of the locks, with moving components that mirror the state of the real lock gates and valves."
+     }
+    ]
+   },
+   {
+    "sentence": "The control system was built to prevent mistakes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal locks",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+      "quote": "The controls were designed from the outset to minimize the chance of operator error"
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Each handle must be turned in proper sequence or it will not turn. This eliminates the possibility of doing anything out of order or forgetting a step."
+     }
+    ]
+   },
+   {
+    "sentence": "In the original locks, each time a ship passes, the water it used flows downhill and is lost to the sea.",
+    "sources": [
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Water: 52 million gallons lost to sea per transit"
+     },
+     {
+      "name": "FOX Weather: Panama Canal shipping traffic to be slashed in half as extreme drought forces deeper cuts to passages",
+      "url": "https://www.foxweather.com/weather-news/drought-panama-canal-cut-ship-passages-october-2023",
+      "quote": "That is a total of at least 50-million gallons of water lost into the ocean with each ship, which could fill almost 76 Olympic-size pools, according to the Council of Foreign Relations."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf lists 'Water: 52 million gallons lost to sea per transit' under CURRENT LOCKS and 'Water: 60% recycled, less lost to sea than now' under NEW LOCKS"
+     }
+    ]
+   },
+   {
+    "sentence": "A single crossing uses about two hundred million liters of fresh water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "For each ship that passes through, about 200 million liters (52 million gallons) of freshwater are needed."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Each transit requires the use of an average of 52 million gallons of fresh water, of which 22 million gallons is released into the sea."
+     },
+     {
+      "name": "Linda Hall Library: Locks",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+      "quote": "The locks require approximately 52 million gallons of fresh water for each ship that transits the Canal."
+     }
+    ]
+   },
+   {
+    "sentence": "That is roughly seventy-five to eighty Olympic swimming pools for a single ship.",
+    "sources": [
+     {
+      "name": "Council on Foreign Relations: What's Causing the Panama Canal Logjam",
+      "url": "https://www.cfr.org/in-brief/whats-causing-panama-canal-logjam",
+      "quote": "The canal relies primarily on rainwater from Gatún Lake, a nearby artificial reservoir, to feed its lock system, which uses at least fifty million gallons of water—enough to fill almost seventy-six Olympic-size swimming pools—to float each ship through the canal."
+     },
+     {
+      "name": "Panama Canal Authority: Beyond Scarcity, How the Canal Manages the Fresh Water Challenge",
+      "url": "https://pancanal.com/en/how-the-canal-manages-the-fresh-water-challenge/",
+      "quote": "To offer some perspective: three cubic hectometers is equal to the water volume in 1,200 Olympic-sized swimming pools."
+     }
+    ]
+   },
+   {
+    "sentence": "In a normal year, around fourteen thousand ships cross.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "providing a vital connection between the Atlantic and Pacific Oceans for up to 14,000 ships each year."
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "Around 14,000 ships pass through the canal every year, accounting for 5% of all global maritime trade."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://pancanal.com/en/panama-canal-maintains-operational-and-financial-strength/ (FY2025: 13,404 transits, up from 11,240 in FY2024); NASA Earth Observatory: 'for up to 14,000 ships each year.'"
+     }
+    ]
+   },
+   {
+    "sentence": "All that water comes from Gatun Lake, backed up by Lake Alajuela upstream, and both are filled by rain.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Completed in 1935, the dam created Madden Lake (later Lake Alajuela), which provides additional water storage for the canal."
+     },
+     {
+      "name": "Panama Canal Authority: Beyond Scarcity, How the Canal Manages the Fresh Water Challenge",
+      "url": "https://pancanal.com/en/how-the-canal-manages-the-fresh-water-challenge/",
+      "quote": "The El Niño phenomenon also negatively impacts evaporation in water bodies, significantly affecting critical sites like the Gatun and Alhajuela lakes, which rely on rainfall and river inflows."
+     },
+     {
+      "name": "World Weather Attribution: Low water levels in Panama Canal due to increasing demand exacerbated by El Niño event",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/",
+      "quote": "To operate its lock systems, the Panama Canal uses around seven billion litres of water daily from Lake Gatún, a rain-fed reservoir."
+     }
+    ]
+   },
+   {
+    "sentence": "The same lake supplies drinking water to about half of Panama's people.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Panama Canal to increase daily transits to 24 starting in January",
+      "url": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/",
+      "quote": "Water extracted from this system undergoes treatment to meet drinking water standards and is distributed to over 50% of the country’s population residing in the districts of Panama, San Miguelito, Arraijan, Chorrera, and Colon."
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "Meanwhile, Gatún Lake also supplies drinking water for more than half of Panama’s 4.3 million people."
+     },
+     {
+      "name": "Council on Foreign Relations: What's Causing the Panama Canal Logjam",
+      "url": "https://www.cfr.org/in-brief/whats-causing-panama-canal-logjam",
+      "quote": "Gatún Lake also supplies drinking water to half the country’s population."
+     }
+    ]
+   },
+   {
+    "sentence": "Even in a normal year, the lake drops in the dry season, and Lake Alajuela upstream has to top it up.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "During the dry season, when there is less rainfall, there is also a shortage of water in Gatun Lake."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "During periods of sparse rainfall, Gatun Lake is maintained to the 85 foot by releasing water through Madden Dam flowing down the Chagres River to where it meets the lake at Gamboa."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf : 'During periods of sparse rainfall, Gatun Lake is maintained to the 85 foot by releasing water through Madden Dam ... During those relatively rare occasions, it has been necessary to limit the draft of transiting vessels.'"
+     }
+    ]
+   },
+   {
+    "sentence": "The same study warned that demand for the lake's water, from the canal and from Panama's growing cities, keeps rising.",
+    "sources": [
+     {
+      "name": "World Weather Attribution: Low water levels in Panama Canal due to increasing demand exacerbated by El Niño event",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/",
+      "quote": "Low water levels in Panama Canal due to increasing demand exacerbated by El Niño event"
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "The study notes that by 2050, the canal’s water use is expected to be more than double 2015 levels."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/ says 'Urban expansion and population growth, combined with aging infrastructure' raise demand; https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/ says 'by 2050, the canal's water use is expected to be more than double 2015 levels.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Shallower limits meant some ships had to lighten their loads.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "The normal limit of 50 feet (15 meters) for the largest class of ships that use the canal was increasingly ratcheted down to 44 feet (13 meters), requiring some ships to lighten their loads."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "In the case of bulk carriers operating at maximum drafts, the canal gives two weeks notice of any draft restrictions, thereby allowing the ships to compensate for the draft limitation."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2023, an El Niño year, the rains came up short.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Beyond Scarcity, How the Canal Manages the Fresh Water Challenge",
+      "url": "https://pancanal.com/en/how-the-canal-manages-the-fresh-water-challenge/",
+      "quote": "The year 2023 has been particularly dry, according to Panama Canal statistics, primarily due to the effects of the El Niño phenomenon."
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "However, total rainfall in 2023 was 30% lower than average."
+     }
+    ]
+   },
+   {
+    "sentence": "A later scientific study concluded that El Niño made such a drought more likely.",
+    "sources": [
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "A lengthy drought that caused widespread disruption to commercial ships passing through the Panama Canal in 2023 would have been “unlikely” without the influence of El Niño, according to a rapid attribution study."
+     },
+     {
+      "name": "World Weather Attribution: Low water levels in Panama Canal due to increasing demand exacerbated by El Niño event",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/",
+      "quote": "During El Niño conditions in the current climate, with 1.2C of warming, an event of this magnitude is expected to happen more often than under neutral ENSO conditions."
+     }
+    ]
+   },
+   {
+    "sentence": "Gatun Lake fell to record or near-record lows.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "However, drought has left Lago Gatún, the largest lake feeding the system, at near-record low levels."
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "As a result, water levels in the rainfall-fed Gatún Lake reached a record low in the second half of 2023."
+     }
+    ]
+   },
+   {
+    "sentence": "To save water, the canal authority first limited how deep ships could sit in the water.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "Starting on March 1, 2023, it began reducing the maximum draft (the distance between the waterline and the bottom of the hull) permitted for vessels passing through the locks."
+     },
+     {
+      "name": "World Weather Attribution: Low water levels in Panama Canal due to increasing demand exacerbated by El Niño event",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/",
+      "quote": "Since June 2023, the Panama Canal Authority has been restricting both the number and size of ships passing through the Panama Canal due to historically low water levels in Lake Gatun"
+     }
+    ]
+   },
+   {
+    "sentence": "Then it limited how many could cross each day.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "As a means of conserving water, the Panama Canal Authority reduced the number of vessels that could travel through the canal each day starting on July 30."
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "It reduced the number of daily crossings first to 32, then 31."
+     }
+    ]
+   },
+   {
+    "sentence": "Normally the canal allows about 36 crossings a day.",
+    "sources": [
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "Under normal circumstances, the Panama Canal allows 36 “transits” every day."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In normal times, 36 ships can transit the canal each day, but in early December 2023, ships were backing up because only 22 ships per day could transit due to low water levels."
+     },
+     {
+      "name": "FOX Weather: Panama Canal shipping traffic to be slashed in half as extreme drought forces deeper cuts to passages",
+      "url": "https://www.foxweather.com/weather-news/drought-panama-canal-cut-ship-passages-october-2023",
+      "quote": "The Panama Canal Authority already reduced ship numbers in August from 36 per day to 32."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/ table 'Regular Scenario': 36 daily slots (10 Neopanamax, 26 Panamax); https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/ : 'Under normal circumstances, the Panama Canal allows 36 transits every day.'"
+     }
+    ]
+   },
+   {
+    "sentence": "By December 2023, the limit was 22.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Panama Canal to increase daily transits to 24 starting in January",
+      "url": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/",
+      "quote": "Currently, 22 vessels transit daily, divided into 6 Neopanamax and 16 Panamax."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In normal times, 36 ships can transit the canal each day, but in early December 2023, ships were backing up because only 22 ships per day could transit due to low water levels."
+     }
+    ]
+   },
+   {
+    "sentence": "Back in August 2023, well over a hundred ships sat waiting at the two ends of the canal.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "At one point in early August, the ensuing backup reached as high as 160 total vessels waiting on one side or the other."
+     },
+     {
+      "name": "Carbon Brief: Drought behind Panama Canal's 2023 shipping disruption 'unlikely' without El Niño",
+      "url": "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
+      "quote": "By late August, around 135 ships were waiting to cross – 50% more than normal."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/earth/earth-observatory/panama-canal-traffic-backup-151778 (published 1 September 2023): 'At one point in early August, the ensuing backup reached as high as 160 total vessels waiting on one side or the other.'"
+     }
+    ]
+   },
+   {
+    "sentence": "To prepare for future dry years, the canal authority has planned a new reservoir on the Indio River.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "In response to severe drought conditions that significantly impacted the Panama Canal's operations in 2023 and 2024, the Panama Canal Authority (ACP) announced plans to construct a 4600-hectare reservoir on the Indio River."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "They would be located on the La Villa, Bayano and Indio rivers under the 2015-2050 water security plan."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal's capacity, in other words, now rides on the weather.",
+    "sources": [
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "Due to ongoing drought and low water levels, ship traffic was restricted through the Panama Canal in late summer 2023, leaving an above-average number of vessels waiting to make the transit."
+     },
+     {
+      "name": "World Weather Attribution: Low water levels in Panama Canal due to increasing demand exacerbated by El Niño event",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/",
+      "quote": "However, future El Niño years will continue to bring low rainfall and, without adaptation action, similarly low lake levels."
+     }
+    ]
+   },
+   {
+    "sentence": "By the early 2000s, many new ships were too big for the original locks.",
+    "sources": [
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Newly constructed container vessels were too large to fit in the canal locks, posing a threat to its profitability."
+     },
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "It was estimated that by 2011 approximately 37% of the capacity of the world's container ship fleet would consist of vessels that did not fit through the canal, as it existed prior to 2016, and a great part of this fleet could be used on routes that compete with Panama."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2006, Panama approved a plan for a third set of locks, and they opened in 2016.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "In 2006, ACP estimated the cost of the third set of locks project at US$5.25 billion."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "In 2006, the authority approved a plan to build a new, parallel canal to handle the larger ships. It included building two new sets of locks, one on the Atlantic side and the other on the Pacific side."
+     },
+     {
+      "name": "Wikipedia: Panama Canal expansion project (opening)",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "The expanded canal began commercial operation on 26 June 2016."
+     }
+    ]
+   },
+   {
+    "sentence": "The new locks are Agua Clara on the Atlantic side and Cocolí on the Pacific side.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The expansion plan include two new flights of locks built parallel to, and operated in addition to, the old locks: one east of the existing Gatun locks, and one southwest of the Miraflores locks, each supported by approach channels."
+     },
+     {
+      "name": "Panama Canal Authority: First Panama Canal water-saving basin filled",
+      "url": "https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/",
+      "quote": "For each of the three chambers in the Agua Clara and Cocoli Locks, there are a total of three water-savings basins, bringing the total to 18 basins for the new locks."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Gatun East: 3 steps, 3 chambers, 9 basins"
+     }
+    ]
+   },
+   {
+    "sentence": "Each has three chambers that take ships straight from sea level up to Gatun Lake.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Each flight ascends from sea level directly to the level of Gatun Lake; the existing two-stage ascent at Miraflores and Pedro Miguel locks was not replicated."
+     },
+     {
+      "name": "Panama Canal Authority: First Panama Canal water-saving basin filled",
+      "url": "https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/",
+      "quote": "For each of the three chambers in the Agua Clara and Cocoli Locks, there are a total of three water-savings basins, bringing the total to 18 basins for the new locks."
+     }
+    ]
+   },
+   {
+    "sentence": "The old locks still run alongside them.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The expansion plan include two new flights of locks built parallel to, and operated in addition to, the old locks"
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Locomotives on rails alongside the original waterway continue to pull ships along."
+     }
+    ]
+   },
+   {
+    "sentence": "Ships built to this larger size are called Neopanamax ships.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "The new ships, called New Panamax, are about one and a half times larger than the previous Panamax size and can carry over twice as much cargo."
+     },
+     {
+      "name": "Panama Canal Authority: Panama Canal to increase daily transits to 24 starting in January",
+      "url": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/",
+      "quote": "Currently, 22 vessels transit daily, divided into 6 Neopanamax and 16 Panamax."
+     }
+    ]
+   },
+   {
+    "sentence": "Each basin sits at a different height, so the water steps down into them one level at a time.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "Then, when emptying the chamber, the top three slices (1, 2, and 3) are emptied, one by one, into three basins, each at a successively lower elevation."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Water Flow: By gravity, down and across holding basins"
+     }
+    ]
+   },
+   {
+    "sentence": "Each chamber is 55 meters wide, 427 meters long and about 18 meters deep.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "The new lock chambers are 427 m (1,401 ft) long, 55 m (180 ft) wide, and 18.3 m (60 ft) deep."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "The new locks are substantially wider than the old ones—180 feet versus 110 feet—and 60 feet deep instead of 42 feet."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Size: 1400’ x 180’ x 60’"
+     }
+    ]
+   },
+   {
+    "sentence": "Instead of swinging gates, they use rolling gates that slide across the chamber.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "They use rolling gates instead of miter gates, which are used by the original locks."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "They operate with rolling gates, as opposed to the original gates that swing open and close like double doors."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Gates: 2 ea 200’ wide one piece rolling gates on tracks"
+     }
+    ]
+   },
+   {
+    "sentence": "And tugboats, not mules, guide the ships.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "The new locks use tugboats to position the vessels instead of electric locomotives."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "The expanded canal also enables tugboats to guide ocean-going vessels into the locks and through the canal."
+     }
+    ]
+   },
+   {
+    "sentence": "So each chamber got three water-saving basins beside it, 18 in all.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: First Panama Canal water-saving basin filled",
+      "url": "https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/",
+      "quote": "For each of the three chambers in the Agua Clara and Cocoli Locks, there are a total of three water-savings basins, bringing the total to 18 basins for the new locks."
+     },
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "Each chamber has three lateral water-saving basins, for a total of nine basins per lock and 18 basins in total."
+     }
+    ]
+   },
+   {
+    "sentence": "When a chamber empties, part of its water drains sideways into these basins instead of flowing on downhill.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "Then, when emptying the chamber, the top three slices (1, 2, and 3) are emptied, one by one, into three basins, each at a successively lower elevation."
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Water-saving basins were built for the new locks that allowed 60 percent of the water used in each lock to be reused on the next ship passage"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project : the top three slices are 'emptied, one by one, into three basins'; slices 4 and 5 go to the next chamber and are 'lost' as in the original locks."
+     }
+    ]
+   },
+   {
+    "sentence": "The next fill takes that water back, again by gravity alone.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal expansion project",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal_expansion_project",
+      "quote": "Just like the original locks, the new locks and their basins are filled and emptied by gravity, without the use of pumps."
+     },
+     {
+      "name": "University of Florida, Panama Canal Museum Collection: Interesting Facts About the Panama Canal",
+      "url": "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "quote": "Water Flow: By gravity, down and across holding basins"
+     },
+     {
+      "name": "ASME: Panama Canal Expands to Meet Demand",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "quote": "Water-saving basins were built for the new locks that allowed 60 percent of the water used in each lock to be reused on the next ship passage"
+     }
+    ]
+   },
+   {
+    "sentence": "The canal authority says the basins let the new locks reuse 60 percent of their water. Because the chambers are so much bigger, that still leaves a crossing using only about seven percent less water than in the old locks.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: First Panama Canal water-saving basin filled",
+      "url": "https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/",
+      "quote": "And each utilizes state-of-the art technology which allows the Canal to reuse 60 percent of the water used per lockage, saving 7 percent more than the existing locks do."
+     },
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "These gravity-fed basins allow 60 percent of the water used in each transit to be reused; the new locks consequently use 7 percent less water per transit than each of the existing lock lanes."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Panama_Canal : 'the new locks consequently use 7 percent less water per transit than each of the existing lock lanes.'; https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/ : 'reuse 60 percent of the water used per lockage, saving 7 percent more than the existing locks do.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Even so, the 2023 drought restricted the new locks as well.",
+    "sources": [
+     {
+      "name": "Panama Canal Authority: Panama Canal to increase daily transits to 24 starting in January",
+      "url": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/",
+      "quote": "Currently, 22 vessels transit daily, divided into 6 Neopanamax and 16 Panamax."
+     },
+     {
+      "name": "NASA Earth Observatory: Panama Canal Traffic Backup",
+      "url": "https://earthobservatory.nasa.gov/images/151778/panama-canal-traffic-backup",
+      "quote": "The normal limit of 50 feet (15 meters) for the largest class of ships that use the canal was increasingly ratcheted down to 44 feet (13 meters), requiring some ships to lighten their loads."
+     }
+    ]
+   },
+   {
+    "sentence": "So the Panama Canal is a rain-fed water staircase, where gravity lifts each ship 26 meters to Gatun Lake and lowers it again on the far side.",
+    "sources": [
+     {
+      "name": "Wikipedia: Panama Canal",
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "Locks at each end lift ships up to Gatun Lake, an artificial fresh water lake 26 meters (85 ft) above sea level, created by damming the Chagres River and Lake Alajuela to reduce the amount of excavation work required for the canal."
+     },
+     {
+      "name": "Panama Canal Authority: Design of the Locks",
+      "url": "https://pancanal.com/en/design-of-the-locks/",
+      "quote": "Water lifts ships 85 feet above sea level to the surface of Gatun Lake, floats them across the Continental Divide and lowers them again to sea level in the opposite ocean."
+     },
+     {
+      "name": "Council on Foreign Relations: What's Causing the Panama Canal Logjam",
+      "url": "https://www.cfr.org/in-brief/whats-causing-panama-canal-logjam",
+      "quote": "The canal relies primarily on rainwater from Gatún Lake, a nearby artificial reservoir, to feed its lock system"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "The Culebra Cut was named the Gaillard Cut from 1915 to 2000 (only Wikipedia found; no independent second source opened).",
+   "Stevens called a sea-level canal 'an entirely untenable proposition' (quote found only in Wikipedia).",
+   "2023 was the first time the canal ever had to restrict transits (Panama Canal Authority only).",
+   "October 2023 was the driest October on record for the canal watershed (Panama Canal Authority only; Carbon Brief gives 41 percent below usual, not 'record').",
+   "A lock chamber fills in about eight or ten minutes (Linda Hall says eight, Wikipedia says as little as ten; sources disagree).",
+   "Gatun Lake area (Wikipedia 470 square kilometers vs Linda Hall and University of Florida 164 square miles, about 425 square kilometers; sources disagree).",
+   "Culvert diameter (Wikipedia 22 feet narrowing to 18; Panama Canal Authority 18 feet) and number of cross culverts per chamber (Wikipedia 14, Panama Canal Authority 20; sources disagree).",
+   "The canal saves ships about 13,000 kilometers versus going around South America (Carbon Brief only).",
+   "William Gorgas's mosquito control nearly eliminated yellow fever during US construction (only Wikipedia opened).",
+   "The Pacific entrance lies east of the Atlantic entrance (only Wikipedia).",
+   "New Panamax ships carry more than twice the cargo of Panamax ships (only Wikipedia; University of Florida figures imply nearly three times).",
+   "Distance sailed at lake level between Gatun and Pedro Miguel (ASME says about 30 miles; Wikipedia segments sum to about 45 kilometers; left out).",
+   "Daily transit cuts in 2026 because of a new El Niño (recent reports only, not checked against two sources)."
+  ]
+ }
+}
