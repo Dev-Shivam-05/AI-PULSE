@@ -59,7 +59,7 @@ PROFILES = {
                    "title_font": "C:/Windows/Fonts/georgiab.ttf", "category": "27",
                    "hashtags": "#History #Documentary #AncientHistory"},
     "cl-space": {"channel_id": "UCj3pMK8M2gXRshETkmWAgmg", "name": "Starward Explained",
-                 "tagline": "Space, explained", "voice": "af_bella", "speed": 0.92,
+                 "tagline": "Space, explained", "voice": "am_michael", "speed": 0.92,
                  "bg": (6, 10, 28), "accent": (255, 196, 77), "text": (225, 232, 255),
                  "title_font": FONT_BLACK, "category": "28",
                  "hashtags": "#Space #Astronomy #Universe"},
@@ -288,8 +288,11 @@ def stage_images(plan: dict, work: Path) -> None:
     idir.mkdir(parents=True, exist_ok=True)
     manifest = load_json(work / "images.json", {}) or {}
     seen = {c["url"] for lst in manifest.values() for c in lst}
+    only = plan.get("fetch_chapters")
     for i, ch in enumerate(plan["chapters"]):
         if len(manifest.get(str(i), [])) >= plan.get("images_per_chapter", 16):
+            continue
+        if only is not None and i not in only:
             continue
         cands = []
         for q in ch.get("image_queries", []):
@@ -343,11 +346,17 @@ def kept_images(plan: dict, work: Path, i: int) -> list[dict]:
     manifest = load_json(work / "images.json", {}) or {}
     reject = set(load_json(work / "reject.json", []) or [])
     order = (plan.get("image_order") or {}).get(str(i))
-    imgs = [c for c in (manifest.get(str(i)) or []) if c["file"] not in reject]
     if order:
-        by = {c["file"]: c for c in imgs}
-        imgs = [by[f] for f in order if f in by] + [c for c in imgs if c["file"] not in order]
-    return imgs
+        # a hand-picked list may borrow stills from other chapters (prefix match on the
+        # file name, as the review sheet prints the first 8 characters)
+        every = [c for lst in manifest.values() for c in lst if c["file"] not in reject]
+        out = []
+        for f in order:
+            hit = next((c for c in every if c["file"].startswith(f)), None)
+            if hit and hit not in out:
+                out.append(hit)
+        return out
+    return [c for c in (manifest.get(str(i)) or []) if c["file"] not in reject]
 
 
 def _card(plan: dict, i: int, out: Path, end: bool = False) -> None:
@@ -705,20 +714,18 @@ def asr_check(plan: dict, work: Path) -> dict:
         from faster_whisper import WhisperModel
     except Exception as exc:  # noqa: BLE001
         return {"error": f"faster_whisper: {exc}"}
-    model = None
-    for dev, ct in (("cuda", "int8_float16"), ("cpu", "int8")):
-        try:
-            model = WhisperModel("small.en", device=dev, compute_type=ct)
-            used = dev
-            break
-        except Exception as exc:  # noqa: BLE001
-            log(f"whisper on {dev}: {exc}")
-    if model is None:
-        return {"error": "no whisper"}
-    out = {"device": used, "chapters": []}
+    import numpy as np
+    # CPU on purpose: this PC's system Python has no cuBLAS 12 for ctranslate2 (measured
+    # 6 Dec: "cublas64_12.dll is not found"), and the GPU is shared with the live stream.
+    model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
+    out = {"device": "cpu", "chapters": []}
     norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()  # noqa: E731
     for i in range(len(plan["chapters"])):
-        segs, _ = model.transcribe(str(work / "audio" / f"ch{i:02d}.wav"), language="en", beam_size=1)
+        # decode with ffmpeg: faster_whisper's own decoder breaks on this PC's PyAV version
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(work / "audio" / f"ch{i:02d}.wav"),
+                              "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True,
+                             creationflags=BELOW_NORMAL if os.name == "nt" else 0).stdout
+        segs, _ = model.transcribe(np.frombuffer(raw, dtype=np.float32), language="en", beam_size=1)
         heard = norm(" ".join(s.text for s in segs))
         want = norm((work / "script" / f"{i:02d}.txt").read_text(encoding="utf-8"))
         sm = difflib.SequenceMatcher(None, want, heard, autojunk=False)
@@ -780,6 +787,10 @@ def make_plan(work: Path, channel: str) -> dict:
         raise SystemExit(f"no draft.json in {work}")
     over = load_json(work / "overrides.json", {}) or {}
     plan = {**draft, **over, "channel": channel, "profile": PROFILES[channel]}
+    for k, patch in (over.get("chapters_patch") or {}).items():   # e.g. better image queries
+        plan["chapters"][int(k)].update(patch)
+    for ch in plan["chapters"]:      # sources.commons_images matches topic words in lower case
+        ch["topic_words"] = [str(w).lower() for w in ch.get("topic_words") or []]
     save_json(work / "plan.json", plan)
     return plan
 

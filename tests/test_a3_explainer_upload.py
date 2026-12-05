@@ -1,0 +1,54 @@
+"""A3 clone explainer uploader: the pure guards that decide whether a render may be scheduled."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "growth"))
+import explainer_upload as up  # noqa: E402
+
+
+def test_slot_for_uses_channel_slot():
+    assert up.slot_for("2026-12-06", "16:00") == "2026-12-06T16:00:00Z"
+    assert up.slot_for("2026-12-09", "14") == "2026-12-09T14:00:00Z"
+
+
+def test_held_dates_uses_latest_row_per_video():
+    rows = [
+        {"kind": "long", "video_id": "AAAAAAAAAAA", "action": "scheduled", "publish_at": "2026-12-06T16:00:00Z"},
+        {"kind": "long", "video_id": "BBBBBBBBBBB", "action": "scheduled", "publish_at": "2026-12-09T16:00:00Z"},
+        {"kind": "long", "video_id": "BBBBBBBBBBB", "action": "cancelled", "publish_at": "2026-12-09T16:00:00Z"},
+        {"kind": "short", "video_id": "CCCCCCCCCCC", "action": "scheduled", "publish_at": "2026-12-11T16:00:00Z"},
+    ]
+    assert up.held_dates(rows) == {"2026-12-06": "AAAAAAAAAAA"}
+
+
+def _qa(**over):
+    base = {"integrated_lufs": "-15.1", "duration_min": 9.94, "black_segments_over_1s": []}
+    return {**base, **over}
+
+
+def test_qa_passes_a_clean_render():
+    assert up.qa_problems(_qa(), long_ok=False) == []
+
+
+def test_qa_accepts_card_length_black_but_not_a_hole():
+    cards = [("46.87", "50.1"), ("591.17", "596.13")]       # chapter card 3.2 s, end card 5 s
+    assert up.qa_problems(_qa(black_segments_over_1s=cards), long_ok=False) == []
+    hole = [("100.0", "112.0")]
+    assert any("black" in p for p in up.qa_problems(_qa(black_segments_over_1s=hole), long_ok=False))
+
+
+def test_qa_refuses_loudness_length_and_missing_video():
+    assert any("loudness" in p for p in up.qa_problems(_qa(integrated_lufs="-24"), long_ok=False))
+    assert any("15 minutes" in p for p in up.qa_problems(_qa(duration_min=16), long_ok=False))
+    assert up.qa_problems(_qa(duration_min=16), long_ok=True) == []
+    assert any("no video" in p for p in up.qa_problems(_qa(duration_min=0.5), long_ok=False))
+    assert any("loudness" in p for p in up.qa_problems(_qa(integrated_lufs=None), long_ok=False))
+
+
+def test_upload_body_is_private_scheduled():
+    meta = {"title": "T" * 120, "description": "d", "tags": [str(i) for i in range(20)], "category": "28"}
+    body = up.upload_body(meta, "2026-12-06T14:00:00Z")
+    assert body["status"]["privacyStatus"] == "private"
+    assert body["status"]["publishAt"] == "2026-12-06T14:00:00Z"
+    assert len(body["snippet"]["title"]) == 100 and len(body["snippet"]["tags"]) == 15
+    assert body["snippet"]["categoryId"] == "28"
