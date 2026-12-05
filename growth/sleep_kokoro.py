@@ -45,6 +45,33 @@ def split_long(sentence: str) -> list[str]:
     return out
 
 
+MIN_FREE_COMMIT_GB = 3.0  # the live stream crashes with WinError 1455 when commit runs out
+
+
+def free_commit_gb() -> float:
+    """Free commit (RAM + page file) in GB, Windows only; inf elsewhere."""
+    if sys.platform != "win32":
+        return float("inf")
+    import ctypes
+
+    class MS(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    m = MS()
+    m.dwLength = ctypes.sizeof(MS)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ullAvailPageFile / 2**30
+
+
+def guard_commit() -> None:
+    free = free_commit_gb()
+    if free < MIN_FREE_COMMIT_GB:
+        raise SystemExit(f"free commit {free:.1f} GB < {MIN_FREE_COMMIT_GB} GB - stopping so the live keeps running")
+
+
 def load(models: Path):
     import onnxruntime as ort
     try:
@@ -52,9 +79,16 @@ def load(models: Path):
     except Exception as exc:        # noqa: BLE001 - older ORT has no preload; report and go on
         print(f"preload_dlls: {exc}")
     from kokoro_onnx import Kokoro
-    sess = ort.InferenceSession(str(models / "kokoro-v1.0.onnx"),
-                                providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
-    print("providers:", sess.get_providers())
+    # lean memory: no CPU arena, GPU arena grows only by what is asked (A2b: an arena-default
+    # run took the PC's commit to zero and crashed the live session with WinError 1455)
+    so = ort.SessionOptions()
+    so.enable_cpu_mem_arena = False
+    so.enable_mem_pattern = False
+    cuda = {"arena_extend_strategy": "kSameAsRequested", "gpu_mem_limit": str(1536 * 2**20),
+            "cudnn_conv_algo_search": "HEURISTIC"}
+    sess = ort.InferenceSession(str(models / "kokoro-v1.0.onnx"), sess_options=so,
+                                providers=[("CUDAExecutionProvider", cuda), "CPUExecutionProvider"])
+    print("providers:", sess.get_providers(), f"free commit {free_commit_gb():.1f} GB", flush=True)
     if "CUDAExecutionProvider" not in sess.get_providers():
         raise SystemExit("CUDA provider not active - refusing to voice an hour on the CPU")
     return Kokoro.from_session(sess, str(models / "voices-v1.0.bin"))
@@ -85,6 +119,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     import soundfile as sf
     a.out_dir.mkdir(parents=True, exist_ok=True)
+    guard_commit()
     kokoro = load(a.models)
     if a.sample:
         audio, rate = voice_text(kokoro, a.sample, a.voice, a.speed, a.gap)
@@ -100,11 +135,13 @@ def main(argv=None) -> int:
             out = a.out_dir / f"ch{i:02d}_{j:02d}.wav"
             if out.exists() and out.stat().st_size > 10_000:
                 continue
+            guard_commit()
             audio, rate = voice_text(kokoro, para, a.voice, a.speed, a.gap)
             if audio is None:
                 continue
             sf.write(out, audio, rate)
-        print(f"chapter {i}: {len(paras)} paragraphs, {time.time() - t0:.0f}s elapsed", flush=True)
+        print(f"chapter {i}: {len(paras)} paragraphs, {time.time() - t0:.0f}s elapsed, "
+              f"free commit {free_commit_gb():.1f} GB", flush=True)
     return 0
 
 
