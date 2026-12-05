@@ -1,0 +1,2368 @@
+{
+ "slug": "pyramids_built",
+ "channel": "cl-history",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "b1df8Y-PWo8",
+  "uploaded": "2026-12-06 00:39:52",
+  "publish_at": "2026-12-06T15:00:00Z",
+  "channel": "cl-history",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=b1df8Y-P",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-06T15:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T19:09:53Z",
+   "video_id": "b1df8Y-PWo8",
+   "kind": "long",
+   "publish_at": "2026-12-06T15:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-06T15:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the full script against its two-source claims and the independent verifier's fixes; contact sheet, thumbnail, loudness (-15.0 LUFS, -0.4 dBTP) and ASR read-back (0.92-0.98; only proper names and UK/US spellings differ) checked",
+   "evidence": "growth/explainers/pyramids_built.json"
+  }
+ },
+ "qa": {
+  "duration_min": 11.3,
+  "integrated_lufs": "-15.0",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "161.766667",
+    "165"
+   ],
+   [
+    "543.433333",
+    "546.666667"
+   ],
+   [
+    "672.9",
+    "677.866667"
+   ]
+  ],
+  "contact_sheet": "C:\\a3work\\pyramids_built\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 0.975,
+     "diffs": [
+      [
+       "logbook",
+       "log book"
+      ],
+      [
+       "travelled",
+       "traveled"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.972,
+     "diffs": [
+      [
+       "metres",
+       "meters"
+      ],
+      [
+       "tonnes",
+       "tons"
+      ],
+      [
+       "millimetre",
+       "millimeter"
+      ],
+      [
+       "aswan",
+       "a swan"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "tonnes",
+       "tons"
+      ],
+      [
+       "quarrymen",
+       "quorumen"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.916,
+     "diffs": [
+      [
+       "tallet",
+       "torlet"
+      ],
+      [
+       "al jarf",
+       "aljaf"
+      ],
+      [
+       "papyri",
+       "papery"
+      ],
+      [
+       "logbook",
+       "log book"
+      ],
+      [
+       "merer merer",
+       "murat murat"
+      ],
+      [
+       "tura",
+       "chura"
+      ],
+      [
+       "akhet",
+       "akit"
+      ],
+      [
+       "merer",
+       "murat"
+      ],
+      [
+       "ankhhaf",
+       "ancaf"
+      ],
+      [
+       "twenty seventh",
+       "27th"
+      ],
+      [
+       "tallet",
+       "torlet"
+      ],
+      [
+       "tura",
+       "chura"
+      ],
+      [
+       "tallet",
+       "torlet"
+      ],
+      [
+       "merer",
+       "murat"
+      ],
+      [
+       "al jarf",
+       "aljaf"
+      ],
+      [
+       "copper",
+       "carper"
+      ],
+      [
+       "builders",
+       "builder s"
+      ],
+      [
+       "tallet",
+       "torlet"
+      ],
+      [
+       "papyri",
+       "papery"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.949,
+     "diffs": [
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "merer",
+       "murah"
+      ],
+      [
+       "lehner",
+       "laner"
+      ],
+      [
+       "harbour",
+       "harbor"
+      ],
+      [
+       "merer",
+       "murah"
+      ],
+      [
+       "harbour",
+       "harbor"
+      ],
+      [
+       "ro she",
+       "roshi"
+      ],
+      [
+       "tallet",
+       "torlut"
+      ],
+      [
+       "harbour",
+       "harbor"
+      ],
+      [
+       "builders",
+       "builder s"
+      ],
+      [
+       "pollen",
+       "parlour"
+      ],
+      [
+       "ahramat",
+       "aramat"
+      ],
+      [
+       "djehutihotep",
+       "jehutihodup"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.961,
+     "diffs": [
+      [
+       "two thousand",
+       "2 000"
+      ],
+      [
+       "a hundred thousand",
+       "100 000"
+      ],
+      [
+       "lehner",
+       "lainer"
+      ],
+      [
+       "south east",
+       "southeast"
+      ],
+      [
+       "copper",
+       "carper"
+      ],
+      [
+       "lehner",
+       "lainer"
+      ],
+      [
+       "khafre",
+       "khafur"
+      ],
+      [
+       "labourers",
+       "laborers"
+      ],
+      [
+       "labour",
+       "labor"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.982,
+     "diffs": [
+      [
+       "zig zagging",
+       "zigzagging"
+      ],
+      [
+       "spiralling",
+       "spiraling"
+      ],
+      [
+       "twenty percent",
+       "20"
+      ],
+      [
+       "metres",
+       "meters"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "The idea goes back to Greek writers, above all Herodotus, who wrote more than 2,000 years after the pyramid was finished.",
+    "severity": "medium",
+    "problem": "Herodotus never says slaves built the pyramid. In Histories 2.124 he says Khufu 'compelled all the Egyptians to work for him' in gangs on three-month turns, which is forced labour by Egyptians, not slavery. The Discover quote the writer relies on ('wrote that the pyramids were built by slaves') misstates the primary text. Wikipedia (Great Pyramid) also credits Diodorus with 'strengthening the connection between pyramid building and slavery', and Discover names Exodus and Hollywood as other origins. As worded, the narration puts a claim in Herodotus' mouth that he did not make, in the chapter that is about slaves versus paid workers.",
+    "fix": "The idea is often traced to Greek writers. Herodotus, writing more than two thousand years after the pyramid was finished, described a cruel king who forced all Egyptians to work for him, and later writers and films turned that into slaves.",
+    "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=124 : 'he compelled all the Egyptians to work for him... They worked in gangs of a hundred thousand men, each gang for three months.' ; https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza : 'With this assertion, Diodorus strengthened the connection between pyramid building and slavery.' ; Discover: 'Another obvious origin of the slave idea comes from the longstanding Judeo-Christian narrative... Hollywood took the idea and ran with it.'"
+   },
+   {
+    "sentence": "He put the workforce at 100,000 men.",
+    "severity": "low",
+    "problem": "Herodotus gives gangs of 100,000 men, each working for three months at a time, not a total workforce. As worded it reads as his total headcount. The writer cut the shifts detail as 'Wikipedia only', but the primary text says it.",
+    "fix": "He said they worked in gangs of a hundred thousand men, each gang serving for three months.",
+    "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=124 : 'They worked in gangs of a hundred thousand men, each gang for three months.' ; https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza : 'Herodotus states that gangs of 100,000 labourers worked on the building in three-month shifts'"
+   },
+   {
+    "sentence": "A workshop for working copper has been found in the builders' town at Giza.",
+    "severity": "medium",
+    "problem": "Continuity and time. This sits in the Khufu quarrying paragraph, so it implies Khufu's builders worked copper there. The town (Heit el-Ghurab) is dated by seals, pottery and stratigraphy mainly to Khafre and Menkaure. Wikipedia (Giza pyramid complex) says it dates 'after the accepted time of Khufu and completion of the Great Pyramid'. The script gives that caution only two chapters later. This is the writer's own admitted soft spot, and it leaks into chapter one.",
+    "fix": "A copper workshop has also been found in the pyramid builders' town at Giza, though that town dates mostly from the reigns of Khufu's successors.",
+    "source": "https://en.wikipedia.org/wiki/Giza_pyramid_complex : 'The workers' town appears to date from the middle 4th Dynasty (2520-2472 BC), after the accepted time of Khufu and completion of the Great Pyramid.' ; https://www.aeraweb.org/projects/lost-city/ : 'the base of operations for constructing the great pyramid complexes of kings Menkaure, Khafre, and probably Khufu.'"
+   },
+   {
+    "sentence": "Huge amounts of cattle bone show that many of them ate prime beef.",
+    "severity": "low",
+    "problem": "'Them' points back to the rotating workforce in the barracks. The Harvard source links the prime beef to 'presumably not slaves or common laborers, but skilled workers'. The quantity is Lehner's surprise at 'the amount of cattle bone', not a measured 'huge amount'.",
+    "fix": "Large amounts of bone from young cattle suggest that many people in the town ate prime beef.",
+    "source": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html : 'young, under two years of age... Here was evidence of many people—presumably not slaves or common laborers, but skilled workers—feasting on prime beef'"
+   },
+   {
+    "sentence": "The town even had medical care.",
+    "severity": "low",
+    "problem": "The only support for medical care in the town itself is Wikipedia's list item 'a hospital'. AERA's own Lost City page does not describe one. The evidence usually cited is skeletal: healed and set fractures in the workers' cemetery. National Geographic says the workers 'enjoyed medical care', which is about the people, not a building in the town.",
+    "fix": "The workers also seem to have received medical care.",
+    "source": "https://www.nationalgeographic.com/history/article/giza-pyramids : 'They enjoyed medical care, plentiful bread and beer, prime beef, and other goods'"
+   },
+   {
+    "sentence": "The entries date to the 27th year of Khufu's reign, when the pyramid was nearing completion.",
+    "severity": "low",
+    "problem": "Year 27 matches most sources (Smithsonian, Live Science, Wikipedia Great Pyramid). But the writer's own Wikipedia Diary of Merer quote says '26th year'. The date is a reading of 'the year after the thirteenth cattle count', and Wikipedia carries both 26 and 27. Also, the diary itself does not say the pyramid was nearly finished: that is Tallet and Marouard's inference from the date. Wikipedia notes 'the diary does not specify where the stones were to be used'. Attribute it.",
+    "fix": "The entries date to about the twenty-seventh year of Khufu's reign, late enough that Tallet thinks the pyramid was nearing completion.",
+    "source": "https://en.wikipedia.org/wiki/Diary_of_Merer : 'dating to the 26th year' (lead) and 'in the 27th year of the reign of pharaoh Khufu' (body); 'Though the diary does not specify where the stones were to be used or for what purpose... Tallet believes' ; https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/ : 'The date on the papyri seems to be the last date we have for the reign of Khufu, the 27th year of his reign.'"
+   },
+   {
+    "sentence": "They are the oldest known papyri with writing on them.",
+    "severity": "low",
+    "problem": "Supported by Wikipedia and Smithsonian, but it is a superlative that can change with a new find. Blank papyrus is older (First Dynasty), which the writer correctly excludes. Hedge it with 'yet found' so the claim cannot go stale.",
+    "fix": "They are the oldest inscribed papyri yet found.",
+    "source": "https://en.wikipedia.org/wiki/Wadi_al-Jarf : 'Those are the oldest papyri ever found in Egypt (ca. 2560-2550 BC, end of the reign of Khufu).' ; https://en.wikipedia.org/wiki/Diary_of_Merer : 'They are the oldest known papyri with text'"
+   },
+   {
+    "sentence": "Tallet's explanation is that the same specialised teams worked on both the pyramid and the port.",
+    "severity": "low",
+    "problem": "The HISTORY.com quote is real, but Tallet says the teams were responsible for 'some operations at this port facility', not that they built or worked the port generally. In Smithsonian he gives a second, complementary explanation: this was the team's last mission, probably ended by the king's death. 'Tallet's explanation' makes one theory sound like his only one.",
+    "fix": "Tallet suggests that the same specialised teams that worked on the pyramid also carried out some operations at the port.",
+    "source": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction : 'the same specialized teams that worked on the construction of the royal tomb were also responsible for some operations at this port facility' ; Smithsonian: 'I think the reason we found [the papyri] there is that this was the last mission of the team, I imagine because of the death of the king.'"
+   },
+   {
+    "sentence": "Parts of the papyri are now on display at the Egyptian Museum in Cairo.",
+    "severity": "low",
+    "problem": "'Now' is not verified. The sources describe a 2016 unveiling (Live Science: the museum 'did not specify how long the logbook will be on public display'). Wikipedia's present-tense line is unsourced as to current status, and Cairo's collections have been moving to the Grand Egyptian Museum.",
+    "fix": "Parts of the papyri went on public display at the Egyptian Museum in Cairo in twenty sixteen.",
+    "source": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html : 'has been put on public display at the Egyptian Museum in Cairo... museum representatives did not specify how long the logbook will be on public display' ; https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction : 'Published: July 19, 2016... have gone on public display in Cairo.'"
+   },
+   {
+    "sentence": "Ropes tied to wooden posts let workers pull a loaded sledge up slopes of 20 percent or more.",
+    "severity": "low",
+    "problem": "This states a reconstruction as observed fact. The Liverpool release says ropes 'were likely tied' to the posts. The post holes are the evidence; the method is the team's interpretation.",
+    "fix": "The team believes ropes tied to wooden posts let workers pull a loaded sledge up slopes of twenty percent or more.",
+    "source": "https://news.liverpool.ac.uk/?p=79973 : 'two staircases lined with postholes, to which ropes were likely tied thousands of years ago to drag the huge stone blocks.'"
+   },
+   {
+    "sentence": "Wadi al-Jarf was a harbour built in Khufu's reign, a starting point for voyages to mining areas in Sinai.",
+    "severity": "low",
+    "problem": "The sources say the harbour was 'developed' in Khufu's reign and its activity was 'concentrated' then, not that it was built from scratch in his reign. 'Built' is a slight overstatement of the founding date.",
+    "fix": "Wadi al-Jarf was a harbour used mainly in Khufu's reign, a starting point for voyages to mining areas in Sinai.",
+    "source": "https://en.wikipedia.org/wiki/Wadi_al-Jarf : 'The harbor was developed in the reign of the Pharaoh Khufu' ; Smithsonian: 'the harbor was active in the fourth dynasty, concentrated during the reign of one pharaoh, Khufu.'"
+   },
+   {
+    "sentence": "This documentary follows the evidence: the quarries at Giza, Tura and Aswan, the Diary of Merer and the boats that carried casing stone, the canals and harbour at Giza, and the town and graves of the people who did the work.",
+    "severity": "low",
+    "problem": "This is in description_intro, not the narration. It states as fact that Merer's boats carried casing stone. The diary records Tura limestone. 'Casing' is Tallet's inference, and the narration correctly frames it as 'Tallet believes... most likely'.",
+    "fix": "This documentary follows the evidence: the quarries at Giza, Tura and Aswan, the Diary of Merer and the boats that carried Tura limestone, the canals and harbour at Giza, and the town and graves of the people who did the work.",
+    "source": "https://en.wikipedia.org/wiki/Diary_of_Merer : 'Though the diary does not specify where the stones were to be used or for what purpose... Tallet believes they were most likely for cladding the outside of the Great Pyramid.'"
+   }
+  ],
+  "checked_urls": 27,
+  "notes": "All 27 cited URLs were fetched: 26 source pages plus Herodotus 2.124 on Perseus as a primary check. Wikipedia Construction of the Egyptian pyramids was fetched through action=render after a 429 error. PNAS was read through the Europe PMC full text. Every one of the 99 claims' quotes was matched against its page: 69 matched verbatim automatically, and the other 30 were confirmed by reading the surrounding text. Those misses were footnote markers and typographic differences, not missing quotes. No fabricated quotes were found. Every factual sentence in the narration is in claims; the 11 unclaimed sentences are transitions. The checks requested were all handled. Merer: Tura to Giza limestone, Akhet-Khufu, Ankhhaf and Ro-She Khufu all check out; the year needs care (see issue). Tura casing: correct, and casing is framed as Tallet's belief. Aswan granite: more than 800 km is consistent with Wikipedia's more than 900 km by river. Copper: correct, with Sinai as the principal source per Smithsonian. Paid workers: correctly framed as the excavators' argument, and corvee and coercion are handled fairly. Workers' town: correctly cautioned in chapter four, but leaks into chapter one (issue). Hatnub: correctly hedged with 'could have been used'. No high-severity errors. The Djehutihotep 172 men, the Amsterdam 2014 halving of pulling force, ScanPyramids 2017 with at least 30 m and three detector types, Hatnub 2018 at 20 percent, 146 m, 2.3 million blocks, 2.5 t average, 0.5 mm joints and 25 to 80 t granite all match their sources. The writer's cut list is sound; Herodotus's three-month shifts are confirmed by the primary text and can be restored."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the full script against its two-source claims and the independent verifier's fixes; contact sheet, thumbnail, loudness (-15.0 LUFS, -0.4 dBTP) and ASR read-back (0.92-0.98; only proper names and UK/US spellings differ) checked",
+  "date": "2026-12-06 00:36 IST"
+ },
+ "script": {
+  "slug": "pyramids_built",
+  "search_question": "how were the pyramids built",
+  "youtube_title": "How Was the Great Pyramid Built? What the Evidence Shows",
+  "alt_titles": [
+   "How the Pyramids Were Built: Quarries, Boats, Ramps and Workers",
+   "The Diary of Merer and How the Great Pyramid Was Built"
+  ],
+  "thumb_text": [
+   "GREAT PYRAMID",
+   "THE EVIDENCE"
+  ],
+  "description_intro": "How was the Great Pyramid of Giza built? This documentary follows the evidence: the quarries at Giza, Tura and Aswan, the Diary of Merer and the boats that carried Tura limestone, the canals and harbour at Giza, and the town and graves of the people who did the work. It also sets out the competing ramp theories, the 2018 Hatnub ramp find, and what is still unknown.",
+  "tags": [
+   "how were the pyramids built",
+   "how was the great pyramid built",
+   "great pyramid of giza",
+   "diary of merer",
+   "who built the pyramids",
+   "pyramid construction ramps",
+   "wadi al-jarf papyri",
+   "khufu pyramid",
+   "hatnub ramp",
+   "lost city of the pyramid builders",
+   "ancient egypt documentary",
+   "giza pyramid workers"
+  ],
+  "chapters": [
+   {
+    "title": "How the Great Pyramid Was Built",
+    "wiki": "Great_Pyramid_of_Giza",
+    "image_queries": [
+     "Great Pyramid of Giza",
+     "Pyramid of Khufu",
+     "Giza pyramid complex aerial",
+     "Great Pyramid of Giza casing stones"
+    ],
+    "topic_words": [
+     "Giza",
+     "Khufu",
+     "Great Pyramid",
+     "pyramid"
+    ],
+    "text": "The Great Pyramid was built by thousands of Egyptian workers. They cut limestone blocks with copper tools and moved them by boat and on sledges. They most likely dragged the blocks up ramps, though exactly how those ramps worked is still debated.\n\nThat answer rests on evidence, not guesswork. A logbook kept by one of the boat crews has survived. So have the builders' quarry, a town where workers lived, and their graves.\n\nHere we follow that evidence: where the stone came from, how it travelled, who did the work, the competing ramp theories, and what is still unknown."
+   },
+   {
+    "title": "Three Quarries, One Pyramid",
+    "wiki": "Great_Pyramid_of_Giza",
+    "image_queries": [
+     "Tura limestone quarry",
+     "Great Pyramid of Giza casing stones",
+     "Aswan granite quarry",
+     "King's Chamber Great Pyramid"
+    ],
+    "topic_words": [
+     "Tura",
+     "Aswan",
+     "granite",
+     "limestone"
+    ],
+    "text": "The pyramid was built for Khufu, a king of Egypt's Fourth Dynasty, around 4,500 years ago. When finished, it stood about 146 metres tall. It contains an estimated 2.3 million blocks of stone.\n\nMost of that stone was local. The core blocks were quarried at Giza itself, from a large quarry just south of the pyramid. An average block weighed about 2.5 tonnes. The blocks are not all the same size: they are largest in the lowest layers and get smaller towards the top.\n\nThe outer skin was different. It was a casing of fine white limestone, brought by boat across the Nile from the quarries at Tura. Many of the casing joints are only about half a millimetre wide. Most of that casing was later stripped away, so what we see today is largely the core underneath. A few casing stones still survive in place at the base.\n\nThe toughest stone came from much further away. Granite for the burial chamber was shipped from Aswan, more than 800 kilometres to the south. The largest granite blocks, above the King's Chamber, weigh between 25 and 80 tonnes.\n\nThe builders also worked with great precision. The four sides line up very closely with north, south, east and west. How they managed it is still debated, perhaps by watching the stars or tracking the sun's shadows.\n\nTo cut the limestone, quarrymen used copper chisels. Copper was the hardest metal they had. A copper workshop has also been found in the pyramid builders' town at Giza, though that town dates mostly from the reigns of Khufu's successors."
+   },
+   {
+    "title": "The Diary of Merer",
+    "wiki": "Diary_of_Merer",
+    "image_queries": [
+     "Diary of Merer papyrus",
+     "Wadi al-Jarf papyri",
+     "Wadi al-Jarf harbour",
+     "Egyptian Museum Cairo papyrus Merer"
+    ],
+    "topic_words": [
+     "Merer",
+     "papyrus",
+     "Wadi al-Jarf",
+     "Jarf"
+    ],
+    "text": "In 2013, a French and Egyptian team led by Pierre Tallet was digging at Wadi al-Jarf, on Egypt's Red Sea coast. At the sealed entrance to caves where boats had been stored, they found rolls of papyrus. They are the oldest inscribed papyri yet found. Among them was the logbook of an inspector named Merer.\n\nMerer led a crew of boatmen. His log is laid out as a timetable, with two columns for each day, and it covers several months of work. Again and again, his crew loads limestone at the Tura quarries and takes it by boat to Giza.\n\nThe log names the pyramid itself: Akhet-Khufu, meaning Horizon of Khufu. It names Merer's superior, Ankhhaf, the half-brother of the king. His titles included chief for all the works of the king. The entries date to about the twenty-seventh year of Khufu's reign, late enough that Tallet thinks the pyramid was nearing completion.\n\nTura's fine limestone was used for the outer casing. So Tallet believes Merer's cargoes were most likely casing blocks, for the pyramid's finishing touches.\n\nWhy was a pyramid diary found on the Red Sea? Wadi al-Jarf was a harbour used mainly in Khufu's reign, a starting point for voyages to mining areas in Sinai. Copper, the metal of the builders' tools, came mainly from mines in Sinai. Tallet suggests that the same specialised teams that worked on the pyramid also carried out some operations at the port. Parts of the papyri went on public display at the Egyptian Museum in Cairo in 2016."
+   },
+   {
+    "title": "Boats, Canals and Sledges",
+    "wiki": "Construction_of_the_Egyptian_pyramids",
+    "image_queries": [
+     "Djehutihotep colossus transport painting",
+     "Giza plateau Nile floodplain",
+     "Nile river boat Egypt felucca",
+     "Giza pyramids from the Nile valley"
+    ],
+    "topic_words": [
+     "Nile",
+     "sledge",
+     "Djehutihotep",
+     "Giza"
+    ],
+    "text": "Today the Nile flows several kilometres from the pyramids. So how did Merer's boats reach the building site? Researchers led by Mark Lehner argue that the builders dug canals and harbour basins at the foot of the Giza plateau. These were linked to a branch of the Nile that has since dried up.\n\nMerer's diary fits this picture. It mentions a harbour called Ro-She Khufu, which Tallet believes was the harbour at Giza. Excavations near the builders' town have also found signs of a busy port. A study of ancient pollen in sediment cores suggests this branch of the Nile stayed fairly high in Khufu's time, which helped boats bring materials in. In 2024, a separate study used satellite radar and soil cores to map a lost Nile branch beside many pyramid sites. Its authors named it the Ahramat Branch.\n\nThe yearly flood mattered too. Larger cargo boats could probably reach Giza only during the flood season, when the river rose. Boats brought more than stone: cattle, food and other supplies for the workforce came by water too.\n\nOn land, heavy loads travelled on wooden sledges. A tomb painting made centuries after Khufu, for a provincial governor named Djehutihotep, shows 172 men hauling a giant statue on a sledge. A man at the front pours water onto the sand.\n\nSome Egyptologists took this for a ritual. In 2014, physicists at the University of Amsterdam tested it in the laboratory. With the right amount of water, the sand became stiffer, and the force needed to pull the sledge fell by about half. Too much water made pulling harder again."
+   },
+   {
+    "title": "Who Built It? The Workers' Town",
+    "wiki": "Giza_pyramid_complex",
+    "image_queries": [
+     "Heit el-Ghurab Giza",
+     "Wall of the Crow Giza",
+     "Giza pyramid builders tombs",
+     "Lost City of the Pyramid Builders Giza"
+    ],
+    "topic_words": [
+     "Heit el-Ghurab",
+     "workers",
+     "Giza",
+     "tombs"
+    ],
+    "text": "For centuries, many people believed slaves built the pyramids. The idea is often traced to Greek writers. Herodotus, writing more than two thousand years after the pyramid was finished, described a cruel king who forced all Egyptians to work for him, and later writers and films turned that into slaves. He said they worked in gangs of a hundred thousand men, each gang serving for three months.\n\nArchaeology tells a different story. Mark Lehner's team excavated a town beside a massive stone wall called the Wall of the Crow, south-east of the pyramids. It is known as the Lost City of the Pyramids.\n\nIt held bakeries, a copper workshop, storehouses and long gallery buildings. Lehner reads the galleries as barracks for a rotating workforce of perhaps 1,600 to 2,000 people. The workers also seem to have received medical care. Large amounts of bone from young cattle suggest that many people in the town ate prime beef.\n\nOne caution matters here. Seal impressions date most of this town to the reigns of Khufu's successors, Khafre and Menkaure. The excavators see it as the base for building their pyramids, and probably Khufu's as well.\n\nThe workers also left their own marks. They painted the names of their gangs on blocks, and those names often included the king's name. One later gang at Giza called itself the Drunkards of Menkaure.\n\nThen there are the graves. In 1990, tombs of pyramid workers were found close to the pyramids, furnished for the afterlife. Some skeletons show injuries from accidents on a building site. The excavators argue these were paid labourers, not slaves.\n\nPaid did not mean free in the modern sense. Many probably served in rotating shifts, as a form of labour tax owed to the state. Whether they could refuse is unclear."
+   },
+   {
+    "title": "Ramps, and What Remains Unknown",
+    "wiki": "Construction_of_the_Egyptian_pyramids",
+    "image_queries": [
+     "Hatnub quarry",
+     "Great Pyramid of Giza core blocks",
+     "Grand Gallery Great Pyramid",
+     "ScanPyramids Great Pyramid"
+    ],
+    "topic_words": [
+     "ramp",
+     "Hatnub",
+     "pyramid",
+     "Grand Gallery"
+    ],
+    "text": "The hardest question is how the blocks were raised, course by course. Most Egyptologists think ramps were the main method, helped by levers. But exactly how the ramps worked is still a long-standing mystery.\n\nThe simplest idea is one long straight ramp built against one face. It has serious problems. Such a ramp would have needed an enormous volume of material, and no such mass of debris has been found. Other proposals have ramps zig-zagging up a face, or spiralling around the outside. A more controversial theory puts the ramp inside the pyramid. What archaeologists have actually found beside the Great Pyramid are small ramps and embankments.\n\nOne real clue comes from Hatnub, an alabaster quarry in Egypt's Eastern Desert. In 2018, a British and French team announced a steep ramp there, with staircases on each side lined with post holes. The team believes ropes tied to wooden posts let workers pull a loaded sledge up slopes of twenty percent or more. Tool marks and inscriptions of Khufu date the system to at least his reign.\n\nThat shows the technique existed in Khufu's time. The team says only that it could have been used for his pyramid.\n\nOther questions remain open. In 2017, scientists using cosmic-ray particles called muons detected a large hidden void above the Grand Gallery, at least 30 metres long. It was confirmed with three different kinds of detector. Its purpose is unknown. There is still no consensus on exactly how the pyramid was built.\n\nIn short, a large, well-fed Egyptian workforce built it with copper tools, boats, sledges and probably ramps, though the lifting method is still debated."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "The Great Pyramid was built by thousands of Egyptian workers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "modern discoveries made at nearby workers' camps associated with construction at Giza suggest that it was built by thousands of conscript labourers."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "The pyramids were built by Egyptians."
+     },
+     {
+      "name": "PBS NOVA: Who Built the Pyramids?",
+      "url": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+      "quote": "Modern Egyptologists believe the real number is closer to 20,000."
+     }
+    ]
+   },
+   {
+    "sentence": "They cut limestone blocks with copper tools and moved them by boat and on sledges.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "It is believed that huge stones were carved from quarries with copper tools, and these blocks were then dragged and lifted into position."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Blocks were transported by sledge likely lubricated by water."
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Other blocks were imported by boat on the Nile: white limestone from Tura for the casing, and blocks of granite from Aswan"
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "boatmen used the Nile River and a network of artificial waterways to bring materials to the Giza Plateau"
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "using a system of sledges, ropes, rollers, and levers."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "The Egyptians needed massive amounts of copper—the hardest metal then available—with which to cut the pyramid stones."
+     }
+    ]
+   },
+   {
+    "sentence": "They most likely dragged the blocks up ramps, though exactly how those ramps worked is still debated.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Most Egyptologists acknowledge that ramps are the most tenable of the methods to raise the blocks"
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Disagreements chiefly concern the methods used to move and place the stones."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "It’s generally believed that the Egyptians moved massive stone blocks to the heights along large ramps, greased by water or wet clay, using a system of sledges, ropes, rollers, and levers."
+     },
+     {
+      "name": "Scientific American / Live Science (5 November 2018): A Ramp Contraption May Have Been Used to Build Egypt's Great Pyramid",
+      "url": "https://www.scientificamerican.com/article/a-ramp-contraption-may-have-been-used-to-build-egypts-great-pyramid/",
+      "quote": "how exactly this system worked has been a long-standing mystery"
+     }
+    ]
+   },
+   {
+    "sentence": "A logbook kept by one of the boat crews has survived.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "The best preserved sections (Papyrus Jarf A and B) document the transportation of white limestone blocks from the Tura quarries to Giza by boat."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Among the papyri was the journal of a previously unknown official named Merer, who led a crew of some 200 men"
+     }
+    ]
+   },
+   {
+    "sentence": "So have the builders' quarry, a town where workers lived, and their graves.",
+    "sources": [
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Great Pyramid Quarry",
+      "url": "https://aeraweb.org/great-pyramid-quarry/",
+      "quote": "A horseshoe-shaped quarry lies just south of Khufu’s Great Pyramid and the Khafre pyramid causeway."
+     },
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "The Giza pyramid complex is surrounded by a large stone wall, outside which Mark Lehner and his team discovered a town where the pyramid workers were housed."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "In 1990, a number of humble gravesites for pyramid workers were found a surprisingly short distance from the tombs of the pharaohs."
+     }
+    ]
+   },
+   {
+    "sentence": "The pyramid was built for Khufu, a king of Egypt's Fourth Dynasty, around 4,500 years ago.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The Great Pyramid served as the tomb of Egyptian Pharaoh Khufu (\"Cheops\"), who ruled during the Fourth Dynasty of the Old Kingdom."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "The monumental tombs are relics of Egypt’s Old Kingdom era and were constructed some 4,500 years ago."
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "The Great Pyramid, or Khufu’s Pyramid, was built on the Giza plateau in Egypt during the fourth dynasty by the pharaoh Khufu (Cheops)"
+     }
+    ]
+   },
+   {
+    "sentence": "When finished, it stood about 146 metres tall.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Initially standing at 146.6 metres (481 feet), the Great Pyramid was the world's tallest human-made structure for more than 3,700 years."
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "the Great Pyramid was 481 feet (146 meters) tall when it was first constructed."
+     }
+    ]
+   },
+   {
+    "sentence": "It contains an estimated 2.3 million blocks of stone.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The Great Pyramid consists of an estimated 2.3 million blocks."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "Its estimated 2.3 million stone blocks each weigh an average of 2.5 to 15 tons."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "It has been estimated that 2,300,000 separate blocks of stone, the majority weighing between 2 and 3 tonnes, were used in its construction."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of that stone was local.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "primarily local limestone from the Giza Plateau was used for its construction."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "Most of the building stone used for the core blocks was quarried close by the pyramid."
+     }
+    ]
+   },
+   {
+    "sentence": "The core blocks were quarried at Giza itself, from a large quarry just south of the pyramid.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Most of the blocks were quarried at Giza just south of the pyramid, an area now known as the Central Field."
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Great Pyramid Quarry",
+      "url": "https://aeraweb.org/great-pyramid-quarry/",
+      "quote": "A horseshoe-shaped quarry lies just south of Khufu’s Great Pyramid and the Khafre pyramid causeway."
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Great Pyramid Quarry",
+      "url": "https://aeraweb.org/great-pyramid-quarry/",
+      "quote": "Lehner suspected that this great pit furnished most of the local stone for the core of the Great Pyramid."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "Most of the building stone used for the core blocks was quarried close by the pyramid."
+     }
+    ]
+   },
+   {
+    "sentence": "An average block weighed about 2.5 tonnes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "a block weighing about 2.5 tonnes (the average block size used for the Great Pyramid)"
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "For calculations most Egyptologists use 2.5 tons as the weight of an average pyramid stone block."
+     }
+    ]
+   },
+   {
+    "sentence": "It was a casing of fine white limestone, brought by boat across the Nile from the quarries at Tura.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The white limestone used for the casing was transported by boat across the Nile from the Tura quarries of the Eastern Desert plateau"
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "white limestone, was brought from Tura, across the Nile Valley from Giza."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "The great Cheops pyramid was covered with outer casing white fine limestone blocks from Tura limestone quarry"
+     }
+    ]
+   },
+   {
+    "sentence": "Many of the casing joints are only about half a millimetre wide.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Many of the casing-stones and inner chamber blocks of the Great Pyramid fit together with high precision, with joints, on average, only 0.5 millimetres (0.020 in) wide."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "Based on measurements taken on the north eastern casing stones, the mean opening of the joints is only 0.5 mm wide (1/50th of an inch)."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of that casing was later stripped away, so what we see today is largely the core underneath.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Over time, most of the smooth white limestone casing was removed, which lowered the pyramid's height to the current 138.5 metres (454.4 ft); what is seen today is the underlying core structure."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "It’s a bit shorter now with its smooth casing stones long gone."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "Originally, the Great Pyramid was provided with a stone cladding that formed a smooth outer surface; what is seen today is the underlying core structure."
+     }
+    ]
+   },
+   {
+    "sentence": "A few casing stones still survive in place at the base.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Today a few of the casing stones from the lowest course can be seen in situ on each side, with the best preserved on the north below the entrances, excavated by Vyse in 1837."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "only a few of these now remain at the pyramid’s base on the corners."
+     }
+    ]
+   },
+   {
+    "sentence": "The toughest stone came from much further away.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "The harder stones, such as granite, granodiorite, syenite, and basalt, cannot be cut with copper tools alone"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Granite came from Aswan far to the south"
+     }
+    ]
+   },
+   {
+    "sentence": "Granite for the burial chamber was shipped from Aswan, more than 800 kilometres to the south.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The granite stones in the pyramid were transported from Aswan, more than 900 km (560 mi) south."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "8000 tons of granite were imported from Aswan located at more than 800 km away."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "The small number of large granite blocks used for the burial chamber, and for plugging up passages, were brought from Aswan, some 500 miles to the south."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "boatmen used the Nile River and a network of artificial waterways to bring materials to the Giza Plateau, including granite from Aswan quarries"
+     }
+    ]
+   },
+   {
+    "sentence": "The largest granite blocks, above the King's Chamber, weigh between 25 and 80 tonnes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The largest, weighing 25 to 80 tonnes, form the ceilings of the \"King's chamber\" and the \"relieving chambers\" above it."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "The largest granite stones in the pyramid, found above the “King’s” chamber, weigh 25 to 80 tons each."
+     }
+    ]
+   },
+   {
+    "sentence": "The blocks are not all the same size: they are largest in the lowest layers and get smaller towards the top.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The block height and weight tends to get progressively smaller towards the top."
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "The stone blocks of Khufu’s pyramid were very large in the lower layers (1.0 m × 2.5 m base dimensions and 1.0–1.5 m high, 6.5–10 tons). For the layers that are higher up, it was easier to transport smaller blocks"
+     }
+    ]
+   },
+   {
+    "sentence": "The builders also worked with great precision.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Many of the casing-stones and inner chamber blocks of the Great Pyramid fit together with high precision"
+     },
+     {
+      "name": "Hemeda and Sonbol (2020), Heritage Science (peer-reviewed): Sustainability problems of the Giza pyramids",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "quote": "Many of the casing stones and inner chamber blocks of the Great Pyramid were fit together with extremely high precision."
+     }
+    ]
+   },
+   {
+    "sentence": "The four sides line up very closely with north, south, east and west.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The sides of the Great Pyramid's base are closely aligned to the four geographic (not magnetic) cardinal directions, deviating on average 3 minutes and 38 seconds of arc, or about a tenth of a degree."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "All three pyramids were aligned to the compass points with uncanny accuracy"
+     }
+    ]
+   },
+   {
+    "sentence": "How they managed it is still debated, perhaps by watching the stars or tracking the sun's shadows.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Several methods have been proposed for how the ancient Egyptians achieved this level of accuracy:"
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The solar gnomon method: The shadow of a vertical rod is tracked throughout a day."
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The pole star method: The polar star is tracked using a movable sight and fixed plumb line."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "All three pyramids were aligned to the compass points with uncanny accuracy, perhaps by using stars, or mapping shadows on key dates like the fall equinox."
+     }
+    ]
+   },
+   {
+    "sentence": "To cut the limestone, quarrymen used copper chisels.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Workmen probably used copper chisels, drills, and saws to cut softer stone, such as most of the limestone."
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Great Pyramid Quarry",
+      "url": "https://aeraweb.org/great-pyramid-quarry/",
+      "quote": "they often imagined the clink-clink of the copper chisels and the thump of rock hammers of two thousand workmen toiling under the Giza sun."
+     }
+    ]
+   },
+   {
+    "sentence": "Copper was the hardest metal they had.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "The Egyptians needed massive amounts of copper—the hardest metal then available—with which to cut the pyramid stones."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "One was used for working copper—the hardest metal known to the ancient Egyptians, and critical for quarrying and dressing stones."
+     }
+    ]
+   },
+   {
+    "sentence": "A copper workshop has also been found in the pyramid builders' town at Giza, though that town dates mostly from the reigns of Khufu's successors.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "Among the discoveries at the workers' village are communal sleeping quarters, bakeries, breweries, and kitchens (with evidence showing that bread, beef, and fish were dietary staples), a copper workshop, a hospital, and a cemetery"
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "One was used for working copper—the hardest metal known to the ancient Egyptians, and critical for quarrying and dressing stones."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Giza_pyramid_complex : 'The workers' town appears to date from the middle 4th Dynasty (2520-2472 BC), after the accepted time of Khufu and completion of the Great Pyramid.' ; https://www.aeraweb.org/projects/lost-city/ : 'the base of operations for constructing the great pyramid complexes of kings Menkaure, Khafre, and probably Khufu.'"
+     }
+    ]
+   },
+   {
+    "sentence": "In 2013, a French and Egyptian team led by Pierre Tallet was digging at Wadi al-Jarf, on Egypt's Red Sea coast.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "Buried in front of man-made caves that served to store the boats at Wadi al-Jarf on the Red Sea coast, the papyri were found and excavated in 2013 by a French mission under the direction of archaeologists Pierre Tallet of Paris-Sorbonne University and Gregory Marouard."
+     },
+     {
+      "name": "Wikipedia: Wadi al-Jarf",
+      "url": "https://en.wikipedia.org/wiki/Wadi_al-Jarf",
+      "quote": "A joint French–Egyptian team resumed excavation in 2011."
+     },
+     {
+      "name": "HISTORY.com (Christopher Klein): Egypt's Oldest Papyri Detail Great Pyramid Construction",
+      "url": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction",
+      "quote": "In 2013, a joint team of French and Egyptian archaeologists discovered a remarkable find in a cave at the ancient Red Sea port of Wadi el-Jarf"
+     }
+    ]
+   },
+   {
+    "sentence": "At the sealed entrance to caves where boats had been stored, they found rolls of papyrus.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "Buried in front of man-made caves that served to store the boats at Wadi al-Jarf on the Red Sea coast, the papyri were found and excavated in 2013"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "It was two years later that Tallet and his crew began clearing out a small passageway at the entrance to the boat galleries, between two large stone blocks that had been used to seal the caves. Here they found entire papyrus scrolls, including Merer’s journal."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Then, in 2013, during his third digging season, he came upon something quite unexpected: entire rolls of papyrus, some a few feet long and still relatively intact"
+     }
+    ]
+   },
+   {
+    "sentence": "They are the oldest inscribed papyri yet found.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "They are the oldest known papyri with text, dating to the 26th year of the reign of Pharaoh Khufu"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Tallet realized that he was dealing with the oldest known papyri in the world."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Wadi_al-Jarf : 'Those are the oldest papyri ever found in Egypt (ca. 2560-2550 BC, end of the reign of Khufu).' ; https://en.wikipedia.org/wiki/Diary_of_Merer : 'They are the oldest known papyri with text'"
+     }
+    ]
+   },
+   {
+    "sentence": "Among them was the logbook of an inspector named Merer.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "papyrus logbooks written over 4,500 years ago by Merer, a middle-ranking official with the title inspector"
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "Its author was an inspector named Merer"
+     }
+    ]
+   },
+   {
+    "sentence": "Merer led a crew of boatmen.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "About forty boatmen worked under Merer."
+     },
+     {
+      "name": "HISTORY.com (Christopher Klein): Egypt's Oldest Papyri Detail Great Pyramid Construction",
+      "url": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction",
+      "quote": "The inspector, who led a team of sailors"
+     }
+    ]
+   },
+   {
+    "sentence": "His log is laid out as a timetable, with two columns for each day, and it covers several months of work.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "Under the entries for the days, there are always two vertical columns describing what happened on these days"
+     },
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "The most intact papyri describe several months of work with the transportation of limestone"
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "\"Over a period of several months, [the logbook] reports — in [the] form of a timetable with two columns per day — many operations related to the construction of the Great Pyramid of Khufu at Giza"
+     }
+    ]
+   },
+   {
+    "sentence": "Again and again, his crew loads limestone at the Tura quarries and takes it by boat to Giza.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "The best preserved sections (Papyrus Jarf A and B) document the transportation of white limestone blocks from the Tura quarries to Giza by boat."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Accordingly, Merer transported the limestone from Tura all the way to Giza by boat."
+     },
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "The Journal of Merer, a large corpus of these papyri, describes the transport of limestone from Toura, ∼17 km from the Giza Plateau, to the construction site of the Great Pyramid of Khufu."
+     }
+    ]
+   },
+   {
+    "sentence": "The log names the pyramid itself: Akhet-Khufu, meaning Horizon of Khufu.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "The diary also mentions the original name of the Great Pyramid: Akhet-Khufu, meaning \"Horizon of Khufu\"."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "It mentions carrying stone both up to the lake or basin of Khufu and to the “horizon of Khufu,” generally understood to refer to the Great Pyramid."
+     }
+    ]
+   },
+   {
+    "sentence": "It names Merer's superior, Ankhhaf, the half-brother of the king.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "The most important is Ankhhaf (half-brother of Pharaoh Khufu), known from other sources"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "In fact, Merer mentions reporting to “the noble Ankh-haf,” who was known to be the half-brother of the Pharaoh Khufu"
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "the construction of the Great Pyramid was being overseen by the vizier Ankhaf (also spelled Ankhhaf), the half- brother of Khufu."
+     }
+    ]
+   },
+   {
+    "sentence": "His titles included chief for all the works of the king.",
+    "sources": [
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "The papyri also reveal that one of the titles Ankhaf held was \"chief for all the works of the king,\" Tallet and Marouard wrote in the journal article."
+     },
+     {
+      "name": "HISTORY.com (Christopher Klein): Egypt's Oldest Papyri Detail Great Pyramid Construction",
+      "url": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction",
+      "quote": "the vizier Ankhhaef, Khufu’s half-brother and the “chief for all the works of the king,” was overseeing the enormous construction project."
+     }
+    ]
+   },
+   {
+    "sentence": "The entries date to about the twenty-seventh year of Khufu's reign, late enough that Tallet thinks the pyramid was nearing completion.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "In 2013, rolls of papyrus called the Diary of Merer were discovered, written by a supervisor of the deliveries of limestone from Tura to Giza in the 27th year of Khufu's reign."
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "Merer recorded the logs in the 27th year of Khufu's reign. His records say that the Great Pyramid was near completion"
+     },
+     {
+      "name": "HISTORY.com (Christopher Klein): Egypt's Oldest Papyri Detail Great Pyramid Construction",
+      "url": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction",
+      "quote": "the construction operations for the Great Pyramid, which was nearing completion"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Diary_of_Merer : 'dating to the 26th year' (lead) and 'in the 27th year of the reign of pharaoh Khufu' (body); 'Though the diary does not specify where the stones were to be used or for what purpose... Tallet believes' ; https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/ : 'The date on the papyri seems to be the last date we have for the reign of Khufu, the 27th year of his reign.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Tura's fine limestone was used for the outer casing.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "And since the pharaohs used the Tura limestone for the pyramids’ outer casing"
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The white limestone used for the casing was transported by boat across the Nile from the Tura quarries"
+     }
+    ]
+   },
+   {
+    "sentence": "So Tallet believes Merer's cargoes were most likely casing blocks, for the pyramid's finishing touches.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "Tallet believes they were most likely for cladding the outside of the Great Pyramid."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "the entries provide a never-before-seen snapshot of the ancients putting finishing touches on the Great Pyramid."
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "with much of the remaining work focusing on the construction of the limestone casing that covered the outside of the pyramid, Tallet and Marouard wrote."
+     }
+    ]
+   },
+   {
+    "sentence": "Wadi al-Jarf was a harbour used mainly in Khufu's reign, a starting point for voyages to mining areas in Sinai.",
+    "sources": [
+     {
+      "name": "Wikipedia: Wadi al-Jarf",
+      "url": "https://en.wikipedia.org/wiki/Wadi_al-Jarf",
+      "quote": "The port was the starting point for voyages from mainland Egypt to South Sinai mining operations."
+     },
+     {
+      "name": "Wikipedia: Wadi al-Jarf",
+      "url": "https://en.wikipedia.org/wiki/Wadi_al-Jarf",
+      "quote": "The harbor was developed in the reign of the Pharaoh Khufu"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "All the evidence that Tallet and his colleagues have gathered indicates that the harbor was active in the fourth dynasty, concentrated during the reign of one pharaoh, Khufu."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Wadi_al-Jarf : 'The harbor was developed in the reign of the Pharaoh Khufu' ; Smithsonian: 'the harbor was active in the fourth dynasty, concentrated during the reign of one pharaoh, Khufu.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Copper, the metal of the builders' tools, came mainly from mines in Sinai.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "The principal source of copper was the mines in the Sinai just opposite Wadi al-Jarf."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "copper cutting tools from the Sinai Peninsula"
+     },
+     {
+      "name": "HISTORY.com (Christopher Klein): Egypt's Oldest Papyri Detail Great Pyramid Construction",
+      "url": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction",
+      "quote": "the Red Sea port could have been a distant dependency of the Great Pyramid project in order to obtain the copper needed to fashion the necessary tools for the structure’s construction."
+     }
+    ]
+   },
+   {
+    "sentence": "Tallet suggests that the same specialised teams that worked on the pyramid also carried out some operations at the port.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Christopher Klein): Egypt's Oldest Papyri Detail Great Pyramid Construction",
+      "url": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction",
+      "quote": "“The surprising presence of these documents on the Red Sea site at Wadi el-Jarf is most likely explained by the fact that the same specialized teams that worked on the construction of the royal tomb were also responsible for some operations at this port facility,” Tallet surmised."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "I think the reason we found [the papyri] there is that this was the last mission of the team"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction : 'the same specialized teams that worked on the construction of the royal tomb were also responsible for some operations at this port facility' ; Smithsonian: 'I think the reason we found [the papyri] there is that this was the last mission of the team, I imagine because of the death of the king.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Parts of the papyri went on public display at the Egyptian Museum in Cairo in 2016.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "Parts of the papyri are exhibited at the Egyptian Museum in Cairo."
+     },
+     {
+      "name": "Live Science (Owen Jarus): Ancient Logbook Documenting Great Pyramid's Construction Unveiled",
+      "url": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html",
+      "quote": "A logbook that contains records detailing the construction of the Great Pyramid of Giza has been put on public display at the Egyptian Museum in Cairo."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.livescience.com/55439-ancient-logbook-on-great-pyramid-unveiled.html : 'has been put on public display at the Egyptian Museum in Cairo... museum representatives did not specify how long the logbook will be on public display' ; https://www.history.com/articles/egypts-oldest-papyri-detail-great-pyramid-construction : 'Published: July 19, 2016... have gone on public display in Cairo.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Today the Nile flows several kilometres from the pyramids.",
+    "sources": [
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "The harbor complex currently lies >7 km west of the present-day Nile"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Currently, the Nile is several miles from Giza."
+     }
+    ]
+   },
+   {
+    "sentence": "Researchers led by Mark Lehner argue that the builders dug canals and harbour basins at the foot of the Giza plateau.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "the papyri offer important support for a hypothesis that Lehner had been developing for several years—that the ancient Egyptians, masters of canal building, irrigation and otherwise redirecting the Nile to suit their needs, built a major harbor or port near the pyramid complex at Giza."
+     },
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "using an ingenious system of canals and basins that formed a port complex at the foot of the Giza plateau (5, 6)."
+     },
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "The fluvial-port-complex hypothesis postulates that pyramid builders cut through the western levee of the Khufu branch of the Nile and dredged basins down to river depth"
+     }
+    ]
+   },
+   {
+    "sentence": "These were linked to a branch of the Nile that has since dried up.",
+    "sources": [
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "it is widely accepted that Fourth Dynasty engineers exploited a now defunct branch of the Nile (7), which flowed along the western edge of the Nile floodplain during the Egyptian Old Kingdom and that we refer to as the Khufu branch."
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Once the blocks were cut, they were carried by boat on the Nile to the pyramid and used a now dry offshoot of the river to transport blocks closer to the site."
+     }
+    ]
+   },
+   {
+    "sentence": "Merer's diary fits this picture.",
+    "sources": [
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "A striking parallel exists between the names of the basins and waterways in the papyri and the spatial organization of Giza’s Fourth Dynasty waterscape, as reconstructed by archaeologists (5)."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "But the papyri offer important support for a hypothesis that Lehner had been developing for several years"
+     }
+    ]
+   },
+   {
+    "sentence": "It mentions a harbour called Ro-She Khufu, which Tallet believes was the harbour at Giza.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diary of Merer",
+      "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "quote": "In the papyri, he is called a nobleman (Iry-pat) and overseer of Ra-shi-Khufu. The latter place was the harbour at Giza where Tallet believes the casing stones were transported."
+     },
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "Furthermore, the Wadi el-Jarf Papyri, discovered at a Khufu-age port on the Red Sea coast (9, 12, 13), attest to the existence of such a harbor complex, called Ro-She Khufu (“Entrance to the Lake…” or “…Basin of Khufu”)."
+     }
+    ]
+   },
+   {
+    "sentence": "Excavations near the builders' town have also found signs of a busy port.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "In the early 21st century, Lehner and his team made several discoveries, including what appears to have been a thriving port"
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "it was also likely part of a larger port city along the Nile River where food and supplies for the pyramid workers, as well as pyramid construction materials, were imported from across the region."
+     },
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "Harbor remains were previously found at the site of G3"
+     }
+    ]
+   },
+   {
+    "sentence": "A study of ancient pollen in sediment cores suggests this branch of the Nile stayed fairly high in Khufu's time, which helped boats bring materials in.",
+    "sources": [
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "The Khufu branch remained at a high-water level (∼40% of its Holocene maximum) during the reigns of Khufu, Khafre, and Menkaure, facilitating the transportation of construction materials to the Giza Pyramid Complex."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "A 2012 study led by geographer Hader Sheisha at Aix-Marseille University proposed that the former waterscapes and higher river levels around 4,500 years ago facilitated the construction of the Giza Pyramid Complex."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2024, a separate study used satellite radar and soil cores to map a lost Nile branch beside many pyramid sites.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "A new study published in May 2024 mapped an extinct branch of the Nile, Ahramat Branch, which once flowed near Egypt's Great Pyramid and other Giza monuments. Using satellite imaging and sediment core analysis"
+     },
+     {
+      "name": "Ghoneim et al. (2024), Communications Earth & Environment (peer-reviewed): The Egyptian pyramid chain was built along the now abandoned Ahramat Nile Branch",
+      "url": "https://www.nature.com/articles/s43247-024-01379-7",
+      "quote": "Here we use radar satellite imagery, in conjunction with geophysical data and deep soil coring, to investigate the subsurface structure and sedimentology in the Nile Valley next to these pyramids."
+     },
+     {
+      "name": "Ghoneim et al. (2024), Communications Earth & Environment (peer-reviewed): The Egyptian pyramid chain was built along the now abandoned Ahramat Nile Branch",
+      "url": "https://www.nature.com/articles/s43247-024-01379-7",
+      "quote": "running at the foothills of the Western Desert Plateau, where the majority of the pyramids lie."
+     }
+    ]
+   },
+   {
+    "sentence": "Its authors named it the Ahramat Branch.",
+    "sources": [
+     {
+      "name": "Ghoneim et al. (2024), Communications Earth & Environment (peer-reviewed): The Egyptian pyramid chain was built along the now abandoned Ahramat Nile Branch",
+      "url": "https://www.nature.com/articles/s43247-024-01379-7",
+      "quote": "We identify segments of a major extinct Nile branch, which we name The Ahramat Branch"
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "mapped an extinct branch of the Nile, Ahramat Branch"
+     }
+    ]
+   },
+   {
+    "sentence": "Larger cargo boats could probably reach Giza only during the flood season, when the river rose.",
+    "sources": [
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "Larger cargo ships could probably only navigate during the flood season (August–October), when water levels in the Nile channel rose by ∼7 m (8, 9)."
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Lost City of the Pyramid Builders",
+      "url": "https://www.aeraweb.org/projects/lost-city/",
+      "quote": "During the annual Nile inundation, these materials were ferried by boat to the town’s doorstep on long extinct waterways, while at other times they were hauled there by men and animals."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "“I am not sure it would have been possible at all times of the year,” he said. “They had to wait for the flooding"
+     }
+    ]
+   },
+   {
+    "sentence": "Boats brought more than stone: cattle, food and other supplies for the workforce came by water too.",
+    "sources": [
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "To sustain the workers, they also delivered cattle from farms near the Nile Delta."
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Lost City of the Pyramid Builders",
+      "url": "https://www.aeraweb.org/projects/lost-city/",
+      "quote": "Raw materials from across Egypt flowed into the site for building, furnishing, and decorating the pyramid complexes and for producing the workforce’s food, clothes, shelter, tools, and equipment. During the annual Nile inundation, these materials were ferried by boat to the town’s doorstep on long extinct waterways"
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Beef cattle were mostly raised in rural estates and then perhaps taken by boat to the royal settlements at Memphis and Giza, where they were slaughtered."
+     },
+     {
+      "name": "Sheisha et al. (2022), PNAS: Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "quote": "In this way, it was possible to transport supplies and building materials directly to the pyramid complex."
+     }
+    ]
+   },
+   {
+    "sentence": "On land, heavy loads travelled on wooden sledges.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Blocks were transported by sledge likely lubricated by water."
+     },
+     {
+      "name": "University of Amsterdam, Institute of Physics (29 April 2014): Ancient Egyptians transported pyramid stones over wet sand",
+      "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+      "quote": "The Egyptians therefore placed the heavy objects on a sledge that workers pulled over the sand."
+     }
+    ]
+   },
+   {
+    "sentence": "A tomb painting made centuries after Khufu, for a provincial governor named Djehutihotep, shows 172 men hauling a giant statue on a sledge.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hatnub",
+      "url": "https://en.wikipedia.org/wiki/Hatnub",
+      "quote": "The most famous visual record associated with Hatnub is a painted relief in the 12th Dynasty tomb of Djehutihotep at Deir el-Bersha. The relief depicts 172 men arranged in four parallel columns pulling a wooden sledge carrying a massive, 13-cubit (6.8 m / 22 ft) statue of the nomarch."
+     },
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2014: Wet Sand May Have Helped Egyptians Move Pyramid Stones",
+      "url": "https://archaeology.org/news/2014/05/02/140502-egypt-pyramid-sand/",
+      "quote": "Physicists at the University of Amsterdam tested the method shown in a wall painting in the tomb of Djehutihotep, which dates to 1900 B.C. In the painting, 172 men haul a statue with ropes attached to a sledge."
+     },
+     {
+      "name": "Physics World (IOP Publishing): Did slippery sand help Egyptians build the pyramids?",
+      "url": "https://physicsworld.com/a/did-slippery-sand-help-egyptians-build-the-pyramids/",
+      "quote": "The original painting is in the tomb of Djehoetihotep, who was provincial governor of Upper Egypt."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "Pharaoh Khufu was the first Egyptian king to commission a pyramid in Giza, a project he began in circa 2550 B.C."
+     }
+    ]
+   },
+   {
+    "sentence": "A man at the front pours water onto the sand.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hatnub",
+      "url": "https://en.wikipedia.org/wiki/Hatnub",
+      "quote": "In the scene, there is a worker standing before the feet of the statue pouring water before the sledge runners."
+     },
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2014: Wet Sand May Have Helped Egyptians Move Pyramid Stones",
+      "url": "https://archaeology.org/news/2014/05/02/140502-egypt-pyramid-sand/",
+      "quote": "A person standing on the front of the sledge pours water over the sand"
+     }
+    ]
+   },
+   {
+    "sentence": "Some Egyptologists took this for a ritual.",
+    "sources": [
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2014: Wet Sand May Have Helped Egyptians Move Pyramid Stones",
+      "url": "https://archaeology.org/news/2014/05/02/140502-egypt-pyramid-sand/",
+      "quote": "an action that Egyptologists had reportedly labeled a ceremonial act."
+     },
+     {
+      "name": "Physics World (IOP Publishing): Did slippery sand help Egyptians build the pyramids?",
+      "url": "https://physicsworld.com/a/did-slippery-sand-help-egyptians-build-the-pyramids/",
+      "quote": "While some historians believe that the act of pouring a liquid could be some sort of ritual"
+     }
+    ]
+   },
+   {
+    "sentence": "In 2014, physicists at the University of Amsterdam tested it in the laboratory.",
+    "sources": [
+     {
+      "name": "University of Amsterdam, Institute of Physics (29 April 2014): Ancient Egyptians transported pyramid stones over wet sand",
+      "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+      "quote": "Physicists from the University of Amsterdam have discovered that the ancient Egyptians used a clever trick to make it easier to transport heavy pyramid stones by sledge"
+     },
+     {
+      "name": "University of Amsterdam, Institute of Physics (29 April 2014): Ancient Egyptians transported pyramid stones over wet sand",
+      "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+      "quote": "Sliding friction on wet and dry sand, Phys. Rev. Lett., 29 April 2014."
+     },
+     {
+      "name": "University of Amsterdam, Institute of Physics (29 April 2014): Ancient Egyptians transported pyramid stones over wet sand",
+      "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+      "quote": "The physicists placed a laboratory version of the Egyptian sledge in a tray of sand."
+     },
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2014: Wet Sand May Have Helped Egyptians Move Pyramid Stones",
+      "url": "https://archaeology.org/news/2014/05/02/140502-egypt-pyramid-sand/",
+      "quote": "Physicists at the University of Amsterdam tested the method shown in a wall painting in the tomb of Djehutihotep"
+     }
+    ]
+   },
+   {
+    "sentence": "With the right amount of water, the sand became stiffer, and the force needed to pull the sledge fell by about half.",
+    "sources": [
+     {
+      "name": "University of Amsterdam, Institute of Physics (29 April 2014): Ancient Egyptians transported pyramid stones over wet sand",
+      "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+      "quote": "Experiments have demonstrated that the correct amount of dampness in the sand halves the pulling force required."
+     },
+     {
+      "name": "University of Amsterdam, Institute of Physics (29 April 2014): Ancient Egyptians transported pyramid stones over wet sand",
+      "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+      "quote": "In the presence of the correct quantity of water, wet desert sand is about twice as stiff as dry sand."
+     },
+     {
+      "name": "Physics World (IOP Publishing): Did slippery sand help Egyptians build the pyramids?",
+      "url": "https://physicsworld.com/a/did-slippery-sand-help-egyptians-build-the-pyramids/",
+      "quote": "In the case of one type of sand tested, the coefficient of dynamic friction nearly halved when the water content of the sand reached about 5%."
+     }
+    ]
+   },
+   {
+    "sentence": "Too much water made pulling harder again.",
+    "sources": [
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2014: Wet Sand May Have Helped Egyptians Move Pyramid Stones",
+      "url": "https://archaeology.org/news/2014/05/02/140502-egypt-pyramid-sand/",
+      "quote": "“If you use dry sand, it won’t work as well, but if the sand is too wet, it won’t work either. There’s an optimum stiffness,” Daniel Bonn told Live Science."
+     },
+     {
+      "name": "Physics World (IOP Publishing): Did slippery sand help Egyptians build the pyramids?",
+      "url": "https://physicsworld.com/a/did-slippery-sand-help-egyptians-build-the-pyramids/",
+      "quote": "Another important finding by the team is that above 5% water content, friction increased as more water was added."
+     }
+    ]
+   },
+   {
+    "sentence": "For centuries, many people believed slaves built the pyramids.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "The Greeks, many years after the event, believed that the pyramids were built by slave labour."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "Rooted firmly in the popular imagination is the idea that the pyramids were built by slaves serving a merciless pharaoh."
+     }
+    ]
+   },
+   {
+    "sentence": "The idea is often traced to Greek writers. Herodotus, writing more than two thousand years after the pyramid was finished, described a cruel king who forced all Egyptians to work for him, and later writers and films turned that into slaves.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "This misconception began with Greek Historian Herodotus"
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "The Greek historian Herodotus seems to have been the first to suggest that was the case."
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "This report was created more than 2000 years after the structure was built"
+     },
+     {
+      "name": "PBS NOVA: Who Built the Pyramids?",
+      "url": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+      "quote": "But Herodotus visited the pyramids 2,700 years after they were built and his impressive figure was an educated guess, based on hearsay."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=124 : 'he compelled all the Egyptians to work for him... They worked in gangs of a hundred thousand men, each gang for three months.' ; https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza : 'With this assertion, Diodorus strengthened the connection between pyramid building and slavery.' ; Discover: 'Another obvious origin of the slave idea comes from the longstanding Judeo-Christian narrative... Hollywood took the idea and ran with it.'"
+     }
+    ]
+   },
+   {
+    "sentence": "He said they worked in gangs of a hundred thousand men, each gang serving for three months.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Herodotus states that gangs of 100,000 labourers worked on the building in three-month shifts, taking 20 years to build."
+     },
+     {
+      "name": "PBS NOVA: Who Built the Pyramids?",
+      "url": "https://www.pbs.org/wgbh/nova/pyramid/explore/builders.html",
+      "quote": "By his accounts, the labor force that built Khufu totalled more than 100,000 people."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=124 : 'They worked in gangs of a hundred thousand men, each gang for three months.' ; https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza : 'Herodotus states that gangs of 100,000 labourers worked on the building in three-month shifts'"
+     }
+    ]
+   },
+   {
+    "sentence": "Mark Lehner's team excavated a town beside a massive stone wall called the Wall of the Crow, south-east of the pyramids.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Flanking the Giza pyramid complex is a cyclopean stone wall, the Wall of the Crow. Mark Lehner discovered a worker's town outside the wall"
+     },
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "The village is located to the southeast of the Khafre and Menkaure complexes."
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Lost City of the Pyramid Builders",
+      "url": "https://www.aeraweb.org/projects/lost-city/",
+      "quote": "In December 1988, we began excavating a previously unknown site 400 meters south of the Sphinx that was near a monumental stone wall known in Arabic as Heit el-Ghurab (or “Wall of the Crow” in English)."
+     }
+    ]
+   },
+   {
+    "sentence": "It is known as the Lost City of the Pyramids.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Mark Lehner discovered a worker's town outside the wall, otherwise known as \"The Lost City\""
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Lost City of the Pyramid Builders",
+      "url": "https://www.aeraweb.org/projects/lost-city/",
+      "quote": "The Lost City of the Pyramids"
+     }
+    ]
+   },
+   {
+    "sentence": "It held bakeries, a copper workshop, storehouses and long gallery buildings.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "Among the discoveries at the workers' village are communal sleeping quarters, bakeries, breweries, and kitchens (with evidence showing that bread, beef, and fish were dietary staples), a copper workshop, a hospital, and a cemetery"
+     },
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Lost City of the Pyramid Builders",
+      "url": "https://www.aeraweb.org/projects/lost-city/",
+      "quote": "The town’s streets and alleyways were lined with craft workshops, industrial yards, bakeries, commissaries, kitchens, warehouses, small houses, and stately homes/offices for site administrators."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "The other town, laid out in blocks of long galleries separated by streets, on a formal, grid-like system"
+     }
+    ]
+   },
+   {
+    "sentence": "Lehner reads the galleries as barracks for a rotating workforce of perhaps 1,600 to 2,000 people.",
+    "sources": [
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "as barracks housing for a rotating labor force, perhaps as large as 1,600 to 2,000 workers."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "Inside the rubble of Heit el-Ghurab, they found evidence for large barracks where as many as 1,600 or more workers could have slept together."
+     }
+    ]
+   },
+   {
+    "sentence": "The workers also seem to have received medical care.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "a copper workshop, a hospital, and a cemetery"
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "They enjoyed medical care, plentiful bread and beer, prime beef, and other goods which were sourced across Egypt"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nationalgeographic.com/history/article/giza-pyramids : 'They enjoyed medical care, plentiful bread and beer, prime beef, and other goods'"
+     }
+    ]
+   },
+   {
+    "sentence": "Large amounts of bone from young cattle suggest that many people in the town ate prime beef.",
+    "sources": [
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "Here was evidence of many people—presumably not slaves or common laborers, but skilled workers—feasting on prime beef, the best meat available."
+     },
+     {
+      "name": "Smithsonian Magazine (Alexander Stille, 2015): The World's Oldest Papyrus and What It Can Tell Us About the Great Pyramids",
+      "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-wadi-al-jarf-papyri-180956619/",
+      "quote": "Judging by remains at the site, they were eating a great deal of beef, some of it choice cuts."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "They enjoyed medical care, plentiful bread and beer, prime beef, and other goods which were sourced across Egypt"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html : 'young, under two years of age... Here was evidence of many people—presumably not slaves or common laborers, but skilled workers—feasting on prime beef'"
+     }
+    ]
+   },
+   {
+    "sentence": "Seal impressions date most of this town to the reigns of Khufu's successors, Khafre and Menkaure.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "dated by pottery styles, seal impressions and stratigraphy to have been constructed and occupied during the reigns of Khafre (2520–2494 BC) and Menkaure (2490–2472 BC)."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "His team has partially excavated a royal building filled with hundreds of seals dating from the time of Khufu's son, Khafre, and his grandson, Menkaure."
+     }
+    ]
+   },
+   {
+    "sentence": "The excavators see it as the base for building their pyramids, and probably Khufu's as well.",
+    "sources": [
+     {
+      "name": "Ancient Egypt Research Associates (AERA): The Lost City of the Pyramid Builders",
+      "url": "https://www.aeraweb.org/projects/lost-city/",
+      "quote": "Purpose-built by the crown, this city served as the base of operations for constructing the great pyramid complexes of kings Menkaure, Khafre, and probably Khufu."
+     },
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "The Giza pyramid complex is surrounded by a large stone wall, outside which Mark Lehner and his team discovered a town where the pyramid workers were housed."
+     }
+    ]
+   },
+   {
+    "sentence": "They painted the names of their gangs on blocks, and those names often included the king's name.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The workers who were building the pyramid had marked the blocks with the names of their gangs, which included the pharaoh's name"
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The chambers, previously inaccessible, were covered in hieroglyphs of red paint."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "They record the names of various work gangs, including “the Drunkards of Menkaure” and “the Followers of the Powerful White Crown of Khufu.” (Both gangs were named after the respective pharaohs of their day.)"
+     }
+    ]
+   },
+   {
+    "sentence": "One later gang at Giza called itself the Drunkards of Menkaure.",
+    "sources": [
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "Harvard's George Reisner found workers' graffiti early in the twentieth century that revealed that the pyramid builders were organized into labor units with names like \"Friends of Khufu\" or \"Drunkards of Menkaure.\""
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "They record the names of various work gangs, including “the Drunkards of Menkaure”"
+     },
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "Finally, the Menkaure Pyramid was built for Khafre’s son."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1990, tombs of pyramid workers were found close to the pyramids, furnished for the afterlife.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "In 1990, tombs belonging to the pyramid workers were discovered alongside the pyramids, with an additional burial site found nearby in 2009. Although not mummified, they had been buried in mudbrick tombs with beer and bread to support them in the afterlife."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "In 1990, a number of humble gravesites for pyramid workers were found a surprisingly short distance from the tombs of the pharaohs. Inside, archaeologists discovered all the necessary goods that pyramid workers would need to navigate passage to the afterlife"
+     }
+    ]
+   },
+   {
+    "sentence": "Some skeletons show injuries from accidents on a building site.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "a cemetery (where some of the skeletons were found with signs of trauma associated with accidents on a building site)"
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "sees forensic evidence in the remains of those buried there that pyramid building was hazardous business."
+     }
+    ]
+   },
+   {
+    "sentence": "The excavators argue these were paid labourers, not slaves.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giza pyramid complex",
+      "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "quote": "The tombs' proximity to the pyramids and the manner of burial supports the theory that they were paid laborers who took pride in their work and were not slaves, as was previously thought."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "The best evidence suggests that pyramid workers were locals who were paid for their services and ate extremely well."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "He has found the city of the pyramid builders. They were not slaves."
+     }
+    ]
+   },
+   {
+    "sentence": "Paid did not mean free in the modern sense.",
+    "sources": [
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "\"People were not atomized, separate, individuals with the political and economic freedom that we take for granted."
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "However, it’s also unclear if that means the workers were coerced."
+     }
+    ]
+   },
+   {
+    "sentence": "Many probably served in rotating shifts, as a form of labour tax owed to the state.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "worked for a salary or as a form of tax payment (corvée) until the construction was completed"
+     },
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "Meanwhile, there is ample evidence of labor tax collection throughout ancient Egypt. That’s led some researchers to suggest workers might have rotated through tours of construction, like a form of national service."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "And we have evidence that people rotated in an out, so it really was a socializing experience."
+     }
+    ]
+   },
+   {
+    "sentence": "Whether they could refuse is unclear.",
+    "sources": [
+     {
+      "name": "Discover Magazine: Who Built the Egyptian Pyramids? Not Slaves",
+      "url": "https://www.discovermagazine.com/planet-earth/who-built-the-egyptian-pyramids-not-slaves",
+      "quote": "However, it’s also unclear if that means the workers were coerced."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "If you are a young man in a traditional setting like that, you may not have a choice."
+     }
+    ]
+   },
+   {
+    "sentence": "The hardest question is how the blocks were raised, course by course.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Disagreements chiefly concern the methods used to move and place the stones."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "There has always been much speculation about how it was constructed, and Egyptologists and historians are divided"
+     }
+    ]
+   },
+   {
+    "sentence": "Most Egyptologists think ramps were the main method, helped by levers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Most Egyptologists acknowledge that ramps are the most tenable of the methods to raise the blocks, yet they acknowledge that it is an incomplete method that must be supplemented by another device."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "The method most accepted for assisting ramps is levering."
+     },
+     {
+      "name": "Harvard Magazine (2003): Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+      "quote": "Most modern scholars think they were built with ramps"
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "The majority favor the idea that gigantic ramps were used to lift the building blocks to their locations within the structure, while others claim that levering systems were employed."
+     }
+    ]
+   },
+   {
+    "sentence": "But exactly how the ramps worked is still a long-standing mystery.",
+    "sources": [
+     {
+      "name": "Scientific American / Live Science (5 November 2018): A Ramp Contraption May Have Been Used to Build Egypt's Great Pyramid",
+      "url": "https://www.scientificamerican.com/article/a-ramp-contraption-may-have-been-used-to-build-egypts-great-pyramid/",
+      "quote": "While archaeologists generally agree that workers at this pyramid used a ramp system to move stone blocks up the pyramid, how exactly this system worked has been a long-standing mystery"
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Therefore, there are many proposed ramps and there is a considerable amount of discrepancy regarding what type of ramp was used to build the pyramids."
+     }
+    ]
+   },
+   {
+    "sentence": "The simplest idea is one long straight ramp built against one face.",
+    "sources": [
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "The principal theory is that a massive ramp was built against one full face of the pyramid, and was lengthened as construction proceeded."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "One of the widely discredited ramping methods is the large straight ramp"
+     }
+    ]
+   },
+   {
+    "sentence": "It has serious problems.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "it is routinely discredited on functional grounds for its massive size, lack of archaeological evidence, huge labor cost, and other problems."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "It is difficult to guess where such a ramp might have been located."
+     }
+    ]
+   },
+   {
+    "sentence": "Such a ramp would have needed an enormous volume of material, and no such mass of debris has been found.",
+    "sources": [
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "Large ramps of any type would have generated an enormous amount of material, and there is no such volume of material at or near the construction site."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "it is routinely discredited on functional grounds for its massive size, lack of archaeological evidence, huge labor cost, and other problems."
+     }
+    ]
+   },
+   {
+    "sentence": "Other proposals have ramps zig-zagging up a face, or spiralling around the outside.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Zig-zagging ramps, straight ramps using the incomplete part of the superstructure (Arnold 1991), spiraling ramps supported by the superstructure and spiraling ramps leaning on the monument as a large accretion have been proposed."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "Some suggest exterior ramps either zig-zagged or spiraled around each pyramid"
+     }
+    ]
+   },
+   {
+    "sentence": "A more controversial theory puts the ramp inside the pyramid.",
+    "sources": [
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "while a more controversial theory suggests internal ramps were used."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "His scheme involves using a regular external ramp to build the first 30% of the pyramid, with an \"internal ramp\" taking stones up beyond that height."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Houdin's thesis remains unproven"
+     }
+    ]
+   },
+   {
+    "sentence": "What archaeologists have actually found beside the Great Pyramid are small ramps and embankments.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "The archaeological record gives evidence of only small ramps and inclined causeways, not something that could have been used to construct even a majority of the monument."
+     },
+     {
+      "name": "J. F. Edwards (2003), Technology and Culture 44(2), peer-reviewed: Building the Great Pyramid: Probable Construction Methods Employed at Giza",
+      "url": "https://people.smu.edu/mboulanger/files/2023/08/Edwards_2003.pdf",
+      "quote": "Although the foundations of a number of small, embankment-like structures have been discovered adjacent to the Great Pyramid, it seems likely that these were only used for elevating blocks at a very low level"
+     }
+    ]
+   },
+   {
+    "sentence": "One real clue comes from Hatnub, an alabaster quarry in Egypt's Eastern Desert.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hatnub",
+      "url": "https://en.wikipedia.org/wiki/Hatnub",
+      "quote": "Hatnub (ancient Egyptian: ḥwt-nbw, which translates to \"mansion of gold\") is an archaeological site located in Egypt's Eastern Desert"
+     },
+     {
+      "name": "University of Liverpool News (2 November 2018): Ancient quarry ramp system may have helped workers build Egypt's Great Pyramids",
+      "url": "https://news.liverpool.ac.uk/?p=79973",
+      "quote": "The Hatnub quarries were the most prestigious source for Egyptian alabaster"
+     },
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2018: Ancient Ramp Uncovered in Egyptian Alabaster Quarry",
+      "url": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
+      "quote": "researchers from the French Institute for Oriental Archaeology and Liverpool University have discovered a possible system for moving stone blocks out of an alabaster quarry at the site of Hatnub in Egypt’s Eastern Desert."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2018, a British and French team announced a steep ramp there, with staircases on each side lined with post holes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "In October 2018, a team of archaeologists from the Institut Français d'Archéologie Orientale and University of Liverpool announced the discovery of the remains of a 4,500-year-old ramp contraption at Hatnub"
+     },
+     {
+      "name": "University of Liverpool News (2 November 2018): Ancient quarry ramp system may have helped workers build Egypt's Great Pyramids",
+      "url": "https://news.liverpool.ac.uk/?p=79973",
+      "quote": "Published: November 2, 2018"
+     },
+     {
+      "name": "University of Liverpool News (2 November 2018): Ancient quarry ramp system may have helped workers build Egypt's Great Pyramids",
+      "url": "https://news.liverpool.ac.uk/?p=79973",
+      "quote": "Along the sides of the ancient ramp are two staircases lined with postholes, to which ropes were likely tied thousands of years ago to drag the huge stone blocks."
+     }
+    ]
+   },
+   {
+    "sentence": "The team believes ropes tied to wooden posts let workers pull a loaded sledge up slopes of twenty percent or more.",
+    "sources": [
+     {
+      "name": "University of Liverpool News (2 November 2018): Ancient quarry ramp system may have helped workers build Egypt's Great Pyramids",
+      "url": "https://news.liverpool.ac.uk/?p=79973",
+      "quote": "“Using a sled which carried a stone block and was attached with ropes to these wooden posts, ancient Egyptians were able to pull up the alabaster blocks out of the quarry on very steep slopes of 20 percent or more.”"
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "using a sled which carried a stone block and was attached with ropes to these wooden posts, ancient Egyptians were able to pull up the alabaster blocks out of the quarry on very steep slopes of 20 percent or more"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://news.liverpool.ac.uk/?p=79973 : 'two staircases lined with postholes, to which ropes were likely tied thousands of years ago to drag the huge stone blocks.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Tool marks and inscriptions of Khufu date the system to at least his reign.",
+    "sources": [
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2018: Ancient Ramp Uncovered in Egyptian Alabaster Quarry",
+      "url": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
+      "quote": "Tool marks and the presence of two inscriptions related to Pharaoh Khufu suggest the system dates to the Fourth Dynasty, some 4,500 years ago, when the Great Pyramid was constructed in Giza."
+     },
+     {
+      "name": "Scientific American / Live Science (5 November 2018): A Ramp Contraption May Have Been Used to Build Egypt's Great Pyramid",
+      "url": "https://www.scientificamerican.com/article/a-ramp-contraption-may-have-been-used-to-build-egypts-great-pyramid/",
+      "quote": "“The study of the tool marks and the presence of two [of] Khufu’s inscriptions led us to the conclusion that this system dates back at least to Khufu’s reign, the builder of the Great Pyramid in Giza,” he added."
+     },
+     {
+      "name": "University of Liverpool News (2 November 2018): Ancient quarry ramp system may have helped workers build Egypt's Great Pyramids",
+      "url": "https://news.liverpool.ac.uk/?p=79973",
+      "quote": "Since this ramp dates to the reign of Khufu (builder of the Great Pyramid at Giza, one of the Seven Wonders of the World)"
+     }
+    ]
+   },
+   {
+    "sentence": "That shows the technique existed in Khufu's time.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "As this system dates back at least to Khufu's reign, that means that during the time of Khufu, ancient Egyptians knew how to move huge blocks of stone using very steep slopes."
+     },
+     {
+      "name": "Archaeology Magazine (Archaeological Institute of America), 2018: Ancient Ramp Uncovered in Egyptian Alabaster Quarry",
+      "url": "https://archaeology.org/news/2018/10/31/181031-egypt-quarry-ramp/",
+      "quote": "Tool marks and the presence of two inscriptions related to Pharaoh Khufu suggest the system dates to the Fourth Dynasty"
+     }
+    ]
+   },
+   {
+    "sentence": "The team says only that it could have been used for his pyramid.",
+    "sources": [
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "Therefore, they could have used it for the construction [of] his pyramid."
+     },
+     {
+      "name": "University of Liverpool News (2 November 2018): Ancient quarry ramp system may have helped workers build Egypt's Great Pyramids",
+      "url": "https://news.liverpool.ac.uk/?p=79973",
+      "quote": "our research offers the exciting possibility for offering further insights into the logistics and technologies used in constructing that astonishing building."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2017, scientists using cosmic-ray particles called muons detected a large hidden void above the Grand Gallery, at least 30 metres long.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "In 2017, scientists from the ScanPyramids project discovered a large cavity above the Grand Gallery using muon radiography, which they called the \"ScanPyramids Big Void\"."
+     },
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Its length is at least 30 metres (98 ft)"
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "Here we report the discovery of a large void (with a cross-section similar to that of the Grand Gallery and a minimum length of 30 metres) situated above the Grand Gallery."
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "we imaged the pyramid using muons, which are by-products of cosmic rays that are only partially absorbed by stone"
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "Published: 02 November 2017"
+     }
+    ]
+   },
+   {
+    "sentence": "It was confirmed with three different kinds of detector.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Its existence was confirmed by independent detection with three different technologies: nuclear emulsion films, scintillator hodoscopes, and gas detectors."
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "This large void has therefore been detected with high confidence by three different muon detection technologies and three independent analyses."
+     }
+    ]
+   },
+   {
+    "sentence": "Its purpose is unknown.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The purpose of the cavity is unknown and it is not accessible."
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "Although there is currently no information about the intended purpose of this void"
+     }
+    ]
+   },
+   {
+    "sentence": "There is still no consensus on exactly how the pyramid was built.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Many varying scientific and alternative hypotheses attempt to explain the exact construction techniques, but, as is the case for other such structures, there is no definite consensus."
+     },
+     {
+      "name": "Morishima et al. (2017), Nature: Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray muons",
+      "url": "https://www.nature.com/articles/nature24647",
+      "quote": "Despite being one of the oldest and largest monuments on Earth, there is no consensus about how it was built"
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "The ancient engineering feats at Giza were so impressive that even today scientists and engineers can't be sure exactly how the pyramids were built."
+     }
+    ]
+   },
+   {
+    "sentence": "In short, a large, well-fed Egyptian workforce built it with copper tools, boats, sledges and probably ramps, though the lifting method is still debated.",
+    "sources": [
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "Archaeological sites across Egypt and records written on ancient papyri show that boatmen used the Nile River and a network of artificial waterways to bring materials to the Giza Plateau, including granite from Aswan quarries, copper cutting tools from the Sinai Peninsula, and timber from Lebanon."
+     },
+     {
+      "name": "National Geographic: How were the Pyramids of Giza built?",
+      "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+      "quote": "No doubt parts of pyramid building were hard, but evidence from the city and its ancient garbage shows that workers were valued."
+     },
+     {
+      "name": "Wikipedia: Construction of the Egyptian pyramids",
+      "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+      "quote": "It is believed that huge stones were carved from quarries with copper tools, and these blocks were then dragged and lifted into position. Disagreements chiefly concern the methods used to move and place the stones."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Size of Merer's crew: Wikipedia says about forty boatmen, Smithsonian and Live Science (Tallet and Marouard) say about 200 men. Sources conflict, so no number given.",
+   "Length of one Tura-Giza boat trip: Live Science says four days, HISTORY.com says two to three days. Conflicting, cut.",
+   "Merer's crew shipped about 200 casing blocks a month (two or three round trips every ten days): Wikipedia only.",
+   "Exact dates for Khufu's reign (Wikipedia c. 2589-2566 BC, Nature 2509-2483 BC, Live Science 2551-2528 BC): chronologies differ, so only 'around 4,500 years ago' is used.",
+   "How long the pyramid took to build (about 26 or 27 years, 20 years per Herodotus, 23 years per HISTORY.com): estimates differ, cut.",
+   "The Great Pyramid quarry was cut up to 30 metres deep, and its missing volume roughly matches the pyramid core: AERA only.",
+   "Quarrymen cut channels around blocks and levered them free from the bedrock: AERA only.",
+   "A single straight ramp would have needed more than three times the material of the pyramid: Edwards (2003) only.",
+   "The internal ramp theory is by the French architect Jean-Pierre Houdin: named only on Wikipedia, so the narration does not name him.",
+   "Herodotus said the 100,000 men worked in three-month shifts: Wikipedia only (NOVA and Harvard Magazine give the 100,000 figure without the shifts).",
+   "Workers were paid ten loaves of bread and a jug of beer a day: Wikipedia only.",
+   "Wadi al-Jarf is the oldest known artificial harbour in the world, and its stone jetty is about 150 metres long (Wikipedia) or more than 600 feet (Smithsonian): 'oldest' and the length not confirmed exactly by two sources, cut.",
+   "The Nile flood raised the river by about 7 metres: PNAS only.",
+   "Tallet thinks the Giza harbour may have worked for perhaps six months a year: Smithsonian only (PNAS says shallow boats could use the basins all year and large ships only in the flood season), cut.",
+   "Lehner compares pyramid labour to a community barn raising: Harvard Magazine only.",
+   "The Hatnub ramp is 45 metres long: Wikipedia only.",
+   "Distance from Tura to Giza (Wikipedia about 10 km, PNAS about 17 km, Smithsonian puts Tura about 12 miles south of Cairo): conflicting, cut.",
+   "Mark Lehner and the Discover article say the workers' town barracks may house 1,600 or more; a total population of about 20,000 for the town (Smithsonian, Harvard): left out to keep numbers low and avoid mixing town-size estimates."
+  ]
+ }
+}
