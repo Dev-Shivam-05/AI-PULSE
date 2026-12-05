@@ -24,8 +24,11 @@ _RETRYABLE = {429, 500, 502, 503, 504}
 # The 3.5 pair is LAST on purpose: keys created after 2026-10 get a 404 ("no longer
 # available to new users") on every 2.x model, while older keys (CI's) still use them.
 # A 404 fails fast in _gemini_once, so an old key never reaches these.
+# growth C6 2026-12-05: on this PC's (new) key the 3.5 pair was over its daily quota and every
+# 2.x model 404s, so Radar Live fell back to template narration all morning; the
+# "gemini-flash-latest" alias still answered (separate quota). Last, so it only adds a try.
 _FALLBACK_MODELS = ("gemini-2.5-flash-lite", "gemini-2.5-flash",
-                    "gemini-3.5-flash-lite", "gemini-3.5-flash")
+                    "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest")
 
 
 def _strip_json(text: str | None):
