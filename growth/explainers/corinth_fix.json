@@ -1,0 +1,1755 @@
+{
+ "slug": "corinth_fix",
+ "channel": "cl-world",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "OIP1TSkP8gQ",
+  "uploaded": "2026-12-06 02:51:16",
+  "publish_at": "2026-12-13T16:00:00Z",
+  "channel": "cl-world",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=OIP1TSkP",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-13T16:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T21:21:17Z",
+   "video_id": "OIP1TSkP8gQ",
+   "kind": "long",
+   "publish_at": "2026-12-13T16:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-13T16:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the corrected script against its two-source claims (width is not the single cause; no locks because sea level, not because shallow; no Suez locks claim; chronology fixed); contact sheet read frame by frame, every still checked by its Commons title (no Suez picture), card-only black segment, thumbnail (canal gorge) at 168 px, loudness (-15.1 LUFS, -0.4 dBTP), ASR read-back >=0.956 per chapter",
+   "evidence": "growth/explainers/corinth_fix.json"
+  }
+ },
+ "qa": {
+  "duration_min": 9.11,
+  "integrated_lufs": "-15.1",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "541.332357",
+    "546.299023"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\corinth_fix\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.985,
+     "diffs": [
+      [
+       "sea side",
+       "seaside"
+      ],
+      [
+       "8",
+       "eight"
+      ],
+      [
+       "braemar",
+       "bremar"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.981,
+     "diffs": [
+      [
+       "8",
+       "eight"
+      ],
+      [
+       "at",
+       "add"
+      ],
+      [
+       "tides",
+       "the sides"
+      ],
+      [
+       "bigger",
+       "higher"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.976,
+     "diffs": [
+      [
+       "periander",
+       "piriander"
+      ],
+      [
+       "diolkos",
+       "dialkos"
+      ],
+      [
+       "periander",
+       "piriander"
+      ],
+      [
+       "pettegrew",
+       "pettigrew"
+      ],
+      [
+       "poliorcetes",
+       "polarseats"
+      ],
+      [
+       "eighteen",
+       "18"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.956,
+     "diffs": [
+      [
+       "ioannis kapodistrias",
+       "ionis capadistrias"
+      ],
+      [
+       "t rr",
+       "ture"
+      ],
+      [
+       "the first",
+       "i"
+      ],
+      [
+       "t rr",
+       "ture"
+      ],
+      [
+       "harilaos trikoupis",
+       "harilau s tricupis"
+      ],
+      [
+       "eleven",
+       "11"
+      ],
+      [
+       "though",
+       "the"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.979,
+     "diffs": [
+      [
+       "eleven thousand",
+       "11 000"
+      ],
+      [
+       "fifteen thousand",
+       "15 000"
+      ],
+      [
+       "1890s",
+       "1 890s"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "So the Corinth Canal is narrow because it is an 1890s cut through unstable rock, made before ships grew into the giants that now carry the world's cargo.",
+    "severity": "high",
+    "problem": "This is a causal claim that no source supports as worded. Neither cited quote says why the canal is narrow, and the writer's own cut list says no source gives the designers' reason for the 24.6-meter width. 'Unstable rock' explains the closures, not the width. 'Made before ships grew' explains why the canal is too small for today's ships, not why it was cut narrow. A web search found no documented design reason either. This is the same wrong-cause pattern that got the original held.",
+    "fix": "So the Corinth Canal is too small for big ships because it is an 1890s cut, made before ships grew into the giants that now carry the world's cargo, and its unstable walls keep closing it.",
+    "source": "https://en.wikipedia.org/wiki/Corinth_Canal : 'due to the canal's navigational problems, and periodic closures to repair landslides from its steep walls, as well as the rapid enlargement of commercial vessels during the 20th century, it failed to attract the level of traffic intended by its operators.' + https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/ : 'It is a good example of how quickly changes in ship size and trade patterns can impact the commercial relevance of a canal project.'"
+   },
+   {
+    "sentence": "Each of those steps adds time to a shortcut that was meant to save it.",
+    "severity": "high",
+    "problem": "This causal claim is not supported for two of the three 'steps'. 'Those steps' are paying the toll, being towed and waiting for a convoy. The sources show only that waiting exists: the operator offers Fast Track 'to reduce waiting times'. No source says paying the toll or being towed adds time. Tolls can be paid online through Pay by Link. The writer's own cut list says no source names tolls as a reason big ships avoid the canal, yet this sentence makes the toll part of the delay case.",
+    "fix": "Waiting for a turn eats into the time the shortcut was meant to save.",
+    "source": "https://corinthcanal.com/commercial-transits/?lang=en : 'The Fast Track Crossing service offers priority passage and faster service for eligible commercial vessels, helping to reduce waiting times' + 'Toll fees can be paid easily and securely through the Pay by Link service.'"
+   },
+   {
+    "sentence": "Every vessel also pays a toll to pass.",
+    "severity": "medium",
+    "problem": "The sentence is true, but it sits in the 'Why Big Ships Stay Away' chapter as one more deterrent. That implies tolls as a cause, which the writer's own cut note says no source supports. In this position it is an unsupported implied cause.",
+    "fix": "CUT",
+    "source": "draft.json cut list: 'Tolls as a reason big cargo ships avoid the canal: no source found that says so; tolls are mentioned only as a fact.'"
+   },
+   {
+    "sentence": "Engineers lined the base of the walls with masonry along most of the canal's length.",
+    "severity": "medium",
+    "problem": "This puts events in a false order. The sentence comes right after 'A rockfall closed the canal briefly in 2018.', so it reads as a response to 2018. The masonry was actually built in the canal's early years, after ships' wakes were found to undermine the walls. The 2018 sentence also sits before the 1893-1940, 1923 and 1944 history, which breaks the chronology.",
+    "fix": "Move both sentences. Right after 'The canal's high walls have been unstable from the start.' put: 'Early on, the wake of passing ships was found to undercut the walls, so engineers lined their base with masonry along much of the canal.' Put 'A rockfall closed the canal briefly in 2018.' just before 'The slides have not stopped.'",
+    "source": "https://en.wikipedia.org/wiki/Corinth_Canal : 'It was soon found that the wake from ships passing through the canal undermined the walls, causing further landslides. This required further expense in building retaining walls along the water's edge for more than half of the length of the canal, using 165,000 cubic metres of masonry.'"
+   },
+   {
+    "sentence": "A current runs through the cut at up to about two and a half knots, and it reverses direction.",
+    "severity": "medium",
+    "problem": "'Up to about two and a half knots' turns the usual rate into a ceiling. The operator says the usual rate approaches 2.5 knots and seldom exceeds 3, so it can go above 2.5. Noonsite gives 1 to 3 knots.",
+    "fix": "A current runs through the cut, usually at up to about two and a half knots and rarely more than three, and it reverses direction.",
+    "source": "https://corinthcanal.com/general-information/?lang=en : 'The usual rate of stream approaches 2 1/2 knots and seldom exceeds 3 knots.' + https://www.noonsite.com/?p=73313205 : 'A current of 1-3 knots can flow either direction in the canal'"
+   },
+   {
+    "sentence": "Today it mostly carries yachts, smaller vessels and tourist boats, around 15,000 a year by its operator's count.",
+    "severity": "medium",
+    "problem": "The 15,000 figure is an undated line on the operator's site and a forecast by the general manager ('will pass through this year', NatGeo, February 2026). The newest report, OT.gr in June 2026 drawing on the operator's reopening, says 'more than 11,000' a year. With 'Today', the sentence also implies a steady yearly flow, but the canal was shut from mid-November 2025 to June 2026. Giving the range is more honest.",
+    "fix": "Today it mostly carries yachts, smaller vessels and tourist boats: in a normal year, somewhere between eleven thousand and fifteen thousand of them, depending on the count.",
+    "source": "https://www.ot.gr/2026/06/28/english-edition/corinth-canal-reopens-after-latest-repair-eyes-bigger-tourism-role/ : 'More than 11,000 commercial and private vessels transit the canal annually' + https://corinthcanal.com/the-canal/?lang=en : 'Every year the waters of the Isthmus cross about 15,000 ships'"
+   },
+   {
+    "sentence": "Small boats rode on wheeled cradles in grooves, hauled overland from one gulf to the other.",
+    "severity": "medium",
+    "problem": "This states a debated mechanism as settled. Wikipedia's Diolkos article says either boat and cargo were hauled on separate vehicles or only the cargo crossed and was reloaded onto another ship. It also says the western grooves may be wear rather than cut tracks. The chapter itself says the diolkos's role is debated, so this sentence should hedge as well.",
+    "fix": "Wheeled carts ran in grooves in the stone, probably hauling small boats, or just their cargo, from one gulf to the other.",
+    "source": "https://en.wikipedia.org/wiki/Diolkos : 'The tracks indicate that transport on the Diolkos was done with some sort of wheeled vehicle.' + 'Either vessel and cargo were hauled across on separate vehicles, or only the cargo was taken across and reloaded on a different ship at the other side of the Isthmus.' + 'it is assumed that the vessels were usually smaller boats rather than ships.'"
+   },
+   {
+    "sentence": "TITLE: Why Is the Corinth Canal So Narrow?",
+    "severity": "medium",
+    "problem": "The title promises the design reason for the narrowness. No source gives one, as the writer's cut list admits. The script actually answers 'why big ships can't use it', and that mismatch is what pushed the closing line into an invented cause. Either change the title or keep it and make sure the closing line answers honestly (see the first issue).",
+    "fix": "Use the alternate title 'Why Big Ships Can't Use the Corinth Canal', or keep this title only together with the corrected closing sentence.",
+    "source": "draft.json cut list: 'Why the 1880s builders chose a 24.6-meter width ... no source found that states the designers' reasoning'"
+   },
+   {
+    "sentence": "A ship coming from far-off ports gains only a small slice of its trip.",
+    "severity": "low",
+    "problem": "The operator quote does not back 'small slice'. Its Venice-Piraeus row, 721 against 851 nautical miles, is a saving of about 15 percent, and Venice is not 'far-off'. Only the textbook's general phrase supports the sentence.",
+    "fix": "For a ship on a long voyage, the miles it saves are only a small part of the whole trip.",
+    "source": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/ : 'the limited time savings it confers for long-distance shipping routes ... for contemporary maritime shipping, it offers little or no advantage.'"
+   },
+   {
+    "sentence": "After another closure for rockfalls and repairs, it reopened on June 17, 2026.",
+    "severity": "low",
+    "problem": "This skips from summer 2023 to 2026, so it can sound as though the canal stayed shut the whole time. The works were expected to end by February 2024. The latest closure began in mid-November 2025 (Greek Reporter).",
+    "fix": "Rockfalls closed it again in late 2025, and it reopened on June 17, 2026.",
+    "source": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/ : 'had been closed since mid-November 2025 following a series of rockfalls and small landslides.' + https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/ : 'it is estimated that in February 2024 the canal will return to normal 24-hour operation.'"
+   },
+   {
+    "sentence": "Stabilization work closed it again that October.",
+    "severity": "low",
+    "problem": "The reference to 2022 is unclear because 'Every closure sends boats back...' sits between this sentence and 'summer of 2022'. The fact itself is right: the canal closed in October 2022 for the second phase of works.",
+    "fix": "In October 2022, stabilization work closed it again.",
+    "source": "https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/ : 'The Canal closed to marine traffic in October 2022'"
+   },
+   {
+    "sentence": "The canal finally opened in July 1893, after eleven years of work.",
+    "severity": "low",
+    "problem": "This is correct as the formal opening, 25 July 1893. That date is in Greece's Julian calendar, which some sources render as 6 August. Wikipedia also says it did not open to navigation until November 1894 because of landslides. That fact would support the next chapter's 'walls would not stay put' better than the generic line does.",
+    "fix": "The canal was formally opened in July 1893, after eleven years of work, though landslides kept it closed to ships until late 1894.",
+    "source": "https://en.wikipedia.org/wiki/Corinth_Canal : 'Although it was formally opened in July 1893, it was not opened to navigation until the November 1894, due to landslides.'"
+   },
+   {
+    "sentence": "The canal opened in 1893, and through the 20th century cargo ships grew rapidly in size.",
+    "severity": "low",
+    "problem": "Style: the third time the script says the canal opened in 1893 with ships growing afterward (intro sentence 2, here, and chapter 5).",
+    "fix": "Through the 20th century, cargo ships grew rapidly in size.",
+    "source": "https://en.wikipedia.org/wiki/Corinth_Canal : 'the rapid enlargement of commercial vessels during the 20th century'"
+   }
+  ],
+  "checked_urls": 20,
+  "notes": "Method: downloaded every cited URL and machine-matched all 87 quotes against the page text (Wikipedia Corinth_Canal through action=raw because the HTML page returned 429). Every quote was found verbatim or differed only by wikitext unit templates, except Britannica (HTTP 403 via urllib and WebFetch, so its 6 quotes were not verified; every Britannica claim also has a second source that was verified) and the AHB review PDF (downloaded but not parsed; the AJA abstract confirms claim 44 on its own). Most dated and numeric claims check out: 24.6 m and 21 m (the operator's 'The Canal' page says 21.3 m at the bottom and 7.5 to 8 m deep, so 'about' is right), 6.3 km, 79 m, Braemar 2019 (22.5 m beam, about 1 m each side), 1882 start and 1893 opening (11 years), the 1881 Turr concession, the 1890 Greek company, 8 years then bankruptcy, 40 million gold francs, 6,000 Judean prisoners, Nero in 67 AD dying in 68, 4 years of closures to 1940, 1923 with 41,000 cubic meters and 2 years, 1944, 2018, the Jan/Feb 2021 closure and 4 July 2022 reopening, October 2022, 1 June 2023, and 17 June 2026 (a Wednesday, matching the article). Wind, current and narrowness as reasons ship operators avoided the canal ARE supported: Wikipedia lists narrowness, funneled wind and tidal currents, then says 'For these reasons, many ship operators were unwilling to use the canal'. Depth, one-way traffic and limited savings on long routes are supported by the Notteboom/Pallis/Rodrigue textbook. The unsupported causes are tolls and towing as delays, and the closing line's reason for the narrowness. The Wikipedia quote for claim 55 is internally anachronistic: it blames the French collapse on the Panama company's bankruptcy (1889), which came after the 1881 concession. The script sentence wisely leaves that cause out, and the operator's 1870 contract quote supports it. The AAP quote under claim 47 comes from a Suez article but the quoted passage is about Corinth, so it is fine. Image-query risk: 'Corinth Canal cargo ship' and 'Nero relief Corinth Canal' may return off-topic pictures (a generic cargo ship, a Nero bust); check the frames. The description_intro says 'Periander's diolkos' flatly, while the script hedges with 'Tradition credits Periander'. Low, optional fix: 'the ancient diolkos'."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the corrected script against its two-source claims (width is not the single cause; no locks because sea level, not because shallow; no Suez locks claim; chronology fixed); contact sheet read frame by frame, every still checked by its Commons title (no Suez picture), card-only black segment, thumbnail (canal gorge) at 168 px, loudness (-15.1 LUFS, -0.4 dBTP), ASR read-back >=0.956 per chapter",
+  "date": "2026-12-06 02:48 IST"
+ },
+ "script": {
+  "slug": "corinth_fix",
+  "search_question": "why is the corinth canal so narrow",
+  "youtube_title": "Why Can't Big Ships Use the Corinth Canal?",
+  "alt_titles": [
+   "Corinth Canal History: 2,500 Years to Cut 6 Kilometers",
+   "Why Big Ships Can't Use the Corinth Canal"
+  ],
+  "thumb_text": [
+   "24.6 METERS",
+   "TOO NARROW?"
+  ],
+  "description_intro": "The Corinth Canal is only 24.6 meters wide and about 8 meters deep, and most modern cargo ships are too big for it. This video explains how the cut is built, why big ships stay away, and the long history from Periander's diolkos and Nero's dig to the 1893 opening. It also covers the landslides that have closed the canal again and again, most recently until June 2026.",
+  "tags": [
+   "corinth canal",
+   "why is the corinth canal so narrow",
+   "corinth canal history",
+   "corinth canal width",
+   "isthmus of corinth",
+   "diolkos",
+   "nero corinth canal",
+   "corinth canal landslide",
+   "corinth canal closed",
+   "greece canal",
+   "how canals work",
+   "corinth canal ships"
+  ],
+  "chapters": [
+   {
+    "title": "Why Big Ships Can't Use It",
+    "wiki": "Corinth_Canal",
+    "image_queries": [
+     "Corinth Canal aerial view",
+     "Corinth Canal from bridge",
+     "Corinth Canal ship passing",
+     "Isthmus of Corinth canal"
+    ],
+    "topic_words": [
+     "Corinth Canal",
+     "Isthmus",
+     "Corinth"
+    ],
+    "text": "The Corinth Canal is only 24.6 meters wide at sea level, and about 8 meters deep. It opened in 1893, and in the century that followed, cargo ships grew far larger. Today it is too narrow and too shallow for most modern cargo ships.\n\nBut width alone does not explain why so little cargo passes through. Ships travel one way at a time, the rock walls keep collapsing, and on long routes the shortcut saves less than you might expect. We will look at how the cut is built and why big ships stay away. Then we will follow the ancient dream behind it, the long fight to dig it, and the landslides that keep closing it."
+   },
+   {
+    "title": "A Narrow Cut Through Rock",
+    "wiki": "Corinth_Canal",
+    "image_queries": [
+     "Corinth Canal walls",
+     "Corinth Canal map",
+     "Corinth Canal Braemar",
+     "Corinth Canal tugboat"
+    ],
+    "topic_words": [
+     "Corinth Canal",
+     "canal",
+     "Isthmus of Corinth"
+    ],
+    "text": "The canal slices across the Isthmus of Corinth, the thin neck of land between the Peloponnese peninsula and the rest of mainland Greece. It links the Gulf of Corinth, on the Ionian Sea side, with the Saronic Gulf in the Aegean. The channel runs in a straight line for about 6.3 kilometers.\n\nIt was dug at sea level, so it needs no locks. At the waterline it is 24.6 meters wide, or about 80 feet. Toward the bottom it narrows to about 21 meters. So the lower part of a ship's hull has even less room than its deck.\n\nThe water is about 8 meters deep. Above it, sheer rock walls rise almost 80 meters at the highest point of the ridge. Standing on the bridge, you look down into a slot, not a river.\n\nHigh above the water, road and rail bridges span the gap. At each end, a road bridge sinks below the surface so that ships can pass over it.\n\nThere is no room for two ships to pass each other. Traffic moves in one direction at a time, in convoys. Larger vessels must be towed through by tugboats.\n\nTo picture how tight it is, take the cruise ship Braemar. In 2019 it squeezed through with only a few feet of clearance on each side. Large ocean-going cargo ships are simply too wide or too deep to try."
+   },
+   {
+    "title": "Why Big Ships Stay Away",
+    "wiki": "Corinth_Canal",
+    "image_queries": [
+     "Corinth Canal cargo ship",
+     "Corinth Canal Poseidonia",
+     "Corinth Canal Isthmia",
+     "Corinth Canal towing"
+    ],
+    "topic_words": [
+     "Corinth Canal",
+     "ship",
+     "Poseidonia",
+     "Isthmia"
+    ],
+    "text": "The timing was unlucky. Through the 20th century, cargo ships grew rapidly in size. Width is the first limit. Depth is the second. With about 8 meters of water, the canal is too shallow for large, heavily loaded ocean ships, whose hulls sit deeper than that.\n\nThe third limit is the water itself. A current runs through the cut, usually at up to about two and a half knots and rarely more than three, and it reverses direction. Tides drive it, and the wind can push it too. The high walls also funnel the wind, and sudden gusts can strike ships at the western entrance. In a channel this tight, that makes steering hard.\n\nThen there is the route itself. The canal spares ships the long trip around the Peloponnese. But on long-distance shipping routes, the time it saves is limited. For a ship on a long voyage, the miles it saves are only a small part of the whole trip.\n\nBigger ships must be towed through, and because traffic runs in one-way convoys, a captain may have to wait for a turn. Waiting for a turn eats into the time the shortcut was meant to save.\n\nPut together, the canal never became a major route for cargo. One textbook on port economics calls it a good example of how quickly changes in ship size and trade patterns can undercut a canal."
+   },
+   {
+    "title": "Periander's Road, Nero's Dig",
+    "wiki": "Diolkos",
+    "image_queries": [
+     "Diolkos",
+     "Diolkos Corinth paved road",
+     "Nero relief Corinth Canal",
+     "Periander bust"
+    ],
+    "topic_words": [
+     "Diolkos",
+     "Periander",
+     "Nero",
+     "Corinth"
+    ],
+    "text": "The dream is far older than the canal. Periander, the ruler of Corinth, considered cutting through the isthmus in the 7th century BC. He never dug it. Writers give different reasons, from the cost and a lack of workers to fears of flooding or an oracle's warning.\n\nInstead, a paved stone road was laid across the isthmus, called the diolkos. Tradition credits Periander, and archaeologists date it to around his time, about 600 BC. Wheeled carts ran in grooves in the stone, probably hauling small boats, or just their cargo, from one gulf to the other.\n\nHow much trade it really carried is debated. Many scholars long saw it as a busy cargo route. In a 2011 study, archaeologist David Pettegrew argued that it mainly served Corinth and its allies, rather than a constant flow of ships and cargo. Stretches of the road can still be seen beside the modern canal.\n\nLater rulers flirted with a canal too. Demetrius Poliorcetes dropped his plan after his experts warned that the two seas stood at different levels and would flood. That fear was wrong: the gulfs sit at nearly the same level, which is why today's canal needs no locks. Julius Caesar and Caligula also considered it, but neither got started.\n\nRome finally tried. In 67 AD, Emperor Nero broke the ground himself at a grand ceremony. About 6,000 prisoners from Judea were sent to dig. When Nero died the following year, the work stopped, and his trenches waited roughly eighteen centuries."
+   },
+   {
+    "title": "Dynamite, Debt and 1893",
+    "wiki": "Corinth_Canal",
+    "image_queries": [
+     "Corinth Canal construction",
+     "Corinth Canal 1893 opening",
+     "Istvan Turr",
+     "Corinth Canal 19th century photograph"
+    ],
+    "topic_words": [
+     "Corinth Canal",
+     "construction",
+     "Türr",
+     "1893"
+    ],
+    "text": "The modern attempt began after Greece won its independence. Its first governor, Ioannis Kapodistrias, had a French engineer study the idea. The estimate came to about 40 million gold francs, far too much for the young country.\n\nAn early deal with French entrepreneurs collapsed. In 1881, Greece granted a new concession to a company headed by the Hungarian general István Türr.\n\nWork began in April 1882, with King George the First of Greece in attendance. The builders followed the line of Nero's old trenches. They used steam power and dynamite to blast through the ridge.\n\nIt became a story of big plans meeting hard rock and empty bank accounts. Then the money ran out. After about eight years of work, Türr's company went bankrupt. In 1890, a Greek company took over and pushed on. The project is closely tied to Harilaos Trikoupis, the modernizing prime minister of that era.\n\nThe canal was formally opened in July 1893, after eleven years of work, though landslides kept it closed to ships until late 1894. Roughly 2,500 years had passed since the idea was first raised. It was a feat of engineering, carved almost straight through a hill of rock.\n\nBut the opening did not end the struggle. The hard part, it turned out, was keeping the canal open once it existed. From the start, the canal drew far less traffic than its operators had hoped. And the walls, as engineers soon learned, would not stay put."
+   },
+   {
+    "title": "Walls That Keep Falling",
+    "wiki": "Corinth_Canal",
+    "image_queries": [
+     "Corinth Canal landslide",
+     "Corinth Canal submersible bridge",
+     "Corinth Canal 1944 destruction",
+     "Corinth Canal yacht"
+    ],
+    "topic_words": [
+     "Corinth Canal",
+     "landslide",
+     "bridge",
+     "canal"
+    ],
+    "text": "The canal's high walls have been unstable from the start. Their rock is prone to slides. Erosion, earthquakes and even wartime explosives have all brought the walls down. In a channel this narrow, a single rockfall can block the way. Early on, the wake of passing ships was found to undercut the walls, so engineers lined their base with masonry along much of the canal.\n\nBetween its opening and 1940, landslides closed the canal for a total of about four years. In 1923 alone, about 41,000 cubic meters of soil fell in, and clearing it took two years.\n\nIn 1944, retreating German forces blew up the slopes and dumped railway cars into the channel. The canal stayed blocked for years.\n\nA rockfall closed the canal briefly in 2018. The slides have not stopped. Landslides in late 2020 and early 2021 shut it again, and it reopened only in the summer of 2022. Every closure sends boats back around the Peloponnese, the very trip the canal was built to avoid.\n\nIn October 2022, stabilization work closed it again. It reopened for the summer of 2023 while repairs continued.\n\nRockfalls closed it again in late 2025, and it reopened on June 17, 2026. Today it mostly carries yachts, smaller vessels and tourist boats: in a normal year, somewhere between eleven thousand and fifteen thousand of them, depending on the count.\n\nSo the Corinth Canal is too small for big ships because it is an 1890s cut, made before ships grew into the giants that now carry the world's cargo, and its unstable walls keep closing it."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "The Corinth Canal is only 24.6 meters wide at sea level, and about 8 meters deep.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "The maximum width of the Canal that is safe for navigation is 24.60 metres at Sea level and at mean low water level, and 21.00 metres on the bottom. The depth of the Canal on the axis is 8.00 metres from mean Low water level."
+     },
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "However, the canal's narrow dimensions mean it is no longer suitable for most modern commercial ships. It is only 24.6 meters wide at sea level and has a maximum depth of eight meters."
+     }
+    ]
+   },
+   {
+    "sentence": "It opened in 1893, and in the century that followed, cargo ships grew far larger.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "as well as the rapid enlargement of commercial vessels during the 20th century, it failed to attract the level of traffic intended by its operators."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Alas, the canal opened in 1893 as steel-hulled ships were replacing smaller iron ones. Only 70 feet across in spots, the passage was too narrow for the shipping industry's increasingly beefy vessels"
+     }
+    ]
+   },
+   {
+    "sentence": "Today it is too narrow and too shallow for most modern cargo ships.",
+    "sources": [
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "However, the canal's narrow dimensions mean it is no longer suitable for most modern commercial ships."
+     },
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "the canal soon became obsolete due to its narrowness (21 meters wide; only one ship at a time), its shallowness (8 meters deep)"
+     }
+    ]
+   },
+   {
+    "sentence": "But width alone does not explain why so little cargo passes through.",
+    "sources": [
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "the canal soon became obsolete due to its narrowness (21 meters wide; only one ship at a time), its shallowness (8 meters deep), and the limited time savings it confers for long-distance shipping routes. Further, erosion and sedimentation require constant dredging"
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "but, due to the canal's navigational problems, and periodic closures to repair landslides from its steep walls, as well as the rapid enlargement of commercial vessels during the 20th century, it failed to attract the level of traffic intended by its operators."
+     }
+    ]
+   },
+   {
+    "sentence": "Ships travel one way at a time, the rock walls keep collapsing, and on long routes the shortcut saves less than you might expect.",
+    "sources": [
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "its narrowness (21 meters wide; only one ship at a time), its shallowness (8 meters deep), and the limited time savings it confers for long-distance shipping routes."
+     },
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "The canal has repeatedly faced problems caused by rockfalls and unstable slopes."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal slices across the Isthmus of Corinth, the thin neck of land between the Peloponnese peninsula and the rest of mainland Greece.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Completed in 1893, it cuts through the narrow Isthmus of Corinth and separates the Peloponnese peninsula from the Greek mainland."
+     },
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "The canal, which separates the Peloponnese from southern mainland Greece"
+     }
+    ]
+   },
+   {
+    "sentence": "It links the Gulf of Corinth, on the Ionian Sea side, with the Saronic Gulf in the Aegean.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "is a canal in Greece that connects the Gulf of Corinth in the Ionian Sea with the Saronic Gulf in the Aegean Sea."
+     },
+     {
+      "name": "Greek Reporter (1 Jun 2023)",
+      "url": "https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/",
+      "quote": "the Corinth Canal that connects the Gulf of Corinth in the Ionian Sea with the Saronic Gulf in the Aegean Sea"
+     }
+    ]
+   },
+   {
+    "sentence": "The channel runs in a straight line for about 6.3 kilometers.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "The Canal crosses the Isthmus of Corinth in a straight line at a length of 6,346 m."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Corinth Canal",
+      "url": "https://www.britannica.com/topic/Corinth-Canal",
+      "quote": "The canal is 6.3 km (3.9 miles) long"
+     }
+    ]
+   },
+   {
+    "sentence": "It was dug at sea level, so it needs no locks.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The canal was dug through the Isthmus at sea level and has no locks."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Dug through the Isthmus of Corinth at sea level, the canal doesn't need locks."
+     }
+    ]
+   },
+   {
+    "sentence": "At the waterline it is 24.6 meters wide, or about 80 feet.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "at 24.6 metres (80.7 feet) wide at sea level, it is impassable for many modern ships."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "The maximum width of the Canal that is safe for navigation is 24.60 metres at Sea level"
+     }
+    ]
+   },
+   {
+    "sentence": "Toward the bottom it narrows to about 21 meters.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "and 21.00 metres on the bottom."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Corinth Canal",
+      "url": "https://www.britannica.com/topic/Corinth-Canal",
+      "quote": "its width varies from a minimum of 21 metres (69 feet) at the bottom to a maximum of 25 metres (82 feet) at the water's surface."
+     }
+    ]
+   },
+   {
+    "sentence": "So the lower part of a ship's hull has even less room than its deck.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "The maximum width of the Canal that is safe for navigation is 24.60 metres at Sea level and at mean low water level, and 21.00 metres on the bottom."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Corinth Canal",
+      "url": "https://www.britannica.com/topic/Corinth-Canal",
+      "quote": "its width varies from a minimum of 21 metres (69 feet) at the bottom to a maximum of 25 metres (82 feet) at the water's surface."
+     }
+    ]
+   },
+   {
+    "sentence": "The water is about 8 meters deep.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "The depth of the Canal on the axis is 8.00 metres from mean Low water level."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Corinth Canal",
+      "url": "https://www.britannica.com/topic/Corinth-Canal",
+      "quote": "has a water depth of 8 metres (26 feet)"
+     }
+    ]
+   },
+   {
+    "sentence": "Above it, sheer rock walls rise almost 80 meters at the highest point of the ridge.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "It cuts through the uneven landmass of the Isthmus, which reaches a maximum height of 79 metres above sea level."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Four miles long, with sheer rock walls that rise nearly 260 feet from the waterline"
+     }
+    ]
+   },
+   {
+    "sentence": "High above the water, road and rail bridges span the gap.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The canal is crossed by a railway line, a road, and a motorway at a height of about 45 metres (148 ft)."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "The maximum air-draft of the Canal is limited to 52m because of the rail and road bridges."
+     }
+    ]
+   },
+   {
+    "sentence": "At each end, a road bridge sinks below the surface so that ships can pass over it.",
+    "sources": [
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Submersible bridges at each end can be lowered to allow passage for boats."
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "In 1988, submersible bridges were installed at sea level at each end of the canal, by the eastern harbour of Isthmia and the western harbour of Poseidonia, providing two additional crossings for road traffic."
+     }
+    ]
+   },
+   {
+    "sentence": "There is no room for two ships to pass each other.",
+    "sources": [
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "only one ship at a time"
+     },
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "it can only accomodate ships moving in one direction at a time"
+     }
+    ]
+   },
+   {
+    "sentence": "Traffic moves in one direction at a time, in convoys.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Ships can pass through the canal only one convoy at a time on a one-way system."
+     },
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "it can only accomodate ships moving in one direction at a time"
+     }
+    ]
+   },
+   {
+    "sentence": "Larger vessels must be towed through by tugboats.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Larger ships have to be towed by tugs."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "Towage is compulsory for all vessels exceeding 800 net tonnage"
+     }
+    ]
+   },
+   {
+    "sentence": "To picture how tight it is, take the cruise ship Braemar.",
+    "sources": [
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "In 2019 a cruise ship called the M.S. Braemar became the biggest boat to squeeze through"
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "A notable exception occurred on 9 October 2019, when the cruise ship MS Braemar became the widest and longest ship to transit the canal."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2019 it squeezed through with only a few feet of clearance on each side.",
+    "sources": [
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "In 2019 a cruise ship called the M.S. Braemar became the biggest boat to squeeze through, with only two or three feet of clearance on either side."
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "In October 2019, the 22.5-metre-wide (74 ft), 195-metre-long (640 ft), 900-passenger cruise ship Braemar set a new record for longest ship to pass through the canal."
+     }
+    ]
+   },
+   {
+    "sentence": "Large ocean-going cargo ships are simply too wide or too deep to try.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "It is too narrow and shallow for large, deep-drafted oceangoing vessels"
+     },
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "It is little-used by merchant traffic, as it can only accomodate ships moving in one direction at a time and is much too narrow for modern vessels."
+     }
+    ]
+   },
+   {
+    "sentence": "Through the 20th century, cargo ships grew rapidly in size.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "as well as the rapid enlargement of commercial vessels during the 20th century"
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Alas, the canal opened in 1893 as steel-hulled ships were replacing smaller iron ones."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Corinth_Canal : 'the rapid enlargement of commercial vessels during the 20th century'"
+     }
+    ]
+   },
+   {
+    "sentence": "With about 8 meters of water, the canal is too shallow for large, heavily loaded ocean ships, whose hulls sit deeper than that.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "It is too narrow and shallow for large, deep-drafted oceangoing vessels, accommodating a maximum of 24.6 metres (81 ft) in width and 7.3 metres (24 ft) in draft."
+     },
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "its shallowness (8 meters deep)"
+     }
+    ]
+   },
+   {
+    "sentence": "A current runs through the cut, usually at up to about two and a half knots and rarely more than three, and it reverses direction.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "The usual rate of stream approaches 2 1/2 knots and seldom exceeds 3 knots. During the change in the direction of the stream, the period of slack is of appreciable duration"
+     },
+     {
+      "name": "Noonsite (World Cruising Club): Corinth Canal",
+      "url": "https://www.noonsite.com/?p=73313205",
+      "quote": "A current of 1-3 knots can flow either direction in the canal depending on where the wind is blowing from."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://corinthcanal.com/general-information/?lang=en : 'The usual rate of stream approaches 2 1/2 knots and seldom exceeds 3 knots.' + https://www.noonsite.com/?p=73313205 : 'A current of 1-3 knots can flow either direction in the canal'"
+     }
+    ]
+   },
+   {
+    "sentence": "Tides drive it, and the wind can push it too.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "the different times of the tides in the two gulfs cause strong tidal currents in the channel."
+     },
+     {
+      "name": "Noonsite (World Cruising Club): Corinth Canal",
+      "url": "https://www.noonsite.com/?p=73313205",
+      "quote": "A current of 1-3 knots can flow either direction in the canal depending on where the wind is blowing from."
+     }
+    ]
+   },
+   {
+    "sentence": "The high walls also funnel the wind, and sudden gusts can strike ships at the western entrance.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Its high walls funnel wind along its length"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "Occasionally, there are north winds of a high and rapidly variable intensity (gusting), requiring special attention on the part of ships sailing into and out of Poseidonia."
+     }
+    ]
+   },
+   {
+    "sentence": "In a channel this tight, that makes steering hard.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The narrowness of the canal makes navigation difficult."
+     },
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "In addition, tidal currents render navigation challenging"
+     }
+    ]
+   },
+   {
+    "sentence": "The canal spares ships the long trip around the Peloponnese.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Commercial Transits",
+      "url": "https://corinthcanal.com/commercial-transits/?lang=en",
+      "quote": "Transiting through the Canal significantly reduces the distance traveled by sea compared to sailing around the Peloponnese."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "theoretically saving mariners a journey of hundreds of nautical miles around the Peloponnesus peninsula."
+     }
+    ]
+   },
+   {
+    "sentence": "But on long-distance shipping routes, the time it saves is limited.",
+    "sources": [
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "and the limited time savings it confers for long-distance shipping routes."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "From the Straits of Messina to Piraeus. 403 477 74"
+     }
+    ]
+   },
+   {
+    "sentence": "For a ship on a long voyage, the miles it saves are only a small part of the whole trip.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "From Venice to Piraeus 721 851 130"
+     },
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "and the limited time savings it confers for long-distance shipping routes."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/ : 'the limited time savings it confers for long-distance shipping routes ... for contemporary maritime shipping, it offers little or no advantage.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Bigger ships must be towed through, and because traffic runs in one-way convoys, a captain may have to wait for a turn.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Ships can pass through the canal only one convoy at a time on a one-way system. Larger ships have to be towed by tugs."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): Commercial Transits",
+      "url": "https://corinthcanal.com/commercial-transits/?lang=en",
+      "quote": "The Fast Track Crossing service offers priority passage and faster service for eligible commercial vessels, helping to reduce waiting times and improve operational planning."
+     }
+    ]
+   },
+   {
+    "sentence": "Waiting for a turn eats into the time the shortcut was meant to save.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Commercial Transits",
+      "url": "https://corinthcanal.com/commercial-transits/?lang=en",
+      "quote": "The Fast Track Crossing service offers priority passage and faster service for eligible commercial vessels, helping to reduce waiting times"
+     },
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "and the limited time savings it confers for long-distance shipping routes."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://corinthcanal.com/commercial-transits/?lang=en : 'The Fast Track Crossing service offers priority passage and faster service for eligible commercial vessels, helping to reduce waiting times' + 'Toll fees can be paid easily and securely through the Pay by Link service.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Put together, the canal never became a major route for cargo.",
+    "sources": [
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "it never caught on as a major conduit for commerce."
+     },
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "It is little-used by merchant traffic"
+     }
+    ]
+   },
+   {
+    "sentence": "One textbook on port economics calls it a good example of how quickly changes in ship size and trade patterns can undercut a canal.",
+    "sources": [
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "It is a good example of how quickly changes in ship size and trade patterns can impact the commercial relevance of a canal project."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "the passage was too narrow for the shipping industry's increasingly beefy vessels, and it never caught on as a major conduit for commerce."
+     }
+    ]
+   },
+   {
+    "sentence": "Periander, the ruler of Corinth, considered cutting through the isthmus in the 7th century BC.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The Corinth canal concept originated with Periander of Corinth in the 7th century BC."
+     },
+     {
+      "name": "OT.gr English edition (28 Jun 2026)",
+      "url": "https://www.ot.gr/2026/06/28/english-edition/corinth-canal-reopens-after-latest-repair-eyes-bigger-tourism-role/",
+      "quote": "Ancient Corinth's ruler Periander first explored cutting through the Isthmus in the seventh century BC before constructing the Diolkos"
+     }
+    ]
+   },
+   {
+    "sentence": "He never dug it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The project was abandoned and Periander instead constructed a simpler and less costly overland portage road"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "The plans of Periander, one of the seven sages of antiquity, as ancient writers testify, remained unaccomplished."
+     }
+    ]
+   },
+   {
+    "sentence": "Writers give different reasons, from the cost and a lack of workers to fears of flooding or an oracle's warning.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Periander's change of heart is attributed variously to the great expense of the project, a lack of labour or a fear that a canal would have robbed Corinth of its dominant role as an entrepôt for goods."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "The technicians of the time prevented him because they observed a level difference on both sides which would cause the flow of the Corinthian into the Saronic with unknown consequences and maybe the cause of floods to the coasts of Attica. But the reality was different. According to testimonies Periander gave up his plans when he heard the oracle and her prophecies."
+     }
+    ]
+   },
+   {
+    "sentence": "Instead, a paved stone road was laid across the isthmus, called the diolkos.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diolkos",
+      "url": "https://en.wikipedia.org/wiki/Diolkos",
+      "quote": "The Diolkos (Δίολκος, from the Greek dia διά, \"across\", and holkos ὁλκός, \"portage machine\") was a paved trackway near Corinth in Ancient Greece which enabled boats to be moved overland across the Isthmus of Corinth."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "He settled instead for a limestone-paved road with a rudimentary railway, on which small ships could be carted across the isthmus."
+     }
+    ]
+   },
+   {
+    "sentence": "Tradition credits Periander, and archaeologists date it to around his time, about 600 BC.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diolkos",
+      "url": "https://en.wikipedia.org/wiki/Diolkos",
+      "quote": "Excavated letters and associated pottery found at the site indicate a construction date at the end of the 7th or beginning of the 6th century BC, that is around the time when Periander was tyrant of Corinth."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Corinth Canal",
+      "url": "https://www.britannica.com/topic/Corinth-Canal",
+      "quote": "The isthmus was first crossed by boats in 600 bce when Periander built a ship railway, small boats being carried on wheeled cradles running in grooves."
+     }
+    ]
+   },
+   {
+    "sentence": "Wheeled carts ran in grooves in the stone, probably hauling small boats, or just their cargo, from one gulf to the other.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Corinth Canal",
+      "url": "https://www.britannica.com/topic/Corinth-Canal",
+      "quote": "small boats being carried on wheeled cradles running in grooves."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "on which small ships could be carted across the isthmus."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Diolkos : 'The tracks indicate that transport on the Diolkos was done with some sort of wheeled vehicle.' + 'Either vessel and cargo were hauled across on separate vehicles, or only the cargo was taken across and reloaded on a different ship at the other side of the Isthmus.' + 'it is assumed that the vessels were usually smaller boats rather than ships.'"
+     }
+    ]
+   },
+   {
+    "sentence": "How much trade it really carried is debated.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diolkos",
+      "url": "https://en.wikipedia.org/wiki/Diolkos",
+      "quote": "Little is known of its success in increasing trade, but, because of the length of time it was maintained, it is presumed that it had some positive impact."
+     },
+     {
+      "name": "American Journal of Archaeology: Pettegrew, The Diolkos of Corinth (2011)",
+      "url": "https://ajaonline.org/article/1023/",
+      "quote": "In this article, I reevaluate the view that the diolkos made the isthmus a commercial thoroughfare by reconsidering the archaeological, logistical, and textual evidence for the road and overland portaging."
+     }
+    ]
+   },
+   {
+    "sentence": "Many scholars long saw it as a busy cargo route.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diolkos",
+      "url": "https://en.wikipedia.org/wiki/Diolkos",
+      "quote": "modern scholarship assumes that the prime purpose of the trackway must have been the transport of cargo"
+     },
+     {
+      "name": "American Journal of Archaeology: Pettegrew, The Diolkos of Corinth (2011)",
+      "url": "https://ajaonline.org/article/1023/",
+      "quote": "Since the mid 19th century, the paved portage road known as the diolkos has been central to interpreting the historical fortune of the city of Corinth and the commercial facility of its isthmus."
+     }
+    ]
+   },
+   {
+    "sentence": "In a 2011 study, archaeologist David Pettegrew argued that it mainly served Corinth and its allies, rather than a constant flow of ships and cargo.",
+    "sources": [
+     {
+      "name": "American Journal of Archaeology: Pettegrew, The Diolkos of Corinth (2011)",
+      "url": "https://ajaonline.org/article/1023/",
+      "quote": "Each form of evidence problematizes the notion of voluminous transshipment and suggests the road did not facilitate trade as a constant flow of ships and cargoes across the isthmus. The diolkos was not principally a commercial thoroughfare for transporting the goods of other states but facilitated the communication, transport, travel, and strategic ends of Corinth and her allies."
+     },
+     {
+      "name": "Ancient History Bulletin review (K. W. Slane) of Pettegrew, The Isthmus of Corinth",
+      "url": "https://ancienthistorybulletin.org/wp-content/uploads/2017/01/AHBOnlineReviews2016.34.WarnerSlaneOnPettegrew.pdf",
+      "quote": "Pettegrew argues that Strabo's use of diolkos signified only the narrowest width of the isthmus, rather than a road across it as the word is used by modern scholars, and that that modern view was shaped by a monolithic (Pettegrew says essentialist) reading of the sources in a period of ever expanding international trade."
+     }
+    ]
+   },
+   {
+    "sentence": "Stretches of the road can still be seen beside the modern canal.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Remnants of the Diolkos still exist next to the modern canal."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "Part of this paved road, much of which is revealed during the excavations can be seen today in the west of the modern canal."
+     }
+    ]
+   },
+   {
+    "sentence": "Demetrius Poliorcetes dropped his plan after his experts warned that the two seas stood at different levels and would flood.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The Diadoch Demetrius Poliorcetes (336–283 BC) planned to construct a canal as a means to improve his communication lines, but dropped the plan after his surveyors, miscalculating the levels of the adjacent seas, feared heavy floods."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "the engineers he brought from Egypt had persuaded him to abandon the project. The engineers assured him that the waters of the Corinthian that would have been poured into the Saronic would have drowned it"
+     }
+    ]
+   },
+   {
+    "sentence": "That fear was wrong: the gulfs sit at nearly the same level, which is why today's canal needs no locks.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Caligula, the third Roman Emperor, commissioned a study in 40 AD from Egyptian experts who claimed incorrectly that the Corinthian Gulf was higher than the Saronic Gulf."
+     },
+     {
+      "name": "AAP FactCheck: Suez Canal's lack of locks",
+      "url": "https://www.aap.com.au/factcheck/flat-earthers-stuck-in-a-rut-over-suez-canals-lack-of-locks/",
+      "quote": "The canal is formed through the isthmus at sea level, which means there is no elevation or depression in the water levels of the canal following the water level of the sea. Hence, there is no need for locks in the canal."
+     }
+    ]
+   },
+   {
+    "sentence": "Julius Caesar and Caligula also considered it, but neither got started.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "the historians Plutarch and Suetonius both wrote that the Roman dictator Julius Caesar considered digging a canal through the isthmus but was assassinated before he could begin the project."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Julius Caesar and Caligula contemplated reviving the canal scheme, but it was the Roman emperor Nero, in A.D. 67, who broke ground."
+     }
+    ]
+   },
+   {
+    "sentence": "In 67 AD, Emperor Nero broke the ground himself at a grand ceremony.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The emperor Nero was the first to attempt to construct the canal, personally breaking the ground with a pickaxe and removing the first basket-load of soil in 67 AD"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "A few months later in 67 A.C., he makes the opening of the projects on November 28 at an impressive ceremony, where he used gold mattock under music trumpets."
+     }
+    ]
+   },
+   {
+    "sentence": "About 6,000 prisoners from Judea were sent to dig.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The Roman workforce, consisting of 6,000 Judean prisoners of war, started digging 40-to-50-metre-wide (130 to 160 ft) trenches from both sides"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "Indeed only from Judea 6,000 Jewish prisoners were sent."
+     }
+    ]
+   },
+   {
+    "sentence": "When Nero died the following year, the work stopped, and his trenches waited roughly eighteen centuries.",
+    "sources": [
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "The project was canceled after Nero's death in 68 AD, and the effort was abandoned for 1,800 years."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "dug some two miles of trenches before Nero's ouster and suicide put an end to the project. It took 18 more centuries until a Greek company, armed with steam power and dynamite, finished the job."
+     }
+    ]
+   },
+   {
+    "sentence": "The modern attempt began after Greece won its independence.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The idea of a canal was revived after Greece gained formal independence from the Ottoman Empire in 1830."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "In 1830 the first governor of Greece Ioannis Kapodistrias decided to carry on with the ambitious project."
+     }
+    ]
+   },
+   {
+    "sentence": "Its first governor, Ioannis Kapodistrias, had a French engineer study the idea.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The Greek statesman Ioannis Kapodistrias asked a French engineer to assess the feasibility of the project"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "Ioannis Kapodistrias entrusted the project to the French engineer Virle"
+     }
+    ]
+   },
+   {
+    "sentence": "The estimate came to about 40 million gold francs, far too much for the young country.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "but had to abandon it when its cost was assessed at 40 million gold francs—far too expensive for the newly independent country."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "approximately 40 million gold francs would be needed in order for the project to be completed. This amount was too big for the young Greek nation."
+     }
+    ]
+   },
+   {
+    "sentence": "An early deal with French entrepreneurs collapsed.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "French entrepreneurs were put in charge, but following the bankruptcy of the French company that had attempted to dig the Panama Canal, French banks refused to lend money, and the company went bankrupt as well."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "For this purpose they signed in 1870 a contract with French entrepreneurs. That Contract, however, weakened"
+     }
+    ]
+   },
+   {
+    "sentence": "In 1881, Greece granted a new concession to a company headed by the Hungarian general István Türr.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "In 1881, a fresh concession was granted to the Société Internationale du Canal Maritime de Corinthe, which was commissioned to construct the canal and operate it for the next 99 years."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "the Hungarian General Istvan Turr, to whom the Greek government a year earlier had awarded the project with the privilege of its exploitation for 99 years."
+     }
+    ]
+   },
+   {
+    "sentence": "Work began in April 1882, with King George the First of Greece in attendance.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Construction was formally inaugurated on 23 April 1882 in the presence of King George I of Greece."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "The commencement of the project was on April 23, 1882, in the presence of King George I and many guests of honour."
+     }
+    ]
+   },
+   {
+    "sentence": "The builders followed the line of Nero's old trenches.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The modern canal follows the same course as Nero's."
+     },
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "In 1882, a concessionaire broke ground again on Nero's original route"
+     }
+    ]
+   },
+   {
+    "sentence": "They used steam power and dynamite to blast through the ridge.",
+    "sources": [
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "It took 18 more centuries until a Greek company, armed with steam power and dynamite, finished the job."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "original explosive equipment were used, dynamite and other explosive materials from the Nobel family factories both in Italy and Germany."
+     }
+    ]
+   },
+   {
+    "sentence": "Then the money ran out.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "but after eight years of work, it ran out of money"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "bankruptcy and lack of money"
+     }
+    ]
+   },
+   {
+    "sentence": "After about eight years of work, Türr's company went bankrupt.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "but after eight years of work, it ran out of money, and a bid to issue 60,000 bonds of 500 francs each flopped when less than half of the bonds were sold. The company's head, István Türr, went bankrupt, as did the company itself"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "However the project stopped again after approximately 8 years"
+     }
+    ]
+   },
+   {
+    "sentence": "In 1890, a Greek company took over and pushed on.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Construction resumed in 1890, when the project was transferred to a Greek company"
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "In 1890 the effort continued from the Greek contracting company"
+     }
+    ]
+   },
+   {
+    "sentence": "The project is closely tied to Harilaos Trikoupis, the modernizing prime minister of that era.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "It was one of the most important public projects that were conduced in the late 19th century and were linked to the face of the modernize Prime Minister Harilaos Trikoupis."
+     },
+     {
+      "name": "Greek Reporter (18 Apr 2021)",
+      "url": "https://greekreporter.com/2021/04/18/greece-reopen-corinth-canal-landslides-closed/",
+      "quote": "but it was envisioned and completed by his predecessor Harilaos Trikoupis whose term had ended only two months before that date."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal was formally opened in July 1893, after eleven years of work, though landslides kept it closed to ships until late 1894.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "was completed on 25 July 1893 after eleven years' work."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "Eventually the canal was opened in 1893 after 11 years of works."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Corinth_Canal : 'Although it was formally opened in July 1893, it was not opened to navigation until the November 1894, due to landslides.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Roughly 2,500 years had passed since the idea was first raised.",
+    "sources": [
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "which didn't open until 2,500 years after it was announced."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The history of the Canal",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%ce%b9%cf%83%cf%84%ce%bf%cf%81%ce%af%ce%b1-%cf%84%ce%b7%cf%82-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1%cf%82/?lang=en",
+      "quote": "has constituted an inspiration for centuries and was completed … 25 centuries after the conception of its idea."
+     }
+    ]
+   },
+   {
+    "sentence": "It was a feat of engineering, carved almost straight through a hill of rock.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): Specifications",
+      "url": "https://corinthcanal.com/%ce%b7-%ce%b4%ce%b9%cf%8e%cf%81%cf%85%ce%b3%ce%b1/%cf%87%ce%b1%cf%81%ce%b1%ce%ba%cf%84%ce%b7%cf%81%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ac/?lang=en",
+      "quote": "The bearing of the Canal is 131,5 degrees, or 311,5 degrees and it intersects the Isthmus of Corinth, forming a straight line through it. It cuts through the uneven landmass of the Isthmus, which reaches a maximum height of 79 metres above sea level."
+     },
+     {
+      "name": "The Star / Xinhua (12 Jul 2022)",
+      "url": "https://thestar.com.my/news/world/2022/07/12/greece039s-corinth-canal-reopens-to-shipping-after-18-month-hiatus",
+      "quote": "the Corinth Canal between the Peloponnese peninsula and the mainland is considered an iconic 19th-century engineering project."
+     }
+    ]
+   },
+   {
+    "sentence": "From the start, the canal drew far less traffic than its operators had hoped.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "For these reasons, many ship operators were unwilling to use the canal, and traffic was far below predictions."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "it never caught on as a major conduit for commerce."
+     }
+    ]
+   },
+   {
+    "sentence": "And the walls, as engineers soon learned, would not stay put.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The canal's high limestone walls have been persistently unstable from the start."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "However, the peculiar geological composition of its slopes resulted in the fall of large volumes of soil from time to time, as a result of which it remained closed for long periods of time."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal's high walls have been unstable from the start.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The canal's high limestone walls have been persistently unstable from the start."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "In total, from the beginning of its operation until 1940, the various collapses caused the closure of the Canal for a period of 4 years."
+     }
+    ]
+   },
+   {
+    "sentence": "Their rock is prone to slides.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Another persistent problem was the heavily faulted nature of the sedimentary rock, in an active seismic zone, through which the canal is cut."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "At certain points the Canal is widened as a result of landslides caused by earthquakes, bombing during world War II, soil erosion etc."
+     }
+    ]
+   },
+   {
+    "sentence": "Erosion, earthquakes and even wartime explosives have all brought the walls down.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "At certain points the Canal is widened as a result of landslides caused by earthquakes, bombing during world War II, soil erosion etc."
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "German forces used explosives to trigger landslides to block the canal"
+     }
+    ]
+   },
+   {
+    "sentence": "In a channel this narrow, a single rockfall can block the way.",
+    "sources": [
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "On Monday, Greek ports officials closed the 125-year-old Corinth Canal after a rockfall blocked the narrow waterway."
+     },
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "had been closed since mid-November 2025 following a series of rockfalls and small landslides."
+     }
+    ]
+   },
+   {
+    "sentence": "Engineers lined the base of the walls with masonry along most of the canal's length.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "This required further expense in building retaining walls along the water's edge for more than half of the length of the canal, using 165,000 cubic metres of masonry."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): General Information",
+      "url": "https://corinthcanal.com/general-information/?lang=en",
+      "quote": "For the greater part of its length, the Canal is riveted with masonry from the bottom to a height of 2.00 metres above sea level."
+     }
+    ]
+   },
+   {
+    "sentence": "Between its opening and 1940, landslides closed the canal for a total of about four years.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Between 1893 and 1940, it was closed for a total of four years for maintenance to stabilise the walls."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "In total, from the beginning of its operation until 1940, the various collapses caused the closure of the Canal for a period of 4 years."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1923 alone, about 41,000 cubic meters of soil fell in, and clearing it took two years.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "In 1923 alone, 41,000 cubic metres of material fell into the canal, which took two years to clear out."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "The most important of these took place in 1923 when a volume of soil of 41,000 cubic meters fell and kept the canal closed for 2 years."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1944, retreating German forces blew up the slopes and dumped railway cars into the channel.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "In October 1944, as German forces retreated from Greece, the canal was put out of action by German \"scorched earth\" operations. German forces used explosives to trigger landslides to block the canal, destroyed the bridges and dumped locomotives, bridge wreckage and other infrastructure into the canal to hinder repairs."
+     },
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "One of its most serious closures came at the end of World War II, when retreating German occupation forces dumped railway carriages into the waterway and blew up sections of the banks."
+     }
+    ]
+   },
+   {
+    "sentence": "The canal stayed blocked for years.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "The United States Army Corps of Engineers began to clear the canal in November 1947 and reopened it for shallow-draft traffic by 7 July 1948, and for all traffic by that September."
+     },
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "A volume of 60,000 cubic meters of soil fell then, and the excavation works lasted 5 years (1944-1949)."
+     }
+    ]
+   },
+   {
+    "sentence": "A rockfall closed the canal briefly in 2018.",
+    "sources": [
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "On Monday, Greek ports officials closed the 125-year-old Corinth Canal after a rockfall blocked the narrow waterway. The closure means that small vessels will have to travel 185 nm around the Peloponnese to transit between the Gulf of Corinth and the Saronic Gulf. Video from the scene shows a large rockpile blocking the waterway, with more loose sediment cascading down. Authorities expect that it will take two weeks to remove the debris."
+     },
+     {
+      "name": "Greek Reporter (18 Apr 2021)",
+      "url": "https://greekreporter.com/2021/04/18/greece-reopen-corinth-canal-landslides-closed/",
+      "quote": "Limited landslides were first recorded in 2018"
+     }
+    ]
+   },
+   {
+    "sentence": "The slides have not stopped.",
+    "sources": [
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "The canal has repeatedly faced problems caused by rockfalls and unstable slopes."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Following five years of sporadic closures during a project to stabilize its rockfall-prone walls"
+     }
+    ]
+   },
+   {
+    "sentence": "Landslides in late 2020 and early 2021 shut it again, and it reopened only in the summer of 2022.",
+    "sources": [
+     {
+      "name": "Greek Reporter (4 Oct 2022)",
+      "url": "https://greekreporter.com/2022/10/04/greece-corinth-canal-closes-again/",
+      "quote": "The second phase of restoration will resume following the catastrophic landslides that occurred in November 2020 as well as in January and February 2021."
+     },
+     {
+      "name": "The Star / Xinhua (12 Jul 2022)",
+      "url": "https://thestar.com.my/news/world/2022/07/12/greece039s-corinth-canal-reopens-to-shipping-after-18-month-hiatus",
+      "quote": "Greece's iconic Corinth Canal reopened to shipping earlier this month after an 18-month hiatus for repair works following a series of landslides"
+     }
+    ]
+   },
+   {
+    "sentence": "Every closure sends boats back around the Peloponnese, the very trip the canal was built to avoid.",
+    "sources": [
+     {
+      "name": "The Maritime Executive: Rockslide Closes Corinth Canal (27 Feb 2018)",
+      "url": "https://maritime-executive.com/article/rockslide-closes-corinth-canal",
+      "quote": "The closure means that small vessels will have to travel 185 nm around the Peloponnese to transit between the Gulf of Corinth and the Saronic Gulf."
+     },
+     {
+      "name": "Greek Reporter (18 Apr 2021)",
+      "url": "https://greekreporter.com/2021/04/18/greece-reopen-corinth-canal-landslides-closed/",
+      "quote": "Before the canal was built, ships from the Ionian Sea with destination Athens or the Aegean islands had to go around the Peloponnese peninsula and vice versa."
+     }
+    ]
+   },
+   {
+    "sentence": "In October 2022, stabilization work closed it again.",
+    "sources": [
+     {
+      "name": "Greek Reporter (1 Jun 2023)",
+      "url": "https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/",
+      "quote": "The Canal closed to marine traffic in October 2022 after operating without interruption and with safety throughout last summer"
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "It re-opened in June 2022 until October 2022."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/ : 'The Canal closed to marine traffic in October 2022'"
+     }
+    ]
+   },
+   {
+    "sentence": "It reopened for the summer of 2023 while repairs continued.",
+    "sources": [
+     {
+      "name": "Greek Reporter (1 Jun 2023)",
+      "url": "https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/",
+      "quote": "Authorities in Greece announced that the Corinth Canal that connects the Gulf of Corinth in the Ionian Sea with the Saronic Gulf in the Aegean Sea reopened on Thursday for the summer period and will remain so until September."
+     },
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "After further safety measures, the canal reopened on June 1, 2023."
+     }
+    ]
+   },
+   {
+    "sentence": "Rockfalls closed it again in late 2025, and it reopened on June 17, 2026.",
+    "sources": [
+     {
+      "name": "Greek Reporter (17 Jun 2026)",
+      "url": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/",
+      "quote": "The Corinth Canal reopened to shipping on Wednesday, slightly ahead of schedule, after more than six months of work to address landslides and rockfalls along the historic Greek waterway."
+     },
+     {
+      "name": "OT.gr English edition (28 Jun 2026)",
+      "url": "https://www.ot.gr/2026/06/28/english-edition/corinth-canal-reopens-after-latest-repair-eyes-bigger-tourism-role/",
+      "quote": "The reopening of the Corinth Canal to maritime traffic on June 17 marks the return of one of Greece's most strategically important infrastructure assets after the completion of the main phase of restoration and slope stabilization works."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/ : 'had been closed since mid-November 2025 following a series of rockfalls and small landslides.' + https://greekreporter.com/2023/06/01/greece-reopens-corinth-canal/ : 'it is estimated that in February 2024 the canal will return to normal 24-hour operation.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Today it mostly carries yachts, smaller vessels and tourist boats: in a normal year, somewhere between eleven thousand and fifteen thousand of them, depending on the count.",
+    "sources": [
+     {
+      "name": "Corinth Canal S.A. (operator): The Canal",
+      "url": "https://corinthcanal.com/the-canal/?lang=en",
+      "quote": "Every year the waters of the Isthmus cross about 15,000 ships, at least 50 nationalities."
+     },
+     {
+      "name": "National Geographic (Sam Kean, Feb 2026)",
+      "url": "https://www.nationalgeographic.com/history/article/greece-corinth-canal",
+      "quote": "Some 15,000 ships will pass through this year, says the canal's general manager George Zouglis, and the fact that most will carry sightseers instead of cargo doesn't make the waterway any less of a marvel."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.ot.gr/2026/06/28/english-edition/corinth-canal-reopens-after-latest-repair-eyes-bigger-tourism-role/ : 'More than 11,000 commercial and private vessels transit the canal annually' + https://corinthcanal.com/the-canal/?lang=en : 'Every year the waters of the Isthmus cross about 15,000 ships'"
+     }
+    ]
+   },
+   {
+    "sentence": "So the Corinth Canal is too small for big ships because it is an 1890s cut, made before ships grew into the giants that now carry the world's cargo, and its unstable walls keep closing it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Corinth Canal",
+      "url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "quote": "Construction finally recommenced in 1881 but was hampered by geological and financial problems that bankrupted the original builders. It was completed twelve years later, but, due to the canal's navigational problems, and periodic closures to repair landslides from its steep walls, as well as the rapid enlargement of commercial vessels during the 20th century"
+     },
+     {
+      "name": "Notteboom, Pallis and Rodrigue, Port Economics, Management and Policy (Routledge)",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/",
+      "quote": "It is a good example of how quickly changes in ship size and trade patterns can impact the commercial relevance of a canal project."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Corinth_Canal : 'due to the canal's navigational problems, and periodic closures to repair landslides from its steep walls, as well as the rapid enlargement of commercial vessels during the 20th century, it failed to attract the level of traffic intended by its operators.' + https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/corinthian-canal/ : 'It is a good example of how quickly changes in ship size and trade patterns can impact the commercial relevance of a canal project.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Early on, the wake of passing ships was found to undercut the walls, so engineers lined their base with masonry along much of the canal.",
+    "sources": [
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Corinth_Canal : 'It was soon found that the wake from ships passing through the canal undermined the walls, causing further landslides. This required further expense in building retaining walls along the water's edge for more than half of the length of the canal, using 165,000 cubic metres of masonry.'"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Projected versus actual early traffic (just under 4 million net tons expected; half a million by 1906; 1.5 million by 1913): only Wikipedia gives these figures; no second source found.",
+   "The Venetians considered the canal in 1687 but did no work: sources disagree. Wikipedia says they did not initiate any work; the operator's history page says they started excavations from the Corinthian gulf.",
+   "Exact distance saved (Wikipedia: a 700-kilometre journey; The Maritime Executive: 185 nautical miles; Xinhua: some 130 nautical miles; operator table: 74 to 195 nautical miles by route): figures conflict, so no number is used.",
+   "Maximum permitted draft of 7.3 meters (Wikipedia) versus 7 meters (Noonsite): conflicting, so only the 8-meter channel depth is given.",
+   "The 26 April 1941 fight for the canal bridge and how its charges were set off: one source only (Wikipedia), which itself records conflicting accounts.",
+   "Year-exact reopening after 1944: Wikipedia says July/September 1948; the operator and Greek Reporter say five years (1944-1949). Script says only 'for years'.",
+   "Exact date the canal closed in late 2025 (mid-November 2025 per Greek Reporter; other reports say October): not stated.",
+   "Why the 1880s builders chose a 24.6-meter width, and whether the canal could be widened today: no source found that states the designers' reasoning or a widening study.",
+   "Tolls as a reason big cargo ships avoid the canal: no source found that says so; tolls are mentioned only as a fact.",
+   "Wind 'destabilizing vessels' and 'unpredictable' currents: not supported; sources describe gusts at the Poseidonia end and a current that usually approaches two and a half knots.",
+   "Annual traffic: the operator's page and National Geographic say about 15,000 ships; OT.gr (June 2026) says more than 11,000 commercial and private vessels. Kept the operator figure, attributed.",
+   "Nero's trench length (Suetonius via Wikipedia: about 700 meters; operator: 3,300 meters; National Geographic: some two miles): conflicting, not used.",
+   "verifier: Every vessel also pays a toll to pass."
+  ]
+ }
+}
