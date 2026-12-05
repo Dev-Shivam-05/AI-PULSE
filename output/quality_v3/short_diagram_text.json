@@ -1,0 +1,121 @@
+{
+ "texts": [
+  {
+   "id": "kicker",
+   "role": "body",
+   "px": 56,
+   "lines": 1,
+   "overflow": false,
+   "text": "HOW IT WORKS"
+  },
+  {
+   "id": "title",
+   "role": "title",
+   "px": 74,
+   "lines": 1,
+   "overflow": false,
+   "text": "How RAG reads your PDF"
+  },
+  {
+   "id": "node0.label",
+   "role": "body",
+   "px": 60,
+   "lines": 1,
+   "overflow": false,
+   "text": "Your PDF"
+  },
+  {
+   "id": "node0.sub",
+   "role": "body",
+   "px": 56,
+   "lines": 1,
+   "overflow": false,
+   "text": "cut into chunks"
+  },
+  {
+   "id": "node1.label",
+   "role": "body",
+   "px": 60,
+   "lines": 1,
+   "overflow": false,
+   "text": "Embeddings"
+  },
+  {
+   "id": "node1.sub",
+   "role": "body",
+   "px": 56,
+   "lines": 1,
+   "overflow": false,
+   "text": "meaning as numbers"
+  },
+  {
+   "id": "node2.label",
+   "role": "body",
+   "px": 60,
+   "lines": 1,
+   "overflow": false,
+   "text": "Closest chunks"
+  },
+  {
+   "id": "node2.sub",
+   "role": "body",
+   "px": 56,
+   "lines": 1,
+   "overflow": false,
+   "text": "matched to your question"
+  },
+  {
+   "id": "node3.label",
+   "role": "body",
+   "px": 60,
+   "lines": 1,
+   "overflow": false,
+   "text": "Answer"
+  },
+  {
+   "id": "node3.sub",
+   "role": "body",
+   "px": 56,
+   "lines": 1,
+   "overflow": false,
+   "text": "from those chunks"
+  }
+ ],
+ "boxes": [
+  {
+   "id": "node0",
+   "x": 90,
+   "y": 400,
+   "w": 900,
+   "h": 167.5
+  },
+  {
+   "id": "node1",
+   "x": 90,
+   "y": 677.5,
+   "w": 900,
+   "h": 167.5
+  },
+  {
+   "id": "node2",
+   "x": 90,
+   "y": 955,
+   "w": 900,
+   "h": 167.5
+  },
+  {
+   "id": "node3",
+   "x": 90,
+   "y": 1232.5,
+   "w": 900,
+   "h": 167.5
+  },
+  {
+   "id": "title",
+   "x": 90,
+   "y": 234.796875,
+   "w": 900,
+   "h": 78.4375
+  }
+ ]
+}

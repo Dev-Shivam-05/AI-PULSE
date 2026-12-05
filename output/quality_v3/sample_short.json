@@ -1,0 +1,14 @@
+{
+  "video": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\quality_v3\\sample_short.mp4",
+  "voice_seconds": 34.63,
+  "board_seconds": 35.13,
+  "total_seconds": 36.73,
+  "reveals": [
+    0.6,
+    10.08,
+    14.92,
+    18.1
+  ],
+  "voice": "chatterbox (cached raw) + polish",
+  "words": 122
+}

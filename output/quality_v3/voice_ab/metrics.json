@@ -1,0 +1,30 @@
+{
+ "A": {
+  "lufs": -16.0,
+  "true_peak_db": -1.9,
+  "sibilance_db_vs_full": -18.1,
+  "noise_floor_db": -75.8,
+  "utmos": 4.433
+ },
+ "B": {
+  "lufs": -16.6,
+  "true_peak_db": -1.5,
+  "sibilance_db_vs_full": -15.1,
+  "noise_floor_db": -75.5,
+  "utmos": 4.436
+ },
+ "C": {
+  "lufs": -15.8,
+  "true_peak_db": -1.5,
+  "sibilance_db_vs_full": -19.5,
+  "noise_floor_db": -120.0,
+  "utmos": 4.448
+ },
+ "D": {
+  "lufs": -16.3,
+  "true_peak_db": -1.5,
+  "sibilance_db_vs_full": -16.5,
+  "noise_floor_db": -120.0,
+  "utmos": 4.281
+ }
+}

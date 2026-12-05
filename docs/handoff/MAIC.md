@@ -65,6 +65,22 @@ Linked from one line in `docs/HANDOFF.md`, so this branch and `v3-clones` merge 
   or switch (`tts_provider: edge` / `kokoro`). For Chatterbox in daily uploads a GPU path is needed
   (this PC's GPU when the ASR server is off, or a paid GPU runner) — a v3-MAIC.3 decision.
 
+## v3-MAIC.1c quality v3 (2026-12-05) — Director C5
+- **Full report: [`docs/director-report-C5.md`](../director-report-C5.md).** Spec `docs/spec/ai-pulse-quality-v3.md`.
+- **One switch `quality_v3`** (env `QUALITY_V3=1`), off in config and conftest. It enables:
+  - eased 0.4 s crossfades (scenes + clips);
+  - the motion diagram (`flowanim`, needs `explainers`);
+  - caption + diagram text checks;
+  - the voice polish;
+  - the knowledge writer rules + the trusted `Sources:` block;
+  - the lower third waiting for a leading stat card.
+- **Voice polish chain chosen by a UTMOS ablation:** no de-esser and no compressor. Final: Chatterbox 4.436, Emma 4.433.
+- **Proof** (worktree, not committed):
+  - `output/quality_v3/sample_long.mp4` (130.3 s) and `sample_short.mp4` (36.7 s).
+  - Sheets: `contact_long.png`, `contact_short.png`.
+- **Full suite NOT run:** Radar Live was streaming on this PC. Run `py -3 -m pytest tests/ -q` before merging.
+- **Dev only:** `output/quality_v3/dev/` (scratch scripts, ablation variants).
+
 ## Known broken / deliberately skipped
 - **Whisper is broken on THIS PC** (PyAV 19 vs faster-whisper 1.2.1: `metadata_errors`), so local samples
   time captions from edge's own word boundaries. CI installs fresh and is unaffected. Not fixed: it would
@@ -76,6 +92,12 @@ Linked from one line in `docs/HANDOFF.md`, so this branch and `v3-clones` merge 
 - Sample MP4s are NOT committed (16 MB); they live in the worktree's `output/maic/`.
 
 ## Next session starts here
+- Quality v3: run the full suite when nothing is live, then the owner decides whether `quality_v3` goes on
+  for the daily run.
+- Open quality items are listed in `docs/director-report-C5.md` under "Known issues":
+  - the Short is 36.7 s against the 45–60 s spec;
+  - the stat-card chip is about 40 px;
+  - citation chips sit on Wikipedia pages.
 - Owner: listen to `output/voice_compare/*.mp3` and the two samples; one word to change the voice.
 - Push `feat/maic-explainers`, open a PR; the first CI run shows `🧑‍🏫 Explainer ...` and `✨ Lower third`.
 - Then v3-MAIC.2 (learning lane) needs a slot decision.
