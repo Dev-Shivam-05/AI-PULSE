@@ -145,7 +145,7 @@ $env:PYTHONIOENCODING='utf-8'; Set-Location E:\House\E\YOUTUBE\AI-PULSE-clones; 
 ```
 
 It is safe to repeat: a key that already has a video id is never uploaded twice. A read-only call
-with the same plan reached the long a few minutes after the refusal, so the token is fine.
+with the same plan reached the long about a minute after the refusal, so the token is fine.
 
 ### Left
 
