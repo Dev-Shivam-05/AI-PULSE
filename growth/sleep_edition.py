@@ -335,21 +335,49 @@ async def _tts(text: str, out: Path) -> None:
     await edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(out))
 
 
+def sub(plan: dict, work: Path, key: str) -> Path:
+    """Working sub-folder for one stage. A plan can name its own (`dirs`), so a second edition
+    (new voice, corrected script) renders beside the first instead of over it."""
+    return work / (plan.get("dirs", {}).get(key) or key)
+
+
+def kokoro_cmd(plan: dict, work: Path) -> list:
+    """The GPU Kokoro run for every paragraph (growth/sleep_kokoro.py in its own venv). PURE."""
+    k = plan["kokoro"]
+    return [k["python"], str(Path(__file__).with_name("sleep_kokoro.py")),
+            "--script-dir", str(sub(plan, work, "script")), "--out-dir", str(sub(plan, work, "audio")),
+            "--models", k["models"], "--voice", k["voice"], "--speed", str(k["speed"])]
+
+
 def stage_audio(plan: dict, work: Path) -> None:
-    adir = work / "audio"
+    adir = sub(plan, work, "audio")
     adir.mkdir(parents=True, exist_ok=True)
+    kokoro = plan.get("tts") == "kokoro"
+    if kokoro:
+        r = run(kokoro_cmd(plan, work))
+        log(r.stdout[-600:])
+        if r.returncode:
+            raise SystemExit(f"kokoro: {r.stderr[-800:]}")
     gap_p = adir / "gap_para.wav"
     gap_c = adir / "gap_chap.wav"
     for g, d in ((gap_p, PARA_GAP_S), (gap_c, CHAPTER_GAP_S)):
         if not g.exists():
-            run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(d), str(g)])
+            # soundfile writes Kokoro's WAVs as 16-bit PCM; concat -c copy needs the same here
+            run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(d),
+                 "-c:a", "pcm_s16le", str(g)])
     for i, _ in enumerate(plan["chapters"]):
         final = adir / f"ch{i:02d}.wav"
         if final.exists():
             continue
-        paras = [p for p in (work / "script" / f"{i:02d}.txt").read_text(encoding="utf-8").split("\n\n") if p.strip()]
+        paras = [p for p in (sub(plan, work, "script") / f"{i:02d}.txt").read_text(encoding="utf-8").split("\n\n") if p.strip()]
         parts = []
         for j, para in enumerate(paras):
+            if kokoro:
+                wav = adir / f"ch{i:02d}_{j:02d}.wav"
+                if not wav.exists():
+                    raise SystemExit(f"kokoro wrote no audio for chapter {i} paragraph {j}")
+                parts += [wav, gap_p]
+                continue
             mp3 = adir / f"ch{i:02d}_{j:02d}.mp3"
             if not mp3.exists() or mp3.stat().st_size < 1000:
                 for attempt in range(4):
@@ -435,7 +463,7 @@ def still_cmd(src: Path, dur: float, out: Path, direction: int) -> list:
 
 
 def stage_render(plan: dict, work: Path) -> Path:
-    vdir = work / "video"
+    vdir = sub(plan, work, "video")
     vdir.mkdir(parents=True, exist_ok=True)
     manifest = load_json(work / "images.json", {}) or {}
     chapter_files = []
@@ -444,7 +472,7 @@ def stage_render(plan: dict, work: Path) -> Path:
         chapter_files.append(cv)
         if cv.exists() and cv.stat().st_size > 100_000:
             continue
-        adur = ffprobe_dur(work / "audio" / f"ch{i:02d}.wav")
+        adur = ffprobe_dur(sub(plan, work, "audio") / f"ch{i:02d}.wav")
         imgs = manifest.get(str(i)) or []
         if not imgs:
             raise SystemExit(f"render {i}: no images")
@@ -471,10 +499,11 @@ def stage_render(plan: dict, work: Path) -> Path:
     # one video track, one narration track, a generated brown-noise bed, loudness-normalised
     vlist = vdir / "all.txt"
     vlist.write_text("".join(f"file '{c.as_posix()}'\n" for c in chapter_files), encoding="utf-8")
-    alist = work / "audio" / "all.txt"
-    alist.write_text("".join(f"file '{(work / 'audio' / f'ch{i:02d}.wav').as_posix()}'\n"
+    adir = sub(plan, work, "audio")
+    alist = adir / "all.txt"
+    alist.write_text("".join(f"file '{(adir / f'ch{i:02d}.wav').as_posix()}'\n"
                              for i in range(len(plan["chapters"]))), encoding="utf-8")
-    narration = work / "audio" / "narration.wav"
+    narration = adir / "narration.wav"
     if not narration.exists():
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(alist), "-c", "copy", str(narration)])
     total = ffprobe_dur(narration)
@@ -492,30 +521,149 @@ def stage_render(plan: dict, work: Path) -> Path:
     return final
 
 
-def stage_meta(plan: dict, work: Path) -> None:
-    durs = [ffprobe_dur(work / "audio" / f"ch{i:02d}.wav") for i in range(len(plan["chapters"]))]
-    titles = [c["title"] for c in plan["chapters"]]
+DESC_MAX_BYTES = 4900                # YouTube's limit is 5,000 bytes; keep a margin
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+
+
+def used_images(plan: dict, work: Path) -> list[dict]:
+    """The stills the render actually puts on screen (it cycles a chapter's list). Only those
+    are credited, which keeps the description under YouTube's 5,000-byte cap."""
     manifest = load_json(work / "images.json", {}) or {}
-    credits = sorted({f"{c['credit']} ({c['licence']}) {c['page']}" for lst in manifest.values() for c in lst})
-    wikis = [f"https://en.wikipedia.org/wiki/{c['wiki']}" for c in plan["chapters"]]
-    desc = "\n".join([
+    out = []
+    for i, _ in enumerate(plan["chapters"]):
+        imgs = manifest.get(str(i)) or []
+        adur = ffprobe_dur(sub(plan, work, "audio") / f"ch{i:02d}.wav")
+        n = max(1, math.ceil((adur - 6.0) / STILL_S))
+        out += imgs[:min(n, len(imgs))]
+    return out
+
+
+def commons_ids(pages: list[str], work: Path) -> dict:
+    """File page URL -> Commons page id (cached). commons.wikimedia.org/?curid=<id> opens the
+    file page, so one short id stands in for a 150-character file URL."""
+    import urllib.parse
+    import requests
+    cache_p = work / "curids.json"
+    cache = load_json(cache_p, {}) or {}
+    todo = [u for u in pages if u not in cache]
+    for k in range(0, len(todo), 40):
+        batch = todo[k:k + 40]
+        titles = {urllib.parse.unquote(u.split("/wiki/", 1)[1]).replace("_", " "): u for u in batch}
+        r = requests.get(COMMONS_API, params={"action": "query", "format": "json", "formatversion": 2,
+                                              "titles": "|".join(titles)},
+                         headers={"User-Agent": "history-sleep-edition/1.0 (credits)"}, timeout=30)
+        data = r.json()["query"]
+        norm = {n["from"]: n["to"] for n in data.get("normalized", [])}
+        back = {norm.get(t, t): u for t, u in titles.items()}
+        for pg in data.get("pages", []):
+            if pg.get("pageid") and pg["title"] in back:
+                cache[back[pg["title"]]] = pg["pageid"]
+    save_json(cache_p, cache)
+    return cache
+
+
+def credit_lines(images: list[dict], ids: dict) -> list[str]:
+    """`Author (licence): id, id` grouped by author and licence. PURE."""
+    groups: dict = {}
+    for c in images:
+        author = re.sub(r"\s*/\s*Wikimedia Commons\s*$", "", c["credit"]).strip() or "Unknown author"
+        author = re.sub(r"(Unknown author)+", "Unknown author", author)[:60]
+        key = (author, c["licence"])
+        pid = ids.get(c["page"])
+        if pid and pid not in groups.setdefault(key, []):
+            groups[key].append(pid)
+    return [f"{a} ({lic}): {', '.join(str(x) for x in sorted(v))}" for (a, lic), v in sorted(groups.items()) if v]
+
+
+def short_url(u: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", u).rstrip("/")
+
+
+def build_description(plan: dict, durs: list[float], sources: list[dict], credits: list[str]) -> str:
+    """The upload description. PURE. `sources` = [{"wiki": ..., "second": [{"name","url"}]}]."""
+    titles = [c["title"] for c in plan["chapters"]]
+    src_lines = []
+    for k, (t, s) in enumerate(zip(titles, sources), 1):
+        extra = "; ".join(f"{x['name']} {short_url(x['url'])}" for x in s.get("second", [])[:2])
+        src_lines.append(f"{k}. {t}: en.wikipedia.org/wiki/{s['wiki']}" + (f"; {extra}" if extra else ""))
+    return "\n".join([
         plan["description_intro"], "",
         "Chapters", chapter_marks(durs, titles), "",
-        "Every chapter is an original script written from the Wikipedia article listed below and",
-        "checked sentence by sentence against it; sentences the article does not support were removed.",
-        "Narration is a synthetic voice. Background: generated brown noise.", "",
-        "Sources (Wikipedia, CC BY-SA 4.0):", *wikis, "",
-        "Images (Wikimedia Commons; author, licence, file page):", *credits, "",
+        plan["disclosure"], "",
+        "Sources (each chapter: one Wikipedia article plus at least one independent source;",
+        "claims we could not find in both were cut):", *src_lines, "",
+        "Images: Wikimedia Commons, used under their free licences. Each number below is a",
+        "Commons file page: open commons.wikimedia.org/?curid=NUMBER.", *credits, "",
         plan.get("hashtags", "#History #HistoryForSleep #Documentary"),
     ])
+
+
+def stage_meta(plan: dict, work: Path) -> None:
+    adir = sub(plan, work, "audio")
+    durs = [ffprobe_dur(adir / f"ch{i:02d}.wav") for i in range(len(plan["chapters"]))]
+    imgs = used_images(plan, work)
+    ids = commons_ids(sorted({c["page"] for c in imgs}), work)
+    missing = [c["page"] for c in imgs if c["page"] not in ids]
+    if missing:
+        raise SystemExit(f"meta: no Commons id for {missing[:3]}")
+    sources = []
+    for i, ch in enumerate(plan["chapters"]):
+        ev = load_json(work / "evidence" / f"{i:02d}.json", {}) or {}
+        second = [x for x in ev.get("second_sources", []) if x.get("url") and "wikipedia.org" not in x["url"]]
+        if not second:
+            raise SystemExit(f"meta: chapter {i} has no second source in evidence/{i:02d}.json")
+        sources.append({"wiki": ch["wiki"], "second": second})
+    desc = build_description(plan, durs, sources, credit_lines(imgs, ids))
+    size = len(desc.encode("utf-8"))
+    if size > DESC_MAX_BYTES:
+        raise SystemExit(f"meta: description is {size} bytes (cap {DESC_MAX_BYTES})")
+    if re.search(r"[<>]", desc):
+        raise SystemExit("meta: YouTube refuses < and > in a description")
     save_json(work / "meta.json", {"title": plan["youtube_title"], "description": desc,
                                    "tags": plan.get("tags", []), "chapters_s": durs,
-                                   "privacy": "private", "category": "27"})
+                                   "privacy": "private", "category": "27",
+                                   "synthetic": True})
     (work / "description.txt").write_text(desc, encoding="utf-8")
-    log(f"meta: {len(desc)} chars, {len(credits)} image credits")
+    log(f"meta: {size} bytes, {len(imgs)} stills credited")
+
+
+def stage_thumb(plan: dict, work: Path) -> None:
+    """1280x720 thumbnail: one still, darkened on the left, 2-3 short lines MEASURED to fit."""
+    from PIL import Image, ImageDraw, ImageEnhance
+    t = plan["thumb"]
+    img = Image.open(work / "images" / t["image"]).convert("RGB")
+    tw, th = 1280, 720
+    scale = max(tw / img.width, th / img.height)
+    img = img.resize((int(img.width * scale) + 1, int(img.height * scale) + 1))
+    left = int((img.width - tw) * t.get("x", 0.5))
+    img = img.crop((left, (img.height - th) // 2, left + tw, (img.height - th) // 2 + th))
+    img = ImageEnhance.Brightness(img).enhance(t.get("brightness", 0.75))
+    shade = Image.new("L", (tw, th))
+    sd = ImageDraw.Draw(shade)
+    for x in range(tw):                 # left-to-right dark gradient behind the text
+        sd.line([(x, 0), (x, th)], fill=int(200 * max(0.0, 1 - x / (tw * 0.75))))
+    img = Image.composite(Image.new("RGB", (tw, th), (10, 7, 4)), img, shade)
+    d = ImageDraw.Draw(img)
+    y = t.get("top", 150)
+    for line in t["lines"]:
+        f = fit_font(d, line["text"], line.get("font", "C:/Windows/Fonts/georgiab.ttf"),
+                     int(tw * line.get("max_w", 0.55)), line["size"], 40)
+        if f is None:
+            raise SystemExit(f"thumb: {line['text']!r} does not fit")
+        box = d.textbbox((0, 0), line["text"], font=f)
+        d.text((70, y), line["text"], font=f, fill=tuple(line.get("fill", (240, 222, 186))),
+               stroke_width=line.get("stroke", 3), stroke_fill=(0, 0, 0))
+        y += box[3] + line.get("gap", 24)
+    out = work / "thumb.jpg"
+    img.save(out, quality=90)
+    qdir = sub(plan, work, "qa")
+    qdir.mkdir(parents=True, exist_ok=True)
+    img.resize((160, 90)).save(qdir / "thumb_160.png")
+    log(f"thumb: {out}")
 
 
 def stage_qa(plan: dict, work: Path) -> None:
+    from PIL import Image, ImageDraw, ImageFont
     final = work / f"{plan['slug']}.mp4"
     dur = ffprobe_dur(final)
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(final), "-filter_complex",
@@ -524,19 +672,45 @@ def stage_qa(plan: dict, work: Path) -> None:
     r2 = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(final), "-af",
               "silencedetect=noise=-45dB:d=6", "-f", "null", "-"])
     silences = len(re.findall(r"silence_end", r2.stderr))
-    sheet = work / "qa"
-    sheet.mkdir(exist_ok=True)
-    for k in range(12):
-        t = dur * (k + 0.5) / 12
-        run(["ffmpeg", "-y", "-ss", f"{t:.1f}", "-i", str(final), "-frames:v", "1",
-             "-vf", "scale=640:-2", str(sheet / f"f{k:02d}.jpg")])
+    r3 = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(final), "-vf",
+              "blackdetect=d=2:pic_th=0.98", "-an", "-f", "null", "-"])
+    blacks = re.findall(r"black_start:(\S+) black_end:(\S+)", r3.stderr)
+    qdir = sub(plan, work, "qa")
+    qdir.mkdir(parents=True, exist_ok=True)
+    # contact sheet: the title card, then one frame per chapter (a still, 40 s into the chapter)
+    adir = sub(plan, work, "audio")
+    starts, t = [], 0.0
+    for i in range(len(plan["chapters"])):
+        starts.append(t)
+        t += ffprobe_dur(adir / f"ch{i:02d}.wav")
+    shots = [("title card", 3.0)] + [(f"{i + 1}. {c['title']}", starts[i] + 40.0)
+                                     for i, c in enumerate(plan["chapters"])]
+    tiles = []
+    for k, (label, ts) in enumerate(shots):
+        f = qdir / f"c{k:02d}.jpg"
+        run(["ffmpeg", "-y", "-ss", f"{ts:.1f}", "-i", str(final), "-frames:v", "1",
+             "-vf", "scale=640:-2", str(f)])
+        tiles.append((label, f))
+    cols, tw, th, lab = 3, 640, 360, 34
+    rows = math.ceil(len(tiles) / cols)
+    sheet = Image.new("RGB", (cols * tw, rows * (th + lab)), (0, 0, 0))
+    font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 22)
+    dd = ImageDraw.Draw(sheet)
+    for k, (label, f) in enumerate(tiles):
+        x, y = (k % cols) * tw, (k // cols) * (th + lab)
+        if f.exists():
+            sheet.paste(Image.open(f).resize((tw, th)), (x, y + lab))
+        dd.text((x + 8, y + 5), label[:52], font=font, fill=(255, 255, 255))
+    sheet_p = qdir / "contact_sheet.jpg"
+    sheet.save(sheet_p, quality=88)
     qa = {"duration_min": round(dur / 60, 2), "integrated_lufs": lufs[-1] if lufs else None,
-          "silences_over_6s": silences, "frames": sorted(p.name for p in sheet.glob("f*.jpg"))}
+          "silences_over_6s": silences, "black_segments_over_2s": len(blacks),
+          "contact_sheet": str(sheet_p)}
     save_json(work / "qa.json", qa)
     log(f"qa: {qa}")
 
 
-STAGES = ("ground", "facts", "script", "check", "audio", "images", "render", "meta", "qa")
+STAGES = ("ground", "facts", "script", "check", "audio", "images", "render", "meta", "thumb", "qa")
 
 
 def main(argv=None) -> int:
@@ -552,7 +726,7 @@ def main(argv=None) -> int:
     todo = STAGES if a.stage == "all" else (a.stage,)
     fns = {"ground": stage_ground, "facts": stage_facts, "script": stage_script, "check": stage_check,
            "audio": stage_audio, "images": stage_images, "render": stage_render,
-           "meta": stage_meta, "qa": stage_qa}
+           "meta": stage_meta, "thumb": stage_thumb, "qa": stage_qa}
     for s in todo:
         log(f"== {s}")
         fns[s](plan, a.work)
