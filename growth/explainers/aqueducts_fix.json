@@ -1,0 +1,1771 @@
+{
+ "slug": "aqueducts_fix",
+ "channel": "cl-history",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "VO8M36594MA",
+  "uploaded": "2026-12-06 03:01:04",
+  "publish_at": "2026-12-13T15:00:00Z",
+  "channel": "cl-history",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=VO8M3659",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-13T15:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T21:31:05Z",
+   "video_id": "VO8M36594MA",
+   "kind": "long",
+   "publish_at": "2026-12-13T15:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-13T15:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the corrected script against its two-source claims (the 6 unsupported claims cut: 780 km total, gradients, Frontinus figures, volumes, population now hedged/sourced); contact sheet read frame by frame, every still checked by its Commons title (Barbegal and Las Medulas fetched for their sentences), card-only black segments, thumbnail (Pont du Gard) at 168 px, loudness (-15.0 LUFS, -0.4 dBTP), ASR read-back >=0.952 per chapter",
+   "evidence": "growth/explainers/aqueducts_fix.json"
+  }
+ },
+ "qa": {
+  "duration_min": 9.85,
+  "integrated_lufs": "-15.0",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "40.9",
+    "44.133333"
+   ],
+   [
+    "585.832682",
+    "590.799349"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\aqueducts_fix\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.979,
+     "diffs": [
+      [
+       "chorobates",
+       "corrobates"
+      ],
+      [
+       "plumb",
+       "plum"
+      ],
+      [
+       "n mes",
+       "nims"
+      ],
+      [
+       "n mes",
+       "nims"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.97,
+     "diffs": [
+      [
+       "tunnelled",
+       "tunneled"
+      ],
+      [
+       "n mes",
+       "nims"
+      ],
+      [
+       "gardon",
+       "garden"
+      ],
+      [
+       "metres",
+       "meters"
+      ],
+      [
+       "thousand",
+       "000"
+      ],
+      [
+       "metres",
+       "meters"
+      ],
+      [
+       "trastevere",
+       "trastivia"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.964,
+     "diffs": [
+      [
+       "discoloured",
+       "discolored"
+      ],
+      [
+       "castella",
+       "cassella"
+      ],
+      [
+       "lead",
+       "lade"
+      ],
+      [
+       "barbegal",
+       "barbigal"
+      ],
+      [
+       "las m dulas",
+       "last made julers"
+      ],
+      [
+       "north west",
+       "northwest"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.96,
+     "diffs": [
+      [
+       "de aquaeductu",
+       "duqueductu"
+      ],
+      [
+       "an",
+       "and"
+      ],
+      [
+       "thousand sesterces",
+       "000 sesterses"
+      ],
+      [
+       "metres",
+       "meters"
+      ],
+      [
+       "fifteen",
+       "15"
+      ],
+      [
+       "tree roots",
+       "three routes"
+      ],
+      [
+       "organised",
+       "organized"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.952,
+     "diffs": [
+      [
+       "appia",
+       "appear"
+      ],
+      [
+       "marcia",
+       "marsha"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "anio",
+       "annio"
+      ],
+      [
+       "3rd",
+       "third"
+      ],
+      [
+       "frontinus",
+       "frontenuse"
+      ],
+      [
+       "metres",
+       "meters"
+      ],
+      [
+       "alsietina",
+       "alcietina"
+      ],
+      [
+       "n mes",
+       "nim s"
+      ],
+      [
+       "6th",
+       "sixth"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "A strip of land about four and a half metres, or 15 feet, wide on each side of a channel had to be kept clear.",
+    "severity": "medium",
+    "problem": "The 15-foot rule did not cover every channel. The decree Frontinus quotes keeps 15 feet clear around springs, arches and walls, and only 5 feet around underground conduits inside the City. Wikipedia also limits 15 feet to rural land and gives 5 feet in built-up areas. As worded, the sentence turns a countryside rule into a rule for every channel.",
+    "fix": "In open country, a strip about four and a half metres, or fifteen feet, wide had to be kept clear on each side of the aqueduct. Inside the city, the strip was five feet.",
+    "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html (ch. 127): 'there shall be kept clear a space of fifteen feet on each side of the springs, arches, and walls; and that about the subterranean conduits and channels, inside the City, and inside buildings adjoining the City, there shall be left a vacant space of five feet on either side' + https://en.wikipedia.org/wiki/Roman_aqueduct: 'On rural land, a protective \"clear corridor\" was marked out with boundary slabs (cippi) usually 15 ft each side of the channel, reducing to 5 ft each side for lead pipes and in built-up areas.'"
+   },
+   {
+    "sentence": "Ceramic pipes were preferred for drinking water, because lead could taint it.",
+    "severity": "medium",
+    "problem": "This states a general Roman practice, but the only ancient evidence given is Vitruvius' advice ('more wholesome'). Rome's own distribution, which Frontinus describes in the next chapter (pipe sizes, wider pipes, puncturing), ran on lead pipes. Narrated as practice, it implies the Romans avoided lead for drinking water, which they did not do. Credit the advice to Vitruvius.",
+    "fix": "The architect Vitruvius preferred clay pipes for drinking water, warning that water carried through lead could be harmful.",
+    "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html (VIII.6.10): 'Water conducted through earthen pipes is more wholesome than that through lead; indeed that conveyed in lead must be injurious'"
+   },
+   {
+    "sentence": "The gang organised by the emperor Claudius alone numbered 460, both slave and free.",
+    "severity": "medium",
+    "problem": "Only Wikipedia supports 'both slave and free'. The second source, Frontinus, calls both gangs 'gangs of slaves'. The number 460 and 'organised by Claudius' are verbatim in Frontinus. That count is for Frontinus' own day, the late first century AD, which the sentence does not contradict. Drop the clause that has one source and runs against the other.",
+    "fix": "The gang organised by the emperor Claudius alone numbered 460 men.",
+    "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html (ch. 116): 'a little explanation should be given about the gangs of slaves established for this purpose ... The number in Caesar's gang is 460; it was organized by Claudius at the time he brought his aqueduct into the City.'"
+   },
+   {
+    "sentence": "Water flowed through a channel that sloped gently downhill, all the way from a spring to the city.",
+    "severity": "low",
+    "problem": "This conflicts with later lines. The script itself says the Anio Novus 'drew from a river', and the Alsietina's source was a lake. Not every aqueduct started at a spring.",
+    "fix": "Water flowed through a channel that sloped gently downhill, all the way from its source to the city.",
+    "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html (ch. 15): 'The intake of New Anio ... The water is taken from the river'; (ch. 11): 'Its source is the Alsietinian Lake'"
+   },
+   {
+    "sentence": "Arches like these were only a small part of any system, though.",
+    "severity": "low",
+    "problem": "'Any system' is broader than the source. National Geographic says 'only a small section of an aqueduct system', which describes the usual case, not every aqueduct.",
+    "fix": "Arches like these were only a small part of most systems, though.",
+    "source": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation: 'These aboveground arches were, in fact, only a small section of an aqueduct system.'"
+   },
+   {
+    "sentence": "Siphons were not a Roman invention: Greek engineers had already built one at Pergamon, in the second or third century BC.",
+    "severity": "low",
+    "problem": "The hedge holds, and Pergamon does predate known Roman siphons. However, the dated source (NTUA) puts the Madradag pipeline under Eumenes II, 197 to 159 BC, which is the second century. The '3rd century' comes from a single unreferenced line in Wikipedia's Siphon article. Give the better-attested date.",
+    "fix": "Siphons were not a Roman invention: Greek engineers had already built one at Pergamon, in the second century BC.",
+    "source": "https://www.itia.ntua.gr/ahw/work/111: 'Madradag aqueduct was built to the acropolis in 197-159 BC by Eumenes II.'"
+   },
+   {
+    "sentence": "Private users needed a grant from the emperor.",
+    "severity": "low",
+    "problem": "Both sources describe the City of Rome: the grant was a writing from the sovereign brought to Rome's water commissioner. The chapter talks about castella and cities in general, so the sentence reads as an empire-wide rule.",
+    "fix": "In Rome, private users needed a grant from the emperor.",
+    "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html (ch. 105): 'Whoever wishes to draw water for private use must seek for a grant and bring to the commissioner a writing from the sovereign'"
+   },
+   {
+    "sentence": "Rome had one of its own.",
+    "severity": "low",
+    "problem": "This makes a factual claim (that Rome had an inverted siphon) but is not in claims. It is supported, and the support already sits in claim 32's quote. Make the referent explicit and add it as a claim.",
+    "fix": "Rome had a siphon of its own.",
+    "source": "https://en.wikipedia.org/wiki/Roman_aqueduct: 'Trastevere ... was primarily served by extensions of several of the city's eastern aqueducts, carried across the river by lead pipes buried in the roadbed of the river bridges, thus forming an inverted siphon.'"
+   },
+   {
+    "sentence": "You will see how engineers surveyed that slope, crossed valleys with tunnels, arches and siphons, and cleaned and shared out the water. It also follows Frontinus, the commissioner who exposed water theft in Rome, to the one ancient line that still feeds the Trevi Fountain.",
+    "severity": "low",
+    "problem": "This is the description_intro, not narration. Tunnels cross hills, not valleys. 'Follows Frontinus ... to the one ancient line that still feeds the Trevi Fountain' reads as if Frontinus led to the Trevi, which is an 18th-century fountain.",
+    "fix": "You will see how engineers surveyed that slope, crossed hills and valleys with tunnels, arches and siphons, and cleaned and shared out the water. It also meets Frontinus, the commissioner who exposed water theft in Rome, and ends at the one ancient line that still feeds the Trevi Fountain.",
+    "source": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation: 'The Aqua Virgo still supplies one of the most famous fountains in the world: the 18th-century Trevi Fountain in Rome.'"
+   }
+  ],
+  "checked_urls": 16,
+  "notes": "Method: I downloaded all 16 distinct source URLs (Wikipedia pages fetched as raw wikitext after an HTTP 429) and machine-checked every quote of all 81 claims against the page text. 19 quotes did not match exactly, and I read each one in context. All 19 are formatting artefacts: convert templates, footnote markers, a superscript 'th', a Nimes accent. None is a fabricated quote. Unclaimed sentences are all transitions or rhetoric except 'Rome had one of its own', which is listed above. Writer's soft spots: (1) Pont du Gard dating is handled correctly. Wikipedia: 'long been credited to ... Agrippa, around the year 19 BC' and 'Newer excavations suggest ... between 40 and 60 AD'; the official site says 'around 50 AD'. Only National Geographic still says 'Built in 19 B.C.' Wikipedia credits the AQUEDUCT, the script says 'the bridge'; the two are dated together, so this is acceptable. (2) The Nimes gradient sources disagree. Roman aqueduct (Wikipedia): 34 cm per km over a 17 m drop. Pont du Gard (Wikipedia): 17 m and 1 in 3,000. Official site: 25 cm per km (the literature's 12.6 m drop). 'Less than 35 centimetres' and 'roughly a ruler's length' are true on every figure, so no change. (3) 'Around a million cubic metres a day' is fair as the upper estimate. Wikipedia gives a high of 1,000,000 against 520,000-635,000; National Geographic's 1.5 million cubic yards is about 1.15 million cubic metres. (4) Castella as distribution tanks is right: Vitruvius builds the castellum where the channels 'are brought home to the walls of the city', and both modern sources call them distribution tanks. (5) The Pergamon siphon (197-159 BC) predates known Roman siphons; I only suggest tightening the date. (6) Frontinus and Vitruvius as second sources: most uses are claims about what Rome's law, administration or the authors said (fines, puncturing, the 460 men, lead troughs, plans, records against delivery, Alsietina). Frontinus is the primary authority for those, and Wikipedia agrees. Every number in Frontinus' text matches the script: 12,755 and 14,018 quinariae, 100,000 sestertii, 15 feet, 460. The exceptions are the ceramic-pipe line and the 15-foot strip, both above. Minor source-hygiene points that do not need a text change: claim 71's third quote ('He accordingly compares streams of water merely by the area of their cross sections') is the translator's footnote quoting Herschel, not Frontinus. Claim 16's Vitruvius quote is about reservoirs every 20,000 feet, not access shafts; Wikipedia alone carries that claim. Claim 5's Frontinus quote is irrelevant. Numbers I checked and found correct: chorobates 20 feet (about 6 m); Nimes about 50 km, 35 of them underground; Pont du Gard 48.77-48.8 m on three tiers; 30,000-40,000 cubic metres a day; Barbegal 16 wheels, second century AD; Frontinus appointed 97 AD; Appia 312 BC (Frontinus dates its arrival in the City to the consulship of Valerius Maximus and Decius Mus); Marcia 144-140 BC and 91 km, the longest; Claudia and Anio Novus begun by Caligula, finished by Claudius; eleven aqueducts by the 3rd century; population about a million (hedged correctly); Virgo 19 BC; Nicholas V 1453; Nimes aqueduct failed around the start of the 6th century. No high-severity issue: the three medium fixes are one-line rewrites."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the corrected script against its two-source claims (the 6 unsupported claims cut: 780 km total, gradients, Frontinus figures, volumes, population now hedged/sourced); contact sheet read frame by frame, every still checked by its Commons title (Barbegal and Las Medulas fetched for their sentences), card-only black segments, thumbnail (Pont du Gard) at 168 px, loudness (-15.0 LUFS, -0.4 dBTP), ASR read-back >=0.952 per chapter",
+  "date": "2026-12-06 02:57 IST"
+ },
+ "script": {
+  "slug": "aqueducts_fix",
+  "search_question": "how did roman aqueducts work",
+  "youtube_title": "How Did Roman Aqueducts Work? Gravity, Arches and Siphons",
+  "alt_titles": [
+   "How Did the Romans Build Aqueducts That Ran on Gravity?",
+   "How Roman Aqueducts Moved Water Without a Single Pump"
+  ],
+  "thumb_text": [
+   "NO PUMPS",
+   "JUST GRAVITY"
+  ],
+  "description_intro": "Roman aqueducts carried water to cities by gravity alone, along channels that sloped gently downhill. You will see how engineers surveyed that slope, crossed hills and valleys with tunnels, arches and siphons, and cleaned and shared out the water. It also meets Frontinus, the commissioner who exposed water theft in Rome, and ends at the one ancient line that still feeds the Trevi Fountain.",
+  "tags": [
+   "how did roman aqueducts work",
+   "how did the romans build aqueducts",
+   "roman aqueducts",
+   "pont du gard",
+   "roman engineering",
+   "inverted siphon",
+   "frontinus",
+   "aqua virgo",
+   "ancient rome water supply",
+   "chorobates",
+   "history documentary"
+  ],
+  "chapters": [
+   {
+    "title": "Water that ran downhill",
+    "wiki": "Aqua_Claudia",
+    "image_queries": [
+     "Aqua Claudia arches Parco degli Acquedotti",
+     "Porta Maggiore Aqua Claudia Anio Novus",
+     "Roman aqueduct arches Rome Campagna",
+     "Roman aqueduct channel specus"
+    ],
+    "topic_words": [
+     "aqueduct",
+     "Claudia",
+     "acquedotti"
+    ],
+    "text": "Roman aqueducts worked by gravity alone. Water flowed through a channel that sloped gently downhill, all the way from its source to the city. Most of that channel was hidden underground, following the shape of the land. Where a hill or a valley stood in the way, engineers used tunnels, bridges or sealed pipes.\n\nSo how did they set that slope, cross those valleys, and keep the water clean and shared out? We will follow the water from the surveyor's instrument to the city's tanks. Then we will meet the commissioner who policed it, and see which Roman water still flows today."
+   },
+   {
+    "title": "Setting the slope",
+    "wiki": "Chorobates",
+    "image_queries": [
+     "chorobates reconstruction",
+     "Nimes Roman aqueduct channel",
+     "Roman aqueduct conduit interior",
+     "aqueduct sinter deposit Roman"
+    ],
+    "topic_words": [
+     "chorobates",
+     "aqueduct",
+     "conduit",
+     "Nimes"
+    ],
+    "text": "Everything depended on getting the slope right. Before any digging began, the route had to be surveyed, so the water would flow at a steady rate the whole way.\n\nThe Roman architect Vitruvius describes the tools for this job, including a levelling instrument called the chorobates. It was a wooden frame roughly six metres, or 20 feet, long. Plumb lines hung down its sides, and a groove on top could be filled with water to show whether it stood level.\n\nThe aqueduct of Nîmes, in southern France, shows how fine the result could be. It ran for about 50 kilometres to the Roman city. On average, its channel dropped less than 35 centimetres in every kilometre. That is roughly a ruler's length of fall for every kilometre travelled. The margin for error was tiny. The water it carried served the fountains, baths and homes of Nîmes.\n\nLike most aqueducts, it wound around hills instead of climbing over them, even when that made the route much longer. Most of its channel ran underground, under a stone roof. Inside, the channel was lined with waterproof concrete, finished smooth.\n\nThat smooth lining mattered. Hard water left a mineral crust inside the channel, and even a slight crust could slow the flow. Buried channels therefore had access points at regular intervals, so workers could reach a blockage or a leak without digging up the whole line."
+   },
+   {
+    "title": "Crossing hills and valleys",
+    "wiki": "Pont_du_Gard",
+    "image_queries": [
+     "Pont du Gard",
+     "Pont du Gard aerial view",
+     "Roman lead pipe siphon",
+     "Aqueduct of the Gier siphon Lyon"
+    ],
+    "topic_words": [
+     "Pont du Gard",
+     "siphon",
+     "aqueduct",
+     "Gardon"
+    ],
+    "text": "When a hill could not be avoided, the builders tunnelled through it, keeping the same steady fall. When a valley could not be avoided, they lifted the channel onto arches.\n\nThe Pont du Gard carried the Nîmes aqueduct across the river Gardon. It stands about 49 metres high, on three tiers of arches. The aqueduct it served delivered up to about 40 thousand cubic metres of water a day.\n\nThe bridge was long credited to Agrippa, around 19 BC, but newer excavations point to the middle of the first century AD. Arches like these were only a small part of most systems, though. For deeper or longer valleys, engineers could use an inverted siphon instead.\n\nHere is how it worked. The channel emptied into a header tank above the valley. From there, sealed pipes ran down the slope and crossed the valley floor on a low bridge. Then they climbed the far side to a receiving tank, set slightly lower than the first.\n\nThe pipes were usually made of lead, and the pressure was greatest at the bottom. Vitruvius warned that a sharp bend there could burst the joints. He also advised fitting vents to let trapped air escape. Siphons were not a Roman invention: Greek engineers had already built one at Pergamon, in the second century BC.\n\nRome had a siphon of its own. Trastevere, the district across the Tiber, was supplied through lead pipes laid in the river bridges. When the bridges were repaired, that supply had to be cut off."
+   },
+   {
+    "title": "Cleaning and sharing the water",
+    "wiki": "Roman_aqueduct",
+    "image_queries": [
+     "castellum aquae Pompeii",
+     "castellum divisorum Nimes",
+     "Barbegal mills ruins",
+     "Las Medulas Roman gold mine"
+    ],
+    "topic_words": [
+     "castellum",
+     "Barbegal",
+     "Medulas",
+     "aqueduct"
+    ],
+    "text": "Spring and river water carried sand and mud, so most aqueducts had settling tanks along the way. There the water slowed down and dropped its sediment. They did not always work. The Anio Novus, which drew from a river, still reached Rome discoloured whenever it rained.\n\nGetting water to the city was only half the job. Inside the city, the water ran into distribution tanks called castella. From these, lead or ceramic pipes carried it on to fountains, baths and private houses. The architect Vitruvius preferred clay pipes for drinking water, warning that water carried through lead could be harmful.\n\nThere was an order of priority. Public fountains came first, then the public baths, then private homes. When water ran short, supply could be diverted from one part of the system to another.\n\nPrivate water was not automatic. In Rome, private users needed a grant from the emperor. They paid according to the width of their pipe: the wider the pipe, the higher the fee.\n\nNothing was meant to go to waste. Overflow from the tanks ran on to flush the drains and sewers.\n\nFlowing water also did work. At Barbegal, near Arles in southern France, an aqueduct drove some 16 water wheels in the second century AD, grinding flour. Further afield, water channels powered gold mining. At Las Médulas in north-west Spain, gravity channels carried water over long distances to work the gold deposits."
+   },
+   {
+    "title": "Frontinus and the water thieves",
+    "wiki": "Frontinus",
+    "image_queries": [
+     "Frontinus De aquaeductu manuscript",
+     "Roman lead pipe inscription fistula",
+     "Roman lead water pipe",
+     "Aqua Claudia arches ruins"
+    ],
+    "topic_words": [
+     "Frontinus",
+     "fistula",
+     "lead pipe",
+     "aqueduct"
+    ],
+    "text": "To see how Rome's own system was run, we can read the report of the man in charge. Near the end of the first century AD, the emperor Nerva made Sextus Julius Frontinus water commissioner, or curator aquarum. Frontinus then wrote a report on the city's aqueducts, known as De aquaeductu.\n\nHe worked by measuring and checking, not by guesswork. He had plans drawn of the aqueducts, showing where they crossed valleys and rivers. He compared what the official records said each aqueduct carried with what he measured himself. The figures did not match.\n\nFrontinus blamed fraud. Some users fitted pipes wider than they had paid for. Some water workers ran secret branch pipes under the pavements and sold the water, a racket Frontinus called puncturing. Farmers tapped the channels to irrigate their fields.\n\nThe law was strict. Fines for harming an aqueduct could reach 100 thousand sesterces. In open country, a strip about four and a half metres, or fifteen feet, wide had to be kept clear on each side of the aqueduct. Inside the city, the strip was five feet. Tree roots did particular damage, bursting channel walls apart.\n\nRepairs fell to permanent gangs of workers. The gang organised by the emperor Claudius alone numbered 460 men. It included overseers, reservoir keepers, pavers and plasterers. When a stretch near the city needed repair, they could carry the water around it in temporary troughs made of lead."
+   },
+   {
+    "title": "Rome's water, then and now",
+    "wiki": "List_of_aqueducts_in_the_city_of_Rome",
+    "image_queries": [
+     "Trevi Fountain",
+     "Aqua Virgo arch Rome",
+     "Aqua Marcia arches",
+     "Parco degli Acquedotti"
+    ],
+    "topic_words": [
+     "Trevi",
+     "Virgo",
+     "Marcia",
+     "aqueduct"
+    ],
+    "text": "Rome's first aqueduct, the Aqua Appia, was completed in 312 BC. The longest, the Aqua Marcia, was begun in 144 BC and ran about 90 kilometres.\n\nTwo more, the Aqua Claudia and the Anio Novus, were begun by Caligula and finished by Claudius. By the 3rd century AD, eleven aqueducts served the city. Most of their length ran underground. Only a small share stood on arches.\n\nThey supplied a city whose population is thought to have reached about a million. How much water arrived is still debated, because Frontinus measured the cross-section of pipes, not the speed of the water. The highest modern estimates are around a million cubic metres a day.\n\nNot all of it was for drinking. The Aqua Alsietina, built under Augustus, carried poor-quality water to an artificial lake used for staged sea battles.\n\nEvery aqueduct needed constant upkeep. The Nîmes aqueduct stopped working around the beginning of the 6th century. The Pont du Gard still stands, but it never carried water again.\n\nIn Rome, one ancient line is still at work. The Aqua Virgo was completed in 19 BC under Agrippa. Popes restored it several times, including Nicholas V in the 15th century. Today it still feeds the Trevi Fountain.\n\nIn short, a Roman aqueduct was patient surveying, a steady downhill flow, and a city that guarded every drop."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "Roman aqueducts worked by gravity alone.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Aqueducts moved water through gravity alone, along a slight overall downward gradient within conduits of stone, brick, concrete or lead; the steeper the gradient, the faster the flow."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Roman engineers would create a gentle downward slope all the way from start to finish, since the only force powering the water’s progress was gravity."
+     }
+    ]
+   },
+   {
+    "sentence": "Water flowed through a channel that sloped gently downhill, all the way from its source to the city.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Aqueducts moved water through gravity alone, along a slight overall downward gradient within conduits of stone, brick, concrete or lead; the steeper the gradient, the faster the flow."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Roman engineers would create a gentle downward slope all the way from start to finish"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html (ch. 15): 'The intake of New Anio ... The water is taken from the river'; (ch. 11): 'Its source is the Alsietinian Lake'"
+     }
+    ]
+   },
+   {
+    "sentence": "Most of that channel was hidden underground, following the shape of the land.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Most conduits were buried beneath the ground and followed the contours of the terrain"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Engineers followed the land’s natural grade wherever possible, building channels underground—even if that meant having to make long detours."
+     }
+    ]
+   },
+   {
+    "sentence": "Where a hill or a valley stood in the way, engineers used tunnels, bridges or sealed pipes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "obstructing peaks were circumvented or, less often, tunneled through. Where valleys or lowlands intervened, the conduit was carried on bridgework, or its contents fed into high-pressure lead, ceramic, or stone pipes and siphoned across."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "If hills intervene between the city walls and the spring head, tunnels under ground must be made"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "the low intervals must be brought to a level by means of substructions"
+     }
+    ]
+   },
+   {
+    "sentence": "Before any digging began, the route had to be surveyed, so the water would flow at a steady rate the whole way.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The territory over which the aqueduct ran had to be carefully surveyed to ensure the water would flow at a consistent and acceptable rate for the entire distance."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "I shall now describe how water is to be conveyed to houses and cities, for which purpose levelling is necessary."
+     }
+    ]
+   },
+   {
+    "sentence": "The Roman architect Vitruvius describes the tools for this job, including a levelling instrument called the chorobates.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Methods of aqueduct surveying and construction are noted by Vitruvius"
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "They checked horizontal levels with a chorobates"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "This is performed either with the dioptra, the level (libra aquaria), or the chorobates."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "by plumbers at the instance of Vitruvius, the architect."
+     }
+    ]
+   },
+   {
+    "sentence": "It was a wooden frame roughly six metres, or 20 feet, long.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "a chorobates, a flatbedded wooden frame some 20 feet long"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "The chorobates is a rod about •twenty feet in length"
+     }
+    ]
+   },
+   {
+    "sentence": "Plumb lines hung down its sides, and a groove on top could be filled with water to show whether it stood level.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "fitted with both a water level and plumblines"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "through which correspondent plumb lines hang down from the rod."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "let a channel be cut on top of the rod •five feet long, one inch wide, and half an inch high, and let water be poured into it; if the water touches each extremity of the channel equally, it is known to be level."
+     }
+    ]
+   },
+   {
+    "sentence": "It ran for about 50 kilometres to the Roman city.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "The Pont du Gard is an ancient Roman aqueduct bridge built in the first century AD to carry water over 50 km (31 mi) to the Roman colony of Nemausus (Nîmes)."
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "the aqueduct carried 30,000 to 40,000 m3 of running water per day by gravity from a spring in Uzès, over a distance of 50 kilometres to Nîmes."
+     }
+    ]
+   },
+   {
+    "sentence": "On average, its channel dropped less than 35 centimetres in every kilometre.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The gradient of the Pont du Gard is only 34 cm per km, descending only 17 m vertically in its entire length of 50 km (31 mi)"
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "With an average gradient of 25 cm per kilometre"
+     }
+    ]
+   },
+   {
+    "sentence": "That is roughly a ruler's length of fall for every kilometre travelled.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The gradient of the Pont du Gard is only 34 cm per km"
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "With an average gradient of 25 cm per kilometre"
+     }
+    ]
+   },
+   {
+    "sentence": "The water it carried served the fountains, baths and homes of Nîmes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "The aqueduct formerly carried an estimated 40,000 m3 (8,800,000 imp gal; 11,000,000 US gal) of water a day over 50 km (31 mi) to the fountains, baths and homes of the citizens of Nemausus (Nîmes)."
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "fountains, thermal baths, running water in wealthy homes and clean streets"
+     }
+    ]
+   },
+   {
+    "sentence": "Like most aqueducts, it wound around hills instead of climbing over them, even when that made the route much longer.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "The straight-line distance between the two is only about 20 km (12 mi), but the aqueduct takes a winding route measuring around 50 km (31 mi). This was necessary to circumvent the southernmost foothills of the Massif Central, known as the Garrigues de N"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Engineers followed the land’s natural grade wherever possible, building channels underground—even if that meant having to make long detours."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of its channel ran underground, under a stone roof.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "Much of the Nîmes aqueduct was built underground, as was typical of Roman aqueducts. It was constructed by digging a trench in which a stone channel was built and enclosed by an arched roof of stone slabs, which was then covered with earth. Some sections of the channel are tunnelled through solid rock. In all, 35 km (22 mi) of the aqueduct was constructed below the ground."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "For most of its route, water ran along underground or ground-level channels."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "The channel along which the water flowed was always kept covered"
+     }
+    ]
+   },
+   {
+    "sentence": "Inside, the channel was lined with waterproof concrete, finished smooth.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The concrete used for conduit linings was usually waterproof, with a very smooth finish."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "or else the concrete lining is damaged, causing leaks"
+     }
+    ]
+   },
+   {
+    "sentence": "Hard water left a mineral crust inside the channel, and even a slight crust could slow the flow.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "removed accretions of calcium carbonate (also known as travertine) in systems fed by hard water sources; modern research has found that quite apart from the narrowing of apertures, even slight roughening of the aqueduct's ideally smooth-mortared interior surface by travertine deposits could significantly reduce the water's velocity, and thus its rate of flow, by up to 1/4."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "either the accumulation of deposit, which sometimes hardens into a crust, contracts the channel of the water"
+     }
+    ]
+   },
+   {
+    "sentence": "Buried channels therefore had access points at regular intervals, so workers could reach a blockage or a leak without digging up the whole line.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "On the standard, buried conduits, inspection and access points were provided at regular intervals, so that suspected blockages or leaks could be investigated with minimal disruption of the supply."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "to build reservoirs at distances of twenty thousand feet from each other, because if damage be done to any part, it will not then be necessary to take the whole work to pieces, and the defective places will be more easily found."
+     }
+    ]
+   },
+   {
+    "sentence": "When a hill could not be avoided, the builders tunnelled through it, keeping the same steady fall.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "obstructing peaks were circumvented or, less often, tunneled through."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "If hills intervene between the city walls and the spring head, tunnels under ground must be made preserving the fall above assigned"
+     }
+    ]
+   },
+   {
+    "sentence": "When a valley could not be avoided, they lifted the channel onto arches.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Where valleys or lowlands intervened, the conduit was carried on bridgework"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Only when they had no other choice—when they had to cross a valley or avoid a sudden drop—did they build the spectacular archways"
+     }
+    ]
+   },
+   {
+    "sentence": "The Pont du Gard carried the Nîmes aqueduct across the river Gardon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "It crosses the river Gardon near the town of Vers-Pont-du-Gard in southern France."
+     },
+     {
+      "name": "UNESCO World Heritage Centre: Pont du Gard (Roman Aqueduct)",
+      "url": "https://whc.unesco.org/en/list/344/",
+      "quote": "A three-storey aqueduct bridge rising to nearly 48.77 m, it enabled the water conduit to cross the Gardon River."
+     }
+    ]
+   },
+   {
+    "sentence": "It stands about 49 metres high, on three tiers of arches.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "The bridge has three tiers of arches made from Shelly limestone and stands 48.8 m (160 ft) high."
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "At 49 metres, it is the highest Roman bridge-aqueduct in the world. It is made up of 3 rows of arches one above the other"
+     }
+    ]
+   },
+   {
+    "sentence": "The aqueduct it served delivered up to about 40 thousand cubic metres of water a day.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "The aqueduct formerly carried an estimated 40,000 m3 (8,800,000 imp gal; 11,000,000 US gal) of water a day"
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "the aqueduct carried 30,000 to 40,000 m3 of running water per day"
+     }
+    ]
+   },
+   {
+    "sentence": "The bridge was long credited to Agrippa, around 19 BC, but newer excavations point to the middle of the first century AD.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "The construction of the aqueduct has long been credited to the Roman emperor Augustus's son-in-law and aide, Marcus Vipsanius Agrippa, around the year 19 BC."
+     },
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "Newer excavations suggest the construction may have taken place between 40 and 60 AD."
+     },
+     {
+      "name": "Site du Pont du Gard (official site): The monument",
+      "url": "https://pontdugard.fr/en/discover/monument",
+      "quote": "Built around 50 AD, under the reigns of Claudius or Nero"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Built in 19 B.C., the Pont du Gard aqueduct piped water to the city of Nîmes in southern France."
+     }
+    ]
+   },
+   {
+    "sentence": "Arches like these were only a small part of most systems, though.",
+    "sources": [
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "These aboveground arches were, in fact, only a small section of an aqueduct system."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Their combined conduit length is estimated between 780 and 800 km (484.7 and 497.1 mi), of which approximately 47 km (29 mi) were carried above ground level, on masonry supports."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation: 'These aboveground arches were, in fact, only a small section of an aqueduct system.'"
+     }
+    ]
+   },
+   {
+    "sentence": "For deeper or longer valleys, engineers could use an inverted siphon instead.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Where particularly deep or lengthy depressions had to be crossed, inverted siphons could be used, instead of arcades"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "but if there be long valleys"
+     }
+    ]
+   },
+   {
+    "sentence": "The channel emptied into a header tank above the valley.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "the conduit fed water into a header tank, which fed it into pipes."
+     },
+     {
+      "name": "National Technical University of Athens, Ancient Hydraulic Works database: Madradag aqueduct",
+      "url": "https://www.itia.ntua.gr/ahw/work/111",
+      "quote": "The second chamber was united with an inverted siphon, with approximate pressure 190m, which was carrying water from the main tank to the acropolis."
+     }
+    ]
+   },
+   {
+    "sentence": "From there, sealed pipes ran down the slope and crossed the valley floor on a low bridge.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The pipes crossed the valley at lower level, supported by a low \"venter\" bridge"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "let it be carried level by means of a low substruction as great a distance as possible; this is the part called the venter"
+     }
+    ]
+   },
+   {
+    "sentence": "Then they climbed the far side to a receiving tank, set slightly lower than the first.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "then rose to a receiving tank at a slightly lower elevation."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "when it arrives at the opposite acclivity, the water therein being but slightly swelled on account of the length of the venter, it may be directed upwards."
+     }
+    ]
+   },
+   {
+    "sentence": "The pipes were usually made of lead, and the pressure was greatest at the bottom.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Siphon pipes were usually made of soldered lead"
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "venting at their lowest levels, where the pressures were greatest."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "An aqueduct which is made of lead, should be thus constructed"
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "If the venter were not made use of in valleys, nor the level substruction, but instead of that the aqueduct were brought to an elbow, the water would burst and destroy the joints of the pipes."
+     }
+    ]
+   },
+   {
+    "sentence": "Vitruvius warned that a sharp bend there could burst the joints.",
+    "sources": [
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "If the venter were not made use of in valleys, nor the level substruction, but instead of that the aqueduct were brought to an elbow, the water would burst and destroy the joints of the pipes."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Vitruvius describes the construction of siphons and the problems of blockage, blow-outs and venting at their lowest levels"
+     }
+    ]
+   },
+   {
+    "sentence": "He also advised fitting vents to let trapped air escape.",
+    "sources": [
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "Over the venter long stand pipes should be placed, by means of which, the violence of the air may escape."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Vitruvius describes the construction of siphons and the problems of blockage, blow-outs and venting at their lowest levels"
+     }
+    ]
+   },
+   {
+    "sentence": "Siphons were not a Roman invention: Greek engineers had already built one at Pergamon, in the second century BC.",
+    "sources": [
+     {
+      "name": "Wikipedia: Siphon",
+      "url": "https://en.wikipedia.org/wiki/Siphon",
+      "quote": "Physical evidence for the use of siphons by Greeks are the Justice cup of Pythagoras in Samos in the 6th century BC and usage by Greek engineers in the 3rd century BC at Pergamon."
+     },
+     {
+      "name": "National Technical University of Athens, Ancient Hydraulic Works database: Madradag aqueduct",
+      "url": "https://www.itia.ntua.gr/ahw/work/111",
+      "quote": "Madradag aqueduct was built to the acropolis in 197-159 BC by Eumenes II."
+     },
+     {
+      "name": "National Technical University of Athens, Ancient Hydraulic Works database: Madradag aqueduct",
+      "url": "https://www.itia.ntua.gr/ahw/work/111",
+      "quote": "The second chamber was united with an inverted siphon"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.itia.ntua.gr/ahw/work/111: 'Madradag aqueduct was built to the acropolis in 197-159 BC by Eumenes II.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Trastevere, the district across the Tiber, was supplied through lead pipes laid in the river bridges.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Trastevere, the city region west of the Tiber, was primarily served by extensions of several of the city's eastern aqueducts, carried across the river by lead pipes buried in the roadbed of the river bridges, thus forming an inverted siphon."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "It is customary, however, in the district across the Tiber, in an emergency, whenever the bridges are undergoing repairs and the water supply is cut off from this side of the river, to draw from Alsietina to maintain the flow of the public fountains."
+     }
+    ]
+   },
+   {
+    "sentence": "When the bridges were repaired, that supply had to be cut off.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Whenever this cross-river supply had to be shut down for routine repair and maintenance works"
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "whenever the bridges are undergoing repairs and the water supply is cut off from this side of the river"
+     }
+    ]
+   },
+   {
+    "sentence": "Spring and river water carried sand and mud, so most aqueducts had settling tanks along the way.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Most aqueduct systems included sedimentation tanks, which helped to reduce any water-borne debris."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "tanks called piscinae limariae were placed along the route into which impurities were regularly decanted."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "originally built to filter out the sand carried along from its source."
+     }
+    ]
+   },
+   {
+    "sentence": "There the water slowed down and dropped its sediment.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "Here, taking fresh breath, so to speak, after the run, they deposit their sediment."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "tanks called piscinae limariae were placed along the route into which impurities were regularly decanted."
+     }
+    ]
+   },
+   {
+    "sentence": "The Anio Novus, which drew from a river, still reached Rome discoloured whenever it rained.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "the Anio Novus, highest of all Rome's aqueducts and one of the most reliable but prone to muddy, discoloured waters, particularly after rain, despite its use of settling tanks."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "The water is taken from the river"
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "But even despite this precaution, the water reaches the City in a discoloured condition whenever there are rains."
+     }
+    ]
+   },
+   {
+    "sentence": "Inside the city, the water ran into distribution tanks called castella.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "they more usually fed into public distribution terminals, known as castellum aquae"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "castella aquarum, the tanks from which water was distributed to different parts of the city."
+     }
+    ]
+   },
+   {
+    "sentence": "From these, lead or ceramic pipes carried it on to fountains, baths and private houses.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "which acted as settling tanks and cisterns and supplied various branches and spurs, via lead or ceramic pipes."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "in which are placed pipes for the supply of the fountains, in the second those for the supply of the baths, thus affording a yearly revenue to the people; in the third, those for the supply of private houses."
+     }
+    ]
+   },
+   {
+    "sentence": "The architect Vitruvius preferred clay pipes for drinking water, warning that water carried through lead could be harmful.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Ceramic pipes, unlike lead, left no taint in the water they carried, and were therefore preferred over lead for drinking water."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "Water conducted through earthen pipes is more wholesome than that through lead"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html (VIII.6.10): 'Water conducted through earthen pipes is more wholesome than that through lead; indeed that conveyed in lead must be injurious'"
+     }
+    ]
+   },
+   {
+    "sentence": "Public fountains came first, then the public baths, then private homes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The supply to public fountains took priority over the supply to public baths, and both took priority over supplies to wealthier, fee-paying private users."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "in which are placed pipes for the supply of the fountains, in the second those for the supply of the baths, thus affording a yearly revenue to the people; in the third, those for the supply of private houses. This is to be so managed that the water for public use may never be deficient"
+     }
+    ]
+   },
+   {
+    "sentence": "When water ran short, supply could be diverted from one part of the system to another.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "its supply diverted if necessary to any other part of the system in which water-demand was, for the time being, outstripping supply."
+     },
+     {
+      "name": "Vitruvius, De architectura, Book VIII (trans. J. Gwilt), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/8*.html",
+      "quote": "This is to be so managed that the water for public use may never be deficient"
+     }
+    ]
+   },
+   {
+    "sentence": "In Rome, private users needed a grant from the emperor.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Water grants were issued by the emperor or State to named individuals"
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "Whoever wishes to draw water for private use must seek for a grant and bring to the commissioner a writing from the sovereign"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html (ch. 105): 'Whoever wishes to draw water for private use must seek for a grant and bring to the commissioner a writing from the sovereign'"
+     }
+    ]
+   },
+   {
+    "sentence": "They paid according to the width of their pipe: the wider the pipe, the higher the fee.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "the wider the pipe, the greater the flow and the higher the fee."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Homeowners who could afford running water paid for the service based on the diameter of their access pipe"
+     }
+    ]
+   },
+   {
+    "sentence": "Overflow from the tanks ran on to flush the drains and sewers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Used water and water surpluses fed ornamental and market gardens, and scoured the drains and public sewers."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "for there must necessarily be some overflow from the reservoirs, this being proper not only for the health of our City, but also for use in the flushing of the sewers."
+     }
+    ]
+   },
+   {
+    "sentence": "At Barbegal, near Arles in southern France, an aqueduct drove some 16 water wheels in the second century AD, grinding flour.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "At Barbegal in Roman Gaul, a reservoir fed an aqueduct that drove a cascaded series of 15 or 16 overshot water mills, grinding flour for the Arles region."
+     },
+     {
+      "name": "Johannes Gutenberg University Mainz press release on the Barbegal watermills",
+      "url": "https://press.uni-mainz.de/the-hydraulics-of-the-worlds-first-industrial-plant-a-unique-construction-in-the-barbegal-water-mills/",
+      "quote": "The Barbegal watermills in southern France are a unique complex dating back to the 2nd century AD."
+     },
+     {
+      "name": "Johannes Gutenberg University Mainz press release on the Barbegal watermills",
+      "url": "https://press.uni-mainz.de/the-hydraulics-of-the-worlds-first-industrial-plant-a-unique-construction-in-the-barbegal-water-mills/",
+      "quote": "The mill complex consisted of 16 water wheels in a parallel arrangement of eight wheels each, separated by central buildings and fed by an aqueduct."
+     }
+    ]
+   },
+   {
+    "sentence": "Further afield, water channels powered gold mining.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Water was used in hydraulic mining to strip the overburden"
+     },
+     {
+      "name": "UNESCO World Heritage Centre: Las Medulas",
+      "url": "https://whc.unesco.org/en/list/803/",
+      "quote": "In the 1st century AD, the Roman Imperial authorities began to exploit the gold deposits of this region, using a technique based on hydraulic power."
+     }
+    ]
+   },
+   {
+    "sentence": "At Las Médulas in north-west Spain, gravity channels carried water over long distances to work the gold deposits.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Mining sites, such as Dolaucothi and Las Medulas in north-west Spain, show multiple aqueducts that fed water from local rivers to the mine head."
+     },
+     {
+      "name": "UNESCO World Heritage Centre: Las Medulas",
+      "url": "https://whc.unesco.org/en/list/803/",
+      "quote": "Water from springs, rain and melting snow was collected in large reservoirs, connected to the mines by a system of well-built gravity canals over long distances."
+     }
+    ]
+   },
+   {
+    "sentence": "Near the end of the first century AD, the emperor Nerva made Sextus Julius Frontinus water commissioner, or curator aquarum.",
+    "sources": [
+     {
+      "name": "Wikipedia: Frontinus",
+      "url": "https://en.wikipedia.org/wiki/Frontinus",
+      "quote": "In 97, he was appointed curator aquarum (supervisor of the aqueducts) by the emperor Nerva"
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "Nerva Augustus (an emperor of whom I am at a loss to say whether he devotes more industry or love to the State) has laid upon me the duties of water commissioner"
+     }
+    ]
+   },
+   {
+    "sentence": "Frontinus then wrote a report on the city's aqueducts, known as De aquaeductu.",
+    "sources": [
+     {
+      "name": "Wikipedia: De aquaeductu",
+      "url": "https://en.wikipedia.org/wiki/De_aquaeductu",
+      "quote": "De aquaeductu (English: On aqueducts) is a two-book official report given to the emperor Nerva or Trajan on the state of the aqueducts of Rome, and was written by Sextus Julius Frontinus at the end of the 1st century AD."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "In the first century A.D. the senator Sextus Julius Frontinus mentioned this practice in his treatise De aquaeductu"
+     }
+    ]
+   },
+   {
+    "sentence": "He had plans drawn of the aqueducts, showing where they crossed valleys and rivers.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "I also had plans made of the aqueducts, on which it is shown where there are valleys and how great these are; where rivers are crossed"
+     },
+     {
+      "name": "Wikipedia: Frontinus",
+      "url": "https://en.wikipedia.org/wiki/Frontinus",
+      "quote": "One of the first jobs he undertook when he was appointed water commissioner was to prepare maps of the system"
+     }
+    ]
+   },
+   {
+    "sentence": "He compared what the official records said each aqueduct carried with what he measured himself.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "I will now set down what discharge each aqueduct, according to the imperial records, was thought to have up to the time of my administration, and also how much it actually did deliver; then the true measure, which I reached by careful investigation"
+     },
+     {
+      "name": "Wikipedia: Frontinus",
+      "url": "https://en.wikipedia.org/wiki/Frontinus",
+      "quote": "He, therefore, made a meticulous survey of the intake and the supply of each line, and then investigated the discrepancies."
+     }
+    ]
+   },
+   {
+    "sentence": "The figures did not match.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "Now there were, in the aggregate, 12,755 quinariae set down in the records, but 14,018 quinariae actually delivered"
+     },
+     {
+      "name": "Wikipedia: De aquaeductu",
+      "url": "https://en.wikipedia.org/wiki/De_aquaeductu",
+      "quote": "He, therefore, made a meticulous survey of the intake and the supply of each line, and then investigated the apparent discrepancies."
+     }
+    ]
+   },
+   {
+    "sentence": "Frontinus blamed fraud.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Frontinus thought dishonest private users and corrupt state employees were responsible for most of the losses"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "In the first century A.D. the senator Sextus Julius Frontinus mentioned this practice in his treatise De aquaeductu as “fraus aquariorum”: plumbing fraud."
+     }
+    ]
+   },
+   {
+    "sentence": "Some users fitted pipes wider than they had paid for.",
+    "sources": [
+     {
+      "name": "Wikipedia: De aquaeductu",
+      "url": "https://en.wikipedia.org/wiki/De_aquaeductu",
+      "quote": "or insert pipes of larger diameter than approved."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "There are records of homeowners slyly installing wider pipes than those for which they paid."
+     }
+    ]
+   },
+   {
+    "sentence": "Some water workers ran secret branch pipes under the pavements and sold the water, a racket Frontinus called puncturing.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "The following mode of gaining money, practised by the water-men, is also to be abolished; the one called \"puncturing.\" There are extensive areas in various places where secret pipes run under the pavements all over the City. I discovered that these pipes were furnishing water by special branches to all those engaged in business in those localities through which the pipes ran, being bored for that purpose here and there by the so-called \"puncturers\""
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "methods included the fitting of unlicensed or additional outlets, some of them many miles outside the city, and the illegal widening of lead pipes. Any of this might involve the bribery or connivance of unscrupulous aqueduct officials or workers."
+     }
+    ]
+   },
+   {
+    "sentence": "Farmers tapped the channels to irrigate their fields.",
+    "sources": [
+     {
+      "name": "Wikipedia: Frontinus",
+      "url": "https://en.wikipedia.org/wiki/Frontinus",
+      "quote": "He was especially concerned by diversion of the supply by unscrupulous farmers and tradesmen, among many others. They would insert pipes into the channel of the aqueducts to tap the supply."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "We have found irrigated fields"
+     }
+    ]
+   },
+   {
+    "sentence": "Fines for harming an aqueduct could reach 100 thousand sesterces.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Substantial fines could be imposed for even single offences against the laws relating to aqueducts: for example, 10,000 sesterces for allowing a tree to damage the conduit, and 100,000 sesterces for polluting the water within the conduit, or allowing one's slave to do the same."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "he shall be condemned to pay a fine of 100,000 sestertii to the Roman people"
+     }
+    ]
+   },
+   {
+    "sentence": "In open country, a strip about four and a half metres, or fifteen feet, wide had to be kept clear on each side of the aqueduct. Inside the city, the strip was five feet.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "a protective \"clear corridor\" was marked out with boundary slabs (cippi) usually 15 ft (4.6 m) each side of the channel"
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "it is decreed that there shall be kept clear a space of •fifteen feet on each side of"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html (ch. 127): 'there shall be kept clear a space of fifteen feet on each side of the springs, arches, and walls; and that about the subterranean conduits and channels, inside the City, and inside buildings adjoining the City, there shall be left a vacant space of five feet on either side' + https://en.wikipedia.org/wiki/Roman_aqueduct: 'On rural land, a protective \"clear corridor\" was marked out with boundary slabs (cippi) usually 15 ft each side of the channel, reducing to 5 ft each side for lead pipes and in b"
+     }
+    ]
+   },
+   {
+    "sentence": "Tree roots did particular damage, bursting channel walls apart.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "The trees do the most damage, because their roots burst asunder the top coverings as well as the sides."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Frontinus describes the penetration of conduits by tree-roots as particularly damaging."
+     }
+    ]
+   },
+   {
+    "sentence": "Repairs fell to permanent gangs of workers.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "It remains to speak of the maintenance of the conduits; but before I say anything about this, a little explanation should be given about the gangs of slaves established for this purpose. There are two of those gangs, one belonging to the State, the other to Caesar."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "the City of Rome's contingent of imperial aquarii (aqueduct workers) comprised a familia aquarum of 460"
+     }
+    ]
+   },
+   {
+    "sentence": "The gang organised by the emperor Claudius alone numbered 460 men.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "The number in Caesar's gang is 460; it was organized by Claudius"
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Under the emperor Claudius, the City of Rome's contingent of imperial aquarii (aqueduct workers) comprised a familia aquarum of 460, both slave and free"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html (ch. 116): 'a little explanation should be given about the gangs of slaves established for this purpose ... The number in Caesar's gang is 460; it was organized by Claudius at the time he brought his aqueduct into the City.'"
+     }
+    ]
+   },
+   {
+    "sentence": "It included overseers, reservoir keepers, pavers and plasterers.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "Both gangs are divided into several classes of workmen: overseers, reservoir-keepers, inspectors, pavers, plasterers, and other workmen"
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The familia aquarum comprised \"overseers, reservoir‐keepers, line‐walkers, pavers, plasterers, and other workmen\""
+     }
+    ]
+   },
+   {
+    "sentence": "When a stretch near the city needed repair, they could carry the water around it in temporary troughs made of lead.",
+    "sources": [
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "provisional works are built up to the level of the conduit which is being put out of use, and a channel, formed of leaden troughs, running along the course of the portion that has been cut off, again provides a continuous passage."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Frontinus describes the use of temporary leaden conduits to carry the water past damaged stretches"
+     }
+    ]
+   },
+   {
+    "sentence": "Rome's first aqueduct, the Aqua Appia, was completed in 312 BC.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Rome's first aqueduct was built in 312 BC"
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "312 BC Aqua Appia"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "the most ancient of which was the mile-long Aqua Appia, first operational in 312 B.C."
+     }
+    ]
+   },
+   {
+    "sentence": "The longest, the Aqua Marcia, was begun in 144 BC and ran about 90 kilometres.",
+    "sources": [
+     {
+      "name": "Wikipedia: Aqua Marcia",
+      "url": "https://en.wikipedia.org/wiki/Aqua_Marcia",
+      "quote": "The Aqua Marcia (Italian: Acqua Marcia) is a 91 km (57 mi) long Roman aqueduct, and the longest of eleven aqueducts that supplied the city of Rome. The aqueduct was built between 144–140 BC."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "144 B.C. Work begins on Rome’s longest aqueduct, the 56-mile-long Aqua Marcia."
+     }
+    ]
+   },
+   {
+    "sentence": "Two more, the Aqua Claudia and the Anio Novus, were begun by Caligula and finished by Claudius.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "The emperor Caligula added or began two aqueducts completed by his successor Claudius"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "During his reign, Caligula began building two aqueducts that were finished by Emperor Claudius, the Aqua Claudia and Aqua Anio Novus."
+     }
+    ]
+   },
+   {
+    "sentence": "By the 3rd century AD, eleven aqueducts served the city.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "By the 3rd century AD, the city had eleven aqueducts"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Rome had as many as 11 aqueduct systems"
+     }
+    ]
+   },
+   {
+    "sentence": "Most of their length ran underground.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Their combined conduit length is estimated between 780 and 800 km (484.7 and 497.1 mi), of which approximately 47 km (29 mi) were carried above ground level, on masonry supports."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Rome, for example, was supplied by aqueducts totaling 315 miles in length. Of that, 269 miles ran underground and 46 total miles aboveground; however, only about 36 miles consisted of arched structures—just under 12 percent in all."
+     }
+    ]
+   },
+   {
+    "sentence": "Only a small share stood on arches.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Their combined conduit length is estimated between 780 and 800 km (484.7 and 497.1 mi), of which approximately 47 km (29 mi) were carried above ground level, on masonry supports."
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Rome, for example, was supplied by aqueducts totaling 315 miles in length. Of that, 269 miles ran underground and 46 total miles aboveground; however, only about 36 miles consisted of arched structures—just under 12 percent in all."
+     }
+    ]
+   },
+   {
+    "sentence": "They supplied a city whose population is thought to have reached about a million.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "By the 3rd century AD, the city had eleven aqueducts, sustaining a population of over a million"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Booming populations such as Rome’s—thought to have reached one million in the first century A.D."
+     }
+    ]
+   },
+   {
+    "sentence": "How much water arrived is still debated, because Frontinus measured the cross-section of pipes, not the speed of the water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Modern estimates of the city's supply, based on Frontinus' own calculations in the late 1st century, range from a high of 1,000,000 m3 (220,000,000 imp gal; 260,000,000 US gal) per day"
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "water allowance was measured in quinaria (cross-sectional area of the pipe) at the point of supply and no formula or physical device was employed to account for variations in velocity, rate of flow or actual usage."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "He accordingly compares streams of water merely by the area of their cross sections"
+     }
+    ]
+   },
+   {
+    "sentence": "The highest modern estimates are around a million cubic metres a day.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Modern estimates of the city's supply, based on Frontinus' own calculations in the late 1st century, range from a high of 1,000,000 m3"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Some have calculated that, once completed, Rome’s aqueducts delivered roughly 1.5 million cubic yards of water per day"
+     }
+    ]
+   },
+   {
+    "sentence": "The Aqua Alsietina, built under Augustus, carried poor-quality water to an artificial lake used for staged sea battles.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Augustus' reign saw the building of the Aqua Virgo, and the short Aqua Alsietina. The latter supplied Trastevere with large quantities of non-potable water for its gardens and was used to create an artificial lake for staged sea-fights to entertain the populace."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book I (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html",
+      "quote": "I fail to see what motive induced Augustus, a most sagacious sovereign, to bring in the Alsietinian water, also called Augusta. For this has nothing to commend it, — is in fact positively unwholesome, and for that reason is nowhere delivered for consumption by the people. It may have been that when Augustus began the construction of his Naumachia, he brought this water in a special conduit, in order not to encroach on the existing supply of wholesome water"
+     }
+    ]
+   },
+   {
+    "sentence": "Every aqueduct needed constant upkeep.",
+    "sources": [
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Roman aqueducts required a comprehensive system of regular maintenance."
+     },
+     {
+      "name": "Frontinus, De aquaeductu, Book II (trans. C. E. Bennett, Loeb 1925), LacusCurtius, University of Chicago",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2*.html",
+      "quote": "The numerous and extensive works are continually falling into decay, and they must be attended to before they begin to demand extensive repair."
+     }
+    ]
+   },
+   {
+    "sentence": "The Nîmes aqueduct stopped working around the beginning of the 6th century.",
+    "sources": [
+     {
+      "name": "UNESCO World Heritage Centre: Pont du Gard (Roman Aqueduct)",
+      "url": "https://whc.unesco.org/en/list/344/",
+      "quote": "The aqueduct of Nîmes ceased to function around the beginning of the 6th century"
+     },
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "It may have been in use as late as the 6th century, with some parts used for significantly longer, but lack of maintenance after the 4th century led to clogging by mineral deposits and debris that eventually stopped the flow of water."
+     }
+    ]
+   },
+   {
+    "sentence": "The Pont du Gard still stands, but it never carried water again.",
+    "sources": [
+     {
+      "name": "UNESCO World Heritage Centre: Pont du Gard (Roman Aqueduct)",
+      "url": "https://whc.unesco.org/en/list/344/",
+      "quote": "The aqueduct of Nîmes ceased to function around the beginning of the 6th century and the Pont du Gard never regained its original use."
+     },
+     {
+      "name": "Wikipedia: Pont du Gard",
+      "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+      "quote": "After the Roman Empire collapsed and the aqueduct fell into disuse, the Pont du Gard remained largely intact"
+     }
+    ]
+   },
+   {
+    "sentence": "In Rome, one ancient line is still at work.",
+    "sources": [
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "The only Roman aqueduct still functioning today is the Aqua Virgo, known in Italian as Acqua Vergine."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "By the late medieval period, only the Aqua Virgo still gave a reliable supply"
+     },
+     {
+      "name": "Wikipedia: Aqua Virgo",
+      "url": "https://en.wikipedia.org/wiki/Aqua_Virgo",
+      "quote": "The Acqua Vergine is the Renaissance restoration of the Aqua Virgo aqueduct."
+     }
+    ]
+   },
+   {
+    "sentence": "The Aqua Virgo was completed in 19 BC under Agrippa.",
+    "sources": [
+     {
+      "name": "Wikipedia: Aqua Virgo",
+      "url": "https://en.wikipedia.org/wiki/Aqua_Virgo",
+      "quote": "It was completed in 19 BC by Marcus Agrippa"
+     },
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "Built in 19 B.C. to a plan by Marcus Vipsanius Agrippa"
+     }
+    ]
+   },
+   {
+    "sentence": "Popes restored it several times, including Nicholas V in the 15th century.",
+    "sources": [
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "The popes restored it several times in the Christian era: Adrian I, in the eighth century; Nicholas V in the 15th century (he is responsible for installing the vertiginous spiral staircase that makes it possible to climb inside); and Pius V in the 16th century."
+     },
+     {
+      "name": "Wikipedia: Roman aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+      "quote": "Pope Nicholas V renovated the main channels of the Roman Aqua Virgo in 1453."
+     }
+    ]
+   },
+   {
+    "sentence": "Today it still feeds the Trevi Fountain.",
+    "sources": [
+     {
+      "name": "National Geographic History: Aqueducts: Quenching Rome's Thirst",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/roman-aqueducts-engineering-innovation",
+      "quote": "The Aqua Virgo still supplies one of the most famous fountains in the world: the 18th-century Trevi Fountain in Rome."
+     },
+     {
+      "name": "Wikipedia: Aqua Virgo",
+      "url": "https://en.wikipedia.org/wiki/Aqua_Virgo",
+      "quote": "the Acqua Vergine culminated in several magnificent mostre: the Trevi Fountain"
+     }
+    ]
+   },
+   {
+    "sentence": "Rome had a siphon of its own.",
+    "sources": [
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Roman_aqueduct: 'Trastevere ... was primarily served by extensions of several of the city's eastern aqueducts, carried across the river by lead pipes buried in the roadbed of the river bridges, thus forming an inverted siphon.'"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Rome's aqueducts totalled 780 km (the held title's figure): Wikipedia gives 780-800 km, but National Geographic gives 315 miles (about 507 km); the total is contested, so no length is stated.",
+   "About 47 km of Rome's network ran above ground: Wikipedia only (National Geographic gives 46 miles above ground, 36 arched); replaced by 'only a small share stood on arches'.",
+   "Conservative supply estimates of 520,000-635,000 cubic metres a day: Wikipedia only.",
+   "Frontinus found 4,607 quinariae at the Aqua Claudia's intake against 2,855 in the records: Frontinus only.",
+   "Vitruvius' recommended minimum gradient: his manuscripts are read as 1 in 200 (Gwilt) or 1 in 4800 (Wikipedia); contested, so not stated.",
+   "The Nimes engineers varied the gradient to keep the Pont du Gard 6 m lower: Wikipedia only.",
+   "The Gier siphon at Lyon used nine lead pipes in parallel on a bridge: Wikipedia only.",
+   "Pipes came in 25 standard diameters with bronze stopcocks: Wikipedia only.",
+   "Some wealthy citizens received free water as a state honour: Wikipedia only.",
+   "Vitruvius' 120-foot spacing of tunnel shafts: Vitruvius only.",
+   "The Ostrogoths cut Rome's aqueducts in 537: Wikipedia only (not independently confirmed here).",
+   "The Aqua Traiana drove flour mills on the Janiculum: Wikipedia only.",
+   "Siphon pressure of 'several atmospheres' and a 'bitumen-lime' joint seal (original script): no source found.",
+   "Aqueducts protected river ecosystems / were 'sustainable' (original script): no source; the Anio Vetus and Anio Novus drew from a river.",
+   "Aqueduct overflow limited water-borne disease (original script): no source quantifies this.",
+   "The Pont du Gard is the highest Roman aqueduct bridge: stated by the official site only; superlative not used."
+  ]
+ }
+}
