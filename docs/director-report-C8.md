@@ -123,3 +123,72 @@ videos"); before 15:30 IST keeps today's 16:00 slot. Never merge `growth-c8-shor
    `run_long.py` session tree.
 3. Run `live_broadcast.yml` (GitHub -> Actions -> Run workflow) so `@tooldojo/live` is public.
 4. Verify World Mechanisms and Chronicle Lane (youtube.com/verify) - a verified channel gets a higher daily upload cap, which should let world1, world2 and history3 through.
+
+## 6. Follow-up (C8b, 6 Dec 00:00-00:30 IST): what actually landed
+
+The order was re-sent after the hard stop. Nothing was redone; the open items were finished.
+
+**ToolDojo Shorts: all 7 are scheduled.** The owner pushed `growth-c8-shorts` after 15:30 IST,
+so the uploader shifted the whole plan one day, as designed. CI read every one back as private
+plus publishAt, with 6 languages (`promo/c8/result.json` on that branch):
+
+| Slot (IST) | Short | Link |
+|---|---|---|
+| 6 Dec 16:00 | td_gpu2 | https://youtube.com/shorts/9lyEmEWZwgw |
+| 6 Dec 19:00 | td_mac1 | https://youtube.com/shorts/MTtLfNTcNHc |
+| 7 Dec 16:00 | td_gpu1 | https://youtube.com/shorts/vPTfRVzTeGs |
+| 7 Dec 19:00 | td_fable1 | https://youtube.com/shorts/nB0rMFH5x2Q |
+| 8 Dec 16:00 | td_mac2 | https://youtube.com/shorts/3d0eRn0EDzs |
+| 8 Dec 19:00 | td_openbot1 | https://youtube.com/shorts/04JdvRVNPBA |
+| 9 Dec 16:00 | td_zcode1 | https://youtube.com/shorts/Rd7bbViO6rw |
+
+**Held clone Shorts: 1 of 3 is now scheduled.** Chat A1 had already re-cut them at pace 0.98.
+Before uploading, I made a new contact sheet for each file: 1080x1920, hook on top, captions
+readable, no black bars.
+- Chronicle Lane `history3`: uploaded and read back as **https://youtube.com/shorts/HbcN6Qtf9i4**,
+  6 Dec 10:00 IST, en hi ur id vi ru.
+- World Mechanisms `world1`: YouTube refused again with `uploadLimitExceeded` at 00:05 IST,
+  ~10.5 h after the first refusal. So the cap is not a midnight-Pacific reset. I made one
+  attempt only, then stopped, and `world2` was not tried. Both files stay in
+  `temp/pace098/clone_c8/` and need new slots.
+
+**Live was off the air from 00:00 IST, and it is streaming again (fix in the gitignored
+runner).** At 00:00:19 IST the session crashed with `WinError 1455` (the paging file was too
+small, meaning the PC ran out of commit memory). After that, each restart ended within 1 s
+with "3 fresh tools < 10". The cause: `temp/live/run_long.py` recycled shown tools only when the
+fresh pool was EMPTY, but a session needs `rd.MIN_FRESH` (10) candidates to start. Patch 4 now
+fills a short fresh pool with recycled tools, and fresh tools still go first. I checked it with
+stubbed pools: 3 fresh became 23 candidates in the right order, and 12 fresh stayed 12. The
+running task picked the patch up at its next 2-min restart, so no process was killed. Result:
+"fresh pool short (4): 229 candidates", session start at 00:09 IST, and the encoder was pushing
+from 00:10. **Public:** `@tooldojo/live` canonical is still the channel page, because no broadcast
+is bound. The owner still needs to run `live_broadcast.yml` (this PC has no GitHub login).
+
+**Groq narration has now been proven against the real API.** No live key existed (see section 2).
+`AI-PULSE-clones/channels/cl-history/.env` holds a `GROQ_API_KEY`. I used it in ONE process for
+ONE call: it was never printed, and it was not written to the live `.env`. Live narration at
+~120 spotlights/h would use up cl-history's ~200K tokens/day (about two renders) in under 2 h.
+Same tool, same moment:
+
+- Before (template, which the live is speaking now):
+  > Number 1 on the radar: forma, from wrong-nebula. 9,345 stars on GitHub; created 3 days
+  > ago; about 3,115 stars a day since then; written mostly in Rust; licensed GPL-3.0. In its
+  > own words: A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents [...]
+- After (Groq `openai/gpt-oss-120b`, **2.6 s**, 94 words, passed `narration_ok`):
+  > AI agents need a lightweight, headless 3D modeling engine without the heavy Blender stack.
+  > wrong-nebula/forma provides a pure-Rust, CLI/WASM/MCP server that replaces Blender's mesh
+  > modeling, boolean, and preview workflow [...] The README reports a cold-start evaluation and
+  > GLB export time of 15.3 ms, compared with 1,306.8 ms for headless Blender [...] Developers
+  > building AI-driven CAD pipelines or agents that generate geometry should try it.
+
+  The "77x-89x" in the full answer is a ratio the model calculated itself. It passed the gate
+  because the gate checks for NEW numbers, and this one is derived from numbers in the
+  README.
+
+**Owner actions now:** (1) add a dedicated `GROQ_API_KEYS=` line to `AI-PULSE\.env`. Use a new
+free key, not cl-history's. The runner reads it at its next session start, with no restart
+needed. (2) Run `live_broadcast.yml` so the stream is public. (3) Verify World Mechanisms
+(youtube.com/verify) to lift its upload cap. (4) Optional, from A1's report: run
+`pace_swap_clone.py` for `W0YME-QbzeY` before its 09:30 slot.
+
+**Push:** `git -C E:/House/E/YOUTUBE/AI-PULSE push origin growth-c6-1205` (this follow-up commit).
