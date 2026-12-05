@@ -1,0 +1,2214 @@
+{
+ "slug": "rome_fell",
+ "channel": "cl-history",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "bSrdP90mT8U",
+  "uploaded": "2026-12-06 02:44:57",
+  "publish_at": "2026-12-09T15:00:00Z",
+  "channel": "cl-history",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=bSrdP90m",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-09T15:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T21:14:59Z",
+   "video_id": "bSrdP90mT8U",
+   "kind": "long",
+   "publish_at": "2026-12-09T15:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-09T15:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the script against its two-source claims and the verifier fixes; contact sheet read frame by frame plus frames at each swapped slot (wrong-subject stills replaced: Alaric II battle -> 410 siege, Breviary of Alaric -> Botticelli Augustine, Flemish Odaker -> Romulus/Odoacer), card-only black segment, thumbnail at 168 px, loudness (-15.0 LUFS, -0.4 dBTP), ASR read-back >=0.964 per chapter",
+   "evidence": "growth/explainers/rome_fell.json"
+  }
+ },
+ "qa": {
+  "duration_min": 11.6,
+  "integrated_lufs": "-15.0",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "690.899674",
+    "695.866341"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\rome_fell\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 0.986,
+     "diffs": [
+      [
+       "demandt",
+       "de mante"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.985,
+     "diffs": [
+      [
+       "palmyrene",
+       "pomeran"
+      ],
+      [
+       "aurelian",
+       "orallian"
+      ],
+      [
+       "reorganised",
+       "reorganized"
+      ],
+      [
+       "centralised",
+       "centralized"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.969,
+     "diffs": [
+      [
+       "fourth",
+       "4th"
+      ],
+      [
+       "goths",
+       "garths"
+      ],
+      [
+       "goths",
+       "garths"
+      ],
+      [
+       "goths",
+       "garths"
+      ],
+      [
+       "gratian",
+       "grecian"
+      ],
+      [
+       "goths",
+       "garths"
+      ],
+      [
+       "eighteen",
+       "18"
+      ],
+      [
+       "stilicho",
+       "stelitio"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.976,
+     "diffs": [
+      [
+       "suebi",
+       "subai"
+      ],
+      [
+       "stilicho",
+       "stelicho"
+      ],
+      [
+       "defence",
+       "defense"
+      ],
+      [
+       "attalus",
+       "aetalus"
+      ],
+      [
+       "shock",
+       "shark"
+      ],
+      [
+       "jerome",
+       "gerome"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.964,
+     "diffs": [
+      [
+       "gaiseric",
+       "gazeric"
+      ],
+      [
+       "eighty thousand",
+       "80 000"
+      ],
+      [
+       "twenty thousand",
+       "20 000"
+      ],
+      [
+       "gaiseric",
+       "gazeric"
+      ],
+      [
+       "gaiseric",
+       "gazeric"
+      ],
+      [
+       "recognise",
+       "recognize"
+      ],
+      [
+       "sixty",
+       "60"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.966,
+     "diffs": [
+      [
+       "orestes",
+       "austs"
+      ],
+      [
+       "orestes",
+       "austs"
+      ],
+      [
+       "odoacer",
+       "odossa"
+      ],
+      [
+       "orestes",
+       "austs"
+      ],
+      [
+       "odoacer",
+       "odossa"
+      ],
+      [
+       "odoacer",
+       "odossa"
+      ],
+      [
+       "were",
+       "was"
+      ],
+      [
+       "odoacer",
+       "odossa"
+      ],
+      [
+       "mehmed",
+       "maimed"
+      ],
+      [
+       "bryan",
+       "brian"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "It held out until 29 May 1453, when the Ottoman sultan Mehmed the Second captured the city.",
+    "severity": "high",
+    "problem": "The subject 'It' grammatically refers to the previous sentence's subject, Constantinople, which was shielded by walls. As worded, the city 'held out' until 1453, but Constantinople had already been captured and sacked by the Fourth Crusade in April 1204. The Byzantine state survived in exile at Nicaea and took the city back in 1261. The claim is true of the Eastern empire, not of the city.",
+    "fix": "The Eastern empire lasted until 29 May 1453, when the Ottoman sultan Mehmed the Second captured Constantinople.",
+    "source": "https://en.wikipedia.org/wiki/Fourth_Crusade : 'in April 1204, they captured and plundered the city's enormous wealth' / 'The crusaders sacked Constantinople for three days'; https://en.wikipedia.org/wiki/Fall_of_Constantinople : 'Constantinople, the capital city of the Byzantine Empire, was captured by the Ottoman Empire on 29 May 1453'"
+   },
+   {
+    "sentence": "So Rome was no longer the seat of government.",
+    "severity": "medium",
+    "problem": "Wrong sequence. The word 'So' makes the move to Ravenna in 402 the reason Rome stopped being the capital. In fact the court had already left Rome for Milan in 286, and Honorius moved from Milan to Ravenna. The writer's own source says this.",
+    "fix": "Rome itself had not been the seat of government for more than a century.",
+    "source": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410) : 'At that time, Rome was no longer the administrative capital of the Western Roman Empire, having been replaced first by Mediolanum (now Milan) in 286 and then by Ravenna in 402.'"
+   },
+   {
+    "sentence": "He wanted land, food and high Roman office for his people.",
+    "severity": "medium",
+    "problem": "This merges two separate aims. Land and food were for his followers, but the high Roman office (magister militum) was for Alaric himself. As worded, his people wanted Roman offices.",
+    "fix": "He wanted land and food for his people, and high Roman office for himself.",
+    "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'Alaric's ambitions for long-term Roman office were never quite acceptable to the Roman imperial courts' and 'his demands (now even more moderate, only frontier land and food,)'; https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome : 'alaric had the satisfaction of receiving the title magister militum, or master of the soldiers, from the eastern court'"
+   },
+   {
+    "sentence": "For the first time in roughly eight centuries, an enemy had taken Rome.",
+    "severity": "medium",
+    "problem": "'An enemy' is too broad. Roman armies took the city in civil wars, for example Sulla in 88 BC and the Flavian troops in AD 69. The sources say a FOREIGN enemy. The figure 'roughly eight centuries' is fine: from the Gallic sack (387 BC probable, 390 BC traditional) to 410 is about 796 to 799 years.",
+    "fix": "For the first time in roughly eight centuries, a foreign enemy had taken Rome.",
+    "source": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410) : 'This was the first time in almost 800 years that Rome had fallen to a foreign enemy'; https://en.wikipedia.org/wiki/Battle_of_the_Allia : 'date 387 BC (probable), 390 BC (traditional)'"
+   },
+   {
+    "sentence": "After the Goths invaded Italy in 402, Emperor Honorius moved his court to Ravenna, a city protected by marshland.",
+    "severity": "low",
+    "problem": "Alaric's invasion began in 401: he reached Italy in November 401 and besieged Milan, and the battles of Pollentia and Verona followed in 402. The sentence also leaves out that the court moved from Milan, which the next sentence depends on.",
+    "fix": "After the Goths invaded Italy in 401 and 402, Emperor Honorius moved his court from Milan to Ravenna, a city protected by marshland.",
+    "source": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410) : 'alaric led his people into an invasion of italy in 401, reaching it in november ... besieged the western roman capital mediolanum' and 'honorius, fearful after the near capture of mediolanum, moved the western roman capital to ravenna'"
+   },
+   {
+    "sentence": "Some pagans blamed the new Christian faith for the disaster.",
+    "severity": "low",
+    "problem": "By 410 Christianity was almost four centuries old. What was new was that it had replaced the old cults as the state religion. The pagan argument was that abandoning the old gods had cost Rome its divine protection.",
+    "fix": "Some pagans blamed Christianity, and the neglect of the old gods, for the disaster.",
+    "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'Both Christians and pagans wrote embittered tracts, blaming paganism or Christianity respectively for the loss of Rome's supernatural protection'"
+   },
+   {
+    "sentence": "Its fleets soon made Gaiseric master of the western Mediterranean.",
+    "severity": "low",
+    "problem": "'Its' is ambiguous. It can be heard as Carthage's or Roman Africa's fleets. The source says Vandal fleets.",
+    "fix": "Vandal fleets soon made Gaiseric master of the western Mediterranean.",
+    "source": "https://www.ebsco.com/research-starters/history/genseric : 'As feared as Attila's horsemen, Vandal fleets made Genseric master of the western Mediterranean.'"
+   },
+   {
+    "sentence": "After that, the Vandals' hold on Africa was secure.",
+    "severity": "low",
+    "problem": "Without a time limit this reads as permanent. The Eastern empire destroyed the Vandal kingdom in 533 to 534, which matters in a video that goes on to praise the East's survival.",
+    "fix": "After that, the Vandals held Africa until the Eastern empire reconquered it more than sixty years later.",
+    "source": "https://en.wikipedia.org/wiki/Vandal_War : 'Vandalic War (533-534), a war between the Vandal Kingdom and the Eastern Roman Empire'"
+   },
+   {
+    "sentence": "Still, the idea of two halves had taken root, and it began a process that ended in a lasting split.",
+    "severity": "low",
+    "problem": "Continuity gap. The script says Constantine reunited the empire, and the next chapter suddenly has an 'Eastern emperor' Valens and a 'Western emperor' Gratian in 378. The year of the lasting split (395) is never stated as such. Viewers may think the halves had separate emperors only from 395, or be confused by Valens and Gratian.",
+    "fix": "Still, the idea of two halves had taken root. After Constantine, the empire was often shared between an emperor in the East and one in the West, and the split became permanent in 395.",
+    "source": "https://www.ebsco.com/research-starters/history/diocletian : 'This practice began the process that would culminate with the de facto split of the Empire in 395.'; https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'Towards the end of the fourth century the need for division was generally accepted.'"
+   },
+   {
+    "sentence": "Even so, the exiled Julius Nepos still claimed to be the Western emperor until his death in 480.",
+    "severity": "low",
+    "problem": "This is accurate but understated. Nepos was the emperor recognised by Constantinople, which never recognised Romulus. Some historians count Nepos, not Romulus, as the last Western emperor. Saying so strengthens the 'even the date is debated' point.",
+    "fix": "Even so, the exiled Julius Nepos still claimed to be the Western emperor until his death in 480, and some historians count him as the last one.",
+    "source": "https://roman-emperors.sites.luc.edu/nepos.htm (Mathisen) : 'Nepos continued to bear the imperial title until the very end, and rightly deserves the title \"last western Roman emperor.\"'; https://en.wikipedia.org/wiki/Romulus_Augustulus : 'Nepos fled to Dalmatia and continued to claim the imperial title in exile, which hampered Romulus's legitimacy and ensured that he was never recognised by the eastern Roman emperor Zeno.'"
+   },
+   {
+    "sentence": "Real power in the West lay with the general Stilicho, whom Theodosius had chosen as the boy's guardian.",
+    "severity": "low",
+    "problem": "The deathbed appointment rests mainly on Stilicho's own claim, voiced by his court poet Claudian, and he claimed guardianship of both sons. Wikipedia's wording is that Stilicho 'asserted himself' as guardian. The sentence states a disputed claim as fact.",
+    "fix": "Real power in the West lay with the general Stilicho, who said Theodosius had made him the boy's guardian.",
+    "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'the magister militum Stilicho, married to Theodosius's niece, asserted himself in the West as the guardian of Honorius ... He also claimed control over Arcadius in Constantinople'"
+   },
+   {
+    "sentence": "In short, the West fell through a chain: crisis, division, Goths fleeing the Huns, a lost army, a sacked Rome, and a vanished African tax base.",
+    "severity": "low",
+    "problem": "This states one causal model, essentially Heather's, as settled fact right after the script says historians disagree. It also leaves out the Rhine crossing and the loss of Gaul and Spain, which the script itself covers. The 410 sack is described earlier as doing limited damage, so as a link it is more a symptom than a cause.",
+    "fix": "In short, the chain runs: crisis, division, Goths fleeing the Huns, a lost army, lost provinces, a sacked Rome, and a vanished African tax base, though historians still weigh each link differently.",
+    "source": "https://bmcr.brynmawr.edu/2005/2005.07.69 : 'Heather insists that the exogenous causes are of the greatest importance, minimizing blame for overtaxation, moral decay, or religious zealotry.'"
+   },
+   {
+    "sentence": "How Did the Roman Empire Fall? The Chain of Causes, 235 to 476",
+    "severity": "low",
+    "problem": "This is alt title 1, not narration. It says 'the Roman Empire' fell in 476, which contradicts the video's own point that the Eastern empire lasted until 1453.",
+    "fix": "How Did the Western Roman Empire Fall? The Chain of Causes, 235 to 476",
+    "source": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed : 'The Eastern Roman Empire at Constantinople survived ... and lasted until 1453.'"
+   },
+   {
+    "sentence": "Follow the chain of causes, from the third-century crisis and the split into two halves to Adrianople, the sack of Rome in 410, the loss of Carthage in 439 and the deposition of Romulus Augustulus in 476.",
+    "severity": "low",
+    "problem": "This is in description_intro. The lasting split (395) came after Adrianople (378), but the list puts it before. It is defensible only if 'split' means Diocletian's division of 285.",
+    "fix": "Follow the chain of causes, from the third-century crisis to Adrianople, the split into two halves, the sack of Rome in 410, the loss of Carthage in 439 and the deposition of Romulus Augustulus in 476.",
+    "source": "https://www.ebsco.com/research-starters/history/diocletian : 'culminate with the de facto split of the Empire in 395'"
+   }
+  ],
+  "checked_urls": 29,
+  "notes": "Coverage: every factual sentence in the chapters is in claims. Only five rhetorical lines are not (link transitions and two questions). I checked all 99 claim quotes by script against the fetched text of the 25 cited pages: 22 claim-source pages plus 3 cited Wikipedia pages fetched through the parse API after HTTP 429. Every quote was found, allowing for footnote and punctuation noise. The exception is the 3 Britannica pages (Diocletian, Battle of Adrianople, North Africa Vandal conquest), which returned HTTP 403 and could not be opened. Every claim that cites Britannica also has a second source that I confirmed. To check fixes I also opened 4 more pages: Fourth Crusade, Ravenna, Vandal War and Battle of the Allia. Writer's soft spots: (1) 'about two-thirds' of Valens's army dead is supported by Ammianus as relayed by EBSCO ('scarcely one-third of the Romans survived'), the BBC (Heather) and the Wikipedia infoboxes ('roughly two-thirds of the Roman force'). OK. (2) 'roughly eight centuries': 387 BC probable or 390 BC traditional to AD 410 is 796 to 799 years. OK, but say 'foreign enemy' (issue above). (3) 'around 406': traditional date 31 Dec 406, some argue 405. OK. (4) Africa 'vital': the exact Britannica wording could not be opened, but the EBSCO Genseric page says Africa Proconsularis 'became vital to Rome's grain supply' and Wikipedia says its loss 'brought immediate financial crisis to the Western Empire'. OK. Brief checklist: crisis from 235, Gallic Empire 260, Palmyrene Empire 267 to 272, reunited by Aurelian in 274, Diocletian 284, Maximian 285, Tetrarchy 293. All correct. 395 split correct, but see the continuity issue. Huns pushing the Goths, the 376 crossing and Adrianople on 9 August 378 are correct. Sack of 24 August 410 for three days, Carthage in October 439, the 442 treaty, the 455 sack and the 468 fleet are correct. Orestes killed near Piacenza on 28 August 476 and Romulus deposed on 4 September 476 are correct. Nepos to 480 is correct, and I suggest adding that some count him as the last emperor. Constantinople on 29 May 1453 under Mehmed II is correct for the date, but the subject must be the empire, not the city. The 'fall vs transformation' paragraph is well supported by the BBC/Heather and BMCR pages. Minor, not raised as issues: 'Arcadius was eighteen' (born about 377, so 17 or 18 in January 395; the LUC source says eighteen). 'Ruled from Constantinople ... until 1453' in the intro skips the 1204 to 1261 exile at Nicaea; it is acceptable as a summary."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the script against its two-source claims and the verifier fixes; contact sheet read frame by frame plus frames at each swapped slot (wrong-subject stills replaced: Alaric II battle -> 410 siege, Breviary of Alaric -> Botticelli Augustine, Flemish Odaker -> Romulus/Odoacer), card-only black segment, thumbnail at 168 px, loudness (-15.0 LUFS, -0.4 dBTP), ASR read-back >=0.964 per chapter",
+  "date": "2026-12-06 02:42 IST"
+ },
+ "script": {
+  "slug": "rome_fell",
+  "search_question": "why did the western roman empire fall",
+  "youtube_title": "Why Did the Western Roman Empire Fall? The Chain of Causes to 476",
+  "alt_titles": [
+   "How Did the Roman Empire Fall? The Chain of Causes, 235 to 476",
+   "The Fall of Rome Explained: Huns, Goths, Vandals and 476"
+  ],
+  "thumb_text": [
+   "WHY THE WEST",
+   "FELL IN 476"
+  ],
+  "description_intro": "The Western Roman Empire did not fall in one day or for one reason. Follow the chain of causes, from the third-century crisis to Adrianople, the split into two halves, the sack of Rome in 410, the loss of Carthage in 439 and the deposition of Romulus Augustulus in 476. You will also see why the Eastern empire lasted until 1453, and why historians still debate whether this was a fall or a transformation.",
+  "tags": [
+   "how did the roman empire fall",
+   "why did the western roman empire fall",
+   "fall of rome",
+   "fall of the western roman empire",
+   "romulus augustulus",
+   "battle of adrianople",
+   "sack of rome 410",
+   "vandals carthage 439",
+   "odoacer 476",
+   "crisis of the third century",
+   "late antiquity",
+   "roman history documentary"
+  ],
+  "chapters": [
+   {
+    "title": "How the Western Empire Fell",
+    "wiki": "Fall_of_the_Western_Roman_Empire",
+    "image_queries": [
+     "Romulus Augustulus solidus",
+     "Western Roman Empire map 476",
+     "Theodosian Walls Istanbul",
+     "Roman Forum ruins Rome"
+    ],
+    "topic_words": [
+     "Roman Empire",
+     "Western Roman",
+     "476",
+     "Byzantine"
+    ],
+    "text": "The Western Roman Empire did not fall in a single day, or for a single reason. Over its last century, a chain of crises stripped its government of land, soldiers and the taxes that paid them.\n\nIn 476, the last Western emperor in Italy was removed, and no one replaced him. The Eastern half of the empire, ruled from Constantinople, carried on until 1453.\n\nHistorians still argue about how much each cause mattered. One German historian, Alexander Demandt, collected 210 different explanations. So let us follow the chain, link by link: a near-collapse, a divided empire, the Huns and Goths, a sacked city, a lost province, a quiet ending."
+   },
+   {
+    "title": "Crisis in the Third Century",
+    "wiki": "Crisis_of_the_Third_Century",
+    "image_queries": [
+     "Aurelian antoninianus coin",
+     "Portrait of the Four Tetrarchs Venice",
+     "Diocletian bust",
+     "Gallic Empire Postumus coin"
+    ],
+    "topic_words": [
+     "Tetrarchs",
+     "Diocletian",
+     "Aurelian",
+     "Gallic Empire"
+    ],
+    "text": "The first link appears long before the end. In 235, a long crisis began, as armies across the empire started raising their own generals as rival emperors. The civil wars opened the frontiers to invaders, from Germanic peoples in the north to the Persians in the east. To pay their soldiers, emperors debased the silver coinage until it was almost worthless.\n\nFor a time, the empire even broke into three. A breakaway Gallic Empire held Gaul and Britain in the west. In the east, a Palmyrene Empire led by Queen Zenobia stretched as far as Egypt. The emperor Aurelian reunited the pieces by 274.\n\nFrom 284, the emperor Diocletian rebuilt the state. He was a career soldier who had spent most of his life in army camps. He reorganised the government, the army and the tax system, and the bureaucracy grew much larger. The empire survived, but at the price of a more centralised and costly state. His reforms laid the foundation for the later Byzantine Empire in the East.\n\nDiocletian also decided that the empire was too large for one ruler. In 285, he gave a colleague, Maximian, charge of the western half. In 293, two junior emperors were added, creating a team of four rulers known as the Tetrarchy. After Diocletian retired, the system collapsed into a new round of civil wars. Constantine the Great emerged as the winner and reunited the empire for a time. Still, the idea of two halves had taken root. After Constantine, the empire was often shared between an emperor in the East and one in the West, and the split became permanent in 395."
+   },
+   {
+    "title": "Huns, Goths and Adrianople",
+    "wiki": "Battle_of_Adrianople",
+    "image_queries": [
+     "Valens solidus",
+     "Battle of Adrianople map",
+     "Edirne",
+     "Missorium of Theodosius I"
+    ],
+    "topic_words": [
+     "Adrianople",
+     "Valens",
+     "Goths",
+     "Theodosius"
+    ],
+    "text": "The next link came from far beyond the frontier. In the fourth century, the Huns, nomads from the steppe of Central Asia, pushed Gothic peoples westward. Their arrival set off movement all along the Roman frontier. In 376, large numbers of Goths crossed the Danube into the Eastern empire, seeking refuge. Relations with Roman officials broke down, and the Goths rose in revolt.\n\nOn 9 August 378, the Eastern emperor Valens attacked the Goths near Adrianople, today Edirne in Turkey. He did not wait for reinforcements from the Western emperor, Gratian. By nightfall, about two-thirds of his army was dead, and Valens with it. His body was never found. Historians often treat this battle as the start of the West's final crisis.\n\nThe Goths could not capture walled cities. But they raided the countryside and even reached the outskirts of Constantinople. In 382, the new Eastern emperor, Theodosius, made peace and let them settle in Thrace under their own leaders. In return, they agreed to fight for Rome when called on. Many historians see this as a turning point: a whole armed people now lived inside the empire, keeping its own cohesion.\n\nTheodosius died in January 395. His young sons then ruled side by side: Arcadius in the East, Honorius in the West. Arcadius was eighteen, and Honorius was only a boy. Real power in the West lay with the general Stilicho, who said Theodosius had made him the boy's guardian. From then on, each half had its own emperor and its own court."
+   },
+   {
+    "title": "The Sack of Rome in 410",
+    "wiki": "Sack_of_Rome_(410)",
+    "image_queries": [
+     "Sack of Rome 410",
+     "Honorius solidus Ravenna",
+     "Alaric I",
+     "Augustine City of God manuscript"
+    ],
+    "topic_words": [
+     "Alaric",
+     "Sack of Rome",
+     "Honorius",
+     "Visigoths"
+    ],
+    "text": "Around 406, Vandals, Alans, Suebi and others crossed the Rhine. Within a few years, they had overrun most of Gaul and Spain.\n\nCloser to Italy, the danger came from a Gothic leader called Alaric. After Theodosius died, Alaric made a bid for power in the Balkans. He wanted land and food for his people, and high Roman office for himself. After the Goths invaded Italy in 401 and 402, Emperor Honorius moved his court from Milan to Ravenna, a city protected by marshland. Rome itself had not been the seat of government for more than a century.\n\nIn 408, the Western court killed its leading general, Stilicho. Many barbarian soldiers then went over to Alaric, and Italy was left with little defence. Alaric marched on Rome more than once, while Honorius, safe in Ravenna, refused his terms. At one point, Alaric even set up a puppet emperor of his own, Priscus Attalus.\n\nOn 24 August 410, the Goths entered Rome and plundered it for three days. The physical damage was fairly limited. But the shock was enormous.\n\nFor the first time in roughly eight centuries, a foreign enemy had taken Rome. Even in Bethlehem, far to the east, the scholar Jerome wrote about the city's fall. Some pagans blamed Christianity, and the neglect of the old gods, for the disaster. In reply, Augustine, bishop of Hippo in North Africa, wrote his great book, The City of God. Alaric died soon afterwards, after a storm wrecked the ships meant to carry his people to Africa."
+   },
+   {
+    "title": "Carthage Falls to the Vandals",
+    "wiki": "Vandal_conquest_of_Roman_Africa",
+    "image_queries": [
+     "Carthage Antonine Baths",
+     "Hippo Regius ruins Annaba",
+     "Vandal kingdom coin Carthage",
+     "Byrsa hill Carthage"
+    ],
+    "topic_words": [
+     "Carthage",
+     "Vandal",
+     "Gaiseric",
+     "Hippo"
+    ],
+    "text": "Alaric had been heading for the West's great food store: North Africa. Its provinces had known peace and prosperity for centuries. Its farms shipped grain to feed the city of Rome. Keeping Africa had become vital to what was left of the Western government.\n\nIn 429, the Vandals and Alans crossed from Spain into Africa, led by their king, Gaiseric. They numbered perhaps eighty thousand people, about twenty thousand of them warriors. They besieged Hippo, and Augustine died inside the city during the siege.\n\nIn 435, Rome made peace and let them settle in Numidia. Then, in October 439, Gaiseric struck without warning and took Carthage, the leading city of Roman Africa. Vandal fleets soon made Gaiseric master of the western Mediterranean. In 442, the Western court had to recognise the Vandal kingdom.\n\nWhy did this hurt so much? The historian Peter Heather points out that the Roman state ran on taxes, and most of that money paid for the army. In his view, the incomers broke the West by stripping it of that tax base. He sets out this argument in his book, The Fall of the Roman Empire. Other historians give more weight to internal problems, such as power struggles and costly government.\n\nIn 455, the Vandals sailed to Italy and plundered Rome. In 468, a great fleet from East and West tried to retake Africa, and the Vandals destroyed it. After that, the Vandals held Africa until the Eastern empire reconquered it more than sixty years later."
+   },
+   {
+    "title": "476: A Fall or a Change?",
+    "wiki": "Romulus_Augustulus",
+    "image_queries": [
+     "Romulus Augustulus coin",
+     "Odoacer coin",
+     "Theodosian Walls Constantinople",
+     "Fall of Constantinople 1453 painting"
+    ],
+    "topic_words": [
+     "Romulus Augustulus",
+     "Odoacer",
+     "Constantinople",
+     "Ravenna"
+    ],
+    "text": "By 475, the Western empire had shrunk to Italy and a foothold in southern Gaul. That year, the general Orestes drove out the emperor Julius Nepos. He put his own young son, Romulus, on the throne, and the boy became known as Augustulus, the little Augustus.\n\nIn 476, Orestes refused to give his barbarian soldiers the land they demanded. They turned to a commander called Odoacer, who captured and killed Orestes near Piacenza. On 4 September 476, Odoacer made Romulus give up the throne. He spared the boy and sent him to live in Campania with a pension.\n\nOdoacer named no new emperor. The imperial regalia were sent to Constantinople, and Odoacer ruled Italy as king. By convention, this marks the end of the Western Roman Empire. Even so, the exiled Julius Nepos still claimed to be the Western emperor until his death in 480, and some historians count him as the last one.\n\nThe Eastern half survived. Its capital, Constantinople, was shielded by strong walls and by the sea. The Eastern empire lasted until 29 May 1453, when the Ottoman sultan Mehmed the Second captured Constantinople.\n\nBut was 476 really a fall? Many scholars have stressed continuity, and by the late 1990s, 'transformation' had become the fashionable word. Many people in the West still called themselves Romans, and many of the new kingdoms still used Roman institutions. Others, including Heather and the archaeologist Bryan Ward-Perkins, argue that the collapse was real and often violent. Even the date is debated, and some scholars see 476 as a symbol chosen later.\n\nIn short, the chain runs: crisis, division, Goths fleeing the Huns, a lost army, lost provinces, a sacked Rome, and a vanished African tax base, though historians still weigh each link differently."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "The Western Roman Empire did not fall in a single day, or for a single reason.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "modern historians posit factors including the effectiveness and numbers of the army, the health and numbers of the Roman population, the strength of the economy, the competence of the emperors, the internal struggles for power, the religious changes of the period, and the efficiency of the civil administration."
+     },
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "A two-stage process occurred between the battle of Hadrianople in 378 AD, when the emperor Valens and two-thirds of his army (upwards of 10,000 men) fell in a single afternoon at the hands of an army of Gothic migrants, to the deposition of Romulus Augustulus nearly a century later."
+     }
+    ]
+   },
+   {
+    "sentence": "Over its last century, a chain of crises stripped its government of land, soldiers and the taxes that paid them.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "The central Roman state collapsed because the migrants forcibly stripped it of the tax base which it had used to fund its armies, not because of long-term 'organic' transformations."
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "In a series of contingent events, Roman ability to manage and control the refugees and would-be residents collapsed; this was followed by collapse of the tax base on which armies could be raised to resist"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The armed forces of the Western Empire became few and ineffective, and despite brief recoveries under able leaders, central rule was never again effectively consolidated."
+     }
+    ]
+   },
+   {
+    "sentence": "In 476, the last Western emperor in Italy was removed, and no one replaced him.",
+    "sources": [
+     {
+      "name": "Wikipedia: Romulus Augustulus",
+      "url": "https://en.wikipedia.org/wiki/Romulus_Augustulus",
+      "quote": "As Odoacer did not proclaim any successor, Romulus is typically regarded as the last Western Roman emperor, his deposition marking the end of the Western Roman Empire as a political entity."
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Romulus Augustulus, the last emperor of the Western Roman Empire, was deposed on September 4, 476, by a German mercenary general named Odoacer, who proclaimed himself king of Italy."
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Odoacer proclaimed himself king of Italy rather than taking the title of Roman emperor"
+     }
+    ]
+   },
+   {
+    "sentence": "The Eastern half of the empire, ruled from Constantinople, carried on until 1453.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of Constantinople",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+      "quote": "Constantinople, the capital city of the Byzantine Empire, was captured by the Ottoman Empire on 29 May 1453"
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "The Eastern Roman Empire at Constantinople survived, although it became known as the Byzantine Empire not long thereafter, and lasted until 1453."
+     }
+    ]
+   },
+   {
+    "sentence": "Historians still argue about how much each cause mattered.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The reasons for the collapse are major subjects of the historiography of the ancient world and they inform much modern discourse on state failure."
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "Heather insists that the exogenous causes are of the greatest importance, minimizing blame for overtaxation, moral decay, or religious zealotry."
+     }
+    ]
+   },
+   {
+    "sentence": "One German historian, Alexander Demandt, collected 210 different explanations.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "While Alexander Demandt enumerated 210 different theories on why Rome fell"
+     },
+     {
+      "name": "University of Washington, Rome 250 course page: 210 Reasons for decline of Roman Empire",
+      "url": "https://courses.washington.edu/rome250/gallery/ROME%20250/210%20Reasons.htm",
+      "quote": "210 Reasons for decline of Roman Empire"
+     },
+     {
+      "name": "University of Washington, Rome 250 course page: 210 Reasons for decline of Roman Empire",
+      "url": "https://courses.washington.edu/rome250/gallery/ROME%20250/210%20Reasons.htm",
+      "quote": "Source: A. Demandt, Der Fall Roms (1984)"
+     }
+    ]
+   },
+   {
+    "sentence": "In 235, a long crisis began, as armies across the empire started raising their own generals as rival emperors.",
+    "sources": [
+     {
+      "name": "Wikipedia: Crisis of the Third Century",
+      "url": "https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century",
+      "quote": "The crisis began in 235 with the assassination of Emperor Severus Alexander by his own troops."
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "Beginning in 235, armies throughout the Empire began to set up their generals as rival emperors."
+     }
+    ]
+   },
+   {
+    "sentence": "The civil wars opened the frontiers to invaders, from Germanic peoples in the north to the Persians in the east.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "The resultant civil wars opened up the Empire to invasion in both the north, by the Franks, Alemanni, and Goths, and the east, by the Sāsānian Persians."
+     },
+     {
+      "name": "Wikipedia: Crisis of the Third Century",
+      "url": "https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century",
+      "quote": "the empire saw barbarian invasions and migrations into Roman territory, civil wars, peasant rebellions and political instability"
+     }
+    ]
+   },
+   {
+    "sentence": "To pay their soldiers, emperors debased the silver coinage until it was almost worthless.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "In the early years of the third century, emperors who were increasingly insecure on their thrones had granted inflationary pay raises to the soldiers. The additional costs could be met only by debasing the silver coinage, which soon became worthless, causing the ruin of the Roman economy."
+     },
+     {
+      "name": "Wikipedia: Crisis of the Third Century",
+      "url": "https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century",
+      "quote": "This led to the debasement of currency and a breakdown in both trade networks and economic productivity"
+     }
+    ]
+   },
+   {
+    "sentence": "For a time, the empire even broke into three.",
+    "sources": [
+     {
+      "name": "Wikipedia: Crisis of the Third Century",
+      "url": "https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century",
+      "quote": "At the height of the crisis, the Roman state split into three distinct and competing polities."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Aurelian",
+      "url": "https://roman-emperors.sites.luc.edu/aurelian.htm",
+      "quote": "After the culmination of the crisis that had started in the fifties and sixties of the third century with the emergence of the Gallic and the Palmyrene Empires, Roman rule was now consolidated again."
+     }
+    ]
+   },
+   {
+    "sentence": "A breakaway Gallic Empire held Gaul and Britain in the west.",
+    "sources": [
+     {
+      "name": "Wikipedia: Crisis of the Third Century",
+      "url": "https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century",
+      "quote": "the Gallic Empire (including the Roman provinces of Gaul, Britannia and, briefly, Hispania)"
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Aurelian",
+      "url": "https://roman-emperors.sites.luc.edu/aurelian.htm",
+      "quote": "After this victory, Gallia and Britannia were reintegrated into the Roman Empire."
+     }
+    ]
+   },
+   {
+    "sentence": "In the east, a Palmyrene Empire led by Queen Zenobia stretched as far as Egypt.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Aurelian",
+      "url": "https://roman-emperors.sites.luc.edu/aurelian.htm",
+      "quote": "Zenobia of Palmyra and her son Vaballathus had established the Palmyrene Empire extending from Egypt to Asia Minor."
+     },
+     {
+      "name": "Wikipedia: Crisis of the Third Century",
+      "url": "https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century",
+      "quote": "the Palmyrene Empire (including the eastern provinces of Syria Palaestina and Aegyptus)"
+     }
+    ]
+   },
+   {
+    "sentence": "The emperor Aurelian reunited the pieces by 274.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Aurelian reunited the empire in 274"
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Aurelian",
+      "url": "https://roman-emperors.sites.luc.edu/aurelian.htm",
+      "quote": "In A.D. 274, Aurelian entered his second consulate and now turned towards the west, where the Gallic provinces had formed an empire of their own in A.D. 260."
+     }
+    ]
+   },
+   {
+    "sentence": "From 284, the emperor Diocletian rebuilt the state.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Diocletian",
+      "url": "https://www.britannica.com/biography/Diocletian",
+      "quote": "As Roman emperor for more than 20 years (284–305 CE), Diocletian brought stability, security, and efficient government to the Roman state after nearly half a century of chaos."
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "he rose through military ranks to become emperor in 284 CE after a series of turbulent leadership transitions."
+     }
+    ]
+   },
+   {
+    "sentence": "He reorganised the government, the army and the tax system, and the bureaucracy grew much larger.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Diocletian",
+      "url": "https://www.britannica.com/biography/Diocletian",
+      "quote": "His reorganization of the fiscal, administrative, and military machinery of the empire laid the foundation for the Byzantine Empire in the East and temporarily shored up the decaying empire in the West."
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "As a result, the Imperial bureaucracy became increasingly bloated."
+     }
+    ]
+   },
+   {
+    "sentence": "The empire survived, but at the price of a more centralised and costly state.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "survival came at the price of a more centralized and bureaucratic state. Excessive military expenditure, coupled with civil wars due to unstable succession, caused increased taxes to the detriment of the industry."
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "Diocletian’s retention of the ineffective border troops created a great drain on the treasury"
+     }
+    ]
+   },
+   {
+    "sentence": "His reforms laid the foundation for the later Byzantine Empire in the East.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Diocletian",
+      "url": "https://www.britannica.com/biography/Diocletian",
+      "quote": "His reorganization of the fiscal, administrative, and military machinery of the empire laid the foundation for the Byzantine Empire in the East"
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "Diocletian’s reforms brought the Empire back from the brink of extinction and laid the foundation for the Byzantine Empire."
+     }
+    ]
+   },
+   {
+    "sentence": "He was a career soldier who had spent most of his life in army camps.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Diocletian",
+      "url": "https://www.britannica.com/biography/Diocletian",
+      "quote": "Up to the time of his accession, Diocletian had lived most of his life in military camps."
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "he rose through military ranks to become emperor in 284 CE"
+     }
+    ]
+   },
+   {
+    "sentence": "In 293, two junior emperors were added, creating a team of four rulers known as the Tetrarchy.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "he introduced the Tetrarchy, or Rule by Four"
+     },
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "in 293 he appointed two new caesars"
+     },
+     {
+      "name": "Wikipedia: Tetrarchy",
+      "url": "https://en.wikipedia.org/wiki/Tetrarchy",
+      "quote": "Galerius and Constantius were appointed caesares in March 293"
+     },
+     {
+      "name": "Encyclopaedia Britannica: Diocletian",
+      "url": "https://www.britannica.com/biography/Diocletian",
+      "quote": "introduced a short-lived system of power sharing between four rulers, two augusti and two caesars (the tetrarchy)."
+     }
+    ]
+   },
+   {
+    "sentence": "After Diocletian retired, the system collapsed into a new round of civil wars.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "His Tetrarchy, for example, in the choice of new emperors, bypassed obvious dynastic choices. As a result, another round of civil wars swept the Empire."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "this system of tetrarchy broke down within one generation"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Thereafter civil war was the main method of establishing new imperial regimes."
+     }
+    ]
+   },
+   {
+    "sentence": "Constantine the Great emerged as the winner and reunited the empire for a time.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "Constantine, the son of Constantius, emerged as the victor."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Although Constantine the Great (in office 306 to 337) again re-united the Empire, his sons' generation fought destructive civil wars between themselves and with usurpers."
+     }
+    ]
+   },
+   {
+    "sentence": "Diocletian also decided that the empire was too large for one ruler.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "Diocletian also concluded that the Empire was too large and complex to be ruled by only a single emperor."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "With the limited communications of the time, both the European and the Eastern frontiers needed the attention of their own supreme commanders."
+     }
+    ]
+   },
+   {
+    "sentence": "In 285, he gave a colleague, Maximian, charge of the western half.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "In 285, he named his lieutenant Maximian “caesar,” or “junior emperor,” and assigned him the western half of the Empire."
+     },
+     {
+      "name": "Wikipedia: Tetrarchy",
+      "url": "https://en.wikipedia.org/wiki/Tetrarchy",
+      "quote": "Initially Diocletian chose Maximian as his caesar in 285, raising him to co-augustus the following year; Maximian was to govern the western provinces and Diocletian would administer the eastern ones."
+     }
+    ]
+   },
+   {
+    "sentence": "Still, the idea of two halves had taken root. After Constantine, the empire was often shared between an emperor in the East and one in the West, and the split became permanent in 395.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Diocletian",
+      "url": "https://www.ebsco.com/research-starters/history/diocletian",
+      "quote": "This practice began the process that would culminate with the de facto split of the Empire in 395."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Towards the end of the fourth century the need for division was generally accepted. From then on, the Empire existed in constant tension between the need for two emperors and their mutual mistrust."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.ebsco.com/research-starters/history/diocletian : 'This practice began the process that would culminate with the de facto split of the Empire in 395.'; https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'Towards the end of the fourth century the need for division was generally accepted.'"
+     }
+    ]
+   },
+   {
+    "sentence": "In the fourth century, the Huns, nomads from the steppe of Central Asia, pushed Gothic peoples westward.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "In the 4th century, they moved westward in great numbers, dislodged by the emergence of invading Huns from the Central Asian steppe."
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "first came into contact with the Roman Empire because the Huns, a group of powerful Asian nomads, were pushing them westward."
+     },
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "But in the late 4th century, the Huns began to invade the lands of the Germanic tribes, and pushed many of them into the Roman Empire with greater fervor."
+     }
+    ]
+   },
+   {
+    "sentence": "Their arrival set off movement all along the Roman frontier.",
+    "sources": [
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "the arrival of the Huns on the west Eurasian scene had the effect of dislodging and nudging other populations along the Roman frontiers"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "From 376, massive populations moved into the Empire, driven by the Huns"
+     }
+    ]
+   },
+   {
+    "sentence": "In 376, large numbers of Goths crossed the Danube into the Eastern empire, seeking refuge.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In 376, the East faced an enormous barbarian influx across the Danube, mostly Goths, who were fleeing from the Huns."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "A group of Visigoths (Western Goths) called the Tervingi were allowed into the Roman Empire as immigrants to settle as foederati in frontier territories in Bulgaria and Thrace."
+     }
+    ]
+   },
+   {
+    "sentence": "Relations with Roman officials broke down, and the Goths rose in revolt.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "Relations with Roman officialdom deteriorated after the Greuthungi refused to depart, and in 376 the Goths rose in revolt."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "They were exploited by corrupt officials rather than effectively relieved and resettled, and they took up arms and were joined by more Goths and some Alans and Huns."
+     }
+    ]
+   },
+   {
+    "sentence": "On 9 August 378, the Eastern emperor Valens attacked the Goths near Adrianople, today Edirne in Turkey.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "battle fought on August 9, 378 ce, near present-day Edirne, Turkey, resulting in the defeat of a Roman army commanded by the emperor Valens"
+     },
+     {
+      "name": "Wikipedia: Battle of Adrianople",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Adrianople",
+      "quote": "The battle took place on 9 August 378 in the vicinity of Adrianople, in the Roman province of Thracia (modern Edirne in European Turkey)."
+     }
+    ]
+   },
+   {
+    "sentence": "He did not wait for reinforcements from the Western emperor, Gratian.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "Valens, who had failed to await reinforcements from Gratian, his nephew and co-emperor, was killed on the battlefield."
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "Reinforcements from the west led by his nephew, the co-emperor Gratian, were marching eastward"
+     }
+    ]
+   },
+   {
+    "sentence": "By nightfall, about two-thirds of his army was dead, and Valens with it.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "By nightfall, scarcely one-third of the Romans survived. Among the slain were Valens and Sebastian."
+     },
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "when the emperor Valens and two-thirds of his army (upwards of 10,000 men) fell in a single afternoon"
+     },
+     {
+      "name": "Wikipedia: Gothic War (376-382)",
+      "url": "https://en.wikipedia.org/wiki/Gothic_War_(376%E2%80%93382)",
+      "quote": "Two-thirds of the Eastern Roman army lay dead upon the field."
+     }
+    ]
+   },
+   {
+    "sentence": "His body was never found.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "Valens himself died on the battlefield, his body never recovered."
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "The emperor’s body was never recovered."
+     }
+    ]
+   },
+   {
+    "sentence": "Historians often treat this battle as the start of the West's final crisis.",
+    "sources": [
+     {
+      "name": "Wikipedia: Battle of Adrianople",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Adrianople",
+      "quote": "the battle is often considered the start of the events which led to the fall of the Western Roman Empire in the 5th century."
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "The period of the peaceful penetration of the Roman Empire by the Germans thus came to an end, and the age of invasions by conquest and force began on the battlefield of Adrianople."
+     },
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "A two-stage process occurred between the battle of Hadrianople in 378 AD"
+     }
+    ]
+   },
+   {
+    "sentence": "But they raided the countryside and even reached the outskirts of Constantinople.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "They soon made their way southward and reached the outskirts of Constantinople before retiring."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "All of the Balkan provinces were thus exposed to raiding"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "therefore the cities generally remained intact, although the countryside suffered."
+     }
+    ]
+   },
+   {
+    "sentence": "The Goths could not capture walled cities.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Cities were able to hold their own defensive walls against barbarians who had no siege equipment"
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "the Visigoths could not follow up their success properly because they lacked the equipment and knowledge needed to conduct siege operations."
+     }
+    ]
+   },
+   {
+    "sentence": "In 382, the new Eastern emperor, Theodosius, made peace and let them settle in Thrace under their own leaders.",
+    "sources": [
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "Peace was eventually established in 382 when the new Eastern emperor, Theodosius I, signed a treaty with the Thervings, who would become known as the Visigoths."
+     },
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "They were allotted the northern part of the dioceses of Dacia and Thrace, and while the land remained under Roman sovereignty and the Visigoths were expected to provide military service, they were considered autonomous."
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "subdued the barbarians with a treaty in 382 C.E. They received what they desired and also the right to rule themselves."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Battle of Adrianople",
+      "url": "https://www.britannica.com/event/Battle-of-Adrianople",
+      "quote": "by 382, under Valens’s successor Theodosius, the Romans drove the Goths back to Thrace and achieved peace."
+     }
+    ]
+   },
+   {
+    "sentence": "In return, they agreed to fight for Rome when called on.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "They agreed to pay an annual tribute in return for peace and guaranteed they would serve in the Roman army whenever called on."
+     },
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "the Visigoths were expected to provide military service"
+     }
+    ]
+   },
+   {
+    "sentence": "Many historians see this as a turning point: a whole armed people now lived inside the empire, keeping its own cohesion.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In some later accounts, and widely in recent work, this is regarded as a treaty settlement, the first time that barbarians were given a home within the Empire, in which they retained their political and military cohesion."
+     },
+     {
+      "name": "EBSCO Research Starters: Battle of Adrianople",
+      "url": "https://www.ebsco.com/research-starters/history/battle-adrianople",
+      "quote": "the Visigoths became the first Germanic tribe to win territory within the Roman Empire and a degree of autonomy that placed them generally beyond the government’s control. This situation portended the future dismemberment of the Roman Empire."
+     }
+    ]
+   },
+   {
+    "sentence": "Theodosius died in January 395.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Theodosius I",
+      "url": "https://roman-emperors.sites.luc.edu/theo1.htm",
+      "quote": "By the time of his death by illness on 17 January 395"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Theodosius died a few months later in early 395"
+     }
+    ]
+   },
+   {
+    "sentence": "His young sons then ruled side by side: Arcadius in the East, Honorius in the West.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Honorius, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/honorius.htm",
+      "quote": "in 395, when Theodosius died, Honorius and his brother Arcadius jointly succeeded to the throne, with Arcadius ruling the east and Honorius the west."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Theodosius’s successors were his sons: eighteen-year-old Arcadius, who was designated augustus in the east; and Honorius, a mentally impaired child of eleven who was designated augustus in the west."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "leaving his young sons Honorius (r. 393–423) and Arcadius (r. 383–408) as emperors."
+     }
+    ]
+   },
+   {
+    "sentence": "Arcadius was eighteen, and Honorius was only a boy.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Arcadius, by Geoffrey S. Nathan",
+      "url": "https://roman-emperors.sites.luc.edu/arcadius.htm",
+      "quote": "Arcadius was eighteen when he assumed the throne in the east."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "eighteen-year-old Arcadius, who was designated augustus in the east; and Honorius, a mentally impaired child of eleven who was designated augustus in the west."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Honorius, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/honorius.htm",
+      "quote": "Flavius Honorius was born in the east in 384"
+     }
+    ]
+   },
+   {
+    "sentence": "Real power in the West lay with the general Stilicho, who said Theodosius had made him the boy's guardian.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Actual rule in the west was in the hands of the army under the leadership of a Vandal, Flavius Stilicho, chosen by Theodosius as regent for Honorius."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the magister militum Stilicho, married to Theodosius's niece, asserted himself in the West as the guardian of Honorius and commander of the remains of the defeated Western army."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'the magister militum Stilicho, married to Theodosius's niece, asserted himself in the West as the guardian of Honorius ... He also claimed control over Arcadius in Constantinople'"
+     }
+    ]
+   },
+   {
+    "sentence": "From then on, each half had its own emperor and its own court.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Honorius, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/honorius.htm",
+      "quote": "This year marked the beginning of the true de facto division of the empire into eastern and western halves, each under the rule of its own emperor"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Henceforward the Empire was not under the control of one man, until much of the West had been permanently lost. Neither Honorius nor Arcadius ever displayed any ability either as rulers or as generals, and both lived as the puppet rulers of their courts."
+     }
+    ]
+   },
+   {
+    "sentence": "Around 406, Vandals, Alans, Suebi and others crossed the Rhine.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "In 406 the Rhine was crossed by Vandals, Alani, Suebi, and others who overran most of Gaul and Spain within the next few years."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the Crossing of the Rhine in 406 (or 405)"
+     }
+    ]
+   },
+   {
+    "sentence": "Within a few years, they had overrun most of Gaul and Spain.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "In 406 the Rhine was crossed by Vandals, Alani, Suebi, and others who overran most of Gaul and Spain within the next few years."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The Crossing of the Rhine: partial loss of Britannia, Hispania, and Gaul (405–418)"
+     }
+    ]
+   },
+   {
+    "sentence": "Closer to Italy, the danger came from a Gothic leader called Alaric.",
+    "sources": [
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "The sack of Rome on 24 August 410 AD was undertaken by the Visigoths led by their king, Alaric."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "With Stilicho out of the way, Italy was defenseless, and Alaric had his opportunity to strike at the heart of the Western Roman Empire."
+     }
+    ]
+   },
+   {
+    "sentence": "After Theodosius died, Alaric made a bid for power in the Balkans.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "took advantage of the death of Theodosius to make a bid for power in the Balkans and southern Greece."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "He led armed Gothic tribesmen in a revolt and established himself as an independent power, burning the countryside as far as the walls of Constantinople."
+     }
+    ]
+   },
+   {
+    "sentence": "He wanted land and food for his people, and high Roman office for himself.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Alaric's ambitions for long-term Roman office were never quite acceptable to the Roman imperial courts"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "his demands (now even more moderate, only frontier land and food,)"
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "He demanded lands and supplies for his men."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'Alaric's ambitions for long-term Roman office were never quite acceptable to the Roman imperial courts' and 'his demands (now even more moderate, only frontier land and food,)'; https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome : 'alaric had the satisfaction of receiving the title magister militum, or master of the soldiers, from the eastern court'"
+     }
+    ]
+   },
+   {
+    "sentence": "After the Goths invaded Italy in 401 and 402, Emperor Honorius moved his court from Milan to Ravenna, a city protected by marshland.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Honorius, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/honorius.htm",
+      "quote": "After the Visigothic invasion of Italy in 402, Honorius and the imperial court retired from Milan to the inaccessible and heavily defended city of Ravenna."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the imperial court in Ravenna which was protected by widespread marshland"
+     },
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "having been replaced first by Mediolanum (now Milan) in 286 and then by Ravenna in 402"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410) : 'alaric led his people into an invasion of italy in 401, reaching it in november ... besieged the western roman capital mediolanum' and 'honorius, fearful after the near capture of mediolanum, moved the western roman capital to ravenna'"
+     }
+    ]
+   },
+   {
+    "sentence": "Rome itself had not been the seat of government for more than a century.",
+    "sources": [
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "At that time, Rome was no longer the administrative capital of the Western Roman Empire"
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Honorius, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/honorius.htm",
+      "quote": "Only rarely did later emperors reside for any length of time elsewhere."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410) : 'At that time, Rome was no longer the administrative capital of the Western Roman Empire, having been replaced first by Mediolanum (now Milan) in 286 and then by Ravenna in 402.'"
+     }
+    ]
+   },
+   {
+    "sentence": "In 408, the Western court killed its leading general, Stilicho.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Alaric’s adviser in this negotiation was Stilicho, who soon after, in 408, was killed by enemies in court who thought he was plotting to make his own grandchild emperor."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Stilicho was forced to flee to a church for sanctuary, promised his life, and killed."
+     }
+    ]
+   },
+   {
+    "sentence": "Many barbarian soldiers then went over to Alaric, and Italy was left with little defence.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "The result was that barbarian troops defected to Alaric."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "With Stilicho out of the way, Italy was defenseless"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the troops defected en masse to Alaric"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Italy was left without effective indigenous defence forces thereafter."
+     }
+    ]
+   },
+   {
+    "sentence": "Alaric marched on Rome more than once, while Honorius, safe in Ravenna, refused his terms.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "In 408 C.E., Alaric and his Goths marched on Rome but were bought off. They marched on Rome again in 409"
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Honorius refused and barricaded himself at Ravenna"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Honorius, sensing weakness, flatly refused."
+     }
+    ]
+   },
+   {
+    "sentence": "At one point, Alaric even set up a puppet emperor of his own, Priscus Attalus.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "They marched on Rome again in 409, and Alaric set up a rival emperor, Priscus Attalus."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "with the Senate's acquiescence, he elevated Priscus Attalus as his puppet emperor"
+     }
+    ]
+   },
+   {
+    "sentence": "On 24 August 410, the Goths entered Rome and plundered it for three days.",
+    "sources": [
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "The sack of Rome on 24 August 410 AD was undertaken by the Visigoths led by their king, Alaric."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In 410, Alaric took Rome by starvation, and sacked it for three days."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Finally, on August 24, 410 C.E., Alaric and some forty thousand Goths seized Rome and plundered it for three days."
+     }
+    ]
+   },
+   {
+    "sentence": "The physical damage was fairly limited.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "There was relatively little destruction."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "The actual physical destruction was relatively slight, but the impression on contemporaries was shattering."
+     }
+    ]
+   },
+   {
+    "sentence": "But the shock was enormous.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "The actual physical destruction was relatively slight, but the impression on contemporaries was shattering."
+     },
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "the sack was a major shock to contemporaries, friends and foes of the Empire alike."
+     }
+    ]
+   },
+   {
+    "sentence": "For the first time in roughly eight centuries, a foreign enemy had taken Rome.",
+    "sources": [
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "This was the first time in almost 800 years that Rome had fallen to a foreign enemy"
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "The event marked the first time in more than eight hundred years that Rome had been taken by an enemy."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410) : 'This was the first time in almost 800 years that Rome had fallen to a foreign enemy'; https://en.wikipedia.org/wiki/Battle_of_the_Allia : 'date 387 BC (probable), 390 BC (traditional)'"
+     }
+    ]
+   },
+   {
+    "sentence": "Even in Bethlehem, far to the east, the scholar Jerome wrote about the city's fall.",
+    "sources": [
+     {
+      "name": "Wikipedia: Sack of Rome (410)",
+      "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+      "quote": "St. Jerome, living in Bethlehem, wrote:"
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "When the news reached Bethlehem in Palestine, the scriptural scholar Saint Jerome wrote that all humanity was included in the ruins of Rome."
+     }
+    ]
+   },
+   {
+    "sentence": "Some pagans blamed Christianity, and the neglect of the old gods, for the disaster.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Both Christians and pagans wrote embittered tracts, blaming paganism or Christianity respectively for the loss of Rome's supernatural protection"
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "in which he answered those who charged that Christianity was the cause of Rome’s decline."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire : 'Both Christians and pagans wrote embittered tracts, blaming paganism or Christianity respectively for the loss of Rome's supernatural protection'"
+     }
+    ]
+   },
+   {
+    "sentence": "In reply, Augustine, bishop of Hippo in North Africa, wrote his great book, The City of God.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Saint Augustine was moved by the event to write his great masterpiece of political and historical theory, De civitate Dei"
+     },
+     {
+      "name": "EBSCO Research Starters: Vandals Seize Carthage",
+      "url": "https://www.ebsco.com/research-starters/history/vandals-seize-carthage",
+      "quote": "Genseric also laid siege to Hippo for fourteen months, during which time the city’s great bishop and writer, Saint Augustine, died."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Augustine of Hippo in his book \"City of God\" ultimately rejected the pagan and Christian idea that religion should have worldly benefits."
+     }
+    ]
+   },
+   {
+    "sentence": "Alaric died soon afterwards, after a storm wrecked the ships meant to carry his people to Africa.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Alaric then moved south, intending to sail to Africa. His ships were wrecked in a storm, and he shortly died of fever."
+     },
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Alaric attempted to invade Africa, the granary of Italy. This invasion failed when his ships were wrecked in a storm. Alaric died soon after"
+     }
+    ]
+   },
+   {
+    "sentence": "Alaric had been heading for the West's great food store: North Africa.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Gothic Armies Sack Rome",
+      "url": "https://www.ebsco.com/research-starters/history/gothic-armies-sack-rome",
+      "quote": "Alaric attempted to invade Africa, the granary of Italy."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "He consequently controlled the source of most of Italy's grain"
+     }
+    ]
+   },
+   {
+    "sentence": "Its provinces had known peace and prosperity for centuries.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "Seven provinces that had known peace and prosperity for centuries were given over to plunder and massacre."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The diocese of Africa was prosperous, normally required few troops to keep it secure, contributed large tax revenues, and exported wheat to feed Rome and many other areas."
+     }
+    ]
+   },
+   {
+    "sentence": "Its farms shipped grain to feed the city of Rome.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "The surrounding region, Africa Proconsularis, became vital to Rome’s grain supply."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "exported wheat to feed Rome and many other areas"
+     }
+    ]
+   },
+   {
+    "sentence": "Keeping Africa had become vital to what was left of the Western government.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "Retaining Africa became ever more vital to the survival of what was left of imperial authority."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "This brought immediate financial crisis to the Western Empire."
+     }
+    ]
+   },
+   {
+    "sentence": "In 429, the Vandals and Alans crossed from Spain into Africa, led by their king, Gaiseric.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "it is more likely that the Vandals were attracted to Africa by its wealth and needed no such formal excuse. Led by their king Gaiseric, the whole people, 80,000 in all, crossed into Africa in 429"
+     },
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "the Vandals, who at the time were occupying Andalusia"
+     },
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "In 429, in the largest seaborne movement of Germanic peoples, some eighty thousand Vandals and Alans, including about twenty thousand warriors, landed near Tangier."
+     },
+     {
+      "name": "Wikipedia: Vandal conquest of Roman Africa",
+      "url": "https://en.wikipedia.org/wiki/Vandal_conquest_of_Roman_Africa",
+      "quote": "In May 429, the Vandals first set foot on the continent in modern day Morocco, Tingi, crossing the Strait of Gibraltar."
+     }
+    ]
+   },
+   {
+    "sentence": "They numbered perhaps eighty thousand people, about twenty thousand of them warriors.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "some eighty thousand Vandals and Alans, including about twenty thousand warriors, landed near Tangier."
+     },
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "the whole people, 80,000 in all, crossed into Africa in 429"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "divided them into 80 groups nominally of 1,000 people (perhaps 20,000 warriors in total)"
+     }
+    ]
+   },
+   {
+    "sentence": "They besieged Hippo, and Augustine died inside the city during the siege.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "advanced with little opposition to Hippo Regius, which they took after a siege during which Augustine died."
+     },
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "shortly before its capitulation in the summer of 430, the seventy-five-year-old bishop Augustine died inside the besieged city."
+     }
+    ]
+   },
+   {
+    "sentence": "In 435, Rome made peace and let them settle in Numidia.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Vandals Seize Carthage",
+      "url": "https://www.ebsco.com/research-starters/history/vandals-seize-carthage",
+      "quote": "Finally in 435, terms of peace were concluded by which the Vandals were permitted to settle in Numidia."
+     },
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "An agreement made in 435 allotted Numidia and Mauretania Sitifensis to the Vandals"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the Vandals, who in 435 agreed to limit themselves to Numidia"
+     }
+    ]
+   },
+   {
+    "sentence": "Then, in October 439, Gaiseric struck without warning and took Carthage, the leading city of Roman Africa.",
+    "sources": [
+     {
+      "name": "Wikipedia: Vandal conquest of Roman Africa",
+      "url": "https://en.wikipedia.org/wiki/Vandal_conquest_of_Roman_Africa",
+      "quote": "In October 439 a new war began when the Vandals attacked Carthage without a declaration of war, and took the city without any resistance."
+     },
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "In a surprise attack, Genseric captured Carthage on October 19, 439"
+     },
+     {
+      "name": "EBSCO Research Starters: Vandals Seize Carthage",
+      "url": "https://www.ebsco.com/research-starters/history/vandals-seize-carthage",
+      "quote": "In 439 C.E., Genseric threw off the Roman yoke and seized Carthage, the leading city and key to the control of North Africa and the Mediterranean."
+     }
+    ]
+   },
+   {
+    "sentence": "Vandal fleets soon made Gaiseric master of the western Mediterranean.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "As feared as Attila’s horsemen, Vandal fleets made Genseric master of the western Mediterranean."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "They captured Carthage, where they established the Vandal Kingdom, an independent state with a powerful navy."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.ebsco.com/research-starters/history/genseric : 'As feared as Attila's horsemen, Vandal fleets made Genseric master of the western Mediterranean.'"
+     }
+    ]
+   },
+   {
+    "sentence": "In 442, the Western court had to recognise the Vandal kingdom.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Vandals Seize Carthage",
+      "url": "https://www.ebsco.com/research-starters/history/vandals-seize-carthage",
+      "quote": "In 442, despite the vigorous efforts of Flavius Aetius, the generalissimo and chief minister to Valentinian III, Rome was forced to acknowledge the independence of the Vandal kingdom."
+     },
+     {
+      "name": "Encyclopaedia Britannica: North Africa - The Vandal conquest",
+      "url": "https://www.britannica.com/place/North-Africa/The-Vandal-conquest",
+      "quote": "A further treaty with the imperial government (442) established the Vandals in Africa Proconsularis, Byzacena, Tripolitania, and Numidia as far west as Cirta."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In 442, he was able to negotiate very favourable peace terms with the Western court."
+     }
+    ]
+   },
+   {
+    "sentence": "The historian Peter Heather points out that the Roman state ran on taxes, and most of that money paid for the army.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "The old empire had employed two key levers of central power - large-scale taxation, two-thirds of which was then spent on maintaining the second lever, a large professional army."
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "this was followed by collapse of the tax base on which armies could be raised to resist"
+     }
+    ]
+   },
+   {
+    "sentence": "In his view, the incomers broke the West by stripping it of that tax base.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "The central Roman state collapsed because the migrants forcibly stripped it of the tax base which it had used to fund its armies"
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "Heather insists that the exogenous causes are of the greatest importance"
+     }
+    ]
+   },
+   {
+    "sentence": "He sets out this argument in his book, The Fall of the Roman Empire.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "He has published widely on the subject, including The Fall of the Roman Empire (MacMillan 2005)"
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "The main line of argument for Heather is a standard one: that the arrival of the Huns on the west Eurasian scene had the effect of dislodging and nudging other populations along the Roman frontiers"
+     }
+    ]
+   },
+   {
+    "sentence": "Other historians give more weight to internal problems, such as power struggles and costly government.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "modern historians posit factors including the effectiveness and numbers of the army, the health and numbers of the Roman population, the strength of the economy, the competence of the emperors, the internal struggles for power, the religious changes of the period, and the efficiency of the civil administration."
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "Heather insists that the exogenous causes are of the greatest importance, minimizing blame for overtaxation, moral decay, or religious zealotry."
+     }
+    ]
+   },
+   {
+    "sentence": "In 455, the Vandals sailed to Italy and plundered Rome.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Vandals Seize Carthage",
+      "url": "https://www.ebsco.com/research-starters/history/vandals-seize-carthage",
+      "quote": "In 455, when Valentinian III was assassinated, Genseric descended on Rome. The Vandals spared the buildings and monuments but otherwise plundered the city’s art treasures."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The Vandals entered Rome, and plundered it for two weeks."
+     }
+    ]
+   },
+   {
+    "sentence": "In 468, a great fleet from East and West tried to retake Africa, and the Vandals destroyed it.",
+    "sources": [
+     {
+      "name": "EBSCO Research Starters: Genseric",
+      "url": "https://www.ebsco.com/research-starters/history/genseric",
+      "quote": "In 468, Genseric crowned his achievements by destroying a naval expedition sent jointly by the Eastern and Western emperors."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In 468, at vast expense, the Eastern empire assembled an enormous force to help the West retake the Diocese of Africa."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "which destroyed most of the Roman fleet and killed many of its soldiers"
+     }
+    ]
+   },
+   {
+    "sentence": "After that, the Vandals held Africa until the Eastern empire reconquered it more than sixty years later.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The Vandals were confirmed in their possession of the Diocese of Africa."
+     },
+     {
+      "name": "EBSCO Research Starters: Vandals Seize Carthage",
+      "url": "https://www.ebsco.com/research-starters/history/vandals-seize-carthage",
+      "quote": "Genseric was left in total control of the province of Africa."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Vandal_War : 'Vandalic War (533-534), a war between the Vandal Kingdom and the Eastern Roman Empire'"
+     }
+    ]
+   },
+   {
+    "sentence": "By 475, the Western empire had shrunk to Italy and a foothold in southern Gaul.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "By the year 475, the western Roman empire was on its last legs. Its geographical holdings had shrunk to Italy and a toehold in southern Gaul."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "By 476, the position of Western Roman Emperor wielded negligible military, political, or financial power, and had no effective control over the scattered Western domains that could still be described as Roman."
+     }
+    ]
+   },
+   {
+    "sentence": "That year, the general Orestes drove out the emperor Julius Nepos.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "He drove Julius Nepos out of Ravenna and proclaimed his own son Flavius Momyllus Romulus Augustus (Romulus Augustulus) as Emperor, on October 31."
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Orestes turned on Nepos, however, leading his fellow German warriors in a coup d'etat with promises of land grants as a reward for their support."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "In this year, on 28 August, the Patrician Orestes entered Ravenna with his army and the emperor Nepos fled to Dalmatia"
+     }
+    ]
+   },
+   {
+    "sentence": "He put his own young son, Romulus, on the throne, and the boy became known as Augustulus, the little Augustus.",
+    "sources": [
+     {
+      "name": "Wikipedia: Romulus Augustulus",
+      "url": "https://en.wikipedia.org/wiki/Romulus_Augustulus",
+      "quote": "The nickname \"Augustulus\" means \"little Augustus\" and was a derisive reference to his young age."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "The youngster took the title \"Augustus\" as his name, but became commonly known as Augustulus, \"the little Augustus\""
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Nepos fled and Orestes put his son, born to a Roman wife and therefore presumably more acceptable to the Roman people, on the throne."
+     }
+    ]
+   },
+   {
+    "sentence": "In 476, Orestes refused to give his barbarian soldiers the land they demanded.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In 476, Orestes refused to honour his promises of land to his mercenaries, who revolted under the leadership of Odoacer."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "Problems with the soldiers escalated in 476, when troops including Heruls, Scirians, and Torcilingi made demands for land grants that were refused by Orestes."
+     }
+    ]
+   },
+   {
+    "sentence": "They turned to a commander called Odoacer, who captured and killed Orestes near Piacenza.",
+    "sources": [
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "The soldiers then turned to Odovacar, a barbarian chieftain from a Hunnish and Scirian background."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "On 28 August 476, Orestes was captured and killed by Odovacar near Piacenza"
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "This time it was led by one of Orestes's leading commanders, Odoacer (also spelled Odovacar)."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Odoacer's army chased Orestes to Piacenza, where they captured and executed him on August 28, 476."
+     }
+    ]
+   },
+   {
+    "sentence": "On 4 September 476, Odoacer made Romulus give up the throne.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "On 4 September 476, Odoacer forced Romulus Augustulus, whom his father Orestes had proclaimed to be Rome's Emperor, to abdicate."
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Romulus Augustulus, the last emperor of the Western Roman Empire, was deposed on September 4, 476, by a German mercenary general named Odoacer"
+     }
+    ]
+   },
+   {
+    "sentence": "He spared the boy and sent him to live in Campania with a pension.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "spared Romulus' life and granted him an annual pension of 6,000 solidi before sending him to live with relatives in Campania."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Romulus Augustulus, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/auggiero.htm",
+      "quote": "taking pity on his youth he granted him his life, and because he was comely he even granted to him an income of six thousand solidi and sent him to Campania to live freely with his relatives."
+     }
+    ]
+   },
+   {
+    "sentence": "Odoacer named no new emperor.",
+    "sources": [
+     {
+      "name": "Wikipedia: Romulus Augustulus",
+      "url": "https://en.wikipedia.org/wiki/Romulus_Augustulus",
+      "quote": "As Odoacer did not proclaim any successor"
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Odoacer proclaimed himself king of Italy rather than taking the title of Roman emperor"
+     }
+    ]
+   },
+   {
+    "sentence": "The imperial regalia were sent to Constantinople, and Odoacer ruled Italy as king.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Odoacer installed himself as ruler over Italy, and sent the Imperial insignia to Constantinople."
+     },
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "He then sent the western imperial regalia to Constantinople."
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "Odoacer proclaimed himself king of Italy rather than taking the title of Roman emperor"
+     }
+    ]
+   },
+   {
+    "sentence": "By convention, this marks the end of the Western Roman Empire.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "By convention, the Western Roman Empire is deemed to have ended on 4 September 476, when Odoacer deposed Romulus Augustulus and proclaimed himself ruler of Italy."
+     },
+     {
+      "name": "EBSCO Research Starters: Last Roman Emperor Is Deposed",
+      "url": "https://www.ebsco.com/research-starters/history/last-roman-emperor-deposed",
+      "quote": "so the end of the truly Roman part of the Roman Empire is traditionally said to have occurred in 476."
+     }
+    ]
+   },
+   {
+    "sentence": "Even so, the exiled Julius Nepos still claimed to be the Western emperor until his death in 480, and some historians count him as the last one.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "Julius Nepos still claimed to be Emperor of the West, and controlled Dalmatia until his murder in 480."
+     },
+     {
+      "name": "De Imperatoribus Romanis (Loyola University Chicago): Julius Nepos, by Ralph W. Mathisen",
+      "url": "https://roman-emperors.sites.luc.edu/nepos.htm",
+      "quote": "The Auctarii Hauniensis ordo prior recorded under the year 480, \"The emperor Nepos, while he was ruling in Dalmatia and was attempting to grasp the sceptre of his assumed honor, was killed on 22 June"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://roman-emperors.sites.luc.edu/nepos.htm (Mathisen) : 'Nepos continued to bear the imperial title until the very end, and rightly deserves the title \"last western Roman emperor.\"'; https://en.wikipedia.org/wiki/Romulus_Augustulus : 'Nepos fled to Dalmatia and continued to claim the imperial title in exile, which hampered Romulus's legitimacy and ensured that he was never recognised by the eastern Roman emperor Zeno.'"
+     }
+    ]
+   },
+   {
+    "sentence": "The Eastern half survived.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "The eastern half of the Roman empire not only survived the collapse of its western partner in the third quarter of the fifth century, but went on to thrive in the sixth."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The Eastern Roman, or Byzantine, Empire, survived and remained for centuries an effective power of the Eastern Mediterranean, although it lessened in strength."
+     }
+    ]
+   },
+   {
+    "sentence": "Its capital, Constantinople, was shielded by strong walls and by the sea.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "The narrowest sea crossing to its core territories was protected from the northern barbarians by the fortifications and the sea and land forces of Constantinople"
+     },
+     {
+      "name": "EBSCO Research Starters: Fall of Constantinople",
+      "url": "https://www.ebsco.com/research-starters/history/fall-constantinople",
+      "quote": "they were amazed at the sight of more than one hundred thousand Turkish troops outside the high walls of Constantinople"
+     },
+     {
+      "name": "EBSCO Research Starters: Fall of Constantinople",
+      "url": "https://www.ebsco.com/research-starters/history/fall-constantinople",
+      "quote": "The city had withstood sieges from all the migratory barbarians of the East"
+     }
+    ]
+   },
+   {
+    "sentence": "The Eastern empire lasted until 29 May 1453, when the Ottoman sultan Mehmed the Second captured Constantinople.",
+    "sources": [
+     {
+      "name": "Wikipedia: Fall of Constantinople",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+      "quote": "Constantinople, the capital city of the Byzantine Empire, was captured by the Ottoman Empire on 29 May 1453"
+     },
+     {
+      "name": "Wikipedia: Fall of Constantinople",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+      "quote": "The attacking Ottoman Army, which significantly outnumbered Constantinople's defenders, was commanded by Sultan Mehmed II"
+     },
+     {
+      "name": "EBSCO Research Starters: Fall of Constantinople",
+      "url": "https://www.ebsco.com/research-starters/history/fall-constantinople",
+      "quote": "The Fall of Constantinople on May 29, 1453, marked a significant turning point in history, leading to the end of the Byzantine Empire."
+     },
+     {
+      "name": "EBSCO Research Starters: Fall of Constantinople",
+      "url": "https://www.ebsco.com/research-starters/history/fall-constantinople",
+      "quote": "Mehmed II (1432-1481), Ottoman sultan"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Fourth_Crusade : 'in April 1204, they captured and plundered the city's enormous wealth' / 'The crusaders sacked Constantinople for three days'; https://en.wikipedia.org/wiki/Fall_of_Constantinople : 'Constantinople, the capital city of the Byzantine Empire, was captured by the Ottoman Empire on 29 May 1453'"
+     }
+    ]
+   },
+   {
+    "sentence": "Many scholars have stressed continuity, and by the late 1990s, 'transformation' had become the fashionable word.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "Consequently, by the late 1990s the word 'transformation' had come into vogue."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "From at least the time of Henri Pirenne (1862–1935), scholars have described a continuity of Roman culture and political legitimacy long after 476."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the process has been described as a complex cultural transformation, rather than a fall."
+     }
+    ]
+   },
+   {
+    "sentence": "Many people in the West still called themselves Romans, and many of the new kingdoms still used Roman institutions.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "At the same time, there still lived in the west many individuals, who continued to describe themselves as Romans, and many of the successor states, it was correctly pointed out, were still operating using recognisably Roman institutions"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "the period described as late antiquity emphasizes the cultural continuities throughout and beyond the political collapse."
+     }
+    ]
+   },
+   {
+    "sentence": "Others, including Heather and the archaeologist Bryan Ward-Perkins, argue that the collapse was real and often violent.",
+    "sources": [
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "On every other level, however, 'transformation' understates, in my view, the nature and importance of Rome's passing."
+     },
+     {
+      "name": "BBC History: The Fall of Rome, by Peter Heather (Worcester College, Oxford)",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/fallofrome_article_01.shtml",
+      "quote": "Dark age Europe was born out of the violent destruction of the Roman empire"
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "Ward-Perkins is an archaeologist by training"
+     },
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "but quite take his main point: stuff happened, bad stuff, lots of it."
+     }
+    ]
+   },
+   {
+    "sentence": "Even the date is debated, and some scholars see 476 as a symbol chosen later.",
+    "sources": [
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "Arnaldo Momigliano and Brian Croke wrote important articles in the 1970s and 1980s on the factitiousness of the tradtional 476 CE date for “the fall of the Roman empire” (the selection of the date was made in Constantinople in the sixth century for quite specific political reasons"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "This convention is subject to many qualifications."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "As one convenient marker for the end, 476 has been used since Gibbon, but other key dates for the fall of the Roman Empire in the West include the Crisis of the Third Century, the Crossing of the Rhine in 406 (or 405), the sack of Rome in 410, and the death of Julius Nepos in 480."
+     }
+    ]
+   },
+   {
+    "sentence": "In short, the chain runs: crisis, division, Goths fleeing the Huns, a lost army, lost provinces, a sacked Rome, and a vanished African tax base, though historians still weigh each link differently.",
+    "sources": [
+     {
+      "name": "Bryn Mawr Classical Review 2005.07.69 (review of Heather and Ward-Perkins)",
+      "url": "https://bmcr.brynmawr.edu/2005/2005.07.69",
+      "quote": "the arrival of the Huns on the west Eurasian scene had the effect of dislodging and nudging other populations along the Roman frontiers, propelling them to seek refuge and residence inside traditional Roman domains. In a series of contingent events, Roman ability to manage and control the refugees and would-be residents collapsed; this was followed by collapse of the tax base on which armies could be raised to resist"
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "In 376, a large migration of Goths and other non-Roman people, fleeing from the Huns, entered the Empire."
+     },
+     {
+      "name": "Wikipedia: Fall of the Western Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "quote": "This brought immediate financial crisis to the Western Empire."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://bmcr.brynmawr.edu/2005/2005.07.69 : 'Heather insists that the exogenous causes are of the greatest importance, minimizing blame for overtaxation, moral decay, or religious zealotry.'"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "The Plague of Cyprian added to the third-century disorder (only Wikipedia found; no independent page opened).",
+   "There were at least 26 claimants to the title of emperor between 235 and 284 (Wikipedia only).",
+   "Diocletian based taxation on payments in kind (the annona) instead of debased money (EBSCO only; no second source opened).",
+   "Ancient writers disliked Valens as an Arian, so the scale of the Adrianople disaster may be exaggerated (EBSCO only).",
+   "Roman losses at Adrianople of up to 40,000 men (Britannica 'some estimates'; Wikipedia gives 26,000 of 40,000; BBC says upwards of 10,000; figures conflict, so no number used).",
+   "Africa's tax revenue loss equalled the cost of nearly 40,000 infantry or 20,000 cavalry (Wikipedia only).",
+   "The Vandals plundered Rome for two weeks in 455 (duration in Wikipedia only; narration keeps only the plundering).",
+   "Romulus Augustulus was about 16 when deposed and received 6,000 solidi a year (narration keeps 'a pension' only, to stay within the number limit).",
+   "Constantinople's Theodosian Walls protected the city for 800 years (Wikipedia only).",
+   "The Eastern provinces of Anatolia, the Levant and Egypt kept paying tax because no barbarians invaded them by sea (Wikipedia only).",
+   "Honorius and his pet chicken named Roma (Procopius anecdote; legendary, cut)."
+  ]
+ }
+}
