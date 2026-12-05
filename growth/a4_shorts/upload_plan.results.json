@@ -185,5 +185,22 @@
    "ur",
    "vi"
   ]
+ },
+ "jupiter_fix": {
+  "video_id": "0z_BsswoVcU",
+  "channel": "cl-space",
+  "action": "scheduled",
+  "detail": "read back 2026-12-14T04:00:00Z",
+  "title": "What Happens If You Fall Into Jupiter? There Is No Ground #Shorts",
+  "privacy": "private",
+  "publishAt": "2026-12-14T04:00:00Z",
+  "languages": [
+   "en",
+   "hi",
+   "id",
+   "ru",
+   "ur",
+   "vi"
+  ]
  }
 }

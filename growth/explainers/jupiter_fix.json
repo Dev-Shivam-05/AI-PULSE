@@ -1,0 +1,1625 @@
+{
+ "slug": "jupiter_fix",
+ "channel": "cl-space",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "6Er0lvaYiuQ",
+  "uploaded": "2026-12-06 03:48:14",
+  "publish_at": "2026-12-13T14:00:00Z",
+  "channel": "cl-space",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=6Er0lvaY",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-13T14:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T22:18:15Z",
+   "video_id": "6Er0lvaYiuQ",
+   "kind": "long",
+   "publish_at": "2026-12-13T14:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-13T14:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A4 (Claude): corrected script (22 errors in the held original fixed or cut; 73 two-source claims) re-checked by an independent verifier (1 high, 3 medium, 8 low issues, all applied; 'revealed' softened to 'has learned'/'suggest'); every Commons file title read and each still placed under its sentence; contact sheet read; thumbnail at full size; loudness -15.3 LUFS, -0.4 dBTP; ASR read-back >=0.975 per chapter; black spans are the chapter-4 card and end card",
+   "evidence": "growth/explainers/jupiter_fix.json"
+  }
+ },
+ "qa": {
+  "duration_min": 10.65,
+  "integrated_lufs": "-15.3",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "395.533008",
+    "398.766341"
+   ],
+   [
+    "633.699023",
+    "638.66569"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\jupiter_fix\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 0.982,
+     "diffs": [
+      [
+       "probe s",
+       "probes"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.975,
+     "diffs": [
+      [
+       "ten",
+       "10"
+      ],
+      [
+       "thirty",
+       "30"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "1831",
+       "1 831"
+      ],
+      [
+       "1600s",
+       "1 600"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.981,
+     "diffs": [
+      [
+       "thousand kilometres",
+       "000 km"
+      ],
+      [
+       "braking",
+       "breaking"
+      ],
+      [
+       "braking",
+       "breaking"
+      ],
+      [
+       "kilometres",
+       "km"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.994,
+     "diffs": [
+      [
+       "1 000",
+       "1000"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.975,
+     "diffs": [
+      [
+       "centre",
+       "center"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "suggest",
+       "suggests"
+      ],
+      [
+       "ten",
+       "10"
+      ],
+      [
+       "centre",
+       "center"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.996,
+     "diffs": [
+      [
+       "kilometres",
+       "kilometers"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "It found only about half the helium scientists had expected.",
+    "severity": "high",
+    "problem": "This is the January 1996 quick-look figure, which the same release calls 'only preliminary and subject to much further analysis and refinement'. The final Galileo helium measurement (von Zahn, Hunten and Lehmacher 1998) gave a helium mole fraction of 0.1359, a mass fraction of about 0.234. That is higher than the Voyager estimate of about 0.18 and only somewhat below the protosolar value, not half of what was expected. It also contradicts chapter 4, which says helium rain explains why the upper air holds less helium than the Sun. Wikipedia Jupiter puts that at about 80 percent of the Sun's, not half. A superseded preliminary number is presented as a finding.",
+    "fix": "It also measured the helium in Jupiter's air, and found a little less than the Sun started out with.",
+    "source": "https://earthref.org/ERR/61014/ (von Zahn et al. 1998, JGR 103, 22815): 'we derive the atmospheric helium mole fraction to be 0.1359 +/- 0.0027 ... both the Jovian and the solar value fall somewhat below the protosolar value.' Also https://en.wikipedia.org/wiki/Jupiter: 'Jupiter's helium abundance is about 80% that of the Sun due to the precipitation of these elements as helium-rich droplets.'"
+   },
+   {
+    "sentence": "Near the equator, some winds reach more than 500 kilometres per hour.",
+    "severity": "medium",
+    "problem": "NASA's facts page says '539 km/h at the equator', but the equator has a local wind minimum at cloud level (Wikipedia Atmosphere: 'a local minimum of the wind speed exactly at the equator'; cloud-level jets 'reaching more than 100 m/s'). The fastest cloud-top jet, about 150 metres per second (about 540 km/h), sits near 23 degrees north. The second source is the Galileo probe's deep measurement (530 km/h at about 6 degrees north, below the clouds), so this sentence merges a deep probe reading with a cloud-top claim. The same 530 figure is then presented in chapter 3 as a surprise, which makes the two sentences repeat each other.",
+    "fix": "Within about thirty degrees of the equator, the fastest winds reach about 540 kilometres per hour.",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html: 'Wind speeds Up to 150 m/s (<30 degrees latitude)'. Also https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter: 'they appear at 23 degrees N latitude, where the strongest eastward jet, that can reach 150 m/s, is located.'"
+   },
+   {
+    "sentence": "Lightning was rare too, only about a tenth as frequent as on Earth.",
+    "severity": "medium",
+    "problem": "This is the probe's preliminary, local estimate (1996 release: 'a veritable absence of lightning'), stated as a planet-wide fact. Juno later revised it: it detected peak rates of about four strikes per second, similar to thunderstorms on Earth and six times Voyager's peak. Wikipedia Atmosphere says 'Juno detected many more in 2018'. Wikipedia Juno says Juno 'gathered information about jovian lightning that revised earlier theories.'",
+    "fix": "It detected little lightning nearby, although NASA's Juno spacecraft later found that Jupiter's storms can flash about as often as thunderstorms on Earth.",
+    "source": "https://www.jpl.nasa.gov/news/juno-solves-39-year-old-mystery-of-jupiter-lightning/: 'Juno detected peak rates of four lightning strikes per second (similar to the rates observed in thunderstorms on Earth)'"
+   },
+   {
+    "sentence": "Follow the descent step by step: the freezing cloud tops, the real Galileo probe that dropped in on 7 December 1995, hydrogen turning liquid and then metallic, and the fuzzy core that NASA's Juno spacecraft revealed.",
+    "severity": "medium",
+    "problem": "This is in description_intro, not the chapters. It states the dilute core as a settled discovery ('revealed'), while the script itself and every source hedge it: NASA 'found data suggesting', Liu 2019 'suggest', and the origin is 'still debated'.",
+    "fix": "Follow the descent step by step: the freezing cloud tops, the real Galileo probe that dropped in on 7 December 1995, hydrogen turning liquid and then metallic, and the fuzzy core that data from NASA's Juno spacecraft suggest.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/: 'NASA's Juno spacecraft, measuring Jupiter's gravity and magnetic field, found data suggesting the core is much larger than expected, and not solid.'"
+   },
+   {
+    "sentence": "The air was denser and hotter than expected.",
+    "severity": "low",
+    "problem": "In the 1996 release this finding comes from deceleration measurements HIGH in the atmosphere during entry, and the high temperatures need 'an unidentified heating mechanism for this region of the atmosphere'. Placed after the parachute descent through the clouds, it reads as if the cloud-level air was denser and hotter.",
+    "fix": "High above the clouds, the air was denser and hotter than expected.",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt: 'deceleration measurements high in the atmosphere showed atmospheric density to be much greater than expected. Corresponding temperatures were also much higher than predicted.'"
+   },
+   {
+    "sentence": "It also measured winds of up to about 530 kilometres per hour, stronger than scientists had predicted.",
+    "severity": "low",
+    "problem": "530 km/h (330 mph) is the 1996 preliminary 'perhaps up to 330 mph'. NASA's later figure, quoted on Wikipedia Jupiter, is 'more than 644 km/h'. Calling it 'up to about 530' may understate the final result. A floor figure is safe under both.",
+    "fix": "It also measured winds faster than 500 kilometres per hour, stronger than scientists had predicted.",
+    "source": "https://en.wikipedia.org/wiki/Jupiter: 'the wind speed measured more than 644 km/h (>400 mph) before the probe vaporized.' Also https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt: 'perhaps up to 330 mph.'"
+   },
+   {
+    "sentence": "The winds seem to be driven by heat escaping from deep inside Jupiter, not mainly by sunlight.",
+    "severity": "low",
+    "problem": "This was the probe team's 1996 interpretation ('probably'). What powers Jupiter's jets is still studied (NASA facts: 'Researchers are still trying to solve the mystery of how the jet streams form'). The present tense reads as current consensus. Attributing it keeps it accurate.",
+    "fix": "The probe team concluded that the winds are probably driven by heat escaping from deep inside Jupiter, not mainly by sunlight.",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt: 'the energy source driving much of Jupiter's distinctive circulation phenomena is probably heat escaping from the deep interior of the planet'. Also https://science.nasa.gov/jupiter/jupiter-facts/: 'Researchers are still trying to solve the mystery of how the jet streams form.'"
+   },
+   {
+    "sentence": "Much deeper, the pressure reaches millions of times Earth's air pressure.",
+    "severity": "low",
+    "problem": "The Wikipedia source quote (about 400 gigapascals) is the prediction for metallizing cold, solid hydrogen in the lab, not Jupiter's hot interior. In hot fluid hydrogen, metallization was measured at about 140 gigapascals, about 1.4 million atmospheres (the Nellis experiment, same article). SwRI says 'two million bars'. 'Millions' slightly overstates the onset. The sentence is defensible, but the claim pairs the wrong source.",
+    "fix": "Much deeper, the pressure climbs past a million times Earth's air pressure.",
+    "source": "https://en.wikipedia.org/wiki/Metallic_hydrogen: 'as pressure rose to 140 GPa (1,400,000 atm; 21,000,000 psi), the electronic energy band gap, a measure of electrical resistance, fell to almost zero.' Also https://www.missionjuno.swri.edu/jupiter/the-interior/: 'when the pressure climbs to two million bars'."
+   },
+   {
+    "sentence": "Together, those heavy elements may add up to roughly 7 to 25 times the mass of Earth.",
+    "severity": "low",
+    "problem": "Numbers paired from two different papers. The previous sentence's 'nearly half of Jupiter's radius' is from Liu et al. 2019, which gives 'a total heavy-element mass ranging from ten to a few tens of Earth masses'. The 7 to 25 range is Wahl et al. 2017's core estimate from a different model. Wikipedia makes the same merge. It is hedged and not far off, but 'those heavy elements' ties the mass to Liu's region.",
+    "fix": "Together, those heavy elements may add up to somewhere between about ten and a few tens of Earth masses.",
+    "source": "https://www.nature.com/articles/s41586-019-1470-2: 'the planet has a diluted core, with a total heavy-element mass ranging from ten to a few tens of Earth masses (about 5 to 15 per cent of the Jovian mass), and that heavy elements ... are distributed within a region extending to nearly half of Jupiter's radius'"
+   },
+   {
+    "sentence": "The first surprise was depth.",
+    "severity": "low",
+    "problem": "It reads as chronological. Juno's first hints of a dilute core came in 2017 (Wahl et al., GRL 2017). The jet-depth result came in March 2018 (Kaspi et al., Nature 2018).",
+    "fix": "One surprise was depth.",
+    "source": "https://arxiv.org/abs/1707.01997 (2017): 'a dilute core, expanded to a significant fraction of the planet's radius, is helpful in reconciling the calculated Jn with Juno's observations'. https://www.nature.com/articles/nature25793 (2018) for the jet depth."
+   },
+   {
+    "sentence": "The impacts left dark scars in the clouds, which Jupiter's winds eventually erased.",
+    "severity": "low",
+    "problem": "The dark impact debris sat high in the atmosphere, above the cloud deck, not in the clouds. A minor imprecision.",
+    "fix": "The impacts left dark, ringed scars high in Jupiter's atmosphere, which its winds eventually erased.",
+    "source": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/: 'Shoemaker-Levy 9 left dark, ringed scars that were eventually erased by Jupiter's winds.'"
+   },
+   {
+    "sentence": "So they usually treat the height where the pressure equals Earth's sea-level pressure as Jupiter's surface.",
+    "severity": "low",
+    "problem": "The reference level is 1 bar, which is about, not exactly, Earth's mean sea-level pressure (1.013 bar).",
+    "fix": "So they usually treat the height where the pressure is about the same as at sea level on Earth as Jupiter's surface.",
+    "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter: 'In scientific literature, the 1 bar pressure level is usually chosen as a zero point for altitudes'"
+   }
+  ],
+  "checked_urls": 26,
+  "notes": "Fetched all 24 source URLs in draft.json with a script and matched every quote of every claim (58 claims, about 130 quotes). All quotes are present on their pages, apart from whitespace, footnote and unit-template differences on Wikipedia. One exception: pmc.ncbi.nlm.nih.gov (Li et al. 2018) served a bot-check page, so that quote is unverified. The claim stands on the NASA Uranus page quote, which was confirmed. Also opened, for the fixes: earthref.org (von Zahn 1998 helium) and jpl.nasa.gov (Juno lightning). The SwRI interior page was re-read in full. Confirmed correct as worded: probe entry 7 December 1995; release 13 July 1995 (five months); 170,000 km/h; about 230 g; data for about 58 minutes (57.6 to 58 min of data, signal lost at 61.4 min); last signal at 23 bar ('more than 20 times'); radiation belt about 50,000 km above the clouds; one significant cloud layer and a dry hot-spot entry; Great Red Spot observed since 1831, with Cassini's 1665 to 1713 spot probably different (AGU 2024); jets about 3,000 km deep and the Great Red Spot about 500 km (Juno); dilute core hedged in the chapter text; core about 20,000 degrees Celsius, hedged; Galileo orbiter impact 21 September 2003 for Europa; Shoemaker-Levy 9 on 16 to 22 July 1994 at about 60 km/s against an escape velocity of 59.5; 'gives off more heat than it receives' (true even with Li 2018's higher Bond albedo, about 14 versus 12.6 watts per square metre, so do not strengthen it to 'twice'). 'More than twice as strong' gravity holds for both the mean 1-bar gravity (25.9) and the equatorial effective acceleration (23.1). No superlative is unsupported. Shoemaker-Levy 9 fragment count and scar sizes are not stated, which avoids the old errors. The main risk pattern found: preliminary January 1996 probe figures (helium, lightning, winds) presented as final results."
+ },
+ "verified": {
+  "verified_by": "A4 (Claude): corrected script (22 errors in the held original fixed or cut; 73 two-source claims) re-checked by an independent verifier (1 high, 3 medium, 8 low issues, all applied; 'revealed' softened to 'has learned'/'suggest'); every Commons file title read and each still placed under its sentence; contact sheet read; thumbnail at full size; loudness -15.3 LUFS, -0.4 dBTP; ASR read-back >=0.975 per chapter; black spans are the chapter-4 card and end card",
+  "date": "2026-12-06 04:00 IST"
+ },
+ "script": {
+  "slug": "jupiter_fix",
+  "search_question": "what happens if you fall into jupiter",
+  "youtube_title": "What Happens If You Fall Into Jupiter? The Descent, Layer by Layer",
+  "alt_titles": [
+   "Falling Into Jupiter: Why You Would Never Hit the Ground",
+   "Inside Jupiter: What the Galileo Probe and Juno Found"
+  ],
+  "thumb_text": [
+   "FALL INTO",
+   "JUPITER?"
+  ],
+  "description_intro": "If you fell into Jupiter, you would never land, because the planet has no solid surface. Follow the descent step by step: the freezing cloud tops, the real Galileo probe that dropped in on 7 December 1995, hydrogen turning liquid and then metallic, and the fuzzy core that data from NASA's Juno spacecraft suggest. Along the way, see which parts scientists measured and which parts are still estimates.",
+  "tags": [
+   "what happens if you fall into jupiter",
+   "falling into jupiter",
+   "inside jupiter",
+   "jupiter interior",
+   "does jupiter have a surface",
+   "galileo probe jupiter",
+   "juno jupiter core",
+   "jupiter fuzzy core",
+   "metallic hydrogen",
+   "jupiter atmosphere",
+   "great red spot",
+   "gas giant explained"
+  ],
+  "chapters": [
+   {
+    "title": "What Happens If You Fall In?",
+    "wiki": "Jupiter",
+    "image_queries": [
+     "Jupiter Hubble OPAL",
+     "Jupiter Cassini true color",
+     "Jupiter JunoCam full disk",
+     "Jupiter Voyager 1 1979"
+    ],
+    "topic_words": [
+     "Jupiter",
+     "planet",
+     "Hubble",
+     "Cassini"
+    ],
+    "text": "If you fell into Jupiter, you would never land, because Jupiter has no solid surface. You would sink through thicker and hotter layers until the heat and pressure crushed, melted and vaporized you.\n\nThis is not just a guess. In 1995, a real spacecraft made the first part of this journey, and radioed back what it found.\n\nWe will follow the same path, one layer at a time. First, the freezing cloud tops. Then the probe's plunge into rising heat and pressure. Then the depths where hydrogen turns liquid, and then metallic. Then what NASA's Juno spacecraft has learned about the core. Finally, why nothing that falls in ever reaches a bottom."
+   },
+   {
+    "title": "Arriving at the Cloud Tops",
+    "wiki": "Atmosphere_of_Jupiter",
+    "image_queries": [
+     "Great Red Spot Juno",
+     "Great Red Spot Voyager 1",
+     "Jupiter cloud belts Cassini",
+     "Jupiter Earth size comparison"
+    ],
+    "topic_words": [
+     "Jupiter",
+     "Great Red Spot",
+     "clouds",
+     "belts"
+    ],
+    "text": "Jupiter is the largest planet in the Solar System. It is about 11 times wider than Earth. It holds more than twice the mass of all the other planets combined. Like the Sun, it is made mostly of hydrogen and helium.\n\nAs you fall toward it, that enormous mass pulls hard. Near the cloud tops, gravity is more than twice as strong as on Earth. Jupiter also spins fast, once in just under ten hours. That rapid spin makes the planet bulge outward at its equator.\n\nThe first thing you would meet is cloud. Jupiter's stripes are cold, windy clouds of ammonia and water, floating in an atmosphere of hydrogen and helium. Scientists expect three main cloud layers. Ammonia ice should sit on top, ammonium hydrosulfide in the middle, and water at the bottom.\n\nJust above the clouds, where the air pressure is about a tenth of Earth's, the temperature is around minus 160 degrees Celsius.\n\nThe winds are fierce. The dark belts and the bright zones between them are separated by jet streams that blow east and west in opposite directions. Within about thirty degrees of the equator, the fastest winds reach about 540 kilometres per hour.\n\nThe most famous storm here is the Great Red Spot, a swirl of cloud wider than Earth. Astronomers have watched it since at least 1831. A spot seen at the same latitude in the 1600s was probably a different storm, which later disappeared."
+   },
+   {
+    "title": "The Galileo Probe's Plunge",
+    "wiki": "Galileo_project",
+    "image_queries": [
+     "Galileo Probe diagram",
+     "Galileo probe descent module",
+     "Galileo probe entry Jupiter artist",
+     "Galileo spacecraft Jupiter arrival"
+    ],
+    "topic_words": [
+     "Galileo",
+     "probe",
+     "Jupiter",
+     "atmospheric"
+    ],
+    "text": "On 7 December 1995, a small NASA probe did what you are doing now. The Galileo spacecraft had released it five months earlier. On the way in, it passed through an intense radiation belt above the clouds that no one knew existed. It hit the top of the atmosphere at about 170 thousand kilometres per hour.\n\nThe air slowed it violently. It endured braking forces of up to about 230 times Earth's gravity. Its heat shield faced temperatures about twice as hot as the surface of the Sun. After the fiercest braking, the probe opened a parachute and dropped its heat shield.\n\nThen it drifted down through the clouds, measuring temperature, pressure, winds and the gases around it. It sent data for about 58 minutes. By its last signal, the pressure around it was more than 20 times the air pressure at sea level on Earth. Then the heat silenced its radio for good.\n\nThe probe found surprises. High above the clouds, the air was denser and hotter than expected. Its entry site was also drier than expected, and it found only one clear cloud layer, not three. Telescope observations suggest it had dropped into one of the least cloudy spots on Jupiter. It also measured the helium in Jupiter's air, and found a little less than the Sun started out with. It detected little lightning nearby, although NASA's Juno spacecraft later found that Jupiter's storms can flash about as often as thunderstorms on Earth.\n\nIt also measured winds faster than 500 kilometres per hour, stronger than scientists had predicted. That pointed to a surprising engine. The probe team concluded that the winds are probably driven by heat escaping from deep inside Jupiter, not mainly by sunlight."
+   },
+   {
+    "title": "Where Hydrogen Turns Liquid",
+    "wiki": "Metallic_hydrogen",
+    "image_queries": [
+     "Jupiter interior diagram",
+     "Jupiter interior structure",
+     "Jupiter diagram interior metallic hydrogen",
+     "Jupiter magnetosphere diagram"
+    ],
+    "topic_words": [
+     "Jupiter",
+     "interior",
+     "hydrogen",
+     "diagram"
+    ],
+    "text": "Below the depth where the probe fell silent, nothing has been measured directly. From here on, our guide is computer models, laboratory experiments, and measurements made from outside the planet.\n\nAs you keep sinking, the gas around you grows steadily hotter and denser. Deeper down, models put the pressure at a thousand or more times Earth's, and the temperature above 1,000 degrees Celsius. The Galileo probe is thought to have kept falling into conditions like these until it was destroyed.\n\nHere the hydrogen is in a strange state. It is so hot and so compressed that there is no clear line between gas and liquid. Physicists call this a supercritical fluid. Falling through it would be like sinking through a fog that gets wetter and wetter, until you are swimming in liquid. NASA describes the result as the largest ocean in the Solar System, made of hydrogen instead of water.\n\nMuch deeper, the pressure climbs past a million times Earth's air pressure. There, electrons are squeezed off the hydrogen atoms and can flow freely. The liquid now conducts electricity like a metal. Scientists call it liquid metallic hydrogen.\n\nJupiter's fast spin is thought to drive electric currents through this metallic layer. Like a giant dynamo, it generates a magnetic field far stronger than Earth's. Models also suggest that helium separates out at these depths and falls as droplets, like rain. That helium rain helps explain why the upper air holds less helium than the Sun does."
+   },
+   {
+    "title": "Juno and the Fuzzy Core",
+    "wiki": "Juno_(spacecraft)",
+    "image_queries": [
+     "Juno spacecraft Jupiter",
+     "Juno spacecraft artist concept",
+     "Jupiter south pole JunoCam",
+     "Juno Jupiter Great Red Spot JunoCam"
+    ],
+    "topic_words": [
+     "Juno",
+     "spacecraft",
+     "Jupiter",
+     "JunoCam"
+    ],
+    "text": "So what lies at the very centre? For decades, many scientists pictured a small, solid core of rock, ice and metal, wrapped in hydrogen and helium.\n\nNASA's Juno spacecraft began orbiting Jupiter in 2016, partly to test that idea. Juno cannot dive in and survive. Instead, it measures the planet's gravity and magnetic field as it swoops close. Tiny changes in its radio signal reveal how mass is spread out inside.\n\nOne surprise was depth. Jupiter's striped jet streams reach about 3,000 kilometres below the cloud tops. Even the Great Red Spot extends hundreds of kilometres down.\n\nThe biggest surprise was the core. Juno's data suggest it is not small and solid. Instead, it seems to be partly dissolved, with no sharp edge between it and the metallic hydrogen around it. Scientists call it a dilute, or fuzzy, core. Its heavy elements appear to be spread through a region reaching out to nearly half of Jupiter's radius. Together, those heavy elements may add up to somewhere between about ten and a few tens of Earth masses.\n\nHow it got that way is still debated. One idea is that a giant collision early in Jupiter's history broke up a compact core. Other ideas are that the core slowly eroded, or that it formed spread out from the start.\n\nConditions at the centre can only be estimated. Models suggest temperatures of roughly 20,000 degrees Celsius or more, though no one knows exactly. That is several times hotter than the visible surface of the Sun."
+   },
+   {
+    "title": "Why Nothing Reaches a Surface",
+    "wiki": "Jupiter",
+    "image_queries": [
+     "Galileo orbiter Jupiter atmosphere artist",
+     "Jupiter atmosphere vertical structure diagram",
+     "Europa Galileo spacecraft",
+     "Jupiter Hubble 2024"
+    ],
+    "topic_words": [
+     "Jupiter",
+     "Galileo",
+     "atmosphere",
+     "Europa"
+    ],
+    "text": "Now the answer comes into focus. Jupiter has no solid surface to land on. Its atmosphere has no clear bottom either. It smoothly blends into the liquid interior.\n\nScientists still need a reference level. So they usually treat the height where the pressure is about the same as at sea level on Earth as Jupiter's surface. But nothing solid is there. On its whole descent, the Galileo probe met no solid objects or surfaces at all.\n\nSo a falling object never hits the ground. The pressure and the temperature simply keep rising around it. Long before getting anywhere near the core, any spacecraft would be crushed, melted and vaporized.\n\nNASA has even used this on purpose. In 2003, the Galileo orbiter was deliberately steered into Jupiter at the end of its mission. The aim was to protect the moon Europa, which may hide an ocean, from any chance of contamination.\n\nThe heat you would meet on the way down is real, and it is still escaping today. Jupiter gives off more heat than it receives from the Sun. Much of it is thought to be heat left over from the planet's formation, slowly escaping as the interior cools and contracts.\n\nNature has run this experiment for real. In July 1994, the broken pieces of Comet Shoemaker-Levy 9 smashed into Jupiter over about a week. They hit at about 60 kilometres per second, close to Jupiter's escape velocity. The impacts left dark, ringed scars high in Jupiter's atmosphere, which its winds eventually erased.\n\nFalling into Jupiter means freezing clouds, then crushing heat as hydrogen turns liquid and then metallic, and destruction long before any surface or core."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "If you fell into Jupiter, you would never land, because Jupiter has no solid surface.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "As a gas giant, Jupiter doesn't have a true surface. The planet is mostly swirling gases and liquids. While a spacecraft would have nowhere to land on Jupiter, it wouldn't be able to fly through unscathed either."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "Jupiter does not have a solid surface, and the lowest atmospheric layer, the troposphere, smoothly transitions into the planet's fluid interior."
+     }
+    ]
+   },
+   {
+    "sentence": "You would sink through thicker and hotter layers until the heat and pressure crushed, melted and vaporized you.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "The extreme pressures and temperatures deep inside the planet crush, melt, and vaporize spacecraft trying to fly into the planet."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Physically, the gas gradually becomes hotter and denser as depth increases."
+     },
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "Juno won’t be able to dive deep into the clouds and gas, since the mounting pressure and heat would destroy the spacecraft."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1995, a real spacecraft made the first part of this journey, and radioed back what it found.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "The wok-shaped probe floated down about 200 kilometers (125 miles) through the clouds, transmitting data to the orbiter on sunlight and heat flux, pressure, temperature, winds, lightning and atmospheric composition."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "A 340-kilogram titanium atmospheric probe was released from the spacecraft in July 1995, entering Jupiter's atmosphere on December 7."
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter is the largest planet in the Solar System.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "It's the largest planet in our solar system"
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter is the fifth planet from the Sun, and the largest in the Solar System."
+     }
+    ]
+   },
+   {
+    "sentence": "It is about 11 times wider than Earth.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter is about eleven times wider than the Earth"
+     }
+    ]
+   },
+   {
+    "sentence": "It holds more than twice the mass of all the other planets combined.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Jupiter took most of the mass left over after the formation of the Sun, ending up with more than twice the combined material of the other bodies in the solar system."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "which is 2.5 times the mass of all the other planets in the Solar System combined"
+     }
+    ]
+   },
+   {
+    "sentence": "Like the Sun, it is made mostly of hydrogen and helium.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "The composition of Jupiter is similar to that of the Sun – mostly hydrogen and helium."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter's atmosphere consists of 76% hydrogen and 24% helium by mass, with a denser interior."
+     }
+    ]
+   },
+   {
+    "sentence": "Near the cloud tops, gravity is more than twice as strong as on Earth.",
+    "sources": [
+     {
+      "name": "NASA NSSDCA: Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "quote": "Gravity (mean, 1 bar) (m/s2) 25.92 9.82 2.640"
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "The latter is about 2.5 times stronger than on Earth, but the average molecular weight is about 15 times less."
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter also spins fast, once in just under ten hours.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "One day on Jupiter takes 9.9 hours (the time it takes for Jupiter to rotate or spin around once)"
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "completing a rotation on its axis in slightly less than ten hours; this creates an equatorial bulge easily seen through an amateur telescope."
+     }
+    ]
+   },
+   {
+    "sentence": "That rapid spin makes the planet bulge outward at its equator.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "completing a rotation on its axis in slightly less than ten hours; this creates an equatorial bulge easily seen through an amateur telescope."
+     },
+     {
+      "name": "NASA NSSDCA: Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "quote": "Equatorial radius (1 bar level) (km) 71,492"
+     },
+     {
+      "name": "NASA NSSDCA: Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "quote": "Polar radius (km) 66,854"
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter's stripes are cold, windy clouds of ammonia and water, floating in an atmosphere of hydrogen and helium.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Jupiter's signature stripes and swirls are actually cold, windy clouds of ammonia and water, floating in an atmosphere of hydrogen and helium."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "The outer molecular hydrogen shell contains the visible atmosphere with ammonia cirrus clouds covering water clouds which cover silicate clouds."
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists expect three main cloud layers. Ammonia ice should sit on top, ammonium hydrosulfide in the middle, and water at the bottom.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "The top cloud is probably made of ammonia ice, while the middle layer is likely made of ammonium hydrosulfide crystals. The innermost layer may be made of water ice and vapor."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "It had been predicted that the probe would pass through three layers of clouds: an upper one consisting of ammonia-ice particles at a pressure of 0.5 to 0.6 bar (7.3 to 8.7 psi); a middle one of ammonium hydrosulfide ice particles at a pressure of 1.5 to 2 bar (22 to 29 psi); and one of water vapor at 4 to 5 bar (58 to 73 psi)."
+     }
+    ]
+   },
+   {
+    "sentence": "Just above the clouds, where the air pressure is about a tenth of Earth's, the temperature is around minus 160 degrees Celsius.",
+    "sources": [
+     {
+      "name": "NASA NSSDCA: Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "quote": "Temperature at 0.1 bar: 112 K (-161 C)"
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "On Jupiter, the tropopause is approximately 50 km above the visible clouds (or 1 bar level). The pressure and temperature at the tropopause are about 0.1 bar and 110 K."
+     }
+    ]
+   },
+   {
+    "sentence": "The dark belts and the bright zones between them are separated by jet streams that blow east and west in opposite directions.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "The dark orange stripes are called belts, while the lighter bands are called zones, and they flow east and west in opposite directions."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "The eastward (prograde) jets are found at the transition from zones to belts (going away from the equator), whereas westward (retrograde) jets mark the transition from belts to zones."
+     }
+    ]
+   },
+   {
+    "sentence": "Within about thirty degrees of the equator, the fastest winds reach about 540 kilometres per hour.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Stormy Jupiter is swept by over a dozen prevailing winds, some reaching up to 335 miles per hour (539 kilometers per hour) at the equator."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "Scientists had expected to find wind speeds of up to 350 kilometers per hour (220 mph), but winds of up to 530 kilometers per hour (330 mph) were detected."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html: 'Wind speeds Up to 150 m/s (<30 degrees latitude)'. Also https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter: 'they appear at 23 degrees N latitude, where the strongest eastward jet, that can reach 150 m/s, is located.'"
+     }
+    ]
+   },
+   {
+    "sentence": "The most famous storm here is the Great Red Spot, a swirl of cloud wider than Earth.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Jupiter’s iconic Great Red Spot is a giant storm bigger than Earth that has raged for hundreds of years."
+     },
+     {
+      "name": "Wikipedia: Great Red Spot",
+      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+      "quote": "Measuring 16,350 km (10,160 mi) in width as of 3 April 2017, the Great Red Spot is 1.3 times the diameter of Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Astronomers have watched it since at least 1831.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Red Spot",
+      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+      "quote": "The Great Red Spot has been frequently observed since 5 September 1831, with over 60 observations recorded by 1879, when it came into popular prominence."
+     },
+     {
+      "name": "AGU press release: Jupiter's Great Red Spot is not the same one Cassini observed in 1600s (2024)",
+      "url": "https://news.agu.org/press-release/jupiters-great-red-spot-reborn-1800s/",
+      "quote": "Jupiter’s iconic Great Red Spot has persisted for at least 190 years"
+     }
+    ]
+   },
+   {
+    "sentence": "A spot seen at the same latitude in the 1600s was probably a different storm, which later disappeared.",
+    "sources": [
+     {
+      "name": "AGU press release: Jupiter's Great Red Spot is not the same one Cassini observed in 1600s (2024)",
+      "url": "https://news.agu.org/press-release/jupiters-great-red-spot-reborn-1800s/",
+      "quote": "In 1665, Cassini discovered a dark oval at the same latitude as today’s Great Red Spot"
+     },
+     {
+      "name": "AGU press release: Jupiter's Great Red Spot is not the same one Cassini observed in 1600s (2024)",
+      "url": "https://news.agu.org/press-release/jupiters-great-red-spot-reborn-1800s/",
+      "quote": "it is highly unlikely that the current Great Red Spot was the ‘Permanent Spot’ observed by Cassini"
+     },
+     {
+      "name": "Wikipedia: Great Red Spot",
+      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+      "quote": "It is suggested that the original spot disappeared, and later another spot formed, the one seen today."
+     }
+    ]
+   },
+   {
+    "sentence": "On 7 December 1995, a small NASA probe did what you are doing now.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "Probe atmospheric entry and relay: Dec. 7, 1995"
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "without any braking at 22:04 UTC on December 7, 1995."
+     }
+    ]
+   },
+   {
+    "sentence": "The Galileo spacecraft had released it five months earlier.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "On July 13, 1995, Galileo's descent probe, which had been carried aboard the parent spacecraft, was released and began a five-month freefall toward Jupiter."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "five months before its rendezvous with the planet on December 7."
+     }
+    ]
+   },
+   {
+    "sentence": "On the way in, it passed through an intense radiation belt above the clouds that no one knew existed.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "The probe also discovered an intense new radiation belt approximately 31,000 miles above Jupiter's cloud tops, and a veritable absence of lightning,\" he noted."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "It passed through the rings of Jupiter and encountered a previously undiscovered radiation belt ten times as strong as Earth's Van Allen radiation belt 50,000 kilometers (31,000 mi) above Jupiter's cloud tops."
+     }
+    ]
+   },
+   {
+    "sentence": "It hit the top of the atmosphere at about 170 thousand kilometres per hour.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "which slammed into the top of the Jovian atmosphere at a comet-like speed of 170,000 kilometers per hour (106,000 miles per hour)."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "At this point it was moving at 170,700 kilometers per hour (106,100 mph) relative to Jupiter."
+     }
+    ]
+   },
+   {
+    "sentence": "It endured braking forces of up to about 230 times Earth's gravity.",
+    "sources": [
+     {
+      "name": "NASA release 96-10: Galileo Probe Suggests Planetary Science Reappraisal (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "deceleration forces up to 230 times the strength of gravity on Earth."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "the probe had to withstand a peak deceleration of 228 g0"
+     }
+    ]
+   },
+   {
+    "sentence": "Its heat shield faced temperatures about twice as hot as the surface of the Sun.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "In the process, the probe withstood temperatures twice as hot as the Sun's surface."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "The rapid flight through the atmosphere produced a plasma with a temperature of about 14,000 °C (25,200 °F)"
+     },
+     {
+      "name": "NASA Science: Sun Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "quote": "The part of the Sun we call its surface – the photosphere – is a relatively cool 10,000 °F (5,500 °C)."
+     }
+    ]
+   },
+   {
+    "sentence": "After the fiercest braking, the probe opened a parachute and dropped its heat shield.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "The probe slowed by aerodynamic braking for about two minutes before deploying its parachute and dropping a heat shield."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "The probe then dropped its heat shield, which fell into Jupiter's interior."
+     }
+    ]
+   },
+   {
+    "sentence": "Then it drifted down through the clouds, measuring temperature, pressure, winds and the gases around it.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "The wok-shaped probe floated down about 200 kilometers (125 miles) through the clouds, transmitting data to the orbiter on sunlight and heat flux, pressure, temperature, winds, lightning and atmospheric composition."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "The Galileo atmospheric probe, as it plunged into Jupiter, measured the wind, temperature, composition, clouds, and radiation levels down to 22 bar."
+     }
+    ]
+   },
+   {
+    "sentence": "It sent data for about 58 minutes.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "Fifty-eight minutes into its descent, high temperatures silenced the probe's transmitters."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "collected data for 57.6 minutes until the spacecraft was destroyed."
+     },
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "It relayed data obtained during its 57-minute descent mission back to the Galileo orbiter"
+     }
+    ]
+   },
+   {
+    "sentence": "By its last signal, the pressure around it was more than 20 times the air pressure at sea level on Earth.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "The probe sent data from a depth with a pressure 23 times that of the average on Earth's surface, more than twice the mission requirement."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "a pressure of 23.0 bar (334 psi; 22.7 atm)."
+     }
+    ]
+   },
+   {
+    "sentence": "Then the heat silenced its radio for good.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "Fifty-eight minutes into its descent, high temperatures silenced the probe's transmitters."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "It was believed that the probe continued to fall at terminal velocity, as the temperature increased to 1,700 °C (3,090 °F) and the pressure to 5,100 bar (73,000 psi; 5,000 atm), destroying it."
+     }
+    ]
+   },
+   {
+    "sentence": "High above the clouds, the air was denser and hotter than expected.",
+    "sources": [
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "The atmosphere through which the probe descended was much denser and hotter than expected."
+     },
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "deceleration measurements high in the atmosphere showed atmospheric density to be much greater than expected. Corresponding temperatures were also much higher than predicted."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt: 'deceleration measurements high in the atmosphere showed atmospheric density to be much greater than expected. Corresponding temperatures were also much higher than predicted.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Its entry site was also drier than expected, and it found only one clear cloud layer, not three.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "Probe instruments found the entry region of Jupiter to be drier than anticipated, and they did not detect the three-tiered cloud structure that most researchers had postulated."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "only one significant cloud layer was measured by the probe"
+     }
+    ]
+   },
+   {
+    "sentence": "Telescope observations suggest it had dropped into one of the least cloudy spots on Jupiter.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "Earth-based telescopic observations suggest that the probe entry site may well have been one of the least cloudy areas on Jupiter."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "In them, the air is relatively free of clouds and heat can escape from the depths without much absorption."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "The Galileo Probe descended into one of those equatorial spots."
+     }
+    ]
+   },
+   {
+    "sentence": "It also measured the helium in Jupiter's air, and found a little less than the Sun started out with.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "The amount of helium measured was about one-half of what was expected."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "Jupiter was also found to have only half the amount of helium expected"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://earthref.org/ERR/61014/ (von Zahn et al. 1998, JGR 103, 22815): 'we derive the atmospheric helium mole fraction to be 0.1359 +/- 0.0027 ... both the Jovian and the solar value fall somewhat below the protosolar value.' Also https://en.wikipedia.org/wiki/Jupiter: 'Jupiter's helium abundance is about 80% that of the Sun due to the precipitation of these elements as helium-rich droplets.'"
+     }
+    ]
+   },
+   {
+    "sentence": "It detected little lightning nearby, although NASA's Juno spacecraft later found that Jupiter's storms can flash about as often as thunderstorms on Earth.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "The probe found that lightning occurs on Jupiter only about one-tenth as often as on Earth."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "The probe detected less lightning, less water, but stronger winds than expected."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.jpl.nasa.gov/news/juno-solves-39-year-old-mystery-of-jupiter-lightning/: 'Juno detected peak rates of four lightning strikes per second (similar to the rates observed in thunderstorms on Earth)'"
+     }
+    ]
+   },
+   {
+    "sentence": "It also measured winds faster than 500 kilometres per hour, stronger than scientists had predicted.",
+    "sources": [
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "Scientists had expected to find wind speeds of up to 350 kilometers per hour (220 mph), but winds of up to 530 kilometers per hour (330 mph) were detected."
+     },
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "However, the probe appears to have detected winds far greater, perhaps up to 330 mph."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Jupiter: 'the wind speed measured more than 644 km/h (>400 mph) before the probe vaporized.' Also https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt: 'perhaps up to 330 mph.'"
+     }
+    ]
+   },
+   {
+    "sentence": "The probe team concluded that the winds are probably driven by heat escaping from deep inside Jupiter, not mainly by sunlight.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "This provides evidence that the energy source driving much of Jupiter's distinctive circulation phenomena is probably heat escaping from the deep interior of the planet,"
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "The implication was that the winds are not produced by heat generated by sunlight (as Jupiter gets less sunlight than Earth) or the condensation of water vapor (the main causes on Earth), but are due to an internal heat source."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt: 'the energy source driving much of Jupiter's distinctive circulation phenomena is probably heat escaping from the deep interior of the planet'. Also https://science.nasa.gov/jupiter/jupiter-facts/: 'Researchers are still trying to solve the mystery of how the jet streams form.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Below the depth where the probe fell silent, nothing has been measured directly. From here on, our guide is computer models, laboratory experiments, and measurements made from outside the planet.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "The character of the interior of Jupiter can only be modeled based on theories validated in laboratories and then compared to measurements made from the outside of the planet."
+     },
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "Instead, by measuring Jupiter’s gravitational and magnetic fields, Juno will allow scientists to do what no telescope has ever done – peer into the churning depths of the gas giant."
+     }
+    ]
+   },
+   {
+    "sentence": "As you keep sinking, the gas around you grows steadily hotter and denser.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Physically, the gas gradually becomes hotter and denser as depth increases."
+     },
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Deep in the atmosphere, pressure and temperature increase, compressing the hydrogen gas into a liquid."
+     }
+    ]
+   },
+   {
+    "sentence": "Deeper down, models put the pressure at a thousand or more times Earth's, and the temperature above 1,000 degrees Celsius.",
+    "sources": [
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "You’ve only traveled a distance less than one percent of Jupiter’s radius, but the pressure is already 1,000 bars – a thousand times what you would feel on a beach on Earth – and the thermometer reads just over 1,000 degrees Celsius (2,000 F)."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "It was believed that the probe continued to fall at terminal velocity, as the temperature increased to 1,700 °C (3,090 °F) and the pressure to 5,100 bar (73,000 psi; 5,000 atm), destroying it."
+     }
+    ]
+   },
+   {
+    "sentence": "The Galileo probe is thought to have kept falling into conditions like these until it was destroyed.",
+    "sources": [
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "It was believed that the probe continued to fall at terminal velocity, as the temperature increased to 1,700 °C (3,090 °F) and the pressure to 5,100 bar (73,000 psi; 5,000 atm), destroying it."
+     },
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "The extreme temperatures and pressures of the Jovian environment eventually caused the probe communications subsystem to terminate data transmission operations."
+     }
+    ]
+   },
+   {
+    "sentence": "It is so hot and so compressed that there is no clear line between gas and liquid. Physicists call this a supercritical fluid.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "In this state, there are no distinct liquid and gas phases—hydrogen is said to be in a supercritical fluid state."
+     },
+     {
+      "name": "Trachenko, Brazhkin and Bolmatov, Physical Review E 89, 032126 (2014), arXiv abstract",
+      "url": "https://arxiv.org/abs/1309.6500",
+      "quote": "Molecular hydrogen in these planets is supercritical, and has been considered as a physically homogeneous state where no differences can be made between a liquid and a gas"
+     }
+    ]
+   },
+   {
+    "sentence": "Falling through it would be like sinking through a fog that gets wetter and wetter, until you are swimming in liquid.",
+    "sources": [
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "This transition probably happens gradually, as the rising pressure squeezes the hydrogen molecules together. It’s like sinking through increasingly heavy fog that gets wetter and wetter until you find yourself swimming in liquid."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "The hydrogen and helium gas extending downward from the cloud layer gradually transitions to a liquid in deeper layers, possibly resembling something akin to an ocean of liquid hydrogen and other supercritical fluids."
+     }
+    ]
+   },
+   {
+    "sentence": "NASA describes the result as the largest ocean in the Solar System, made of hydrogen instead of water.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "This gives Jupiter the largest ocean in the solar system – an ocean made of hydrogen instead of water."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "possibly resembling something akin to an ocean of liquid hydrogen and other supercritical fluids."
+     }
+    ]
+   },
+   {
+    "sentence": "Much deeper, the pressure climbs past a million times Earth's air pressure.",
+    "sources": [
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "Maybe around a third of the way down – a depth of more than three Earth diameters – when the pressure climbs to two million bars"
+     },
+     {
+      "name": "Wikipedia: Metallic hydrogen",
+      "url": "https://en.wikipedia.org/wiki/Metallic_hydrogen",
+      "quote": "the more modern theoretical calculations point toward higher but potentially achievable metallization pressures of around 400 GPa (3,900,000 atm; 58,000,000 psi)."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Metallic_hydrogen: 'as pressure rose to 140 GPa (1,400,000 atm; 21,000,000 psi), the electronic energy band gap, a measure of electrical resistance, fell to almost zero.' Also https://www.missionjuno.swri.edu/jupiter/the-interior/: 'when the pressure climbs to two million bars'."
+     }
+    ]
+   },
+   {
+    "sentence": "There, electrons are squeezed off the hydrogen atoms and can flow freely. The liquid now conducts electricity like a metal.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "the pressure becomes so great that electrons are squeezed off the hydrogen atoms, making the liquid electrically conducting like metal."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "The second shell, the mantle, begins when the pressure converts hydrogen to its metallic form, resulting in a sea of electrons and protons capped by helium rain clouds."
+     },
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "The intense pressure squeezes the atoms so tightly that their previously bound electrons break free."
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists call it liquid metallic hydrogen.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "with the spinning of the liquid metallic hydrogen acting like a dynamo"
+     },
+     {
+      "name": "Wikipedia: Metallic hydrogen",
+      "url": "https://en.wikipedia.org/wiki/Metallic_hydrogen",
+      "quote": "It is thought to appear in large quantities in the hot and gravitationally compressed interiors of Jupiter and Saturn, as well as in some exoplanets."
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter's fast spin is thought to drive electric currents through this metallic layer. Like a giant dynamo, it generates a magnetic field far stronger than Earth's.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Jupiter's fast rotation is thought to drive electrical currents in this region, with the spinning of the liquid metallic hydrogen acting like a dynamo, generating the planet's powerful magnetic field."
+     },
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Jupiter's enormous magnetic field is 16 to 54 times as powerful as that of the Earth."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter's magnetic field is the strongest of any planet in the Solar System"
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "This field is thought to be generated by eddy currents—swirling movements of conducting materials—within the fluid, metallic hydrogen core."
+     }
+    ]
+   },
+   {
+    "sentence": "Models also suggest that helium separates out at these depths and falls as droplets, like rain.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Rain-like droplets of helium and neon precipitate downward through the lower atmosphere, depleting the abundance of these elements in the upper atmosphere."
+     },
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "the lower-than-expected helium and neon levels on Jupiter relative to the Sun influence scientific understanding of the process of fractionation, the \"raining out\" of helium and neon during planetary evolution."
+     }
+    ]
+   },
+   {
+    "sentence": "That helium rain helps explain why the upper air holds less helium than the Sun does.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter's helium abundance is about 80% that of the Sun due to the precipitation of these elements as helium-rich droplets."
+     },
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "the lower-than-expected helium and neon levels on Jupiter relative to the Sun influence scientific understanding of the process of fractionation, the \"raining out\" of helium and neon during planetary evolution."
+     }
+    ]
+   },
+   {
+    "sentence": "For decades, many scientists pictured a small, solid core of rock, ice and metal, wrapped in hydrogen and helium.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Scientists theorized Jupiter was a mostly homogeneous mix of hydrogen and helium gases, surrounding a small, solid core of heavier elements – ice, rock, and metal"
+     },
+     {
+      "name": "Wikipedia: Juno (spacecraft)",
+      "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "quote": "This has resulted in the theory that Jupiter does not have a solid core as previously thought"
+     }
+    ]
+   },
+   {
+    "sentence": "NASA's Juno spacecraft began orbiting Jupiter in 2016, partly to test that idea.",
+    "sources": [
+     {
+      "name": "NASA Science: Juno",
+      "url": "https://science.nasa.gov/mission/juno/",
+      "quote": "Since it arrived at Jupiter in 2016, NASA’s Juno spacecraft has been probing beneath the dense, forbidding clouds encircling the giant planet"
+     },
+     {
+      "name": "Wikipedia: Juno (spacecraft)",
+      "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "quote": "It also searches for clues about how the planet formed, including whether it has a rocky core"
+     },
+     {
+      "name": "Wikipedia: Juno (spacecraft)",
+      "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "quote": "Juno entered a polar orbit of Jupiter on July 5, 2016"
+     }
+    ]
+   },
+   {
+    "sentence": "Juno cannot dive in and survive. Instead, it measures the planet's gravity and magnetic field as it swoops close.",
+    "sources": [
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "Juno won’t be able to dive deep into the clouds and gas, since the mounting pressure and heat would destroy the spacecraft. Instead, by measuring Jupiter’s gravitational and magnetic fields"
+     },
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "NASA’s Juno spacecraft, measuring Jupiter’s gravity and magnetic field"
+     },
+     {
+      "name": "Wikipedia: Juno (spacecraft)",
+      "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "quote": "Juno's mission is to measure Jupiter's composition, gravitational field, magnetic field, and polar magnetosphere."
+     }
+    ]
+   },
+   {
+    "sentence": "Tiny changes in its radio signal reveal how mass is spread out inside.",
+    "sources": [
+     {
+      "name": "NASA Science: Juno",
+      "url": "https://science.nasa.gov/mission/juno/",
+      "quote": "Gravity Science (GS): To map the distribution of mass inside Jupiter by measuring its effect on the spacecraft’s radio signals to and from Earth"
+     },
+     {
+      "name": "Wahl et al., Geophysical Research Letters 44, 4649 (2017), arXiv abstract",
+      "url": "https://arxiv.org/abs/1707.01997",
+      "quote": "The Juno spacecraft has measured Jupiter's low-order, even gravitational moments, $J_2$--$J_8$, to an unprecedented precision, providing important constraints on the density profile and core mass of the planet."
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter's striped jet streams reach about 3,000 kilometres below the cloud tops.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "Juno previously discovered that these winds, or jet streams, reach depths of about 2,000 miles (roughly 3,200 kilometers)."
+     },
+     {
+      "name": "Kaspi et al., Nature 555, 223 (2018)",
+      "url": "https://www.nature.com/articles/nature25793",
+      "quote": "extend down to depths of thousands of kilometres beneath the cloud level, probably to the region of magnetic dissipation at a depth of about 3,000 kilometres"
+     }
+    ]
+   },
+   {
+    "sentence": "Even the Great Red Spot extends hundreds of kilometres down.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "With their gravity data, the Juno team was able to constrain the extent of the Great Red Spot to a depth of about 300 miles (500 kilometers) below the cloud tops."
+     },
+     {
+      "name": "Wikipedia: Great Red Spot",
+      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+      "quote": "These MWR scans suggested that the GRS vertical depth extended to about 240 km below cloud level"
+     }
+    ]
+   },
+   {
+    "sentence": "Juno's data suggest it is not small and solid. Instead, it seems to be partly dissolved, with no sharp edge between it and the metallic hydrogen around it.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "NASA’s Juno spacecraft, measuring Jupiter’s gravity and magnetic field, found data suggesting the core is much larger than expected, and not solid. Instead, it’s partially dissolved, with no clear separation from the metallic hydrogen around it"
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Data from the Juno mission showed that Jupiter has a diffuse core that mixes into its mantle"
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists call it a dilute, or fuzzy, core.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "leading researchers to describe the core as dilute, or “fuzzy.”"
+     },
+     {
+      "name": "Wahl et al., Geophysical Research Letters 44, 4649 (2017), arXiv abstract",
+      "url": "https://arxiv.org/abs/1707.01997",
+      "quote": "We demonstrate that a dilute core, expanded to a significant fraction of the planet's radius, is helpful in reconciling the calculated $J_n$ with Juno's observations."
+     },
+     {
+      "name": "Wikipedia: Juno (spacecraft)",
+      "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "quote": "but a \"fuzzy\" core made of pieces of rock and metallic hydrogen."
+     }
+    ]
+   },
+   {
+    "sentence": "Its heavy elements appear to be spread through a region reaching out to nearly half of Jupiter's radius.",
+    "sources": [
+     {
+      "name": "Liu et al., Nature 572, 355 (2019)",
+      "url": "https://www.nature.com/articles/s41586-019-1470-2",
+      "quote": "heavy elements (elements other than hydrogen and helium) are distributed within a region extending to nearly half of Jupiter’s radius"
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "extending for 30–50% of the planet's radius, and comprising heavy elements with a combined mass 7–25 times the Earth's."
+     }
+    ]
+   },
+   {
+    "sentence": "Together, those heavy elements may add up to somewhere between about ten and a few tens of Earth masses.",
+    "sources": [
+     {
+      "name": "Wahl et al., Geophysical Research Letters 44, 4649 (2017), arXiv abstract",
+      "url": "https://arxiv.org/abs/1707.01997",
+      "quote": "We estimate Jupiter's core to contain an 7--25 Earth mass of heavy elements."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "extending for 30–50% of the planet's radius, and comprising heavy elements with a combined mass 7–25 times the Earth's."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nature.com/articles/s41586-019-1470-2: 'the planet has a diluted core, with a total heavy-element mass ranging from ten to a few tens of Earth masses (about 5 to 15 per cent of the Jovian mass), and that heavy elements ... are distributed within a region extending to nearly half of Jupiter's radius'"
+     }
+    ]
+   },
+   {
+    "sentence": "How it got that way is still debated. One idea is that a giant collision early in Jupiter's history broke up a compact core. Other ideas are that the core slowly eroded, or that it formed spread out from the start.",
+    "sources": [
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "This mixing process could have arisen during formation, while the planet accreted solids and gases from the surrounding nebula. Alternatively, it could have been caused by an impact from a planet of about ten Earth masses a few million years after Jupiter's formation, which would have disrupted an originally compact Jovian core."
+     },
+     {
+      "name": "Liu et al., Nature 572, 355 (2019)",
+      "url": "https://www.nature.com/articles/s41586-019-1470-2",
+      "quote": "A possible explanation is erosion of the initially compact heavy-element core, but the efficiency of such erosion is uncertain"
+     },
+     {
+      "name": "Liu et al., Nature 572, 355 (2019)",
+      "url": "https://www.nature.com/articles/s41586-019-1470-2",
+      "quote": "The formation of Jupiter’s diluted core by a giant impact"
+     }
+    ]
+   },
+   {
+    "sentence": "Models suggest temperatures of roughly 20,000 degrees Celsius or more, though no one knows exactly.",
+    "sources": [
+     {
+      "name": "NASA Space Place: What's It Like Inside Jupiter?",
+      "url": "https://spaceplace.nasa.gov/jupiter/en/",
+      "quote": "No one knows exactly how hot, but scientists think it could be about 43,000°F (24,000°C) near Jupiter's center, or core."
+     },
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "The temperature is about 20,000 degrees Celsius (35,000 F), more than three and a half times hotter than the surface of the sun."
+     }
+    ]
+   },
+   {
+    "sentence": "That is several times hotter than the visible surface of the Sun.",
+    "sources": [
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "more than three and a half times hotter than the surface of the sun."
+     },
+     {
+      "name": "NASA Science: Sun Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "quote": "The part of the Sun we call its surface – the photosphere – is a relatively cool 10,000 °F (5,500 °C)."
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter has no solid surface to land on. Its atmosphere has no clear bottom either. It smoothly blends into the liquid interior.",
+    "sources": [
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "Jupiter does not have a solid surface, and the lowest atmospheric layer, the troposphere, smoothly transitions into the planet's fluid interior."
+     },
+     {
+      "name": "Southwest Research Institute (Juno mission): The Interior",
+      "url": "https://www.missionjuno.swri.edu/jupiter/the-interior/",
+      "quote": "Earth’s atmosphere ends where the ground begins, but since there’s no surface on Jupiter, its atmosphere ends where the gas – mainly hydrogen at this point – acts less like a gas and more like a liquid."
+     },
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "As a gas giant, Jupiter doesn't have a true surface."
+     }
+    ]
+   },
+   {
+    "sentence": "So they usually treat the height where the pressure is about the same as at sea level on Earth as Jupiter's surface.",
+    "sources": [
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "In scientific literature, the 1 bar pressure level is usually chosen as a zero point for altitudes—a \"surface\" of Jupiter with an atmospheric density of 0.16 kg/m3."
+     },
+     {
+      "name": "NASA NSSDCA: Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "quote": "Equatorial radius (1 bar level) (km) 71,492"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter: 'In scientific literature, the 1 bar pressure level is usually chosen as a zero point for altitudes'"
+     }
+    ]
+   },
+   {
+    "sentence": "On its whole descent, the Galileo probe met no solid objects or surfaces at all.",
+    "sources": [
+     {
+      "name": "NASA release 96-10 (22 January 1996)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt",
+      "quote": "The probe encountered no solid objects or surfaces during its entire 373-mile (600 km) journey."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+      "quote": "Jupiter does not have a solid surface"
+     }
+    ]
+   },
+   {
+    "sentence": "Long before getting anywhere near the core, any spacecraft would be crushed, melted and vaporized.",
+    "sources": [
+     {
+      "name": "NASA Science: Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "quote": "The extreme pressures and temperatures deep inside the planet crush, melt, and vaporize spacecraft trying to fly into the planet."
+     },
+     {
+      "name": "Wikipedia: Galileo project",
+      "url": "https://en.wikipedia.org/wiki/Galileo_project",
+      "quote": "It was believed that the probe continued to fall at terminal velocity, as the temperature increased to 1,700 °C (3,090 °F) and the pressure to 5,100 bar (73,000 psi; 5,000 atm), destroying it."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2003, the Galileo orbiter was deliberately steered into Jupiter at the end of its mission.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "The mission ended when the spacecraft deliberately impacted Jupiter on Sept. 21, 2003."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "The Galileo orbiter itself experienced a more rapid version of the same fate when it was deliberately steered into the planet on September 21, 2003."
+     }
+    ]
+   },
+   {
+    "sentence": "The aim was to protect the moon Europa, which may hide an ocean, from any chance of contamination.",
+    "sources": [
+     {
+      "name": "NASA Science: Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/",
+      "quote": "Galileo was deliberately destroyed to protect one of its own discoveries—a possible ocean beneath the icy crust of the moon Europa."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "NASA destroyed the spacecraft to avoid any possibility of the spacecraft crashing into and possibly contaminating the moon Europa, which may harbour life."
+     }
+    ]
+   },
+   {
+    "sentence": "In July 1994, the broken pieces of Comet Shoemaker-Levy 9 smashed into Jupiter over about a week.",
+    "sources": [
+     {
+      "name": "NASA Science: Comet Shoemaker-Levy 9",
+      "url": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/",
+      "quote": "The impacts started on July 16, 1994, and ended on July 22, 1994."
+     },
+     {
+      "name": "NASA NSSDCA: Comet P/Shoemaker-Levy 9",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/comet.html",
+      "quote": "From July 16 through July 22, 1994, fragments of Comet P/Shoemaker-Levy 9 collided with Jupiter, with dramatic effect."
+     },
+     {
+      "name": "Wikipedia: Comet Shoemaker–Levy 9",
+      "url": "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9",
+      "quote": "These fragments collided with Jupiter's southern hemisphere between July 16 and 22, 1994 at a speed of approximately 60 km/s (37 mi/s) (Jupiter's escape velocity) or 216,000 km/h (134,000 mph)."
+     }
+    ]
+   },
+   {
+    "sentence": "They hit at about 60 kilometres per second, close to Jupiter's escape velocity.",
+    "sources": [
+     {
+      "name": "Wikipedia: Comet Shoemaker–Levy 9",
+      "url": "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9",
+      "quote": "These fragments collided with Jupiter's southern hemisphere between July 16 and 22, 1994 at a speed of approximately 60 km/s (37 mi/s) (Jupiter's escape velocity) or 216,000 km/h (134,000 mph)."
+     },
+     {
+      "name": "NASA NSSDCA: Comet P/Shoemaker-Levy 9",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/comet.html",
+      "quote": "Shoemaker-Levy 9 consists of 20 discernable fragments with diameters estimated at up to 2 kilometers, which impacted the planet at 60 km/s."
+     },
+     {
+      "name": "NASA NSSDCA: Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "quote": "Escape velocity (km/s) 59.5"
+     }
+    ]
+   },
+   {
+    "sentence": "The impacts left dark, ringed scars high in Jupiter's atmosphere, which its winds eventually erased.",
+    "sources": [
+     {
+      "name": "NASA Science: Comet Shoemaker-Levy 9",
+      "url": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/",
+      "quote": "Shoemaker-Levy 9 left dark, ringed scars that were eventually erased by Jupiter's winds."
+     },
+     {
+      "name": "NASA NSSDCA: Comet P/Shoemaker-Levy 9",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/comet.html",
+      "quote": "large dark \"scars\" on the atmosphere which have lifetimes at least on the order of weeks."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/: 'Shoemaker-Levy 9 left dark, ringed scars that were eventually erased by Jupiter's winds.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Jupiter gives off more heat than it receives from the Sun.",
+    "sources": [
+     {
+      "name": "NASA Science: NASA, Oxford Discover Warmer Uranus Than Once Thought",
+      "url": "https://science.nasa.gov/science-research/planetary-science/nasa-oxford-discover-warmer-uranus-than-once-thought/",
+      "quote": "Jupiter, Saturn, and Neptune each emit more energy than they receive from the Sun, meaning they have comparatively warm interiors."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter radiates more heat than it receives through solar radiation, due to the Kelvin–Helmholtz mechanism within its contracting interior."
+     }
+    ]
+   },
+   {
+    "sentence": "Much of it is thought to be heat left over from the planet's formation, slowly escaping as the interior cools and contracts.",
+    "sources": [
+     {
+      "name": "Li et al., Nature Communications 9, 3709 (2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6137063/",
+      "quote": "The internal heat comes from the secular cooling of the planet’s interior from an initially hotter state postformation"
+     },
+     {
+      "name": "NASA Science: NASA, Oxford Discover Warmer Uranus Than Once Thought",
+      "url": "https://science.nasa.gov/science-research/planetary-science/nasa-oxford-discover-warmer-uranus-than-once-thought/",
+      "quote": "The solar system’s other giant planets — Saturn, Jupiter, and Neptune — emit more heat than they receive, which means the extra heat is coming from inside, much of it left over from the high-energy processes that formed the planets 4.5 billion years ago."
+     },
+     {
+      "name": "Wikipedia: Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "Jupiter radiates more heat than it receives through solar radiation, due to the Kelvin–Helmholtz mechanism within its contracting interior."
+     }
+    ]
+   },
+   {
+    "sentence": "One surprise was depth.",
+    "sources": [
+     {
+      "name": "independent verifier",
+      "note": "https://arxiv.org/abs/1707.01997 (2017): 'a dilute core, expanded to a significant fraction of the planet's radius, is helpful in reconciling the calculated Jn with Juno's observations'. https://www.nature.com/articles/nature25793 (2018) for the jet depth."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "'The International Astronomical Union formally adopted the name Jupiter in 1976': only Wikipedia states it, no IAU or agency page confirms an adoption date, and the name is ancient; off-topic for the search question.",
+   "'Jupiter was the very first of the Sun's planets to form' and its 'inward migration fundamentally shaped' the other planets: Wikipedia's own body says only 'believed to be the oldest'; the migration story rests on models such as the Grand Tack. Presented as settled in the original; cut as debated and off-topic.",
+   "'Nine robotic probes: seven flybys and two dedicated orbiters, with two more en route': only Wikipedia's lead gives this tally; the count depends on how the Galileo entry probe is counted and the 'en route' part changes with every arrival. Off-topic.",
+   "Moon count ('at least 115 moons'): NASA Science and Wikipedia agree on 115 (as of April 2026), but NASA's own NSSDCA fact sheet still lists 95, and the number changes as moons are confirmed. Moons are off-topic for a fall into the planet, so no count is used.",
+   "'Magnetic field ... second largest contiguous structure in the Solar System': only Wikipedia's lead, and it describes the magnetosphere, not the field; replaced with 'far stronger than Earth's', which NASA and Wikipedia both support.",
+   "Equatorial diameter '142,976 kilometres' (the original title): Wikipedia now uses a 2026 Juno radio-occultation radius of 71,488 km, while NASA's NSSDCA sheet gives 71,492 km (diameter 142,984). Replaced with 'about 11 times wider than Earth'.",
+   "Exact depth of the Galileo probe's last signal: sources disagree (132 km below 1 bar, Wikipedia Atmosphere; 150 km, Wikipedia Jupiter; 156 km, NASA 1996 release; 180 km, Wikipedia Galileo project; about 200 km, NASA mission page). The script uses the pressure (more than 20 times Earth's) instead.",
+   "Temperature at the probe's last signal: Wikipedia Jupiter says 'more than 300 degrees Celsius'; the original 1996 quick-look figure was about 152 degrees Celsius. Sources disagree, so no figure is used.",
+   "Depth where hydrogen turns metallic: NASA says 'perhaps halfway to the planet's center', SwRI says 'around a third of the way down', and an older model in Wikipedia puts the metallic layer out to about 80 percent of the radius. No depth is given; only the pressure (millions of times Earth's).",
+   "Temperature where hydrogen turns metallic (8,000 to 10,000 degrees Celsius): only SwRI states it; no second source found.",
+   "'Third brightest natural object in the night sky after the Moon and Venus', the planetary symbol from a Greek zeta, the rings' three segments, Ganymede larger than Mercury, the orbital distance of 5.20 AU: off-topic for the search question.",
+   "The Galileo probe's heat shield losing more than half its mass, and the deceleration of 228 g as an exact figure: Wikipedia only for the mass loss; the script keeps 'about 230 times' which NASA and Wikipedia both support.",
+   "Juno's current mission status in late 2026: not needed; the script states only that it began orbiting in 2016."
+  ]
+ }
+}

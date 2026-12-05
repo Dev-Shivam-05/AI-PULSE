@@ -262,5 +262,28 @@
   ],
   "hashtags": "#Shorts #geography #greece #corinthcanal",
   "why": "Vivid opener, sinking bridges, one-way convoys and the Braemar squeeze, ending on the exact answer to the title question."
+ },
+ "jupiter_fix": {
+  "ch": 5,
+  "first_k": 1,
+  "last_k": 10,
+  "start": 515.25,
+  "end": 558.32,
+  "first_sentence": "Jupiter has no solid surface to land on.",
+  "last_sentence": "Long before getting anywhere near the core, any spacecraft would be crushed, melted and vaporized.",
+  "hook": "What if you fell into Jupiter?",
+  "title": "What Happens If You Fall Into Jupiter? There Is No Ground",
+  "intro": "Jupiter has no solid surface to land on, and its atmosphere has no clear bottom. On its whole descent, the Galileo probe met no solid objects or surfaces at all; long before getting anywhere near the core, any spacecraft would be crushed, melted and vaporized.",
+  "tags": [
+   "what happens if you fall into jupiter",
+   "jupiter",
+   "does jupiter have a surface",
+   "gas giant",
+   "galileo probe",
+   "jupiter atmosphere",
+   "space facts"
+  ],
+  "hashtags": "#Shorts #space #jupiter #astronomy",
+  "why": "answers the video's search question directly"
  }
 }
