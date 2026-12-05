@@ -438,7 +438,12 @@ def test_a_scene_gets_the_images_of_the_entity_it_names_first(monkeypatch):
                         lambda t, n=40: [{"url": f"https://upload.wikimedia.org/{t}.jpg", "score": 99}])
     got = sources.scene_candidates("army", "Battle of Ain Jalut", "commons", want=3,
                                    entities=["Mamluks", "Hulagu"], narration="Hulagu sacked Baghdad.")
-    assert [g["url"].rsplit("/", 1)[-1] for g in got] ==         ["Hulagu.jpg", "Battle of Ain Jalut.jpg", "Mamluks.jpg"]
+    # Mamluks is not named in this scene: its article images are never borrowed
+    # (the Egypt article's Suez bridge in the Aswan Dam video, 5 Dec)
+    assert [g["url"].rsplit("/", 1)[-1] for g in got] == ["Hulagu.jpg", "Battle of Ain Jalut.jpg"]
+    other = sources.scene_candidates("dam", "Aswan High Dam", "commons", want=3,
+                                     entities=["Egypt"], narration="This was pivotal for industry.")
+    assert all("Egypt" not in g["url"] for g in other)
 
 
 # ------------------------------------------------------------------ explainer lane

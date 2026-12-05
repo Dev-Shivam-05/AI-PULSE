@@ -433,8 +433,8 @@ def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
                      want: int = 5, entities: list[str] | None = None,
                      narration: str = "") -> list[dict]:
     """On-topic, not-yet-used candidates for one scene: anchored search (the subject is in
-    every query), then the article images of the entities THIS scene
-    names, then the video's topic pool, then the other entities' article images."""
+    every query), then the article images of the entities THIS scene names, then the
+    video's topic pool. Never the article images of an entity the scene does not name."""
     finder = nasa_images if provider == "nasa" else commons_images
     words = topic_words(anchor)
     found: list[dict] = []
@@ -464,11 +464,9 @@ def scene_candidates(query: str, anchor: str = "", provider: str = "commons",
                     pool.append(c)
             _POOLS[key] = pool
         _add(_POOLS[key])
-    for e in ents:
-        if len(found) >= want:
-            break
-        if e not in here:
-            _add(_entity_pool(e))
+    # No other entity's article images: a scene that does not name "Egypt" got the Egypt
+    # article's Suez Canal bridge in the Aswan Dam video, twice (2026-12-05). A scene left
+    # short is filled from clips other scenes already passed (step3_download).
     return found[:want]
 
 
