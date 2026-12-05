@@ -4,7 +4,7 @@
   "slug": "silk_road_sleep_v2",
   "title": "The Silk Road, Slowly",
   "youtube_title": "The Silk Road for Sleep: A Calm Journey from Chang'an to Byzantium (1 Hour)",
-  "description_intro": "A slow, calm journey along the Silk Road, told in nine quiet chapters: from the gates of Chang'an, through the desert oases and the markets of Samarkand, to the silk workshops of Byzantium. No music, no sudden sounds - a soft background hum and a calm voice, for listening, studying or falling asleep.",
+  "description_intro": "A slow, calm journey along the Silk Road, told in nine quiet chapters: from the gates of Chang'an, past the desert oases and the markets of Samarkand, to the silk workshops of Byzantium. No music, no sudden sounds - a soft background hum and a calm voice, for listening, studying or falling asleep.",
   "tags": [
     "silk road",
     "history for sleep",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "title": "Across the Taklamakan",
+      "title": "Around the Taklamakan",
       "wiki": "Taklamakan_Desert",
       "focus": "The desert itself, the routes around its edges and the oasis towns along them.",
       "image_queries": [
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "title": "Silk, Paper and the Exchange of Ideas",
+      "title": "Monks and Scriptures on the Silk Road",
       "wiki": "Silk_Road_transmission_of_Buddhism",
       "focus": "How Buddhism travelled along the routes with monks and merchants.",
       "image_queries": [
@@ -177,5 +177,47 @@
     "video": "video_v2",
     "qa": "qa_v2"
   },
-  "disclosure": "Narration: an AI-generated voice (Kokoro-82M, Apache-2.0). The script was drafted with AI and checked claim by claim against the sources below. Background: generated brown noise, no music."
+  "disclosure": "Narration: an AI-generated voice (Kokoro-82M, Apache-2.0). The script was drafted with AI and checked claim by claim against the sources below. Background: generated brown noise, no music.",
+  "thumb": {
+    "image": "d90c14b06bc4.jpg",
+    "x": 0.6,
+    "brightness": 0.55,
+    "top": 120,
+    "lines": [
+      {
+        "text": "SILK ROAD",
+        "size": 150,
+        "max_w": 0.62,
+        "fill": [
+          245,
+          214,
+          140
+        ],
+        "gap": 18
+      },
+      {
+        "text": "for Sleep",
+        "size": 110,
+        "max_w": 0.5,
+        "fill": [
+          240,
+          232,
+          215
+        ],
+        "gap": 34
+      },
+      {
+        "text": "1 HOUR  -  CALM HISTORY",
+        "size": 56,
+        "max_w": 0.52,
+        "fill": [
+          220,
+          200,
+          160
+        ],
+        "font": "C:/Windows/Fonts/arialbd.ttf",
+        "stroke": 2
+      }
+    ]
+  }
 }
