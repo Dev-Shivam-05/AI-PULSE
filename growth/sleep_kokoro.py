@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 MAX_CHUNK = 300          # characters per Kokoro call; the model's window is 510 phonemes
-SENTENCE_GAP_S = 0.45    # calm pause between sentences (the news voice uses 0.18)
+SENTENCE_GAP_S = 0.45    # default pause between sentences (the news voice uses 0.18)
 
 
 def chunks(text: str) -> list[str]:
@@ -60,14 +60,14 @@ def load(models: Path):
     return Kokoro.from_session(sess, str(models / "voices-v1.0.bin"))
 
 
-def voice_text(kokoro, text: str, voice: str, speed: float):
+def voice_text(kokoro, text: str, voice: str, speed: float, gap: float = SENTENCE_GAP_S):
     import numpy as np
     pieces, rate = [], 24000
     for s in chunks(text):
         for part in split_long(s):
             samples, rate = kokoro.create(part, voice=voice, speed=speed, lang="en-us")
             pieces.append(samples.astype("float32"))
-        pieces.append(np.zeros(int(SENTENCE_GAP_S * rate), dtype="float32"))
+        pieces.append(np.zeros(int(gap * rate), dtype="float32"))
     if pieces:
         pieces.pop()                # no trailing gap: stage_audio adds the paragraph gap
     return (np.concatenate(pieces) if pieces else None), rate
@@ -80,13 +80,14 @@ def main(argv=None) -> int:
     ap.add_argument("--models", required=True, type=Path)
     ap.add_argument("--voice", default="af_heart")
     ap.add_argument("--speed", type=float, default=0.85)
+    ap.add_argument("--gap", type=float, default=SENTENCE_GAP_S)
     ap.add_argument("--sample", default="")
     a = ap.parse_args(argv)
     import soundfile as sf
     a.out_dir.mkdir(parents=True, exist_ok=True)
     kokoro = load(a.models)
     if a.sample:
-        audio, rate = voice_text(kokoro, a.sample, a.voice, a.speed)
+        audio, rate = voice_text(kokoro, a.sample, a.voice, a.speed, a.gap)
         out = a.out_dir / f"sample_{a.voice}_{a.speed}.wav"
         sf.write(out, audio, rate)
         print(f"sample {out} {len(audio) / rate:.1f}s")
@@ -99,7 +100,7 @@ def main(argv=None) -> int:
             out = a.out_dir / f"ch{i:02d}_{j:02d}.wav"
             if out.exists() and out.stat().st_size > 10_000:
                 continue
-            audio, rate = voice_text(kokoro, para, a.voice, a.speed)
+            audio, rate = voice_text(kokoro, para, a.voice, a.speed, a.gap)
             if audio is None:
                 continue
             sf.write(out, audio, rate)

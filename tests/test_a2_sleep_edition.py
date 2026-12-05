@@ -90,6 +90,7 @@ def test_a2b_kokoro_cmd_reads_the_edition_script_and_writes_its_audio():
     assert cmd[cmd.index("--script-dir") + 1] == str(Path("w") / "script_v2")
     assert cmd[cmd.index("--out-dir") + 1] == str(Path("w") / "audio_kokoro")
     assert cmd[cmd.index("--voice") + 1] == "af_heart"
+    assert cmd[cmd.index("--gap") + 1] == "0.45"          # default when the plan names none
 
 
 def test_a2b_credits_group_by_author_and_licence_with_commons_ids():

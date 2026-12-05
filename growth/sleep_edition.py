@@ -346,7 +346,8 @@ def kokoro_cmd(plan: dict, work: Path) -> list:
     k = plan["kokoro"]
     return [k["python"], str(Path(__file__).with_name("sleep_kokoro.py")),
             "--script-dir", str(sub(plan, work, "script")), "--out-dir", str(sub(plan, work, "audio")),
-            "--models", k["models"], "--voice", k["voice"], "--speed", str(k["speed"])]
+            "--models", k["models"], "--voice", k["voice"], "--speed", str(k["speed"]),
+            "--gap", str(k.get("gap", 0.45))]
 
 
 def stage_audio(plan: dict, work: Path) -> None:
@@ -360,7 +361,7 @@ def stage_audio(plan: dict, work: Path) -> None:
             raise SystemExit(f"kokoro: {r.stderr[-800:]}")
     gap_p = adir / "gap_para.wav"
     gap_c = adir / "gap_chap.wav"
-    for g, d in ((gap_p, PARA_GAP_S), (gap_c, CHAPTER_GAP_S)):
+    for g, d in ((gap_p, plan.get("para_gap_s", PARA_GAP_S)), (gap_c, CHAPTER_GAP_S)):
         if not g.exists():
             # soundfile writes Kokoro's WAVs as 16-bit PCM; concat -c copy needs the same here
             run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(d),

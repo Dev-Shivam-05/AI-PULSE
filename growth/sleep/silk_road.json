@@ -169,7 +169,8 @@
     "python": "C:/a2work/venv_kokoro/Scripts/python.exe",
     "models": "C:/a2work/kokoro_models",
     "voice": "af_heart",
-    "speed": 0.85
+    "speed": 0.72,
+    "gap": 1.0
   },
   "dirs": {
     "script": "script_v2",
@@ -219,5 +220,6 @@
         "stroke": 2
       }
     ]
-  }
+  },
+  "para_gap_s": 1.6
 }
