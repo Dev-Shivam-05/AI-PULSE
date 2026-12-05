@@ -1,5 +1,8 @@
 # Director report A5 - next week's long videos, one per clone channel (Wed 16 Dec)
 
+> **Open issue found by A6:** the Great Wall long `V4c7GA1M224` shows a modern replica under the Ming
+> narration. Decide before Wed 16 Dec 15:00 UTC. See section A6 at the end.
+
 Status: DONE 6 Dec 05:10 IST. Three new long videos made with A3's pipeline, each uploaded
 PRIVATE with `publishAt` on Wed 16 Dec, read back from the API with the channel's own token, and
 written to the clone release log. No `uploadLimitExceeded`, no token error, no browser login,
@@ -89,3 +92,65 @@ report, the Great Wall evidence and the plan update.
   pages and is safe to delete. Its delete was blocked by permissions.
 - Starward's next topic is "How Do Stars Form and Die?". Week 3 rows (Sun 20 Dec) are next for all
   three channels.
+
+## A6 - one Short from each 16 Dec long (6 Dec, 05:25 IST)
+
+Status: all three Shorts built and QA'd. **Two are scheduled; Chronicle Lane refused with
+`uploadLimitExceeded`**, so its Short is kept on disk. No token error, no browser login, nothing public.
+
+| Channel | Short id | Publishes Thu 17 Dec (UTC / IST) | Length | Loudness / true peak | Title |
+|---|---|---|---|---|---|
+| Starward Explained | `t39osJUuW2I` | 04:00 / 09:30 | 36.8 s | -14.8 LUFS / -1.3 dBTP | Did Earth's Day Once Last Only 5 Hours? The Moon Is Still Drifting |
+| Chronicle Lane | **not uploaded** | 04:30 / 10:00 (planned) | 47.0 s | -14.2 / -1.4 | How Did Han Builders Make a Great Wall From Reeds and Gravel? |
+| World Mechanisms | `nBuDIq5ifOI` | 05:00 / 10:30 | 46.3 s | -14.5 / -1.4 | Why Are Water Towers So Tall? Height Is What Pushes Your Tap |
+
+- Read back with each channel's token: both `private`, publishAt as above, `processed`, 6 languages,
+  description has the long's link, sources and image credits. Release rows are in
+  `state/<channel>/release.jsonl`, as in A4.
+- 1080x1920, no black frames. Sheets (each read): `E:\a3work\a4_shorts\moon_form_sheet.jpg`,
+  `great_wall_built_sheet.jpg`, `water_to_house_sheet.jpg`. Files are `<slug>_short.mp4` beside them.
+- Tooling is A4's (`growth/a4_shorts/`). Changes: captions now sit in A5's dark box (a separate layer,
+  so the gold word does not split it), and the Short and QA ffmpeg calls use the memory gate (start at
+  5 GB free, stop below 3 GB, BelowNormal). The water Short uses `A4_VSKIP=1.5`, so it opens on a tower
+  and not on the previous line's pumps. `upload_all.sh` now takes keys as arguments.
+- Tests: `tests/test_a4_short_box.py` and `tests/test_a3_explainer_guard.py` pass (7). Full suite not run.
+
+### Finding: the Great Wall long has the wrong pictures (decide before 16 Dec 15:00 UTC)
+
+`V4c7GA1M224` shows four stills that Commons describes as "a modern red brick structure resembling the
+Great Wall ... not a cultural heritage site" (`20260823 Red brick Great Wall west of Chaoyangzhuang`
+01, 03, 04, 05). They run for about 30 s under the Ming wall narration (about 7:08-7:22, 7:44-7:50 and
+8:04-8:10), including bare concrete stairs. Frames: `E:\a3work\zz_a6check\wall_ch4.jpg`. A5 passed them
+because the file title says "Great Wall". All stills in the three longs were scanned for this wording:
+no other hit. I did **not** change the long (not in this order).
+
+Recommended: replace it, as A4 did for Jupiter.
+1. In `E:\a3work\great_wall_built\overrides.json`, chapter "4" positions 5, 6, 9, 11 (from 0): use real
+   Ming stills. Move `video\ch04.mp4` aside, then run render, mix, meta, thumb and qa.
+2. Remove `publishAt` from `V4c7GA1M224`. `--supersedes` only writes a log row; without this step the old
+   video still publishes, and it also holds the 16 Dec slot.
+3. `growth/explainer_upload.py ... --date 2026-12-16 --supersedes V4c7GA1M224`.
+4. Re-run `make_plan.py` (it reads the new long id), then upload the Chronicle Short.
+
+The Chronicle Short itself is clean: it was cut from chapter 3 (real Han walls and Aurel Stein's map). A
+first pick from chapter 4 (sticky rice mortar) was dropped because of these stills.
+
+### Upload the Chronicle Lane Short later
+
+`uploadLimitExceeded` has lasted more than 10 hours before. If the long is being replaced, do that
+first, because the Short's description links to it. Paste into PowerShell (before 17 Dec 04:30 UTC):
+
+```
+$env:PYTHONIOENCODING='utf-8'; Set-Location E:\House\E\YOUTUBE\AI-PULSE-clones; py -3 temp/c8_upload_short.py E:/a3work/a4_shorts/upload_plan.json great_wall_built
+```
+
+It is safe to repeat: a key that already has a video id is never uploaded twice. A read-only call
+with the same plan reached the long a few minutes after the refusal, so the token is fine.
+
+### Left
+
+- The Chronicle Short upload and the long-video decision above.
+- Branch `growth-a3-1206` is still unpushed:
+  `git -C E:/House/E/YOUTUBE/AI-PULSE-a3 push -u origin growth-a3-1206`
+- Minor: during the Moon upload, `gemini-2.5-flash` answered 404 "no longer available to new users".
+  Translations still came through (6 languages), so some call in the upload path names a retired model.
