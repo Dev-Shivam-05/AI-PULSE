@@ -9,13 +9,15 @@ rounds (`docs/debate/2026-12-05-monetization-a2/`), the existing plans (`docs/ST
 
 ## 0. The answer in eight lines
 
-1. **No channel can be monetized before 1 Feb 2027**, and at today's rate none ever will: ToolDojo
-   makes ~66 qualified watch hours a month; fan funding needs ~250 a month for a year, ads ~667.
+1. **Monetization before 1 Feb 2027 is highly unlikely at measured rates** (only an organic
+   breakout could change that), and at today's rate no tier is ever reached: ToolDojo made 61.8
+   qualified watch hours in the last 28 days; fan funding needs ~250 a month for a year, ads ~667.
 2. **First target: fan funding (500 subs + 3,000 h).** From 1 Feb 2027 ads need 8,000 h (verified on
    YouTube's blog), so ads are the second target.
 3. **One lane has demand: tool tutorials found by YouTube search** (median 88 views vs 4-8 for
    news/evergreen/roundup; one gpu-unlock video = 58% of all long-form watch time).
-4. **ToolDojo becomes "AI tools tested on real, affordable hardware".** CI keeps posting daily but
+4. **ToolDojo: "Practical AI tools, guides and benchmarks"** (the word "tested" only once real
+   test manifests are published). CI keeps posting daily but
    every day with a tool candidate is a tool day (`tool_first`, built tonight); this PC adds a
    GPU-measured series, "Will It Run on 8GB?".
 5. **Clones: focus on Chronicle Lane only**, with a weekly 60-90 min calm "history for sleep"
@@ -23,8 +25,10 @@ rounds (`docs/debate/2026-12-05-monetization-a2/`), the existing plans (`docs/ST
    pause new renders (owner's word needed: you set all three public on 5 Dec).
 6. **Live stays >= 12 h a day (your rule)** in two archived sessions, and its content moves from a
    board to recorded real tests as that library grows.
-7. **Honest date: fan funding is a stretch target for December 2027**, only if ToolDojo reaches
-   ~60 qualified h and ~10 subs a week by end of January 2027. Week 4 (2 Jan 2027) says if we are on pace.
+7. **Our stretch target is to become eligible for fan funding by December 2027.** This needs about
+   four times today's watch-hour production (~60 qualified h a week) and nearly six times today's
+   subscriber growth (~10 a week) by the end of January 2027. We reassess on 2 January 2027 from
+   measured results. Eligibility does not guarantee YouTube's approval or ad revenue.
 8. No fake engagement, no new blocking gates, nothing published beyond the existing schedules tonight.
 
 ## 1. Where each channel stands (measured 5 Dec 2026)
@@ -52,8 +56,8 @@ rounds (`docs/debate/2026-12-05-monetization-a2/`), the existing plans (`docs/ST
 | Subscribers | 25 | 500 (gap 475) | 1,000 (gap 975) |
 | Watch hours / 365 d | 114 | 3,000 (gap 2,886) | 8,000 (gap 7,886) |
 | Shorts views / 90 d | 2.7K | 3M (1,100x) | 20M |
-| Rate, last 28 days | 66 qualified h, +7-9 subs a month | needs ~247 h a month for 12 months, ~40 subs a month | needs ~658 h a month |
-| Date at today's rate | | **never** (the 365-day window holds ~800 h at 66 h a month) | **never** |
+| Rate | 61.8 qualified h in the last 28 days (= ~66 per 30 days), +7-9 subs a month | needs ~247 h per 30 days (~250 a month) for 12 months, ~40 subs a month | needs ~658 h per 30 days (~667 a month) |
+| Date at today's rate | | **never** (the 365-day window holds ~800 h at 66 h per 30 days) | **never** |
 
 `py -3 scripts/ypp_gap.py --git origin/main` reproduces this table (built tonight, 6 tests).
 
@@ -128,12 +132,18 @@ Hours = videos x views x minutes per view; (A) = assumption. Full table and reas
 
 ## 4. The chosen plan
 
-### 4A. ToolDojo: "AI tools tested on real, affordable hardware"
+### 4A. ToolDojo: "Practical AI tools, guides and benchmarks"
 
 **Track 1 - daily CI video (automatic, built tonight, needs the merge):**
 - `tool_first: true` (factverse/ai_pipeline.py `decide_format`): every day with a tool candidate is
   a tool day, Sunday and Wednesday included. News / evergreen / roundup / debate run only on a day
   with no tool candidate. Your daily cadence (decision of 30 Nov) is kept; no new gate can block a day.
+- "A tool candidate" means one that survived the tool lane's existing screens (GitHub/HF source
+  with a real install block, `gates.tool_unsuitable`, the fact check). A candidate that fails them
+  falls back to the old mix that day. A demand screen (our own search terms, S12) is the next build
+  and will RANK candidates, not block days.
+- Daily posting is your preference; truth and rights still override it. A day with nothing that
+  passes those two is a no-publication day, never filler.
 - Repo tutorials keep the label "From the docs - not tested by ToolDojo".
 
 **Track 2 - "Will It Run on 8GB?" (made on this PC, from week 1):**
@@ -163,6 +173,7 @@ under those conditions would measure the wrong thing and could crash the live. T
 | Weekly | 1 explainer (existing pipeline, 12-20 min target) + 1 "history for sleep" edition, 60-90 min |
 | Sleep edition | original script per chapter (one Wikipedia article each), 105-125 words a minute, chapters every 7-12 min, no music (generated soft brown noise), no sudden sounds, no hooks, no "keep it playing for watch hours" |
 | Accuracy | `growth/sleep_edition.py`: facts are extracted with a **verbatim quote that must string-match the article** (no LLM can vouch for itself), the writer uses only those facts, a checker drops any sentence the facts do not support, and any number not in the facts is dropped by code |
+| Before the FIRST upload (review round 3) | a matching quote proves the article says it, not that it is true: add a second credible source per chapter (museum / university / scholarly), keep an evidence record (URL, article revision, quote, claim), check chronology/geography/units, no invented events presented as fact, re-read each chapter after sentence drops for continuity, images of the right period and place, per-image licence and attribution as Commons requires, the TTS voice's commercial-use terms, a full-length audio QA |
 | Visuals | Wikimedia Commons stills with free licences, slow pans, credits in the description |
 | Not allowed | stitching existing explainers into a "sleep" video; 3-hour editions before 60-90 min retention is proven |
 | Space + World | pause NEW renders (tasks below); keep channels, keep everything already scheduled; reconsider at week 8 |
@@ -181,7 +192,8 @@ length and QA). It is a local file, not uploaded.
   `RECORDED TEST - <date> - RTX 3070 Ti 8GB`), 18 min comparisons, 12 min board, 6 min recaps.
   No identical recorded segment twice in a session or across the two daily sessions
   (broadcast-content ledger). Until there is enough library, the board stays and this is a known gap.
-- Title: `AI Tools on 8GB VRAM - Live Radar & Recorded GPU Tests`; permanent footer:
+- Title: keep the current Radar title until real recorded tests exist; then
+  `AI Tools on 8GB VRAM - Live Radar & Recorded GPU Tests`; permanent footer:
   `Automated live broadcast - Recorded benchmarks - Current Radar data`; CTA "Subscribe to see
   which AI models actually work on 8GB GPUs", 6 s after a result, at most every 8 min.
 - Measure: qualified hours per broadcast hour, subs per 100 broadcast hours, unique editorial
@@ -223,7 +235,7 @@ content is revised again (not more volume). Example: 35 h and 5 subs a week at w
 |---|---|---|---|
 | Tested tutorials | capture quality + first retention | revise if median views < 50 or AVD < 90 s | scale (more GPU hours) if median 150 views and AVD 180 s |
 | Search-cluster follow-ups | 1-2 distinct follow-ups | compare their search traffic | keep only if they add qualified hours |
-| `tool_first` daily lane | delivery: 7 videos, 0 blocked days | median 7-day views per lane | revert to the mix if tool days do worse than the old median |
+| `tool_first` daily lane | tool share of days + fallback count (no "zero blocked days" KPI: a no-publication day beats filler) | median 7-day views per lane | revert to the mix if tool days do worse than the old median |
 | Chronicle sleep | 1 published, analytics enabled | revise if < 30 views / < 5 min AVD | scale at 150 views / 15 min |
 | Live | content ledger working | qualified h per broadcast hour vs baseline | report to owner if no gain after 2 revisions |
 | Shorts | 1 per tutorial | subscriber conversion | reduce if < 1 / 1,000 |
@@ -236,11 +248,11 @@ published video stops that format until it is understood.
 
 | Work | Hours / week | When |
 |---|---|---|
-| Real tests + recordings | 10 | the daily 1-h test window (owner task 5) |
+| Real tests + recordings | 7 | the daily 1-h test window, e.g. 14:00-15:00 IST (owner task 5) |
 | ToolDojo pilot renders | 6 | between live sessions |
-| Chronicle Lane (explainer + sleep) | 8 | existing 07:30 task days + one sleep render |
+| Chronicle Lane (explainer + sleep) | 8 | today the task runs at 07:30, inside the proposed 06:00-12:15 live session: when the two-session live starts, move it to 13:00 (inside the gap) |
 | Live | 84+ (CPU encoder) | 06:00-12:15, 17:30-23:45 |
-| Reserve | 8 | |
+| Reserve | 11 | |
 
 One heavy job at a time (lock), BelowNormal priority, NVENC, start only with >= 3 GB free RAM and
 >= 4 GB free commit; stop a job if commit falls below 2 GB for 60 s.
