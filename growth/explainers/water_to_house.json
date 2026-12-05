@@ -1,0 +1,1734 @@
+{
+ "slug": "water_to_house",
+ "channel": "cl-world",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "5V_6gpdxahw",
+  "uploaded": "2026-12-06 04:40:38",
+  "publish_at": "2026-12-16T16:00:00Z",
+  "channel": "cl-world",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=5V_6gpdx",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-16T16:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T23:10:39Z",
+   "video_id": "5V_6gpdxahw",
+   "kind": "long",
+   "publish_at": "2026-12-16T16:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-16T16:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A5 (Claude): new script, 84 two-source claims (17 cut for a single source) re-checked by an independent verifier (0 high, 2 medium, 7 low - all applied: not every supply gets full treatment (NYC is mostly unfiltered), UV/ozone leave no residual, litres stated from the gallons figure); every Commons file title read and wastewater/sewage plants, irrigation pumps, a lookout tower, a dam spillway and foreign-language diagrams rejected; contact sheet read twice (chapters 2-5 re-rendered so the tunnel, valve and tap sentences sit on matching stills; captions in the dark box); thumbnail at full size; loudness -15.1 LUFS, -0.4 dBTP; ASR read-back >= 0.967 per chapter; the one black span is the end card",
+   "evidence": "growth/explainers/water_to_house.json"
+  }
+ },
+ "qa": {
+  "duration_min": 9.49,
+  "integrated_lufs": "-15.1",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "564.232031",
+    "569.198698"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\water_to_house\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.967,
+     "diffs": [
+      [
+       "us",
+       "u s"
+      ],
+      [
+       "groundwater",
+       "ground water"
+      ],
+      [
+       "us",
+       "u s"
+      ],
+      [
+       "three point eight",
+       "3 8"
+      ],
+      [
+       "litres",
+       "liters"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.982,
+     "diffs": [
+      [
+       "flocs",
+       "flocks"
+      ],
+      [
+       "flocs",
+       "flocks"
+      ],
+      [
+       "flocs",
+       "flocks"
+      ],
+      [
+       "on to",
+       "onto"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.992,
+     "diffs": [
+      [
+       "floc",
+       "flock"
+      ],
+      [
+       "floc",
+       "flock"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.982,
+     "diffs": [
+      [
+       "pressurises",
+       "pressurizes"
+      ],
+      [
+       "metre",
+       "meter"
+      ],
+      [
+       "ten",
+       "10"
+      ],
+      [
+       "thirty metres",
+       "30 meters"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.991,
+     "diffs": [
+      [
+       "hills",
+       "pills"
+      ],
+      [
+       "1917",
+       "1900 17"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "Whatever its source, our drop now heads for the treatment plant.",
+    "severity": "medium",
+    "problem": "Continuity and false implication. The sentence closes the New York City paragraph and leads straight into a chapter on coagulation, flocculation, sedimentation and filtration, so it implies every source, New York's included, goes through that full process. About 90 percent of New York City's daily supply (Catskill-Delaware) is unfiltered and only disinfected (chlorine plus ultraviolet light), and many groundwater systems, such as the San Antonio wells the script names, only chlorinate. The script already says groundwater needs less treatment, but this line undoes it.",
+    "fix": "Not every supply needs every step. Most of New York City's water skips filtration and is only disinfected, and many wells need little more than chlorine. Our drop, though, comes from a river, so it heads for a full treatment plant.",
+    "source": "https://www.nyc.gov/assets/dep/downloads/pdf/about/filtration-avoidance-determination/the-future-of-filtration-avoidance.pdf - 'allowing the City to avoid filtration for its Catskill-Delaware water supply, which provides about 90% of our daily supply' and 'DEP applies chemical and non-chemical treatment on a routine basis for disinfection (i.e. gaseous chlorine, ultraviolet light, and sodium hypochlorite)'; https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf - 'Once the water is brought to the surface, it is disinfected with chlorine gas.'"
+   },
+   {
+    "sentence": "Some plants also use ultraviolet light or ozone, either instead of these chemicals or alongside them.",
+    "severity": "medium",
+    "problem": "The CDC quote supports the wording, but in this script the next paragraph says plants leave a residual of disinfectant that protects the pipes. Ultraviolet light and ozone leave no residual, so a plant cannot use them 'instead of' chemicals for the whole job where a residual is kept. Read together, the two paragraphs imply something false. Replacement drops 'instead of' and sets up the residual paragraph.",
+    "fix": "Some plants also use ultraviolet light or ozone, usually alongside these chemicals. Light and ozone kill germs at the plant but leave nothing behind in the water, and that matters for the rest of the journey.",
+    "source": "https://en.wikipedia.org/wiki/Water_purification - UV: 'it leaves no residual disinfectant in the water'; ozone: 'No residual ozone is left in the water.'; https://www.nyc.gov/assets/dep/downloads/pdf/about/filtration-avoidance-determination/the-future-of-filtration-avoidance.pdf - an increased ultraviolet dose lets DEP 'minimize its use of chlorine' but this 'must be done carefully to ensure compliance with total coliform and chlorine residual standards in the distribution system'"
+   },
+   {
+    "sentence": "It delivers more than 3.7 billion litres a day, over a billion US gallons, to about nine million people.",
+    "severity": "low",
+    "problem": "The arithmetic is correct: 1 billion US gallons is about 3.785 billion litres, so 'more than 3.7 billion' is true. But the figure is the writer's own conversion and should be said as approximate, from the sourced unit. As worded it is a little low and sounds like a measured number. The numeral and decimal point are also not TTS-friendly.",
+    "fix": "It delivers more than a billion US gallons a day, roughly three point eight billion litres, to about nine million people.",
+    "source": "https://www.nyc.gov/site/dep/water/drinking-water.page - 'Each day, more than 1 billion gallons of fresh, clean water is delivered from large upstate reservoirs ... to the taps of nine million customers throughout New York state.' (1 US gallon = 3.785 litres)"
+   },
+   {
+    "sentence": "Plants leave a small amount of disinfectant in the water as it departs.",
+    "severity": "low",
+    "problem": "Stated as universal, but it is not: the Netherlands distributes most of its drinking water with no disinfectant residual at all. It is true in the US, where the script's sources are, and in many other countries. Scoping it keeps it correct for an international audience, since the script uses metric units.",
+    "fix": "In the United States and many other countries, plants leave a small amount of disinfectant in the water as it departs.",
+    "source": "https://dwes.copernicus.org/articles/2/1/2009/ - 'The Netherlands is one of the few countries where chlorine is not used at all, neither for primary disinfection ... nor to maintain a residual disinfectant in the distribution network.'; https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html - 'Treatment plant staff make sure the water has low levels of the chemical disinfectant when it leaves the treatment plant.'"
+   },
+   {
+    "sentence": "These filters also remove germs, including parasites, bacteria and viruses.",
+    "severity": "low",
+    "problem": "It is a verbatim paraphrase of CDC, but it reads as complete removal. Granular filters remove most parasites and many bacteria, and viruses only partly, which is why disinfection follows. The next paragraph already says disinfection 'kills germs that made it through the filters', so softening keeps the two consistent.",
+    "fix": "These filters also help remove germs, including parasites, bacteria and some viruses.",
+    "source": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html - 'These filters remove germs, including parasites, bacteria, and viruses.'; https://en.wikipedia.org/wiki/Water_purification - 'Water is disinfected to kill any pathogens which pass through the filters'"
+   },
+   {
+    "sentence": "Think of it as turning dust into pebbles.",
+    "severity": "low",
+    "problem": "Not a sourced claim, and the image is misleading: flocs are loose, fragile, fluffy clumps (which is why the stirring must be slow), not hard pebbles.",
+    "fix": "Think of it as turning dust into fluffy clumps you can see.",
+    "source": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html - 'Flocculation is the gentle mixing of the water to form larger, heavier particles called flocs.'"
+   },
+   {
+    "sentence": "None of this needs anything exotic: just chemistry, gentle stirring and patience.",
+    "severity": "low",
+    "problem": "Not in claims. Coagulant is normally blended in by rapid (flash) mixing. Only the flocculation that follows is gentle, so 'gentle stirring' for the whole sequence is slightly off.",
+    "fix": "None of this needs anything exotic: just chemistry, careful stirring and patience.",
+    "source": "https://en.wikipedia.org/wiki/Water_purification - flocculation: 'low energy inputs turn large paddles or other gentle mixing devices to enhance the formation of floc.' (the gentle mixing is the flocculation stage specifically)"
+   },
+   {
+    "sentence": "Before treatment, this untouched water is called raw water.",
+    "severity": "low",
+    "problem": "'Untouched' sits right after the sentence about screens filtering it, and the term applies to groundwater too, not only intake water. It is a clarity point.",
+    "fix": "Water that has not yet been treated is called raw water.",
+    "source": "https://clackamasriverwater.gov/drinking-water-treatment - 'Raw water from the river is metered for flow and water conditions'"
+   },
+   {
+    "sentence": "So large systems are split into pressure zones, each served by its own storage.",
+    "severity": "low",
+    "problem": "The sources say each zone usually has its own tower or tank (SAWS, Practical Engineering), but some zones are fed by booster pumps or pressure reducing valves with no storage of their own. 'Each' is slightly too absolute.",
+    "fix": "So large systems are split into pressure zones, each usually served by its own tower or tank.",
+    "source": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf - 'to all of the houses and businesses in the area of the tank (pressure zone)'; https://en.wikipedia.org/wiki/Water_supply_network - 'Most systems are divided into zones.'"
+   }
+  ],
+  "checked_urls": 24,
+  "notes": "Writer's flagged points: (1) Practical Engineering: I opened the page and all eight quotes are on it verbatim. Every claim it backs is correct physics or practice, and none rests on it plus Wikipedia alone in a doubtful way. A stronger utility source for most of them is the SAWS PDF, which I opened and converted to text: 'The pressure in pounds per square inch is equal to 0.433 times feet of head' (pressure grows with depth); 'Energy is stored using elevated water tanks' (stores energy); 'When the homes are relatively lower than the water source, a surplus of energy may be created ... pressure reducing valves (PRV)' and 'When a home is at a higher elevation ... more energy is needed' (low or high homes, PRVs); 'the area of the tank (pressure zone)' (zones); 'size its pumps for average rather than peak demand' (pump spikes). The power-cut sentence is backed by Wikipedia's water tower article and is basic hydrostatics, so it is fine. Caveat: the SAWS pump-sizing and refill-at-night passage is marked 'Excerpts courtesy of howstuffworks.com', so it is not a primary utility statement. (2) New York gravity: NYC DEP's history page says '97 percent reaches homes and businesses through gravity alone' and Wikipedia says 95 percent, so 'Nearly all' is accurate. (3) Litres: 1e9 US gal = 3.785e9 L, so 'more than 3.7 billion' is true; I suggest wording it as approximate (low issue above). Wikipedia gives 'over 1.2 billion US gal', which is consistent. (4) Pressure: 0.433 psi/ft x 3.2808 ft/m = 1.42 psi/m = 9.8 kPa/m, so 'roughly ten kilopascals' is correct and approximate. 30 m gives 294 kPa, so 'roughly 300' matches Wikipedia's 'Thirty meters ... produces roughly 300 kPa'. The phrasing is already approximate ('roughly', 'about'). Other checks: Croton Aqueduct is 41 miles / 66 km (Wikipedia, DEP); Baruch says approximately 40 miles; water flowed June 22, 1842 and reached the City July 4, 1842; 'about 65 kilometres' and 'In 1842' are fine. Baruch: 'City Water Tunnel No. 1 was put into service in 1917 and City Water Tunnel No. 2 in 1936'; Tunnel 3 construction since 1970 and its purpose are confirmed on Wikipedia and Baruch. NYC DDC says Tunnels 1 and 2 were 'built in 1917 and 1936'. The three systems are confirmed. EPA source-water list, CDC treatment-stage wording (coagulation first, alum or iron salts, gentle flocculation, flocs heavier than water, disinfection often last, chlorine, chloramine and chlorine dioxide, UV or ozone, activated carbon for smells), the Clackamas filter media, backwash and clearwell, and the Philadelphia curb stop and meter order are all confirmed. Service-line ownership varies (Philadelphia: the customer owns it all; shared ownership is common), so 'at least part' is fine. SAWS also pumps the Trinity aquifer, but 'draws water from the Edwards Aquifer' is true as worded. The Raleigh quote is about inoperable valves, not main breaks; Wikipedia's 'that section can be isolated without disrupting all users' carries the sentence. Nothing reads as health advice: lead and fluoride are absent, and disinfection is described, not prescribed. Factual-ish sentences not in claims, all acceptable except the two listed as issues: 'Most people never see any of it.', 'The idea is old.', 'Filtration catches what is left.', 'A filter slowly fills with everything it catches.', 'Along the way, it may climb into a water tower.', 'The secret is gravity.', 'A raised tank uses the same rule.', 'Hills create a problem.', 'Away from the push of a river current, the basin behaves a little like a still pond.', 'Open the tap, and the pressure built by pumps and towers pushes our drop out.', plus 'Whatever its source...' and 'None of this needs anything exotic...' (issues). URLs opened (24): NYC DEP drinking-water, DEP history, CDC treatment, Wikipedia NYC water supply, Practical Engineering, SAWS PDF, Wikipedia water tower, water supply network, water purification, Croton Aqueduct, Tunnel No. 3, SAWS (Wikipedia), Lead service line, Baruch tunnel, Baruch Croton, Clackamas, Philadelphia, EPA source water, EPA distribution systems, EPA lead, Raleigh valves, NYC DDC Tunnel 3, DEP filtration-avoidance PDF, Smeets 2009 (DWES). A National Academies page was also tried but was blocked and is not counted."
+ },
+ "verified": {
+  "verified_by": "A5 (Claude): new script, 84 two-source claims (17 cut for a single source) re-checked by an independent verifier (0 high, 2 medium, 7 low - all applied: not every supply gets full treatment (NYC is mostly unfiltered), UV/ozone leave no residual, litres stated from the gallons figure); every Commons file title read and wastewater/sewage plants, irrigation pumps, a lookout tower, a dam spillway and foreign-language diagrams rejected; contact sheet read twice (chapters 2-5 re-rendered so the tunnel, valve and tap sentences sit on matching stills; captions in the dark box); thumbnail at full size; loudness -15.1 LUFS, -0.4 dBTP; ASR read-back >= 0.967 per chapter; the one black span is the end card",
+  "date": "2026-12-06 04:40 IST"
+ },
+ "script": {
+  "slug": "water_to_house",
+  "search_question": "how does water get to your house",
+  "youtube_title": "How Does Water Get to Your House? From River to Tap",
+  "alt_titles": [
+   "How Tap Water Gets to Your Home: Treatment, Towers and Pipes",
+   "How Does Water Get to Your House? The Journey of One Drop"
+  ],
+  "thumb_text": [
+   "RIVER TO TAP",
+   "HOW IT WORKS"
+  ],
+  "description_intro": "Follow one drop of water from a river, reservoir or well to your kitchen tap. See how a treatment plant cleans it with coagulation, flocculation, sedimentation, filtration and disinfection. Learn why water towers stand tall, and how mains, valves, the service line and the meter bring water into your home.",
+  "tags": [
+   "how does water get to your house",
+   "how tap water works",
+   "where does tap water come from",
+   "water treatment process",
+   "how water towers work",
+   "water distribution system",
+   "coagulation flocculation sedimentation",
+   "rapid sand filter",
+   "water main",
+   "new york city water supply",
+   "water pressure explained"
+  ],
+  "chapters": [
+   {
+    "title": "From Source to Tap",
+    "wiki": "Tap_water",
+    "image_queries": [
+     "water treatment plant aerial",
+     "kitchen tap running water",
+     "water tower",
+     "reservoir dam spillway"
+    ],
+    "topic_words": [
+     "water",
+     "tap",
+     "treatment",
+     "supply"
+    ],
+    "text": "Water gets to your house through a chain of engineering that is mostly hidden underground. A utility collects it from a river, lake, reservoir or well, cleans it at a treatment plant, and sends it under pressure through buried pipes to your tap. Most people never see any of it.\n\nThat pressure is why water flows the moment you open the tap. Here we follow a single drop the whole way. First, where it comes from. Then the steps that clean it: coagulation, flocculation, sedimentation, filtration and disinfection. Then the tall tanks that store it, and the pipes, valves and meter that finally bring it inside."
+   },
+   {
+    "title": "Where the Water Starts",
+    "wiki": "Water_supply",
+    "image_queries": [
+     "Kensico Reservoir",
+     "water intake tower reservoir",
+     "Old Croton Aqueduct",
+     "water well pump house"
+    ],
+    "topic_words": [
+     "reservoir",
+     "intake",
+     "aqueduct",
+     "well"
+    ],
+    "text": "Every drop begins as source water. The US Environmental Protection Agency lists rivers, streams, lakes, reservoirs, springs and groundwater as sources of drinking water. Our drop could start in any of them.\n\nSurface water is collected through an intake built into a lake or a river. Screens at the intake catch sticks, leaves and other large debris before they can reach the plant. Water that has not yet been treated is called raw water.\n\nGroundwater lies in underground layers called aquifers. Utilities reach it by drilling wells and pumping the water up to the surface. San Antonio, in Texas, draws water from the Edwards Aquifer in exactly this way.\n\nWhere the water starts changes how much cleaning it needs. Water from lakes, rivers and reservoirs usually needs more treatment than water from underground.\n\nNew York City shows how large a surface system can grow. It delivers more than a billion US gallons a day, roughly three point eight billion litres, to about nine million people. That water comes from reservoirs in Upstate New York. Nearly all of it reaches the city by gravity alone.\n\nThe idea is old. In 1842, the Croton Aqueduct began carrying water about 65 kilometres from the Croton River to Manhattan. The aqueduct was gravity-fed, sloping gently downhill all the way. Today the city draws on three major systems of reservoirs and aqueducts. Not every supply needs every step. Most of New York City's water skips filtration and is only disinfected, and many wells need little more than chlorine. Our drop, though, comes from a river, so it heads for a full treatment plant."
+   },
+   {
+    "title": "Making Dirt Stick Together",
+    "wiki": "Flocculation",
+    "image_queries": [
+     "flocculation basin water treatment",
+     "sedimentation tank water treatment plant",
+     "clarifier water treatment",
+     "water treatment plant basins"
+    ],
+    "topic_words": [
+     "flocculation",
+     "sedimentation",
+     "clarifier",
+     "water treatment"
+    ],
+    "text": "At the treatment plant, our drop meets its first real test. Natural water carries tiny particles suspended in it, and the first job is to remove them. None of this needs anything exotic: just chemistry, careful stirring and patience.\n\nCoagulation is often the first step. Treatment staff add chemicals that help dirt and other small particles bind together. Common choices are salts of aluminium or iron, such as alum.\n\nNext comes flocculation. The water is mixed gently, so the treated particles bump into each other. They grow into larger, heavier clumps called flocs. Plants often add extra chemicals at this stage to help the flocs form. The stirring is slow on purpose. Think of it as turning dust into fluffy clumps you can see.\n\nThen the water enters sedimentation, where it flows slowly through a large basin and the solids separate out. Flocs are heavier than water, so they sink to the bottom. Away from the push of a river current, the basin behaves a little like a still pond.\n\nThe result is clearer water near the top of the tank. Water leaves the basin from the top, where it is clearest. That clear water now moves on to the filters, carrying only the finest particles left behind.\n\nThe logic of these three steps is simple. Tiny particles are first gathered into clumps heavy enough to sink. Gravity then does the rest of the work. A cloudy river becomes, step by step, something much closer to clear water."
+   },
+   {
+    "title": "Filters and Disinfection",
+    "wiki": "Rapid_sand_filter",
+    "image_queries": [
+     "rapid sand filter",
+     "water treatment plant filter beds",
+     "slow sand filter",
+     "ultraviolet disinfection water treatment"
+    ],
+    "topic_words": [
+     "filter",
+     "sand",
+     "disinfection",
+     "water treatment"
+    ],
+    "text": "Settling removes most of the floc, but not all of it. Filtration catches what is left.\n\nIn a common design, the water flows downward through a bed of sand. Often a layer of anthracite coal sits on top of the sand. Most particles pass the surface and are trapped deeper down, clinging to the grains. These filters also help remove germs, including parasites, bacteria and some viruses. Some filters also contain activated carbon, which helps remove bad smells and tastes.\n\nA filter slowly fills with everything it catches. To clean it, operators reverse the flow and push water quickly upward through the bed. This is called backwashing. The upward flow loosens the filter material and washes the trapped floc away.\n\nNext comes disinfection, often the last step. It kills germs that made it through the filters. Common disinfectants include chlorine, chloramine and chlorine dioxide. Some plants also use ultraviolet light or ozone, usually alongside these chemicals. Light and ozone kill germs at the plant but leave nothing behind in the water, and that matters for the rest of the journey.\n\nChlorine does not work instantly. It needs time in contact with the water. So treated water is usually held for a while in a storage tank, often called a clear well, before it leaves the plant.\n\nOne more detail protects the rest of the journey. In the United States and many other countries, plants leave a small amount of disinfectant in the water as it departs. This residual keeps killing germs in the pipes between the plant and your tap."
+   },
+   {
+    "title": "Why Water Towers Stand Tall",
+    "wiki": "Water_tower",
+    "image_queries": [
+     "water tower",
+     "elevated water tank",
+     "water tower under construction",
+     "spheroid water tower"
+    ],
+    "topic_words": [
+     "water tower",
+     "tank",
+     "elevated",
+     "storage"
+    ],
+    "text": "Clean water now leaves the plant, and pumps push it out into the distribution system. Along the way, it may climb into a water tower.\n\nA water tower is simply a tank raised high above the ground. It stores water, and it pressurises the pipes below it. The secret is gravity.\n\nWater pressure grows with depth. A raised tank uses the same rule. The higher the water sits above a tap, the harder it pushes out of that tap. Engineers say a tower stores energy as well as water.\n\nEngineers can also put a number on it. Each metre of height adds roughly ten kilopascals of pressure. In American units, that is about 0.43 pounds per square inch for every foot.\n\nSo thirty metres of water height gives roughly 300 kilopascals. Utilities therefore place storage tanks higher than the homes they serve.\n\nTowers also smooth out the day. Demand for water rises and falls, and a tower lets a utility size its pumps for average demand instead of peak demand. Without a tower, the pumps alone would have to keep up with every spike in demand. During busy hours, the water level in the tower falls. At night, when demand is low, the pumps refill it.\n\nHeight is a safety net too. Because the tower relies on gravity, it can keep supplying water for a while during a power cut. It cannot last long, though, because pumps are needed to refill it. The stored water also gives firefighters a reserve to draw on. Towers often work alongside ground-level service reservoirs, which store treated water close to where it will be used."
+   },
+   {
+    "title": "Mains, Valves and Your Meter",
+    "wiki": "Water_supply_network",
+    "image_queries": [
+     "water main installation",
+     "water main break repair",
+     "gate valve water main",
+     "water meter",
+     "curb stop valve box"
+    ],
+    "topic_words": [
+     "water main",
+     "valve",
+     "pipe",
+     "meter"
+    ],
+    "text": "From the plant or the tower, our drop travels through water mains. These are large underground pipes that carry water from the treatment plant towards customers. Fire hydrants connect to these same mains, so the network also supplies water for fighting fires.\n\nThe network is kept under positive pressure. That pushes water to every part of the system, and it helps stop dirty water in the ground from getting into the pipes.\n\nHills create a problem. Homes low down can get too much pressure, while homes high up get too little. So large systems are split into pressure zones, each usually served by its own tower or tank. Pressure reducing valves calm the water for low-lying buildings.\n\nValves are spread through the whole network. When a main breaks, crews close nearby valves to isolate that stretch, so the rest of the network keeps its water.\n\nNew York City shows the scale. Its first city water tunnel entered service in 1917, and the second in 1936. Work on a third tunnel began in 1970, so the older two could be shut down for inspection and repair.\n\nFinally, a smaller pipe called a service line connects the main to your property. Along it sits a curb stop, a valve that can turn the water on or off. Then comes the meter, which measures how much water you use. The property owner is usually responsible for at least part of that pipe.\n\nOpen the tap, and the pressure built by pumps and towers pushes our drop out. In short, water is drawn from a source, cleaned at a plant, stored high for pressure, and pushed through mains and a service line to your tap."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "Water gets to your house through a chain of engineering that is mostly hidden underground.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "Most (treated) water distribution happens through underground pipes known as water mains"
+     },
+     {
+      "name": "Philadelphia Water Department: Customer Responsibilities",
+      "url": "https://water.phila.gov/customer-responsibilities/",
+      "quote": "Once drinking water leaves the PWD water main in the street, its safe delivery becomes the customer's responsibility."
+     }
+    ]
+   },
+   {
+    "sentence": "A utility collects it from a river, lake, reservoir or well, cleans it at a treatment plant, and sends it under pressure through buried pipes to your tap.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "a groundwater source (such as a water well drawing from an underground aquifer)"
+     },
+     {
+      "name": "US EPA: Basic Information about Source Water Protection",
+      "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
+      "quote": "Source water refers to sources of water (such as rivers, streams, lakes, reservoirs, springs, and groundwater)"
+     },
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "This remaining disinfectant kills germs living in the pipes between the water treatment plant and your tap."
+     }
+    ]
+   },
+   {
+    "sentence": "That pressure is why water flows the moment you open the tap.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "The water in the supply network is maintained at positive pressure to ensure that water reaches all parts of the network, that a sufficient flow is available at every take-off point"
+     },
+     {
+      "name": "US EPA: Drinking Water Distribution Systems",
+      "url": "https://www.epa.gov/dwsixyearreview/drinking-water-distribution-systems",
+      "quote": "an uninterrupted supply of pressurized safe drinking water to all consumers"
+     }
+    ]
+   },
+   {
+    "sentence": "Then the steps that clean it: coagulation, flocculation, sedimentation, filtration and disinfection.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "a series of water treatment steps that include coagulation, flocculation, sedimentation, filtration, and disinfection."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Coagulation and flocculation take place as very small particles combine with one another and form larger chains of particles (floc) that can settle or be filtered."
+     }
+    ]
+   },
+   {
+    "sentence": "The US Environmental Protection Agency lists rivers, streams, lakes, reservoirs, springs and groundwater as sources of drinking water.",
+    "sources": [
+     {
+      "name": "US EPA: Basic Information about Source Water Protection",
+      "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
+      "quote": "Source water refers to sources of water (such as rivers, streams, lakes, reservoirs, springs, and groundwater)"
+     },
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "a surface water source (such as an intake on a lake or a river)"
+     }
+    ]
+   },
+   {
+    "sentence": "Surface water is collected through an intake built into a lake or a river.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "a surface water source (such as an intake on a lake or a river)"
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Raw river water is collected by intakes in the Clackamas River and flows by gravity through debris removal traveling screens."
+     }
+    ]
+   },
+   {
+    "sentence": "Screens at the intake catch sticks, leaves and other large debris before they can reach the plant.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "The first step in purifying surface water is to remove large debris such as sticks, leaves, rubbish and other large particles which may interfere with subsequent purification steps."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Raw river water is collected by intakes in the Clackamas River and flows by gravity through debris removal traveling screens."
+     }
+    ]
+   },
+   {
+    "sentence": "Water that has not yet been treated is called raw water.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "Water extraction and raw water transfer"
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Raw water from the river is metered for flow and water conditions"
+     },
+     {
+      "name": "Verifier source (clackamasriverwater.gov)",
+      "note": "https://clackamasriverwater.gov/drinking-water-treatment - 'Raw water from the river is metered for flow and water conditions'",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment"
+     }
+    ]
+   },
+   {
+    "sentence": "Groundwater lies in underground layers called aquifers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "a groundwater source (such as a water well drawing from an underground aquifer)"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "water is pumped out of both the Edwards and Trinity aquifers through 91 production wells"
+     }
+    ]
+   },
+   {
+    "sentence": "Utilities reach it by drilling wells and pumping the water up to the surface.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "a groundwater source (such as a water well drawing from an underground aquifer)"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Once the water is brought to the surface, it is disinfected with chlorine gas."
+     }
+    ]
+   },
+   {
+    "sentence": "San Antonio, in Texas, draws water from the Edwards Aquifer in exactly this way.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Here in the San Antonio area, water is pumped out of both the Edwards and Trinity aquifers through 91 production wells"
+     },
+     {
+      "name": "Wikipedia: San Antonio Water System",
+      "url": "https://en.wikipedia.org/wiki/San_Antonio_Water_System",
+      "quote": "SAWS draws water from the Edwards Aquifer"
+     }
+    ]
+   },
+   {
+    "sentence": "Water from lakes, rivers and reservoirs usually needs more treatment than water from underground.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Water from lakes, rivers, or reservoirs typically require more treatment than water from under the ground."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Soil and rock layers naturally filter the ground water to a high degree of clarity and often, it does not require additional treatment besides adding chlorine or chloramines as secondary disinfectants."
+     }
+    ]
+   },
+   {
+    "sentence": "It delivers more than a billion US gallons a day, roughly three point eight billion litres, to about nine million people.",
+    "sources": [
+     {
+      "name": "NYC Department of Environmental Protection: Drinking Water",
+      "url": "https://www.nyc.gov/site/dep/water/drinking-water.page",
+      "quote": "Each day, more than 1 billion gallons of fresh, clean water is delivered from large upstate reservoirs"
+     },
+     {
+      "name": "NYC Department of Environmental Protection: Drinking Water",
+      "url": "https://www.nyc.gov/site/dep/water/drinking-water.page",
+      "quote": "to the taps of nine million customers throughout New York state."
+     },
+     {
+      "name": "Wikipedia: New York City water supply system",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_water_supply_system",
+      "quote": "per day of drinking water to more than eight million city residents, and another one million users in four upstate counties bordering on the system."
+     },
+     {
+      "name": "Wikipedia: New York City water supply system",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_water_supply_system",
+      "quote": "provides over 1.2 billion US gal"
+     },
+     {
+      "name": "Verifier source (nyc.gov)",
+      "note": "https://www.nyc.gov/site/dep/water/drinking-water.page - 'Each day, more than 1 billion gallons of fresh, clean water is delivered from large upstate reservoirs ... to the taps of nine million customers throughout New York state.' (1 US gallon = 3.785 litres)",
+      "url": "https://www.nyc.gov/site/dep/water/drinking-water.page"
+     }
+    ]
+   },
+   {
+    "sentence": "That water comes from reservoirs in Upstate New York.",
+    "sources": [
+     {
+      "name": "NYC Department of Environmental Protection: Drinking Water",
+      "url": "https://www.nyc.gov/site/dep/water/drinking-water.page",
+      "quote": "Each day, more than 1 billion gallons of fresh, clean water is delivered from large upstate reservoirs"
+     },
+     {
+      "name": "Wikipedia: New York City water supply system",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_water_supply_system",
+      "quote": "bring water from Upstate New York to New York City"
+     }
+    ]
+   },
+   {
+    "sentence": "Nearly all of it reaches the city by gravity alone.",
+    "sources": [
+     {
+      "name": "NYC DEP: History of New York City's Drinking Water",
+      "url": "https://www.nyc.gov/site/dep/water/history-of-new-york-citys-drinking-water.page",
+      "quote": "97 percent reaches homes and businesses through gravity alone; only 3 percent must be pumped to its final destination."
+     },
+     {
+      "name": "Wikipedia: New York City water supply system",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_water_supply_system",
+      "quote": "allows 95% of the system's water to be supplied by gravity."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1842, the Croton Aqueduct began carrying water about 65 kilometres from the Croton River to Manhattan.",
+    "sources": [
+     {
+      "name": "Wikipedia: Croton Aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Croton_Aqueduct",
+      "quote": "Water started flowing through the aqueduct on June 22, 1842"
+     },
+     {
+      "name": "Wikipedia: Croton Aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Croton_Aqueduct",
+      "quote": "41 miles (66 km) from the Croton River"
+     },
+     {
+      "name": "Baruch College (CUNY) NYC Data: Croton Aqueduct",
+      "url": "https://www.baruch.cuny.edu/nycdata/infrastructure/croton_aqueduct.html",
+      "quote": "a gravity fed aqueduct, approximately 40 miles long"
+     },
+     {
+      "name": "NYC DEP: History of New York City's Drinking Water",
+      "url": "https://www.nyc.gov/site/dep/water/history-of-new-york-citys-drinking-water.page",
+      "quote": "arrived in the City on July 4, 1842"
+     }
+    ]
+   },
+   {
+    "sentence": "The aqueduct was gravity-fed, sloping gently downhill all the way.",
+    "sources": [
+     {
+      "name": "Wikipedia: Croton Aqueduct",
+      "url": "https://en.wikipedia.org/wiki/Croton_Aqueduct",
+      "quote": "The gravity-fed aqueduct dropped 13 inches per mile."
+     },
+     {
+      "name": "Baruch College (CUNY) NYC Data: Croton Aqueduct",
+      "url": "https://www.baruch.cuny.edu/nycdata/infrastructure/croton_aqueduct.html",
+      "quote": "a gravity fed aqueduct, approximately 40 miles long"
+     }
+    ]
+   },
+   {
+    "sentence": "Today the city draws on three major systems of reservoirs and aqueducts.",
+    "sources": [
+     {
+      "name": "Wikipedia: New York City water supply system",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_water_supply_system",
+      "quote": "Three separate sub-systems, each consisting of aqueducts and reservoirs, bring water from Upstate New York to New York City"
+     },
+     {
+      "name": "NYC DEP: History of New York City's Drinking Water",
+      "url": "https://www.nyc.gov/site/dep/water/history-of-new-york-citys-drinking-water.page",
+      "quote": "The watersheds of the three systems cover an area of almost 2,000 square miles."
+     }
+    ]
+   },
+   {
+    "sentence": "Natural water carries tiny particles suspended in it, and the first job is to remove them.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "One of the first steps in most conventional water purification processes is the addition of chemicals to assist in the removal of particles suspended in water."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Like most natural waters, Clackamas River watercontains suspended and dissolved substances that can be removed by physical and chemical means."
+     }
+    ]
+   },
+   {
+    "sentence": "Coagulation is often the first step.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Coagulation is often the first step in water treatment."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "One of the first steps in most conventional water purification processes is the addition of chemicals to assist in the removal of particles suspended in water."
+     }
+    ]
+   },
+   {
+    "sentence": "Treatment staff add chemicals that help dirt and other small particles bind together.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Treatment plant staff add chemicals to the water that help bind together dirt and other small particles."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Coagulation and flocculation take place as very small particles combine with one another and form larger chains of particles (floc) that can settle or be filtered."
+     }
+    ]
+   },
+   {
+    "sentence": "Common choices are salts of aluminium or iron, such as alum.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "The chemicals they commonly use include specific types of salts, aluminum, or iron."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "The addition of inorganic coagulants such as aluminium sulfate (or alum) or iron (III) salts such as iron(III) chloride"
+     }
+    ]
+   },
+   {
+    "sentence": "The water is mixed gently, so the treated particles bump into each other.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Flocculation is the gentle mixing of the water to form larger, heavier particles called flocs."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Contact Basins cause particle collisions resulting in larger floc and settling of the heaviest of the floc."
+     }
+    ]
+   },
+   {
+    "sentence": "They grow into larger, heavier clumps called flocs.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Flocculation is the gentle mixing of the water to form larger, heavier particles called flocs."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Coagulation and flocculation take place as very small particles combine with one another and form larger chains of particles (floc) that can settle or be filtered."
+     }
+    ]
+   },
+   {
+    "sentence": "Plants often add extra chemicals at this stage to help the flocs form.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Often, treatment plant staff will add additional chemicals during this step to help the flocs form."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Organic polymers were developed in the 1960s as aids to coagulants"
+     }
+    ]
+   },
+   {
+    "sentence": "The stirring is slow on purpose.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Flocculation is the gentle mixing of the water to form larger, heavier particles called flocs."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "low energy inputs turn large paddles or other gentle mixing devices to enhance the formation of floc."
+     }
+    ]
+   },
+   {
+    "sentence": "Then the water enters sedimentation, where it flows slowly through a large basin and the solids separate out.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Sedimentation separates out solids from the water."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "It is a large tank with low water velocities, allowing floc to settle to the bottom."
+     }
+    ]
+   },
+   {
+    "sentence": "Flocs are heavier than water, so they sink to the bottom.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Flocs are heavier than water, so they settle to the bottom of the water during this step."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "It is a large tank with low water velocities, allowing floc to settle to the bottom."
+     }
+    ]
+   },
+   {
+    "sentence": "The result is clearer water near the top of the tank.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Once the flocs have settled to the bottom of the water, the clear water on top goes through several filters."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Sedimentation basin outflow is typically over a weir so only a thin top layer of water"
+     }
+    ]
+   },
+   {
+    "sentence": "Water leaves the basin from the top, where it is clearest.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Sedimentation basin outflow is typically over a weir so only a thin top layer of water"
+     },
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Once the flocs have settled to the bottom of the water, the clear water on top goes through several filters."
+     }
+    ]
+   },
+   {
+    "sentence": "That clear water now moves on to the filters, carrying only the finest particles left behind.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Once the flocs have settled to the bottom of the water, the clear water on top goes through several filters."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "After some settling has occurred, the water flows to the filters for removal of the finest particles."
+     }
+    ]
+   },
+   {
+    "sentence": "Tiny particles are first gathered into clumps heavy enough to sink.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Flocs are heavier than water, so they settle to the bottom of the water during this step."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Coagulation and flocculation take place as very small particles combine with one another and form larger chains of particles (floc) that can settle or be filtered."
+     }
+    ]
+   },
+   {
+    "sentence": "Gravity then does the rest of the work.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water treatment",
+      "url": "https://en.wikipedia.org/wiki/Water_treatment",
+      "quote": "the particles settle by gravitational force"
+     },
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Flocs are heavier than water, so they settle to the bottom of the water during this step."
+     }
+    ]
+   },
+   {
+    "sentence": "Settling removes most of the floc, but not all of it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "After separating most floc, the water is filtered as the final step to remove remaining suspended particles and unsettled floc."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "After some settling has occurred, the water flows to the filters for removal of the finest particles."
+     }
+    ]
+   },
+   {
+    "sentence": "In a common design, the water flows downward through a bed of sand.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Water moves vertically downward through sand which often has a layer of activated carbon or anthracite coal above the sand."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "As the water passes down through the filter layers, the particles cling to the filter media"
+     }
+    ]
+   },
+   {
+    "sentence": "Often a layer of anthracite coal sits on top of the sand.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Water moves vertically downward through sand which often has a layer of activated carbon or anthracite coal above the sand."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Filter layers are composed of anthracite coal, silica sand and garnet sand. The coal on top is the lightest layer"
+     }
+    ]
+   },
+   {
+    "sentence": "Most particles pass the surface and are trapped deeper down, clinging to the grains.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Most particles pass through surface layers but are trapped in pore spaces or adhere to sand particles."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "As the water passes down through the filter layers, the particles cling to the filter media"
+     }
+    ]
+   },
+   {
+    "sentence": "These filters also help remove germs, including parasites, bacteria and some viruses.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "These filters remove germs, including parasites, bacteria, and viruses."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Disinfection is accomplished both by filtering out harmful micro-organisms and by adding disinfectant chemicals."
+     },
+     {
+      "name": "Verifier source (cdc.gov)",
+      "note": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html - 'These filters remove germs, including parasites, bacteria, and viruses.'; https://en.wikipedia.org/wiki/Water_purification - 'Water is disinfected to kill any pathogens which pass through the filters'",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html"
+     }
+    ]
+   },
+   {
+    "sentence": "Some filters also contain activated carbon, which helps remove bad smells and tastes.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Activated carbon filters remove bad smells."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "The top layer removes organic compounds, which contribute to taste and odour."
+     }
+    ]
+   },
+   {
+    "sentence": "To clean it, operators reverse the flow and push water quickly upward through the bed.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "To clean the filter, water is passed quickly upward through the filter, opposite the normal direction (called backflushing or backwashing) to remove embedded or unwanted particles."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "The filter media expands and mixes together when the water flow is reversed for backwash, and collected sediments and floc are washed away."
+     }
+    ]
+   },
+   {
+    "sentence": "This is called backwashing.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "To clean the filter, water is passed quickly upward through the filter, opposite the normal direction (called backflushing or backwashing) to remove embedded or unwanted particles."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "When filters are backwashed, finished water is pumped from the clearwell to the bottom of the filters to wash trapped floc to the waste settling ponds."
+     }
+    ]
+   },
+   {
+    "sentence": "The upward flow loosens the filter material and washes the trapped floc away.",
+    "sources": [
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "The filter media expands and mixes together when the water flow is reversed for backwash, and collected sediments and floc are washed away."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "To clean the filter, water is passed quickly upward through the filter, opposite the normal direction (called backflushing or backwashing) to remove embedded or unwanted particles."
+     }
+    ]
+   },
+   {
+    "sentence": "Next comes disinfection, often the last step.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Disinfection is often the last step."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Water is disinfected to kill any pathogens which pass through the filters"
+     }
+    ]
+   },
+   {
+    "sentence": "It kills germs that made it through the filters.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "Water is disinfected to kill any pathogens which pass through the filters"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Disinfection, in a broad sense, means destroying disease-causing organisms (pathogens)."
+     }
+    ]
+   },
+   {
+    "sentence": "Common disinfectants include chlorine, chloramine and chlorine dioxide.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "Common types of chemical disinfectants include chlorine, chloramine, or chlorine dioxide."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "The most common disinfection method involves some form of chlorine or its compounds such as chloramine or chlorine dioxide."
+     }
+    ]
+   },
+   {
+    "sentence": "Some plants also use ultraviolet light or ozone, usually alongside these chemicals. Light and ozone kill germs at the plant but leave nothing behind in the water, and that matters for the rest of the journey.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "They may use UV light or ozone instead of, or in addition to, chemical disinfectants."
+     },
+     {
+      "name": "Wikipedia: Water treatment",
+      "url": "https://en.wikipedia.org/wiki/Water_treatment",
+      "quote": "Disinfection for killing bacteria, viruses and other pathogens, using chlorine, ozone and ultra-violet light."
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Water_purification - UV: 'it leaves no residual disinfectant in the water'; ozone: 'No residual ozone is left in the water.'; https://www.nyc.gov/assets/dep/downloads/pdf/about/filtration-avoidance-determination/the-future-of-filtration-avoidance.pdf - an increased ultraviolet dose lets DEP 'minimize its use of chlorine' but this 'must be done carefully to ensure compliance with total coliform and chlorine residual standards in the distribution system'",
+      "url": "https://en.wikipedia.org/wiki/Water_purification"
+     }
+    ]
+   },
+   {
+    "sentence": "Chlorine does not work instantly.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "It takes some time for the chlorine to spread through the water and for disinfection to occur."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "to keep the water in the clearwell long enough for the chlorine to complete its disinfection process."
+     }
+    ]
+   },
+   {
+    "sentence": "It needs time in contact with the water.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "This is known as contact time and is a significant element in chlorination."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "to keep the water in the clearwell long enough for the chlorine to complete its disinfection process."
+     }
+    ]
+   },
+   {
+    "sentence": "So treated water is usually held for a while in a storage tank, often called a clear well, before it leaves the plant.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "After the introduction of any chemical disinfecting agent, the water is usually held in temporary storage"
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "The 1.2 million gallon clearwell contains large baffles (internal walls) to keep the water in the clearwell long enough for the chlorine to complete its disinfection process."
+     }
+    ]
+   },
+   {
+    "sentence": "In the United States and many other countries, plants leave a small amount of disinfectant in the water as it departs.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "to provide a residual dose of disinfectant to kill or inactivate potentially harmful micro-organisms"
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "The clearwell collects filtered water once the pH and chlorine levels are adjusted to assure optimum levels when the water leaves the plant."
+     },
+     {
+      "name": "Verifier source (dwes.copernicus.org)",
+      "note": "https://dwes.copernicus.org/articles/2/1/2009/ - 'The Netherlands is one of the few countries where chlorine is not used at all, neither for primary disinfection ... nor to maintain a residual disinfectant in the distribution network.'; https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html - 'Treatment plant staff make sure the water has low levels of the chemical disinfectant when it leaves the treatment plant.'",
+      "url": "https://dwes.copernicus.org/articles/2/1/2009/"
+     }
+    ]
+   },
+   {
+    "sentence": "This residual keeps killing germs in the pipes between the plant and your tap.",
+    "sources": [
+     {
+      "name": "CDC: How Water Treatment Works",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+      "quote": "This remaining disinfectant kills germs living in the pipes between the water treatment plant and your tap."
+     },
+     {
+      "name": "Wikipedia: Water purification",
+      "url": "https://en.wikipedia.org/wiki/Water_purification",
+      "quote": "to provide a residual dose of disinfectant to kill or inactivate potentially harmful micro-organisms"
+     }
+    ]
+   },
+   {
+    "sentence": "Clean water now leaves the plant, and pumps push it out into the distribution system.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "energy (pressure) is added to the water by pumps which force the water through thousands of miles of distribution main."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Finished water is pumped from the clearwell to residential and commercial district customers"
+     }
+    ]
+   },
+   {
+    "sentence": "A water tower is simply a tank raised high above the ground.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "A water tower is an elevated structure supporting a water tank constructed at a height sufficient to pressurize a distribution system for potable water"
+     },
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "water towers aren't just big tanks, they're big tanks elevated above the ground."
+     }
+    ]
+   },
+   {
+    "sentence": "It stores water, and it pressurises the pipes below it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "A water tower is an elevated structure supporting a water tank constructed at a height sufficient to pressurize a distribution system for potable water"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "The tanks provide gravitational potential energy by elevating the water."
+     }
+    ]
+   },
+   {
+    "sentence": "Water pressure grows with depth.",
+    "sources": [
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "The deeper you go, the greater the pressure."
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "The pressure in pounds per square inch is equal to 0.433 times feet of head."
+     }
+    ]
+   },
+   {
+    "sentence": "The higher the water sits above a tap, the harder it pushes out of that tap.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "they rely on hydrostatic pressure produced by elevation of water (due to gravity) to push the water into domestic and industrial water distribution systems"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Each foot of height provides 0.43 pounds per square inch (psi) of pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "Engineers say a tower stores energy as well as water.",
+    "sources": [
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "And that's because water towers aren't just storing water; they're also storing energy."
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Energy is stored using elevated water tanks."
+     }
+    ]
+   },
+   {
+    "sentence": "Each metre of height adds roughly ten kilopascals of pressure.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "for every 102 mm (4.016 in) of elevation, it produces 1 kPa (0.145 psi) of pressure."
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Each foot of height provides 0.43 pounds per square inch (psi) of pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "In American units, that is about 0.43 pounds per square inch for every foot.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Each foot of height provides 0.43 pounds per square inch (psi) of pressure."
+     },
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "for every 102 mm (4.016 in) of elevation, it produces 1 kPa (0.145 psi) of pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "So thirty metres of water height gives roughly 300 kilopascals.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "Thirty meters (98.43 ft) of elevation produces roughly 300 kPa (43.511 psi)"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "The pressure in pounds per square inch is equal to 0.433 times feet of head."
+     }
+    ]
+   },
+   {
+    "sentence": "Utilities therefore place storage tanks higher than the homes they serve.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "The water is typically pressurised by pumping the water into storage tanks constructed at the highest local point in the network."
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "The water tank must be at least 80 feet higher than the area it serves"
+     }
+    ]
+   },
+   {
+    "sentence": "Demand for water rises and falls, and a tower lets a utility size its pumps for average demand instead of peak demand.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "With a water tower present, pumps can be sized for average demand, not peak demand"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "One of the big advantages of a water tower is that it lets a municipality size its pumps for average rather than peak demand."
+     }
+    ]
+   },
+   {
+    "sentence": "Without a tower, the pumps alone would have to keep up with every spike in demand.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "to keep up with varying demand, the pump would have to be sized to meet peak demands."
+     },
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "Almost right off the bat, your new pump can't meet your system demand, because it was only sized for the average."
+     }
+    ]
+   },
+   {
+    "sentence": "During busy hours, the water level in the tower falls.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "The water level in the tower typically falls during the peak usage hours of the day"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "Because of the water tower, SAWS can purchase a 500 gallon-per minute pump and let the water tower handle the peak demand."
+     }
+    ]
+   },
+   {
+    "sentence": "At night, when demand is low, the pumps refill it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "and then a pump fills it back up during the night."
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "At night, when demand is relatively low, the pump can make up the difference and refill the water tower."
+     }
+    ]
+   },
+   {
+    "sentence": "Because the tower relies on gravity, it can keep supplying water for a while during a power cut.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "Water towers are able to supply water even during power outages, because they rely on hydrostatic pressure produced by elevation of water (due to gravity)"
+     },
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "keeping the system pressurized even when pumps are out of service"
+     }
+    ]
+   },
+   {
+    "sentence": "It cannot last long, though, because pumps are needed to refill it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "however, they cannot supply the water for a long time without power, because a pump is typically required to refill the tower."
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "At night, when demand is relatively low, the pump can make up the difference and refill the water tower."
+     }
+    ]
+   },
+   {
+    "sentence": "The stored water also gives firefighters a reserve to draw on.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "and to provide emergency storage for fire protection."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Reservoirs hold large water reserves for times of increased water use such as hot or cold spells, fires, to maintain consistent water pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "Towers often work alongside ground-level service reservoirs, which store treated water close to where it will be used.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water tower",
+      "url": "https://en.wikipedia.org/wiki/Water_tower",
+      "quote": "Water towers often operate in conjunction with underground or surface service reservoirs, which store treated water close to where it will be used."
+     },
+     {
+      "name": "Clackamas River Water (utility): Drinking Water Treatment",
+      "url": "https://clackamasriverwater.gov/drinking-water-treatment",
+      "quote": "Reservoirs hold large water reserves for times of increased water use such as hot or cold spells, fires, to maintain consistent water pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "These are large underground pipes that carry water from the treatment plant towards customers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "Most (treated) water distribution happens through underground pipes known as water mains"
+     },
+     {
+      "name": "US EPA: Drinking Water Distribution Systems",
+      "url": "https://www.epa.gov/dwsixyearreview/drinking-water-distribution-systems",
+      "quote": "Distribution system mains carry water from either:"
+     }
+    ]
+   },
+   {
+    "sentence": "Fire hydrants connect to these same mains, so the network also supplies water for fighting fires.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "and other usage points (such as fire hydrants)"
+     },
+     {
+      "name": "US EPA: Drinking Water Distribution Systems",
+      "url": "https://www.epa.gov/dwsixyearreview/drinking-water-distribution-systems",
+      "quote": "Water distribution systems meet fire protection needs for:"
+     }
+    ]
+   },
+   {
+    "sentence": "The network is kept under positive pressure.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "The water in the supply network is maintained at positive pressure"
+     },
+     {
+      "name": "US EPA: Drinking Water Distribution Systems",
+      "url": "https://www.epa.gov/dwsixyearreview/drinking-water-distribution-systems",
+      "quote": "an uninterrupted supply of pressurized safe drinking water to all consumers"
+     }
+    ]
+   },
+   {
+    "sentence": "That pushes water to every part of the system, and it helps stop dirty water in the ground from getting into the pipes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "to ensure that water reaches all parts of the network, that a sufficient flow is available at every take-off point and to ensure that untreated water in the ground cannot enter the network."
+     },
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "Without enough pressure in the pipes, contaminants could make their way into the system through taps or small leaks."
+     }
+    ]
+   },
+   {
+    "sentence": "Homes low down can get too much pressure, while homes high up get too little.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "When the homes are relatively lower than the water source, a surplus of energy may be created with the water moving toward these homes."
+     },
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "Sometimes buildings at low elevations will be equipped with special valves to reduce the pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "So large systems are split into pressure zones, each usually served by its own tower or tank.",
+    "sources": [
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "separate distribution systems called pressure zones, each with their own water tower"
+     },
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "to all of the houses and businesses in the area of the tank (pressure zone)"
+     },
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "Most systems are divided into zones."
+     },
+     {
+      "name": "Verifier source (saws.org)",
+      "note": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf - 'to all of the houses and businesses in the area of the tank (pressure zone)'; https://en.wikipedia.org/wiki/Water_supply_network - 'Most systems are divided into zones.'",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf"
+     }
+    ]
+   },
+   {
+    "sentence": "Pressure reducing valves calm the water for low-lying buildings.",
+    "sources": [
+     {
+      "name": "San Antonio Water System: Water Distribution (PDF)",
+      "url": "https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf",
+      "quote": "This energy must be slowed down or de-pressurized through pressure reducing valves (PRV) or damage can occur to water pipes or even fixtures in the house."
+     },
+     {
+      "name": "Practical Engineering (Grady Hillhouse, civil engineer): How Water Towers Work",
+      "url": "https://practical.engineering/blog/2019/3/9/how-water-towers-work",
+      "quote": "Sometimes buildings at low elevations will be equipped with special valves to reduce the pressure."
+     }
+    ]
+   },
+   {
+    "sentence": "Valves are spread through the whole network.",
+    "sources": [
+     {
+      "name": "City of Raleigh: Valve Exercising Program",
+      "url": "https://raleighnc.gov/water-and-sewer/services/valve-exercising-program",
+      "quote": "Every water system has valves—devices that regulate, stop, or start the flow of water in the distribution lines."
+     },
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "it is necessary to predict the consequences of different pump and valve settings on the behavior of the network."
+     }
+    ]
+   },
+   {
+    "sentence": "When a main breaks, crews close nearby valves to isolate that stretch, so the rest of the network keeps its water.",
+    "sources": [
+     {
+      "name": "City of Raleigh: Valve Exercising Program",
+      "url": "https://raleighnc.gov/water-and-sewer/services/valve-exercising-program",
+      "quote": "Crews must close more valves to isolate the line which takes more time which leads to longer repair times"
+     },
+     {
+      "name": "Wikipedia: Water supply network",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+      "quote": "If any one section of water distribution main fails or needs repair, that section can be isolated without disrupting all users on the network."
+     }
+    ]
+   },
+   {
+    "sentence": "Its first city water tunnel entered service in 1917, and the second in 1936.",
+    "sources": [
+     {
+      "name": "Baruch College (CUNY) NYC Data: New Water Tunnel",
+      "url": "https://www.baruch.cuny.edu/nycdata/infrastructure/new_water_tunnel.html",
+      "quote": "City Water Tunnel No. 1 was put into service in 1917."
+     },
+     {
+      "name": "NYC Department of Design and Construction: City Water Tunnel No. 3 ribbon cutting",
+      "url": "https://www.nyc.gov/site/ddc/about/news-archive/news-ribbon-city-water-tunnel-3.page",
+      "quote": "Water Tunnels Nos. 1 and 2, which were built in 1917 and 1936, respectively"
+     }
+    ]
+   },
+   {
+    "sentence": "Work on a third tunnel began in 1970, so the older two could be shut down for inspection and repair.",
+    "sources": [
+     {
+      "name": "Wikipedia: New York City Water Tunnel No. 3",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_Water_Tunnel_No._3",
+      "quote": "Construction began in 1970."
+     },
+     {
+      "name": "Wikipedia: New York City Water Tunnel No. 3",
+      "url": "https://en.wikipedia.org/wiki/New_York_City_Water_Tunnel_No._3",
+      "quote": "so that Tunnels 1 and 2 could be closed for inspection and repairs."
+     },
+     {
+      "name": "Baruch College (CUNY) NYC Data: New Water Tunnel",
+      "url": "https://www.baruch.cuny.edu/nycdata/infrastructure/new_water_tunnel.html",
+      "quote": "has been under under construction since 1970."
+     },
+     {
+      "name": "Baruch College (CUNY) NYC Data: New Water Tunnel",
+      "url": "https://www.baruch.cuny.edu/nycdata/infrastructure/new_water_tunnel.html",
+      "quote": "for repair for the first time in history."
+     }
+    ]
+   },
+   {
+    "sentence": "Finally, a smaller pipe called a service line connects the main to your property.",
+    "sources": [
+     {
+      "name": "US EPA: Basic Information about Lead in Drinking Water",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water",
+      "quote": "Find out if the pipe that connects your home to the water main (called a service line) is made from lead."
+     },
+     {
+      "name": "Wikipedia: Lead service line",
+      "url": "https://en.wikipedia.org/wiki/Lead_service_line",
+      "quote": "a pipe made of lead which is used in potable water distribution to connect a water main to a user's premises."
+     }
+    ]
+   },
+   {
+    "sentence": "Along it sits a curb stop, a valve that can turn the water on or off.",
+    "sources": [
+     {
+      "name": "Philadelphia Water Department: Customer Responsibilities",
+      "url": "https://water.phila.gov/customer-responsibilities/",
+      "quote": "Valve used to turn water on/off from the main."
+     },
+     {
+      "name": "Wikipedia: Lead service line",
+      "url": "https://en.wikipedia.org/wiki/Lead_service_line",
+      "quote": "The first part is the pipe that connects the water main to the curb stop which is a stop valve"
+     }
+    ]
+   },
+   {
+    "sentence": "Then comes the meter, which measures how much water you use.",
+    "sources": [
+     {
+      "name": "Philadelphia Water Department: Customer Responsibilities",
+      "url": "https://water.phila.gov/customer-responsibilities/",
+      "quote": "Instrument used to measure water usage."
+     },
+     {
+      "name": "Wikipedia: Water metering",
+      "url": "https://en.wikipedia.org/wiki/Water_metering",
+      "quote": "Water meters measure the volume of water used by residential and commercial building units."
+     }
+    ]
+   },
+   {
+    "sentence": "The property owner is usually responsible for at least part of that pipe.",
+    "sources": [
+     {
+      "name": "Philadelphia Water Department: Customer Responsibilities",
+      "url": "https://water.phila.gov/customer-responsibilities/",
+      "quote": "customers must repair faulty plumbing that connects our water and sewer mains to their home"
+     },
+     {
+      "name": "Wikipedia: Lead service line",
+      "url": "https://en.wikipedia.org/wiki/Lead_service_line",
+      "quote": "In the shared ownership, the water utility typically owns the communication pipe and the curb stop, and property owner owns the supply pipe."
+     }
+    ]
+   },
+   {
+    "sentence": "Not every supply needs every step. Most of New York City's water skips filtration and is only disinfected, and many wells need little more than chlorine. Our drop, though, comes from a river, so it heads for a full treatment plant.",
+    "sources": [
+     {
+      "name": "Verifier source (nyc.gov)",
+      "note": "https://www.nyc.gov/assets/dep/downloads/pdf/about/filtration-avoidance-determination/the-future-of-filtration-avoidance.pdf - 'allowing the City to avoid filtration for its Catskill-Delaware water supply, which provides about 90% of our daily supply' and 'DEP applies chemical and non-chemical treatment on a routine basis for disinfection (i.e. gaseous chlorine, ultraviolet light, and sodium hypochlorite)'; https://www.saws.org/wp-content/uploads/2020/05/Water-Distribution.pdf - 'Once the water is brought to the surface, it is disinfected with chlorine gas.'",
+      "url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/filtration-avoidance-determination/the-future-of-filtration-avoidance.pdf"
+     }
+    ]
+   },
+   {
+    "sentence": "Think of it as turning dust into fluffy clumps you can see.",
+    "sources": [
+     {
+      "name": "Verifier source (cdc.gov)",
+      "note": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html - 'Flocculation is the gentle mixing of the water to form larger, heavier particles called flocs.'",
+      "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html"
+     }
+    ]
+   },
+   {
+    "sentence": "None of this needs anything exotic: just chemistry, careful stirring and patience.",
+    "sources": [
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Water_purification - flocculation: 'low energy inputs turn large paddles or other gentle mixing devices to enhance the formation of floc.' (the gentle mixing is the flocculation stage specifically)",
+      "url": "https://en.wikipedia.org/wiki/Water_purification"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Soil and rock layers filter groundwater naturally as it moves through it (only Wikipedia: Water purification found).",
+   "Coagulants work by neutralising the negative electrical charge on particles (only Wikipedia; the CDC page does not mention charge).",
+   "Flocculation basins use large slow paddles, rapid mixing lasts seconds, flocculation 15 to 45 minutes, sedimentation 1.5 to 4 hours (Wikipedia only).",
+   "Sedimentation basins are also called clarifiers or settling basins (Wikipedia only); image queries still use the word clarifier.",
+   "The rapid sand filter is the most common type of filter (Wikipedia only; also a 'most' claim under rule 4).",
+   "Clackamas River Water plant details: filters of anthracite, silica sand and garnet that re-settle into layers after backwash; 1.2 million gallon baffled clearwell; pumps lift raw water 70 feet (single utility source).",
+   "US distribution systems span almost one million miles of pipe (EPA only; other estimates differ).",
+   "A standard water tower is about 40 metres tall (Wikipedia only).",
+   "A water tower typically holds about a day's worth of water for the community it serves (SAWS document quoting HowStuffWorks only).",
+   "SAWS pressure must stay between 35 and 175 psi across fourteen pressure zones; tank at least 80 feet above the area served (single utility source, Texas-specific).",
+   "NYC watersheds cover almost 2,000 square miles and some reservoirs are more than 125 miles from the city (NYC DEP only). The 550 billion gallon storage figure has two sources (DEP and Wikipedia) but was left out to respect the three-numbers-per-paragraph rule.",
+   "Exact NYC gravity share: NYC DEP says 97 percent, Wikipedia says 95 percent; narration says 'nearly all'.",
+   "City Water Tunnel No. 3 runs up to 150 metres (500 feet) below street level; 23 workers died building it; completion expected by 2032 (Wikipedia only).",
+   "Catskill-Delaware UV plant with 56 UV reactors, opened 2013 (Wikipedia only).",
+   "Water networks are laid out as loops or branches (Wikipedia only).",
+   "Croton Aqueduct dropped 13 inches per mile (Wikipedia only; narration keeps only 'gravity-fed', which Baruch College also states).",
+   "Fluoridation was deliberately left out (health topic, not needed for the mechanism)."
+  ]
+ }
+}
