@@ -563,17 +563,44 @@ def commons_ids(pages: list[str], work: Path) -> dict:
     return cache
 
 
+FREE_OF_ATTRIBUTION = ("Public domain", "CC0")
+
+
+def credit_name(raw: str) -> str:
+    """Author as Commons' metadata gives it, minus the scraping noise seen on the Silk Road set
+    ("(talk · contribs)", "This photo was made by X If you use...", "<file>.jpg: NASA..."). PURE."""
+    a = re.sub(r"\s*/\s*Wikimedia Commons\s*$", "", raw).strip()
+    a = re.sub(r"\s*\(talk[^)]*\)", "", a)
+    m = re.match(r"This photo was made by (\S+)", a)
+    if m:
+        a = m.group(1)
+    if re.search(r"\.(jpe?g|png|tif)\s*:", a, re.I):
+        a = re.split(r"\.(?:jpe?g|png|tif)\s*:", a, flags=re.I)[-1].strip()
+    a = re.sub(r"(Unknown author)+", "Unknown author", a)
+    return a[:60].strip() or "Unknown author"
+
+
 def credit_lines(images: list[dict], ids: dict) -> list[str]:
-    """`Author (licence): id, id` grouped by author and licence. PURE."""
+    """`Author (licence): id, id` for every licence that requires attribution, grouped by author
+    and licence; public-domain and CC0 files (no attribution required) share one id line, which
+    keeps the description under YouTube's 5,000-byte cap. PURE."""
     groups: dict = {}
+    free: list = []
     for c in images:
-        author = re.sub(r"\s*/\s*Wikimedia Commons\s*$", "", c["credit"]).strip() or "Unknown author"
-        author = re.sub(r"(Unknown author)+", "Unknown author", author)[:60]
-        key = (author, c["licence"])
         pid = ids.get(c["page"])
-        if pid and pid not in groups.setdefault(key, []):
+        if not pid:
+            continue
+        if c["licence"] in FREE_OF_ATTRIBUTION:
+            if pid not in free:
+                free.append(pid)
+            continue
+        key = (credit_name(c["credit"]), c["licence"])
+        if pid not in groups.setdefault(key, []):
             groups[key].append(pid)
-    return [f"{a} ({lic}): {', '.join(str(x) for x in sorted(v))}" for (a, lic), v in sorted(groups.items()) if v]
+    out = [f"{a} ({lic}): {', '.join(str(x) for x in sorted(v))}" for (a, lic), v in sorted(groups.items())]
+    if free:
+        out.append("Public domain or CC0: " + ", ".join(str(x) for x in sorted(free)))
+    return out
 
 
 def short_url(u: str) -> str:
@@ -610,7 +637,9 @@ def stage_meta(plan: dict, work: Path) -> None:
     sources = []
     for i, ch in enumerate(plan["chapters"]):
         ev = load_json(work / "evidence" / f"{i:02d}.json", {}) or {}
-        second = [x for x in ev.get("second_sources", []) if x.get("url") and "wikipedia.org" not in x["url"]]
+        # the plan's short labels for the evidence file's sources (the files carry full citations)
+        second = ch.get("sources") or ev.get("second_sources", [])
+        second = [x for x in second if x.get("url") and "wikipedia.org" not in x["url"]]
         if not second:
             raise SystemExit(f"meta: chapter {i} has no second source in evidence/{i:02d}.json")
         sources.append({"wiki": ch["wiki"], "second": second})

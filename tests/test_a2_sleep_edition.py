@@ -99,7 +99,13 @@ def test_a2b_credits_group_by_author_and_licence_with_commons_ids():
             {"credit": "Unknown authorUnknown author / Wikimedia Commons", "licence": "Public domain", "page": "p3"}]
     lines = se.credit_lines(imgs, {"p1": 12, "p2": 7, "p3": 99})
     assert "Ann (CC BY-SA 4.0): 7, 12" in lines
-    assert "Unknown author (Public domain): 99" in lines
+    assert lines[-1] == "Public domain or CC0: 99"      # no attribution required: ids only
+
+
+def test_a2b_credit_name_drops_scraped_noise():
+    assert se.credit_name("Colegota (talk · contribs) / Wikimedia Commons") == "Colegota"
+    assert se.credit_name("This photo was made by Shakko If you use this picture / Wikimedia Commons") == "Shakko"
+    assert se.credit_name("Whole_world_-_land.jpg: NASA/Goddard / Wikimedia Commons") == "NASA/Goddard"
 
 
 def test_a2b_description_carries_disclosure_two_sources_and_fits_youtube():

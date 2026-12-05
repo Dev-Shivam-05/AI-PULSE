@@ -32,6 +32,16 @@
         "tang",
         "han",
         "xian"
+      ],
+      "sources": [
+        {
+          "name": "Shaanxi Provincial Government",
+          "url": "https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595633.html"
+        },
+        {
+          "name": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/1442"
+        }
       ]
     },
     {
@@ -47,6 +57,16 @@
         "dunhuang",
         "mogao",
         "gansu"
+      ],
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/place/Dunhuang"
+        },
+        {
+          "name": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/440"
+        }
       ]
     },
     {
@@ -63,6 +83,16 @@
         "tarim",
         "desert",
         "xinjiang"
+      ],
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/place/Takla-Makan-Desert"
+        },
+        {
+          "name": "Univ. of Washington",
+          "url": "https://depts.washington.edu/silkroad/exhibit/trade/essay.html"
+        }
       ]
     },
     {
@@ -78,6 +108,16 @@
         "kashgar",
         "kashi",
         "id kah"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/kashgar-kasgar-town-in-xinjiang"
+        },
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/place/Kashgar"
+        }
       ]
     },
     {
@@ -95,6 +135,16 @@
         "samarkand",
         "afrasiyab",
         "panjakent"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/sogdiana-iii-history-and-archaeology"
+        },
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/sogdian-trade"
+        }
       ]
     },
     {
@@ -111,6 +161,16 @@
         "han",
         "khan",
         "inn"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/caravansary"
+        },
+        {
+          "name": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/1668"
+        }
       ]
     },
     {
@@ -128,6 +188,12 @@
         "kizil",
         "gandhara",
         "monk"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopedia of Buddhism (Gale)",
+          "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/silk-road"
+        }
       ]
     },
     {
@@ -144,6 +210,16 @@
         "silk",
         "constantinople",
         "textile"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopedia of Clothing and Fashion (Gale)",
+          "url": "https://www.encyclopedia.com/fashion/encyclopedias-almanacs-transcripts-and-maps/textiles-byzantine"
+        },
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/topic/silk"
+        }
       ]
     },
     {
@@ -161,7 +237,17 @@
         "camel",
         "route"
       ],
-      "max_chars": 16000
+      "max_chars": 16000,
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/topic/Silk-Road-trade-route"
+        },
+        {
+          "name": "National Geographic",
+          "url": "https://education.nationalgeographic.org/resource/silk-road"
+        }
+      ]
     }
   ],
   "tts": "kokoro",
