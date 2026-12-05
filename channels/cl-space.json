@@ -1,4 +1,5 @@
 {
+  "explainers": true,
   "_about": "Clone 1: space & astronomy explainers. AI = Gemini (its own Google project key).",
   "clone_lane": "explainer",
   "tts_provider": "edge",

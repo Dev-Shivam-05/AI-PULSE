@@ -1,4 +1,5 @@
 {
+  "explainers": true,
   "_about": "Clone 2: history documentary explainers. AI = Groq (free tier, OpenAI-compatible).",
   "clone_lane": "explainer",
   "tts_provider": "edge",

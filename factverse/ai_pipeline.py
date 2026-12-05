@@ -47,6 +47,7 @@ from factverse import sources
 from factverse import clone_ops
 from factverse import clone_gate
 from factverse import clone_short
+from factverse import explainer  # growth C6: the MAIC board in the long-form
 from factverse import captions
 from factverse import branding
 from factverse import voice
@@ -609,6 +610,11 @@ def _output_contract(scene_range: str, words_per_scene: str, tool: bool = False,
                "still have AFTER this video and that it does NOT answer (a setup case, a limit, "
                "a comparison). Never a question the video answers.")
         mem_json = '"question_answered":"...","questions_open":["..."],\n'
+    if fv.flag("explainers", False):
+        # growth C6 (2026-12-05): the OpenMAIC board (feat/maic-explainers MAIC.1) - the
+        # writer plans it in the same call; explainer.place() draws it over that scene.
+        mem += "\n" + explainer.WRITER_RULE
+        mem_json += explainer.WRITER_JSON
     return f"""OUTPUT FIELDS:
 - titles: 3 DIFFERENT title options, each <=60 chars, the key ENTITY ({ENTITY_HINT})
   in the first 30 chars, ONE concrete number where honest, consequence framing over event
@@ -1367,7 +1373,9 @@ _CARRY = ("format", "grounding", "roundup_items", "signal_title", "synthesis_cla
           # reset them to empty; "followup" is run()'s and is popped in _validate_script
           "question_answered", "questions_open", "followup",
           # v3-R D11: the one-line answer — description line 1 and the channel comment
-          "answer_line")
+          "answer_line",
+          # growth C6: the MAIC board the writer planned (rewrite passes would drop it)
+          "explainer")
 
 
 def _carry_over(src: dict, dst: dict) -> dict:
@@ -2811,6 +2819,14 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         if evidence.admissible(script.get("evidence")) and evidence.place_clip(
                 script, scene_clips, shares) is None:
             print("  ⚠️ evidence clip could not be placed — scene 1 keeps its recording.")
+    if not arm and fv.flag("explainers", False) and isinstance(script.get("explainer"), dict):
+        # growth C6: the MAIC board replaces one middle scene's clips (never stacks), rendered
+        # to that scene's exact duration; fail soft - None keeps the scene's clips.
+        try:
+            if explainer.place(script, scene_clips, durs, words) is None:
+                print("  ℹ️ explainer board not placed — scenes keep their clips.")
+        except Exception as e:  # noqa: BLE001 — the board is optional
+            print(f"  ⚠️ explainer board skipped: {type(e).__name__}")
     if cap:
         # spec v3-B.5: the recording was chunked before the narration existed, so
         # step5_build looped every chunk shorter than its slot. Recut it now, to the

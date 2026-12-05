@@ -1,4 +1,5 @@
 {
+  "explainers": true,
   "_about": "Clone 3: how-the-world-works explainers (geography, trade, infrastructure, energy). AI = the self-hosted Qwen on Ollama (AAZIKO_OLLAMA_URL); OpenRouter free as fallback because that server may go offline.",
   "clone_lane": "explainer",
   "tts_provider": "edge",
