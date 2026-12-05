@@ -1,0 +1,1481 @@
+{
+ "slug": "venus_fix",
+ "channel": "cl-space",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "BHpzvGAJnkM",
+  "uploaded": "2026-12-06 02:09:44",
+  "publish_at": "2026-12-11T14:00:00Z",
+  "channel": "cl-space",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=BHpzvGAJ",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-11T14:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T20:39:45Z",
+   "video_id": "BHpzvGAJnkM",
+   "kind": "long",
+   "publish_at": "2026-12-11T14:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-11T14:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the corrected script against its two-source claims (the unconfirmed 2026 Venus Life Finder claim and suspect numbers removed); contact sheet read frame by frame (each still matches its sentence), chapter/end cards, thumbnail at 168 px, loudness (-15.3 LUFS, -0.4 dBTP), ASR read-back >=0.985 per chapter",
+   "evidence": "growth/explainers/venus_fix.json"
+  }
+ },
+ "qa": {
+  "duration_min": 10.08,
+  "integrated_lufs": "-15.3",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "599.799349",
+    "604.766016"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\venus_fix\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.991,
+     "diffs": [
+      [
+       "makeup",
+       "make up"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.998,
+     "diffs": []
+    },
+    {
+     "ratio": 0.99,
+     "diffs": [
+      [
+       "mountaintops",
+       "mountain tops"
+      ],
+      [
+       "has",
+       "is"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.994,
+     "diffs": [
+      [
+       "esa",
+       "the sa"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.985,
+     "diffs": [
+      [
+       "maps",
+       "map"
+      ],
+      [
+       "plains",
+       "planes"
+      ],
+      [
+       "envision",
+       "n vision"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "Only about 10 percent of the sunlight makes it all the way down to warm the ground.",
+    "severity": "high",
+    "problem": "The number is wrong as worded, even though ESA and Wikipedia both say 10 percent. Pioneer Venus and Venera flux measurements show that about 2.5 percent of the sunlight reaching Venus is absorbed at the ground, about 17 watts per square meter averaged over the planet. Roughly 10 percent is the ground's share of the sunlight the planet ABSORBS, not of the sunlight that arrives. The preceding sentence ('Most of it is reflected') sets the listener up to read 10 percent as a share of all incoming sunlight. ESA's own sentence (80 percent reflected, 10 percent to the surface) is the source of the confusion.",
+    "fix": "Only a few percent of the sunlight makes it all the way down to warm the ground.",
+    "source": "https://ntrs.nasa.gov/api/citations/19830011401/downloads/19830011401.txt - 'The measurements indicate that some 2.5% of the sunlight incident on Venus is absorbed at the surface of the planet' and 'At the surface, some 17 W m-2 are absorbed.' Also https://ntrs.nasa.gov/api/citations/19830010359/downloads/19830010359.txt - 'This profile showed that ~2.5% of the sunlight incident on Venus is absorbed at the ground'"
+   },
+   {
+    "sentence": "From 1990 to 1994, NASA's Magellan orbiter mapped almost the entire surface with radar, which can see through the clouds.",
+    "severity": "medium",
+    "problem": "This attaches the radar mapping to the wrong years. Magellan's radar imaging cycles ran from 1990 to September 1992 and reached 98 percent coverage. From 1992 to 1994 its mapping cycles collected gravity data, not radar images. 1994 is when the mission ended. JPL's 2024 release, which the draft cites for the next sentence, says the mapping ran 1990 to 1992.",
+    "fix": "From 1990 to 1992, NASA's Magellan orbiter mapped almost the entire surface with radar, which can see through the clouds.",
+    "source": "https://www.jpl.nasa.gov/news/ongoing-venus-volcanic-activity-discovered-with-nasas-magellan-data/ - 'magellan mapped 98% of the planet's surface from 1990 to 1992'; https://science.nasa.gov/mission/magellan/ - 'a third cycle that focused on stereo imaging ended on Sept. 13, 1992, finished coverage at 98%. additional mapping cycles were conducted: a fourth ended May 23, 1993; a fifth Aug. 29, 1994, and a sixth Oct. 13, 1994. these cycles focused on obtaining gravimetric data on the planet.'"
+   },
+   {
+    "sentence": "In 1966, the Soviet probe Venera 3 became the first spacecraft to strike another planet.",
+    "severity": "low",
+    "problem": "The fact is correct. The framing is not: it follows 'Much of this picture comes from spacecraft' and precedes 'Each probe that followed learned a little more', which implies Venera 3 added to the picture. Contact was lost on 15 February 1966, two weeks before impact, so it sent back no data from Venus.",
+    "fix": "In 1966, the Soviet probe Venera 3 became the first spacecraft to strike another planet, although its radio had already gone silent.",
+    "source": "https://en.wikipedia.org/wiki/Venera_3 - 'contact with the probe was lost on 15 February 1966 likely due to overheating of internal components and the solar panels ... the entry probe crashed on Venus on 1 March 1966'"
+   },
+   {
+    "sentence": "Venus is the second planet from the Sun, and our closest planetary neighbor.",
+    "severity": "low",
+    "problem": "NASA does use this wording. But the draft cut the 'comes closer than any other planet' line because Mercury spends more time near Earth on average, and 'closest planetary neighbor' carries the same ambiguity. As worded it is true only for closest approach and orbit order.",
+    "fix": "Venus is the second planet from the Sun, the next planet in from Earth.",
+    "source": "https://science.nasa.gov/venus/venus-facts/ - 'Mercury, the innermost planet, actually spends more time in Earth's proximity than Venus.' (quoted in audit.json)"
+   },
+   {
+    "sentence": "It is about 12,100 kilometers across, only a few hundred kilometers narrower than Earth.",
+    "severity": "low",
+    "problem": "The difference is 638 kilometers (NASA's figures give 652). 'A few hundred' undersells that a little.",
+    "fix": "It is about 12,100 kilometers across, roughly 650 kilometers narrower than Earth.",
+    "source": "https://en.wikipedia.org/wiki/Venus - 'it has a diameter of 12,103.6 km (7,520.8 mi) - only 638.4 km (396.7 mi) less than Earth's'"
+   },
+   {
+    "sentence": "Seen from a distance, the two planets look like siblings.",
+    "severity": "low",
+    "problem": "Cambridge's line is a figure of speech about size and makeup. Literally, from a distance a cloud-covered, featureless Venus and a blue Earth look nothing alike, and the chapter's size-comparison images will show exactly that.",
+    "fix": "By size and makeup, the two planets look like siblings.",
+    "source": "https://science.nasa.gov/venus/venus-facts/ - 'Venus is similar in structure and size to Earth'"
+   },
+   {
+    "sentence": "The top of the cloud deck is cold, while the ground far below is hot enough to glow faintly in infrared light.",
+    "severity": "low",
+    "problem": "Any warm object glows in infrared, so 'hot enough to glow in infrared' says nothing special. The cited Wikipedia line is about the Parker Solar Probe's visible-light camera seeing the surface glow, and ESA's VIRTIS line is about detecting the rocks' heat through the clouds.",
+    "fix": "The top of the cloud deck is cold, while the ground far below is so hot that spacecraft have seen its glow through the clouds.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface - 'VIRTIS succeeded in looking through the thick carbon dioxide curtain surrounding Venus and detected the heat directly emitted by the hot rocks on the ground.'"
+   },
+   {
+    "sentence": "The young Sun was dimmer, and it has grown steadily brighter.",
+    "severity": "low",
+    "problem": "The sentence is true. In context ('As Venus warmed, more of its water evaporated') it presents the brightening Sun as THE trigger, but the trigger is itself debated: MIT's source names volcanic carbon dioxide as a possible trigger. The chapter already hedges the loss as the 'leading explanation', so add one hedge here.",
+    "fix": "The young Sun was dimmer, and it has grown steadily brighter. Large volcanic eruptions may also have helped warm the planet.",
+    "source": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/ - 'The temperate landscape heats up (say, from volcanism that belches heaps of CO2 into the atmosphere) and the oceans begin to evaporate.'"
+   },
+   {
+    "sentence": "This leak has not stopped.",
+    "severity": "low",
+    "problem": "Clarity. 'This leak' points back two paragraphs past the carbon dioxide and Earth-rain sentences, so a listener may not link it to hydrogen escape.",
+    "fix": "Water is still leaking away into space today.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Climate_and_Evolution - 'Venus Express has shown that the last remnants of the process are still taking place with the escape of hydrogen and oxygen from the top of the atmosphere.'"
+   },
+   {
+    "sentence": "What is not in doubt is the present.",
+    "severity": "low",
+    "problem": "Continuity. The next sentence is a prediction about Earth's future ('very unlikely'), so 'not in doubt' wrongly carries over onto a probability judgment.",
+    "fix": "CUT",
+    "source": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect - 'A runaway greenhouse effect similar to Venus appears to have virtually no chance of being caused by anthropogenic activities.' (a likelihood, not a certainty)"
+   }
+  ],
+  "checked_urls": 31,
+  "notes": "All 27 unique source URLs in draft.json were fetched, and every one of the 92 quotes (across 70 claims) was checked against the page text by script. All were found except about a dozen that differ only by citation markers, symbols or line breaks; each of those was confirmed by hand. Four NASA NTRS full texts were also opened to check the 10 percent figure (two confirmed 2.5 percent). Checked and fine: the 96.5 percent carbon dioxide figure (Wikipedia, NSSDC); 'more than 90 times' the pressure (92 to 93 in the sources); 464 degrees Celsius / 867 degrees Fahrenheit as the mean (NSSDC 737 K; NASA Venus Facts says 467 / 872, and the draft's cut note records this); albedo, with 'most' supported by MIT more than 70 percent, Wikipedia nearly 70 percent (geometric) and Bond 0.76, and ESA 80 percent; less sunlight on the ground than Earth and the colder-than-Earth absorbed-sunlight argument; the 117-day solar day and roughly two months of day and of night; heat spread by winds and thermal inertia; the deuterium enrichment; the Venus Express dates 2006 to 2014; the escape ratio of about 2 to 1 (Nature 2007 gives 1.9); Venera 3 on 1 March 1966; Venera 4, the first in-atmosphere analysis, in 1967 (the script rightly does not say it reached the surface); Venera 7 on 15 December 1970, the first soft landing, where the script rightly says only that temperature was measured (pressure was calculated, per Wikipedia Venera 7); the later Magellan re-analyses (JPL 2024 Sif Mons and Niobe Planitia, and Maat Mons in 2023); and the 2024 volcanic-gas study (arXiv of 2 December 2024, at most 6 percent water). EnVision: Wikipedia, as of 2026, still describes it as under ESA development with launch planned for 2032, after NASA ended its participation in October 2026, so the undated sentence is accurate. The 'Venus once had oceans' idea is correctly presented as debated: 'leading explanation', 'many scientists think', the 'born hot' alternative and the 'unanswered question' line. Sentences not in claims are all transitions or analogies, apart from the continuity points listed. No Venus Life Finder or launch-date claim remains in the narration."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the corrected script against its two-source claims (the unconfirmed 2026 Venus Life Finder claim and suspect numbers removed); contact sheet read frame by frame (each still matches its sentence), chapter/end cards, thumbnail at 168 px, loudness (-15.3 LUFS, -0.4 dBTP), ASR read-back >=0.985 per chapter",
+  "date": "2026-12-06 02:12 IST"
+ },
+ "script": {
+  "slug": "venus_fix",
+  "search_question": "why is venus so hot",
+  "youtube_title": "Why Is Venus So Hot? The Runaway Greenhouse Explained",
+  "alt_titles": [
+   "Why Venus Is Hotter Than Mercury: How Its Atmosphere Traps Heat",
+   "How Venus Lost Its Water and Became the Hottest Planet"
+  ],
+  "thumb_text": [
+   "HOTTER THAN",
+   "MERCURY?"
+  ],
+  "description_intro": "Venus is farther from the Sun than Mercury, yet it is the hottest planet in the Solar System. Follow the energy step by step: reflective clouds, a carbon dioxide atmosphere more than 90 times Earth's pressure, and a greenhouse effect that keeps night as hot as day. Then see how Venus may have lost its water, and what scientists still debate.",
+  "tags": [
+   "why is venus so hot",
+   "venus greenhouse effect",
+   "runaway greenhouse effect",
+   "venus atmosphere",
+   "why is venus hotter than mercury",
+   "hottest planet in the solar system",
+   "venus temperature",
+   "did venus have oceans",
+   "venus carbon dioxide atmosphere",
+   "venera 7",
+   "magellan venus",
+   "venus express water loss"
+  ],
+  "chapters": [
+   {
+    "title": "Why Is Venus So Hot?",
+    "wiki": "Venus",
+    "image_queries": [
+     "Venus Mariner 10 1974",
+     "Venus true color globe",
+     "Venus Akatsuki",
+     "Venus surface Magellan global view"
+    ],
+    "topic_words": [
+     "Venus",
+     "planet",
+     "Mariner"
+    ],
+    "text": "Venus is so hot because its thick carbon dioxide atmosphere traps heat in a runaway greenhouse effect. Its surface averages about 464 degrees Celsius, or 867 degrees Fahrenheit, making it the hottest planet in the Solar System. That is hot enough to melt lead. It is even hotter than Mercury, although Mercury is much closer to the Sun.\n\nSo what turns a near twin of Earth into a furnace? We will follow the answer one step at a time. First, how Venus compares with Earth. Then, what its air is made of, and how sunlight gets caught inside it. Finally, how Venus may have lost its water, and which parts of that story scientists still debate."
+   },
+   {
+    "title": "Earth's Twin, With a Twist",
+    "wiki": "Venus",
+    "image_queries": [
+     "Venus Earth size comparison",
+     "Venus Earth comparison",
+     "Venus and Earth to scale",
+     "Terrestrial planets size comparison"
+    ],
+    "topic_words": [
+     "Venus",
+     "Earth",
+     "comparison",
+     "size"
+    ],
+    "text": "Venus is the second planet from the Sun, the next planet in from Earth. It is about 12,100 kilometers across, roughly 650 kilometers narrower than Earth. Inside, both worlds have an iron core, a rocky mantle and a thin crust. By size and makeup, the two planets look like siblings. Because of this, Venus is often called Earth's twin.\n\nVenus also orbits closer to the Sun than Earth does, at an average distance of about 108 million kilometers. So a natural first guess is that Venus is hot simply because it gets more sunlight. That guess does not hold up, and the reason is hiding in plain sight.\n\nFrom Earth, Venus is the brightest object in the night sky after the Moon. That brilliance is a clue. Its bright clouds bounce most of the incoming sunlight straight back into space. Even though Venus is closer to the Sun, its ground receives less sunlight than Earth's does. In fact, judged only by the sunlight it absorbs, Venus should be colder than Earth, and below freezing.\n\nSo distance from the Sun cannot be the answer. Something on Venus must be holding on to the little energy that does get in, and refusing to let it go. To find out what, we have to look closely at the air itself, because the air of Venus is nothing like the air we breathe."
+   },
+   {
+    "title": "A Crushing Carbon Dioxide Sky",
+    "wiki": "Atmosphere_of_Venus",
+    "image_queries": [
+     "Venus atmosphere structure diagram",
+     "Venus clouds ultraviolet",
+     "Venus cloud layers",
+     "Venera 13 surface panorama"
+    ],
+    "topic_words": [
+     "Venus",
+     "atmosphere",
+     "clouds"
+    ],
+    "text": "The atmosphere of Venus is about 96.5 percent carbon dioxide, and most of the rest is nitrogen. There is also an enormous amount of it. At the surface, the pressure is more than 90 times the air pressure at sea level on Earth. That is like the pressure nearly a kilometer deep in Earth's ocean.\n\nNear the ground, the carbon dioxide is so hot and compressed that it acts more like a hot liquid than a gas, a state called a supercritical fluid. Even so, the winds down there are only a gentle breeze. Imagine a heavy, scorching fog that fills every valley and covers every plain, all the way around the planet.\n\nHigh above the ground, a thick layer of sulfuric acid clouds covers the whole planet. These clouds hide the surface from ordinary telescopes. For a long time, only radar could map what lay beneath them.\n\nClimb higher, and conditions change dramatically. About 50 kilometers up, the air pressure is close to Earth's at sea level, and temperatures are far milder. So the extreme heat is concentrated near the bottom of this deep atmosphere. The top of the cloud deck is cold, while the ground far below is so hot that spacecraft have seen its glow through the clouds.\n\nThat layering is the key to the whole puzzle. To see why the bottom is so hot, we need to follow the energy from the Sun as it travels down, and then tries to get back out."
+   },
+   {
+    "title": "How the Heat Gets Trapped",
+    "wiki": "Greenhouse_effect",
+    "image_queries": [
+     "Venus greenhouse effect diagram",
+     "Greenhouse effect schematic",
+     "Venus night side infrared Akatsuki",
+     "Venus Express VIRTIS"
+    ],
+    "topic_words": [
+     "greenhouse",
+     "Venus",
+     "infrared"
+    ],
+    "text": "Follow a beam of sunlight as it reaches Venus. Most of it is reflected by the cloud tops. Only a few percent of the sunlight makes it all the way down to warm the ground.\n\nThe warm ground then gives off its energy as invisible infrared heat. Carbon dioxide absorbs infrared heat and sends much of it back toward the ground. Small amounts of water vapor and sulfur compounds add to the effect. A planet only stops warming when the heat it sends out balances the energy it takes in. On Venus, so much heat is held back that the surface must become extremely hot before that balance is reached. The result is the most powerful greenhouse effect in the Solar System.\n\nTime on Venus adds another twist. Venus spins slowly, and backward compared with most planets. From one sunrise to the next takes about 117 Earth days. Daylight and darkness each last close to two months.\n\nYou might expect those long nights to cool the surface down. Yet the surface is about as hot at night as it is in the day. The thick atmosphere and its winds spread the heat around the whole planet. Altitude makes more difference than night and day: the coolest places are the highest mountaintops.\n\nSo the heat on Venus is not a daytime effect that fades at sunset. It is stored in the whole lower atmosphere, like heat held inside a closed oven long after the light outside has gone."
+   },
+   {
+    "title": "How Venus Lost Its Water",
+    "wiki": "Runaway_greenhouse_effect",
+    "image_queries": [
+     "Venus Express spacecraft",
+     "Venus early ocean artist impression",
+     "runaway greenhouse effect diagram",
+     "Venus Express ASPERA"
+    ],
+    "topic_words": [
+     "Venus",
+     "water",
+     "greenhouse"
+    ],
+    "text": "Today Venus has no liquid water, and almost no water vapor in its air. Yet many scientists think it once had far more water. One clue comes from hydrogen. Compared with Earth, the air of Venus is rich in deuterium, a heavy form of hydrogen. Ordinary hydrogen escapes to space more easily, so deuterium builds up as water is lost.\n\nThe leading explanation for that loss is a runaway greenhouse effect. The young Sun was dimmer, and it has grown steadily brighter. Large volcanic eruptions may also have helped warm the planet. As Venus warmed, more of its water evaporated into the air. Water vapor is itself a greenhouse gas, so it trapped even more heat. That loop fed on itself until any oceans were gone.\n\nHigh in the atmosphere, ultraviolet sunlight split the water molecules into hydrogen and oxygen. The hydrogen escaped to space, so the water could never return as rain. With no water left on the surface, carbon dioxide built up in the atmosphere. On Earth, rain and oceans help pull carbon dioxide out of the air over long periods of time.\n\nWater is still leaking away into space today. ESA's Venus Express orbiter studied the planet from 2006 to 2014. It measured hydrogen and oxygen escaping from the top of the atmosphere at roughly two hydrogen atoms for every oxygen atom, the same ratio as in water.\n\nPut those steps together. In that story, warming drove off water, losing water let carbon dioxide pile up, and the carbon dioxide locked the heat in."
+   },
+   {
+    "title": "What We Know, and What We Don't",
+    "wiki": "Venera_7",
+    "image_queries": [
+     "Venera 7 lander",
+     "Venera 4 descent probe",
+     "Magellan spacecraft Venus radar",
+     "Magellan radar mosaic Venus"
+    ],
+    "topic_words": [
+     "Venera",
+     "Magellan",
+     "Venus"
+    ],
+    "text": "Much of this picture comes from spacecraft. In 1966, the Soviet probe Venera 3 became the first spacecraft to strike another planet, although its radio had already gone silent.\n\nEach probe that followed learned a little more. In 1967, Venera 4 became the first probe to analyze the atmosphere of another planet from the inside.\n\nThen, in December 1970, Venera 7 made the first soft landing on another planet, and measured the temperature at the surface.\n\nFrom 1990 to 1992, NASA's Magellan orbiter mapped almost the entire surface with radar, which can see through the clouds. Its maps showed a surface covered mostly by volcanic plains. Later studies of its images found signs that volcanoes were erupting while it orbited.\n\nWhat remains open is the deep past. Whether Venus ever had oceans is still an unanswered question. Some scientists think Venus kept shallow oceans for a long time before its climate broke down. Others argue that Venus was born hot, and liquid water never settled on its surface at all. A 2024 study of the gases in its atmosphere concluded that its volcanoes release very little water, which supports the dry view. ESA is developing an orbiter called EnVision to look for traces of that past water.\n\nScientists say that human emissions are very unlikely to push Earth into a Venus-style runaway greenhouse. Still, Venus shows how powerful a greenhouse effect can become.\n\nVenus is so hot because its clouds let only a little sunlight reach the ground, and its thick carbon dioxide atmosphere traps the heat that tries to escape."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "Venus is so hot because its thick carbon dioxide atmosphere traps heat in a runaway greenhouse effect.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Because of its runaway greenhouse effect, Venus has been identified by scientists such as Carl Sagan as a warning and research object linked to climate change on Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Its surface averages about 464 degrees Celsius, or 867 degrees Fahrenheit, making it the hottest planet in the Solar System.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "At the mean surface level, the atmosphere reaches a temperature of 737 K (464 °C; 867 °F), making it the hottest planet in the solar system"
+     },
+     {
+      "name": "NASA NSSDCA: Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "quote": "Average temperature: 737 K (464 C)"
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "It's the hottest planet in our solar system"
+     }
+    ]
+   },
+   {
+    "sentence": "That is hot enough to melt lead.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "surface temperatures hot enough to melt lead"
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "The average temperature on the surface is above the melting points of lead (600 K, 327 °C)"
+     }
+    ]
+   },
+   {
+    "sentence": "It is even hotter than Mercury, although Mercury is much closer to the Sun.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Venus is hotter even than the innermost planet, charbroiled Mercury."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "This makes the Venusian surface hotter than Mercury's, even though Venus is nearly twice Mercury's distance from the Sun"
+     }
+    ]
+   },
+   {
+    "sentence": "Venus is the second planet from the Sun, the next planet in from Earth.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Venus is the second planet from the Sun, and our closest planetary neighbor."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Venus is the second planet from the Sun."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/venus/venus-facts/ - 'Mercury, the innermost planet, actually spends more time in Earth's proximity than Venus.' (quoted in audit.json)"
+     }
+    ]
+   },
+   {
+    "sentence": "It is about 12,100 kilometers across, roughly 650 kilometers narrower than Earth.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "It has a diameter of 12,103.6 km (7,520.8 mi)—only 638.4 km (396.7 mi) less than Earth's"
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Its diameter at its equator is about 7,521 miles (12,104 kilometers), versus 7,926 miles (12,756 kilometers) for Earth."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Venus - 'it has a diameter of 12,103.6 km (7,520.8 mi) - only 638.4 km (396.7 mi) less than Earth's'"
+     }
+    ]
+   },
+   {
+    "sentence": "Inside, both worlds have an iron core, a rocky mantle and a thin crust.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Each planet has an iron core enveloped by a hot-rock mantle; the thinnest of skins forms a rocky, exterior crust."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Internally, Venus has a core, a mantle, and a crust."
+     }
+    ]
+   },
+   {
+    "sentence": "By size and makeup, the two planets look like siblings.",
+    "sources": [
+     {
+      "name": "University of Cambridge: Researchers deal a blow to theory that Venus once had liquid water",
+      "url": "https://www.cam.ac.uk/research/news/researchers-deal-a-blow-to-theory-that-venus-once-had-liquid-water-on-its-surface",
+      "quote": "From a distance, Venus and Earth look like siblings"
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Venus is similar in structure and size to Earth"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/venus/venus-facts/ - 'Venus is similar in structure and size to Earth'"
+     }
+    ]
+   },
+   {
+    "sentence": "Because of this, Venus is often called Earth's twin.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "It is similar to Earth in size and mass and is often described as Earth's \"sister\" or \"twin\"."
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin."
+     }
+    ]
+   },
+   {
+    "sentence": "Venus also orbits closer to the Sun than Earth does, at an average distance of about 108 million kilometers.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Venus orbits the Sun from an average distance of 67 million miles (108 million kilometers), or 0.72 astronomical units"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Venus orbits closer to the Sun than the Earth does."
+     }
+    ]
+   },
+   {
+    "sentence": "From Earth, Venus is the brightest object in the night sky after the Moon.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "From Earth, Venus is the brightest object in the night sky after our own Moon."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "From Earth, Venus is visible as a star-like point of light, appearing brighter than any other natural point of light in the sky"
+     }
+    ]
+   },
+   {
+    "sentence": "Its bright clouds bounce most of the incoming sunlight straight back into space.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "Thanks in large part to its permanent clouds, reflective Venus bounces more than 70% of its incoming sunlight right back to space."
+     },
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "About 80% of the incoming solar radiation is reflected back to space by the cloud layer"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "The dense atmosphere and highly reflective clouds gives it a high albedo of 0.68, meaning it reflects nearly 70% of the incident sunlight."
+     }
+    ]
+   },
+   {
+    "sentence": "Even though Venus is closer to the Sun, its ground receives less sunlight than Earth's does.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "The permanent cloud cover means that although Venus is closer than Earth to the Sun, it receives less sunlight on the ground"
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "Earth, which has patchier cloud cover, actually absorbs much more solar energy"
+     }
+    ]
+   },
+   {
+    "sentence": "In fact, judged only by the sunlight it absorbs, Venus should be colder than Earth, and below freezing.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "If the only thing controlling a planet’s surface temperature were how much sunlight it absorbed, he adds, you’d expect both Earth and Venus to be below freezing, with Venus the colder of the two."
+     },
+     {
+      "name": "NASA NSSDCA: Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "quote": "Black-body temperature (K) 226.6 254.0 0.892"
+     }
+    ]
+   },
+   {
+    "sentence": "The atmosphere of Venus is about 96.5 percent carbon dioxide, and most of the rest is nitrogen.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "its dense atmosphere is 96.5% carbon dioxide, causing an intense greenhouse effect, with most of the remaining 3.5% being nitrogen"
+     },
+     {
+      "name": "NASA NSSDCA: Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "quote": "Major: 96.5% Carbon Dioxide (CO2), 3.5% Nitrogen (N2)"
+     }
+    ]
+   },
+   {
+    "sentence": "There is also an enormous amount of it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "The mass of its atmosphere is 92 times that of Earth's"
+     },
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "It has a crushing carbon dioxide atmosphere 90 times as thick as Earth’s."
+     }
+    ]
+   },
+   {
+    "sentence": "For a long time, only radar could map what lay beneath them.",
+    "sources": [
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "preventing, until recently, optical Earth-based and orbital observation of the surface. Information about surface topography was originally obtained exclusively by radar imaging."
+     },
+     {
+      "name": "NASA Space Place: All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/",
+      "quote": "Magellan used radar to get information about the surface of Venus, which we can't normally see because of the thick, cloudy atmosphere."
+     }
+    ]
+   },
+   {
+    "sentence": "It is stored in the whole lower atmosphere, like heat held inside a closed oven long after the light outside has gone.",
+    "sources": [
+     {
+      "name": "ESA: Hot stuff on Venus",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface",
+      "quote": "The heat is globally 'trapped' under the carbon-dioxide atmosphere"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Thermal inertia and the transfer of heat by winds in the lower atmosphere mean that the surface temperature does not vary significantly"
+     }
+    ]
+   },
+   {
+    "sentence": "Water is still leaking away into space today.",
+    "sources": [
+     {
+      "name": "ESA: Climate and Evolution",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Climate_and_Evolution",
+      "quote": "Today, Venus Express has shown that the last remnants of the process are still taking place with the escape of hydrogen and oxygen from the top of the atmosphere."
+     },
+     {
+      "name": "Barabash et al., The loss of ions from Venus through the plasma wake, Nature 2007",
+      "url": "https://www.nature.com/articles/nature06434",
+      "quote": "currently takes place near the stoichometric ratio corresponding to water"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Climate_and_Evolution - 'Venus Express has shown that the last remnants of the process are still taking place with the escape of hydrogen and oxygen from the top of the atmosphere.'"
+     }
+    ]
+   },
+   {
+    "sentence": "At the surface, the pressure is more than 90 times the air pressure at sea level on Earth.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "The atmospheric pressure at the surface measures a crushing 93 times what it is at sea level on Earth."
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "Its massive atmosphere creates a surface pressure more than 90 times as high as what we experience on Earth."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "the pressure at its surface is about 93 times that at Earth's"
+     }
+    ]
+   },
+   {
+    "sentence": "That is like the pressure nearly a kilometer deep in Earth's ocean.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters)"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "a pressure equivalent to that at a depth of nearly 1 km (5⁄8 mi) under Earth's ocean surfaces"
+     }
+    ]
+   },
+   {
+    "sentence": "Near the ground, the carbon dioxide is so hot and compressed that it acts more like a hot liquid than a gas, a state called a supercritical fluid.",
+    "sources": [
+     {
+      "name": "NASA: DAVINCI Explores Ten Mysteries of Venus",
+      "url": "https://www.nasa.gov/solar-system/nasas-davinci-explores-ten-mysteries-of-venus/",
+      "quote": "But in Venus’ lower atmosphere (nearest the surface of the planet), carbon dioxide is heated and pressurized to the point where it acts more like a hot liquid than a gas"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "above the critical points of both major constituents and making the surface atmosphere a supercritical fluid of mainly supercritical carbon dioxide and some supercritical nitrogen"
+     }
+    ]
+   },
+   {
+    "sentence": "Even so, the winds down there are only a gentle breeze.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "The speed of the winds then progressively decreases to almost zero at the planet surface, where it becomes a gentle breeze, only able to raise dust."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Winds at the surface are slow, moving at a few kilometres per hour"
+     }
+    ]
+   },
+   {
+    "sentence": "High above the ground, a thick layer of sulfuric acid clouds covers the whole planet.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "has a thick cloud layer of sulfuric acid that spans the whole planet"
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "with dense clouds composed of sulfuric acid"
+     }
+    ]
+   },
+   {
+    "sentence": "These clouds hide the surface from ordinary telescopes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "These clouds cover the whole planet and prevent visual observation of the surface."
+     },
+     {
+      "name": "NASA Space Place: All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/",
+      "quote": "the surface of Venus, which we can't normally see because of the thick, cloudy atmosphere"
+     }
+    ]
+   },
+   {
+    "sentence": "About 50 kilometers up, the air pressure is close to Earth's at sea level, and temperatures are far milder.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Thirty miles up (about 50 kilometers) from the surface of Venus temperatures range from 86 to 158 Fahrenheit (30 to 70 Celsius)."
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "And atmospheric pressure at that height is similar to what we find on Earth’s surface."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "At a height of 50 km (31 mi) the atmospheric pressure is approximately equal to that at the surface of Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "So the extreme heat is concentrated near the bottom of this deep atmosphere.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "The result is an amazing 500 °C difference between the surface and cloud-top temperatures."
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "But higher up in the atmosphere, temperatures and pressure begin to ease."
+     }
+    ]
+   },
+   {
+    "sentence": "The top of the cloud deck is cold, while the ground far below is so hot that spacecraft have seen its glow through the clouds.",
+    "sources": [
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "In the first layer the temperature is nearly constant at 230 K (−43 °C). This layer coincides with the upper cloud deck."
+     },
+     {
+      "name": "ESA: Hot stuff on Venus",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface",
+      "quote": "In this way VIRTIS succeeded in looking through the thick carbon dioxide curtain surrounding Venus and detected the heat directly emitted by the hot rocks on the ground."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "showing the hot faintly glowing surface"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface - 'VIRTIS succeeded in looking through the thick carbon dioxide curtain surrounding Venus and detected the heat directly emitted by the hot rocks on the ground.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Most of it is reflected by the cloud tops.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "About 80% of the incoming solar radiation is reflected back to space by the cloud layer"
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "reflective Venus bounces more than 70% of its incoming sunlight right back to space"
+     }
+    ]
+   },
+   {
+    "sentence": "Only a few percent of the sunlight makes it all the way down to warm the ground.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "only 10% manages to get through it and heat the surface"
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "with only 10% of the received sunlight reaching the surface"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://ntrs.nasa.gov/api/citations/19830011401/downloads/19830011401.txt - 'The measurements indicate that some 2.5% of the sunlight incident on Venus is absorbed at the surface of the planet' and 'At the surface, some 17 W m-2 are absorbed.' Also https://ntrs.nasa.gov/api/citations/19830010359/downloads/19830010359.txt - 'This profile showed that ~2.5% of the sunlight incident on Venus is absorbed at the ground'"
+     }
+    ]
+   },
+   {
+    "sentence": "The warm ground then gives off its energy as invisible infrared heat.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "However, the thermal radiation emitted by the surface gets trapped by the same atmosphere."
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "Certain trace gases, like carbon dioxide (CO2), let sunlight into our planet, but interfere with the infrared radiation that Earth releases back out."
+     }
+    ]
+   },
+   {
+    "sentence": "Carbon dioxide absorbs infrared heat and sends much of it back toward the ground.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "These gases absorb that radiation and release it again, both towards space and back towards the ground."
+     },
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "the thermal radiation emitted by the surface gets trapped by the same atmosphere"
+     }
+    ]
+   },
+   {
+    "sentence": "Small amounts of water vapor and sulfur compounds add to the effect.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "The greenhouse agents sustaining it are water vapour, carbon dioxide and sulphuric acid aerosols."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "The large amount of CO2 in the atmosphere together with water vapour and sulfur dioxide create a strong greenhouse effect"
+     }
+    ]
+   },
+   {
+    "sentence": "A planet only stops warming when the heat it sends out balances the energy it takes in.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "We know planets have to send enough infrared radiation back to space to balance out the energy they absorb from the Sun."
+     },
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "In radiative equilibrium, a planet's outgoing longwave radiation (OLR) must balance the incoming stellar flux."
+     }
+    ]
+   },
+   {
+    "sentence": "On Venus, so much heat is held back that the surface must become extremely hot before that balance is reached.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "So what about Venus? It’s baked by a far stronger greenhouse effect than Earth is."
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "The large amount of CO2 in the atmosphere together with water vapour and sulfur dioxide create a strong greenhouse effect, trapping solar energy and raising the surface temperature to around 740 K (467 °C)"
+     }
+    ]
+   },
+   {
+    "sentence": "The result is the most powerful greenhouse effect in the Solar System.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "Venus’s climate is strongly driven by the most powerful greenhouse effect found in the Solar System."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "The CO2-rich atmosphere generates the strongest greenhouse effect in the Solar System"
+     }
+    ]
+   },
+   {
+    "sentence": "Venus spins slowly, and backward compared with most planets.",
+    "sources": [
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Venus spins slowly in the opposite direction from most planets."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Venus has no moons and a very slow retrograde rotation about its axis"
+     }
+    ]
+   },
+   {
+    "sentence": "From one sunrise to the next takes about 117 Earth days.",
+    "sources": [
+     {
+      "name": "NASA Space Place: All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/",
+      "quote": "But on Venus, the Sun rises every 117 Earth days."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "a Venusian day is 116.75 Earth days long"
+     },
+     {
+      "name": "NASA NSSDCA: Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "quote": "Length of day (hrs) 2802.0 24.0000 116.750"
+     }
+    ]
+   },
+   {
+    "sentence": "Daylight and darkness each last close to two months.",
+    "sources": [
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "Venus’ slow spin exposes its dayside to the sun for almost two months at a time"
+     },
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "buffering the temperature changes between night and day (which last 56 terrestrial days)"
+     }
+    ]
+   },
+   {
+    "sentence": "Yet the surface is about as hot at night as it is in the day.",
+    "sources": [
+     {
+      "name": "ESA: Hot stuff on Venus",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface",
+      "quote": "On Venus there are no day and night variations of the surface temperature."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "the surface temperature does not vary significantly between the hemispheres facing and not facing the Sun, despite Venus's slow rotation"
+     },
+     {
+      "name": "NASA NSSDCA: Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "quote": "Diurnal temperature range: ~0"
+     }
+    ]
+   },
+   {
+    "sentence": "The thick atmosphere and its winds spread the heat around the whole planet.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Thermal inertia and the transfer of heat by winds in the lower atmosphere mean that the surface temperature does not vary significantly between the hemispheres facing and not facing the Sun"
+     },
+     {
+      "name": "ESA: Hot stuff on Venus",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface",
+      "quote": "The heat is globally 'trapped' under the carbon-dioxide atmosphere, with pressure 90 times higher than on Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Altitude makes more difference than night and day: the coolest places are the highest mountaintops.",
+    "sources": [
+     {
+      "name": "ESA: Hot stuff on Venus",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Hot_stuff_on_Venus!_Venus_Express_sees_right_down_to_the_hell-hot_surface",
+      "quote": "Instead, the main temperature variation is due to topography. Just like on Earth, mountain tops are colder, whereas the lowlands are warmer."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Altitude is one of the few factors that affect Venusian temperatures; in particular, the coolest points occur at the highest-altitude points, such as the mountain peaks of the Maxwell Montes range."
+     }
+    ]
+   },
+   {
+    "sentence": "Today Venus has no liquid water, and almost no water vapor in its air.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Venus has no liquid water"
+     },
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "There is almost no water vapor."
+     }
+    ]
+   },
+   {
+    "sentence": "Yet many scientists think it once had far more water.",
+    "sources": [
+     {
+      "name": "ESA: Was Venus once a habitable planet?",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Was_Venus_once_a_habitable_planet",
+      "quote": "Billions of years ago, Venus probably had much more water."
+     },
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "Measurements by NASA’s Pioneer mission to Venus in the 1980s first suggested Venus originally may have had an ocean."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Venus may have had liquid surface water early in its history with a habitable environment"
+     }
+    ]
+   },
+   {
+    "sentence": "Compared with Earth, the air of Venus is rich in deuterium, a heavy form of hydrogen.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "Some evidence for this scenario comes from the extremely high deuterium to hydrogen ratio in Venus' atmosphere, roughly 150 times that of Earth"
+     },
+     {
+      "name": "Barabash et al., The loss of ions from Venus through the plasma wake, Nature 2007",
+      "url": "https://www.nature.com/articles/nature06434",
+      "quote": "The high deuterium-to-hydrogen ratio in the venusian atmosphere relative to Earth’s also indicates that the atmosphere has undergone significantly different evolution over the age of the Solar System"
+     }
+    ]
+   },
+   {
+    "sentence": "Ordinary hydrogen escapes to space more easily, so deuterium builds up as water is lost.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "since light hydrogen would escape from the atmosphere more readily than its heavier isotope, deuterium"
+     },
+     {
+      "name": "ESA Science: Venus Express water loss",
+      "url": "https://sci.esa.int/web/venus-express/-/54068-7-water-loss",
+      "quote": "It has also shown that a heavy form of hydrogen, called deuterium, is progressively enriched in the upper regions of Venus's atmosphere because the heavier gas finds it less easy to escape the planet's gravitational grip."
+     }
+    ]
+   },
+   {
+    "sentence": "The leading explanation for that loss is a runaway greenhouse effect.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "A runaway greenhouse effect involving carbon dioxide and water vapor likely occurred on Venus."
+     },
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "As a result, the planet’s early ocean evaporated, water-vapor molecules were broken apart by ultraviolet radiation, and hydrogen escaped to space."
+     }
+    ]
+   },
+   {
+    "sentence": "The young Sun was dimmer, and it has grown steadily brighter. Large volcanic eruptions may also have helped warm the planet.",
+    "sources": [
+     {
+      "name": "Wikipedia: Atmosphere of Venus",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "quote": "the luminosity of the Sun has increased by 25% since around 3.8 billion years ago"
+     },
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "The study also factored in an ancient sun that was up to 30 percent dimmer."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/ - 'The temperate landscape heats up (say, from volcanism that belches heaps of CO2 into the atmosphere) and the oceans begin to evaporate.'"
+     }
+    ]
+   },
+   {
+    "sentence": "As Venus warmed, more of its water evaporated into the air.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "As the brightness of the early Sun increased, the amount of water vapor in the atmosphere increased, increasing the temperature and consequently increasing the evaporation of the ocean"
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "The temperate landscape heats up (say, from volcanism that belches heaps of CO2 into the atmosphere) and the oceans begin to evaporate."
+     }
+    ]
+   },
+   {
+    "sentence": "Water vapor is itself a greenhouse gas, so it trapped even more heat.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "Water vapor is itself a greenhouse gas, so temperatures increase further."
+     },
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "A planet's outgoing longwave radiation is limited by this evaporated water, which is an effective greenhouse gas and blocks additional infrared radiation as it accumulates in the atmosphere."
+     }
+    ]
+   },
+   {
+    "sentence": "That loop fed on itself until any oceans were gone.",
+    "sources": [
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "and thus begins a cycle that feeds on itself. Eventually, the oceans dry up"
+     },
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "leading eventually to the situation in which the oceans evaporated"
+     }
+    ]
+   },
+   {
+    "sentence": "High in the atmosphere, ultraviolet sunlight split the water molecules into hydrogen and oxygen.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "Venus is sufficiently strongly heated by the Sun that water vapor can rise much higher in the atmosphere and be split into hydrogen and oxygen by ultraviolet light."
+     },
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "water-vapor molecules were broken apart by ultraviolet radiation"
+     },
+     {
+      "name": "ESA Science: Venus Express water loss",
+      "url": "https://sci.esa.int/web/venus-express/-/54068-7-water-loss",
+      "quote": "This depletion occurs because water molecules in its upper atmosphere are split by incoming ultraviolet radiation from the Sun."
+     }
+    ]
+   },
+   {
+    "sentence": "The hydrogen escaped to space, so the water could never return as rain.",
+    "sources": [
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "and hydrogen escaped to space"
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "the water vapor that’s traveled high into the atmosphere is broken down by sunlight, never to re-condense"
+     }
+    ]
+   },
+   {
+    "sentence": "With no water left on the surface, carbon dioxide built up in the atmosphere.",
+    "sources": [
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "With no water left on the surface, carbon dioxide built up in the atmosphere, leading to a so-called runaway greenhouse effect that created present conditions."
+     },
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "Carbon dioxide, the dominant greenhouse gas in the current Venusian atmosphere, owes its larger concentration to the weakness of carbon recycling as compared to Earth"
+     }
+    ]
+   },
+   {
+    "sentence": "On Earth, rain and oceans help pull carbon dioxide out of the air over long periods of time.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "where the carbon dioxide emitted from volcanoes is efficiently subducted into the Earth by plate tectonics on geologic time scales through the carbonate–silicate cycle, which requires precipitation to function"
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "the shrinking seas, which once sponged up much of the atmosphere’s CO2, can no longer absorb as much"
+     }
+    ]
+   },
+   {
+    "sentence": "ESA's Venus Express orbiter studied the planet from 2006 to 2014.",
+    "sources": [
+     {
+      "name": "ESA: From Venus Express to Envision",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Envision/From_Venus_Express_to_Envision_European_Venus_exploration",
+      "quote": "The European Space Agency’s landmark Venus Express mission, which orbited the planet from 2006 to 2014, was Europe’s first mission to Venus."
+     },
+     {
+      "name": "Wikipedia: Venus Express",
+      "url": "https://en.wikipedia.org/wiki/Venus_Express",
+      "quote": "it arrived at Venus in April 2006 and began continuously sending back science data from its polar orbit around Venus"
+     }
+    ]
+   },
+   {
+    "sentence": "It measured hydrogen and oxygen escaping from the top of the atmosphere at roughly two hydrogen atoms for every oxygen atom, the same ratio as in water.",
+    "sources": [
+     {
+      "name": "ESA Science: Venus Express water loss",
+      "url": "https://sci.esa.int/web/venus-express/-/54068-7-water-loss",
+      "quote": "Venus Express has measured the rate of this escape and confirmed that roughly twice as much hydrogen as oxygen is escaping, confirmation that water (H2O) is the source of these escaping ions."
+     },
+     {
+      "name": "Barabash et al., The loss of ions from Venus through the plasma wake, Nature 2007",
+      "url": "https://www.nature.com/articles/nature06434",
+      "quote": "The escape rate ratios are Q(H+)/Q(O+) = 1.9; Q(He+)/Q(O+) = 0.07. The first of these implies that the escape of H+ and O+, together with the estimated escape of neutral hydrogen and oxygen, currently takes place near the stoichometric ratio corresponding to water."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1966, the Soviet probe Venera 3 became the first spacecraft to strike another planet, although its radio had already gone silent.",
+    "sources": [
+     {
+      "name": "NASA Science: Deep Space Robotic Firsts",
+      "url": "https://science.nasa.gov/deep-space-exploration/",
+      "quote": "First spacecraft to impact another planet: USSR / Venera 3 / 1 March 1966 (Venus)"
+     },
+     {
+      "name": "Wikipedia: Venera 3",
+      "url": "https://en.wikipedia.org/wiki/Venera_3",
+      "quote": "The entry probe crashed on Venus on 1 March 1966, making Venera 3 the first space probe to hit the surface of another planet."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Venera_3 - 'contact with the probe was lost on 15 February 1966 likely due to overheating of internal components and the solar panels ... the entry probe crashed on Venus on 1 March 1966'"
+     }
+    ]
+   },
+   {
+    "sentence": "In 1967, Venera 4 became the first probe to analyze the atmosphere of another planet from the inside.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venera 4",
+      "url": "https://en.wikipedia.org/wiki/Venera_4",
+      "quote": "In 1967, it was the first successful probe to perform in-place analysis of the environment of another planet. Venera 4 provided the first chemical analysis of the Venusian atmosphere"
+     },
+     {
+      "name": "ESA: Past missions to Venus",
+      "url": "https://www.esa.int/articles/past-missions-to-venus",
+      "quote": "Venera 4 USSR, 1967 Atmospheric probe First probe to return data about atmospheric composition"
+     },
+     {
+      "name": "NASA Science: Deep Space Robotic Firsts",
+      "url": "https://science.nasa.gov/deep-space-exploration/",
+      "quote": "First successful planetary atmospheric entry probe: USSR / Venera 4 / 18 October 1967 (Venus)"
+     }
+    ]
+   },
+   {
+    "sentence": "Then, in December 1970, Venera 7 made the first soft landing on another planet, and measured the temperature at the surface.",
+    "sources": [
+     {
+      "name": "Wikipedia: Venera 7",
+      "url": "https://en.wikipedia.org/wiki/Venera_7",
+      "quote": "When it landed on the Venusian surface on 15 December 1970, it became the first spacecraft to execute a successful soft landing on another planet and the first to transmit data from there back to Earth."
+     },
+     {
+      "name": "ESA: Past missions to Venus",
+      "url": "https://www.esa.int/articles/past-missions-to-venus",
+      "quote": "Venera 7 USSR, 1970 Lander First successful soft landing of a spacecraft on another planet Measured surface temperature and pressure"
+     },
+     {
+      "name": "NASA Science: Deep Space Robotic Firsts",
+      "url": "https://science.nasa.gov/deep-space-exploration/",
+      "quote": "First soft-landing and return of surface data from Venus: USSR / Venera 7 / 15 December 1970"
+     }
+    ]
+   },
+   {
+    "sentence": "From 1990 to 1992, NASA's Magellan orbiter mapped almost the entire surface with radar, which can see through the clouds.",
+    "sources": [
+     {
+      "name": "ESA: Past missions to Venus",
+      "url": "https://www.esa.int/articles/past-missions-to-venus",
+      "quote": "Magellan NASA, 1990–1994 Orbiter First almost-global radar mapping of the surface"
+     },
+     {
+      "name": "NASA Science: Magellan",
+      "url": "https://science.nasa.gov/mission/magellan/",
+      "quote": "A third cycle that focused on stereo imaging ended on Sept. 13, 1992, finished coverage at 98%."
+     },
+     {
+      "name": "NASA Space Place: All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/",
+      "quote": "Magellan used radar to get information about the surface of Venus, which we can't normally see because of the thick, cloudy atmosphere."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Between 1990 and 1994, Magellan operated in orbit until deorbiting, mapping the surface of Venus."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.jpl.nasa.gov/news/ongoing-venus-volcanic-activity-discovered-with-nasas-magellan-data/ - 'magellan mapped 98% of the planet's surface from 1990 to 1992'; https://science.nasa.gov/mission/magellan/ - 'a third cycle that focused on stereo imaging ended on Sept. 13, 1992, finished coverage at 98%. additional mapping cycles were conducted: a fourth ended May 23, 1993; a fifth Aug. 29, 1994, and a sixth Oct. 13, 1994. these cycles focused on obtaining gravimetric data on the planet.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Its maps showed a surface covered mostly by volcanic plains.",
+    "sources": [
+     {
+      "name": "NASA Science: Magellan",
+      "url": "https://science.nasa.gov/mission/magellan/",
+      "quote": "Magellan found that at least 85% of the Venusian surface is covered with volcanic flows."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "About 80% of the Venusian surface is covered by smooth, volcanic plains"
+     }
+    ]
+   },
+   {
+    "sentence": "Later studies of its images found signs that volcanoes were erupting while it orbited.",
+    "sources": [
+     {
+      "name": "NASA JPL: Ongoing Venus Volcanic Activity Discovered With Magellan Data",
+      "url": "https://www.jpl.nasa.gov/news/ongoing-venus-volcanic-activity-discovered-with-nasas-magellan-data/",
+      "quote": "Scientists in Italy analyzed archival data from NASA’s Magellan mission to reveal surface changes indicating the formation of new rock from lava flows linked to volcanoes that erupted while the spacecraft orbited the planet."
+     },
+     {
+      "name": "Wikipedia: Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "In 2023, scientists reexamined topographical images of the Maat Mons region taken by the Magellan orbiter."
+     }
+    ]
+   },
+   {
+    "sentence": "Whether Venus ever had oceans is still an unanswered question.",
+    "sources": [
+     {
+      "name": "NASA: DAVINCI Explores Ten Mysteries of Venus",
+      "url": "https://www.nasa.gov/solar-system/nasas-davinci-explores-ten-mysteries-of-venus/",
+      "quote": "We suspect but do not know whether there were oceans on Venus, and if so, when in Venus’ history the water evaporated"
+     },
+     {
+      "name": "ESA: From Venus Express to Envision",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Envision/From_Venus_Express_to_Envision_European_Venus_exploration",
+      "quote": "Did Venus once have oceans of liquid water like Earth? If yes, how and when was this water lost, and was it triggered by a runaway greenhouse effect?"
+     }
+    ]
+   },
+   {
+    "sentence": "Some scientists think Venus kept shallow oceans for a long time before its climate broke down.",
+    "sources": [
+     {
+      "name": "NASA GISS: Climate Modeling Suggests Venus May Have Been Habitable",
+      "url": "https://www.nasa.gov/centers-and-facilities/giss/nasa-climate-modeling-suggests-venus-may-have-been-habitable/",
+      "quote": "Venus may have had a shallow liquid-water ocean and habitable surface temperatures for up to 2 billion years of its early history"
+     },
+     {
+      "name": "University of Cambridge: Researchers deal a blow to theory that Venus once had liquid water",
+      "url": "https://www.cam.ac.uk/research/news/researchers-deal-a-blow-to-theory-that-venus-once-had-liquid-water-on-its-surface",
+      "quote": "The first is that conditions on the surface of Venus were once temperate enough to support liquid water, but a runaway greenhouse effect caused by widespread volcanic activity caused the planet to get hotter and hotter."
+     }
+    ]
+   },
+   {
+    "sentence": "Others argue that Venus was born hot, and liquid water never settled on its surface at all.",
+    "sources": [
+     {
+      "name": "University of Cambridge: Researchers deal a blow to theory that Venus once had liquid water",
+      "url": "https://www.cam.ac.uk/research/news/researchers-deal-a-blow-to-theory-that-venus-once-had-liquid-water-on-its-surface",
+      "quote": "The second theory is that Venus was born hot, and liquid water has never been able to condense at the surface."
+     },
+     {
+      "name": "Constantinou, Shorttle and Rimmer, A dry Venusian interior constrained by atmospheric chemistry (Nature Astronomy 2024; arXiv abstract)",
+      "url": "https://arxiv.org/abs/2412.01879",
+      "quote": "one where Venus had a temperate climate for billions of years, with surface liquid water, and the other where a hot early Venus was never able to condense surface liquid water"
+     }
+    ]
+   },
+   {
+    "sentence": "A 2024 study of the gases in its atmosphere concluded that its volcanoes release very little water, which supports the dry view.",
+    "sources": [
+     {
+      "name": "University of Cambridge: Researchers deal a blow to theory that Venus once had liquid water",
+      "url": "https://www.cam.ac.uk/research/news/researchers-deal-a-blow-to-theory-that-venus-once-had-liquid-water-on-its-surface",
+      "quote": "the researchers found that volcanic gases on Venus are at most six percent water"
+     },
+     {
+      "name": "Constantinou, Shorttle and Rimmer, A dry Venusian interior constrained by atmospheric chemistry (Nature Astronomy 2024; arXiv abstract)",
+      "url": "https://arxiv.org/abs/2412.01879",
+      "quote": "Venusian volcanic gases have at most a 6% water mole fraction, substantially drier than terrestrial magmas degassed at similar conditions."
+     },
+     {
+      "name": "Constantinou, Shorttle and Rimmer, A dry Venusian interior constrained by atmospheric chemistry (Nature Astronomy 2024; arXiv abstract)",
+      "url": "https://arxiv.org/abs/2412.01879",
+      "quote": "[Submitted on 2 Dec 2024]"
+     }
+    ]
+   },
+   {
+    "sentence": "ESA is developing an orbiter called EnVision to look for traces of that past water.",
+    "sources": [
+     {
+      "name": "ESA: From Venus Express to Envision",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Envision/From_Venus_Express_to_Envision_European_Venus_exploration",
+      "quote": "Envision will look for traces of past water on the surface of Venus through infrared and radar mapping of what we assume to be the oldest parts of the surface"
+     },
+     {
+      "name": "Wikipedia: EnVision",
+      "url": "https://en.wikipedia.org/wiki/EnVision",
+      "quote": "EnVision is an orbital mission to Venus being developed by the European Space Agency (ESA)"
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists say that human emissions are very unlikely to push Earth into a Venus-style runaway greenhouse.",
+    "sources": [
+     {
+      "name": "Wikipedia: Runaway greenhouse effect",
+      "url": "https://en.wikipedia.org/wiki/Runaway_greenhouse_effect",
+      "quote": "A runaway greenhouse effect similar to Venus appears to have virtually no chance of being caused by anthropogenic activities."
+     },
+     {
+      "name": "MIT EAPS: What makes the climate of Venus so hot?",
+      "url": "https://eaps.mit.edu/news-impact/what-makes-the-climate-of-venus-so-hot/",
+      "quote": "When scientists talk about the risks posed by climate-warming CO2 here on our home planet, they’re not warning of an oceanless, Venus-like future."
+     }
+    ]
+   },
+   {
+    "sentence": "Venus is so hot because its clouds let only a little sunlight reach the ground, and its thick carbon dioxide atmosphere traps the heat that tries to escape.",
+    "sources": [
+     {
+      "name": "ESA: Greenhouse effect, clouds and winds",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Greenhouse_effect_clouds_and_winds",
+      "quote": "only 10% manages to get through it and heat the surface. However, the thermal radiation emitted by the surface gets trapped by the same atmosphere."
+     },
+     {
+      "name": "NASA Science: Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "quote": "Its thick atmosphere traps heat in a runaway greenhouse effect"
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Venus Life Finder 'scheduled 2026 launch': it is a private Rocket Lab/MIT mission, no agency page confirms a date, and its own record shows it slipped from 2023 to 'when the Neutron rocket will be ready' (Space.com, Sept 2026).",
+   "VERITAS, DAVINCI and EnVision launch dates: no NASA page states a current VERITAS/DAVINCI launch date, and EnVision moved from 2031 to 2032 in 2026 after NASA ended its radar contribution (Wikipedia: EnVision); EnVision is kept without a date.",
+   "The thick-atmosphere compression effect (air warming as it sinks to high pressure, and collision-induced CO2 absorption): only MIT EAPS explains it; no second independent source found.",
+   "Exact surface pressure as '92 times' or '93 bar': sources split (Wikipedia lead 92 times, Wikipedia body and NASA facts 93 times, NSSDC 92 bars, NASA Magellan page 92 atmospheres); replaced with 'more than 90 times'.",
+   "Exact mean temperature 467 degrees Celsius (NASA Venus Facts) vs 464 (NSSDC, Wikipedia): script uses 464 with two sources; NASA's own pages range 462 to 482.",
+   "Cause of the slow retrograde rotation (solar tides vs atmospheric thermal tides): presented as settled in the original; NASA GISS says newer research changed the old assumption. Cut as debated and off-topic.",
+   "Surface age of 300 to 600 million years: NASA Venus Facts gives 'as young as 150 million years' with piecemeal resurfacing; debated, off-topic.",
+   "Felsic tessera terrain as evidence of past oceans: one source (Wikipedia) only.",
+   "Galileo and the phases of Venus (1610/1613), gravity assists, Earendel, Venus-Earth closest approach, Sun becoming a red giant in 7 to 8 billion years: off-topic for the search question; the red-giant timing had only Wikipedia.",
+   "Up to 2 billion years of oceans (NASA GISS 2016 model) as a number: model result only, kept as 'for a long time'.",
+   "verifier: What is not in doubt is the present."
+  ]
+ }
+}
