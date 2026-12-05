@@ -60,6 +60,10 @@ NARRATION_CHARS = 1400                                           # v3l3 row 3 (m
 # this PC's key had 3.5-flash-lite over quota and the 429 back-offs tripped the "slow" breaker,
 # so every session ran on template narration.
 NARRATION_MODEL = str(fv.setting("radar_narration_model", "gemini-3.5-flash-lite"))
+# growth C8 2026-12-05: asked BEFORE Gemini, from the GROQ_API_KEYS pool (llm.groq_generate).
+# Same prompt and the same gates, so length and timing do not change. The default is the
+# Groq model the debate panel already uses (factverse/debate.py DEFAULT_PANEL).
+GROQ_NARRATION_MODEL = str(fv.setting("radar_groq_model", "openai/gpt-oss-120b"))
 PHRASE_WORDS = 6                                                 # row 18
 MIN_FRESH = 10                                                   # row 5
 README_CHARS = 6000          # grounding handed to the model; READMEs run long
@@ -579,24 +583,42 @@ def use_it_ok(text: str, grounding: str) -> bool:
             and not gates.hype_terms(text) and _numbers(text) <= _numbers(grounding))
 
 
+def llm_available() -> bool:
+    """Any narration provider has a key: the Groq pool or Gemini."""
+    return llm.groq_available() or bool(fv.GEMINI_KEY)
+
+
+def _ask(provider: str, prompt: str):
+    if provider == "groq":
+        return llm.groq_json(prompt, GROQ_NARRATION_MODEL, temperature=0.4, max_tokens=2048)
+    # v3l3 row 1: the shared chain opens on models that stalled the 2026-10-05 sessions
+    return llm.generate_json(prompt, model=NARRATION_MODEL, temperature=0.4, max_tokens=2048)
+
+
 def llm_spotlight(t: dict, fact_lines: list, readme: str) -> dict | None:
-    """{"narration", "use_it_for"} or None (no key, model failure, or gate refusal). A
-    benefit line that fails its own gate is dropped ("") without losing the narration."""
-    if not fv.GEMINI_KEY or len(readme) < 200:
+    """{"narration", "use_it_for", "provider"} or None (no key, model failure, or gate
+    refusal). Groq is asked first; Gemini only when Groq has no key, fails, or its text
+    fails the gate. A benefit line that fails its own gate is dropped ("") without losing
+    the narration."""
+    if len(readme) < 200:
         return None
-    try:
-        # v3l3 row 1: the shared chain opens on models that stalled the 2026-10-05 sessions
-        raw = llm.generate_json(_prompt(t, fact_lines, readme), model=NARRATION_MODEL,
-                                temperature=0.4, max_tokens=2048)
-        raw = raw if isinstance(raw, dict) else {}
-        text = _text(raw.get("narration"), NARRATION_CHARS)
-        use = _text(raw.get("use_it_for"), 90).rstrip(".")
-    except Exception:  # noqa: BLE001
+    providers = (["groq"] if llm.groq_available() else []) + (["gemini"] if fv.GEMINI_KEY else [])
+    if not providers:
         return None
+    prompt = _prompt(t, fact_lines, readme)
     grounding = " ".join(fact_lines) + " " + readme
-    if not narration_ok(text, grounding):
-        return None
-    return {"narration": text, "use_it_for": use if use_it_ok(use, grounding) else ""}
+    for provider in providers:
+        try:
+            raw = _ask(provider, prompt)
+            raw = raw if isinstance(raw, dict) else {}
+            text = _text(raw.get("narration"), NARRATION_CHARS)
+            use = _text(raw.get("use_it_for"), 90).rstrip(".")
+        except Exception:  # noqa: BLE001
+            continue
+        if narration_ok(text, grounding):
+            return {"narration": text, "use_it_for": use if use_it_ok(use, grounding) else "",
+                    "provider": provider}
+    return None
 
 
 def llm_narration(t: dict, fact_lines: list, readme: str) -> str | None:

@@ -458,7 +458,8 @@ class Producer:
         self.last_refresh = 0.0
         self.as_of = None
         self.last_board = None
-        self.have_llm = bool(fv.GEMINI_KEY)
+        # growth C8: the Groq pool counts too (radar.llm_spotlight asks it before Gemini)
+        self.have_llm = rd.llm_available()
         self.llm_key = self.have_llm
         self.llm_off_until = 0.0
         self.n = 0
