@@ -89,8 +89,13 @@ def test_l7_waiting_broadcast_counts_only_open_states_on_that_stream():
 
 def test_l7_body_is_public_auto_start_auto_stop_with_the_contract_title():
     body = lb.broadcast_body(NOW)
-    assert body["snippet"]["title"] == "ToolDojo Radar LIVE | AI Tools & Models | 2026-11-25"
-    assert body["snippet"]["description"].startswith("An automated live board of AI tools")
+    assert body["snippet"]["title"] == ("New AI Tools Today: Free & Open-Source Picks Trending "
+                                         "on GitHub + Hugging Face | Nov 25")
+    assert len(body["snippet"]["title"]) <= 100                  # YouTube's title limit
+    desc = body["snippet"]["description"]
+    assert desc.startswith("Which new AI tools are worth trying today?")
+    assert "automated" not in desc.lower() and "nobody is watching" not in desc.lower()
+    assert "AI voice" in desc                                    # disclosure kept
     assert body["snippet"]["scheduledStartTime"] == "2026-11-24T20:01:00Z"
     assert body["status"] == {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
     assert body["contentDetails"]["enableAutoStart"] is True
@@ -131,3 +136,43 @@ def test_l7_workflow_runs_the_module_with_the_token_only():
     assert "YT_TOKEN_B64" in wf
     assert "YT_STREAM_KEY" not in wf                    # the key never leaves the laptop
     assert "workflow_dispatch" in wf
+
+
+# ------------------------------------------------------------------ growth-C6 metadata refresh
+def test_c6_wanted_snippet_replaces_only_the_old_keeper_title():
+    old = {"title": "ToolDojo Radar LIVE | AI Tools & Models | 2026-12-05"}
+    want = lb.wanted_snippet(old, "2026-12-05T00:26:00Z")
+    assert want["title"].endswith("| Dec 5") and want["title"].startswith("New AI Tools Today")
+    assert want["categoryId"] == "28" and "new ai tools" in want["tags"]
+    assert sum(len(t) for t in want["tags"]) < 500                # YouTube's tag budget
+    assert lb.wanted_snippet({"title": "A title the owner typed"}, "") is None
+    assert lb.wanted_snippet({"title": lb.title_for(dt.datetime(2026, 12, 5))}, "") is None
+
+
+def test_c6_wanted_snippet_dates_by_the_ist_start_day():
+    late_utc = {"title": "ToolDojo Radar LIVE | x"}
+    assert lb.wanted_snippet(late_utc, "2026-12-05T20:00:00Z")["title"].endswith("| Dec 6")
+    assert lb.wanted_snippet(late_utc, "garbage")["title"].startswith("New AI Tools Today")
+
+
+class _Videos:
+    def __init__(self, items):
+        self.items, self.updated = items, None
+
+    def list(self, **kw):
+        return _Call({"items": self.items})
+
+    def update(self, part, body):
+        self.updated = body
+        return _Call({})
+
+
+def test_c6_refresh_meta_updates_an_old_broadcast_once():
+    vids = _Videos([{"id": "B1", "snippet": {"title": "ToolDojo Radar LIVE | AI | 2026-12-05"},
+                     "liveStreamingDetails": {"actualStartTime": "2026-12-05T00:26:00Z"}}])
+    yt = type("YT", (), {"videos": lambda self: vids})()
+    assert lb.refresh_meta(yt, "B1") is True
+    assert vids.updated["id"] == "B1" and vids.updated["snippet"]["title"].endswith("Dec 5")
+    vids.items[0]["snippet"]["title"] = vids.updated["snippet"]["title"]
+    vids.updated = None
+    assert lb.refresh_meta(yt, "B1") is False and vids.updated is None
