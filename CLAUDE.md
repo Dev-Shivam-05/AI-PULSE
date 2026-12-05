@@ -367,6 +367,16 @@ name that is not written there. If a decision is missing, add a row and get one 
   2026-11-26, and Git Bash "fork: Resource temporarily unavailable". Check
   `Win32_OperatingSystem.FreeVirtualMemory` before a live day; do not run the full suite while live.
 
+- **An unverified clone channel answers `uploadLimitExceeded` after a few uploads a day.** On
+  2026-12-05 World Mechanisms and Chronicle Lane refused the third upload of the day (Shorts cut
+  from longs); Starward took two more. Count the day's uploads per channel before planning a
+  batch, and do not retry: the refusal is per day, and the file is safe to upload tomorrow.
+- **Whisper word timestamps are not caption text.** A Short cut from a long burns Whisper's
+  words: "roots" for routes, "Kasha" for Kashgar, "cuta" for CUDA, "$1 .12" split in two. Read
+  the cut's words against the long's script before rendering, and look at the contact sheet:
+  a 720p long burns its own captions higher than the 870/1080 crop line (C8_CROP_H in
+  `temp/c8_shorts/make_short.py`).
+
 ## Definition of done here
 A phase is done when the tests pass AND the artifact was produced and inspected — watch the
 frames, read the PDF, print the assembled description. "The code runs" is not evidence.
