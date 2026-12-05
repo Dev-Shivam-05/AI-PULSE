@@ -1,0 +1,271 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  Motion diagram (spec docs/spec/ai-pulse-quality-v3.md, "Diagrams").
+  Boxes appear, arrows draw, data packets travel along the arrows into the active box,
+  and the active box is highlighted, so the flow reads with the sound off.
+  PURE FUNCTION OF TIME: window.__seek(t) sets every style from t; nothing animates on its
+  own (no CSS transitions or keyframes), so a headless screenshot at t is the same frame on
+  every machine. Rendered at its native size (1920x1080 or 1080x1920), DPR 1.
+  Contract: window.__ready; window.__load(board) -> {texts:[...], boxes:[...]} (every text
+  element with its rendered px size, line count and overflow, for factverse/textcheck.py);
+  window.__seek(t).
+-->
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  @font-face { font-family: "Board Inter"; src: url("inter-var.woff2") format("woff2");
+               font-weight: 100 900; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: var(--td-bg); }
+  #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden;
+           font-family: "Board Inter", "Segoe UI", Arial, sans-serif; color: var(--td-ink); }
+  #bg { position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 70% 60% at 78% 18%, rgba(139,92,246,.18), transparent 60%),
+          radial-gradient(ellipse 60% 70% at 12% 92%, rgba(34,211,238,.12), transparent 62%),
+          linear-gradient(160deg, var(--td-board) 0%, var(--td-bg) 72%); }
+  #grid { position: absolute; inset: 0; opacity: .5;
+          background-image: radial-gradient(rgba(175,195,221,.16) 1.4px, transparent 1.5px);
+          background-size: 36px 36px; }
+  #kicker { position: absolute; display: flex; align-items: center; gap: 14px; white-space: nowrap;
+            font-weight: 800; letter-spacing: .14em; color: var(--td-cyan); }
+  #kicker i { display: block; width: 14px; height: 14px; border-radius: 50%;
+              background: var(--td-cyan); box-shadow: 0 0 16px var(--td-cyan); }
+  #title { position: absolute; font-weight: 900; line-height: 1.06; letter-spacing: -.01em;
+           color: var(--td-ink); }
+  svg#wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .node { position: absolute; box-sizing: border-box; border-radius: 22px;
+          display: flex; flex-direction: column; justify-content: center; align-items: center;
+          text-align: center; padding: 14px 18px;
+          background: linear-gradient(180deg, rgba(36,75,121,.95), rgba(20,40,72,.95));
+          border: 3px solid rgba(175,195,221,.40);
+          box-shadow: 0 18px 40px rgba(0,0,0,.38); }
+  .node .label { font-weight: 800; color: var(--td-ink); line-height: 1.1; }
+  .node .sub { font-weight: 500; color: var(--td-mist); line-height: 1.15; margin-top: 8px; }
+  .node .label, .node .sub { width: 100%; overflow-wrap: normal; word-break: keep-all; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="grid"></div>
+  <svg id="wires"><defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs><g id="edges"></g><g id="heads"></g><g id="packets"></g></svg>
+  <div id="kicker"><i></i><span id="kickertext"></span></div>
+  <div id="title"></div>
+  <div id="nodes"></div>
+</div>
+<script>
+(() => {
+  // ---- easing (cubic, as the spec asks for every move) -------------------------------
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const outCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+  const inOutCubic = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  // ---- locked timings (spec "Diagrams" table) ----------------------------------------
+  const TITLE_AT = 0.10, TITLE_S = 0.50;   // title rises
+  const DRAW_S = 0.45;                     // an incoming arrow draws
+  const POP_AT = 0.25, POP_S = 0.50;       // the box appears this long after its reveal
+  const FOCUS_S = 0.35;                    // older boxes dim to DIM over this
+  const DIM = 0.55;                        // opacity of boxes that are not active
+  const PACKET_PERIOD = 1.4;               // one packet's trip along an arrow
+  const PACKETS = 2;                       // packets in flight per active arrow
+  const RECAP_S = 1.2;                     // last seconds: every box lit, packets everywhere
+
+  let B = null, L = null;                  // board + layout
+  const $ = id => document.getElementById(id);
+
+  // ---- text fitting: shrink from start to floor until <= 2 lines and no word overflows
+  function lines(el) {
+    const lh = parseFloat(getComputedStyle(el).lineHeight);
+    return Math.round(el.getBoundingClientRect().height / lh);
+  }
+  function fits(el, maxLines) { return lines(el) <= maxLines && el.scrollWidth <= el.clientWidth + 1; }
+  function fit(el, start, floor, maxLines) {
+    for (let px = start; px >= floor; px -= 2) {
+      el.style.fontSize = px + 'px';
+      if (fits(el, maxLines)) return px;
+    }
+    el.style.fontSize = floor + 'px';
+    return floor;
+  }
+
+  // ---- layout ---------------------------------------------------------------------------
+  function layout(board, titleBottom) {
+    const V = !!board.vertical, W = innerWidth, H = innerHeight;
+    const S = board.sizes;                                // min/start px from Python (the spec)
+    const nodes = board.nodes, n = nodes.length;
+    // grid positions: explicit row/col from the writer, else a chain (V: one column;
+    // long: one row up to 5, two rows above that)
+    let pos = nodes.map((nd, i) => (Number.isInteger(nd.row) && Number.isInteger(nd.col))
+      ? { r: nd.row, c: nd.col } : null);
+    if (pos.some(p => !p)) {
+      const per = V ? 1 : (n <= 5 ? n : Math.ceil(n / 2));
+      pos = nodes.map((_, i) => V ? { r: i, c: 0 } : { r: Math.floor(i / per), c: i % per });
+    }
+    const rows = Math.max(...pos.map(p => p.r)) + 1, cols = Math.max(...pos.map(p => p.c)) + 1;
+    // boxes start 40 px under the title and stop above the caption band
+    const top = Math.max(V ? 400 : 250, (titleBottom || 0) + 40), bottom = V ? 1400 : 820;
+    const area = { x: V ? 90 : 96, y: top, w: W - (V ? 180 : 192), h: bottom - top };
+    const gapX = V ? 0 : (cols > 4 ? 64 : 90), gapY = V ? 110 : 90;
+    const bw = (area.w - gapX * (cols - 1)) / cols;
+    const bh = Math.min(V ? 220 : 240, (area.h - gapY * (rows - 1)) / rows);
+    const usedH = rows * bh + (rows - 1) * gapY;
+    const y0 = area.y + (area.h - usedH) / 2;
+    return { V, bw, bh, rects: pos.map(p => ({ x: area.x + p.c * (bw + gapX), y: y0 + p.r * (bh + gapY),
+                                              w: bw, h: bh, r: p.r, c: p.c })) };
+  }
+
+  // an orthogonal path from box a to box b, leaving/entering on the facing sides
+  function route(a, b) {
+    const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    if (a.r === b.r) {                                    // same row: straight across
+      const dir = bc.x > ac.x ? 1 : -1;
+      const x1 = dir > 0 ? a.x + a.w : a.x, x2 = dir > 0 ? b.x : b.x + b.w;
+      return `M${x1},${ac.y} L${x2 - dir * 10},${bc.y}`;
+    }
+    if (a.c === b.c) {                                    // same column: straight down/up
+      const dir = bc.y > ac.y ? 1 : -1;
+      const y1 = dir > 0 ? a.y + a.h : a.y, y2 = dir > 0 ? b.y : b.y + b.h;
+      return `M${ac.x},${y1} L${bc.x},${y2 - dir * 10}`;
+    }
+    // different row and column: out of the side facing b, then turn into b's top/bottom
+    const dir = bc.x > ac.x ? 1 : -1, vdir = bc.y > ac.y ? 1 : -1;
+    const x1 = dir > 0 ? a.x + a.w : a.x, y2 = vdir > 0 ? b.y : b.y + b.h;
+    const rr = 26;
+    return `M${x1},${ac.y} L${bc.x - dir * rr},${ac.y} Q${bc.x},${ac.y} ${bc.x},${ac.y + vdir * rr} `
+         + `L${bc.x},${y2 - vdir * 10}`;
+  }
+
+  window.__load = board => {
+    B = board;
+    const V = !!board.vertical, S = board.sizes;
+    const k = $('kicker'), kt = $('kickertext'), t = $('title');
+    kt.textContent = board.kicker || 'HOW IT WORKS';
+    k.style.fontSize = S.kicker + 'px';
+    k.style.left = (V ? 90 : 96) + 'px'; k.style.top = (V ? 150 : 66) + 'px';
+    t.textContent = board.title;
+    t.style.left = (V ? 90 : 96) + 'px'; t.style.width = (innerWidth - (V ? 180 : 192)) + 'px';
+    t.style.top = (V ? 150 : 66) + S.kicker * 1.3 + 12 + 'px';
+    // one line if it fits at >= the title minimum, two lines only when it must
+    let titlePx = fit(t, S.title_start, S.title_min, 1);
+    if (V && !fits(t, 1)) titlePx = fit(t, S.title_start, S.title_min, 2);
+    const titleBottom = t.getBoundingClientRect().bottom;
+
+    L = layout(board, titleBottom);
+    const host = $('nodes'); host.innerHTML = '';
+    const texts = [{ id: 'kicker', role: 'body', px: S.kicker, lines: 1,
+                     overflow: k.scrollWidth > innerWidth, text: kt.textContent },
+                   { id: 'title', role: 'title', px: titlePx, lines: lines(t),
+                     overflow: !fits(t, V ? 2 : 1), text: board.title }];
+    board.nodes.forEach((nd, i) => {
+      const r = L.rects[i], el = document.createElement('div');
+      el.className = 'node'; el.id = 'node' + i;
+      Object.assign(el.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+      const lab = document.createElement('div'); lab.className = 'label'; lab.textContent = nd.label;
+      el.appendChild(lab);
+      let sub = null;
+      if (nd.sub) { sub = document.createElement('div'); sub.className = 'sub'; sub.textContent = nd.sub; el.appendChild(sub); }
+      host.appendChild(el);
+      // shrink label and sub together until the box holds both (each <= 2 lines)
+      let lp = S.label_start, sp = S.sub_start, ok = false;
+      for (; lp >= S.label_min; lp -= 2, sp = Math.max(S.sub_min, sp - 2)) {
+        lab.style.fontSize = lp + 'px'; if (sub) sub.style.fontSize = sp + 'px';
+        const used = lab.getBoundingClientRect().height + (sub ? sub.getBoundingClientRect().height + 8 : 0);
+        if (fits(lab, 2) && (!sub || fits(sub, 2)) && used <= r.h - 28) { ok = true; break; }
+      }
+      lp = Math.max(lp, S.label_min);
+      const used = lab.getBoundingClientRect().height + (sub ? sub.getBoundingClientRect().height + 8 : 0);
+      texts.push({ id: 'node' + i + '.label', role: 'body', px: parseFloat(lab.style.fontSize),
+                   lines: lines(lab), overflow: !fits(lab, 2) || used > r.h - 28, text: nd.label });
+      if (sub) texts.push({ id: 'node' + i + '.sub', role: 'body', px: parseFloat(sub.style.fontSize),
+                            lines: lines(sub), overflow: !fits(sub, 2) || used > r.h - 28, text: nd.sub });
+    });
+    // arrows: one path per edge, an arrowhead, and packet dots
+    const eg = $('edges'), hg = $('heads'), pg = $('packets');
+    eg.innerHTML = hg.innerHTML = pg.innerHTML = '';
+    L.edges = board.edges.map(([a, b], j) => {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', route(L.rects[a], L.rects[b]));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', V ? 7 : 6);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      eg.appendChild(p);
+      const len = p.getTotalLength();
+      const head = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      head.setAttribute('d', 'M-16,-11 L4,0 L-16,11 Z'); hg.appendChild(head);
+      const dots = [];
+      for (let q = 0; q < PACKETS; q++) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', V ? 11 : 10); c.setAttribute('filter', 'url(#glow)'); pg.appendChild(c); dots.push(c);
+      }
+      return { a, b, p, len, head, dots };
+    });
+    const boxes = L.rects.map((r, i) => ({ id: 'node' + i, x: r.x, y: r.y, w: r.w, h: r.h }));
+    boxes.push({ id: 'title', ...(() => { const q = t.getBoundingClientRect(); return { x: q.x, y: q.y, w: q.width, h: q.height }; })() });
+    window.__seek(0);
+    return { texts, boxes };
+  };
+
+  window.__seek = tm => {
+    if (!B) return;
+    const len = B.length, rev = B.reveals, n = B.nodes.length;
+    const recap = tm >= len - RECAP_S;
+    // title
+    const tk = outCubic((tm - TITLE_AT) / TITLE_S);
+    $('title').style.opacity = tk; $('title').style.transform = `translateY(${lerp(24, 0, tk)}px)`;
+    $('kicker').style.opacity = outCubic((tm - 0) / 0.4);
+    // the active box = the newest one revealed
+    let active = -1;
+    for (let i = 0; i < n; i++) if (tm >= rev[i]) active = i;
+    B.nodes.forEach((_, i) => {
+      const el = $('node' + i), k = outCubic((tm - rev[i] - POP_AT) / POP_S);
+      // a box that became inactive dims over FOCUS_S from the moment the next one appears
+      let dim = 1;
+      if (!recap && active > i) {
+        const since = tm - rev[active];
+        dim = lerp(1, DIM, clamp(since / FOCUS_S));
+      }
+      el.style.opacity = (k * dim).toFixed(3);
+      el.style.transform = `translateY(${lerp(28, 0, k)}px) scale(${lerp(.92, i === active && !recap ? 1.04 : 1, k)})`;
+      const on = (i === active && !recap);
+      el.style.borderColor = on ? 'var(--td-amber)' : 'rgba(175,195,221,.40)';
+      el.style.boxShadow = on ? '0 0 0 4px rgba(245,187,85,.25), 0 0 46px rgba(245,187,85,.45), 0 18px 40px rgba(0,0,0,.38)'
+                              : '0 18px 40px rgba(0,0,0,.38)';
+    });
+    // arrows: an edge draws when its TARGET is revealed (its source is already there)
+    L.edges.forEach(e => {
+      const t0 = Math.max(rev[e.b], rev[e.a]);
+      const k = inOutCubic((tm - t0) / DRAW_S);
+      const live = recap || (e.b === active);
+      e.p.setAttribute('stroke', live ? 'var(--td-cyan)' : 'rgba(175,195,221,.55)');
+      e.p.setAttribute('stroke-dasharray', `${e.len} ${e.len}`);
+      e.p.setAttribute('stroke-dashoffset', (e.len * (1 - k)).toFixed(2));
+      e.p.style.opacity = k > 0 ? 1 : 0;
+      // arrowhead rides the drawing tip, then sits at the end
+      const tip = e.p.getPointAtLength(e.len * k), back = e.p.getPointAtLength(Math.max(0, e.len * k - 2));
+      const ang = Math.atan2(tip.y - back.y, tip.x - back.x) * 180 / Math.PI;
+      e.head.setAttribute('transform', `translate(${tip.x},${tip.y}) rotate(${ang})`);
+      e.head.setAttribute('fill', live ? 'var(--td-cyan)' : 'rgba(175,195,221,.75)');
+      e.head.style.opacity = k > 0.02 ? 1 : 0;
+      // packets travel only on live arrows, once the arrow is fully drawn
+      const go = live && k >= 1;
+      e.dots.forEach((c, q) => {
+        if (!go) { c.style.opacity = 0; return; }
+        const ph = ((tm - t0 - DRAW_S) / PACKET_PERIOD + q / PACKETS) % 1;
+        const pt = e.p.getPointAtLength(e.len * inOutCubic(ph));
+        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+        c.setAttribute('fill', 'var(--td-amber)');
+        c.style.opacity = (Math.min(1, ph / 0.12, (1 - ph) / 0.12)).toFixed(3);
+      });
+    });
+  };
+
+  document.fonts.load('800 40px "Board Inter"').then(() => document.fonts.load('500 40px "Board Inter"'))
+    .then(() => document.fonts.ready).then(() => { window.__ready = true; });
+})();
+</script>
+</body>
+</html>

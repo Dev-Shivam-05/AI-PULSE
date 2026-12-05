@@ -292,6 +292,23 @@ def sub_durations(scene_dur, planned, survived):
 # arg list below is built by a pure function so tests can assert on it.
 # ------------------------------------------------------------------
 XFADE_S = 0.5            # dissolve length: 15 frames at FPS 30
+# quality-v3 (docs/spec/ai-pulse-quality-v3.md, "Transitions"): a calmer, eased cut.
+# xfade's own `fade` is linear; the custom expression below is a cubic ease-in-out
+# crossfade. xfade's P runs 1 -> 0, so u = 1 - P is the progress and E the eased mix.
+SMOOTH_XFADE_S = 0.4     # 12 frames at FPS 30, inside the brief's 300-500 ms
+EASE_EXPR = ("st(0,1-P);st(1,if(lt(ld(0),0.5),4*pow(ld(0),3),1-pow(2-2*ld(0),3)/2));"
+             "A*(1-ld(1))+B*ld(1)")
+
+
+def smooth_on():
+    return fv.flag("quality_v3", False)
+
+
+def xfade_spec(xd, expr=None):
+    """The xfade options for one join. PURE."""
+    if expr:
+        return f"xfade=transition=custom:expr='{expr}':duration={xd}"
+    return f"xfade=transition=fade:duration={xd}"
 MUSIC_VOLUME = 0.07      # bed gain under the voice (unchanged since v6)
 BED_FADE_IN_S = 1.0
 BED_FADE_OUT_S = 2.0
@@ -379,7 +396,7 @@ def dissolve_plan(seg_scenes, n_scenes):
     return plan
 
 
-def xfade_graph(seg_durs, plan, fps=FPS, xd=XFADE_S):
+def xfade_graph(seg_durs, plan, fps=FPS, xd=XFADE_S, expr=None):
     """Filtergraph joining the segments, dissolving where `plan` says so.
 
     The dissolve ENDS on the narration boundary: offset = boundary - xd, and the
@@ -415,7 +432,7 @@ def xfade_graph(seg_durs, plan, fps=FPS, xd=XFADE_S):
     for k in range(n - 1):
         out = f"[x{k}]"
         if plan[k]:
-            fc.append(f"{cur}[s{k + 1}]xfade=transition=fade:duration={xd}:"
+            fc.append(f"{cur}[s{k + 1}]{xfade_spec(xd, expr)}:"
                       f"offset={acc - xd:.3f}{out}")
         else:
             if faded:
@@ -427,9 +444,11 @@ def xfade_graph(seg_durs, plan, fps=FPS, xd=XFADE_S):
     return ";".join(fc), cur
 
 
-def xfade_join_args(segments, seg_durs, plan, out):
-    """The transitions join. None when xfade_graph refuses the durations."""
-    g = xfade_graph(seg_durs, plan)
+def xfade_join_args(segments, seg_durs, plan, out, smooth=False, fmt=None):
+    """The transitions join. None when xfade_graph refuses the durations.
+    smooth (quality-v3): the eased 0.4 s crossfade instead of the linear 0.5 s one."""
+    g = (xfade_graph(seg_durs, plan, xd=SMOOTH_XFADE_S, expr=EASE_EXPR) if smooth
+         else xfade_graph(seg_durs, plan))
     if not g:
         return None
     graph, label = g
@@ -437,7 +456,8 @@ def xfade_join_args(segments, seg_durs, plan, out):
     for s in segments:
         inputs += ["-i", str(s)]
     return ["ffmpeg", "-y", *inputs, "-filter_complex", graph, "-map", label,
-            "-c:v", "libx264", "-preset", PRESET, "-crf", "23", "-an", str(out)]
+            "-c:v", "libx264", "-preset", PRESET, "-crf", "23", "-an",
+            *(["-f", fmt] if fmt else []), str(out)]
 
 
 def concat_join_args(concat_file, out):
@@ -456,7 +476,8 @@ def join_scenes(segments, seg_scenes, n_scenes, joined, concat_file, ok, transit
     plan = dissolve_plan(seg_scenes, n_scenes) if transitions else []
     if transitions and any(plan):
         try:
-            args = xfade_join_args(segments, [dur(s) for s in segments], plan, joined)
+            args = xfade_join_args(segments, [dur(s) for s in segments], plan, joined,
+                                   smooth=smooth_on())
             if args and safe_run(args, timeout=900, label="xfade") and ok():
                 return True, f"{sum(plan)} applied"
         except Exception as e:
@@ -552,9 +573,21 @@ def step5_build(script, scene_clips, audio_path, srt_path, scene_durs=None):
             subs = [s for (_c, s) in made]
 
             if subs:
-                ci = "concat:" + "|".join(subs)
-                safe_run(["ffmpeg","-y","-i",ci,"-c","copy","-f","mpegts",str(seg)],
-                        timeout=300)
+                # quality-v3: the clips inside a scene crossfade (eased, 0.4 s) instead
+                # of hard-cutting; the scene keeps its exact length (xfade_graph pads the
+                # incoming clip). Any failure falls back to the hard-cut concat below.
+                joined_smooth = False
+                if smooth_on() and len(subs) > 1:
+                    try:
+                        args = xfade_join_args(subs, [dur(x) for x in subs], [True] * (len(subs) - 1),
+                                               seg, smooth=True, fmt="mpegts")
+                        joined_smooth = bool(args) and safe_run(args, timeout=600, label=f"xseg{i}")                             and seg.exists() and abs(dur(str(seg)) - sdur) <= 0.5
+                    except Exception as e:
+                        print(f"  ⚠️ scene {i+1} crossfade: {e}")
+                if not joined_smooth:
+                    ci = "concat:" + "|".join(subs)
+                    safe_run(["ffmpeg","-y","-i",ci,"-c","copy","-f","mpegts",str(seg)],
+                            timeout=300)
         
         if seg.exists() and seg.stat().st_size > 1000:
             segments.append(str(seg))
