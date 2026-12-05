@@ -770,3 +770,15 @@ first. Spec: `docs/spec/ai-pulse-v3c3.md`.*
   contradiction or a picture that does not match the words is held, not shipped.
 - **Radar narration: Groq pool first, Gemini fallback**, with the same prompt and gate so segment
   length and timing are unchanged. Not activated: no Groq key on this PC.
+
+## 2026-12-05 — growth A2: monetization strategy
+- **Fan funding (500 subs + 3,000 h) is the first target**: from 1 Feb 2027 new ads applicants need
+  8,000 h or 20M Shorts views (YouTube blog, 10 Aug 2026); fan-funding thresholds are unchanged.
+- **`tool_first` instead of suspending lanes**: the tool lane is the only one with demand (median 88
+  views vs 4-8), but the owner ordered daily posting on 30 Nov, so other lanes run only on days with
+  no tool candidate. A demand screen ranks candidates; it never blocks a day (D8).
+- **A verbatim-quote check is not a fact check**: the Silk Road sleep pilot passed quote matching
+  and a checker, and an independent read still found 8 high errors. Sleep editions need a full read
+  against sources and a second source before any upload.
+- **GPU benchmarks only in an owner-approved hour**: the card is shared with the owner's services;
+  `benchmark_8gb.py` refuses below the needed free VRAM or 4 GB free commit.
