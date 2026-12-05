@@ -1,0 +1,1670 @@
+{
+ "slug": "antikythera_fix",
+ "channel": "cl-history",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "ZEE_CaDWdLc",
+  "uploaded": "2026-12-06 02:23:38",
+  "publish_at": "2026-12-11T15:00:00Z",
+  "channel": "cl-history",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=ZEE_CaDW",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-11T15:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T20:53:39Z",
+   "video_id": "ZEE_CaDWdLc",
+   "kind": "long",
+   "publish_at": "2026-12-11T15:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-11T15:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the corrected script against its two-source claims (gear counts, Saros/Exeligmos dials, planet display marked as reconstruction, dating debate; duplicated Syracuse sentence removed); contact sheet read frame by frame, card-only black segments, thumbnail at 168 px, loudness (-15.0 LUFS, -0.4 dBTP), ASR read-back >=0.957 per chapter",
+   "evidence": "growth/explainers/antikythera_fix.json"
+  }
+ },
+ "qa": {
+  "duration_min": 10.79,
+  "integrated_lufs": "-15.0",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "180.066667",
+    "183.3"
+   ],
+   [
+    "642.599674",
+    "647.566341"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\antikythera_fix\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.981,
+     "diffs": [
+      [
+       "jewellery",
+       "jewelry"
+      ],
+      [
+       "atacamite",
+       "adecammite"
+      ],
+      [
+       "centimetres",
+       "centimeters"
+      ],
+      [
+       "disc",
+       "disk"
+      ],
+      [
+       "ten",
+       "10"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.991,
+     "diffs": [
+      [
+       "mantel",
+       "mantle"
+      ],
+      [
+       "twelve",
+       "12"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.989,
+     "diffs": [
+      [
+       "centres",
+       "centers"
+      ],
+      [
+       "hipparchus",
+       "hip arches"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.975,
+     "diffs": [
+      [
+       "north west",
+       "northwest"
+      ],
+      [
+       "naa",
+       "na"
+      ],
+      [
+       "north west",
+       "northwest"
+      ],
+      [
+       "halieia",
+       "halia"
+      ],
+      [
+       "rhodes",
+       "roads"
+      ],
+      [
+       "exeligmos",
+       "exaligmos"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.957,
+     "diffs": [
+      [
+       "four hundred and sixty two",
+       "462"
+      ],
+      [
+       "two hundred and eighty nine",
+       "289"
+      ],
+      [
+       "four hundred and forty two",
+       "442"
+      ],
+      [
+       "four hundred and twenty seven",
+       "427"
+      ],
+      [
+       "any",
+       "many"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "But no gearing for a planet display survives.",
+    "severity": "medium",
+    "problem": "Stated flatly, this contradicts the script two sentences later, which says the 2021 team argues the Fragment D gear belonged to the Venus mechanism. It also understates the physical evidence: the 2021 paper calls the pillars, holes and bearing on the main drive wheel b1 'definitive evidence of a complex epicyclic system' for the planets. Its own quote only says there is no direct evidence for the true Sun and the superior planets. The Wikipedia wording ('No gearing ... survives ... with the exception of one 63-toothed gear') is the writer's only support, and the script drops the exception clause.",
+    "fix": "But the planet gearing itself is lost. Only clues survive, such as pillars and holes on the main wheel and one stray gear.",
+    "source": "https://www.nature.com/articles/s41598-021-84310-w - 'The Main Drive Wheel, b1, has four spokes with prominent holes, flattened areas and damaged pillars on its periphery ... definitive evidence of a complex epicyclic system' and 'There is no surviving direct evidence for the gearing systems that calculated the true Sun and the superior planets.'"
+   },
+   {
+    "sentence": "Later study of the calendar points instead to north-west Greece.",
+    "severity": "medium",
+    "problem": "Together with the sentence before it, this says the 2008 team proposed Syracuse and was later overturned in favour of a new region. But the 2008 abstract named BOTH candidates: 'The Corinthian colonies of northwestern Greece or Syracuse in Sicily are leading contenders'. The later finding (2017) is that the calendar cannot be Syracuse's. It did not move the answer to a region the 2008 team had not proposed.",
+    "fix": "The team that identified them in 2008 named two candidates: Corinth's colonies in north-west Greece, or Syracuse, the home of Archimedes. A 2017 study showed the calendar cannot be the one used in Syracuse.",
+    "source": "https://www.nature.com/articles/nature07130 - 'The Corinthian colonies of northwestern Greece or Syracuse in Sicily are leading contenders-the latter suggesting a heritage going back to Archimedes.' + https://en.wikipedia.org/wiki/Antikythera_mechanism - 'It was demonstrated in 2017 that the calendar on the Metonic Spiral is of the Corinthian type, but cannot be that of Syracuse.' (This fix replaces both 'The team that identified them in 2008 suggested a Corinthian colony, possibly Syracuse, the home of Archimedes.' and this sentence.)"
+   },
+   {
+    "sentence": "Others reply that corrosion has distorted the parts too much for such precise measurements.",
+    "severity": "medium",
+    "problem": "Saying 'Others reply' presents the 2025 study as concluding that the device jammed, with critics on the other side. The study's own lead author doubts the measured errors were real. Per the writer's own Smithsonian source, Szigety proposed 'instead that it didn't have as many mechanical errors as Edmunds concluded', and Wikipedia says 'they emphasized that the scans they used could be incorrect about the extent of imperfections'. Voulgaris's deformation point is a separate reply. The sentence before it ('if the measured gear errors are real') is fine.",
+    "fix": "The study's own authors doubt the errors were really that large, and other experts point out that corrosion has distorted the parts too much for such precise measurements.",
+    "source": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/ - 'however, Szigety thinks it's unlikely that the gear box never moved, proposing instead that it didn't have as many mechanical errors as Edmunds concluded.' + https://en.wikipedia.org/wiki/Antikythera_mechanism - 'they emphasized that the scans they used could be incorrect about the extent of imperfections.'"
+   },
+   {
+    "sentence": "In 2005, researchers scanned the fragments with X-rays in three dimensions, which revealed the gears inside and thousands of letters buried in the corrosion.",
+    "severity": "low",
+    "problem": "'Revealed the gears inside' implies the gears were first seen in 2005. Price and Karakalos X-rayed all 82 fragments in 1971 and published the gear trains in 1974. What the 2005 CT scans added was three-dimensional detail, more gear evidence and thousands of hidden text characters.",
+    "fix": "In 2005, researchers scanned the fragments with X-rays in three dimensions, which showed the gears inside in far finer detail and revealed thousands of letters buried in the corrosion.",
+    "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism - 'In 1971, Price and Greek nuclear physicist Charalampos Karakalos made X-ray and gamma-ray images of the 82 fragments. Price published a paper on their findings in 1974.'"
+   },
+   {
+    "sentence": "These are cycles after which each planet returns to the same place in the sky, as seen from Earth.",
+    "severity": "low",
+    "problem": "This is imprecise. Saturn returns to the same place in the sky about every 29.5 years, so 'same place' alone does not explain a 442-year number. These are period relations: in 462 years Venus completes 289 synodic cycles, and in 442 years Saturn completes 427, so the whole pattern of appearances repeats at the same place among the stars. The writer's Smithsonian quote calls them 'synodic periods', which is wrong (Venus's synodic period is about 584 days), and the second quote is about the numbers, not their meaning.",
+    "fix": "In four hundred and sixty-two years Venus repeats its pattern of appearances two hundred and eighty-nine times, and in four hundred and forty-two years Saturn repeats its pattern four hundred and twenty-seven times, ending back in the same place among the stars.",
+    "source": "https://www.nature.com/articles/s41598-021-84310-w - 'unexpected numbers 462 in the Venus section of the FCI and 442 in the Saturn section, translating into highly accurate period relations: for Venus (289, 462) and Saturn (427, 442)'"
+   }
+  ],
+  "checked_urls": 14,
+  "notes": "I opened and text-searched all 14 distinct source URLs: Wikipedia, 4 Smithsonian articles, Sci Rep 2021, Nature 2006 abstract, Nature 2008 abstract, ScienceDaily, the buffalo.edu PDF of Nature 2006, ISAW, Jones 2020, arXiv 2203.15045 and culture.gov.gr. Every quote in all 88 claims (176 quote-source pairs) was found on its page. Differences were only citation markers, ligatures and dash formatting. All numbers check out against the sources and against my own knowledge: 82 fragments, about 30 gears, 27 of them in Fragment A, the 13 cm largest gear, 1900/1901, the 60 BC plus or minus 10 shipwreck date, 2005 CT, 2014 and 205 BC (Jones: two 2014 arguments date the Saros series to 205-187 BCE), 22/23 December 178 BC, 19 years = 235 months over 5 turns, 223 months over 4 turns, Exeligmos of 3 Saros or 54 years with an 8-hour shift, 462/442 in 2016, and a lunar apsidal period of about 8.88 years (the script says roughly nine). The pin-and-slot description is correct: k1 and k2 sit on slightly offset axes, the pin on k1 is in a slot in k2, the speed varies while the average is equal, and the pair rides on e3 to model apsidal precession. It also correctly says the variation does not come from irregular teeth. The Saros, Metonic and Games dial descriptions are accurate. The script avoids calling it an Olympiad dial and omits the Callippic dial, which is an omission, not an error. The survives-versus-reconstructed split is otherwise sound: the 2021 model is labelled the team's own design and 'cannot claim ... replica', and the Earth-centred cosmos is confirmed in Sci Rep 2021 ('At the centre of this cosmos is the Earth'). All the writer's admitted soft spots hold up on the pages: the ScienceDaily copy of the UCL release; the culture.gov.gr page, which does say '82 fragments, bearing 30 gears'; the buffalo.edu PDF, which is the full Nature 2006 text; the 2025 jamming study (hedged correctly except for the 'Others reply' framing); 'at least a millennium', which is verbatim from the Nature 2006 abstract; and the dating. The only sentences not in claims are six non-factual transitions. Minor point not raised: the bronze disc's find date differs between sources (Wikipedia: the 2012/2015 searches; Smithsonian 2018: 'last year'), but the script says only 'later dives', which is safe."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the corrected script against its two-source claims (gear counts, Saros/Exeligmos dials, planet display marked as reconstruction, dating debate; duplicated Syracuse sentence removed); contact sheet read frame by frame, card-only black segments, thumbnail at 168 px, loudness (-15.0 LUFS, -0.4 dBTP), ASR read-back >=0.957 per chapter",
+  "date": "2026-12-06 02:20 IST"
+ },
+ "script": {
+  "slug": "antikythera_fix",
+  "search_question": "how does the antikythera mechanism work",
+  "youtube_title": "How Does the Antikythera Mechanism Work?",
+  "alt_titles": [
+   "The Antikythera Mechanism Explained: Gears, Dials and Eclipses",
+   "Inside the Antikythera Mechanism: What 30 Surviving Gears Show"
+  ],
+  "thumb_text": [
+   "ANCIENT GEARS",
+   "HOW IT WORKED"
+  ],
+  "description_intro": "How did a hand-cranked bronze machine from an ancient Greek shipwreck track the Sun, the Moon and eclipses? This film follows the gears from the handle to the dials, including the pin-and-slot device that gives the Moon its uneven pace. It also separates the roughly 30 gears that survive from the planetary gearing that researchers have reconstructed.",
+  "tags": [
+   "how does the antikythera mechanism work",
+   "antikythera mechanism",
+   "antikythera mechanism explained",
+   "ancient greek computer",
+   "antikythera shipwreck",
+   "saros cycle",
+   "metonic cycle",
+   "pin and slot mechanism",
+   "hipparchus moon theory",
+   "ancient astronomy",
+   "history documentary"
+  ],
+  "chapters": [
+   {
+    "title": "How the Mechanism Works",
+    "wiki": "Antikythera_mechanism",
+    "image_queries": [
+     "Antikythera mechanism fragment A",
+     "Antikythera mechanism National Archaeological Museum Athens",
+     "Antikythera mechanism reconstruction"
+    ],
+    "topic_words": [
+     "Antikythera",
+     "mechanism",
+     "fragment"
+    ],
+    "text": "The Antikythera mechanism worked like a hand-cranked clock for the sky. Turning a handle drove bronze gears, and pointers on its dials showed the Sun and Moon in the zodiac, the Moon’s phase, calendar cycles and predicted eclipses.\n\nOnly about a third of it survives, including about 30 corroded bronze gears. So some of what you will see is surviving evidence, and some is careful reconstruction.\n\nWe will start with the wreck and the broken pieces. Then we will turn the handle, read the front dial, follow the trick that gives the Moon its uneven pace, and decode the eclipse dials on the back. Last, we will separate what survives from what has been rebuilt."
+   },
+   {
+    "title": "A Lump from an Ancient Wreck",
+    "wiki": "Antikythera_wreck",
+    "image_queries": [
+     "Antikythera wreck",
+     "Antikythera island",
+     "Antikythera wreck bronze statue National Archaeological Museum",
+     "Antikythera mechanism fragments"
+    ],
+    "topic_words": [
+     "Antikythera",
+     "wreck",
+     "shipwreck",
+     "fragment"
+    ],
+    "text": "In 1900, sponge divers came across an ancient shipwreck off the Greek island of Antikythera. Over the following months they raised bronze and marble statues, glassware, jewellery and coins. The mechanism itself came up in 1901.\n\nUnderwater, its bronze had turned into a brittle mineral called atacamite. Out of the sea, it cracked and shrank, which distorted the shapes of its parts. It was found as one lump, which later separated into three main pieces.\n\nToday the mechanism survives as 82 fragments in the National Archaeological Museum in Athens. Seven larger pieces hold most of the machinery and its writing.\n\nOf the roughly 30 surviving gears, 27 sit in the largest piece, called Fragment A. Its biggest gear is about 13 centimetres across.\n\nIn 2005, researchers scanned the fragments with X-rays in three dimensions, which showed the gears inside in far finer detail and revealed thousands of letters buried in the corrosion. Later dives raised a bronze disc with four pierced tabs, but it was probably not part of the mechanism.\n\nThe ship sank around 60 BC, give or take about ten years. The mechanism was made before that, probably in the second or early first century BC. Its exact date is still debated.\n\nResearchers also disagree about the starting date set on the dials. Two studies in 2014 linked the eclipse dial to a cycle beginning in 205 BC.\n\nA 2022 study proposed 23 December 178 BC instead. Either way, a starting date like this is a setting on the dials, not necessarily the year the device was built."
+   },
+   {
+    "title": "Turning the Handle",
+    "wiki": "Antikythera_mechanism",
+    "image_queries": [
+     "Antikythera mechanism front dial reconstruction",
+     "Antikythera mechanism model gears",
+     "Antikythera mechanism fragment A front",
+     "Antikythera mechanism replica"
+    ],
+    "topic_words": [
+     "Antikythera",
+     "dial",
+     "gear",
+     "replica"
+    ],
+    "text": "The mechanism sat in a wooden case about the size of a mantel clock. Inscriptions covered much of its outside, and the back cover carried what reads like a user’s manual.\n\nOn the side was a small crank or knob, now lost. It turned the largest wheel, a four-spoked gear on the front of Fragment A. That wheel turned once a year, so it stood for the Sun’s yearly path around the sky.\n\nFrom this year wheel, trains of smaller gears passed the motion on, each at its own rate. The teeth were triangular and cut by hand, so they are not perfectly even.\n\nThe front dial had two rings. The inner ring showed the twelve signs of the zodiac, divided into degrees. The outer ring was a calendar, with Egyptian month names written in Greek letters. Inscriptions on the front plate, called a parapegma, listed which stars rose and set on different dates.\n\nPointers showed the places of the Sun and the Moon against the zodiac. A small ball on the Moon pointer, half light and half dark, turned to show the Moon’s phase. To find the phase, a gear arrangement took the difference between the motions of the Sun and the Moon.\n\nTurn the handle forward, and every pointer moves together. Turn it back, and the sky runs in reverse."
+   },
+   {
+    "title": "Why the Moon Pointer Speeds Up",
+    "wiki": "Hipparchus",
+    "image_queries": [
+     "Antikythera mechanism fragment A back",
+     "Antikythera mechanism gear train diagram",
+     "Hipparchus",
+     "Antikythera mechanism X-ray"
+    ],
+    "topic_words": [
+     "Antikythera",
+     "gear",
+     "Hipparchus"
+    ],
+    "text": "The Moon does not cross the sky at a steady pace. Because its orbit is an ellipse, it speeds up and slows down during each orbit.\n\nIn the second century BC, the Greek astronomer Hipparchus developed a theory to explain this uneven motion. The mechanism turns that theory into bronze.\n\nThe trick uses two small gears mounted on axes that sit slightly apart. Instead of meshing tooth to tooth, a pin on the face of the first gear sits in a slot cut in the second. Because the two centres are offset, the pin slides back and forth along the slot as they turn.\n\nThat makes the second gear run a little faster for part of each turn and a little slower for the rest. Over a full turn, both gears keep the same average speed. The Moon pointer on the front inherits this speeding up and slowing down.\n\nThe change in speed comes from the offset pin and slot, not from gears with odd or irregular teeth.\n\nThere is one more refinement. The pair rides on a larger gear, which carries it slowly around. This shifts the fast and slow points over time, as the Moon’s orbit itself slowly turns, roughly once every nine years.\n\nSome researchers link the design to Hipparchus himself, but that remains a guess. Other Greek astronomers also used geometric models of this kind."
+   },
+   {
+    "title": "Back Dials: Calendar and Eclipses",
+    "wiki": "Saros_(astronomy)",
+    "image_queries": [
+     "Antikythera mechanism back dial reconstruction",
+     "Antikythera mechanism fragment B",
+     "Antikythera mechanism Saros dial",
+     "Antikythera mechanism replica back"
+    ],
+    "topic_words": [
+     "Antikythera",
+     "dial",
+     "Saros",
+     "Metonic"
+    ],
+    "text": "The back of the case held two large spiral dials, one above the other. Each pointer carried a small follower that ran in the spiral groove, like a needle on a record.\n\nThe upper dial is a calendar built on the Metonic cycle. In 19 years there are almost exactly 235 lunar months, so the Moon’s months and the solar year line up again. The dial spreads those months over five turns of its spiral.\n\nIts month names are Corinthian. The team that identified them in 2008 named two candidates: Corinth's colonies in north-west Greece, or Syracuse, the home of Archimedes. A 2017 study showed the calendar cannot be the one used in Syracuse.\n\nA small dial inside the calendar tracks a four-year cycle of athletic games. Besides the Olympics, it names smaller festivals such as the Naa in north-west Greece and the Halieia on Rhodes.\n\nThe lower spiral is the eclipse dial, based on the Saros cycle. If an eclipse happens, a very similar one follows 223 lunar months later. The dial spreads those 223 months over four turns, one cell for each month.\n\nIn some cells, small glyphs mark a predicted eclipse. Each glyph says whether the eclipse is solar or lunar and gives the hour. A predicted solar eclipse was only a possibility for any one place, because it might not be visible there.\n\nA small dial inside shows the Exeligmos, three Saros cycles or about 54 years. A Saros cycle runs about eight hours past a whole number of days, so each cycle’s eclipses fall later in the day. The small dial told the user how many hours to add to the glyph times."
+   },
+   {
+    "title": "What Survives, What Is Rebuilt",
+    "wiki": "Antikythera_mechanism",
+    "image_queries": [
+     "Antikythera mechanism fragment D",
+     "Antikythera mechanism reconstruction planets",
+     "Antikythera mechanism fragments museum",
+     "Antikythera mechanism model"
+    ],
+    "topic_words": [
+     "Antikythera",
+     "mechanism",
+     "reconstruction",
+     "fragment"
+    ],
+    "text": "Inscriptions on the mechanism describe the motions of the Sun, the Moon and all five planets known in antiquity.\n\nResearchers reading the scans published two key numbers in 2016: 462 years for Venus and 442 years for Saturn. In four hundred and sixty-two years Venus repeats its pattern of appearances two hundred and eighty-nine times, and in four hundred and forty-two years Saturn repeats its pattern four hundred and twenty-seven times, ending back in the same place among the stars.\n\nBut the planet gearing itself is lost. Only clues survive, such as pillars and holes on the main wheel and one stray gear. Any planet gears you see in a model are a reconstruction. One small fragment, D, holds a lone gear that does not fit the known gear trains. The 2021 team argues it belonged to a mechanism for Venus.\n\nIn 2021, a team at University College London led by Tony Freeth published a model of the whole front display. It shows the planets on rings around a central Earth, as an inscription on the back cover describes. Its planetary gearing is the team’s own design, built to fit those clues. The team writes that it cannot claim the model is a replica of the original.\n\nEven the surviving gears raise questions. A 2025 computer simulation suggested that, if the measured gear errors are real, the device would have jammed. The study's own authors doubt the errors were really that large, and other experts point out that corrosion has distorted the parts too much for such precise measurements.\n\nWhat is not in doubt is its complexity. No known device matches it for at least a thousand years afterwards.\n\nIn short, one handle drives a yearly wheel, a pin and slot for the Moon, and spiral dials for calendars and eclipses, while the planets remain reconstructed."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "The Antikythera mechanism worked like a hand-cranked clock for the sky.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Like a clock, the case would’ve had a large circular face with rotating hands."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The mechanism was operated by turning a small hand crank (now lost) which was linked via a crown gear to the largest gear, the four-spoked gear visible on the front of fragment A, gear b1."
+     }
+    ]
+   },
+   {
+    "sentence": "Turning a handle drove bronze gears, and pointers on its dials showed the Sun and Moon in the zodiac, the Moon’s phase, calendar cycles and predicted eclipses.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The action of turning the hand crank would also cause all interlocked gears within the mechanism to rotate, resulting in the simultaneous calculation of the position of the Sun and Moon, the moon phase, eclipse, and calendar cycles, and perhaps the locations of planets."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "It calculated the ecliptic longitudes of the Moon, Sun and planets; the phase of the Moon; the Age of the Moon; the synodic phases of the planets; the excluded days of the Metonic Calendar; eclipses—possibilities, times, characteristics, years and seasons;"
+     }
+    ]
+   },
+   {
+    "sentence": "Only about a third of it survives, including about 30 corroded bronze gears.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Now split into 82 fragments, only a third of the original survives, including 30 corroded bronze gearwheels."
+     },
+     {
+      "name": "Smithsonian Magazine: How Well Did the Mysterious Antikythera Mechanism Actually Work? (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/",
+      "quote": "Only a third of the original device survives: 82 corroded fragments, including 30 gear wheels."
+     }
+    ]
+   },
+   {
+    "sentence": "So some of what you will see is surviving evidence, and some is careful reconstruction.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Because of the loss of evidence, we cannot claim that our model is a replica of the original, but our solution to this convoluted 3D puzzle draws powerful support from the logic of our model and its exact match to the surviving evidence."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "All these fragments of the mechanism are kept at the National Archaeological Museum, along with reconstructions and replicas, to demonstrate how it may have looked and worked."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1900, sponge divers came across an ancient shipwreck off the Greek island of Antikythera.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Captain Dimitrios Kontos (Δημήτριος Κοντός) and a crew of sponge divers from Symi island discovered the Antikythera wreck in early 1900, and recovered artefacts during the first expedition with the Hellenic Royal Navy, in 1900–1901."
+     },
+     {
+      "name": "Smithsonian Magazine: No, Archaeologists Probably Did Not Find a New Piece of the Antikythera Mechanism (2018)",
+      "url": "https://www.smithsonianmag.com/smart-news/no-archaeologists-probably-did-not-find-new-piece-antikythera-mechanism-180970821/",
+      "quote": "During a 1900-1901 investigation, sponge divers near the Greek island of Antikythera discovered the arms of bronze and marble statues reaching out of the seabed, remains of a shipwreck dating to the 1st or 2nd century B.C., and a rock-encrusted object that appeared to be a series of cogs and gears."
+     }
+    ]
+   },
+   {
+    "sentence": "Over the following months they raised bronze and marble statues, glassware, jewellery and coins.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The team retrieved numerous large objects, including bronze and marble statues, pottery, unique glassware, jewellery, coins, and the mechanism."
+     },
+     {
+      "name": "Smithsonian Magazine: How Well Did the Mysterious Antikythera Mechanism Actually Work? (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/",
+      "quote": "Excavations revealed coins, jewelry, glassware, a seven-foot statue of Hercules and three life-sized marble horses."
+     }
+    ]
+   },
+   {
+    "sentence": "The mechanism itself came up in 1901.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The mechanism was retrieved from the wreckage in 1901, probably July."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "The Antikythera Mechanism, an ancient Greek astronomical calculator, has challenged researchers since its discovery in 1901."
+     }
+    ]
+   },
+   {
+    "sentence": "Underwater, its bronze had turned into a brittle mineral called atacamite.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: How Well Did the Mysterious Antikythera Mechanism Actually Work? (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/",
+      "quote": "After 2,000 years underwater, the Antikythera mechanism’s bronze turned into brittle atacamite, a mineral that distorted the device’s measurements."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The bronze had turned into atacamite which cracked and shrank when it was brought up from the shipwreck, changing the dimensions of the pieces."
+     }
+    ]
+   },
+   {
+    "sentence": "Out of the sea, it cracked and shrank, which distorted the shapes of its parts.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The bronze had turned into atacamite which cracked and shrank when it was brought up from the shipwreck, changing the dimensions of the pieces."
+     },
+     {
+      "name": "Smithsonian Magazine: How Well Did the Mysterious Antikythera Mechanism Actually Work? (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/",
+      "quote": "After 2,000 years underwater, the Antikythera mechanism’s bronze turned into brittle atacamite, a mineral that distorted the device’s measurements."
+     }
+    ]
+   },
+   {
+    "sentence": "It was found as one lump, which later separated into three main pieces.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "After 2,000 years under the sea, three flat, misshapen pieces of bronze at the National Archaeological Museum in Athens are all shades of green, from emerald to forest."
+     }
+    ]
+   },
+   {
+    "sentence": "Today the mechanism survives as 82 fragments in the National Archaeological Museum in Athens.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The 82 fragments that survive in the National Archaeological Museum in Athens are shown to scale."
+     },
+     {
+      "name": "Hellenic Ministry of Culture: The Antikythera Mechanism",
+      "url": "https://olympicgames.culture.gov.gr/en/texnologia/1_Mixanismos-Antikithirwn.html",
+      "quote": "The Mechanism is preserved in 82 fragments, bearing 30 gears with teeth, as well as dials, scales, axles and pointers."
+     }
+    ]
+   },
+   {
+    "sentence": "Seven larger pieces hold most of the machinery and its writing.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Of the 82 known fragments, seven are mechanically significant and contain the majority of the mechanism and inscriptions."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "The major surviving fragments of the Antikythera Mechanism are labelled A–G and the minor fragments 1–75."
+     }
+    ]
+   },
+   {
+    "sentence": "Of the roughly 30 surviving gears, 27 sit in the largest piece, called Fragment A.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Fragment A contains 27 of the surviving 30 gears, with a single gear in each of Fragments B, C and D."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "27 hand-cut bronze gears are in fragment A and one gear in each of fragments B, C and D."
+     }
+    ]
+   },
+   {
+    "sentence": "Its biggest gear is about 13 centimetres across.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The largest gear is about 13 cm (5 in) in diameter and originally had 223 teeth."
+     },
+     {
+      "name": "Smithsonian Magazine: Scientists May Have Discovered How the Ancient Greeks' First Computer Tracked the Cosmos (2021)",
+      "url": "https://www.smithsonianmag.com/smart-news/new-research-illuminates-how-antikythera-mechanism-first-computer-may-have-functioned-180977257/",
+      "quote": "Pictured here is Fragment A, the largest surviving gear in the mechanism, which measures about 5.1 inches in diameter and resides in the National Archaeological Museum in Athens, Greece."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2005, researchers scanned the fragments with X-rays in three dimensions, which showed the gears inside in far finer detail and revealed thousands of letters buried in the corrosion.",
+    "sources": [
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "Previous research had used X-ray data from 2005 to reveal thousands of text characters hidden inside the fragments, unread for nearly 2,000 years."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2005, a team from Cardiff University led by Mike Edmunds used computer X-ray tomography and high resolution scanning to image inside fragments of the crust-encased mechanism and read faint inscriptions that once covered the outer casing."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Antikythera_mechanism - 'In 1971, Price and Greek nuclear physicist Charalampos Karakalos made X-ray and gamma-ray images of the 82 fragments. Price published a paper on their findings in 1974.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Later dives raised a bronze disc with four pierced tabs, but it was probably not part of the mechanism.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "There appears to be little evidence that it was part of the mechanism; it is more likely the disc was a bronze decoration on a piece of furniture."
+     },
+     {
+      "name": "Smithsonian Magazine: No, Archaeologists Probably Did Not Find a New Piece of the Antikythera Mechanism (2018)",
+      "url": "https://www.smithsonianmag.com/smart-news/no-archaeologists-probably-did-not-find-new-piece-antikythera-mechanism-180970821/",
+      "quote": "A bronze disc found near the shipwreck last year is likely not a cog wheel from the ancient Greek astronomical proto-computer"
+     }
+    ]
+   },
+   {
+    "sentence": "The ship sank around 60 BC, give or take about ten years.",
+    "sources": [
+     {
+      "name": "Jones 2020, The Epoch Dates of the Antikythera Mechanism, ISAW Papers 17 (New York University)",
+      "url": "https://archive.nyu.edu/bitstream/2451/61000/3/Jones%202020%20Epoch%20dates%20of%20the%20Antikythera%20Mechanism%20ISAW%20Papers%2017.xhtml",
+      "quote": "Taken collectively, the evidence of the coins and ceramics suggest a probable shipwreck date of 60 ± 10 BCE, with a date more than 20 years before or after 60 rather unlikely."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "It must have been constructed before the shipwreck, which has been dated by multiple lines of evidence to approximately 70–60 BC."
+     }
+    ]
+   },
+   {
+    "sentence": "The mechanism was made before that, probably in the second or early first century BC.",
+    "sources": [
+     {
+      "name": "NYU Institute for the Study of the Ancient World: The Antikythera Mechanism",
+      "url": "https://isaw.nyu.edu/people/research/antikythera-mechanism",
+      "quote": "The Antikythera Mechanism was a bronze gearwork device displaying chronological cycles and motions and phenomena of the heavenly bodies, made somewhere in the Hellenistic world in the second or early first century B.C."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Its construction relied on theories of astronomy and mathematics developed by Greek astronomers during the second century BC, and it is estimated to have been built in the late second century BC or the early first century BC."
+     }
+    ]
+   },
+   {
+    "sentence": "Its exact date is still debated.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The instrument is believed to have been designed and constructed by Hellenistic scientists and been variously dated to about 87 BC, between 150 and 100 BC, or 205 BC."
+     },
+     {
+      "name": "Jones 2020, The Epoch Dates of the Antikythera Mechanism, ISAW Papers 17 (New York University)",
+      "url": "https://archive.nyu.edu/bitstream/2451/61000/3/Jones%202020%20Epoch%20dates%20of%20the%20Antikythera%20Mechanism%20ISAW%20Papers%2017.xhtml",
+      "quote": "In other words, so far as the letter forms go, the Mechanism could have been made any time from say 225 BCE to immediately before the shipwreck, a range that does not rule out any plausible date likely to be offered for the Mechanism on other grounds."
+     }
+    ]
+   },
+   {
+    "sentence": "Researchers also disagree about the starting date set on the dials.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2022, researchers proposed its initial calibration date, not construction date, could have been 23 December 178 BC. Other experts propose 204 BC as a more likely calibration date."
+     },
+     {
+      "name": "Jones 2020, The Epoch Dates of the Antikythera Mechanism, ISAW Papers 17 (New York University)",
+      "url": "https://archive.nyu.edu/bitstream/2451/61000/3/Jones%202020%20Epoch%20dates%20of%20the%20Antikythera%20Mechanism%20ISAW%20Papers%2017.xhtml",
+      "quote": "My conclusion is that the date range of the eclipse sequence was determined by a set of chronological, astronomical, and esthetic choices that combined to constrain a somewhat artificial epoch or \"zero\" setting of the Mechanism's pointers and gearwork."
+     }
+    ]
+   },
+   {
+    "sentence": "Two studies in 2014 linked the eclipse dial to a cycle beginning in 205 BC.",
+    "sources": [
+     {
+      "name": "Jones 2020, The Epoch Dates of the Antikythera Mechanism, ISAW Papers 17 (New York University)",
+      "url": "https://archive.nyu.edu/bitstream/2451/61000/3/Jones%202020%20Epoch%20dates%20of%20the%20Antikythera%20Mechanism%20ISAW%20Papers%2017.xhtml",
+      "quote": "In 2014, two separate and complex arguments were published dating the series of computed lunar and solar eclipses inscribed on the Mechanism's Saros Dial to the interval 205-187 BCE"
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2014, a study argued for a new dating of approximately 200 BC, based on identifying the start-up date on the Saros Dial, as the astronomical lunar month that began shortly after the new moon of 28 April 205 BC."
+     }
+    ]
+   },
+   {
+    "sentence": "A 2022 study proposed 23 December 178 BC instead.",
+    "sources": [
+     {
+      "name": "Voulgaris, Mouratidis and Vossinakis 2022, arXiv:2203.15045",
+      "url": "https://arxiv.org/abs/2203.15045",
+      "quote": "22/23 December 178BC is an ideal, functional and representative initial date, in order to calibrate the initial position of the Mechanism's pointers."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2022, researchers proposed the mechanism's initial calibration date, not construction date, could have been 23 December 178 BC."
+     }
+    ]
+   },
+   {
+    "sentence": "Either way, a starting date like this is a setting on the dials, not necessarily the year the device was built.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2022, researchers proposed the mechanism's initial calibration date, not construction date, could have been 23 December 178 BC."
+     },
+     {
+      "name": "Jones 2020, The Epoch Dates of the Antikythera Mechanism, ISAW Papers 17 (New York University)",
+      "url": "https://archive.nyu.edu/bitstream/2451/61000/3/Jones%202020%20Epoch%20dates%20of%20the%20Antikythera%20Mechanism%20ISAW%20Papers%2017.xhtml",
+      "quote": "Thirdly, Price assumes that the scale alignment indicated by a fiducial mark must apply to a date contemporary with the Mechanism's manufacture; he does not consider the possibility that, as was common with astronomical tables, an epoch date in the past might have been chosen."
+     }
+    ]
+   },
+   {
+    "sentence": "The mechanism sat in a wooden case about the size of a mantel clock.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "The Antikythera mechanism was similar in size to a mantel clock, and bits of wood found on the fragments suggest it was housed in a wooden case."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The bronze mechanism (Fig. 1), probably hand-driven, was originally housed in a wooden-framed case"
+     }
+    ]
+   },
+   {
+    "sentence": "Inscriptions covered much of its outside, and the back cover carried what reads like a user’s manual.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "It had front and back doors, with astronomical inscriptions covering much of the exterior of the mechanism."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The back door appears to be the 'instruction manual'."
+     }
+    ]
+   },
+   {
+    "sentence": "On the side was a small crank or knob, now lost.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The mechanism was operated by turning a small hand crank (now lost) which was linked via a crown gear to the largest gear, the four-spoked gear visible on the front of fragment A, gear b1."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "There was a knob or handle on the side, for winding the mechanism forward or backward."
+     }
+    ]
+   },
+   {
+    "sentence": "It turned the largest wheel, a four-spoked gear on the front of Fragment A.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The mechanism was operated by turning a small hand crank (now lost) which was linked via a crown gear to the largest gear, the four-spoked gear visible on the front of fragment A, gear b1."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "The Main Drive Wheel, b1, has four spokes with prominent holes, flattened areas and damaged pillars on its periphery"
+     }
+    ]
+   },
+   {
+    "sentence": "That wheel turned once a year, so it stood for the Sun’s yearly path around the sky.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "The largest of the 82 pieces of the mechanism found so far, Fragment A has four spokes that would’ve rotated once per year, tracking the Sun relative to background stars."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "It directly drives the date/mean sun pointer"
+     }
+    ]
+   },
+   {
+    "sentence": "From this year wheel, trains of smaller gears passed the motion on, each at its own rate.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Sun gear is operated from the hand-operated crank (connected to gear a1, driving the large four-spoked mean Sun gear, b1) and in turn drives the rest of the gear sets."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "And as the knob turned, trains of interlocking gearwheels drove at least seven hands at various speeds."
+     }
+    ]
+   },
+   {
+    "sentence": "The teeth were triangular and cut by hand, so they are not perfectly even.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The teeth were probably created from a blank bronze round using hand tools; this is evident because not all of them are even."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Crammed inside, obscured by corrosion, are traces of technology that appear utterly modern: gears with neat triangular teeth (just like the inside of a clock) and a ring divided into degrees (like the protractor you used in school)."
+     }
+    ]
+   },
+   {
+    "sentence": "The front dial had two rings.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The front dial has two concentric circular scales."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Surrounding these, the Zodiac and the Egyptian Calendar."
+     }
+    ]
+   },
+   {
+    "sentence": "The inner ring showed the twelve signs of the zodiac, divided into degrees.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The inner scale marks the Greek signs of the zodiac, with division in degrees."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Crammed inside, obscured by corrosion, are traces of technology that appear utterly modern: gears with neat triangular teeth (just like the inside of a clock) and a ring divided into degrees (like the protractor you used in school)."
+     }
+    ]
+   },
+   {
+    "sentence": "The outer ring was a calendar, with Egyptian month names written in Greek letters.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The months are marked with the Egyptian names for the months transcribed into the Greek alphabet."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Surrounding these, the Zodiac and the Egyptian Calendar."
+     }
+    ]
+   },
+   {
+    "sentence": "Inscriptions on the front plate, called a parapegma, listed which stars rose and set on different dates.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Inscriptions explained which stars rose and set on any particular date."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "FRONT PLATE: Parapegma, above and below the Cosmos Display, indexed to the Zodiac Dial."
+     }
+    ]
+   },
+   {
+    "sentence": "Pointers showed the places of the Sun and the Moon against the zodiac.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "A lunar pointer indicated the position of the Moon, and a mean Sun pointer was shown, perhaps doubling as the current date pointer."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Instead of hours and minutes, the hands displayed celestial time: one hand for the Sun, one for the Moon and one for each of the five planets visible to the naked eye—Mercury, Venus, Mars, Jupiter and Saturn."
+     }
+    ]
+   },
+   {
+    "sentence": "A small ball on the Moon pointer, half light and half dark, turned to show the Moon’s phase.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The indicator was a small ball embedded in the lunar pointer, half-white and half-black, which rotated to show the phase (new, first quarter, half, third quarter, full, and back)."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "A rotating black and silver ball showed the phase of the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "To find the phase, a gear arrangement took the difference between the motions of the Sun and the Moon.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "We follow the original proposal for the Moon phase device as a simple differential, which subtracts the motion of the Sun from that of the Moon to calculate the phase, displayed on a small black and white sphere."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "It requires a differential gear, a gearing arrangement that sums or differences two angular inputs."
+     }
+    ]
+   },
+   {
+    "sentence": "Turn the handle forward, and every pointer moves together.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The action of turning the hand crank would also cause all interlocked gears within the mechanism to rotate, resulting in the simultaneous calculation of the position of the Sun and Moon, the moon phase, eclipse, and calendar cycles, and perhaps the locations of planets."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "There was a knob or handle on the side, for winding the mechanism forward or backward."
+     }
+    ]
+   },
+   {
+    "sentence": "Turn it back, and the sky runs in reverse.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "There was a knob or handle on the side, for winding the mechanism forward or backward."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The action of turning the hand crank would also cause all interlocked gears within the mechanism to rotate, resulting in the simultaneous calculation of the position of the Sun and Moon, the moon phase, eclipse, and calendar cycles, and perhaps the locations of planets."
+     }
+    ]
+   },
+   {
+    "sentence": "The Moon does not cross the sky at a steady pace.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (abstract)",
+      "url": "https://www.nature.com/articles/nature05357",
+      "quote": "In the second century bc, Hipparchos developed a theory to explain the irregularities of the Moon’s motion across the sky caused by its elliptic orbit."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Moon position was not a simple mean Moon indicator which would indicate movement uniformly around a circular orbit; rather, it approximated the acceleration and deceleration of the Moon's elliptical orbit, through the earliest extant use of epicyclic gearing."
+     }
+    ]
+   },
+   {
+    "sentence": "Because its orbit is an ellipse, it speeds up and slows down during each orbit.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Over an entire revolution the average velocities are the same, but the fast-slow variation models the effects of the elliptical orbit of the Moon, in consequence of Kepler's second and third laws."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (abstract)",
+      "url": "https://www.nature.com/articles/nature05357",
+      "quote": "In the second century bc, Hipparchos developed a theory to explain the irregularities of the Moon’s motion across the sky caused by its elliptic orbit."
+     }
+    ]
+   },
+   {
+    "sentence": "In the second century BC, the Greek astronomer Hipparchus developed a theory to explain this uneven motion.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (abstract)",
+      "url": "https://www.nature.com/articles/nature05357",
+      "quote": "In the second century bc, Hipparchos developed a theory to explain the irregularities of the Moon’s motion across the sky caused by its elliptic orbit."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "This motion was studied in the 2nd century BC by astronomer Hipparchus of Rhodes, and he may have been consulted in the machine's construction."
+     }
+    ]
+   },
+   {
+    "sentence": "The mechanism turns that theory into bronze.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (abstract)",
+      "url": "https://www.nature.com/articles/nature05357",
+      "quote": "We find a mechanical realization of this theory in the gearing of the mechanism, revealing an unexpected degree of technical sophistication for the period."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The mechanism uses Hipparchus' theory for the motion of the Moon, which suggests he may have designed or at least worked on it."
+     }
+    ]
+   },
+   {
+    "sentence": "The trick uses two small gears mounted on axes that sit slightly apart.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The two gears on the e axis (e5 and e6) are coaxial, while the two k gears rotate on slightly displaced axes."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The two gears have different centres of rotation, so the pin must move back and forth in the slot."
+     }
+    ]
+   },
+   {
+    "sentence": "Instead of meshing tooth to tooth, a pin on the face of the first gear sits in a slot cut in the second.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The gears k1 and k2 form an epicyclic gear system; they are an identical pair of gears that do not mesh, but rather, they operate face-to-face, with a short pin on k1 inserted into a slot in k2."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "k1 has a pin on its face that engages with a radial slot in k2 (and this was previously reported5)."
+     }
+    ]
+   },
+   {
+    "sentence": "Because the two centres are offset, the pin slides back and forth along the slot as they turn.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The two gears have different centres of rotation, so the pin must move back and forth in the slot."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The two gears on the e axis (e5 and e6) are coaxial, while the two k gears rotate on slightly displaced axes."
+     }
+    ]
+   },
+   {
+    "sentence": "That makes the second gear run a little faster for part of each turn and a little slower for the rest.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "That increases and decreases the radius at which k2 is driven, also necessarily varying its angular velocity (presuming the velocity of k1 is even) faster in some parts of the rotation than others."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The gear e5 drives k1, which drives k2 via the pin-and-slot, introducing a quasi-sinusoidal variation in the motion, which is then transmitted to e6."
+     }
+    ]
+   },
+   {
+    "sentence": "Over a full turn, both gears keep the same average speed.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Over an entire revolution the average velocities are the same, but the fast-slow variation models the effects of the elliptical orbit of the Moon, in consequence of Kepler's second and third laws."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The gear e5 drives k1, which drives k2 via the pin-and-slot, introducing a quasi-sinusoidal variation in the motion, which is then transmitted to e6."
+     }
+    ]
+   },
+   {
+    "sentence": "The Moon pointer on the front inherits this speeding up and slowing down.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The harmonic variation, together with the effect of carrying the gears on e3 (which rotates at the period of the Moon’s apogee around the Earth), would simulate the correct variation for the Moon’s mean (sidereal) rotation rate on the front dial."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Moon train starts with gear b1 and proceeds through c1, c2, d1, d2, e2, e5, k1, k2, e6, e1, and b3 to the Moon pointer on the front face."
+     }
+    ]
+   },
+   {
+    "sentence": "The change in speed comes from the offset pin and slot, not from gears with odd or irregular teeth.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The gears k1 and k2 form an epicyclic gear system; they are an identical pair of gears that do not mesh, but rather, they operate face-to-face, with a short pin on k1 inserted into a slot in k2."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The gear e5 drives k1, which drives k2 via the pin-and-slot, introducing a quasi-sinusoidal variation in the motion, which is then transmitted to e6."
+     }
+    ]
+   },
+   {
+    "sentence": "The pair rides on a larger gear, which carries it slowly around.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The remarkable purpose of mounting the pin-and-slot mechanism on the gear e3 is to change the period of variation from sidereal month"
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The pin/slot driving of the k1/k2 gears varies the displacement over a year's time, and the mounting of those two gears on the e3 gear supplies a precessional advancement to the ellipticity modelling with a period of 8.8826 years, compared with the current value of precession period of the moon of 8.85 years."
+     }
+    ]
+   },
+   {
+    "sentence": "This shifts the fast and slow points over time, as the Moon’s orbit itself slowly turns, roughly once every nine years.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The pin/slot driving of the k1/k2 gears varies the displacement over a year's time, and the mounting of those two gears on the e3 gear supplies a precessional advancement to the ellipticity modelling with a period of 8.8826 years, compared with the current value of precession period of the moon of 8.85 years."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The harmonic variation, together with the effect of carrying the gears on e3 (which rotates at the period of the Moon’s apogee around the Earth), would simulate the correct variation for the Moon’s mean (sidereal) rotation rate on the front dial."
+     }
+    ]
+   },
+   {
+    "sentence": "Some researchers link the design to Hipparchus himself, but that remains a guess.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "It is tempting to associate the conception of the mechanism with Hipparchos himself, but he was not the first to assume eccentric or epicyclic models."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The mechanism uses Hipparchus' theory for the motion of the Moon, which suggests he may have designed or at least worked on it."
+     }
+    ]
+   },
+   {
+    "sentence": "Other Greek astronomers also used geometric models of this kind.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "It is tempting to associate the conception of the mechanism with Hipparchos himself, but he was not the first to assume eccentric or epicyclic models."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Apollonios of Perga (third-second century BC) created elegant (albeit inaccurate) epicyclic theories to explain these anomalous movements as the sum of two uniform circular motions"
+     }
+    ]
+   },
+   {
+    "sentence": "The back of the case held two large spiral dials, one above the other.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "On the back of the mechanism, there are five dials: the two large displays, the Metonic and the Saros, and three smaller indicators, the so-called Olympiad Dial, which has been renamed the Games dial as it did not track Olympiad years (the four-year cycle it tracks most closely is the Halieiad), the Callippic, and the exeligmos."
+     }
+    ]
+   },
+   {
+    "sentence": "Each pointer carried a small follower that ran in the spiral groove, like a needle on a record.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "There were also two dial systems on the back of the case, each with a pin that followed its own spiral groove, like the needle on a record player."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The pointer had a \"follower\" that tracked the spiral incisions in the metal as the dials incorporated four and five full rotations of the pointers."
+     }
+    ]
+   },
+   {
+    "sentence": "The upper dial is a calendar built on the Metonic cycle.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Metonic dial is the main upper dial on the rear of the mechanism."
+     }
+    ]
+   },
+   {
+    "sentence": "In 19 years there are almost exactly 235 lunar months, so the Moon’s months and the solar year line up again.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The Metonic cycle results from the close equality of 19 years to 235 lunar months."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Metonic cycle, defined in several physical units, is 235 synodic months, which is very close (to within less than 13 one-millionths) to 19 tropical years. It is therefore a convenient interval over which to convert between lunar and solar calendars."
+     }
+    ]
+   },
+   {
+    "sentence": "The dial spreads those months over five turns of its spiral.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Metonic dial covers 235 months in five rotations of the dial, following a spiral track with a follower on the pointer that keeps track of the layer of the spiral."
+     },
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     }
+    ]
+   },
+   {
+    "sentence": "Its month names are Corinthian.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "Though no month names on the Metonic calendar were previously known, we have now identified all 12 months, which are unexpectedly of Corinthian origin."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "It was demonstrated in 2017 that the calendar on the Metonic Spiral is of the Corinthian type, but cannot be that of Syracuse."
+     }
+    ]
+   },
+   {
+    "sentence": "The team that identified them in 2008 named two candidates: Corinth's colonies in north-west Greece, or Syracuse, the home of Archimedes. A 2017 study showed the calendar cannot be the one used in Syracuse.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "It was demonstrated in 2017 that the calendar on the Metonic Spiral is of the Corinthian type, but cannot be that of Syracuse."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Paul Iversen, a classicist at Case Western Reserve University in Cleveland, reports that the calendar includes month names used in Corinth and its colonies in northwest Greece."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nature.com/articles/nature07130 - 'The Corinthian colonies of northwestern Greece or Syracuse in Sicily are leading contenders-the latter suggesting a heritage going back to Archimedes.' + https://en.wikipedia.org/wiki/Antikythera_mechanism - 'It was demonstrated in 2017 that the calendar on the Metonic Spiral is of the Corinthian type, but cannot be that of Syracuse.' (This fix replaces both 'The team that identified them in 2008 suggested a Corinthian colony, possibly Syracuse, the home of Archimedes.' and this sentence.)"
+     }
+    ]
+   },
+   {
+    "sentence": "A small dial inside the calendar tracks a four-year cycle of athletic games.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper subsidiary dial is not a 76-year Callippic dial as previously thought, but follows the four-year cycle of the Olympiad and its associated Panhellenic Games."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The dial is divided into four sectors, each of which is inscribed with a year indicator and the name of two Panhellenic Games"
+     }
+    ]
+   },
+   {
+    "sentence": "Besides the Olympics, it names smaller festivals such as the Naa in north-west Greece and the Halieia on Rhodes.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "A dial that displayed the timing of major athletic festivals, including the Olympics, lists Naa, a festival held in northwest Greece, and Halieia, held to the south on the island of Rhodes."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "the \"crown\" games of Isthmia, Olympia, Nemea, and Pythia; and two lesser games: Naa (held at Dodona) and the Halieia of Rhodes."
+     }
+    ]
+   },
+   {
+    "sentence": "The lower spiral is the eclipse dial, based on the Saros cycle.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Saros dial is the main lower spiral dial on the rear of the mechanism."
+     }
+    ]
+   },
+   {
+    "sentence": "If an eclipse happens, a very similar one follows 223 lunar months later.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "If either a solar or lunar eclipse occurs, a very similar eclipse will occur 223 lunar months later"
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The Saros cycle is 18 years and 11+1⁄3 days long (6585.333... days), which is very close to 223 synodic months (6585.3211 days)."
+     }
+    ]
+   },
+   {
+    "sentence": "The dial spreads those 223 months over four turns, one cell for each month.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Glyphs in 51 of the 223 synodic month cells of the dial specify the occurrence of 38 lunar and 27 solar eclipses."
+     }
+    ]
+   },
+   {
+    "sentence": "In some cells, small glyphs mark a predicted eclipse.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Glyphs in 51 of the 223 synodic month cells of the dial specify the occurrence of 38 lunar and 27 solar eclipses."
+     }
+    ]
+   },
+   {
+    "sentence": "Each glyph says whether the eclipse is solar or lunar and gives the hour.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The glyphs show whether the designated eclipse is solar or lunar, and give the day of the month and hour."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "eclipses—possibilities, times, characteristics, years and seasons"
+     }
+    ]
+   },
+   {
+    "sentence": "A predicted solar eclipse was only a possibility for any one place, because it might not be visible there.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Solar eclipses may not be visible at any given point, and lunar eclipses are visible only if the Moon is above the horizon at the appointed hour."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "solar eclipses, only visible at limited geographical locations"
+     }
+    ]
+   },
+   {
+    "sentence": "A small dial inside shows the Exeligmos, three Saros cycles or about 54 years.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "The 54-year Exeligmos cycle of three Saros cycles is shown on the lower subsidiary dial."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The exeligmos cycle is a 54-year triple Saros cycle that is 19,756 days long."
+     }
+    ]
+   },
+   {
+    "sentence": "A Saros cycle runs about eight hours past a whole number of days, so each cycle’s eclipses fall later in the day.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The cycle is approximately 8 hours longer than an integer number of days."
+     },
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (full text)",
+      "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+      "quote": "causing the eclipses in successive cycles to be displaced by eight hours in time"
+     }
+    ]
+   },
+   {
+    "sentence": "The small dial told the user how many hours to add to the glyph times.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "Thus the dial pointer indicates how many hours must be added to the glyph times of the Saros dial in order to calculate the exact eclipse times."
+     },
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "We explain the four turns of the Saros dial in terms of the full moon cycle and the Exeligmos dial as indicating a necessary correction to the predicted eclipse times."
+     }
+    ]
+   },
+   {
+    "sentence": "Inscriptions on the mechanism describe the motions of the Sun, the Moon and all five planets known in antiquity.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "X-ray CT also revealed inscriptions describing the motions of the Sun, Moon and all five planets known in antiquity and how they were displayed at the front as an ancient Greek Cosmos."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "It is very probable there were planetary dials, as the complicated motions and periodicities of all planets are mentioned in the manual of the mechanism."
+     }
+    ]
+   },
+   {
+    "sentence": "Researchers reading the scans published two key numbers in 2016: 462 years for Venus and 442 years for Saturn.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2016, the numbers 462 and 442 were found in computed tomography scans of the inscriptions dealing with Venus and Saturn, respectively."
+     },
+     {
+      "name": "Smithsonian Magazine: Scientists May Have Discovered How the Ancient Greeks' First Computer Tracked the Cosmos (2021)",
+      "url": "https://www.smithsonianmag.com/smart-news/new-research-illuminates-how-antikythera-mechanism-first-computer-may-have-functioned-180977257/",
+      "quote": "Another 2016 study revealed inscriptions on the device’s front cover that reference 462 years and 442 years, which are the ancient Greek calculations for the synodic periods of Venus and Saturn, respectively."
+     }
+    ]
+   },
+   {
+    "sentence": "In four hundred and sixty-two years Venus repeats its pattern of appearances two hundred and eighty-nine times, and in four hundred and forty-two years Saturn repeats its pattern four hundred and twenty-seven times, ending back in the same place among the stars.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: Scientists May Have Discovered How the Ancient Greeks' First Computer Tracked the Cosmos (2021)",
+      "url": "https://www.smithsonianmag.com/smart-news/new-research-illuminates-how-antikythera-mechanism-first-computer-may-have-functioned-180977257/",
+      "quote": "Because the Greeks believed that Earth was at the center of the solar system, they tracked the amount of time that it took for planets to return to the same position in the night sky."
+     },
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "Two critical numbers in the X-rays of the front cover, of 462 years and 442 years, accurately represent cycles of Venus and Saturn respectively."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nature.com/articles/s41598-021-84310-w - 'unexpected numbers 462 in the Venus section of the FCI and 442 in the Saturn section, translating into highly accurate period relations: for Venus (289, 462) and Saturn (427, 442)'"
+     }
+    ]
+   },
+   {
+    "sentence": "But the planet gearing itself is lost. Only clues survive, such as pillars and holes on the main wheel and one stray gear.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "No gearing for such a planetary display survives and all gears are accounted for—with the exception of one 63-toothed gear (r1) otherwise unaccounted for in fragment D."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "There is no surviving direct evidence for the gearing systems that calculated the true Sun and the superior planets."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nature.com/articles/s41598-021-84310-w - 'The Main Drive Wheel, b1, has four spokes with prominent holes, flattened areas and damaged pillars on its periphery ... definitive evidence of a complex epicyclic system' and 'There is no surviving direct evidence for the gearing systems that calculated the true Sun and the superior planets.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Any planet gears you see in a model are a reconstruction.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Also missing are the parts that drove the planetary pointers, leading to debate about exactly how they moved."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Using our identified period relations for all the planets, we have devised new theoretical planetary mechanisms expressing the epicyclic theories, which fit the physical evidence."
+     }
+    ]
+   },
+   {
+    "sentence": "One small fragment, D, holds a lone gear that does not fit the known gear trains.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "No gearing for such a planetary display survives and all gears are accounted for—with the exception of one 63-toothed gear (r1) otherwise unaccounted for in fragment D."
+     },
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "Another, known as Fragment D, features an unexplained disk, 63-tooth gear and plate."
+     }
+    ]
+   },
+   {
+    "sentence": "The 2021 team argues it belonged to a mechanism for Venus.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "It is surely the epicycle for Venus, as previously suggested and strongly reinforced here."
+     },
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "After considerable struggle, we managed to match the evidence in Fragments A and D to a mechanism for Venus, which exactly models its 462-year planetary period relation, with the 63-tooth gear playing a crucial role."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2021, a team at University College London led by Tony Freeth published a model of the whole front display.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In March 2021, the Antikythera Research Team at University College London, led by Freeth, published a new proposed reconstruction of the entire Antikythera Mechanism."
+     },
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "Published in Scientific Reports, the paper from the multidisciplinary UCL Antikythera Research Team reveals a new display of the ancient Greek order of the Universe (Cosmos), within a complex gearing system at the front of the Mechanism."
+     }
+    ]
+   },
+   {
+    "sentence": "It shows the planets on rings around a central Earth, as an inscription on the back cover describes.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "The BCI describes the front display as a Planetarium: a Cosmos arranged in rings, with planets marked by “little spheres” and the Sun as a “little golden sphere” with “ray” and “pointer”"
+     },
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "Inscriptions on the back cover include a description of the cosmos display, with the planets moving on rings and indicated by marker beads."
+     }
+    ]
+   },
+   {
+    "sentence": "Its planetary gearing is the team’s own design, built to fit those clues.",
+    "sources": [
+     {
+      "name": "UCL news release, 12 March 2021 (as published by ScienceDaily)",
+      "url": "https://www.sciencedaily.com/releases/2021/03/210312084716.htm",
+      "quote": "The team then created innovative mechanisms for all of the planets that would calculate the new advanced astronomical cycles and minimize the number of gears in the whole system, so that they would fit into the tight spaces available."
+     },
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Using our identified period relations for all the planets, we have devised new theoretical planetary mechanisms expressing the epicyclic theories, which fit the physical evidence."
+     }
+    ]
+   },
+   {
+    "sentence": "The team writes that it cannot claim the model is a replica of the original.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2021, Scientific Reports 11: 5821 (UCL Antikythera Research Team)",
+      "url": "https://www.nature.com/articles/s41598-021-84310-w",
+      "quote": "Because of the loss of evidence, we cannot claim that our model is a replica of the original"
+     },
+     {
+      "name": "Smithsonian Magazine: Scientists May Have Discovered How the Ancient Greeks' First Computer Tracked the Cosmos (2021)",
+      "url": "https://www.smithsonianmag.com/smart-news/new-research-illuminates-how-antikythera-mechanism-first-computer-may-have-functioned-180977257/",
+      "quote": "However, the researchers don’t yet know if their model would have been feasible, given ancient Greek technology at the time of the mechanism’s creation."
+     }
+    ]
+   },
+   {
+    "sentence": "A 2025 computer simulation suggested that, if the measured gear errors are real, the device would have jammed.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: How Well Did the Mysterious Antikythera Mechanism Actually Work? (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/",
+      "quote": "Szigety and Arenas’ simulation showed that the mechanical errors Edmunds identified would have caused the Antikythera mechanism to fail."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "In 2025, one research team concluded that manufacture error in the original mechanism's gears is too great for the mechanism to have ever worked; they emphasized that the scans they used could be incorrect about the extent of imperfections."
+     }
+    ]
+   },
+   {
+    "sentence": "The study's own authors doubt the errors were really that large, and other experts point out that corrosion has distorted the parts too much for such precise measurements.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: How Well Did the Mysterious Antikythera Mechanism Actually Work? (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/",
+      "quote": "“Any attempt to apply precision measurements on the current condition of the gears [and] axes includes the effect of the deformation,” Aristeidis Voulgaris of the Thessaloniki Directorate of Culture and Tourism in Greece, tells New Scientist."
+     },
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The bronze had turned into atacamite which cracked and shrank when it was brought up from the shipwreck, changing the dimensions of the pieces."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.smithsonianmag.com/smart-news/how-well-did-the-mysterious-antikythera-mechanism-actually-work-180986451/ - 'however, Szigety thinks it's unlikely that the gear box never moved, proposing instead that it didn't have as many mechanical errors as Edmunds concluded.' + https://en.wikipedia.org/wiki/Antikythera_mechanism - 'they emphasized that the scans they used could be incorrect about the extent of imperfections.'"
+     }
+    ]
+   },
+   {
+    "sentence": "No known device matches it for at least a thousand years afterwards.",
+    "sources": [
+     {
+      "name": "Freeth et al. 2006, Nature 444: 587-591 (abstract)",
+      "url": "https://www.nature.com/articles/nature05357",
+      "quote": "Named after its place of discovery in 1901 in a Roman shipwreck, the Antikythera Mechanism is technically more complex than any known device for at least a millennium afterwards."
+     },
+     {
+      "name": "Smithsonian Magazine: What Is the Antikythera Mechanism? (Jo Marchant, 2015)",
+      "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/",
+      "quote": "Nothing as sophisticated, or even close, appears again for more than a thousand years."
+     }
+    ]
+   },
+   {
+    "sentence": "In short, one handle drives a yearly wheel, a pin and slot for the Moon, and spiral dials for calendars and eclipses, while the planets remain reconstructed.",
+    "sources": [
+     {
+      "name": "Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "quote": "The action of turning the hand crank would also cause all interlocked gears within the mechanism to rotate, resulting in the simultaneous calculation of the position of the Sun and Moon, the moon phase, eclipse, and calendar cycles, and perhaps the locations of planets."
+     },
+     {
+      "name": "Freeth et al. 2008, Nature 454: 614-617 (abstract)",
+      "url": "https://www.nature.com/articles/nature07130",
+      "quote": "The upper back dial is a 19-year calendar, based on the Metonic cycle, arranged as a five-turn spiral. The lower back dial is a Saros eclipse-prediction dial, arranged as a four-turn spiral of 223 lunar months, with glyphs indicating eclipse predictions."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "A bronze gear with 223 teeth the size of a dinner plate (the largest gear is about 13 cm; 223 is the month count of the Saros spiral dial, and the tooth count of the largest gear is a reconstruction).",
+   "The case measured 34 cm by 18 cm (the size is uncertain and sources give different estimates: 34 x 18 x 9 cm, 315 x 190 x 100 mm, 33 x 18 x 10 cm).",
+   "The 2005 scans revealed 35 meshing gears (only about 30 survive; higher totals belong to reconstructions).",
+   "The wreck lay at 45 metres off Point Glyphadia and the divers came from Symi (only one source, Wikipedia, found).",
+   "Next comparable geared machines appeared only in 14th-century Europe, a 1,500-year gap (independent sources say 'at least a millennium'; simpler geared calendars existed in Byzantium and the Islamic world).",
+   "The Moon moves fastest at perigee and slowest at apogee (true, but only one source quoted, so the script says only that it speeds up and slows down).",
+   "The 2021 UCL model uses 69 gears in total (only the Scientific Reports paper states it).",
+   "The 2022 study aligned the Saros and Metonic cycles on the winter solstice of 178 BC (the arXiv abstract argues from lunar cycles, the Saros/Exeligmos apokatastasis and the parapegma, not the Metonic cycle)."
+  ]
+ }
+}
