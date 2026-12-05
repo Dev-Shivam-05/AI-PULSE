@@ -124,3 +124,13 @@
 3. **6 Dec after ~11:45 IST:** rename the World channel to "World Mechanisms" in Studio.
 4. **Optional:** a Gemini key with billing for this PC, so the live narration stops using the
    template.
+
+## Update 2026-12-05 23:59 IST
+- KPI: `TOTAL_VIEWS 26519` (ToolDojo 26,519; +129 since 10:47). Clones still 0 on the About panel.
+- All six clone videos scheduled for 19:30-23:30 are public (oEmbed 200): `-X_LM1gFEm4`,
+  `2E0BX0pejzQ`, `jycT3q_2-B4`, `GKMCTXsoEtE`, `HjE5NKIfx4I`, `IU-Dy4c6R-k`.
+- Both branches are on origin (`growth-c6-1205` at 481560f, `v3-clones-clean` at 8d37ce3).
+  The new live title and localizations act only after `growth-c6-1205` is merged to main.
+- ToolDojo live: still NOT public. The keeper ran at 12:42 UTC, but `@tooldojo/live` points at the
+  channel page and the encoder log shows ffmpeg errors. Next step: check Studio's stream health
+  and dispatch the keeper again.
