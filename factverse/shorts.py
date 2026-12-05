@@ -373,6 +373,12 @@ def make_shorts(content_video, script, words, scene_starts=None,
             r = subprocess.run(caption_args(str(raw), ap.name, str(final), speed),
                                cwd=str(ap.parent), capture_output=True, text=True, timeout=600)
             done = r.returncode == 0 and final.exists() and final.stat().st_size > 10000
+            if not done and speed != 1.0:
+                # the stretch must never cost the captions: burn them at normal pace instead
+                print("    ↻ slower caption pass failed; burning captions at normal pace")
+                r = subprocess.run(caption_args(str(raw), ap.name, str(final)),
+                                   cwd=str(ap.parent), capture_output=True, text=True, timeout=600)
+                done = r.returncode == 0 and final.exists() and final.stat().st_size > 10000
             if not done:
                 try:
                     (fv.LOGS / "shorts_error.log").write_text((r.stderr or "")[-2000:], encoding="utf-8")

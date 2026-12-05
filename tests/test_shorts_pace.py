@@ -73,3 +73,38 @@ def test_native_short_synthesizes_slower(monkeypatch):
                         lambda t, out, voice=None, speed=None: seen.update(speed=speed) or out)
     ns.voice("hello")
     assert seen["speed"] == 0.98
+
+
+def test_a_failed_slow_pass_still_ships_a_captioned_short(monkeypatch, tmp_path):
+    from factverse import shorts
+    calls = []
+
+    class Done:
+        stderr = "boom"
+
+        def __init__(self, rc):
+            self.returncode = rc
+
+    def run(cmd, **kw):
+        vf = cmd[cmd.index("-vf") + 1]
+        calls.append(vf)
+        if "setpts" in vf:
+            return Done(1)
+        out = Path(cmd[-1])
+        (out if out.is_absolute() else Path(kw["cwd"]) / out).write_bytes(b"0" * 20000)
+        return Done(0)
+
+    monkeypatch.setenv("SHORTS_PACE", "0.98")
+    monkeypatch.setattr(shorts.fv, "TEMP", tmp_path)
+    monkeypatch.setattr(shorts.fv, "SHORTS", tmp_path)
+    monkeypatch.setattr(shorts.subprocess, "run", run)
+    monkeypatch.setattr(shorts, "_ensure_font", lambda: tmp_path)
+    monkeypatch.setattr(shorts, "_wrap_hook", lambda hook, font: ([hook], 60))
+    monkeypatch.setattr(shorts.eng, "dur", lambda p: 100.0)
+    monkeypatch.setattr(shorts.eng, "find_best_moments",
+                        lambda s: [{"scene_num": 1, "hook_text": "A hook"}])
+    out = shorts.make_shorts("long.mp4", {"scenes": [{}, {}]}, [(1.0, 1.5, "word")],
+                             max_count=1, storyboard=False)
+    assert len(out) == 1
+    assert "setpts" in calls[1] and calls[2].startswith("ass=") and "setpts" not in calls[2]
+
