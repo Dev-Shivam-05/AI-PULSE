@@ -19,6 +19,7 @@ import time
 import requests
 
 from factverse import config as fv
+from factverse import keyring
 
 _RETRYABLE = {429, 500, 502, 503, 504}
 # If one model is down/limited, try the next. Order = cheapest/fastest first.
@@ -126,11 +127,29 @@ def _hopeless(retry_after, text) -> bool:
     return (ra.isdigit() and int(ra) > 120) or "Request too large" in str(text or "")
 
 
-def _post(url: str, body: dict, headers: dict, retries: int, label: str):
-    """POST with backoff on 429/5xx; the parsed JSON or None. Never raises."""
-    for attempt in range(retries):
+# a backstop only: each switch benches a key, so a pool runs dry long before this
+_MAX_KEY_SWITCHES = 16
+
+
+def _post(url: str, body: dict, headers: dict, retries: int, label: str, rotate=None):
+    """POST with backoff on 429/5xx; the parsed JSON or None. Never raises.
+
+    `rotate(retry_after, text)` (optional) is asked first on a 429: it benches the key that
+    got it and returns headers carrying the next free key, or None when there is none —
+    then the 429 is handled exactly as without rotation. A switch to another key does not
+    use up an attempt; the pool is finite because every switch benches a key."""
+    attempt, switches = 0, 0
+    while attempt < retries:
         try:
             r = requests.post(url, json=body, headers=headers, timeout=_TIMEOUT)
+            if r.status_code == 429 and rotate is not None and switches < _MAX_KEY_SWITCHES:
+                nh = rotate(r.headers.get("Retry-After"), r.text)
+                if nh:
+                    switches += 1
+                    # keys are named by nothing at all here: the log line must not identify one
+                    print(f"   ↻ {label} HTTP 429 — trying the next API key")
+                    headers = nh
+                    continue
             if r.status_code in _RETRYABLE:
                 ra = r.headers.get("Retry-After")
                 if r.status_code == 429 and _hopeless(ra, r.text):
@@ -140,6 +159,7 @@ def _post(url: str, body: dict, headers: dict, retries: int, label: str):
                     return None
                 wait = min(60, int(ra)) if (ra and ra.isdigit()) else min(45, (2 ** attempt) * 5)
                 time.sleep(wait)
+                attempt += 1
                 continue
             if r.status_code >= 400:
                 # r.text is the provider's error body; the URL and key are never printed
@@ -150,6 +170,7 @@ def _post(url: str, body: dict, headers: dict, retries: int, label: str):
             # requests quotes the URL in its message: print the class only
             print(f"   ⚠️ {label} {type(exc).__name__}")
             time.sleep(min(30, (2 ** attempt) * 3))
+            attempt += 1
         except Exception:
             return None
     return None
@@ -163,9 +184,24 @@ def _openai_once(provider: str, prompt: str, model: str, temperature: float,
         base = str(fv.setting("llm_base_url", "") or base)
         key_env = str(fv.setting("llm_key_env", "") or key_env)
     base = base.rstrip("/")
-    key = os.environ.get(key_env, "").strip()
+    # `<key_env>S` (GROQ_API_KEYS) may hold several keys; with only `<key_env>` set this is
+    # that key, every time — the single-key behaviour is unchanged (factverse/keyring.py)
+    key = keyring.next_key(key_env, model)
     if not key:
         return None
+
+    def _rotate(retry_after, text):
+        # an oversized request is too large for every key: no switch, today's path
+        nonlocal key
+        if "Request too large" in str(text or ""):
+            return None
+        keyring.cool(key_env, key, model, keyring.cool_seconds(retry_after, text))
+        nxt = keyring.next_free(key_env, model)
+        if not nxt or nxt == key:
+            return None
+        key = nxt
+        return {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
+
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "temperature": temperature, "max_tokens": max_tokens}
     # reasoning models (gpt-oss, qwen3) think before answering; a channel may cap it
@@ -175,7 +211,8 @@ def _openai_once(provider: str, prompt: str, model: str, temperature: float,
         body["reasoning_effort"] = effort
     d = _post(f"{base}/chat/completions", body,
               {"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
-              retries, f"{provider} {model}")
+              retries, f"{provider} {model}",
+              rotate=_rotate if keyring.size(key_env) > 1 else None)
     try:
         return _clean_text(d["choices"][0]["message"]["content"]) if d else None
     except (KeyError, IndexError, TypeError):
