@@ -247,3 +247,29 @@ def test_qv3_lower_third_waits_for_a_leading_stat_card(monkeypatch):
     assert ap.lead_card_s([["a"], ["b.mp4", "/t/statcard_02.mp4"]], shares) == 0.0
     assert ap.lead_card_s([["a"]], shares) == 0.0
     assert ap.lead_card_s(None, shares) == 0.0           # never raises
+
+
+# ------------------------------------------------------------------ caption band + contrast (X11, X12)
+def test_qv3_caption_band_filter_args():
+    vf = captions.band_filter(1080)
+    assert vf.endswith(",") and "crop=iw:ih-820:0:820" in vf and "boxblur=10:1" in vf
+    assert "overlay=0:820" in vf and "color=black@0.85" in vf
+    assert captions.band_top_px(1080) == 820
+
+
+def test_qv3_contrast_and_band_check(tmp_path):
+    from factverse import textcheck
+    assert round(textcheck.contrast((255, 255, 255), (0, 0, 0)), 1) == 21.0
+    ass = tmp_path / "c.ass"
+    captions.build_ass([(0.0, 0.4, "Hello"), (0.4, 0.8, "world")], str(ass), box=True)
+    assert textcheck.check_ass_band(str(ass), 1080, 0.85, 820) == []
+    weak = textcheck.check_ass_band(str(ass), 1080, 0.30, 820)
+    assert any("contrast" in p for p in weak)                    # band too thin: fails
+    high = textcheck.check_ass_band(str(ass), 1080, 0.85, 1000)
+    assert any("above the band" in p for p in high)              # caption outside the band
+
+
+def test_qv3_long_render_asks_for_the_band(monkeypatch):
+    import inspect
+    src = inspect.getsource(ap._render_longform)
+    assert 'band=fv.flag("quality_v3")' in src

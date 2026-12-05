@@ -152,6 +152,75 @@ def check_ass(ass_path: str, video_w: int, video_h: int, vertical: bool = False)
     return problems
 
 
+MIN_CONTRAST = 4.5          # WCAG AA for body text (spec X12)
+
+
+def _lum(rgb) -> float:
+    """WCAG relative luminance of an sRGB triple 0-255. PURE."""
+    def ch(c):
+        c = c / 255.0
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def contrast(fg, bg) -> float:
+    a, b = sorted((_lum(fg), _lum(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+def _ass_rgb(colour: str):
+    """&HAABBGGRR -> (r, g, b). PURE."""
+    h = colour.strip().upper().replace("&H", "").rjust(8, "0")[-8:]
+    return int(h[6:8], 16), int(h[4:6], 16), int(h[2:4], 16)
+
+
+def _style_rows(ass_text: str) -> list[dict]:
+    fmt, rows = None, []
+    for line in ass_text.split("[Events]", 1)[0].splitlines():
+        if line.startswith("Format:"):
+            fmt = [f.strip() for f in line[len("Format:"):].split(",")]
+        elif line.startswith("Style:") and fmt:
+            vals = [v.strip() for v in line[len("Style:"):].split(",", len(fmt) - 1)]
+            if len(vals) == len(fmt):
+                rows.append(dict(zip(fmt, vals)))
+    return rows
+
+
+def check_ass_band(ass_path: str, video_h: int, band_alpha: float, band_top: int) -> list[str]:
+    """Spec X11/X12: every caption colour (active and pending word) reaches MIN_CONTRAST
+    against the WORST background the band can show (black at band_alpha over pure white),
+    and every caption line sits inside the band (top measured with the font's own ascent +
+    descent, never estimated)."""
+    try:
+        s = Path(ass_path).read_text(encoding="utf-8")
+    except OSError as e:
+        return [f"captions unreadable: {e}"]
+    play_y = int((_PLAYY.search(s) or [0, video_h])[1])
+    k = video_h / max(1, play_y)
+    shade = round(255 * (1 - band_alpha))
+    worst_bg = (shade, shade, shade)
+    problems = []
+    lines = caption_lines(s)
+    max_rows = max([len(p.split("\\N")) for _, p in lines] or [1])
+    for st in _style_rows(s):
+        for key in ("PrimaryColour", "SecondaryColour"):
+            c = contrast(_ass_rgb(st.get(key, "&H00FFFFFF")), worst_bg)
+            if c < MIN_CONTRAST:
+                problems.append(f"caption {key} contrast {c:.1f}:1 < {MIN_CONTRAST}:1 on the band")
+        try:
+            px = float(st.get("Fontsize", 50)) * k
+            bottom = (play_y - float(st.get("MarginV", 0))) * k
+            f = _font(st.get("Fontname", "Arial"), max(1, int(round(px))))
+            asc, desc = f.getmetrics() if f else (px, 0)
+            top = bottom - max_rows * (asc + desc)
+            if top < band_top - 0.5:
+                problems.append(f"caption top {top:.0f} px is above the band ({band_top} px)")
+        except (TypeError, ValueError):
+            problems.append("caption style unreadable")
+    return problems
+
+
 def enforce(problems: list[str], what: str, strict: bool) -> bool:
     """Print the problems; raise in strict mode (the sample renders). True = passed."""
     if not problems:

@@ -268,14 +268,35 @@ def _citation_filters(citations, ass_dir: Path) -> str:
     return "," + ",".join(parts)
 
 
-def burn_ass(video: str, ass: str, citations=None) -> str:
+# spec ai-pulse-quality-v3 X11: under quality_v3 the long-form's caption band (textcheck
+# CAPTION_TOP, 820 of 1080) is a full-width plate: the frame behind it blurred, then black
+# at BAND_ALPHA, so a caption never sits on readable page text (Director review 2026-12-05).
+BAND_ALPHA = 0.85
+BAND_BLUR = 10
+
+
+def band_top_px(video_h: int) -> int:
+    from factverse import textcheck
+    return int(round(video_h * textcheck.CAPTION_TOP["long"] / 1080))
+
+
+def band_filter(video_h: int) -> str:
+    """The blurred, dimmed caption band as a -vf prefix (ends with ','). PURE."""
+    top = band_top_px(video_h)
+    return (f"split[cb0][cb1];[cb1]crop=iw:ih-{top}:0:{top},boxblur={BAND_BLUR}:1[cbb];"
+            f"[cb0][cbb]overlay=0:{top},"
+            f"drawbox=x=0:y={top}:w=iw:h=ih-{top}:color=black@{BAND_ALPHA}:t=fill,")
+
+
+def burn_ass(video: str, ass: str, citations=None, band: bool = False) -> str:
     """Burn karaoke captions (plus optional on-screen source citations) into the
     video (cwd-relative to dodge Windows path bugs)."""
     out = str(video).replace(".mp4", "_cap.mp4")
     ap = Path(ass)
     ff = fv.FFMPEG or "ffmpeg"
     try:
-        vf = f"ass={ap.name}" + _citation_filters(citations, ap.parent)
+        vf = ((band_filter(int(fv.VIDEO_H)) if band else "") + f"ass={ap.name}"
+              + _citation_filters(citations, ap.parent))
         r = subprocess.run(
             [ff, "-y", "-i", str(video), "-vf", vf,
              "-c:v", "libx264", "-preset", "fast", "-crf", "21",

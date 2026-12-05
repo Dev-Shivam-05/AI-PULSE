@@ -39,6 +39,8 @@ this PC on 2026-12-05 (noted). Nothing else is new.
 | X8 | What "fails" means | diagram: no diagram (the scene keeps its clips); captions in the daily run: rebuilt at 3 words per phrase, then `::warning::` (losing the day to one wide caption is worse); the sample renders: `TextCheckError` (strict) |
 | X9 | Fitting | text shrinks in 2 px steps from its start size to the minimum until it fits in <= 2 lines; it never goes below the minimum |
 | X10 | Lower third vs stat card | when scene 2 opens with a stat card, the lower third starts after the card's slot (scene share / clip count) + the usual 0.5 s, not 0.5 s into the scene: it covered the card's label in the first sample |
+| X11 | Caption band (long-form) | the caption band (X5, y 820 to the bottom of 1080) is a full-width plate: the frame behind it blurred (boxblur 10) and covered with black at 0.85, so a caption never sits on readable page text (Director review 2026-12-05: captions over Wikipedia/arXiv text were hard to read) |
+| X12 | Caption contrast | every caption colour (active and pending word) >= 4.5:1 (WCAG AA) against the band's WORST background (black 0.85 over pure white), and every caption line inside the band (top measured with the font's ascent + descent). Part of the caption text check (X8) |
 
 ## Diagrams (`factverse/flowanim.py`, `assets/explainer/flow.html`)
 

@@ -113,9 +113,9 @@ def long_sample() -> int:
     real_check = ap.check_captions
 
     def strict_captions(ass, words):
-        from factverse import textcheck
+        from factverse import captions, textcheck
         out = real_check(ass, words)
-        textcheck.enforce(textcheck.check_ass(out, int(fv.VIDEO_W), int(fv.VIDEO_H)), "long captions", True)
+        textcheck.enforce(textcheck.check_ass(out, int(fv.VIDEO_W), int(fv.VIDEO_H)) + textcheck.check_ass_band(out, int(fv.VIDEO_H), captions.BAND_ALPHA, captions.band_top_px(int(fv.VIDEO_H))), "long captions (size, band, contrast)", True)
         return out
     ap.check_captions = strict_captions
     OUT.mkdir(parents=True, exist_ok=True)

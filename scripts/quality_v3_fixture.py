@@ -71,7 +71,7 @@ LONG = {
          "database returns the closest matches, often the top 5. Closest means the smallest angle "
          "between two lists of numbers, a measure called cosine similarity. They are pasted into the prompt next to your "
          "question, and the model writes an answer grounded in that text, with sources."},
-        {"scene_num": 4, "narration": "Picture a support bot asked about refunds. It pulls the 3 "
+        {"scene_num": 4, "narration": "Picture a shop's support bot built on RAG, asked about refunds. It pulls the 3 "
          "paragraphs of the policy that mention refunds, so the answer quotes the policy instead of guessing. "
          "That is why a good RAG answer can show you its source."},
         {"scene_num": 5, "narration": "It is also where RAG fails. If the right chunk is never retrieved, the "

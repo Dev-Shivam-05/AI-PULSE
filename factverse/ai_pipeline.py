@@ -2589,14 +2589,20 @@ def check_captions(ass: str, words: list) -> str:
     too the run says so loudly (::warning::) and keeps it - losing the day's video to one
     wide caption is worse than the caption (the fail-soft law)."""
     from factverse import textcheck
-    probs = textcheck.check_ass(ass, int(fv.VIDEO_W), int(fv.VIDEO_H))
+
+    def _probs(path):
+        # X11/X12: contrast against the band's worst background, and inside the band
+        return (textcheck.check_ass(path, int(fv.VIDEO_W), int(fv.VIDEO_H))
+                + textcheck.check_ass_band(path, int(fv.VIDEO_H), captions.BAND_ALPHA,
+                                           captions.band_top_px(int(fv.VIDEO_H))))
+    probs = _probs(ass)
     if not probs:
         print("  ✅ text check: captions pass")
         return ass
     retry = captions.build_ass(words, str(fv.TEMP / "captions.ass"), play_w=captions.LAYOUT_W,
                                play_h=captions.LAYOUT_H, box=brandpack.on(), max_words=3,
                                max_gap=captions.PHRASE_GAP if fv.flag("realism", True) else 0.7)
-    probs = textcheck.check_ass(retry, int(fv.VIDEO_W), int(fv.VIDEO_H))
+    probs = _probs(retry)
     if probs:
         print(f"::warning::captions fail the text check: {probs[0]}")
     else:
@@ -2765,7 +2771,7 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         for i in (1, len(starts) // 2, len(starts) - 2):
             cites.append((starts[i] + 0.4, starts[i] + 6.4, src_chip))
     cites = cohort_label_chip(script, starts) + cites
-    video = captions.burn_ass(video, ass, citations=cites)
+    video = captions.burn_ass(video, ass, citations=cites, band=fv.flag("quality_v3"))
     if not arm:
         # spec ai-pulse-maic brand pack: the lower third, once, early in scene 2 (content
         # timeline - the sting / cold-open reorder below carries it along)
