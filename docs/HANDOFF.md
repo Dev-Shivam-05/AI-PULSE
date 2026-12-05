@@ -10,6 +10,23 @@ passes the fact and frame checks. Spec `docs/spec/v3-CL.6-release-gate.md`.
 - Live slots registered (`AI-PULSE Clone live <id>`); live is not enabled on any channel yet.
 - Dated plans are cut even when the source states them (rule 18a).
 
+## 07:25 update — the three known defects (Director order)
+Read back from the API at 07:02:
+| Old | New | Public (IST) | Proof |
+|---|---|---|---|
+| world long `d9zN0HYePVQ` (private, no time) | `jycT3q_2-B4` | 5 Dec 21:30 | money paragraph spoken once (scenes 18-19 dropped), 0 labels, 1/24 off-topic frame (Suez bridge) |
+| world board `bPnOu3z8KpM` (private, no time) | `7a0ig_ROrUA` | 6 Dec 07:00 | same checked board + narration, 4 boxes at ~1/14/22/26 s of 33 s |
+| history long `plg60HrLYdE` | **unchanged** | 5 Dec 20:30 | 3 re-renders, 0 "Filter:", but each had 2/24 off-topic frames (bar <= 1) |
+
+`IU-Dy4c6R-k` and the new board link `jycT3q_2-B4`. The new world long has no custom thumbnail
+(the channel still needs youtube.com/verify). Best history candidate (pass 3, metadata matches):
+`output/cl-history/videos/Silk_Road_6400_km_Relay_Trade_20261205_070821_final.mp4`; to swap it in:
+`py -3 scripts/clone_rerender.py cl-history plg60HrLYdE --upload long`, then
+`py -3 scripts/clone_release.py cl-history --cancel plg60HrLYdE`, then `--relink`.
+Code: label strip + duplicate-scene drop for every clone script, subject in every image search with
+both words of a two-word subject, no borrowed entity pools, era rule in the still screen, board
+refused when a step cue is not spoken. `scripts/clone_rerender.py` re-renders from a gate record.
+
 ## Scheduled for 5 Dec (IST), read back from YouTube at 05:10
 | Channel | Long | Shorts |
 |---|---|---|
