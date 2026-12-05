@@ -1,0 +1,29 @@
+{
+  "channel": "cl-history",
+  "slug": "silk_road_sleep_v1",
+  "title": "The Silk Road, Slowly",
+  "youtube_title": "The Silk Road for Sleep: A Calm Journey from Chang'an to Byzantium (1 Hour)",
+  "description_intro": "A slow, calm journey along the Silk Road, told in nine quiet chapters: from the gates of Chang'an, through the desert oases and the markets of Samarkand, to the silk workshops of Byzantium. No music, no sudden sounds - a soft background hum and a gentle voice, for listening, studying or falling asleep.",
+  "tags": ["silk road", "history for sleep", "sleep history", "silk road history", "history documentary", "calm history", "boring history for sleep", "chronicle lane"],
+  "hashtags": "#History #HistoryForSleep #SilkRoad",
+  "chapters": [
+    {"title": "The Gates of Chang'an", "wiki": "Chang'an", "focus": "Chang'an as the eastern starting point of the Silk Road: the city, its markets and its place in Han and Tang China.",
+     "image_queries": ["Chang'an Tang dynasty", "Xi'an city wall", "Tang dynasty painting"], "topic_words": ["chang", "xi'an", "tang", "han", "xian"]},
+    {"title": "The Hexi Corridor and Dunhuang", "wiki": "Dunhuang", "focus": "Dunhuang as the gateway oasis at the edge of the desert, and the Mogao Caves.",
+     "image_queries": ["Mogao Caves", "Dunhuang", "Crescent Lake Dunhuang"], "topic_words": ["dunhuang", "mogao", "gansu"]},
+    {"title": "Across the Taklamakan", "wiki": "Taklamakan_Desert", "focus": "The desert itself, the routes around its edges and the oasis towns along them.",
+     "image_queries": ["Taklamakan Desert", "Taklamakan dunes", "Tarim Basin"], "topic_words": ["taklamakan", "tarim", "desert", "xinjiang"]},
+    {"title": "The Markets of Kashgar", "wiki": "Kashgar", "focus": "Kashgar as a meeting point of routes at the western end of the Tarim Basin.",
+     "image_queries": ["Kashgar old town", "Kashgar bazaar", "Id Kah Mosque"], "topic_words": ["kashgar", "kashi", "id kah"]},
+    {"title": "Samarkand and the Sogdian Traders", "wiki": "Sogdia", "focus": "The Sogdians as the great merchants of the Silk Road, and their cities around Samarkand.",
+     "image_queries": ["Sogdian", "Afrasiyab mural", "Samarkand Registan"], "topic_words": ["sogdian", "sogdia", "samarkand", "afrasiyab", "panjakent"]},
+    {"title": "A Night at the Caravanserai", "wiki": "Caravanserai", "focus": "Caravanserais: the roadside inns where travellers and animals rested, how they were built and used.",
+     "image_queries": ["caravanserai", "caravanserai courtyard", "Sultan Han caravanserai"], "topic_words": ["caravanserai", "han", "khan", "inn"]},
+    {"title": "Silk, Paper and the Exchange of Ideas", "wiki": "Silk_Road_transmission_of_Buddhism", "focus": "How Buddhism travelled along the routes with monks and merchants.",
+     "image_queries": ["Bezeklik Thousand Buddha Caves", "Kizil Caves", "Gandhara Buddha"], "topic_words": ["buddh", "bezeklik", "kizil", "gandhara", "monk"]},
+    {"title": "The Silk Workshops of Byzantium", "wiki": "Byzantine_silk", "focus": "Silk in the Byzantine Empire: how silkworms reached it and how silk was made and controlled there.",
+     "image_queries": ["Byzantine silk", "Byzantine textile", "Constantinople mosaic"], "topic_words": ["byzantine", "silk", "constantinople", "textile"]},
+    {"title": "The Long Road Grows Quiet", "wiki": "Silk_Road", "focus": "The Silk Road as a whole network, and how the overland routes gradually declined. Close the journey calmly.",
+     "image_queries": ["Silk Road map", "Bactrian camel caravan", "Silk Road caravan"], "topic_words": ["silk road", "caravan", "camel", "route"], "max_chars": 16000}
+  ]
+}
