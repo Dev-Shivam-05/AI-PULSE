@@ -6546,5 +6546,51 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-05T11:20:51.402340",
+    "title": "FantasticML: AI Research Benchmarks 48 Tasks",
+    "description": "Everyone's talking about AI breakthroughs, but how do we know they're real? The source blog, bair.berkeley.edu, reveals a project called FantasticML that's changing how we verify AI progress. Forget simple reproduction of papers; this is about tackling genuine research questions. By the end, you'll understand why this expert-verified benchmark is crucial for the future of AI development and what it means for the machines we use every day.\n\nWe dive into the core of FantasticML, explaining its 48 meticulously crafted tasks. Learn how these tasks push the boundaries of machine learning and why they're designed to test true research capabilities, not just replication. Discover the rigorous expert involvement that ensures trustworthiness and how frontier AI agents are now surpassing human experts on these challenging problems. This isn't just about theoretical advancements; it's about building more capable and reliable AI for all of us.\n\n#AI #MachineLearning #Tech #ArtificialIntelligence #Research #AIBenchmark #FutureOfAI #ToolDojo\n\nSource: https://bair.berkeley.edu/blog/2026/12/05/fantasticml/\n\nChapters:\n0:00 AI Superhuman Progress\n1:30 Research Question Focus\n3:05 Expert Review Insights\n4:34 Job Implications\n6:16 Remember FantasticML\n\n▶ Watch next: https://youtube.com/watch?v=fcNc3rY7vmI",
+    "tags": [
+      "AI",
+      "Machine Learning",
+      "Artificial Intelligence",
+      "AI Research",
+      "Benchmark",
+      "FantasticML",
+      "Deep Learning",
+      "Tech News",
+      "AI Development",
+      "Computer Science",
+      "ai news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/FantasticML_AI_Research_Benchmarks_48_Tasks_20261205_110207_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261205_110804.mp4",
+      "output/shorts/short_2_20261205_110910.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261205_110701.jpg",
+    "youtube_url": "https://youtube.com/watch?v=HJYfVm4S-d0",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=pKy0_gfHvyM",
+      "https://youtube.com/watch?v=JWCMojhFFgY"
+    ],
+    "shorts_meta": [
+      {
+        "title": "FantasticML benchmarks 48 AI tasks #Shorts",
+        "description": "FantasticML's AI research benchmark covers 48 distinct tasks, showcasing performance across a wide range of AI capabilities.",
+        "instagram_caption": "🚀 See how AI models perform across 48 different tasks. FantasticML's research provides a clear benchmark for AI development. Follow @tooldojo! #AI #MachineLearning #FantasticML #Research #Benchmark #Tech #Innovation #ArtificialIntelligence #DataScience #AICapabilities #Performance #Tasks #FutureOfAI #AIProgress #TechTrends #DeepLearning #ComputerVision #NLP #Robotics #AITesting"
+      },
+      {
+        "title": "48 AI tasks measured by FantasticML #Shorts",
+        "description": "This clip highlights FantasticML's benchmark of 48 AI tasks, detailing the evaluation metrics used.",
+        "instagram_caption": "📊 Discover the AI landscape through 48 task benchmarks. FantasticML's work offers insights into AI model strengths and weaknesses. Follow @tooldojo! #AI #MachineLearning #FantasticML #Benchmark #AIResearch #Tech #ArtificialIntelligence #DataScience #AIModels #PerformanceMetrics #Evaluation #TechInnovation #FutureTech #AIAdvancements #DigitalTransformation #MachineLearningModels #AIIndustry #AITools #Innovation #AISolutions"
+      }
+    ],
+    "format": "news",
+    "status": "PUBLISHED"
   }
 ]
