@@ -1,0 +1,1814 @@
+{
+ "slug": "dam_electricity",
+ "channel": "cl-world",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "5Barqlu-o4w",
+  "uploaded": "2026-12-06 00:16:52",
+  "publish_at": "2026-12-06T16:00:00Z",
+  "channel": "cl-world",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=5Barqlu-",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-06T16:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T18:46:53Z",
+   "video_id": "5Barqlu-o4w",
+   "kind": "long",
+   "publish_at": "2026-12-06T16:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-06T16:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the full script against its two-source claims and the independent verifier's fixes; contact sheet, chapter/end card frames, thumbnail at 168 px, loudness (-15.1 LUFS, -0.4 dBTP) and ASR read-back (>=0.987 per chapter) checked",
+   "evidence": "growth/explainers/dam_electricity.json"
+  }
+ },
+ "qa": {
+  "duration_min": 9.94,
+  "integrated_lufs": "-15.1",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "46.866667",
+    "50.1"
+   ],
+   [
+    "591.166016",
+    "596.132682"
+   ]
+  ],
+  "contact_sheet": "C:\\a3work\\dam_electricity\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.994,
+     "diffs": [
+      [
+       "snowmelt",
+       "snow melt"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.989,
+     "diffs": [
+      [
+       "nine",
+       "9"
+      ],
+      [
+       "eight",
+       "8"
+      ],
+      [
+       "near",
+       "under"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.987,
+     "diffs": [
+      [
+       "thirty",
+       "30"
+      ],
+      [
+       "wide head",
+       "widehead"
+      ],
+      [
+       "wide head",
+       "widehead"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.991,
+     "diffs": [
+      [
+       "pumped",
+       "pump"
+      ],
+      [
+       "pumped",
+       "pump"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "Pumped storage is the dominant form of energy storage on the grid today.",
+    "severity": "high",
+    "problem": "Outdated superlative. The DOE page is old. In the United States, battery storage has overtaken pumped storage in power capacity: about 22 gigawatts of pumped storage (EIA, 2022) against nearly 52 gigawatts of batteries by mid-2026 (EIA, August 7, 2026). This is a US-spelling channel, so a US viewer hears 'today' as US-current, and the claim is false by the usual capacity measure. Pumped storage may still lead in stored energy, but the sentence does not say that and no source in the draft does.",
+    "fix": "Pumped storage is one of the oldest and biggest ways to store energy on the grid, although in the United States, big batteries now have more capacity.",
+    "source": "https://www.eia.gov/todayinenergy/detail.php?id=67925 (Aug 7, 2026): 'During the first six months of 2026, operators added another 8.3 GW of battery storage capacity ... reaching nearly 52 GW of nameplate battery storage capacity.' + https://www.eia.gov/energyexplained/electricity/energy-storage-for-electricity-generation.php: pumped-storage systems had 'a combined total nameplate power capacity of about 22,008 MW' (2022)"
+   },
+   {
+    "sentence": "Drought has cut Hoover's output by roughly 30 percent.",
+    "severity": "medium",
+    "problem": "The sources measure two different things from two different years. Reclamation (news release, May 21, 2026) says GENERATION has fallen about 30 percent, with no baseline. Circle of Blue (May 24, 2016) says generating CAPACITY was down 30 percent from a full lake. The 2016 capacity figure does not support a 2026 output claim. Only the Reclamation release supports the sentence as worded, and it gives no baseline, so attribute the number to Reclamation and drop the Circle of Blue source from this claim.",
+    "fix": "Reclamation says the drought has cut the dam's generation by about thirty percent.",
+    "source": "https://www.usbr.gov/newsroom/news-release/5340 (May 21, 2026): 'Due to the unprecedented drought, generation has decreased by about 30%.'"
+   },
+   {
+    "sentence": "In August 2026, it fell to its lowest level since it was first filled, about 317 meters above sea level.",
+    "severity": "medium",
+    "problem": "The August 7 reading (1,040.4 feet) is real and is confirmed by AP/PBS, ABC and Wikipedia. It was the day the lake broke the July 2022 record of 1,040.58 feet, but it was not the low point. Reclamation's own end-of-month table shows the lake kept falling: 1,038.83 feet at the end of August and 1,037.80 feet at the end of September 2026. Wikipedia, citing Reclamation daily data, gives about 1,037.2 feet on October 22. Stated as the record low with that figure, the sentence is outdated by early December 2026. (The lake had recovered to about 1,041.4 feet by December 4.)",
+    "fix": "In August 2026, it broke its 2022 record, and by the fall it had sunk to about 316 meters above sea level, its lowest since it was first filled.",
+    "source": "https://www.usbr.gov/lc/region/g4000/hourly/mead-elv.html, 2026 end-of-month row: '1065.37 1066.14 1062.05 1056.32 1050.00 1044.58 1041.10 1038.83 1037.80 1038.85 1041.35' (Sep = 1,037.80 ft = about 316.3 m) + https://www.pbs.org/newshour/nation/lake-mead-hits-historic-low-water-level-as-colorado-river-struggles (AP, Aug 8, 2026): '1,040.4 feet ... just below the elevation of 1,040.58 feet recorded on July 28, 2022'"
+   },
+   {
+    "sentence": "That is nearly 60 meters below its high-water line.",
+    "severity": "low",
+    "problem": "This is the writer's own arithmetic. 1,229 minus 1,040.4 is 188.6 feet, or 57.5 meters. 'Nearly 60' rounds that up by 2.5 meters. If the previous sentence is fixed to the fall low of about 1,037.8 feet, the gap is 191.2 feet, or 58.3 meters, and 'nearly 60' is fine. Note that 1,229 feet is Reclamation's design high-water line: the lake has never stood there (record high about 1,225 feet in 1983).",
+    "fix": "Keep the sentence as is if the previous sentence uses the fall low. If it keeps the August figure, use: That is about 57 meters below its high-water line.",
+    "source": "https://www.usbr.gov/lc/hooverdam/faqs/lakefaqs.html: 'The high-water line is at 1,229 feet above sea level.'"
+   },
+   {
+    "sentence": "Together, the units can produce about 2,080 megawatts at full power.",
+    "severity": "medium",
+    "problem": "2,080 megawatts is nameplate capacity. Said in the present tense, the sentence implies the plant can reach it now, which contradicts chapter 4. With the lake near 1,040 feet, Reclamation's 2026 release says capacity 'could drop from earlier estimates of 1,302 megawatts to just 382 megawatts' at 1,035 feet. Circle of Blue (2016) already put capacity 30 percent below a full lake.",
+    "fix": "Together, the units are rated at about 2,080 megawatts, though with today's low lake they cannot reach that.",
+    "source": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html: 'The plant has a nameplate capacity of about 2,080 megawatts.' + https://www.usbr.gov/newsroom/news-release/5340: 'Hoover Dam's capacity could drop from earlier estimates of 1,302 megawatts to just 382 megawatts'"
+   },
+   {
+    "sentence": "In an average year, the dam generates about 4 billion kilowatt-hours, enough to serve about 1.3 million people.",
+    "severity": "medium",
+    "problem": "This is a long-term historical average (the same FAQ gives about 4.2 billion for 1947 to 2008). Placed next to the 30 percent cut in chapter 4, it reads as current output. Recent years are well below it.",
+    "fix": "Over its history, the dam has averaged about 4 billion kilowatt-hours a year, enough to serve about 1.3 million people.",
+    "source": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html: 'generates, on average, about 4 billion kilowatt-hours of hydroelectric power each year ... enough to serve 1.3 million people' (separate answer: 1947 to 2008 average about 4.2 billion)"
+   },
+   {
+    "sentence": "After five were installed, Hoover could keep generating with the lake as low as about 290 meters above sea level.",
+    "severity": "medium",
+    "problem": "This implies the whole plant runs down to 950 feet. Reclamation (2026) says the older turbines suffer severe cavitation damage below 1,035 feet, and only the wide-head units 'can continue operating to elevations near 950 feet'. The 950-foot figure is the minimum power pool, reached only through the wide-head units.",
+    "fix": "After five were installed, the lowest lake level for making power dropped to about 290 meters above sea level, though only the wide-head units can run well that low.",
+    "source": "https://www.usbr.gov/newsroom/news-release/5340: 'older turbines are expected to sustain severe cavitation damage below Lake Mead's elevation of 1,035 feet' and 'Wide-head turbines, however, can continue operating to elevations near 950 feet without excessive damage' + https://en.wikipedia.org/wiki/Hoover_Dam: 'To lower the minimum power pool elevation from 1,050 to 950 feet ... five wide-head turbines ... were installed.'"
+   },
+   {
+    "sentence": "After the dam was finished, the two inner tunnels were plugged partway with concrete.",
+    "severity": "low",
+    "problem": "Neither source dates the inner-tunnel plugs. Wikipedia's 'Following the completion of the dam' refers to the OUTER tunnels. Plugging went on through 1935 and 1936, and one bypass-tunnel plug was still unfinished when the government accepted the dam on March 1, 1936. 'After the dam was finished' is unsupported.",
+    "fix": "Later, the two inner tunnels were plugged partway with concrete.",
+    "source": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html: 'The inner tunnels were plugged with concrete approximately one-third their length below the canyon wall inlets' (no date)"
+   },
+   {
+    "sentence": "It is the largest reservoir in the United States.",
+    "severity": "low",
+    "problem": "True only by capacity. Wikipedia says 'in terms of water capacity'. At the 2026 record low, Lake Mead held only about a quarter of its capacity, so the unqualified claim jars with chapter 4.",
+    "fix": "It is the largest reservoir in the United States by capacity.",
+    "source": "https://en.wikipedia.org/wiki/Lake_Mead: 'It is the largest reservoir in the US in terms of water capacity.'"
+   },
+   {
+    "sentence": "Its spinning part, the rotor, carries a series of magnets.",
+    "severity": "low",
+    "problem": "Reclamation's FAQ says the rotor is 'a series of electromagnets, also called poles', not permanent magnets. A viewer may picture fridge-style magnets.",
+    "fix": "Its spinning part, the rotor, carries a ring of electromagnets.",
+    "source": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html: 'The rotor is a series of electromagnets, also called poles.'"
+   },
+   {
+    "sentence": "Engineers estimate the raw power by multiplying the flow by the head.",
+    "severity": "low",
+    "problem": "Flow times head gives a quantity proportional to power, not power itself. The formula also needs the weight of water (and efficiency for real output). Acceptable as a simplification, but 'proportional' is more accurate.",
+    "fix": "Engineers estimate the raw power from the flow multiplied by the head, scaled by the weight of the water.",
+    "source": "https://en.wikipedia.org/wiki/Hydroelectricity: power formula P = -eta (m dot) g delta h"
+   }
+  ],
+  "checked_urls": 29,
+  "notes": "Opened 24 of the draft's source URLs. The USBR pamphlet PDF downloaded but no text could be extracted, and Britannica returned 403, so 22 were actually read. Also opened 5 extra Reclamation and EIA pages, plus one S&P page that returned 403. That covers well over 30 claims, including every claim with a number or date. Verbatim quotes were confirmed for: the power, tunnel, dam, lake and spillway FAQs; the NPS Hoover article; the Census story; Wikipedia's Hoover Dam and Lake Mead articles (raw wikitext); NASA; DOE; both EIA pages; NPS razorback; The Conversation; CBS; and the 2016 and 2026 news items. The three admitted soft spots: (1) the 30 percent figure stands on the Reclamation May 2026 release alone, because the 2016 source is capacity, not generation. Fixed by attribution. (2) 'Nearly 60 meters' is about 57.5 m from the August figure and fine from the fall low. (3) The August 2026 record is solid (AP/PBS plus ABC plus Reclamation data), but the August 7 reading was not the bottom: the lake fell to about 1,037 to 1,038 feet in September and October. Unclaimed sentences are signposting only ('Two numbers decide...' is supported by claim 3's sources). Minor sourcing notes that need no text change: claim 65's Wikipedia cavitation quote is about the spillways, not the turbines; claim 18's NPS quote is truncated (the full sentence is 'supply electrical power first to its headquarters in Boulder City'), but Wikipedia's 'Control of water was the primary concern' carries the point. Everything else checked out as worded: 17 turbines (9 Arizona, 8 Nevada), 590-foot head, 726.4 feet tall, 660 feet thick at the base, 200,000 cubic feet per second per spillway (about 5,660 cubic meters per second), spillways used only in 1941 and 1983, diversion on November 14, 1932, filling from February 1, 1935, and the LADWP 2018 plan with a pump station 20 miles downstream."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the full script against its two-source claims and the independent verifier's fixes; contact sheet, chapter/end card frames, thumbnail at 168 px, loudness (-15.1 LUFS, -0.4 dBTP) and ASR read-back (>=0.987 per chapter) checked",
+  "date": "2026-12-06 00:16 IST"
+ },
+ "script": {
+  "slug": "dam_electricity",
+  "search_question": "how does a dam work to generate electricity",
+  "youtube_title": "How Does a Dam Make Electricity? Hoover Dam Explained",
+  "alt_titles": [
+   "How a Hydroelectric Dam Works: Inside Hoover Dam",
+   "Why Hoover Dam Makes Less Power When Lake Mead Drops"
+  ],
+  "thumb_text": [
+   "HOW DAMS",
+   "MAKE POWER"
+  ],
+  "description_intro": "A hydroelectric dam turns falling water into electricity, and Hoover Dam shows every step. Follow the water from Lake Mead through the intake towers and penstocks to the Francis turbines and generators, then out to the power lines. You will also see why output falls when the lake drops, how pumped storage works like a battery, and what dams cost the river.",
+  "tags": [
+   "how does a dam work",
+   "how does a hydroelectric dam work",
+   "how does a dam generate electricity",
+   "hydroelectric power explained",
+   "Hoover Dam",
+   "Lake Mead",
+   "Francis turbine",
+   "penstock",
+   "pumped storage hydropower",
+   "how hydropower works",
+   "Hoover Dam power plant",
+   "Lake Mead water level"
+  ],
+  "chapters": [
+   {
+    "title": "How a Dam Makes Electricity",
+    "wiki": "Hydroelectricity",
+    "image_queries": [
+     "Hoover Dam",
+     "Hoover Dam aerial view",
+     "Hoover Dam powerplant",
+     "Hoover Dam transmission lines"
+    ],
+    "topic_words": [
+     "Hoover Dam",
+     "hydroelectric",
+     "Boulder Dam"
+    ],
+    "text": "A hydroelectric dam makes electricity by letting water from a high reservoir fall through a large pipe and spin a turbine. The turbine turns a generator, which rotates magnets past copper coils and produces an electric current.\n\nOur worked example is Hoover Dam, on the Colorado River between Nevada and Arizona. We will follow the water through it, step by step. First, why the height of the water and the amount of it set the power. Then the lake behind the dam, the intakes and the giant pipes. Then the turbines, the generators and the power lines. After that, the spillways that handle too much water, and the bigger problem of too little. Finally, the dam that works like a battery, and the costs that come with any dam."
+   },
+   {
+    "title": "Head and Flow",
+    "wiki": "Hoover_Dam",
+    "image_queries": [
+     "Hoover Dam from downstream",
+     "Black Canyon Colorado River Hoover Dam",
+     "Hoover Dam construction 1934",
+     "Hoover Dam crest Lake Mead"
+    ],
+    "topic_words": [
+     "Hoover Dam",
+     "Boulder Dam",
+     "Black Canyon"
+    ],
+    "text": "Two numbers decide how much power a dam can make. The first is flow, the volume of water moving through the turbines. The second is head, the height the water falls from the lake surface down to the turbines. The greater the flow and the higher the head, the more electricity a plant can produce.\n\nWhy does height matter? A reservoir stores water high up, and that height is stored energy, waiting to be released. A higher head also means more water pressure pushing on the turbine blades. Engineers estimate the raw power from the flow multiplied by the head, scaled by the weight of the water. Double either one, and the power roughly doubles.\n\nHoover Dam shows both at work. It stands in Black Canyon, about 48 kilometers southeast of Las Vegas. It was built between 1931 and 1936, during the Great Depression.\n\nThe dam is about 221 meters tall, roughly the height of a 60-story building. At its base, it is about 200 meters thick. It is an arch-gravity dam. Its sheer weight resists the water, and its upstream curve directs much of the water's force into the rock walls of the canyon.\n\nThat height buys head. When the lake is full, the water can fall about 180 meters before it reaches the turbines.\n\nPower was not even the dam's main job. It was built mainly to control the Colorado's floods and to store water for farms and cities. Electricity was a secondary benefit, and power sales repaid the dam's construction loan."
+   },
+   {
+    "title": "Lake Mead and the Penstocks",
+    "wiki": "Lake_Mead",
+    "image_queries": [
+     "Hoover Dam intake towers",
+     "Lake Mead from Hoover Dam",
+     "Hoover Dam diversion tunnel",
+     "Hoover Dam penstock"
+    ],
+    "topic_words": [
+     "Lake Mead",
+     "intake tower",
+     "penstock",
+     "Hoover Dam"
+    ],
+    "text": "Behind the dam lies Lake Mead, the reservoir that supplies both the head and the flow. It is the largest reservoir in the United States by capacity. When full, it stretches about 180 kilometers, or 110 miles, up the old river canyon.\n\nThe lake is named after Elwood Mead, a commissioner of the Bureau of Reclamation. It began filling in 1935, even before the last concrete was poured. Most of its water starts as snowmelt in the Rocky Mountains, carried down by the Colorado River.\n\nWater leaves the lake through intake towers that stand in the reservoir, just upstream of the dam. Gates in the towers, raised and lowered by electric hoists, let the water in.\n\nFrom the towers, the water drops into four huge steel pipes called penstocks, two on each side of the river. They run through tunnels in the canyon walls, narrowing as they descend toward the powerhouse.\n\nSome of those tunnels have a history. To build the dam on a dry riverbed, workers first drove four diversion tunnels through the canyon walls, two on each side. In 1932, the river began flowing through them, around the construction site. Later, the two inner tunnels were plugged partway with concrete. Beyond the plugs, they now carry the steel pipes that link the intake towers to the power plant.\n\nSo the same tunnels that once carried the river around the dam now carry it to the turbines. By the time the water reaches the bottom, it has dropped as much as 180 meters, and it arrives under great pressure."
+   },
+   {
+    "title": "Turbines and Generators",
+    "wiki": "Francis_turbine",
+    "image_queries": [
+     "Hoover Dam generators",
+     "Hoover Dam powerhouse interior",
+     "Francis turbine runner",
+     "Francis turbine"
+    ],
+    "topic_words": [
+     "generator",
+     "Francis turbine",
+     "powerplant",
+     "Hoover Dam"
+    ],
+    "text": "At the bottom, the water reaches the powerhouse, a U-shaped building at the foot of the dam. Inside are 17 main turbines, nine on the Arizona side and eight on the Nevada side.\n\nThey are Francis turbines, a design named after the engineer James B. Francis. Picture a wheel with curved blades, called the runner, inside a spiral-shaped casing. Water enters around the outside edge of the runner and leaves through its center. On the way, it pushes on the curved blades and spins the runner.\n\nAround the runner sits a ring of adjustable wicket gates. Opening or closing them controls how much water flows through, and so how much power the unit makes. Each turbine turns a vertical shaft connected to its generator.\n\nThe generator is where motion becomes electricity. Its spinning part, the rotor, carries a ring of electromagnets. Around it sits the stator, a stationary frame wound with copper wire. As the magnets sweep past the copper coils, they drive an electric current through the wire. Michael Faraday discovered this effect, called electromagnetic induction, in 1831.\n\nBefore the power leaves, transformers raise its voltage. High voltage lets electricity travel long distances through power lines more efficiently. Near towns and cities, substations lower the voltage again for homes and businesses. Hoover's power goes to utilities in Nevada, Arizona and California.\n\nTogether, the units are rated at about 2,080 megawatts, though with today's low lake they cannot reach that. Over its history, the dam has averaged about 4 billion kilowatt-hours a year, enough to serve about 1.3 million people."
+   },
+   {
+    "title": "Spillways and a Shrinking Lake",
+    "wiki": "Lake_Mead",
+    "image_queries": [
+     "Hoover Dam spillway",
+     "Hoover Dam spillway 1983",
+     "Lake Mead bathtub ring",
+     "Lake Mead low water"
+    ],
+    "topic_words": [
+     "spillway",
+     "Lake Mead",
+     "Hoover Dam",
+     "drought"
+    ],
+    "text": "After the turbines, the water flows out into the Colorado River below the dam. It has given up energy, but it has not been used up, and it continues downstream to farms and cities.\n\nBut what if the lake gets too full? Hoover has two spillways, one on each side of the canyon. They work like the overflow hole in a bathtub, so rising water drains away instead of going over the top. Each spillway can carry about 5,700 cubic meters of water per second. They have been used only twice: for a test in 1941 and during floods in 1983. Both times, the rushing water damaged the concrete linings of the spillway tunnels.\n\nToday the opposite problem worries engineers. Since 2000, long drought and heavy demand for the river's water have drained Lake Mead.\n\nIn August 2026, it broke its 2022 record, and by the fall it had sunk to about 316 meters above sea level, its lowest since it was first filled. That is nearly 60 meters below its high-water line.\n\nA lower lake means less head, so the same water falls a shorter distance and pushes with less pressure. As the lake has dropped, the dam's output has fallen with it. Reclamation says the drought has cut the dam's generation by about thirty percent.\n\nLow water also brings cavitation. Pressure changes create vapor bubbles on the turbine blades, and when the bubbles collapse they shake and damage the machine. Reclamation warns that its older turbines face severe cavitation damage if the lake keeps falling. The answer is the wide-head turbine, designed to run smoothly at low lake levels. After five were installed, the lowest lake level for making power dropped to about 290 meters above sea level, though only the wide-head units can run well that low."
+   },
+   {
+    "title": "Pumped Storage and Trade-offs",
+    "wiki": "Pumped-storage_hydroelectricity",
+    "image_queries": [
+     "pumped-storage hydroelectric plant",
+     "Raccoon Mountain Pumped-Storage Plant",
+     "Bath County Pumped Storage Station",
+     "razorback sucker"
+    ],
+    "topic_words": [
+     "pumped storage",
+     "reservoir",
+     "Xyrauchen",
+     "Lake Mead"
+    ],
+    "text": "A dam can also work as a battery. A pumped-storage plant has two reservoirs, one higher than the other. When electricity demand is low, it pumps water up to the higher reservoir. When demand peaks, it lets the water fall back through turbines to make power. The same machines usually do both jobs, working as pumps one way and as turbines the other.\n\nIt is not free energy. A pumped-storage plant uses more electricity to pump water up than it gets back. But it shifts energy from quiet hours to busy ones. Pumped storage is one of the oldest and biggest ways to store energy on the grid, although in the United States, big batteries now have more capacity. In 2018, Los Angeles's city utility explored a plan to add this to Hoover Dam. Wind and solar power would run a pump station about 32 kilometers downstream, sending water back up to Lake Mead.\n\nDams also carry costs. A reservoir traps much of the sediment a river once carried, and the clearer river below the dam changes. On the Colorado, native fish such as the razorback sucker declined after the dams were built, and it is now listed as endangered. At many dams, turbines kill some of the fish that pass through them. In the desert heat, Lake Mead also loses a large amount of water to evaporation every year. On the other side of the ledger, a hydropower plant does not directly emit air pollution.\n\nSo a dam turns height into electricity: the higher the lake and the bigger the flow, the more power its turbines and generators can deliver."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "A hydroelectric dam makes electricity by letting water from a high reservoir fall through a large pipe and spin a turbine.",
+    "sources": [
+     {
+      "name": "US Department of Energy: How Hydropower Works",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "quote": "At the plant level, water flows through a pipe—also known as a penstock—and then spins the blades in a turbine, which, in turn, spins a generator that ultimately produces electricity."
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "A large pipe (the \"penstock\") delivers water from the reservoir to the turbine."
+     }
+    ]
+   },
+   {
+    "sentence": "The turbine turns a generator, which rotates magnets past copper coils and produces an electric current.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "The turbine turns a shaft which rotates a series of magnets past copper coils and a generator to produce electricity."
+     },
+     {
+      "name": "Wikipedia: Electromagnetic induction",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "quote": "The emf generated by Faraday's law of induction due to relative movement of a circuit and a magnetic field is the phenomenon underlying electrical generators."
+     }
+    ]
+   },
+   {
+    "sentence": "Our worked example is Hoover Dam, on the Colorado River between Nevada and Arizona.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The Hoover Dam is a concrete arch–gravity dam in the Black Canyon of the Colorado River, on the boundary between the U.S. states of Nevada and Arizona."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, The Dam",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html",
+      "quote": "In Black Canyon spanning the Colorado River between Arizona and Nevada, about 30 miles southeast of Las Vegas, Nevada."
+     }
+    ]
+   },
+   {
+    "sentence": "The first is flow, the volume of water moving through the turbines.",
+    "sources": [
+     {
+      "name": "US Department of Energy: How Hydropower Works",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "quote": "The energy available from the moving water depends on both the volume of the water flow and the change in elevation—also known as the head—from one point to another."
+     },
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "The volume of the water flow and the change in elevation—or fall, and often referred to as head—from one point to another determine the amount of available energy in moving water."
+     }
+    ]
+   },
+   {
+    "sentence": "The second is head, the height the water falls from the lake surface down to the turbines.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Maximum head (vertical distance the water travels), 590 feet"
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "The power extracted from the water depends on the volume and on the difference in height between the source and the water's outflow. This height difference is called the head."
+     }
+    ]
+   },
+   {
+    "sentence": "The greater the flow and the higher the head, the more electricity a plant can produce.",
+    "sources": [
+     {
+      "name": "US Department of Energy: How Hydropower Works",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "quote": "The greater the flow and the higher the head, the more the electricity that can be generated."
+     },
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "In general, the greater the water flow and the higher the head, the more electricity a hydropower plant can produce."
+     }
+    ]
+   },
+   {
+    "sentence": "A reservoir stores water high up, and that height is stored energy, waiting to be released.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "The reservoir acts much like a battery, storing water to be released as needed to generate power."
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "Most hydroelectric power comes from the potential energy of dammed water driving a water turbine and generator."
+     }
+    ]
+   },
+   {
+    "sentence": "A higher head also means more water pressure pushing on the turbine blades.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "The head produces a pressure (water pressure), and the greater the head, the greater the pressure to drive turbines."
+     },
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "His analytical methods allowed the design of high-efficiency turbines to precisely match a site's water flow and pressure (water head)."
+     }
+    ]
+   },
+   {
+    "sentence": "Engineers estimate the raw power from the flow multiplied by the head, scaled by the weight of the water.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "THP = (Q x H)/8.8"
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "A simple formula for approximating electric power production at a hydroelectric station is:"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Hydroelectricity: power formula P = -eta (m dot) g delta h"
+     }
+    ]
+   },
+   {
+    "sentence": "Double either one, and the power roughly doubles.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "So, a given amount of water falling a given distance will produce a certain amount of energy."
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "Δh (Delta h) is the change in height (in meters)"
+     }
+    ]
+   },
+   {
+    "sentence": "It stands in Black Canyon, about 48 kilometers southeast of Las Vegas.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "about 30 mi (48 km) southeast of Las Vegas, Nevada"
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, The Dam",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html",
+      "quote": "In Black Canyon spanning the Colorado River between Arizona and Nevada, about 30 miles southeast of Las Vegas, Nevada."
+     }
+    ]
+   },
+   {
+    "sentence": "It was built between 1931 and 1936, during the Great Depression.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Constructed between 1931 and 1936, during the Great Depression"
+     },
+     {
+      "name": "US Census Bureau: History and the Census: Hoover Dam",
+      "url": "https://www.census.gov/about/history/stories/monthly/2025/september-2025.html",
+      "quote": "Thousands of workers built the dam on the Colorado River bordering Arizona and Nevada from 1931 and 1936."
+     }
+    ]
+   },
+   {
+    "sentence": "The dam is about 221 meters tall, roughly the height of a 60-story building.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, The Dam",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html",
+      "quote": "It is 726.4 feet from foundation rock to the roadway on the crest of the dam."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "726.4 ft (221.4 m)"
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "Some 726 feet in the canyon below, or the equivalent of a 60-story building"
+     }
+    ]
+   },
+   {
+    "sentence": "At its base, it is about 200 meters thick.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "660 ft (200 m)"
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "Hoover Dam is a massive, concrete arch-gravity dam, 660 feet thick at its base"
+     }
+    ]
+   },
+   {
+    "sentence": "It is an arch-gravity dam.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, The Dam",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html",
+      "quote": "A concrete arch-gravity type, in which the water load is carried by both gravity action and horizontal arch action."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The Hoover Dam is a concrete arch–gravity dam in the Black Canyon of the Colorado River"
+     }
+    ]
+   },
+   {
+    "sentence": "Its sheer weight resists the water, and its upstream curve directs much of the water's force into the rock walls of the canyon.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, The Dam",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html",
+      "quote": "A concrete arch-gravity type, in which the water load is carried by both gravity action and horizontal arch action."
+     },
+     {
+      "name": "Wikipedia: Arch-gravity dam",
+      "url": "https://en.wikipedia.org/wiki/Arch-gravity_dam",
+      "quote": "It is a dam that curves upstream in a narrowing curve that directs most of the force from the water against the canyon rock walls, which provide the force to compress the dam."
+     }
+    ]
+   },
+   {
+    "sentence": "When the lake is full, the water can fall about 180 meters before it reaches the turbines.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Maximum head (vertical distance the water travels), 590 feet"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The intakes provide a maximum hydraulic head (water pressure) of 590 ft (180 m)"
+     }
+    ]
+   },
+   {
+    "sentence": "It was built mainly to control the Colorado's floods and to store water for farms and cities.",
+    "sources": [
+     {
+      "name": "National Park Service: Hoover and Davis Dams",
+      "url": "https://www.nps.gov/lake/learn/historyculture/hoover-and-davis-dams.htm",
+      "quote": "They knew plans were in place to construct a dam to regulate flooding and control the mighty Colorado. As a secondary benefit, the dam was to supply electrical power"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Control of water was the primary concern in the building of the dam."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Lake Mead",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/lakefaqs.html",
+      "quote": "about 18,438,000 acre-feet for joint use (flood control, municipal and industrial water supply, irrigation and power)"
+     }
+    ]
+   },
+   {
+    "sentence": "Electricity was a secondary benefit, and power sales repaid the dam's construction loan.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Power generation has allowed the dam project to be self-sustaining: proceeds from the sale of power repaid the 50-year construction loan"
+     },
+     {
+      "name": "US Census Bureau: History and the Census: Hoover Dam",
+      "url": "https://www.census.gov/about/history/stories/monthly/2025/september-2025.html",
+      "quote": "Revenue from Hoover Dam electricity repaid the cost of construction, with interest, by 1987."
+     }
+    ]
+   },
+   {
+    "sentence": "It is the largest reservoir in the United States by capacity.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "It is the largest reservoir in the US in terms of water capacity."
+     },
+     {
+      "name": "NASA Earth Observatory: Lake Mead Keeps Dropping",
+      "url": "https://earthobservatory.nasa.gov/images/150111/lake-mead-keeps-dropping",
+      "quote": "The largest reservoir in the United States supplies water to millions of people across seven states, tribal lands, and northern Mexico."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Lake_Mead: 'It is the largest reservoir in the US in terms of water capacity.'"
+     }
+    ]
+   },
+   {
+    "sentence": "When full, it stretches about 180 kilometers, or 110 miles, up the old river canyon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "At maximum capacity, Lake Mead is 112 miles (180 km) long"
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Lake Mead",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/lakefaqs.html",
+      "quote": "At elevation 1,221.4, Lake Mead extends approximately 110 miles upstream toward the Grand Canyon."
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "With its 110-mile-long Lake Mead"
+     }
+    ]
+   },
+   {
+    "sentence": "The lake is named after Elwood Mead, a commissioner of the Bureau of Reclamation.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "The lake was named after Elwood Mead, who was the commissioner of the U.S. Bureau of Reclamation from 1924 to 1936"
+     },
+     {
+      "name": "US Census Bureau: History and the Census: Hoover Dam",
+      "url": "https://www.census.gov/about/history/stories/monthly/2025/september-2025.html",
+      "quote": "Engineers began filling Lake Mead—named for Elwood Mead, commissioner of the U.S. Bureau of Reclamation—on February 1, 1935."
+     }
+    ]
+   },
+   {
+    "sentence": "It began filling in 1935, even before the last concrete was poured.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Filling of Lake Mead began February 1, 1935, even before the last of the concrete was poured that May."
+     },
+     {
+      "name": "US Census Bureau: History and the Census: Hoover Dam",
+      "url": "https://www.census.gov/about/history/stories/monthly/2025/september-2025.html",
+      "quote": "Engineers began filling Lake Mead—named for Elwood Mead, commissioner of the U.S. Bureau of Reclamation—on February 1, 1935."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of its water starts as snowmelt in the Rocky Mountains, carried down by the Colorado River.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "Lake Mead receives the majority of its water from snow melt in the Colorado, Wyoming, and Utah Rocky Mountains."
+     },
+     {
+      "name": "NASA Earth Observatory: Lake Mead Keeps Dropping",
+      "url": "https://earthobservatory.nasa.gov/images/150111/lake-mead-keeps-dropping",
+      "quote": "About 10 percent of the water in Lake Mead comes from local precipitation and groundwater each year, with the rest coming from snowmelt in the Rocky Mountains that flows down the Colorado River watershed"
+     }
+    ]
+   },
+   {
+    "sentence": "Water leaves the lake through intake towers that stand in the reservoir, just upstream of the dam.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "They are four reinforced-concrete structures located above the dam, two on each side of the canyon."
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "the twin set of graceful intake towers, which stand prominently on the reservoir side of the dam"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Before water from Lake Mead reaches the turbines, it enters the intake towers"
+     }
+    ]
+   },
+   {
+    "sentence": "Gates in the towers, raised and lowered by electric hoists, let the water in.",
+    "sources": [
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "Today, as then, electrically operated hoists atop the intake towers raise and lower gates below, drawing water in from the reservoir."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "Through two cylindrical gates, each 32 feet in diameter and 11 feet high. One gate is near the bottom and the other near the middle of each tower."
+     }
+    ]
+   },
+   {
+    "sentence": "From the towers, the water drops into four huge steel pipes called penstocks, two on each side of the river.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Through four penstocks, two on each side of the river."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "it enters the intake towers and then four gradually narrowing penstocks which funnel the water down towards the powerhouse"
+     }
+    ]
+   },
+   {
+    "sentence": "They run through tunnels in the canyon walls, narrowing as they descend toward the powerhouse.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "By 30-foot-diameter penstocks (pipes) installed in 37- and 50-foot diameter concrete-lined tunnels."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "it enters the intake towers and then four gradually narrowing penstocks which funnel the water down towards the powerhouse"
+     }
+    ]
+   },
+   {
+    "sentence": "To build the dam on a dry riverbed, workers first drove four diversion tunnels through the canyon walls, two on each side.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "To accomplish this, four diversion tunnels were driven through the canyon walls, two on the Nevada side and two on the Arizona side."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "The river was diverted around the dam site through four 50-foot-diameter tunnels, two drilled through the canyon walls on each side of the river."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1932, the river began flowing through them, around the construction site.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "The river was first diverted through the two Arizona tunnels on November 14, 1932."
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "began diverting the Colorado’s flow into those tunnels on November 14, 1932"
+     }
+    ]
+   },
+   {
+    "sentence": "Later, the two inner tunnels were plugged partway with concrete.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The inner diversion tunnels were plugged at approximately one-third of their length, beyond which they now carry steel pipes connecting the intake towers to the power plant and outlet works."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "The inner tunnels were plugged with concrete approximately one-third their length below the canyon wall inlets"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html: 'The inner tunnels were plugged with concrete approximately one-third their length below the canyon wall inlets' (no date)"
+     }
+    ]
+   },
+   {
+    "sentence": "Beyond the plugs, they now carry the steel pipes that link the intake towers to the power plant.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The inner diversion tunnels were plugged at approximately one-third of their length, beyond which they now carry steel pipes connecting the intake towers to the power plant and outlet works."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Tunnels, Towers, Penstocks and Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/tunlfaqs.html",
+      "quote": "The two inner tunnels now contain 30-foot-diameter steel pipes (penstocks) which connect the intake towers in the reservoir with the powerplant and canyon wall outlet works."
+     }
+    ]
+   },
+   {
+    "sentence": "So the same tunnels that once carried the river around the dam now carry it to the turbines.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The inner diversion tunnels were plugged at approximately one-third of their length, beyond which they now carry steel pipes connecting the intake towers to the power plant and outlet works."
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "The other two original diversion tunnels, plugged at strategic points, play a key role, as well, in funneling water to the generators in the powerhouse and to the outlet system."
+     }
+    ]
+   },
+   {
+    "sentence": "By the time the water reaches the bottom, it has dropped as much as 180 meters, and it arrives under great pressure.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Maximum head (vertical distance the water travels), 590 feet"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The intakes provide a maximum hydraulic head (water pressure) of 590 ft (180 m)"
+     },
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "The head produces a pressure (water pressure), and the greater the head, the greater the pressure to drive turbines."
+     }
+    ]
+   },
+   {
+    "sentence": "At the bottom, the water reaches the powerhouse, a U-shaped building at the foot of the dam.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "In a U-shaped structure at the base of the dam."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The excavation of this U-shaped structure located at the downstream toe of the dam was completed in late 1933"
+     }
+    ]
+   },
+   {
+    "sentence": "Inside are 17 main turbines, nine on the Arizona side and eight on the Nevada side.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "There 17 main turbines in the Hoover Powerplant -- nine on the Arizona wing and eight on the Nevada wing."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Original plans called for 16 large generators, eight on each side of the river, but two smaller generators were installed instead of one large one on the Arizona side for a total of 17."
+     }
+    ]
+   },
+   {
+    "sentence": "They are Francis turbines, a design named after the engineer James B. Francis.",
+    "sources": [
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "It became known as the Francis turbine around 1920, named after British-American engineer James B. Francis who in 1848 created a new turbine design."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Francis turbine",
+      "url": "https://www.britannica.com/technology/Francis-turbine",
+      "quote": "The development of the Francis turbine is credited to James B. Francis, who improved upon earlier inward-flowing radial turbine designs."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Hoover Dam uses Francis turbines."
+     }
+    ]
+   },
+   {
+    "sentence": "Picture a wheel with curved blades, called the runner, inside a spiral-shaped casing.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Francis turbine",
+      "url": "https://www.britannica.com/technology/Francis-turbine",
+      "quote": "Key features include a spiral inlet casing with adjustable gates to control water flow and a runner with curved blades designed for smooth water entry and minimal swirl at the exit."
+     },
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "Spiral casing: The spiral casing around the runner of the turbine is known as the volute casing or scroll case."
+     }
+    ]
+   },
+   {
+    "sentence": "Water enters around the outside edge of the runner and leaves through its center.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Francis turbine",
+      "url": "https://www.britannica.com/technology/Francis-turbine",
+      "quote": "It is characterized by a mixed-flow design, where water enters radially and discharges axially."
+     },
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "It is an inward-flow reaction turbine that combines radial and axial flow concepts."
+     }
+    ]
+   },
+   {
+    "sentence": "Around the runner sits a ring of adjustable wicket gates.",
+    "sources": [
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "A wicket gate around the outside of the turbine's rotating runner controls the rate of water flow through the turbine for different power production rates."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Wicket gates control water delivery to the units."
+     }
+    ]
+   },
+   {
+    "sentence": "Opening or closing them controls how much water flows through, and so how much power the unit makes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "A wicket gate around the outside of the turbine's rotating runner controls the rate of water flow through the turbine for different power production rates."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Francis turbine",
+      "url": "https://www.britannica.com/technology/Francis-turbine",
+      "quote": "Key features include a spiral inlet casing with adjustable gates to control water flow"
+     }
+    ]
+   },
+   {
+    "sentence": "Each turbine turns a vertical shaft connected to its generator.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "fifteen 178,000 horsepower, one 100,000 horsepower, and one 86,000 horsepower Francis-type vertical hydraulic turbines in the Hoover powerplant"
+     },
+     {
+      "name": "Wikipedia: Francis turbine",
+      "url": "https://en.wikipedia.org/wiki/Francis_turbine",
+      "quote": "Francis turbines are usually mounted with a vertical shaft, to isolate water from the generator."
+     }
+    ]
+   },
+   {
+    "sentence": "Its spinning part, the rotor, carries a ring of electromagnets.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "The water’s force on the blades of the turbine turns a rotor – a series of magnets - which is the rotating portion of the generator where a magnetic field is created."
+     },
+     {
+      "name": "Wikipedia: Electromagnetic induction",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "quote": "When a permanent magnet is moved relative to a conductor, or vice versa, an electromotive force is created."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html: 'The rotor is a series of electromagnets, also called poles.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Around it sits the stator, a stationary frame wound with copper wire.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "The stator is the stationary part of the generator made of coils of copper wire."
+     },
+     {
+      "name": "Wikipedia: Electromagnetic induction",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "quote": "The emf generated by Faraday's law of induction due to relative movement of a circuit and a magnetic field is the phenomenon underlying electrical generators."
+     }
+    ]
+   },
+   {
+    "sentence": "As the magnets sweep past the copper coils, they drive an electric current through the wire.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Electricity is produced as the magnets of the rotors spin past the stationary wiring of the stator."
+     },
+     {
+      "name": "Wikipedia: Electromagnetic induction",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "quote": "If the wire is connected through an electrical load, current will flow, and thus electrical energy is generated"
+     }
+    ]
+   },
+   {
+    "sentence": "Michael Faraday discovered this effect, called electromagnetic induction, in 1831.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "This concept was discovered by scientist Michael Faraday in 1831 when he found that electricity could be created by rotating magnets within copper coils."
+     },
+     {
+      "name": "Wikipedia: Electromagnetic induction",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "quote": "Michael Faraday is generally credited with the discovery of induction in 1831"
+     }
+    ]
+   },
+   {
+    "sentence": "Before the power leaves, transformers raise its voltage.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "All the electricity made at a powerplant comes first through transformers which raise the voltage so it can travel long distances through powerlines."
+     },
+     {
+      "name": "US EIA: Electricity explained, delivery to consumers",
+      "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+      "quote": "Transformers at substations play a crucial role. They either increase (step up) or reduce (step down) voltages"
+     }
+    ]
+   },
+   {
+    "sentence": "High voltage lets electricity travel long distances through power lines more efficiently.",
+    "sources": [
+     {
+      "name": "US EIA: Electricity explained, delivery to consumers",
+      "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+      "quote": "Higher-voltage electricity makes long-distance electricity transmission more efficient and less expensive."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "All the electricity made at a powerplant comes first through transformers which raise the voltage so it can travel long distances through powerlines."
+     }
+    ]
+   },
+   {
+    "sentence": "Near towns and cities, substations lower the voltage again for homes and businesses.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "At local substations, transformers reduce the voltage so electricity can be divided up and directed throughout an area."
+     },
+     {
+      "name": "US EIA: Electricity explained, delivery to consumers",
+      "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+      "quote": "Distribution transmission lines carry the lower-voltage electricity, which is safer to use in homes and businesses, and delivers it to customers."
+     }
+    ]
+   },
+   {
+    "sentence": "Hoover's power goes to utilities in Nevada, Arizona and California.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The dam's generators provide power for public and private utilities in Nevada, Arizona, and California."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Hoover Dam generates, on average, about 4 billion kilowatt-hours of hydroelectric power each year for use in Nevada, Arizona, and California"
+     }
+    ]
+   },
+   {
+    "sentence": "Together, the units are rated at about 2,080 megawatts, though with today's low lake they cannot reach that.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "The plant has a nameplate capacity of about 2,080 megawatts."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "is a maximum capacity of 2080 megawatts"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html: 'The plant has a nameplate capacity of about 2,080 megawatts.' + https://www.usbr.gov/newsroom/news-release/5340: 'Hoover Dam's capacity could drop from earlier estimates of 1,302 megawatts to just 382 megawatts'"
+     }
+    ]
+   },
+   {
+    "sentence": "Over its history, the dam has averaged about 4 billion kilowatt-hours a year, enough to serve about 1.3 million people.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Hoover Dam generates, on average, about 4 billion kilowatt-hours of hydroelectric power each year for use in Nevada, Arizona, and California - enough to serve 1.3 million people."
+     },
+     {
+      "name": "US Census Bureau: History and the Census: Hoover Dam",
+      "url": "https://www.census.gov/about/history/stories/monthly/2025/september-2025.html",
+      "quote": "the dam's hydroelectric power plant generates 4 billion kilowatt hours of electricity for more than 1.3 million people."
+     },
+     {
+      "name": "National Park Service: Nevada and Arizona: Hoover Dam",
+      "url": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm",
+      "quote": "Hoover Dam generates enough hydroelectric power to serve 1.3 million people each year"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html: 'generates, on average, about 4 billion kilowatt-hours of hydroelectric power each year ... enough to serve 1.3 million people' (separate answer: 1947 to 2008 average about 4.2 billion)"
+     }
+    ]
+   },
+   {
+    "sentence": "After the turbines, the water flows out into the Colorado River below the dam.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Water released from the Hoover Dam eventually reaches several canals."
+     },
+     {
+      "name": "CBS News: $3 billion Hoover Dam project",
+      "url": "https://www.cbsnews.com/news/hoover-dam-3-billion-plan-power-plant-energy-storage-system/",
+      "quote": "The water is funneled through spinning turbines to create electricity. Then the water is released to flow down stream."
+     }
+    ]
+   },
+   {
+    "sentence": "It has given up energy, but it has not been used up, and it continues downstream to farms and cities.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "When the water has completed its task, it flows on unchanged to serve other needs."
+     },
+     {
+      "name": "US Department of Energy: How Hydropower Works",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "quote": "using a fuel—water—that is not reduced or eliminated in the process"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Lake Mead and downstream releases from the dam also provide water for both municipal and irrigation uses."
+     }
+    ]
+   },
+   {
+    "sentence": "Hoover has two spillways, one on each side of the canyon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The dam is protected against over-topping by two spillways. The spillway entrances are located behind each dam abutment"
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam essay, Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/spillways.html",
+      "quote": "The spillways are located 27 feet below the top of the dam, one on each side of the dam."
+     }
+    ]
+   },
+   {
+    "sentence": "They work like the overflow hole in a bathtub, so rising water drains away instead of going over the top.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam essay, Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/spillways.html",
+      "quote": "The spillways work just like the overflow hole in your bathtub or sink at home"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The dam is protected against over-topping by two spillways."
+     },
+     {
+      "name": "Wikipedia: Spillway",
+      "url": "https://en.wikipedia.org/wiki/Spillway",
+      "quote": "Water normally flows over a spillway only during flood periods, when the reservoir has reached its capacity and water continues entering faster than it can be released through penstocks or intake towers"
+     }
+    ]
+   },
+   {
+    "sentence": "Each spillway can carry about 5,700 cubic meters of water per second.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Each spillway's capacity of 200,000 cu ft/s"
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam essay, Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/spillways.html",
+      "quote": "Each spillway can handle 200,000 cubic feet per second (cfs) of water."
+     }
+    ]
+   },
+   {
+    "sentence": "They have been used only twice: for a test in 1941 and during floods in 1983.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam essay, Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/spillways.html",
+      "quote": "The spillways have been used twice. The first time, in 1941, was a test of the system. The second time, in 1983, was for a flood."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The large spillway tunnels have only been used twice, for testing in 1941 and because of flooding in 1983."
+     }
+    ]
+   },
+   {
+    "sentence": "Both times, the rushing water damaged the concrete linings of the spillway tunnels.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Both times, when inspecting the tunnels after the spillways were used, engineers found major damage to the concrete linings and underlying rock."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam essay, Spillways",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/spillways.html",
+      "quote": "The record flows through the spillway tunnels again caused erosion in the concrete base, which had to be repaired."
+     }
+    ]
+   },
+   {
+    "sentence": "Since 2000, long drought and heavy demand for the river's water have drained Lake Mead.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The amount of electricity generated by Hoover Dam has been decreasing along with the falling water level in Lake Mead due to the prolonged drought since year 2000 and high demand for the Colorado River's water."
+     },
+     {
+      "name": "PBS NewsHour (AP): Lake Mead hits historic low water level",
+      "url": "https://www.pbs.org/newshour/nation/lake-mead-hits-historic-low-water-level-as-colorado-river-struggles",
+      "quote": "Years of overuse combined with drought and rising temperatures have been depleting Lake Mead and Lake Powell"
+     },
+     {
+      "name": "NASA Earth Observatory: Lake Mead Keeps Dropping",
+      "url": "https://earthobservatory.nasa.gov/images/150111/lake-mead-keeps-dropping",
+      "quote": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937"
+     }
+    ]
+   },
+   {
+    "sentence": "In August 2026, it broke its 2022 record, and by the fall it had sunk to about 316 meters above sea level, its lowest since it was first filled.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "Lake Mead fell to its lowest level since the reservoir was first filled on 7 August 2026, at an elevation of 1,040.4 feet (317.1 m)"
+     },
+     {
+      "name": "PBS NewsHour (AP): Lake Mead hits historic low water level",
+      "url": "https://www.pbs.org/newshour/nation/lake-mead-hits-historic-low-water-level-as-colorado-river-struggles",
+      "quote": "Lake Mead, the largest reservoir in the United States, has plummeted to its lowest water level since it was filled some 90 years ago"
+     },
+     {
+      "name": "PBS NewsHour (AP): Lake Mead hits historic low water level",
+      "url": "https://www.pbs.org/newshour/nation/lake-mead-hits-historic-low-water-level-as-colorado-river-struggles",
+      "quote": "hit 1,040.4 feet (317.1 meters) above sea level on Friday, according to federal data"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/lc/region/g4000/hourly/mead-elv.html, 2026 end-of-month row: '1065.37 1066.14 1062.05 1056.32 1050.00 1044.58 1041.10 1038.83 1037.80 1038.85 1041.35' (Sep = 1,037.80 ft = about 316.3 m) + https://www.pbs.org/newshour/nation/lake-mead-hits-historic-low-water-level-as-colorado-river-struggles (AP, Aug 8, 2026): '1,040.4 feet ... just below the elevation of 1,040.58 feet recorded on July 28, 2022'"
+     }
+    ]
+   },
+   {
+    "sentence": "That is nearly 60 meters below its high-water line.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Lake Mead",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/lakefaqs.html",
+      "quote": "The high-water line is at 1,229 feet above sea level."
+     },
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "has a surface elevation of 1,229 feet (375 m) above sea level"
+     },
+     {
+      "name": "PBS NewsHour (AP): Lake Mead hits historic low water level",
+      "url": "https://www.pbs.org/newshour/nation/lake-mead-hits-historic-low-water-level-as-colorado-river-struggles",
+      "quote": "hit 1,040.4 feet (317.1 meters) above sea level on Friday, according to federal data"
+     }
+    ]
+   },
+   {
+    "sentence": "A lower lake means less head, so the same water falls a shorter distance and pushes with less pressure.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "The head produces a pressure (water pressure), and the greater the head, the greater the pressure to drive turbines."
+     },
+     {
+      "name": "US Department of Energy: How Hydropower Works",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "quote": "The greater the flow and the higher the head, the more the electricity that can be generated."
+     }
+    ]
+   },
+   {
+    "sentence": "As the lake has dropped, the dam's output has fallen with it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The amount of electricity generated by Hoover Dam has been decreasing along with the falling water level in Lake Mead"
+     },
+     {
+      "name": "The Conversation: Los Angeles wants to use the Hoover Dam as a giant battery",
+      "url": "https://theconversation.com/los-angeles-wants-to-use-the-hoover-dam-as-a-giant-battery-the-hurdles-could-be-more-historical-than-technical-101234",
+      "quote": "The lower water levels are reducing the power that Hoover Dam’s electrical turbines generate."
+     }
+    ]
+   },
+   {
+    "sentence": "Reclamation says the drought has cut the dam's generation by about thirty percent.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: news release, Enhancing Hoover Dam's Infrastructure and Energy Reliability (2026)",
+      "url": "https://www.usbr.gov/newsroom/news-release/5340",
+      "quote": "Due to the unprecedented drought, generation has decreased by about 30%."
+     },
+     {
+      "name": "Circle of Blue: Lake Mead drops, Hoover Dam powers on (2016)",
+      "url": "https://www.circleofblue.org/2016/water-management/lake-mead-drops-hoover-dam-powers/",
+      "quote": "Generating capacity — the maximum amount of power that the dam is capable of producing — is down 30 percent from when Mead was full."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/newsroom/news-release/5340 (May 21, 2026): 'Due to the unprecedented drought, generation has decreased by about 30%.'"
+     }
+    ]
+   },
+   {
+    "sentence": "Pressure changes create vapor bubbles on the turbine blades, and when the bubbles collapse they shake and damage the machine.",
+    "sources": [
+     {
+      "name": "Circle of Blue: Lake Mead drops, Hoover Dam powers on (2016)",
+      "url": "https://www.circleofblue.org/2016/water-management/lake-mead-drops-hoover-dam-powers/",
+      "quote": "Pressure differences in the water coming into the generators produce air bubbles on the turbine blades. As the water flows across the blades, the bubbles collapse and burst, which causes vibrations that can damage the generating unit."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "cavitation, a phenomenon in fast-flowing liquids in which vapor bubbles collapse with explosive force"
+     }
+    ]
+   },
+   {
+    "sentence": "Reclamation warns that its older turbines face severe cavitation damage if the lake keeps falling.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: news release, Enhancing Hoover Dam's Infrastructure and Energy Reliability (2026)",
+      "url": "https://www.usbr.gov/newsroom/news-release/5340",
+      "quote": "Recent technical assessments show that older turbines are expected to sustain severe cavitation damage below Lake Mead’s elevation of 1,035 feet, significantly reducing generation capability."
+     },
+     {
+      "name": "Circle of Blue: Lake Mead drops, Hoover Dam powers on (2016)",
+      "url": "https://www.circleofblue.org/2016/water-management/lake-mead-drops-hoover-dam-powers/",
+      "quote": "the bubbles collapse and burst, which causes vibrations that can damage the generating unit. If the vibrations worsen, the unit must be shut down."
+     }
+    ]
+   },
+   {
+    "sentence": "The answer is the wide-head turbine, designed to run smoothly at low lake levels.",
+    "sources": [
+     {
+      "name": "Circle of Blue: Lake Mead drops, Hoover Dam powers on (2016)",
+      "url": "https://www.circleofblue.org/2016/water-management/lake-mead-drops-hoover-dam-powers/",
+      "quote": "Wide-head turbines are designed to avoid these “rough zones” and operate smoothly at low reservoir levels."
+     },
+     {
+      "name": "US Bureau of Reclamation: news release, Enhancing Hoover Dam's Infrastructure and Energy Reliability (2026)",
+      "url": "https://www.usbr.gov/newsroom/news-release/5340",
+      "quote": "replacement of up to three older turbines with wide-head turbines designed to operate at lower lake elevations"
+     }
+    ]
+   },
+   {
+    "sentence": "After five were installed, the lowest lake level for making power dropped to about 290 meters above sea level, though only the wide-head units can run well that low.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "To lower the minimum power pool elevation from 1,050 to 950 feet (320 to 290 m), five wide-head turbines, designed to work efficiently with less flow, were installed."
+     },
+     {
+      "name": "US Bureau of Reclamation: news release, Enhancing Hoover Dam's Infrastructure and Energy Reliability (2026)",
+      "url": "https://www.usbr.gov/newsroom/news-release/5340",
+      "quote": "Wide-head turbines, however, can continue operating to elevations near 950 feet without excessive damage"
+     },
+     {
+      "name": "Circle of Blue: Lake Mead drops, Hoover Dam powers on (2016)",
+      "url": "https://www.circleofblue.org/2016/water-management/lake-mead-drops-hoover-dam-powers/",
+      "quote": "Dam operators are revising the lower limit to 950 feet, a boundary that will be confirmed in October once the fifth and final more-efficient turbine is installed, Davis said."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.usbr.gov/newsroom/news-release/5340: 'older turbines are expected to sustain severe cavitation damage below Lake Mead's elevation of 1,035 feet' and 'Wide-head turbines, however, can continue operating to elevations near 950 feet without excessive damage' + https://en.wikipedia.org/wiki/Hoover_Dam: 'To lower the minimum power pool elevation from 1,050 to 950 feet ... five wide-head turbines ... were installed.'"
+     }
+    ]
+   },
+   {
+    "sentence": "A pumped-storage plant has two reservoirs, one higher than the other.",
+    "sources": [
+     {
+      "name": "US Department of Energy: Pumped Storage Hydropower",
+      "url": "https://www.energy.gov/cmei/water/pumped-storage-hydropower",
+      "quote": "It is a configuration of two water reservoirs at different elevations that can generate power as water moves down from one to the other (discharge), passing through a turbine."
+     },
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "A pumped-storage hydroelectricity generally consists of two water reservoirs at different heights, connected with each other."
+     }
+    ]
+   },
+   {
+    "sentence": "When electricity demand is low, it pumps water up to the higher reservoir.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "At times of low electrical demand, excess generation capacity is used to pump water into the upper reservoir."
+     },
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "They usually pump water to storage when electricity demand and generation costs, or when wholesale electricity prices are relatively low."
+     }
+    ]
+   },
+   {
+    "sentence": "When demand peaks, it lets the water fall back through turbines to make power.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "When there is higher demand, water is released back into the lower reservoir through a turbine, generating electricity."
+     },
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "They release the stored water to generate electricity during peak electricity demand periods when wholesale electricity prices are relatively high."
+     }
+    ]
+   },
+   {
+    "sentence": "The same machines usually do both jobs, working as pumps one way and as turbines the other.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "Pumped storage plants usually use reversible turbine/generator assemblies, which can act both as a pump and as a turbine generator"
+     },
+     {
+      "name": "US Department of Energy: Pumped Storage Hydropower",
+      "url": "https://www.energy.gov/cmei/water/pumped-storage-hydropower",
+      "quote": "using a turbine/pump and generator/motor to move water and create electricity"
+     }
+    ]
+   },
+   {
+    "sentence": "A pumped-storage plant uses more electricity to pump water up than it gets back.",
+    "sources": [
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "Pumped-storage hydroelectric systems generally use more electricity to pump water to the upper water storage reservoirs than they produce with the stored water."
+     },
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "Although the losses of the pumping process make the plant a net consumer of energy overall"
+     }
+    ]
+   },
+   {
+    "sentence": "Pumped storage is one of the oldest and biggest ways to store energy on the grid, although in the United States, big batteries now have more capacity.",
+    "sources": [
+     {
+      "name": "US Department of Energy: Pumped Storage Hydropower",
+      "url": "https://www.energy.gov/cmei/water/pumped-storage-hydropower",
+      "quote": "Pumped storage hydropower is the most dominant form of energy storage on the electric grid today."
+     },
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "Pumped storage is by far the largest-capacity form of grid energy storage available"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.eia.gov/todayinenergy/detail.php?id=67925 (Aug 7, 2026): 'During the first six months of 2026, operators added another 8.3 GW of battery storage capacity ... reaching nearly 52 GW of nameplate battery storage capacity.' + https://www.eia.gov/energyexplained/electricity/energy-storage-for-electricity-generation.php: pumped-storage systems had 'a combined total nameplate power capacity of about 22,008 MW' (2022)"
+     }
+    ]
+   },
+   {
+    "sentence": "In 2018, Los Angeles's city utility explored a plan to add this to Hoover Dam.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "In 2018, the Los Angeles Department of Water and Power (LADWP) proposed a $3 billion pumped-storage hydroelectricity project"
+     },
+     {
+      "name": "The Conversation: Los Angeles wants to use the Hoover Dam as a giant battery",
+      "url": "https://theconversation.com/los-angeles-wants-to-use-the-hoover-dam-as-a-giant-battery-the-hurdles-could-be-more-historical-than-technical-101234",
+      "quote": "Los Angeles is looking into whether it should spend an estimated US$3 billion on a massive, 20-mile underground pumped hydropower storage system that would be connected to the iconic Hoover Dam"
+     }
+    ]
+   },
+   {
+    "sentence": "Wind and solar power would run a pump station about 32 kilometers downstream, sending water back up to Lake Mead.",
+    "sources": [
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "that would use wind and solar power to recirculate water back up to Lake Mead from a pumping station 20 miles (32 km) downriver"
+     },
+     {
+      "name": "CBS News: $3 billion Hoover Dam project",
+      "url": "https://www.cbsnews.com/news/hoover-dam-3-billion-plan-power-plant-energy-storage-system/",
+      "quote": "The project calls for a wind- and solar-powered pump station to be built 20 miles downstream. Water would be pumped back up to Lake Mead through underground pipes and sent back down during periods of higher demand."
+     }
+    ]
+   },
+   {
+    "sentence": "A reservoir traps much of the sediment a river once carried, and the clearer river below the dam changes.",
+    "sources": [
+     {
+      "name": "National Park Service: Razorback Sucker (Lake Mead NRA)",
+      "url": "https://www.nps.gov/lake/learn/nature/razorback-sucker.htm",
+      "quote": "The construction of mainstream dams reduced the sediment in the river, allowing sunlight to penetrate through the water and produce an abundance of algae and plant growth."
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "Water exiting a turbine usually contains very little suspended sediment, which can lead to scouring of river beds and loss of riverbanks."
+     },
+     {
+      "name": "US EIA: Hydropower and the environment",
+      "url": "https://www.eia.gov/energyexplained/hydropower/hydropower-and-the-environment.php",
+      "quote": "A dam and reservoir can change natural water temperatures, water chemistry, river flow characteristics, and silt loads."
+     }
+    ]
+   },
+   {
+    "sentence": "On the Colorado, native fish such as the razorback sucker declined after the dams were built, and it is now listed as endangered.",
+    "sources": [
+     {
+      "name": "National Park Service: Razorback Sucker (Lake Mead NRA)",
+      "url": "https://www.nps.gov/lake/learn/nature/razorback-sucker.htm",
+      "quote": "The razorback sucker is endemic to the Colorado River basin and was listed as an endangered species in 1991."
+     },
+     {
+      "name": "National Park Service: Razorback Sucker (Lake Mead NRA)",
+      "url": "https://www.nps.gov/lake/learn/nature/razorback-sucker.htm",
+      "quote": "human activities - such as dam builing - have degraded and destroyed the physical and biological components of the habitat of X. texanus and are directly responsible for the geographic range decline of this species."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "The construction of the dam devastated the populations of native fish in the river downstream from the dam. Four species of fish native to the Colorado River, the Bonytail chub, Colorado pikeminnow, Humpback chub, and Razorback sucker, are listed as endangered."
+     }
+    ]
+   },
+   {
+    "sentence": "At many dams, turbines kill some of the fish that pass through them.",
+    "sources": [
+     {
+      "name": "US EIA: Hydropower and the environment",
+      "url": "https://www.eia.gov/energyexplained/hydropower/hydropower-and-the-environment.php",
+      "quote": "Hydropower turbines kill and injure some of the fish that pass through the turbine."
+     },
+     {
+      "name": "Wikipedia: Hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Hydroelectricity",
+      "quote": "The turbines also will kill large portions of the fauna passing through"
+     }
+    ]
+   },
+   {
+    "sentence": "In the desert heat, Lake Mead also loses a large amount of water to evaporation every year.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Lake Mead",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/lakefaqs.html",
+      "quote": "What is the estimated annual evaporation of the reservoir? About 800,000 acre-feet each year."
+     },
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "According to a 2016 estimate, about 6% of Lake Mead's water evaporates annually."
+     }
+    ]
+   },
+   {
+    "sentence": "On the other side of the ledger, a hydropower plant does not directly emit air pollution.",
+    "sources": [
+     {
+      "name": "US EIA: Hydropower and the environment",
+      "url": "https://www.eia.gov/energyexplained/hydropower/hydropower-and-the-environment.php",
+      "quote": "Hydropower generators produce clean energy because they do not directly emit air pollutants."
+     },
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Hydroelectricity is a clean, renewable (the water is not consumed and can be used for other purposes) source of energy that does not result in air pollution"
+     }
+    ]
+   },
+   {
+    "sentence": "So a dam turns height into electricity: the higher the lake and the bigger the flow, the more power its turbines and generators can deliver.",
+    "sources": [
+     {
+      "name": "US Department of Energy: How Hydropower Works",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "quote": "The greater the flow and the higher the head, the more the electricity that can be generated."
+     },
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "In general, the greater the water flow and the higher the head, the more electricity a hydropower plant can produce."
+     }
+    ]
+   },
+   {
+    "sentence": "Power was not even the dam's main job.",
+    "sources": [
+     {
+      "name": "National Park Service: Hoover and Davis Dams",
+      "url": "https://www.nps.gov/lake/learn/historyculture/hoover-and-davis-dams.htm",
+      "quote": "They knew plans were in place to construct a dam to regulate flooding and control the mighty Colorado. As a secondary benefit, the dam was to supply electrical power"
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "Control of water was the primary concern in the building of the dam."
+     }
+    ]
+   },
+   {
+    "sentence": "Behind the dam lies Lake Mead, the reservoir that supplies both the head and the flow.",
+    "sources": [
+     {
+      "name": "Wikipedia: Lake Mead",
+      "url": "https://en.wikipedia.org/wiki/Lake_Mead",
+      "quote": "Lake Mead is a reservoir formed by the Hoover Dam on the Colorado River in the Southwestern United States."
+     },
+     {
+      "name": "US Census Bureau: History and the Census: Hoover Dam",
+      "url": "https://www.census.gov/about/history/stories/monthly/2025/september-2025.html",
+      "quote": "It holds back the waters of Lake Mead, thus creating the largest water reservoir in the United States."
+     }
+    ]
+   },
+   {
+    "sentence": "On the way, it pushes on the curved blades and spins the runner.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hoover Dam FAQ, Power",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/powerfaq.html",
+      "quote": "Water strikes the turbine causing it to spin."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Francis turbine",
+      "url": "https://www.britannica.com/technology/Francis-turbine",
+      "quote": "water enters such that it turns the blades of the turbine but exits through an outlet at the center of the turbine body"
+     }
+    ]
+   },
+   {
+    "sentence": "The generator is where motion becomes electricity.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: Hydroelectric Power (pamphlet)",
+      "url": "https://www.usbr.gov/power/edu/pamphlet.pdf",
+      "quote": "The turbine turns the generator rotor which then converts this mechanical energy into another energy form -- electricity."
+     },
+     {
+      "name": "Wikipedia: Electromagnetic induction",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "quote": "converting the mechanical energy of motion to electrical energy"
+     }
+    ]
+   },
+   {
+    "sentence": "Low water also brings cavitation.",
+    "sources": [
+     {
+      "name": "US Bureau of Reclamation: news release, Enhancing Hoover Dam's Infrastructure and Energy Reliability (2026)",
+      "url": "https://www.usbr.gov/newsroom/news-release/5340",
+      "quote": "Recent technical assessments show that older turbines are expected to sustain severe cavitation damage below Lake Mead’s elevation of 1,035 feet, significantly reducing generation capability."
+     },
+     {
+      "name": "Circle of Blue: Lake Mead drops, Hoover Dam powers on (2016)",
+      "url": "https://www.circleofblue.org/2016/water-management/lake-mead-drops-hoover-dam-powers/",
+      "quote": "The problem with Mead’s low water level for power generation is physics. Pressure differences in the water coming into the generators produce air bubbles on the turbine blades."
+     }
+    ]
+   },
+   {
+    "sentence": "A dam can also work as a battery.",
+    "sources": [
+     {
+      "name": "US Department of Energy: Pumped Storage Hydropower",
+      "url": "https://www.energy.gov/cmei/water/pumped-storage-hydropower",
+      "quote": "PSH acts similarly to a giant battery, because it can store power and then release it when needed."
+     },
+     {
+      "name": "Wikipedia: Hoover Dam",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "quote": "a \"battery\" of sorts"
+     }
+    ]
+   },
+   {
+    "sentence": "But it shifts energy from quiet hours to busy ones.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pumped-storage hydroelectricity",
+      "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity",
+      "quote": "to be saved for periods of higher demand"
+     },
+     {
+      "name": "US EIA: Hydropower explained",
+      "url": "https://www.eia.gov/energyexplained/hydropower/",
+      "quote": "They release the stored water to generate electricity during peak electricity demand periods when wholesale electricity prices are relatively high."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Water reaches about 85 miles per hour (140 kilometers per hour) in the Hoover penstocks: only Wikipedia gives this; no independent source found.",
+   "Each spillway carries about as much water as Niagara Falls (two Niagaras in total): only the Bureau of Reclamation says it.",
+   "Hoover Dam was the world's largest hydroelectric plant (USBR: 1939 to 1949): Wikipedia's Hydroelectricity article gives different dates (1936, eclipsed by Grand Coulee in 1942), so the superlative was dropped.",
+   "Intake towers are 395 feet (about 120 meters) tall and each feeds a quarter of the plant: only the Bureau of Reclamation FAQ.",
+   "Penstocks are 30 feet (about 9 meters) across: only the Bureau of Reclamation FAQ (an Engineering News-Record page could not be opened).",
+   "At a lake elevation of 1,035 feet, capacity could fall to 382 megawatts, and older turbines suffer severe cavitation below 1,035 feet (exact figure): only the 2026 Reclamation news release.",
+   "Reclamation's 2026 plan to replace up to three more turbines with wide-head units, restoring at least 160 megawatts: only the Reclamation news release; mentioned without the plan details.",
+   "Lake Mead loses about 800,000 acre-feet a year to evaporation, or about 6 percent of its water: the two sources measure it differently, so no number is given.",
+   "Sediment filling Lake Mead at about 91,000 acre-feet a year from 1935 to 1963, and Glen Canyon Dam now trapping it upstream: only the Reclamation FAQ.",
+   "Dams block fish migrating upstream to spawn: only the EIA page among the opened sources.",
+   "Pumped storage round-trip efficiency of 70 to 80 percent: only Wikipedia.",
+   "Hoover's power split (about 55 percent California, 25 percent Nevada, 20 percent Arizona): a quote from the dam manager on CBS, not matched by a second source in that form.",
+   "Lake Mead holds about 35 trillion liters when full: Wikipedia (34.82 cubic kilometers) and NASA (36 trillion liters) disagree slightly, so the number was left out."
+  ]
+ }
+}
