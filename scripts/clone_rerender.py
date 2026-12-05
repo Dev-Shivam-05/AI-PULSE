@@ -89,10 +89,15 @@ def base_script(fv, old: str) -> tuple:
     return script, rec, row
 
 
-def render_long(old: str) -> int:
+def render_long(old: str, skip_entities: list | None = None) -> int:
     from factverse import ai_pipeline as ap
-    from factverse import clone_gate, l2
+    from factverse import clone_gate, l2, sources
     from factverse import config as fv
+    if skip_entities:
+        # a person read the frame sheet and named the article pools that gave wrong pictures
+        _orig = sources.script_entities
+        sources.script_entities = lambda *a, **k: [e for e in _orig(*a, **k)
+                                                   if e not in skip_entities]
     script, rec, row = base_script(fv, old)
     script, dropped = clone_gate.clean_scenes(script)
     print(f"  scenes: {len(script['scenes'])} kept, dropped {dropped}", flush=True)
@@ -268,6 +273,7 @@ def main(argv=None) -> int:
     ap_.add_argument("--long", action="store_true")
     ap_.add_argument("--board", action="store_true")
     ap_.add_argument("--board-json", default="")
+    ap_.add_argument("--skip-entity", action="append", default=[])
     ap_.add_argument("--upload", choices=("long", "board"))
     ap_.add_argument("--relink", action="store_true")
     a = ap_.parse_args(argv)
@@ -290,7 +296,7 @@ def main(argv=None) -> int:
         os.chdir(ROOT)
         rc = 0
         if a.long:
-            rc |= render_long(a.old_id)
+            rc |= render_long(a.old_id, a.skip_entity)
         if a.board:
             rc |= render_board(a.old_id)
         if a.board_json:
