@@ -94,3 +94,38 @@ For Chatterbox the final chain is the best result measured (+0.16 over raw). For
 ## Owner / Director next
 - Watch the two samples. Then one word: turn `quality_v3` on for the daily run (C6 sets the flag or env).
 - For Chatterbox in daily uploads, a GPU is needed: this PC's GPU while the ASR server is off, or a paid runner.
+
+## Readability fix after the Director review (13:45 IST)
+**The review:** the captions sat directly on Wikipedia/arXiv screenshots and overlapped page text,
+and the line at 1:15, "about refunds", read as off-topic.
+
+**What changed** (commit `83933da`; all of it under `quality_v3`):
+1. **Caption band (spec X11).**
+   - The bottom of the frame, y 820 to 1080, is now one full-width plate (the existing caption band, X5).
+   - The frame behind it is blurred (boxblur 10) and covered with black at 0.85.
+   - So a caption never sits on readable page text.
+2. **Contrast check (spec X12).**
+   - Every caption colour must reach at least 4.5:1 against the band's worst possible background
+     (black 0.85 over pure white).
+   - Every caption line must sit inside the band; its top is measured with the font's ascent + descent.
+   - Both are part of the caption text check. Strict mode, used for the samples, fails the render.
+   - A 0.30 band fails the check (yellow 1.5:1), and so does a band starting at y 1000; tests pin both.
+3. **Script line.**
+   - Scene 4 is a deliberate worked example (knowledge rule K1: one real example per point).
+   - It now says "Picture a shop's support bot built on RAG, asked about refunds".
+
+**Result:**
+- `output/quality_v3/sample_long.mp4`: 132.1 s, −16.2 LUFS, peak −3.8 dBFS, 0 decode errors.
+- Strict text check passed: "long captions (size, band, contrast) passes".
+- New contact sheet `output/quality_v3/contact_long.png` (1 frame per 10 s). I read all 13 frames, and every
+  caption is on the dark band, including the 8 web-page frames the review named (0:05 … 2:05).
+- Contrast MEASURED on the rendered frames: the band background is at most 31/255 (95th percentile at the band's
+  edges, all 13 frames). That gives active-word yellow 11.8:1 and white 16.5:1.
+- On the diagram (0:45–1:05) the band blends into the dark board.
+
+**Still open:**
+- The lower third ("ToolDojo", about 4.5 s, once) sits just above the band on its own dark plate. The page
+  behind it is not blurred.
+- The arXiv/Wikipedia stills are not zoomed to the paragraph being discussed (option 2b in the review).
+- The Short was not re-rendered (the review asked for the long sample only). Its captions sit on the dark board.
+- Not pushed, as instructed.

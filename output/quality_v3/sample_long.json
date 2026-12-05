@@ -1,28 +1,28 @@
 {
   "video": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\quality_v3\\sample_long.mp4",
-  "audio_dur": 123.864014,
+  "audio_dur": 125.568005,
   "durs": [
-    12.14,
-    22.22,
-    35.86,
-    12.799999999999997,
+    13.54,
+    21.060000000000002,
+    37.059999999999995,
+    13.060000000000002,
     20.200000000000003,
     10.879999999999995,
-    9.764014000000003
+    9.768005000000002
   ],
   "starts": [
     0.0,
-    12.14,
-    34.36,
-    70.22,
-    83.02,
-    103.22,
-    114.1
+    13.54,
+    34.6,
+    71.66,
+    84.72,
+    104.92,
+    115.8
   ],
   "intro_shift": 2.0,
   "diagram": {
     "scene": 2,
-    "seconds": 35.86,
+    "seconds": 37.06,
     "path": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\temp\\diagram_slot.mp4"
   },
   "voice": "edge en-US-EmmaMultilingualNeural +10% + polish",
