@@ -1,0 +1,1741 @@
+{
+ "slug": "moon_form",
+ "channel": "cl-space",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "4SVQNtHknDE",
+  "uploaded": "2026-12-06 04:19:29",
+  "publish_at": "2026-12-16T14:00:00Z",
+  "channel": "cl-space",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=4SVQNtHk",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-16T14:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T22:49:30Z",
+   "video_id": "4SVQNtHknDE",
+   "kind": "long",
+   "publish_at": "2026-12-16T14:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-16T14:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A5 (Claude): new script, 82 two-source claims (13 cut for a single source) re-checked by an independent verifier (0 high, 4 medium, 6 low - all applied: 'in just hours' -> 'almost immediately' backed by Durham + ApJL, Earth core 'about a third' with an independent Icarus paper, Moon volcanism wording, why fission/co-formation failed); every Commons file title read and Phobos, Io's interior, the Crab Nebula and empty star-field frames rejected; contact sheet read (captions in the new dark box, readable on light stills); thumbnail at full size; loudness -15.3 LUFS, -0.3 dBTP; ASR read-back >= 0.973 per chapter; the two black spans are a chapter card and the end card",
+   "evidence": "growth/explainers/moon_form.json"
+  }
+ },
+ "qa": {
+  "duration_min": 10.59,
+  "integrated_lufs": "-15.3",
+  "true_peak_dbfs": "-0.3",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "155.199674",
+    "158.499674"
+   ],
+   [
+    "630.099674",
+    "635.066341"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\moon_form\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.984,
+     "diffs": [
+      [
+       "co formation",
+       "coformation"
+      ],
+      [
+       "favour",
+       "favor"
+      ],
+      [
+       "co formation",
+       "coformation"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.986,
+     "diffs": [
+      [
+       "hartmann",
+       "hartman"
+      ],
+      [
+       "1970s",
+       "1970"
+      ],
+      [
+       "1980s",
+       "1980"
+      ],
+      [
+       "favoured",
+       "favored"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.986,
+     "diffs": [
+      [
+       "as",
+       "with"
+      ],
+      [
+       "coloured",
+       "colored"
+      ],
+      [
+       "grey",
+       "gray"
+      ],
+      [
+       "vapour",
+       "vapor"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.973,
+     "diffs": [
+      [
+       "one",
+       "1"
+      ],
+      [
+       "two",
+       "2"
+      ],
+      [
+       "and",
+       "in"
+      ],
+      [
+       "centimetres",
+       "centimeters"
+      ],
+      [
+       "one and a half",
+       "1 5"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.975,
+     "diffs": [
+      [
+       "neighbourhood",
+       "neighborhood"
+      ],
+      [
+       "synestia",
+       "sinestia"
+      ],
+      [
+       "vaporised",
+       "vaporized"
+      ],
+      [
+       "doughnut",
+       "donut"
+      ],
+      [
+       "vapour",
+       "vapor"
+      ],
+      [
+       "and a",
+       "the"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "And a 2022 simulation by NASA and Durham University suggests the Moon could have formed in just hours.",
+    "severity": "medium",
+    "problem": "The year and the NASA Ames plus Durham partnership are now independently confirmed: Durham's own release and the ApJ Letters paper (Kegerreis et al., 4 October 2022, authors at Durham and NASA Ames) both say so. But 'in just hours' appears ONLY in the NASA Ames release. Durham's release does not use 'hours' (it says 'placed immediately into orbit'), and the paper's abstract says 'immediately' and 'immediate formation', not hours. The hours wording therefore still rests on one source. Use the wording both independent sources share.",
+    "fix": "And a 2022 simulation by NASA and Durham University suggests the Moon could have formed almost immediately after the impact, rather than slowly from a ring of debris.",
+    "source": "https://www.durham.ac.uk/news-events/latest-news/2022/10/supercomputer-simulations-reveal-new-possibilities-for-the-moons-origin/ : 'placed immediately into orbit following a giant impact' (published 4 October 2022, ApJ Letters, doi 10.3847/2041-8213/ac8d96). https://iopscience.iop.org/article/10.3847/2041-8213/ac8d96 (abstract): 'we find that giant impacts can immediately place a satellite with similar mass and iron content to the Moon into orbit far outside Earth's Roche limit'; authors affiliated with Durham University and NASA Ames Research Center. https://www.eurekalert.org/news-releases/966688 (Durham Communications Office): 'The research team included scientists at NASA Ames Research Centre and the University of Glasgow, UK'."
+   },
+   {
+    "sentence": "Earth's iron-rich core makes up around 30 percent of its mass.",
+    "severity": "medium",
+    "problem": "Both claim sources are NASA pages (NASA Science and NASA Astrobiology), so this is one source family, not two. The best independent estimate is 32.5 plus or minus 0.3 percent (Wang, Lineweaver and Ireland, Icarus 2018), and the standard textbook rounding is 'about one third'. 'Around 30 percent' is slightly low. With 'about a third' the figure has an independent peer-reviewed source and the NASA pages still agree in spirit.",
+    "fix": "Earth's iron-rich core makes up about a third of its mass.",
+    "source": "https://arxiv.org/abs/1708.08718 (Wang, Lineweaver and Ireland, Icarus): 'we employ standard error propagation to obtain a core mass fraction of 32.5 +/- 0.3 wt%'. Also https://science.nasa.gov/moon/formation/ : 'Earth's iron-rich core accounts for around 30 percent of its mass'."
+   },
+   {
+    "sentence": "The Moon has had no volcanoes for billions of years, so its surface has changed far less.",
+    "severity": "medium",
+    "problem": "This is an absolute statement that newer dated samples contradict. Chang'e-5 basalts are about 2.0 billion years old, and Chang'e-5 volcanic glass beads were dated to 123 plus or minus 15 million years ago (Science, 2024; some researchers question whether the beads are volcanic). Wikipedia's Moon article also cites irregular mare patches, some less than 50 million years old. The NHM quote is a spoken remark and is out of date. The point of the sentence, that the Moon's surface changes far less than Earth's, is still true.",
+    "fix": "Most of the Moon's volcanic activity ended billions of years ago, and it has no plate tectonics, so its surface has changed far less.",
+    "source": "https://eurekalert.org/news-releases/1056364 (AAAS, on Wang et al., Science 2024): 'widespread basaltic volcanism on the Moon extending from about 4.4 to 2.0 billion years ago' and 'the volcanic beads formed 123 +/- 15 million years ago'. https://en.wikipedia.org/wiki/Moon : 'Evidence of recent lunar volcanism has been identified at 70 irregular mare patches, some less than 50 million years old.'"
+   },
+   {
+    "sentence": "The Moon rocks were too similar to Earth for capture, yet they did not fit fission or co-formation either.",
+    "severity": "medium",
+    "problem": "This gives the wrong reasons. The cited sources do not say the rocks ruled out fission. Fission predicts a Moon made of Earth's mantle, which the rocks broadly match. Fission was rejected because it needs an impossibly fast-spinning Earth. Co-formation was rejected because it cannot explain the Moon's missing iron. NHM's 'slightly different' remark is about mineral proportions, not a refutation of fission. As worded, the sentence merges separate arguments into one rock-based verdict.",
+    "fix": "The rocks were too similar to Earth for capture. Fission needed an Earth spinning impossibly fast, and co-formation could not explain why the Moon has so little iron.",
+    "source": "https://en.wikipedia.org/wiki/Origin_of_the_Moon : fission 'would require too great an initial rotation rate of Earth'; 'A co-formation of Earth and the Moon together in the primordial accretion disk does not explain the depletion of metals in the Moon'; 'None of these hypotheses can account for the high angular momentum of the Earth-Moon system.'"
+   },
+   {
+    "sentence": "The Moon's core is only about 1.6 to 1.8 percent of its mass.",
+    "severity": "low",
+    "problem": "The narrow range 1.6 to 1.8 comes from NASA Science alone. The second source (Wikipedia) only says the core 'must be a small one'. Independent sources give a core radius (about 330 km, roughly 20 percent of the Moon's diameter), not a mass fraction. Published estimates spread across roughly one to two percent. A rounder figure is safer and still dramatic next to Earth's one third.",
+    "fix": "The Moon's core is only about one to two percent of its mass.",
+    "source": "https://en.wikipedia.org/wiki/Internal_structure_of_the_Moon : 'confirmed that the Moon has an iron rich core with a radius of 330 +/- 20 km' and 'The diameter of the lunar core is only about 20% the diameter of the Moon itself.' https://astrobiology.nasa.gov/news/making-the-moon/ : 'the Moon's core constitutes only a few percent of its total mass.' https://science.nasa.gov/moon/formation/ : 'only about 1.6-1.8 percent of its total mass'."
+   },
+   {
+    "sentence": "That small core is why the Moon is much less dense than Earth.",
+    "severity": "low",
+    "problem": "The small core is the main reason, but not the only one. Earth's greater gravity also compresses its rock. Saying 'why' presents it as the sole cause.",
+    "fix": "That small core is a big reason the Moon is much less dense than Earth.",
+    "source": "https://astrobiology.nasa.gov/news/making-the-moon/ : 'The Moon has an abnormally low density compared to the terrestrial planets ... indicating that it lacks high-density iron.'"
+   },
+   {
+    "sentence": "Depending on the model, that gathering takes from months to a few centuries.",
+    "severity": "low",
+    "problem": "This is true for the classic debris-disk models, but chapter six later says one model forms the Moon almost immediately. A listener hears two different timescales without being told why. Tie the range to the classic picture.",
+    "fix": "In the classic picture, that gathering takes from months to a few centuries, depending on the model.",
+    "source": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/ : 'Most theories claim the Moon formed out of the debris of this collision, coalescing in orbit over months or years.' https://en.wikipedia.org/wiki/Giant-impact_hypothesis : '...until the inner disk was depleted in mass after several hundreds of years.'"
+   },
+   {
+    "sentence": "A third, called a synestia, says the impact turned Earth into a vast, spinning doughnut of vaporised rock, and the Moon grew inside it.",
+    "severity": "low",
+    "problem": "The sources describe the synestia as vaporised rock from both colliding bodies after a very high-energy, fast-spinning impact, which later condensed into Earth. Earth was not simply turned into it. The Harvard Gazette describes the synestia as Earth's precursor.",
+    "fix": "A third, called a synestia, says an even more violent impact vaporised so much rock that it formed a vast, spinning doughnut of vapour, and the Moon grew inside it before Earth condensed again.",
+    "source": "https://en.wikipedia.org/wiki/Synestia : a synestia formed after a collision with an object carrying high energy and high angular momentum; 'a rapidly spinning doughnut-shaped mass of vaporized rock'. https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/ : 'the moon emerged from a massive, doughnut-shaped cloud of vaporized rock called a synestia'."
+   },
+   {
+    "sentence": "The rock samples suggest the Moon formed within roughly the first hundred million years of the solar system.",
+    "severity": "low",
+    "problem": "This is fine as an envelope: NASA gives about 60 million years, and Wikipedia gives 20 to 100 million years. But the same Wikipedia article also gives 4.4 to 4.45 billion years ago, which is about 100 to 150 million years after the solar system formed, and it says the date is not reconciled. The script elsewhere is careful to mark what is debated, so mark this too.",
+    "fix": "The rock samples suggest the Moon formed within roughly the first hundred million years of the solar system, though the exact date is still debated.",
+    "source": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis : the lead gives '(about 20 to 100 million years after the Solar System formed)', while the Basic model section gives about 4.4 to 4.45 billion years ago. https://science.nasa.gov/moon/formation/ : 'around 60 million years after the solar system began to form'."
+   },
+   {
+    "sentence": "The Apollo samples come from just a few sites near the Moon's equator.",
+    "severity": "low",
+    "problem": "This is broadly right, but there were six sites, all on the near side, and Apollo 15 landed at about 26 degrees north. 'Just a few' undersells six, and leaving out 'near side' omits the real limitation that NHM stresses.",
+    "fix": "The Apollo samples come from just six sites, all on the Moon's near side and fairly close to its equator.",
+    "source": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html : 'Apollo samples come from just one place near the equator on the near side of the Moon.' https://science.nasa.gov/moon/formation/ : 'All of the Apollo missions landed near the Moon's equator'."
+   }
+  ],
+  "checked_urls": 18,
+  "notes": "Opened and confirmed quotes (with content): science.nasa.gov/moon/formation; NASA Ames 2022 release; Durham 2022 news page; EurekAlert Durham release 966688; IOP ApJL abstract 10.3847/2041-8213/ac8d96; Wikipedia Giant-impact hypothesis (16 quotes all present); NHM how-did-the-moon-form (14 present); UCLA 2016 release (7 present); Wikipedia Origin of the Moon (12 present); Harvard Gazette 2018 (7 present); LPL Arizona 2019 (6 present); NASA Astrobiology 'Making the Moon' 2001 (8 present); Technion 2017 (2 present); Wikipedia Moon (5 present across two reads); Wikipedia Synestia (2 present); Wikipedia Internal structure of the Moon; EurekAlert 1056364 (Chang'e-5, Science 2024); arXiv 1708.08718 (Earth core 32.5 percent). These failed or had no relevant figure: Britannica (403), Cosmos (403), Australian Museum (403), A&A table (403), Leeds (expired certificate), NTRS PDF and arXiv 2604.15304 (unreadable), and Wikipedia's Earth's outer core / Internal structure of Earth and OpenStax (no core-mass figure). About 75 claim quotes were confirmed on the page; no quote was found to be fabricated. INDEPENDENCE ITEMS: (1) 2022 study: year, partnership, 'immediately' and 'outer layers from Earth' are now independently sourced (Durham release plus ApJL abstract: 'outer layers ... composed of around 60% proto-Earth material'); 'hours' is NASA-only, so it is reworded, not cut. (2) Earth core: two NASA pages are one source; the independent source is Wang, Lineweaver and Ireland 2018 (32.5 percent), so the line is reworded to 'about a third'. OTHER CHECKS PASSED: Theia's size framing (classic Mars-sized, about a tenth of Earth's mass, with Young's near-Earth-size alternative) is supported by Wikipedia, NASA Astrobiology (10 percent the mass of the Earth), Harvard and UCLA. The oxygen 'twin' lines match UCLA ('indistinguishable', Apollo 12, 15 and 17 rocks, Science 2016), NASA and Wikipedia. The standard-impact 'mostly Theia' line matches LPL and UCLA. 382 kilograms equals 842 pounds (correct). 3.8 centimetres equals one and a half inches (correct). The five-hour day, the mid-1970s Hartmann and Davis origin, and the mid-1980s acceptance (1984 Kona) are all supported. No contradiction found between chapters beyond the timescale note above. The Hartmann-Davis line omits that Cameron and Ward reached the idea independently in 1976; this is acceptable because the writer cut it for single sourcing. Unclaimed sentences ('The first was fission.', 'The second was capture.', 'The third was co-formation.', 'Theia strikes the young Earth.', 'We can still watch it moving away.') only restate claimed facts and need no source."
+ },
+ "verified": {
+  "verified_by": "A5 (Claude): new script, 82 two-source claims (13 cut for a single source) re-checked by an independent verifier (0 high, 4 medium, 6 low - all applied: 'in just hours' -> 'almost immediately' backed by Durham + ApJL, Earth core 'about a third' with an independent Icarus paper, Moon volcanism wording, why fission/co-formation failed); every Commons file title read and Phobos, Io's interior, the Crab Nebula and empty star-field frames rejected; contact sheet read (captions in the new dark box, readable on light stills); thumbnail at full size; loudness -15.3 LUFS, -0.3 dBTP; ASR read-back >= 0.973 per chapter; the two black spans are a chapter card and the end card",
+  "date": "2026-12-06 04:20 IST"
+ },
+ "script": {
+  "slug": "moon_form",
+  "search_question": "how did the moon form",
+  "youtube_title": "How Did the Moon Form? The Giant Impact and Its Open Questions",
+  "alt_titles": [
+   "How Did the Moon Form? Theia, Apollo Rocks and the Twin Puzzle",
+   "How the Moon Formed: The Giant Impact Theory Explained"
+  ],
+  "thumb_text": [
+   "HOW THE MOON",
+   "WAS BORN"
+  ],
+  "description_intro": "The leading explanation for the Moon is a giant collision between the young Earth and a planet-sized body called Theia, about 4.5 billion years ago. This explainer walks through the older theories, the evidence from Apollo Moon rocks, the Moon's small core and Earth's fast early spin. It ends with the puzzle of Earth and Moon looking like chemical twins, and the newer models scientists still debate.",
+  "tags": [
+   "how did the moon form",
+   "moon formation",
+   "giant impact hypothesis",
+   "theia",
+   "origin of the moon",
+   "where did the moon come from",
+   "apollo moon rocks",
+   "synestia",
+   "moon formation theory",
+   "earth and moon",
+   "lunar magma ocean",
+   "space explained"
+  ],
+  "chapters": [
+   {
+    "title": "A Planet-Sized Collision",
+    "wiki": "Giant-impact_hypothesis",
+    "image_queries": [
+     "giant impact hypothesis illustration",
+     "Earth Moon system from space",
+     "Moon near side",
+     "Full Moon photograph"
+    ],
+    "topic_words": [
+     "Moon",
+     "impact",
+     "Earth",
+     "Theia"
+    ],
+    "text": "The leading explanation is that the Moon formed from debris thrown into space when a planet-sized body crashed into the young Earth, about 4.5 billion years ago. Scientists call that impactor Theia, and the material flung into orbit became the Moon.\n\nThis is the mainstream view, but its details are still debated. Researchers argue about Theia's size, the angle of the hit, and whether there was one collision or a series of them.\n\nWe will start with the older ideas that Apollo swept aside. Then we follow the collision itself, the clues hidden in Moon rocks, and the Moon's strangely small core. Finally, we meet the puzzle of Earth and Moon looking like twins, and the new models built to solve it."
+   },
+   {
+    "title": "Three Ideas Before Apollo",
+    "wiki": "Origin_of_the_Moon",
+    "image_queries": [
+     "Apollo 11 lunar sample",
+     "Apollo 17 lunar sample",
+     "Lunar Sample Laboratory Facility",
+     "Apollo 15 astronaut collecting lunar samples"
+    ],
+    "topic_words": [
+     "Apollo",
+     "lunar sample",
+     "Moon rock"
+    ],
+    "text": "Before the Apollo missions, scientists had three main ideas about where the Moon came from.\n\nThe first was fission. It said the young Earth spun so fast that some material broke away and began to orbit it. The second was capture. In this idea, the Moon formed somewhere else in the solar system and was caught by Earth's gravity as it passed nearby. The third was co-formation. It said the Moon was created along with Earth, as Earth itself formed.\n\nEach idea made a prediction about what Moon rocks should look like. A captured Moon, born somewhere else, should be made of very different stuff from Earth. A Moon that broke off Earth, or formed beside it, should share Earth's mix of minerals. In fact, the mix is close to Earth's, but slightly different.\n\nThe Apollo missions then brought back 382 kilograms of lunar rock and soil, about 842 pounds. That was the test the old ideas had been waiting for. The rocks showed a strong family resemblance to Earth. Volcanic basalt from the Moon's mantle is strikingly similar to basalt from Earth's mantle.\n\nAfter Apollo, the older ideas fell out of favour. The rocks were too similar to Earth for capture. Fission needed an Earth spinning impossibly fast, and co-formation could not explain why the Moon has so little iron.\n\nA new idea was needed, one that could build a Moon that is like Earth, but not a copy of it."
+   },
+   {
+    "title": "Enter Theia",
+    "wiki": "Theia_(planet)",
+    "image_queries": [
+     "giant impact hypothesis illustration",
+     "Theia impact artist concept",
+     "Mars planet true colour",
+     "protoplanet collision artist impression"
+    ],
+    "topic_words": [
+     "Theia",
+     "impact",
+     "collision",
+     "protoplanet"
+    ],
+    "text": "The giant impact idea took shape in the mid-1970s. Planetary scientists William Hartmann and Donald Davis proposed that a large body had struck the early Earth, and that the debris formed the Moon.\n\nScientists debated the idea through the 1970s and 1980s. They tested it with computer models, changing Theia's size and the angle of impact to find the closest match to today's Earth and Moon. By the mid-1980s, it had become the favoured explanation.\n\nThe impactor is named Theia. In Greek myth, Theia was the Titan who was the mother of Selene, goddess of the Moon.\n\nIn the classic version of the model, Theia was roughly the size of Mars, with about a tenth of Earth's mass. Not everyone agrees. Some researchers think Theia was larger, perhaps close to the size of Earth.\n\nHere is the sequence the classic model describes. Theia strikes the young Earth. Its heavy iron core sinks into Earth's core. Meanwhile, rocky material from the mantles of both bodies is thrown into orbit around Earth. This hot debris collects in a ring and gathers into the Moon. In the classic picture, that gathering takes from months to a few centuries, depending on the model. Theia itself does not survive, but its material ends up in both Earth and the Moon.\n\nCollisions like this were part of how planets were built. Earth probably suffered many giant impacts as it grew.\n\nEarth was changed by the blow as well. It gained mass and a great deal of spin from the collision. In the models, the Moon was the leftover of a crash that also finished building Earth."
+   },
+   {
+    "title": "Clues in the Apollo Rocks",
+    "wiki": "Moon_rock",
+    "image_queries": [
+     "Apollo 15 Genesis Rock",
+     "Lunar anorthosite sample",
+     "Harrison Schmitt split boulder Apollo 17",
+     "Lunar meteorite"
+    ],
+    "topic_words": [
+     "Apollo",
+     "anorthosite",
+     "lunar sample",
+     "Moon rock"
+    ],
+    "text": "Much of the evidence comes from the rocks that Apollo astronauts brought home. According to NASA, the Apollo evidence all pointed to the Moon forming from a large impact.\n\nThe Moon is a good place to look for this evidence. On Earth, plate tectonics and erosion wipe away the record of its earliest days. Most of the Moon's volcanic activity ended billions of years ago, and it has no plate tectonics, so its surface has changed far less.\n\nFirst, the ages of the rocks. The rock samples suggest the Moon formed within roughly the first hundred million years of the solar system, though the exact date is still debated.\n\nSecond, the rocks show that the young Moon was molten. Scientists describe a deep ocean of magma that spread across the Moon. As that magma cooled, a light-coloured rock called anorthosite formed and floated to the top. Anorthosite is the pale grey you see when you look up at the Moon. Studies of sunlight reflected from the Moon show this rock is widespread across its surface. Melting so much rock takes a huge amount of energy, and a giant impact could supply it.\n\nThird, Moon rocks contain only small amounts of elements that turn to vapour easily, such as potassium and sodium. A violent, high-energy birth would let those elements escape. Even so, researchers still debate exactly how and when the Moon lost them.\n\nThis evidence has one limit. The Apollo samples come from just six sites, all on the Moon's near side and fairly close to its equator. So scientists also study lunar meteorites. These are rocks blasted off the Moon by impacts that later landed on Earth. They come from all over the Moon, and they tell a similar story."
+   },
+   {
+    "title": "A Small Core and a Fast Spin",
+    "wiki": "Internal_structure_of_the_Moon",
+    "image_queries": [
+     "Moon internal structure diagram",
+     "Apollo 11 Lunar Laser Ranging Retroreflector",
+     "Apollo 15 retroreflector",
+     "Earth and Moon from space"
+    ],
+    "topic_words": [
+     "Moon",
+     "core",
+     "retroreflector",
+     "interior"
+    ],
+    "text": "The inside of the Moon holds another clue. Earth's iron-rich core makes up about a third of its mass. The Moon's core is only about one to two percent of its mass.\n\nThat small core is a big reason the Moon is much less dense than Earth. The giant impact offers a simple reason. In computer models, the impactor's core ends up inside Earth, while the Moon forms mostly from lighter, rocky mantle material.\n\nNext comes spin. Earth's rotation and the Moon's orbit together carry an unusually large amount of spin, which physicists call angular momentum. A giant impact could supply that extra spin. Computer models show that a single impact by a Mars-sized body can produce an iron-poor Moon, with roughly the right masses and spin. That spin also suggests the early Earth turned very fast. When the Moon formed, a day on Earth may have lasted only about five hours.\n\nThe Moon also began much closer to Earth than it is now. We can still watch it moving away. Laser reflectors left by Apollo astronauts show the Moon drifts outward by about 3.8 centimetres, or one and a half inches, every year.\n\nTides cause this drift. They drain spin from Earth's rotation and pass it to the Moon's orbit. So the Moon moves farther away, and Earth's days slowly grow longer.\n\nAny good model of the Moon's birth has to match all of this together: the small core, the large spin, and the Moon's orbit."
+   },
+   {
+    "title": "The Earth-Moon Twin Puzzle",
+    "wiki": "Synestia",
+    "image_queries": [
+     "Apollo 12 lunar sample",
+     "Moon far side",
+     "Earth and Moon from space",
+     "Artemis lunar sample"
+    ],
+    "topic_words": [
+     "Moon",
+     "Earth",
+     "isotope",
+     "lunar"
+    ],
+    "text": "A deeper puzzle is about oxygen. Oxygen atoms come in slightly different forms, called isotopes. Each planetary body, such as Earth or Mars, has its own isotope mix, like a fingerprint.\n\nMoon rocks and Earth rocks have almost identical oxygen fingerprints. That is a problem for the classic model. Simulations of the standard impact build a Moon mostly from Theia, so the Moon should look different from Earth.\n\nScientists have proposed several answers, and none is settled. One is a head-on collision that mixed Theia thoroughly into both Earth and the Moon. Another is that Theia was made of almost the same material as Earth, because it formed in the same neighbourhood. A third, called a synestia, says an even more violent impact vaporised so much rock that it formed a vast, spinning doughnut of vapour, and the Moon grew inside it before Earth condensed again. In that model, Earth and the Moon share a fingerprint because both came from the same cloud. Even its authors say parts of it still need more testing. A fourth suggests a series of impacts made several small moons that later merged. And a 2022 simulation by NASA and Durham University suggests the Moon could have formed almost immediately after the impact, rather than slowly from a ring of debris. In that scenario, more of the Moon's outer layers come from Earth.\n\nFuture samples from NASA's Artemis missions, taken from new parts of the Moon, may help decide between these ideas.\n\nSo the best answer today is a giant collision about 4.5 billion years ago, while the details of how it happened are still being worked out."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "The leading explanation is that the Moon formed from debris thrown into space when a planet-sized body crashed into the young Earth, about 4.5 billion years ago.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The giant-impact hypothesis is currently the favored hypothesis for lunar formation among astronomers."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis (date)",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "approximately 4.5 billion years ago in the early Hadean eon (about 20 to 100 million years after the Solar System formed), and some of the ejected debris from the impact event later re-accreted to form the Moon."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "near the time of the solar system’s formation, about 4.5 billion years ago, something ― perhaps a single object the size of Mars, perhaps a series of objects ― crashed into the young Earth and flung enough molten and vaporized debris into space to create the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists call that impactor Theia, and the material flung into orbit became the Moon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The impactor planet is sometimes called Theia, named after the mythical Greek Titan who was the mother of Selene, the goddess of the Moon."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "A massive object ― named Theia after the mythological Greek Titan who was the mother of Selene, goddess of the Moon ― smashed into Earth, flinging material into space that became the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "This is the mainstream view, but its details are still debated.",
+    "sources": [
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "However, such models struggle to explain the similar isotopic compositions of Earth and lunar rocks at the same time as the system's angular momentum, and the details of potential impact scenarios are hotly debated."
+     },
+     {
+      "name": "University of Arizona Lunar and Planetary Laboratory",
+      "url": "https://lpl.arizona.edu/news/spotlight/moon-maps-lunar-origins-and-everything-between",
+      "quote": "The Giant Impact Theory has withstood 45 years of scientific scrutiny and is widely accepted today as the origin of the moon. Yet, as planetary scientists continue to gather data about the moon and perform increasingly powerful computer simulations of planet-forming collisions, the theory’s details have been unraveling, leading to a host of modified scenarios."
+     }
+    ]
+   },
+   {
+    "sentence": "Researchers argue about Theia's size, the angle of the hit, and whether there was one collision or a series of them.",
+    "sources": [
+     {
+      "name": "UCLA Newsroom (Young et al., Science 2016)",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "Young and some other scientists believe the planet was approximately the same size as the Earth; others believe it was smaller, perhaps more similar in size to Mars."
+     },
+     {
+      "name": "UCLA Newsroom (impact angle)",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "many thought the Earth collided with Theia (pronounced THAY-eh) at an angle of 45 degrees or more — a powerful side-swipe"
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "perhaps a single object the size of Mars, perhaps a series of objects"
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "However, oxygen isotope abundance in lunar rock suggests \"vigorous mixing\" of Theia and Earth, indicating a steep impact angle."
+     }
+    ]
+   },
+   {
+    "sentence": "Before the Apollo missions, scientists had three main ideas about where the Moon came from.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Prior to the Apollo mission research there were three theories about how the Moon formed."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Before the conference, there were partisans of the three \"traditional\" theories"
+     }
+    ]
+   },
+   {
+    "sentence": "It said the young Earth spun so fast that some material broke away and began to orbit it.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The fission theory suggests Earth had been spinning so fast that some material broke away and began to orbit the planet."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "This is the now discredited hypothesis that an ancient, rapidly spinning Earth expelled a piece of its mass."
+     }
+    ]
+   },
+   {
+    "sentence": "In this idea, the Moon formed somewhere else in the solar system and was caught by Earth's gravity as it passed nearby.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Capture theory suggests that the Moon was a wandering body – like an asteroid – that formed elsewhere in the solar system and was captured by Earth’s gravity as it passed nearby."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "that the Moon was an object captured by Earth’s gravity as it sailed by"
+     }
+    ]
+   },
+   {
+    "sentence": "It said the Moon was created along with Earth, as Earth itself formed.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The accretion hypothesis proposes that the Moon was created along with Earth at its formation."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "or that the Moon formed alongside Earth from the same debris"
+     }
+    ]
+   },
+   {
+    "sentence": "A captured Moon, born somewhere else, should be made of very different stuff from Earth.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "If the Moon had been created elsewhere and was captured by Earth’s gravity we would expect its composition to be very different from Earth’s."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "However, this hypothesis does not adequately explain the essentially identical oxygen isotope ratios of the two bodies."
+     }
+    ]
+   },
+   {
+    "sentence": "A Moon that broke off Earth, or formed beside it, should share Earth's mix of minerals.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "If the Moon was created at the same time, or broke off from Earth, then we’d expect the type and proportion of minerals on the Moon to be the same as on Earth."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "A co-formation of Earth and the Moon together in the primordial accretion disk does not explain the depletion of metals in the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "In fact, the mix is close to Earth's, but slightly different.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "But they’re slightly different."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Basaltic rocks from the Moon’s mantle have striking similarities to basaltic rocks from Earth’s mantle."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "A co-formation of Earth and the Moon together in the primordial accretion disk does not explain the depletion of metals in the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "The Apollo missions then brought back 382 kilograms of lunar rock and soil, about 842 pounds.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation (mass)",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "fell out of favor after the Apollo missions brought back data and 842 pounds (382 kilograms) of lunar samples to Earth."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The Apollo missions, which ran during the 1960s and 1970s, brought back more than a third of a tonne of rock and soil from the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "The rocks showed a strong family resemblance to Earth.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“When the Apollo rocks came back, they showed that Earth and the Moon have some remarkable chemical and isotopic similarities, suggesting that they have a linked history,” says Sara."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Perhaps most importantly, the rock samples indicated that the Moon was once a part of Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Volcanic basalt from the Moon's mantle is strikingly similar to basalt from Earth's mantle.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Basaltic rocks from the Moon’s mantle have striking similarities to basaltic rocks from Earth’s mantle."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The pale grey is a rock called anorthosite. It forms as molten rock cools down and lighter materials float to the top, and the dark areas are another rock type called basalt."
+     }
+    ]
+   },
+   {
+    "sentence": "After Apollo, the older ideas fell out of favour.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Previous concepts ― that the Moon was an object captured by Earth’s gravity as it sailed by, or that the Moon formed alongside Earth from the same debris ― fell out of favor after the Apollo missions brought back data and 842 pounds (382 kilograms) of lunar samples to Earth."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "and retained some popularity until Apollo."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The evidence returned from these missions gave us today’s most widely accepted theory."
+     }
+    ]
+   },
+   {
+    "sentence": "The rocks were too similar to Earth for capture. Fission needed an Earth spinning impossibly fast, and co-formation could not explain why the Moon has so little iron.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“If the Moon was created at the same time, or broke off from Earth, then we’d expect the type and proportion of minerals on the Moon to be the same as on Earth. But they’re slightly different.”"
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "Historically, several formation mechanisms have been proposed, but none satisfactorily explains the features of the Earth–Moon system."
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Origin_of_the_Moon : fission 'would require too great an initial rotation rate of Earth'; 'A co-formation of Earth and the Moon together in the primordial accretion disk does not explain the depletion of metals in the Moon'; 'None of these hypotheses can account for the high angular momentum of the Earth-Moon system.'",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon"
+     }
+    ]
+   },
+   {
+    "sentence": "The giant impact idea took shape in the mid-1970s.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Little attention was paid to Professor Daly's challenge until a conference on satellites in 1974, during which the idea was reintroduced and later published and discussed in Icarus in 1975 by William K. Hartmann and Donald R. Davis."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "The “giant impact” theory, first proposed in the mid-1970s to explain how the Moon formed, has now received a major boost."
+     }
+    ]
+   },
+   {
+    "sentence": "Planetary scientists William Hartmann and Donald Davis proposed that a large body had struck the early Earth, and that the debris formed the Moon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "They proposed that one of these objects might have collided with Earth, ejecting refractory, volatile-poor dust that could coalesce to form the Moon."
+     },
+     {
+      "name": "University of Arizona Lunar and Planetary Laboratory",
+      "url": "https://lpl.arizona.edu/news/spotlight/moon-maps-lunar-origins-and-everything-between",
+      "quote": "In 1974, Hartmann and Davis proposed what became known as the Giant Impact Theory."
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists debated the idea through the 1970s and 1980s.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“In the seventies and eighties there was a lot of debate, which led to an almost universal acceptance of the giant impact model,” says Sara."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Before the conference, there were partisans of the three \"traditional\" theories, plus a few people who were starting to take the giant impact seriously, and there was a huge apathetic middle who didn't think the debate would ever be resolved."
+     }
+    ]
+   },
+   {
+    "sentence": "They tested it with computer models, changing Theia's size and the angle of impact to find the closest match to today's Earth and Moon.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Scientists have experimented with modelling the impact, changing the size of Theia to test what happens at different sizes and impact angles, trying to get the nearest possible match."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "New computer simulations demonstrate how a single impact could yield the current Earth-Moon system."
+     }
+    ]
+   },
+   {
+    "sentence": "By the mid-1980s, it had become the favoured explanation.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "At the 1984 conference at Kona, Hawaii, the giant-impact hypothesis emerged as the most favored hypothesis."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“In the seventies and eighties there was a lot of debate, which led to an almost universal acceptance of the giant impact model,” says Sara."
+     }
+    ]
+   },
+   {
+    "sentence": "The impactor is named Theia.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The impactor planet is sometimes called Theia, named after the mythical Greek Titan who was the mother of Selene, the goddess of the Moon."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Before Earth and the Moon, there were proto-Earth and Theia, which was a roughly Mars-sized planet."
+     }
+    ]
+   },
+   {
+    "sentence": "In Greek myth, Theia was the Titan who was the mother of Selene, goddess of the Moon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The impactor planet is sometimes called Theia, named after the mythical Greek Titan who was the mother of Selene, the goddess of the Moon."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "named Theia after the mythological Greek Titan who was the mother of Selene, goddess of the Moon"
+     }
+    ]
+   },
+   {
+    "sentence": "In the classic version of the model, Theia was roughly the size of Mars, with about a tenth of Earth's mass.",
+    "sources": [
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "The hypothesis involves a collision between a proto-Earth that was about 90% of the diameter of present Earth, and another body that had half the diameter of the earth and about a tenth of its mass, which would make it about the size of Mars."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "The new high-resolution simulations show that an oblique impact by an object with 10 percent the mass of the Earth can eject sufficient iron-free material into Earth-orbit to yield the Moon"
+     },
+     {
+      "name": "Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "“The commonly accepted theory as to how the moon was formed is that a Mars-size body collided with the proto-Earth and spun material into orbit,” Lock said."
+     }
+    ]
+   },
+   {
+    "sentence": "Some researchers think Theia was larger, perhaps close to the size of Earth.",
+    "sources": [
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "Young and some other scientists believe the planet was approximately the same size as the Earth; others believe it was smaller, perhaps more similar in size to Mars."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "This model, published in 2012 by Robin M. Canup, suggests that the Moon and Earth formed from a massive collision of two planetary bodies, each larger than Mars, which then re-collided to form what is now called Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Its heavy iron core sinks into Earth's core.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Theia's iron core would have sunk into the young Earth's core, and most of Theia's mantle accreted onto Earth's mantle."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "left behind heavier elements ― such as iron, which vaporizes only at extremely high temperatures ― to sink into Earth’s core."
+     }
+    ]
+   },
+   {
+    "sentence": "Meanwhile, rocky material from the mantles of both bodies is thrown into orbit around Earth.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "However, a significant portion of the mantle material from both Theia and Earth would have been ejected into orbit around Earth"
+     },
+     {
+      "name": "University of Arizona Lunar and Planetary Laboratory",
+      "url": "https://lpl.arizona.edu/news/spotlight/moon-maps-lunar-origins-and-everything-between",
+      "quote": "The collision, they proposed, flung the top layer of the Earth into space, where the debris recombined to form the moon."
+     }
+    ]
+   },
+   {
+    "sentence": "This hot debris collects in a ring and gathers into the Moon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "The origin of the Moon is usually explained by a Mars-sized body, known as Theia, striking Earth, creating a debris ring that eventually collected into a single natural satellite, the Moon"
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The debris from this impact collected in an orbit around Earth to form the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "In the classic picture, that gathering takes from months to a few centuries, depending on the model.",
+    "sources": [
+     {
+      "name": "NASA Ames Research Center",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "quote": "Most theories claim the Moon formed out of the debris of this collision, coalescing in orbit over months or years."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "After several tens of years, the disk spread beyond the Roche limit, and started producing new objects that continued the growth of the Moon, until the inner disk was depleted in mass after several hundreds of years."
+     },
+     {
+      "name": "Verifier source (nasa.gov)",
+      "note": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/ : 'Most theories claim the Moon formed out of the debris of this collision, coalescing in orbit over months or years.' https://en.wikipedia.org/wiki/Giant-impact_hypothesis : '...until the inner disk was depleted in mass after several hundreds of years.'",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/"
+     }
+    ]
+   },
+   {
+    "sentence": "Theia itself does not survive, but its material ends up in both Earth and the Moon.",
+    "sources": [
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "Theia, which did not survive the collision (except that it now makes up large parts of Earth and the moon) was growing and probably would have become a planet if the crash had not occurred, Young said."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Theia's iron core would have sunk into the young Earth's core, and most of Theia's mantle accreted onto Earth's mantle."
+     }
+    ]
+   },
+   {
+    "sentence": "Collisions like this were part of how planets were built.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Gravity drew these objects together, causing them to crash into each other ― violent smashups that could end in obliteration or new, larger objects."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "One of the attractive features of the giant-impact hypothesis is that the formation of the Moon and Earth align"
+     }
+    ]
+   },
+   {
+    "sentence": "Earth probably suffered many giant impacts as it grew.",
+    "sources": [
+     {
+      "name": "Technion - Israel Institute of Technology",
+      "url": "https://www.technion.ac.il/en/blog/2017/01/how-many-moons-became-one/",
+      "quote": "In its last stages of the growth, the Earth experienced many giant impacts with other bodies."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "during the course of its formation, Earth is thought to have experienced dozens of collisions with planet-sized bodies."
+     }
+    ]
+   },
+   {
+    "sentence": "It gained mass and a great deal of spin from the collision.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Earth would have gained significant amounts of angular momentum and mass from such a collision."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "while also leaving the Earth with its final mass and correct initial rotation rate"
+     }
+    ]
+   },
+   {
+    "sentence": "In the models, the Moon was the leftover of a crash that also finished building Earth.",
+    "sources": [
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "This simulation also implies that the Moon formed near the very end of Earth’s formation."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The Moon-forming collision would have been only one such \"giant impact\" but certainly the last significant impactor event."
+     }
+    ]
+   },
+   {
+    "sentence": "Much of the evidence comes from the rocks that Apollo astronauts brought home.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Rock samples collected during the Apollo missions provided evidence that the Moon resulted from an object crashing into Earth in the early history of the solar system."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "This lunar material provided some clues on how the Moon may have formed."
+     }
+    ]
+   },
+   {
+    "sentence": "According to NASA, the Apollo evidence all pointed to the Moon forming from a large impact.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "The Apollo evidence all pointed to the Moon forming from a large impact."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Analysis of samples brought back from the NASA Apollo missions suggest that Earth and the Moon are the result of a giant impact between an early proto-planet and an astronomical body called Theia."
+     }
+    ]
+   },
+   {
+    "sentence": "On Earth, plate tectonics and erosion wipe away the record of its earliest days.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Earth’s active geological processes, from plate tectonics to erosion, erase the evidence of formation."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“However, what’s really special on the Moon, that we can’t ever replicate on Earth, is that the Moon is geologically rather dead,” Sara says."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of the Moon's volcanic activity ended billions of years ago, and it has no plate tectonics, so its surface has changed far less.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The Moon hasn’t had volcanoes for billions of years, so its surface is remarkably unchanged."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Aside from events like impacts, much of the Moon’s surface changes on a vastly slower timescale."
+     },
+     {
+      "name": "Verifier source (eurekalert.org)",
+      "note": "https://eurekalert.org/news-releases/1056364 (AAAS, on Wang et al., Science 2024): 'widespread basaltic volcanism on the Moon extending from about 4.4 to 2.0 billion years ago' and 'the volcanic beads formed 123 +/- 15 million years ago'. https://en.wikipedia.org/wiki/Moon : 'Evidence of recent lunar volcanism has been identified at 70 irregular mare patches, some less than 50 million years old.'",
+      "url": "https://eurekalert.org/news-releases/1056364"
+     }
+    ]
+   },
+   {
+    "sentence": "The rock samples suggest the Moon formed within roughly the first hundred million years of the solar system, though the exact date is still debated.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "The age of the rock samples indicated that the Moon formed around 60 million years after the solar system began to form."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "approximately 4.5 billion years ago in the early Hadean eon (about 20 to 100 million years after the Solar System formed)"
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis : the lead gives '(about 20 to 100 million years after the Solar System formed)', while the Basic model section gives about 4.4 to 4.45 billion years ago. https://science.nasa.gov/moon/formation/ : 'around 60 million years after the solar system began to form'.",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis"
+     }
+    ]
+   },
+   {
+    "sentence": "Second, the rocks show that the young Moon was molten.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "The type and composition of the samples showed that the Moon had been molten during its formation"
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Moon samples indicate that the Moon was once molten to a substantial, but unknown, depth."
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists describe a deep ocean of magma that spread across the Moon.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "The presence of anorthosite across the Moon’s surface reinforces that the Moon must once have been covered by a widespread magma ocean that was quite deep, from hundreds to thousands of kilometers."
+     },
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "This structure is thought to have developed through the fractional crystallization of a global magma ocean shortly after the Moon's formation 4.5 billion years ago."
+     }
+    ]
+   },
+   {
+    "sentence": "As that magma cooled, a light-coloured rock called anorthosite formed and floated to the top.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "it shows the widespread presence of anorthosite, an igneous rock that crystallizes out of and floats to the top of magma."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "The pale grey is a rock called anorthosite. It forms as molten rock cools down and lighter materials float to the top, and the dark areas are another rock type called basalt."
+     }
+    ]
+   },
+   {
+    "sentence": "Anorthosite is the pale grey you see when you look up at the Moon.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“If you look at the lunar surface, it looks pale grey with dark splodges,” Sara says. “The pale grey is a rock called anorthosite."
+     },
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "Consistent with this perspective, geochemical mapping made from orbit suggests a crust of mostly anorthosite."
+     }
+    ]
+   },
+   {
+    "sentence": "Studies of sunlight reflected from the Moon show this rock is widespread across its surface.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Analysis of light reflecting off the Moon gives details of the mineral makeup of the Moon’s surface, and it shows the widespread presence of anorthosite"
+     },
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "Consistent with this perspective, geochemical mapping made from orbit suggests a crust of mostly anorthosite."
+     }
+    ]
+   },
+   {
+    "sentence": "Melting so much rock takes a huge amount of energy, and a giant impact could supply it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "This may have required much more energy than predicted to have been available from the accretion of a celestial body of the Moon's size and mass. An extremely energetic process, such as a giant impact, could provide this energy."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "an environment that would occur in the aftermath of an intensely energetic impact"
+     }
+    ]
+   },
+   {
+    "sentence": "Third, Moon rocks contain only small amounts of elements that turn to vapour easily, such as potassium and sodium.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Lunar rocks were found to contain only small amounts of elements that vaporize when heated"
+     },
+     {
+      "name": "Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "Many volatile elements that are relatively common on Earth, such as potassium, sodium, and copper, are far less abundant on the moon."
+     }
+    ]
+   },
+   {
+    "sentence": "A violent, high-energy birth would let those elements escape.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "further indicating the Moon could have formed in a high-energy impact that let those elements escape."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Vaporizing at comparably lower temperatures, they could be lost in a high-energy event, with the Moon's smaller gravity unable to recapture them while Earth did."
+     }
+    ]
+   },
+   {
+    "sentence": "Even so, researchers still debate exactly how and when the Moon lost them.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The ratios of the Moon's volatile elements are not explained by the giant-impact hypothesis."
+     },
+     {
+      "name": "Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "People have proposed various hypotheses for how the moon could have wound up with fewer volatiles, but no one has been able to quantitatively match the moon’s composition."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "they use models to see how the Moon’s composition would look if the elements were lost, or depleted, during different periods of the Moon’s formation."
+     }
+    ]
+   },
+   {
+    "sentence": "The Apollo samples come from just six sites, all on the Moon's near side and fairly close to its equator.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "All of the Apollo missions landed near the Moon’s equator, and the samples brought back are mostly from volcanic regions."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "while Apollo samples come from just one place near the equator on the near side of the Moon."
+     },
+     {
+      "name": "Verifier source (nhm.ac.uk)",
+      "note": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html : 'Apollo samples come from just one place near the equator on the near side of the Moon.' https://science.nasa.gov/moon/formation/ : 'All of the Apollo missions landed near the Moon's equator'.",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html"
+     }
+    ]
+   },
+   {
+    "sentence": "So scientists also study lunar meteorites.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Meteorites make up another body of evidence."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Lunar meteorites are also an important source of data for studying the origins of the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "These are rocks blasted off the Moon by impacts that later landed on Earth.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "lunar meteorites ― rocks sent into space by impacts on the Moon that eventually find their way to Earth"
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "Lunar meteorites are also an important source of data for studying the origins of the Moon."
+     }
+    ]
+   },
+   {
+    "sentence": "They come from all over the Moon, and they tell a similar story.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "provide samples from all over the Moon that tell a similar tale of the Moon’s history."
+     },
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "because meteorites come from all over the surface of the Moon"
+     }
+    ]
+   },
+   {
+    "sentence": "Earth's iron-rich core makes up about a third of its mass.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Earth’s iron-rich core accounts for around 30 percent of its mass"
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "While the Earth’s iron core is about 30 percent of the planet’s total mass, the Moon’s core constitutes only a few percent of its total mass."
+     },
+     {
+      "name": "Verifier source (arxiv.org)",
+      "note": "https://arxiv.org/abs/1708.08718 (Wang, Lineweaver and Ireland, Icarus): 'we employ standard error propagation to obtain a core mass fraction of 32.5 +/- 0.3 wt%'. Also https://science.nasa.gov/moon/formation/ : 'Earth's iron-rich core accounts for around 30 percent of its mass'.",
+      "url": "https://arxiv.org/abs/1708.08718"
+     }
+    ]
+   },
+   {
+    "sentence": "The Moon's core is only about one to two percent of its mass.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "but the core of the Moon is only about 1.6-1.8 percent of its total mass."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Several lines of evidence show that if the Moon has an iron-rich core, it must be a small one."
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Internal_structure_of_the_Moon : 'confirmed that the Moon has an iron rich core with a radius of 330 +/- 20 km' and 'The diameter of the lunar core is only about 20% the diameter of the Moon itself.' https://astrobiology.nasa.gov/news/making-the-moon/ : 'the Moon's core constitutes only a few percent of its total mass.' https://science.nasa.gov/moon/formation/ : 'only about 1.6-1.8 percent of its total mass'.",
+      "url": "https://en.wikipedia.org/wiki/Internal_structure_of_the_Moon"
+     }
+    ]
+   },
+   {
+    "sentence": "That small core is a big reason the Moon is much less dense than Earth.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The Moon has a relatively small iron core, which gives it a much lower density than Earth."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "The Moon has an abnormally low density compared to the terrestrial planets (Mercury, Venus, Earth, and Mars), indicating that it lacks high-density iron."
+     },
+     {
+      "name": "Verifier source (astrobiology.nasa.gov)",
+      "note": "https://astrobiology.nasa.gov/news/making-the-moon/ : 'The Moon has an abnormally low density compared to the terrestrial planets ... indicating that it lacks high-density iron.'",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/"
+     }
+    ]
+   },
+   {
+    "sentence": "In computer models, the impactor's core ends up inside Earth, while the Moon forms mostly from lighter, rocky mantle material.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Appropriate impact conditions satisfying the angular momentum constraints of the Earth–Moon system yield a Moon formed mostly from the mantles of Earth and the impactor, while the core of the impactor accretes to Earth."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "One possible explanation is that the energy of the impact with Earth that formed the Moon vaporized lighter materials, casting them into space, and left behind heavier elements ― such as iron, which vaporizes only at extremely high temperatures ― to sink into Earth’s core."
+     }
+    ]
+   },
+   {
+    "sentence": "Earth's rotation and the Moon's orbit together carry an unusually large amount of spin, which physicists call angular momentum.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "The Earth–Moon system contains an anomalously high angular momentum, meaning the momentum contained in Earth's rotation, the Moon's rotation and the Moon's orbit around Earth is significantly higher than those of the other terrestrial planets."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "In addition, the angular momentum of the Earth-Moon system is quite large."
+     }
+    ]
+   },
+   {
+    "sentence": "A giant impact could supply that extra spin.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "A giant impact could supply this excess momentum."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "show that a single impact by a Mars-sized object in the late stages of Earth’s formation could account for an iron-depleted Moon and the masses and angular momentum of the Earth-Moon system."
+     }
+    ]
+   },
+   {
+    "sentence": "Computer models show that a single impact by a Mars-sized body can produce an iron-poor Moon, with roughly the right masses and spin.",
+    "sources": [
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "show that a single impact by a Mars-sized object in the late stages of Earth’s formation could account for an iron-depleted Moon and the masses and angular momentum of the Earth-Moon system."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Computer models of a giant impact of a Mars-sized body with Earth indicate the impactor's core would likely penetrate deep into Earth and fuse with its own core."
+     }
+    ]
+   },
+   {
+    "sentence": "That spin also suggests the early Earth turned very fast.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "and, therefore, that the early Earth’s spin rate was much higher than it is today."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Regardless of the speed and tilt of Earth's rotation before the impact, it would have experienced a day some five hours long after the impact"
+     }
+    ]
+   },
+   {
+    "sentence": "When the Moon formed, a day on Earth may have lasted only about five hours.",
+    "sources": [
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "It implies that the terrestrial day was only about five hours long when the Moon first formed close to the Earth."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Regardless of the speed and tilt of Earth's rotation before the impact, it would have experienced a day some five hours long after the impact"
+     }
+    ]
+   },
+   {
+    "sentence": "The Moon also began much closer to Earth than it is now.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "This indicates that the Moon initially formed much closer to our planet"
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "The newly formed Moon orbited at about one-tenth the distance that it does today"
+     }
+    ]
+   },
+   {
+    "sentence": "Laser reflectors left by Apollo astronauts show the Moon drifts outward by about 3.8 centimetres, or one and a half inches, every year.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Surface reflectors placed on the Moon during Apollo show that the Moon moves away from Earth at the rate of about an inch and a half per year."
+     },
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "Measurements from laser reflectors left during the Apollo missions (lunar ranging experiments) have found that the Moon's distance increases by 38 mm (1.5 in) per year"
+     }
+    ]
+   },
+   {
+    "sentence": "Tides cause this drift.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "(Even today, the distance between the Earth and Moon, and the length of a day on Earth, continues to grow due to the effects of Earth’s tides.)"
+     },
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "Thus, the distance between Earth and Moon is increasing, and the Earth's rotation is slowing in reaction."
+     }
+    ]
+   },
+   {
+    "sentence": "They drain spin from Earth's rotation and pass it to the Moon's orbit.",
+    "sources": [
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "The angular momentum, lost from the rotation of the Earth, is transferred to the Moon in a process known as tidal acceleration, which lifts the Moon into a higher orbit while lowering orbital speed around the Earth."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "spiraled outward because of tidal friction transferring angular momentum from the rotations of both bodies to the Moon's orbital motion"
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "(Even today, the distance between the Earth and Moon, and the length of a day on Earth, continues to grow due to the effects of Earth’s tides.)"
+     }
+    ]
+   },
+   {
+    "sentence": "So the Moon moves farther away, and Earth's days slowly grow longer.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "(Even today, the distance between the Earth and Moon, and the length of a day on Earth, continues to grow due to the effects of Earth’s tides.)"
+     },
+     {
+      "name": "Wikipedia: Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "Thus, the distance between Earth and Moon is increasing, and the Earth's rotation is slowing in reaction."
+     }
+    ]
+   },
+   {
+    "sentence": "Any good model of the Moon's birth has to match all of this together: the small core, the large spin, and the Moon's orbit.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Any viable theory of lunar formation also has to explain where the Moon is now in relation to Earth and the speed and inclination of its orbit."
+     },
+     {
+      "name": "NASA Astrobiology: Making the Moon",
+      "url": "https://astrobiology.nasa.gov/news/making-the-moon/",
+      "quote": "These characteristics provide strong constraints for giant impact models that try to explain the Moon’s formation."
+     }
+    ]
+   },
+   {
+    "sentence": "Oxygen atoms come in slightly different forms, called isotopes.",
+    "sources": [
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "But there also are small quantities of heavier oxygen isotopes: O-17, which have one extra neutron, and O-18, which have two extra neutrons."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Indirect evidence for the giant impact scenario comes from rocks collected during the Apollo Moon landings, which show oxygen isotope ratios nearly identical to those of Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Each planetary body, such as Earth or Mars, has its own isotope mix, like a fingerprint.",
+    "sources": [
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "Earth, Mars and other planetary bodies in our solar system each has a unique ratio of O-17 to O-16 — each one a distinctive “fingerprint.”"
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Oxygen isotopic ratios, which may be measured very precisely, yield a unique and distinct signature for each Solar System body."
+     }
+    ]
+   },
+   {
+    "sentence": "Moon rocks and Earth rocks have almost identical oxygen fingerprints.",
+    "sources": [
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Indirect evidence for the giant impact scenario comes from rocks collected during the Apollo Moon landings, which show oxygen isotope ratios nearly identical to those of Earth."
+     },
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "“We don’t see any difference between the Earth’s and the moon’s oxygen isotopes; they’re indistinguishable,” said Edward Young"
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "The oxygen isotopes and other elements sealed into the specimens matched those of Earth rocks too precisely for the similarities to be a coincidence."
+     }
+    ]
+   },
+   {
+    "sentence": "Simulations of the standard impact build a Moon mostly from Theia, so the Moon should look different from Earth.",
+    "sources": [
+     {
+      "name": "University of Arizona Lunar and Planetary Laboratory",
+      "url": "https://lpl.arizona.edu/news/spotlight/moon-maps-lunar-origins-and-everything-between",
+      "quote": "However, computer simulations show that the standard giant impact would create a moon made of the impacting planet Theia, not the Earth, said lunar expert Erik Asphaug, UA professor of planetary sciences."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "If a separate proto-planet Theia had existed, it probably would have had a different oxygen isotopic signature than Earth, as would the ejected mixed material."
+     },
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "Had Earth and Theia collided in a glancing side blow, the vast majority of the moon would have been made mainly of Theia, and the Earth and moon should have different oxygen isotopes."
+     }
+    ]
+   },
+   {
+    "sentence": "Scientists have proposed several answers, and none is settled.",
+    "sources": [
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "there are a number of variations on this giant-impact hypothesis, as well as alternative explanations, and research continues into how the Moon came to be formed."
+     },
+     {
+      "name": "University of Arizona Lunar and Planetary Laboratory",
+      "url": "https://lpl.arizona.edu/news/spotlight/moon-maps-lunar-origins-and-everything-between",
+      "quote": "The question has led to many new ideas about the origin of the moon."
+     },
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "Several theories about our Moon’s formation vie for dominance"
+     }
+    ]
+   },
+   {
+    "sentence": "One is a head-on collision that mixed Theia thoroughly into both Earth and the Moon.",
+    "sources": [
+     {
+      "name": "UCLA Newsroom",
+      "url": "https://newsroom.ucla.edu/releases/moon-was-produced-by-a-head-on-collision-between-earth-and-a-forming-planet",
+      "quote": "“Theia was thoroughly mixed into both the Earth and the moon, and evenly dispersed between them,” Young said."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Analysis of lunar rocks published in a 2016 report suggests that the impact might have been a direct hit, causing a fragmentation and thorough mixing of both parent bodies."
+     }
+    ]
+   },
+   {
+    "sentence": "Another is that Theia was made of almost the same material as Earth, because it formed in the same neighbourhood.",
+    "sources": [
+     {
+      "name": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-did-the-moon-form.html",
+      "quote": "“People are now tending to gravitate towards the idea that early Earth and Theia were made of almost exactly the same materials to begin with, as they were within the same neighbourhood as the solar system was forming,” explains Sara."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "One possible explanation is that Theia formed near Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "A third, called a synestia, says an even more violent impact vaporised so much rock that it formed a vast, spinning doughnut of vapour, and the Moon grew inside it before Earth condensed again.",
+    "sources": [
+     {
+      "name": "Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "Lock is the lead author of research that challenges mainstream thought by suggesting that the moon emerged from a massive, doughnut-shaped cloud of vaporized rock called a synestia."
+     },
+     {
+      "name": "Harvard Gazette (moon inside)",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "“You just don’t think of a satellite forming inside another body, but this is what appears to happen.”"
+     },
+     {
+      "name": "Wikipedia: Synestia",
+      "url": "https://en.wikipedia.org/wiki/Synestia",
+      "quote": "A synestia is a hypothesized structure for the debris field generated by the collision of planets: a rapidly spinning doughnut-shaped mass of vaporized rock."
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Synestia : a synestia formed after a collision with an object carrying high energy and high angular momentum; 'a rapidly spinning doughnut-shaped mass of vaporized rock'. https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/ : 'the moon emerged from a massive, doughnut-shaped cloud of vaporized rock called a synestia'.",
+      "url": "https://en.wikipedia.org/wiki/Synestia"
+     }
+    ]
+   },
+   {
+    "sentence": "In that model, Earth and the Moon share a fingerprint because both came from the same cloud.",
+    "sources": [
+     {
+      "name": "Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "Since both the Earth and moon are created from the same cloud of vaporized rock, they naturally share similar isotope fingerprints."
+     },
+     {
+      "name": "Wikipedia: Synestia",
+      "url": "https://en.wikipedia.org/wiki/Synestia",
+      "quote": "By this model, the Moon's having formed within a cloud of vapor that originated from the Earth is why its isotopic ratios are similar to those of the Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "Even its authors say parts of it still need more testing.",
+    "sources": [
+     {
+      "name": "Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2018/03/new-origin-story-for-moon-in-harvard-led-research/",
+      "quote": "We’ve done calculations of each of the processes that go into forming the moon and shown that the model could work, but there are various aspects of our theory that will need more interrogation."
+     },
+     {
+      "name": "NASA Ames Research Center",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "quote": "There have been other theories proposed to explain these similarities in composition, such as the synestia model – where the Moon is formed inside a swirl of vaporized rock from the collision – but these arguably struggle to explain the Moon’s current orbit."
+     }
+    ]
+   },
+   {
+    "sentence": "A fourth suggests a series of impacts made several small moons that later merged.",
+    "sources": [
+     {
+      "name": "Technion - Israel Institute of Technology",
+      "url": "https://www.technion.ac.il/en/blog/2017/01/how-many-moons-became-one/",
+      "quote": "“Our model suggests that the ancient Earth once hosted a series of moons, each one formed from a different collision with the proto-Earth,” said co-author Assistant Prof. Perets."
+     },
+     {
+      "name": "Wikipedia: Origin of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+      "quote": "As repeated impacts created more balls of debris, the moonlets could merge over time into one large moon."
+     }
+    ]
+   },
+   {
+    "sentence": "And a 2022 simulation by NASA and Durham University suggests the Moon could have formed almost immediately after the impact, rather than slowly from a ring of debris.",
+    "sources": [
+     {
+      "name": "NASA Ames Research Center",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "quote": "A new simulation puts forth a different theory – the Moon may have formed immediately, in a matter of hours, when material from the Earth and Theia was launched directly into orbit after the impact."
+     },
+     {
+      "name": "NASA Ames Research Center (partners)",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "quote": "This research is a collaborative effort between Ames and Durham University"
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Above a high resolution threshold for simulations, a study published in 2022 finds that giant impacts can immediately place a satellite with similar mass and iron content to the Moon into orbit far outside Earth's Roche limit."
+     },
+     {
+      "name": "Verifier source (durham.ac.uk)",
+      "note": "https://www.durham.ac.uk/news-events/latest-news/2022/10/supercomputer-simulations-reveal-new-possibilities-for-the-moons-origin/ : 'placed immediately into orbit following a giant impact' (published 4 October 2022, ApJ Letters, doi 10.3847/2041-8213/ac8d96). https://iopscience.iop.org/article/10.3847/2041-8213/ac8d96 (abstract): 'we find that giant impacts can immediately place a satellite with similar mass and iron content to the Moon into orbit far outside Earth's Roche limit'; authors affiliated with Durham University and NASA Ames Research Center. https://www.eurekalert.org/news-releases/",
+      "url": "https://www.durham.ac.uk/news-events/latest-news/2022/10/supercomputer-simulations-reveal-new-possibilities-for-the-moons-origin/"
+     }
+    ]
+   },
+   {
+    "sentence": "In that scenario, more of the Moon's outer layers come from Earth.",
+    "sources": [
+     {
+      "name": "NASA Ames Research Center",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "quote": "In this theory, more Earth material is used to create the Moon, particularly its outer layers, which could help to explain this similarity in composition."
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "Furthermore, the outer layers of these directly formed satellites are molten over cooler interiors and are composed of around 60% proto-Earth material."
+     }
+    ]
+   },
+   {
+    "sentence": "Future samples from NASA's Artemis missions, taken from new parts of the Moon, may help decide between these ideas.",
+    "sources": [
+     {
+      "name": "NASA Ames Research Center",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "quote": "Getting closer to confirming which of these theories is correct will require analysis of future lunar samples brought back to Earth for study from NASA’s future Artemis missions."
+     },
+     {
+      "name": "University of Arizona Lunar and Planetary Laboratory",
+      "url": "https://lpl.arizona.edu/news/spotlight/moon-maps-lunar-origins-and-everything-between",
+      "quote": "“Most of these ideas will be either supported or killed off in the coming second age of lunar exploration,” Asphaug said."
+     }
+    ]
+   },
+   {
+    "sentence": "So the best answer today is a giant collision about 4.5 billion years ago, while the details of how it happened are still being worked out.",
+    "sources": [
+     {
+      "name": "NASA Science: Moon Formation",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "quote": "near the time of the solar system’s formation, about 4.5 billion years ago, something ― perhaps a single object the size of Mars, perhaps a series of objects ― crashed into the young Earth"
+     },
+     {
+      "name": "Wikipedia: Giant-impact hypothesis",
+      "url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis",
+      "quote": "However, several questions remain concerning the best current models of the giant-impact hypothesis."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "George Darwin's fission idea and its date (Wikipedia gives 1879 in one article and 1898 in another; no independent source opened).",
+   "Alastair Cameron and William Ward's 1976 glancing-blow version (only Wikipedia opened).",
+   "The 1984 Kona, Hawaii conference by name and place (only Wikipedia; narration keeps 'by the mid-1980s', supported by Wikipedia plus the Natural History Museum).",
+   "Reginald Daly first proposing an impact origin in 1946 (only Wikipedia).",
+   "Exact collision date range of 4.4 to 4.45 billion years ago and the 45-degree impact angle as fact (only Wikipedia; sources disagree).",
+   "The Genesis Rock (Apollo 15 sample 15415) as named evidence (only Wikipedia opened; kept only as an image query).",
+   "Earth temperatures of 10,000 degrees Celsius during the impact (only Wikipedia).",
+   "Remnants of Theia surviving as two giant anomalies deep in Earth's mantle (only Wikipedia).",
+   "A second small moon 'pancaked' onto the far side (only Wikipedia; and GRAIL reportedly ruled out one version).",
+   "Titanium isotope ratio within 4 parts per million (only Wikipedia).",
+   "Synestia details: 10 times Earth's size, rain rate 10 times a hurricane, Moon emerging in tens of years (single source each).",
+   "Zinc isotope evidence for volatile loss (only Wikipedia).",
+   "The magma ocean lasting about 200 million years (only Wikipedia; NASA gives 'tens of millions to hundreds of millions of years', so the specific figure was dropped)."
+  ]
+ }
+}
