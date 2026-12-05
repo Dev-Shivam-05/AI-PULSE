@@ -1,0 +1,30 @@
+{
+  "video": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\output\\quality_v3\\sample_long.mp4",
+  "audio_dur": 123.864014,
+  "durs": [
+    12.14,
+    22.22,
+    35.86,
+    12.799999999999997,
+    20.200000000000003,
+    10.879999999999995,
+    9.764014000000003
+  ],
+  "starts": [
+    0.0,
+    12.14,
+    34.36,
+    70.22,
+    83.02,
+    103.22,
+    114.1
+  ],
+  "intro_shift": 2.0,
+  "diagram": {
+    "scene": 2,
+    "seconds": 35.86,
+    "path": "E:\\House\\E\\YOUTUBE\\AI-PULSE-maic\\temp\\diagram_slot.mp4"
+  },
+  "voice": "edge en-US-EmmaMultilingualNeural +10% + polish",
+  "description": "How ChatGPT answers from your PDF: RAG in 2 minutes \u2014 clearly explained by ToolDojo.\n\nSource: https://arxiv.org/abs/2005.11401\n\n#AI #ArtificialIntelligence #TechNews\n\nSources:\n- Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks: https://arxiv.org/abs/2005.11401\n- OpenAI, Vector embeddings guide (text-embedding-3-small: 1536 dimensions): https://platform.openai.com/docs/guides/embeddings\n- Liu et al. (2023), Lost in the Middle: How Language Models Use Long Contexts: https://arxiv.org/abs/2307.03172"
+}

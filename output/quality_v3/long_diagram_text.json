@@ -1,0 +1,190 @@
+{
+ "texts": [
+  {
+   "id": "kicker",
+   "role": "body",
+   "px": 44,
+   "lines": 1,
+   "overflow": false,
+   "text": "HOW IT WORKS"
+  },
+  {
+   "id": "title",
+   "role": "title",
+   "px": 84,
+   "lines": 1,
+   "overflow": false,
+   "text": "How RAG answers a question"
+  },
+  {
+   "id": "node0.label",
+   "role": "body",
+   "px": 46,
+   "lines": 2,
+   "overflow": false,
+   "text": "Your documents"
+  },
+  {
+   "id": "node0.sub",
+   "role": "body",
+   "px": 44,
+   "lines": 2,
+   "overflow": false,
+   "text": "split into chunks"
+  },
+  {
+   "id": "node1.label",
+   "role": "body",
+   "px": 52,
+   "lines": 1,
+   "overflow": false,
+   "text": "Embeddings"
+  },
+  {
+   "id": "node1.sub",
+   "role": "body",
+   "px": 46,
+   "lines": 2,
+   "overflow": false,
+   "text": "1536 numbers per chunk"
+  },
+  {
+   "id": "node2.label",
+   "role": "body",
+   "px": 46,
+   "lines": 2,
+   "overflow": false,
+   "text": "Vector database"
+  },
+  {
+   "id": "node2.sub",
+   "role": "body",
+   "px": 44,
+   "lines": 2,
+   "overflow": false,
+   "text": "stores every chunk"
+  },
+  {
+   "id": "node3.label",
+   "role": "body",
+   "px": 46,
+   "lines": 1,
+   "overflow": false,
+   "text": "Your question"
+  },
+  {
+   "id": "node3.sub",
+   "role": "body",
+   "px": 44,
+   "lines": 2,
+   "overflow": false,
+   "text": "embedded the same way"
+  },
+  {
+   "id": "node4.label",
+   "role": "body",
+   "px": 48,
+   "lines": 1,
+   "overflow": false,
+   "text": "Top 5 chunks"
+  },
+  {
+   "id": "node4.sub",
+   "role": "body",
+   "px": 44,
+   "lines": 2,
+   "overflow": false,
+   "text": "closest in meaning"
+  },
+  {
+   "id": "node5.label",
+   "role": "body",
+   "px": 52,
+   "lines": 1,
+   "overflow": false,
+   "text": "Prompt"
+  },
+  {
+   "id": "node5.sub",
+   "role": "body",
+   "px": 46,
+   "lines": 2,
+   "overflow": false,
+   "text": "question plus chunks"
+  },
+  {
+   "id": "node6.label",
+   "role": "body",
+   "px": 52,
+   "lines": 1,
+   "overflow": false,
+   "text": "LLM answer"
+  },
+  {
+   "id": "node6.sub",
+   "role": "body",
+   "px": 46,
+   "lines": 2,
+   "overflow": false,
+   "text": "with its sources"
+  }
+ ],
+ "boxes": [
+  {
+   "id": "node0",
+   "x": 96,
+   "y": 270.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "node1",
+   "x": 550.5,
+   "y": 270.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "node2",
+   "x": 1005,
+   "y": 270.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "node3",
+   "x": 96,
+   "y": 574.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "node4",
+   "x": 1005,
+   "y": 574.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "node5",
+   "x": 1459.5,
+   "y": 574.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "node6",
+   "x": 1459.5,
+   "y": 270.109375,
+   "w": 364.5,
+   "h": 240
+  },
+  {
+   "id": "title",
+   "x": 96,
+   "y": 135.1875,
+   "w": 1728,
+   "h": 89.03125
+  }
+ ]
+}
