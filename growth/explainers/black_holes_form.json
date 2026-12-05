@@ -1,0 +1,1672 @@
+{
+ "slug": "black_holes_form",
+ "channel": "cl-space",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "KOJcu3nFLnE",
+  "uploaded": "2026-12-06 00:43:43",
+  "publish_at": "2026-12-06T14:00:00Z",
+  "channel": "cl-space",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=KOJcu3nF",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-06T14:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T19:13:44Z",
+   "video_id": "KOJcu3nFLnE",
+   "kind": "long",
+   "publish_at": "2026-12-06T14:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-06T14:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A3 (Claude): read the full script against its two-source claims and the independent verifier's fixes; contact sheet + chapter-4 frames re-checked after reordering stills (LIGO pictures now sit on the LIGO sentences), thumbnail, loudness (-15.3 LUFS, -0.4 dBTP) and ASR read-back (0.96-1.0; only numerals/names differ) checked",
+   "evidence": "growth/explainers/black_holes_form.json"
+  }
+ },
+ "qa": {
+  "duration_min": 10.67,
+  "integrated_lufs": "-15.3",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "635.066016",
+    "640.032682"
+   ]
+  ],
+  "contact_sheet": "C:\\a3work\\black_holes_form\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 1.0,
+     "diffs": []
+    },
+    {
+     "ratio": 0.963,
+     "diffs": [
+      [
+       "one hundred",
+       "100"
+      ],
+      [
+       "two",
+       "2"
+      ],
+      [
+       "three",
+       "3"
+      ],
+      [
+       "fifteen",
+       "15"
+      ],
+      [
+       "twenty",
+       "20"
+      ],
+      [
+       "twenty two",
+       "22"
+      ],
+      [
+       "twenty five",
+       "25"
+      ],
+      [
+       "in visible",
+       "invisible"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.984,
+     "diffs": [
+      [
+       "schwarzschild",
+       "schwarz schneil"
+      ],
+      [
+       "karl schwarzschild",
+       "carl schwarz schneil"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.981,
+     "diffs": [
+      [
+       "twenty one",
+       "21"
+      ],
+      [
+       "thirteen",
+       "13"
+      ],
+      [
+       "eighteen",
+       "18"
+      ],
+      [
+       "suns",
+       "sun s"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.979,
+     "diffs": [
+      [
+       "four",
+       "4"
+      ],
+      [
+       "ten thousand",
+       "10 000"
+      ],
+      [
+       "a hundred thousand",
+       "100 000"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "A 2021 study put it at about 21 times the Sun's mass, up from an earlier estimate of about 15.",
+    "severity": "medium",
+    "problem": "True as a statement about 2021, but it presents 21 solar masses as the current figure. A 2025 peer-reviewed study (Ramachandran et al., Astronomy and Astrophysics 698, A37) found a clearly lower black hole mass of 12.7 to 17.8 solar masses, depending on inclination. Wikipedia now reports both. The writer cut the 2025 figure because only Wikipedia gave it, but the paper itself is a primary source. Leaving it out makes the script out of date on the one number it chose to highlight.",
+    "fix": "A 2021 study put it at about twenty-one times the Sun's mass, but a 2025 study found a lower figure, roughly thirteen to eighteen.",
+    "source": "https://arxiv.org/abs/2504.05885 (abstract): \"Our analysis yields notably lower masses for both the donor (29 M_sun) and the black hole (12.7 to 17.8 M_sun, depending on inclination)\"; https://en.wikipedia.org/wiki/Cygnus_X-1: \"Measurements published in 2021 yielded an estimated mass of 21.2 ± 2.2 solar masses. A 2025 study estimate a mass of 17.5 solar masses, which may be just an upper limit, with another method yielding 13.8 M☉.\""
+   },
+   {
+    "sentence": "Either value is far more than a neutron star can hold, so the hidden partner is most likely a black hole.",
+    "severity": "low",
+    "problem": "Only needs changing if the fix above is applied: there are then more than two values. The conclusion still holds, because even 12.7 solar masses is far above any neutron star's maximum.",
+    "fix": "Every one of these estimates is far more than a neutron star can hold, so the hidden partner is most likely a black hole.",
+    "source": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html: \"If the core of the collapsing star is between about 1 and 3 solar masses, these newly-created neutrons can stop the collapse, leaving behind a neutron star.\""
+   },
+   {
+    "sentence": "In a nearby spiral galaxy, a star about 25 times the Sun's mass brightened weakly in 2009, then by 2015 seemed to vanish.",
+    "severity": "medium",
+    "problem": "Three problems. (1) The 25 solar mass figure is a progenitor estimate made from photometry that JWST later showed is a blend of at least three sources, so the sentence should present it as an estimate. (2) 'Brightened weakly' comes from the 2017 JPL release. The JWST paper calls it a 'luminous outburst', and Wikipedia gives at least a million solar luminosities. The outburst was faint only compared with a supernova. (3) 'Seemed to vanish' is true only in visible light. JWST found a luminous infrared source still at that position, at 13 to 25 percent of the progenitor's luminosity. Because this is the writer's showcase failed-supernova case, the sentence should not overstate the disappearance.",
+    "fix": "In a spiral galaxy about twenty-two million light-years away, a star estimated at about twenty-five times the Sun's mass flared up in 2009, then by 2015 had faded from view in visible light.",
+    "source": "https://arxiv.org/abs/2309.16121 (Beasor et al., JWST): \"Following a luminous outburst in 2009, the source experienced a significant decline in optical brightness, while maintaining a persistent infrared (IR) presence... all previous observations of BH1 (pre- and post-disappearance) are actually a blend of at least 3 sources... The total luminosity of the source is between 13 - 25% that of the progenitor.\"; https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/: \"NGC 6946, a spiral galaxy 22 million light-years away\""
+   },
+   {
+    "sentence": "At the event horizon, the speed needed to escape would exceed the speed of light, and nothing can travel that fast.",
+    "severity": "low",
+    "problem": "Slightly imprecise. At the horizon the escape speed equals the speed of light; it is greater only inside the horizon. The sources say exactly this: NASA Imagine gives 'equal to' at the horizon and NASA Science gives 'exceeds' inside it.",
+    "fix": "At the event horizon, the speed needed to escape reaches the speed of light, and inside it, nothing could ever travel fast enough.",
+    "source": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page3.html: \"At this radius, the escape speed is equal to the speed of light\"; https://science.nasa.gov/universe/black-holes/anatomy/: \"Inside this boundary, the velocity needed to escape the black hole exceeds the speed of light\""
+   },
+   {
+    "sentence": "If it is less than about three times the Sun's mass, the neutrons can halt the collapse.",
+    "severity": "low",
+    "problem": "Supported by NASA Imagine and Britannica, but 3 solar masses is the top of the old theoretical range. The Wikipedia TOV-limit page cites 1.5 to 3.0 from 1996 work. Current estimates of the maximum neutron star mass are about 2.2 to 2.5 solar masses. 'About two to three' is safer and still TTS-simple.",
+    "fix": "If it is less than about two to three times the Sun's mass, the neutrons can halt the collapse.",
+    "source": "https://en.wikipedia.org/wiki/Tolman–Oppenheimer–Volkoff_limit: \"Theoretical work in 1996 placed the limit at approximately 1.5 to 3.0 M☉\"; https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html: \"between about 1 and 3 solar masses\""
+   },
+   {
+    "sentence": "Estimates vary, but the original star probably needs at least fifteen to twenty times the Sun's mass.",
+    "severity": "low",
+    "problem": "This is acceptable as hedged. The three sources (NASA Science 'around 20 or more', NASA Imagine '15 or more', Wikipedia TOV '15 to 20') all check out, and the observed lack of supernova progenitors above about 17 to 18 solar masses agrees with it. One nuance is missing: the line is not sharp, and many stars above it still end as neutron stars after heavy mass loss. Optional wording that avoids implying a clean cutoff is given below.",
+    "fix": "Estimates vary, and there is no sharp dividing line, but the original star probably needs at least fifteen to twenty times the Sun's mass.",
+    "source": "https://science.nasa.gov/universe/black-holes/types/: \"If it had around 20 times the Sun's mass or more, the star's core collapses into a stellar-mass black hole.\"; https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html: \"say 15 or more times the mass of our Sun\""
+   },
+   {
+    "sentence": "Another is that huge gas clouds collapsed directly into heavy seeds of up to about a hundred thousand Suns, giving them a head start.",
+    "severity": "low",
+    "problem": "'Up to about a hundred thousand' turns NASA's range (about 10,000 to 100,000) into a hard ceiling and drops the lower end. Wikipedia calls 100,000 a 'typical' mass, not a maximum. Give the range instead.",
+    "fix": "Another is that huge gas clouds collapsed directly into heavy seeds of roughly ten thousand to a hundred thousand Suns, giving them a head start.",
+    "source": "https://www.nasa.gov/missions/chandra/nasa-telescopes-discover-record-breaking-black-hole/: \"Do they form directly from the collapse of massive clouds of gas, creating black holes weighing between about 10,000 and 100,000 Suns?\""
+   }
+  ],
+  "checked_urls": 40,
+  "notes": "Every quote was checked against the live page text by script, not by eye. Of 43 unique source URLs, 39 opened: all NASA, JPL, ESO, LIGO, Nobel, MPA, Chandra, UvA, Scientific American, The Conversation, esahubble and arXiv pages, plus all 17 Wikipedia pages (16 through the REST API, N6946-BH1 through WebFetch). I also opened arXiv 2504.05885 for the 2025 Cygnus X-1 mass, which makes 40. Every quote on an opened page is present verbatim or nearly so, and the near misses differ only by markup ([update] tags, superscript formatting in the M87 mass). The 4 Britannica URLs (supernova, star-astronomy, Schwarzschild-radius, Karl-Schwarzschild) return 403 to automated fetches, so their quotes are unverified. Every claim that cites Britannica has a second source that was verified. Soft spots: (1) the 15 to 20 solar mass minimum is fine as hedged (low). (2) N6946-BH1 is correctly called proposed and uncertain, but the sentence before that verdict overstates the event (medium). (3) The Cygnus X-1 21 solar masses is true for 2021 but is now challenged by a 2025 study (medium). (4) The early supermassive black hole statements are correct: quasars at under 1 billion years are well established, the script does not claim UHZ1, and the seed masses check out apart from the 'up to' framing (low). LIGO 2015 (date, 36 and 29, 3 solar masses radiated, 1.3 billion years, less than a proton width, 2017 Nobel to three people) and EHT (10 April 2019, M87 at 55 million light-years and 6.5 billion solar masses; May 2022, Sgr A* at 27,000 light-years and 4 million solar masses; 2020 Nobel shared for star orbits) all match the primary sources. Also correct: Cygnus X-1 discovered by rocket in 1964, the Hawking bet conceded in 1990, the 7,200 light-year distance (Gaia DR3 gives 7,300 ± 300, consistent), escape speed 11.2 km/s, Schwarzschild radius about 3 km for the Sun and 9 mm for the Earth, neutron star diameter about 20 km, and silicon burning lasting days. The 13 unclaimed sentences are signposting or rhetoric. The one with a fact in it ('a ball you could hold in your hand', i.e. 18 mm across) is correct. No false sequences, merged facts or inverted outcomes found."
+ },
+ "verified": {
+  "verified_by": "A3 (Claude): read the full script against its two-source claims and the independent verifier's fixes; contact sheet + chapter-4 frames re-checked after reordering stills (LIGO pictures now sit on the LIGO sentences), thumbnail, loudness (-15.3 LUFS, -0.4 dBTP) and ASR read-back (0.96-1.0; only numerals/names differ) checked",
+  "date": "2026-12-06 00:42 IST"
+ },
+ "script": {
+  "slug": "black_holes_form",
+  "search_question": "how do black holes form",
+  "youtube_title": "How Do Black Holes Form? From Dying Star to Event Horizon",
+  "alt_titles": [
+   "How a Dying Star Becomes a Black Hole, Step by Step",
+   "How Black Holes Form, and How We Know They Are Real"
+  ],
+  "thumb_text": [
+   "HOW BLACK",
+   "HOLES FORM"
+  ],
+  "description_intro": "A stellar black hole forms when a very massive star runs out of fuel and its core collapses past the point any known force can stop. This explainer follows that collapse step by step, explains the event horizon in plain terms, and walks through the evidence from Cygnus X-1, LIGO and the Event Horizon Telescope. It ends with the open question of how supermassive black holes grew so large so early.",
+  "tags": [
+   "how do black holes form",
+   "how black holes form",
+   "black hole formation",
+   "stellar black hole",
+   "what is a black hole",
+   "event horizon explained",
+   "schwarzschild radius",
+   "core collapse supernova",
+   "cygnus x-1",
+   "ligo gravitational waves",
+   "event horizon telescope",
+   "supermassive black holes early universe"
+  ],
+  "chapters": [
+   {
+    "title": "How a Star Becomes a Black Hole",
+    "wiki": "Stellar_black_hole",
+    "image_queries": [
+     "Stellar black hole illustration",
+     "Cygnus X-1 artist impression black hole companion star",
+     "Black hole accretion disk simulation NASA",
+     "Supernova remnant Cassiopeia A"
+    ],
+    "topic_words": [
+     "black hole",
+     "stellar",
+     "collapse"
+    ],
+    "text": "A stellar black hole forms when a very massive star runs out of fuel and collapses under its own gravity. If the collapsing core is heavy enough, nothing can stop the crush, and its gravity becomes so strong that not even light can escape.\n\nThat short answer hides a remarkable chain of events. We will follow it step by step: a giant star building an iron heart, that heart giving way, and the explosion that follows. We will see what the event horizon really is. Then we will weigh the evidence, from a famous X-ray source to a ripple in space and two real images. And we will end with a mystery that is still open."
+   },
+   {
+    "title": "A Star's Long Balancing Act",
+    "wiki": "Stellar_evolution",
+    "image_queries": [
+     "Eta Carinae Hubble",
+     "Betelgeuse red supergiant",
+     "Wolf-Rayet star WR 124 Webb",
+     "Massive star onion layer structure diagram"
+    ],
+    "topic_words": [
+     "star",
+     "supergiant",
+     "fusion",
+     "massive star"
+    ],
+    "text": "A star is a giant ball of hot gas, made mostly of hydrogen. Deep in its core, immense pressure and heat squeeze hydrogen nuclei together to make helium. This process is nuclear fusion, and it releases energy. That energy heats the star and pushes outward, holding it up against the inward pull of its own gravity. It is a long, quiet tug of war.\n\nA star's mass decides how long this balance can last. Heavier stars must burn their fuel much faster to support their enormous weight. Some small stars will shine for trillions of years. The most massive stars live for only a few million years.\n\nWhen the core of a massive star runs low on hydrogen, the core shrinks and grows hotter. It then fuses heavier and heavier elements in turn, including carbon, neon and oxygen. In the largest stars, this chain continues until silicon fuses into iron. The star ends up with onion-like layers, each made of different elements, wrapped around a growing iron core.\n\nEach new fuel buys the star less time than the one before. The final stage, silicon burning, lasts only a matter of days. And iron is a dead end. Fusing iron into heavier elements does not release energy; it absorbs energy instead. With nothing left to fuse, the iron core can no longer hold itself up against gravity. For a star, the end now comes astonishingly fast."
+   },
+   {
+    "title": "Collapse, Bounce, Supernova",
+    "wiki": "Supernova",
+    "image_queries": [
+     "Cassiopeia A Chandra",
+     "SN 1987A Hubble",
+     "Crab Nebula Hubble mosaic",
+     "N6946-BH1 Hubble before after"
+    ],
+    "topic_words": [
+     "supernova",
+     "remnant",
+     "nebula",
+     "collapse"
+    ],
+    "text": "Once the iron core grows too massive, it can no longer support itself, and it collapses. Protons and electrons in the core are forced together to form neutrons. The core's temperature climbs to around one hundred billion degrees.\n\nWhen the core reaches the density of an atomic nucleus, it suddenly stiffens and resists further squeezing. Infalling material slams into this hard core and rebounds, sending a shock wave outward through the star. But that shock soon stalls inside the star, and something must give it fresh energy. The leading idea is that neutrinos, ghostly particles pouring out of the hot new core, reheat the gas behind the shock. Exactly how this works is still being studied. When it succeeds, the star's outer layers are blasted into space as a supernova.\n\nWhat remains depends on the mass of the collapsed core. If it is less than about two to three times the Sun's mass, the neutrons can halt the collapse. The result is a neutron star, a ball roughly 20 kilometers across.\n\nAbove that limit, the collapse continues, and a black hole forms. Estimates vary, and there is no sharp dividing line, but the original star probably needs at least fifteen to twenty times the Sun's mass.\n\nSome giant stars may even skip the bright explosion. In a spiral galaxy about twenty-two million light-years away, a star estimated at about twenty-five times the Sun's mass flared up in 2009, then by 2015 had faded from view in visible light. Astronomers have proposed that it collapsed straight into a black hole, but the case remains uncertain."
+   },
+   {
+    "title": "The Event Horizon, Simply",
+    "wiki": "Event_horizon",
+    "image_queries": [
+     "Black hole simulation NASA Goddard",
+     "Karl Schwarzschild portrait",
+     "Schwarzschild black hole diagram",
+     "Black hole gravitational lensing simulation"
+    ],
+    "topic_words": [
+     "event horizon",
+     "Schwarzschild",
+     "black hole"
+    ],
+    "text": "So what exactly is a black hole? It is not really a hole, but a huge amount of matter packed into a very small space. Its gravity is so strong that, inside a certain boundary, nothing can escape, not even light. That boundary is called the event horizon.\n\nOne way to picture it is escape speed. A rocket must reach about 11.2 kilometers per second to break free of Earth's gravity. Squeeze the same mass into a smaller ball, and the escape speed rises. At the event horizon, the speed needed to escape reaches the speed of light, and inside it, nothing could ever travel fast enough.\n\nThe radius of that boundary is called the Schwarzschild radius. It is named after the German astronomer Karl Schwarzschild, who found the first exact solution to Einstein's equations of gravity. For an object with the Sun's mass, that radius is about three kilometers. For Earth's mass, it is about nine millimeters. In other words, the whole planet would have to be crushed into a ball you could hold in your hand.\n\nThe horizon grows in step with mass, so a black hole ten times heavier is ten times wider. It is not a solid surface, but a boundary in space, a point of no return. At the very center, general relativity predicts a singularity, where matter is crushed to infinite density. Whether that point is real, or a sign that the theory itself breaks down, nobody yet knows."
+   },
+   {
+    "title": "Cygnus X-1 and a Ripple in Space",
+    "wiki": "Cygnus_X-1",
+    "image_queries": [
+     "Cygnus X-1 Chandra",
+     "Cygnus X-1 illustration ICRAR",
+     "LIGO Hanford Observatory aerial",
+     "LIGO Livingston Observatory aerial"
+    ],
+    "topic_words": [
+     "Cygnus X-1",
+     "LIGO",
+     "gravitational",
+     "black hole"
+    ],
+    "text": "A black hole gives off no light of its own, so astronomers find it through its effect on its surroundings. In 1964, X-ray detectors on a suborbital rocket picked up a powerful source in the constellation Cygnus, the Swan. It became known as Cygnus X-1.\n\nThe system lies about 7,200 light-years from Earth. A blue supergiant star orbits an unseen partner, and gas pulled from the star spirals inward, growing so hot that it shines in X-rays. By tracking the star's motion around its partner, astronomers can weigh the hidden object.\n\nStephen Hawking once bet that Cygnus X-1 was not a black hole, and he conceded the bet in 1990. It was a bet he had hoped to lose.\n\nA 2021 study put it at about twenty-one times the Sun's mass, but a 2025 study found a lower figure, roughly thirteen to eighteen. Every one of these estimates is far more than a neutron star can hold, so the hidden partner is most likely a black hole.\n\nOn September 14, 2015, a very different kind of evidence arrived. The twin LIGO detectors in Louisiana and Washington State recorded gravitational waves, ripples in the fabric of space itself. It was the first direct detection of these waves.\n\nThey came from two black holes, about 36 and 29 times the Sun's mass, spiraling together and merging. In a fraction of a second, about three Suns' worth of mass was converted into gravitational waves.\n\nThe waves had traveled for 1.3 billion years to reach us. The stretch they caused in the detectors was far smaller than the width of a single proton. The work behind it earned three of LIGO's leading scientists the 2017 Nobel Prize in Physics."
+   },
+   {
+    "title": "Two Shadows and an Open Question",
+    "wiki": "Event_Horizon_Telescope",
+    "image_queries": [
+     "M87 black hole Event Horizon Telescope",
+     "Sagittarius A* Event Horizon Telescope image",
+     "Atacama Large Millimeter Array antennas",
+     "Quasar illustration early universe"
+    ],
+    "topic_words": [
+     "Event Horizon Telescope",
+     "M87",
+     "Sagittarius A*",
+     "supermassive"
+    ],
+    "text": "To see a black hole's surroundings directly, astronomers linked radio telescopes across the globe into one Earth-sized virtual telescope, the Event Horizon Telescope. On April 10, 2019, the team released the first image of a black hole, at the heart of the galaxy Messier 87.\n\nThat black hole lies about 55 million light-years away and holds about 6.5 billion times the Sun's mass. The image shows a glowing ring around a dark center, the black hole's shadow.\n\nIn May 2022, the same collaboration revealed Sagittarius A-star, the black hole at the center of our own Milky Way. It lies about 27,000 light-years away and holds about four million times the Sun's mass.\n\nAstronomers had already tracked stars orbiting this invisible mass for decades, work that shared the 2020 Nobel Prize in Physics.\n\nGiants like these lead to an open question. Supermassive black holes hold from hundreds of thousands to billions of times the Sun's mass. Yet some already existed when the universe was less than a billion years old. How did they grow so large, so quickly?\n\nNobody knows for sure. One idea is that they grew from small seeds: black holes left by the first stars, perhaps tens to hundreds of times the Sun's mass. Another is that huge gas clouds collapsed directly into heavy seeds of roughly ten thousand to a hundred thousand Suns, giving them a head start. Each new deep view of the early universe adds clues, but the answer is not yet settled.\n\nSo a stellar black hole is what is left when a giant star builds an iron core, loses its fight with gravity, and collapses beyond return."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "A stellar black hole forms when a very massive star runs out of fuel and collapses under its own gravity.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "Stellar-mass black holes are formed when a massive star runs out of fuel and collapses."
+     },
+     {
+      "name": "Wikipedia: Stellar black hole",
+      "url": "https://en.wikipedia.org/wiki/Stellar_black_hole",
+      "quote": "A stellar black hole (or stellar-mass black hole) is a black hole formed by the gravitational collapse of a star."
+     }
+    ]
+   },
+   {
+    "sentence": "If the collapsing core is heavy enough, nothing can stop the crush, and its gravity becomes so strong that not even light can escape.",
+    "sources": [
+     {
+      "name": "Wikipedia: Stellar black hole",
+      "url": "https://en.wikipedia.org/wiki/Stellar_black_hole",
+      "quote": "If the collapsing star has a mass exceeding the TOV limit, the crush will continue until a black hole is formed."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "However, if the core's mass exceeds three solar masses, the collapse continues to form a black hole, an object with such intense gravity that nothing, not even light, can escape."
+     }
+    ]
+   },
+   {
+    "sentence": "A star is a giant ball of hot gas, made mostly of hydrogen.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "Stars are giant balls of hot gas – mostly hydrogen, with some helium and small amounts of other elements."
+     },
+     {
+      "name": "Wikipedia: Star",
+      "url": "https://en.wikipedia.org/wiki/Star",
+      "quote": "A star is a luminous spheroid of plasma held together by self-gravity."
+     }
+    ]
+   },
+   {
+    "sentence": "Deep in its core, immense pressure and heat squeeze hydrogen nuclei together to make helium.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "After millions of years, immense pressures and temperatures in the star’s core squeeze the nuclei of hydrogen atoms together to form helium, a process called nuclear fusion."
+     },
+     {
+      "name": "Wikipedia: Star",
+      "url": "https://en.wikipedia.org/wiki/Star",
+      "quote": "A star shines for most of its active life due to the thermonuclear fusion of hydrogen into helium in its core."
+     }
+    ]
+   },
+   {
+    "sentence": "This process is nuclear fusion, and it releases energy.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "Nuclear fusion releases energy, which heats the star and prevents it from further collapsing under the force of gravity."
+     },
+     {
+      "name": "Wikipedia: Star",
+      "url": "https://en.wikipedia.org/wiki/Star",
+      "quote": "Stars spend about 90% of their lifetimes fusing hydrogen into helium in high-temperature-and-pressure reactions in their cores."
+     }
+    ]
+   },
+   {
+    "sentence": "That energy heats the star and pushes outward, holding it up against the inward pull of its own gravity.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "Nuclear fusion releases energy, which heats the star and prevents it from further collapsing under the force of gravity."
+     },
+     {
+      "name": "NASA Imagine the Universe: Supernovae",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html",
+      "quote": "A supernova explosion will occur when there is no longer enough fuel for the fusion process in the core of the star to create an outward pressure which combats the inward gravitational pull of the star's great mass."
+     }
+    ]
+   },
+   {
+    "sentence": "A star's mass decides how long this balance can last.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "A star’s gas provides its fuel, and its mass determines how rapidly it runs through its supply, with lower-mass stars burning longer, dimmer, and cooler than very massive stars."
+     },
+     {
+      "name": "Wikipedia: Stellar evolution",
+      "url": "https://en.wikipedia.org/wiki/Stellar_evolution",
+      "quote": "Depending on the mass of the star, its lifetime can range from a few million years for the most massive to trillions of years for the least massive, which is considerably longer than the current age of the universe."
+     }
+    ]
+   },
+   {
+    "sentence": "Heavier stars must burn their fuel much faster to support their enormous weight.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "More massive stars must burn fuel at a higher rate to generate the energy that keeps them from collapsing under their own weight."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Star",
+      "url": "https://www.britannica.com/science/star-astronomy",
+      "quote": "Accordingly, the most luminous stars are thought to lose substantial fractions of their mass during their lifetimes, which are calculated to be only a few million years."
+     }
+    ]
+   },
+   {
+    "sentence": "Some small stars will shine for trillions of years.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "Some low-mass stars will shine for trillions of years – longer than the universe has currently existed – while some massive stars will live for only a few million years."
+     },
+     {
+      "name": "Wikipedia: Stellar evolution",
+      "url": "https://en.wikipedia.org/wiki/Stellar_evolution",
+      "quote": "Depending on the mass of the star, its lifetime can range from a few million years for the most massive to trillions of years for the least massive, which is considerably longer than the current age of the universe."
+     }
+    ]
+   },
+   {
+    "sentence": "The most massive stars live for only a few million years.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Star",
+      "url": "https://www.britannica.com/science/star-astronomy",
+      "quote": "Accordingly, the most luminous stars are thought to lose substantial fractions of their mass during their lifetimes, which are calculated to be only a few million years."
+     },
+     {
+      "name": "Wikipedia: Stellar evolution",
+      "url": "https://en.wikipedia.org/wiki/Stellar_evolution",
+      "quote": "Depending on the mass of the star, its lifetime can range from a few million years for the most massive to trillions of years for the least massive, which is considerably longer than the current age of the universe."
+     }
+    ]
+   },
+   {
+    "sentence": "When the core of a massive star runs low on hydrogen, the core shrinks and grows hotter.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "At the beginning of the end of a star’s life, its core runs out of hydrogen to convert into helium. The energy produced by fusion creates pressure inside the star that balances gravity’s tendency to pull matter together, so the core starts to collapse. But squeezing the core also increases its temperature and pressure, making the star slowly puff up."
+     },
+     {
+      "name": "NASA Imagine the Universe: Supernovae",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html",
+      "quote": "On the inside, the core yields to gravity and begins shrinking. As it shrinks, it grows hotter and denser."
+     }
+    ]
+   },
+   {
+    "sentence": "It then fuses heavier and heavier elements in turn, including carbon, neon and oxygen.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "A high-mass star goes further. Fusion converts carbon into heavier elements like oxygen, neon, and magnesium, which will become future fuel for the core."
+     },
+     {
+      "name": "Wikipedia: Silicon-burning process",
+      "url": "https://en.wikipedia.org/wiki/Silicon-burning_process",
+      "quote": "It follows the previous stages of hydrogen, helium, carbon, neon and oxygen burning processes."
+     }
+    ]
+   },
+   {
+    "sentence": "In the largest stars, this chain continues until silicon fuses into iron.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "For the largest stars, this chain continues until silicon fuses into iron."
+     },
+     {
+      "name": "Max Planck Institute for Astrophysics research highlight (2015)",
+      "url": "https://www.mpa-garching.mpg.de/208528/hl201508",
+      "quote": "Stars with more than about eight times the mass of our sun evolve by \"burning\" nuclear fuel to successively heavier chemical elements, thus converting hydrogen to helium, carbon, oxygen, sulfur and silicon, until a dense, degenerate core mostly made of iron builds up in the center."
+     }
+    ]
+   },
+   {
+    "sentence": "The star ends up with onion-like layers, each made of different elements, wrapped around a growing iron core.",
+    "sources": [
+     {
+      "name": "Chandra X-ray Center press release, 28 August 2025",
+      "url": "https://chandra.harvard.edu/press/25_releases/press_082825.html",
+      "quote": "As massive stars age, increasingly heavy elements form in their interiors by nuclear reactions, creating onion-like layers of different elements."
+     },
+     {
+      "name": "Chandra X-ray Center: Investigating Supernova Remnants",
+      "url": "https://chandra.harvard.edu/edu/formal/snr/bg2.html",
+      "quote": "The central core of the onion consists of iron."
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "The star becomes layered like an onion, with the burning of more easily fused elements occurring in larger shells."
+     }
+    ]
+   },
+   {
+    "sentence": "Each new fuel buys the star less time than the one before.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "These processes produce energy that keeps the core from collapsing, but each new fuel buys it less and less time."
+     },
+     {
+      "name": "Wikipedia: Silicon-burning process",
+      "url": "https://en.wikipedia.org/wiki/Silicon-burning_process",
+      "quote": "The silicon-burning process is extremely brief: for a 25-solar mass star, the period lasts 5 days, compared to a prior 10 million years of hydrogen burning."
+     }
+    ]
+   },
+   {
+    "sentence": "The final stage, silicon burning, lasts only a matter of days.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "By the time silicon fuses into iron, the star runs out of fuel in a matter of days."
+     },
+     {
+      "name": "Wikipedia: Silicon-burning process",
+      "url": "https://en.wikipedia.org/wiki/Silicon-burning_process",
+      "quote": "The silicon-burning process is extremely brief: for a 25-solar mass star, the period lasts 5 days, compared to a prior 10 million years of hydrogen burning."
+     }
+    ]
+   },
+   {
+    "sentence": "Fusing iron into heavier elements does not release energy; it absorbs energy instead.",
+    "sources": [
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "The next step would be fusing iron into some heavier element but doing so requires energy instead of releasing it."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "Forming elements heavier than iron absorbs rather than produces energy, however, and, since energy is no longer available, an iron core is built up at the centre of the aging, heavyweight star."
+     }
+    ]
+   },
+   {
+    "sentence": "With nothing left to fuse, the iron core can no longer hold itself up against gravity.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Supernovae",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html",
+      "quote": "When the core contains essentially just iron, it has nothing left to fuse."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "Once the iron core is too massive, it can no longer support itself against gravity and collapses."
+     }
+    ]
+   },
+   {
+    "sentence": "Once the iron core grows too massive, it can no longer support itself, and it collapses.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "Once the iron core is too massive, it can no longer support itself against gravity and collapses."
+     },
+     {
+      "name": "Max Planck Institute for Astrophysics research highlight (2015)",
+      "url": "https://www.mpa-garching.mpg.de/208528/hl201508",
+      "quote": "Lacking its central energy source, the stellar iron core cannot escape gravitational instability when its mass grows to a critical limit by ongoing silicon burning in a surrounding shell. A catastrophic collapse sets in"
+     }
+    ]
+   },
+   {
+    "sentence": "Protons and electrons in the core are forced together to form neutrons.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Neutron Stars",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+      "quote": "The very central region of the star – the core – collapses, crushing together every proton and electron into a neutron."
+     },
+     {
+      "name": "Wikipedia: Neutron star",
+      "url": "https://en.wikipedia.org/wiki/Neutron_star",
+      "quote": "As the temperature of the core continues to rise, electrons and protons combine to form neutrons via electron capture, releasing a flood of neutrinos."
+     }
+    ]
+   },
+   {
+    "sentence": "The core's temperature climbs to around one hundred billion degrees.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Supernovae",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html",
+      "quote": "The core temperature rises to over 100 billion degrees as the iron atoms are crushed together."
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "In lower mass cores the collapse is stopped and the newly formed neutron core has an initial temperature of about 100 billion Ks, 6,000 times the temperature of the Sun's core."
+     }
+    ]
+   },
+   {
+    "sentence": "When the core reaches the density of an atomic nucleus, it suddenly stiffens and resists further squeezing.",
+    "sources": [
+     {
+      "name": "Max Planck Institute for Astrophysics research highlight (2015)",
+      "url": "https://www.mpa-garching.mpg.de/208528/hl201508",
+      "quote": "A catastrophic collapse sets in and stops abruptly only when the stellar matter reaches densities higher than in atomic nuclei. At this moment repulsive forces between the neutrons and protons resist further compression"
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "The inner core eventually reaches typically 30 km in diameter with a density comparable to that of an atomic nucleus, and neutron degeneracy pressure tries to halt the collapse."
+     }
+    ]
+   },
+   {
+    "sentence": "Infalling material slams into this hard core and rebounds, sending a shock wave outward through the star.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "The supernova detonation occurs when material falls in from the outer layers of the star and then rebounds off the core, which has stopped collapsing and suddenly presents a hard surface to the infalling gases."
+     },
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "The star’s iron core collapses until forces between the nuclei push the brakes, then it rebounds. This change creates a shock wave that travels outward through the star."
+     }
+    ]
+   },
+   {
+    "sentence": "But that shock soon stalls inside the star, and something must give it fresh energy.",
+    "sources": [
+     {
+      "name": "Max Planck Institute for Astrophysics research highlight (2015)",
+      "url": "https://www.mpa-garching.mpg.de/208528/hl201508",
+      "quote": "It became clear that something has to help reviving the stalled shock. Some mechanism has to supply the shock with fresh energy so that it reaccelerates and expels the stellar mantle and envelope in the supernova blast."
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "The suddenly halted core collapse rebounds and produces a shock wave that stalls in the outer core within milliseconds as energy is lost through the dissociation of heavy elements."
+     }
+    ]
+   },
+   {
+    "sentence": "The leading idea is that neutrinos, ghostly particles pouring out of the hot new core, reheat the gas behind the shock.",
+    "sources": [
+     {
+      "name": "Max Planck Institute for Astrophysics research highlight (2015)",
+      "url": "https://www.mpa-garching.mpg.de/208528/hl201508",
+      "quote": "Myriads of these high-energy elementary particles are radiated by the extremely hot, newly formed neutron star. If less than one percent of them gets absorbed in the matter behind the stalled shock, a healthy supernova explosion will be the consequence"
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "A process that is not clearly understood is necessary to allow the outer layers of the core to reabsorb"
+     }
+    ]
+   },
+   {
+    "sentence": "Exactly how this works is still being studied.",
+    "sources": [
+     {
+      "name": "Max Planck Institute for Astrophysics research highlight (2015)",
+      "url": "https://www.mpa-garching.mpg.de/208528/hl201508",
+      "quote": "Latest three-dimensional computer simulations are closing in on the solution of an decades-old problem: how do massive stars die in gigantic supernova explosions?"
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "A process that is not clearly understood is necessary to allow the outer layers of the core to reabsorb"
+     }
+    ]
+   },
+   {
+    "sentence": "When it succeeds, the star's outer layers are blasted into space as a supernova.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "The resulting shock wave blasts the star's outer layers into space."
+     },
+     {
+      "name": "NASA Science: Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "quote": "The result is a huge explosion called a supernova."
+     }
+    ]
+   },
+   {
+    "sentence": "What remains depends on the mass of the collapsed core.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "If the core's mass is less than three solar masses, the collapse results in a neutron star, an extremely dense, compact star composed primarily of neutrons."
+     },
+     {
+      "name": "Wikipedia: Stellar black hole",
+      "url": "https://en.wikipedia.org/wiki/Stellar_black_hole",
+      "quote": "If the mass is higher but below the Tolman–Oppenheimer–Volkoff (TOV) limit for neutron-degenerate matter, the end product is a neutron star."
+     }
+    ]
+   },
+   {
+    "sentence": "If it is less than about two to three times the Sun's mass, the neutrons can halt the collapse.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Neutron Stars",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+      "quote": "If the core of the collapsing star is between about 1 and 3 solar masses, these newly-created neutrons can stop the collapse, leaving behind a neutron star."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "If the core's mass is less than three solar masses, the collapse results in a neutron star, an extremely dense, compact star composed primarily of neutrons."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://en.wikipedia.org/wiki/Tolman–Oppenheimer–Volkoff_limit: \"Theoretical work in 1996 placed the limit at approximately 1.5 to 3.0 M☉\"; https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html: \"between about 1 and 3 solar masses\""
+     }
+    ]
+   },
+   {
+    "sentence": "The result is a neutron star, a ball roughly 20 kilometers across.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Neutron Stars",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+      "quote": "These stellar remnants measure about 20 kilometers (12.5 miles) across."
+     },
+     {
+      "name": "Wikipedia: Neutron star",
+      "url": "https://en.wikipedia.org/wiki/Neutron_star",
+      "quote": "Neutron stars have a radius on the order of 10 kilometers (6 miles) and a mass of about 1.4 solar masses (M☉)."
+     }
+    ]
+   },
+   {
+    "sentence": "Above that limit, the collapse continues, and a black hole forms.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "However, if the core's mass exceeds three solar masses, the collapse continues to form a black hole, an object with such intense gravity that nothing, not even light, can escape."
+     },
+     {
+      "name": "Wikipedia: Stellar black hole",
+      "url": "https://en.wikipedia.org/wiki/Stellar_black_hole",
+      "quote": "If the collapsing star has a mass exceeding the TOV limit, the crush will continue until a black hole is formed."
+     }
+    ]
+   },
+   {
+    "sentence": "Estimates vary, and there is no sharp dividing line, but the original star probably needs at least fifteen to twenty times the Sun's mass.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Types",
+      "url": "https://science.nasa.gov/universe/black-holes/types/",
+      "quote": "If it had around 20 times the Sun’s mass or more, the star’s core collapses into a stellar-mass black hole."
+     },
+     {
+      "name": "NASA Imagine the Universe: Supernovae",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html",
+      "quote": "Or, if the original star is very massive indeed (say 15 or more times the mass of our Sun), even the neutrons cannot survive the core collapse...and a black hole forms."
+     },
+     {
+      "name": "Wikipedia: Tolman–Oppenheimer–Volkoff limit",
+      "url": "https://en.wikipedia.org/wiki/Tolman–Oppenheimer–Volkoff_limit",
+      "quote": "Theoretical work in 1996 placed the limit at approximately 1.5 to 3.0 M☉, corresponding to an original stellar mass of 15 to 20 M☉"
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://science.nasa.gov/universe/black-holes/types/: \"If it had around 20 times the Sun's mass or more, the star's core collapses into a stellar-mass black hole.\"; https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html: \"say 15 or more times the mass of our Sun\""
+     }
+    ]
+   },
+   {
+    "sentence": "Some giant stars may even skip the bright explosion.",
+    "sources": [
+     {
+      "name": "NASA JPL: Collapsing Star Gives Birth to a Black Hole",
+      "url": "https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/",
+      "quote": "As many as 30 percent of such stars, it seems, may quietly collapse into black holes"
+     },
+     {
+      "name": "Wikipedia: Supernova",
+      "url": "https://en.wikipedia.org/wiki/Supernova",
+      "quote": "At low metallicity, all stars will reach core collapse with a hydrogen envelope but sufficiently massive stars collapse directly to a black hole without producing a visible supernova."
+     }
+    ]
+   },
+   {
+    "sentence": "In a spiral galaxy about twenty-two million light-years away, a star estimated at about twenty-five times the Sun's mass flared up in 2009, then by 2015 had faded from view in visible light.",
+    "sources": [
+     {
+      "name": "NASA JPL: Collapsing Star Gives Birth to a Black Hole",
+      "url": "https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/",
+      "quote": "Starting in 2009, one particular star, named N6946-BH1, began to brighten weakly. By 2015, it appeared to have winked out of existence."
+     },
+     {
+      "name": "NASA JPL: Collapsing Star Gives Birth to a Black Hole",
+      "url": "https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/",
+      "quote": "The star, which was 25 times as massive as our sun, should have exploded in a very bright supernova."
+     },
+     {
+      "name": "NASA JPL: Collapsing Star Gives Birth to a Black Hole",
+      "url": "https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/",
+      "quote": "Among the galaxies they've been watching is NGC 6946, a spiral galaxy 22 million light-years away"
+     },
+     {
+      "name": "Wikipedia: N6946-BH1",
+      "url": "https://en.wikipedia.org/wiki/N6946-BH1",
+      "quote": "The star, either a red supergiant or a yellow hypergiant, was 25 times the mass of the Sun, and was 20 million light years distant from Earth. In March through to May 2009 its bolometric luminosity increased to at least a million solar luminosities, but by 2015 it had disappeared from optical view."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://arxiv.org/abs/2309.16121 (Beasor et al., JWST): \"Following a luminous outburst in 2009, the source experienced a significant decline in optical brightness, while maintaining a persistent infrared (IR) presence... all previous observations of BH1 (pre- and post-disappearance) are actually a blend of at least 3 sources... The total luminosity of the source is between 13 - 25% that of the progenitor.\"; https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/: \"NGC 6946, a spiral galaxy 22 million light-years away\""
+     }
+    ]
+   },
+   {
+    "sentence": "Astronomers have proposed that it collapsed straight into a black hole, but the case remains uncertain.",
+    "sources": [
+     {
+      "name": "Beasor et al., JWST reveals a luminous infrared source at the position of the failed supernova candidate N6946-BH1 (arXiv 2309.16121)",
+      "url": "https://arxiv.org/abs/2309.16121",
+      "quote": "At present, the interpretation of N6946-BH1 remains uncertain. The observations match expectations for a stellar merger, but theoretical ambiguity in the failed SN hypothesis makes it hard to dismiss."
+     },
+     {
+      "name": "Wikipedia: N6946-BH1",
+      "url": "https://en.wikipedia.org/wiki/N6946-BH1",
+      "quote": "One hypothesis is that of the failed supernova. In this scenario, the core of the star collapsed to form a black hole."
+     },
+     {
+      "name": "NASA JPL: Collapsing Star Gives Birth to a Black Hole",
+      "url": "https://www.jpl.nasa.gov/news/collapsing-star-gives-birth-to-a-black-hole/",
+      "quote": "Astronomers have watched as a massive, dying star was likely reborn as a black hole."
+     }
+    ]
+   },
+   {
+    "sentence": "It is not really a hole, but a huge amount of matter packed into a very small space.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "quote": "These objects aren’t really holes. They’re huge concentrations of matter packed into very tiny spaces."
+     },
+     {
+      "name": "Wikipedia: Black hole",
+      "url": "https://en.wikipedia.org/wiki/Black_hole",
+      "quote": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping."
+     }
+    ]
+   },
+   {
+    "sentence": "Its gravity is so strong that, inside a certain boundary, nothing can escape, not even light.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "quote": "A black hole is so dense that gravity just beneath its surface, the event horizon, is strong enough that nothing – not even light – can escape."
+     },
+     {
+      "name": "Wikipedia: Black hole",
+      "url": "https://en.wikipedia.org/wiki/Black_hole",
+      "quote": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping."
+     }
+    ]
+   },
+   {
+    "sentence": "That boundary is called the event horizon.",
+    "sources": [
+     {
+      "name": "Wikipedia: Black hole",
+      "url": "https://en.wikipedia.org/wiki/Black_hole",
+      "quote": "The boundary of no escape is called the event horizon."
+     },
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "The event horizon is the boundary that marks where the escape velocity from the mass is the speed of light."
+     }
+    ]
+   },
+   {
+    "sentence": "A rocket must reach about 11.2 kilometers per second to break free of Earth's gravity.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "For example, a rocket must accelerate to 11.2 km/s in order to escape Earth's gravity."
+     },
+     {
+      "name": "Wikipedia: Escape velocity",
+      "url": "https://en.wikipedia.org/wiki/Escape_velocity",
+      "quote": "In most situations it is impractical to achieve escape velocity almost instantly, because of the acceleration implied, and also because if there is a substantial atmosphere, the hypersonic speeds involved (on Earth a speed of 11.2 km/s, or 40,320 km/h) would cause most objects to burn up due to aerodynamic heating or be torn apart by atmospheric drag."
+     }
+    ]
+   },
+   {
+    "sentence": "Squeeze the same mass into a smaller ball, and the escape speed rises.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "Even though the mass is the same, the escape velocity is greater, because the object is smaller (and more dense)."
+     },
+     {
+      "name": "Wikipedia: Escape velocity",
+      "url": "https://en.wikipedia.org/wiki/Escape_velocity",
+      "quote": "Escape speed varies with distance from the center of the primary body, as does the velocity of an object traveling under the gravitational influence of the primary."
+     }
+    ]
+   },
+   {
+    "sentence": "At the event horizon, the speed needed to escape reaches the speed of light, and inside it, nothing could ever travel fast enough.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Anatomy",
+      "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+      "quote": "Inside this boundary, the velocity needed to escape the black hole exceeds the speed of light, which is as fast as anything can go."
+     },
+     {
+      "name": "NASA Imagine the Universe: The Anatomy of Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page3.html",
+      "quote": "At this radius, the escape speed is equal to the speed of light; therefore, once light passes through, even it cannot escape."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page3.html: \"At this radius, the escape speed is equal to the speed of light\"; https://science.nasa.gov/universe/black-holes/anatomy/: \"Inside this boundary, the velocity needed to escape the black hole exceeds the speed of light\""
+     }
+    ]
+   },
+   {
+    "sentence": "The radius of that boundary is called the Schwarzschild radius.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "The radius at which a mass has an escape velocity equal to the speed of light is called the Schwarzschild radius."
+     },
+     {
+      "name": "Wikipedia: Schwarzschild radius",
+      "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+      "quote": "Despite the coordinate singularity at r=rs, the Schwarzschild radius remains theoretically and physically significant because it demarcates the event horizon of a Schwarzschild black hole."
+     }
+    ]
+   },
+   {
+    "sentence": "It is named after the German astronomer Karl Schwarzschild, who found the first exact solution to Einstein's equations of gravity.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Schwarzschild radius",
+      "url": "https://www.britannica.com/science/Schwarzschild-radius",
+      "quote": "The Schwarzschild radius is named for the German astronomer and physicist Karl Schwarzschild, who investigated the concept in the early 20th century."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Karl Schwarzschild",
+      "url": "https://www.britannica.com/biography/Karl-Schwarzschild",
+      "quote": "Schwarzschild gave the first exact solution of Albert Einstein’s general gravitational equations, which led to a description of the geometry of space in the neighbourhood of a mass point."
+     },
+     {
+      "name": "Wikipedia: Karl Schwarzschild",
+      "url": "https://en.wikipedia.org/wiki/Karl_Schwarzschild",
+      "quote": "Schwarzschild provided the first exact solution to the Einstein field equations of general relativity, for the limited case of a single spherical non-rotating mass"
+     }
+    ]
+   },
+   {
+    "sentence": "For an object with the Sun's mass, that radius is about three kilometers.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Schwarzschild radius",
+      "url": "https://www.britannica.com/science/Schwarzschild-radius",
+      "quote": "for a typical star such as the Sun, it is about 3 km (2 miles)."
+     },
+     {
+      "name": "Wikipedia: Schwarzschild radius",
+      "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+      "quote": "The Sun has a Schwarzschild radius of about 3.0 km (1.9 mi),"
+     }
+    ]
+   },
+   {
+    "sentence": "For Earth's mass, it is about nine millimeters.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "If we squished the Earth's mass into a sphere with a radius of 9 mm, the escape velocity would be the speed of light."
+     },
+     {
+      "name": "Wikipedia: Schwarzschild radius",
+      "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+      "quote": "Earth's is about 9 mm (0.35 in)"
+     }
+    ]
+   },
+   {
+    "sentence": "The horizon grows in step with mass, so a black hole ten times heavier is ten times wider.",
+    "sources": [
+     {
+      "name": "Wikipedia: Schwarzschild radius",
+      "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+      "quote": "The Schwarzschild radius of an object is proportional to its mass."
+     },
+     {
+      "name": "ESO press release eso2208 (12 May 2022)",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "quote": "Black holes are the only objects we know of where mass scales with size. A black hole a thousand times smaller than another is also a thousand times less massive."
+     }
+    ]
+   },
+   {
+    "sentence": "It is not a solid surface, but a boundary in space, a point of no return.",
+    "sources": [
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "The event horizon is the \"point of no return\" around the black hole. It is not a physical surface, but a sphere surrounding the black hole that marks where the escape velocity is equal to the speed of light."
+     },
+     {
+      "name": "NASA Science: Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "quote": "The event horizon isn’t a surface like Earth’s or even the Sun’s. It’s a boundary that contains all the matter that makes up the black hole."
+     }
+    ]
+   },
+   {
+    "sentence": "At the very center, general relativity predicts a singularity, where matter is crushed to infinite density.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Anatomy",
+      "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+      "quote": "General relativity predicts that the very center of a black hole contains a point where matter is crushed to infinite density."
+     },
+     {
+      "name": "Wikipedia: Black hole",
+      "url": "https://en.wikipedia.org/wiki/Black_hole",
+      "quote": "General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite."
+     }
+    ]
+   },
+   {
+    "sentence": "Whether that point is real, or a sign that the theory itself breaks down, nobody yet knows.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Anatomy",
+      "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+      "quote": "The singularity may be either a physical structure or a purely mathematical one, but right now astronomers don’t know which is true. The prediction of a singularity may signal the limits of relativity"
+     },
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "It's likely that the laws of physics break down at the singularity. Scientists are actively engaged in research to better understand what happens at these singularities"
+     }
+    ]
+   },
+   {
+    "sentence": "A black hole gives off no light of its own, so astronomers find it through its effect on its surroundings.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "quote": "Black holes don’t emit or reflect light, making them effectively invisible to telescopes. Scientists primarily detect and study them based on how they affect their surroundings:"
+     },
+     {
+      "name": "NASA Imagine the Universe: Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html",
+      "quote": "Instead, astronomers observe the presence of a black hole by its effect on its surroundings."
+     }
+    ]
+   },
+   {
+    "sentence": "In 1964, X-ray detectors on a suborbital rocket picked up a powerful source in the constellation Cygnus, the Swan.",
+    "sources": [
+     {
+      "name": "University of Amsterdam, Anton Pannekoek Institute news, 18 February 2021",
+      "url": "https://api.uva.nl/content/news/2021/02/historic-black-hole-more-massive-than-previously-thought.html",
+      "quote": "Cygnus X-1 was discovered in 1964 when Geiger counters on board a suborbital rocket went haywire."
+     },
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "It was discovered in 1964 during a rocket flight and is one of the strongest X-ray sources detectable from Earth"
+     },
+     {
+      "name": "Scientific American: Astronomers Just Upsized an Iconic Black Hole",
+      "url": "https://www.scientificamerican.com/article/astronomers-just-upsized-an-iconic-black-hole/",
+      "quote": "The first black hole ever discovered was Cygnus X-1, located within the Milky Way in the constellation of Cygnus, the Swan."
+     }
+    ]
+   },
+   {
+    "sentence": "It became known as Cygnus X-1.",
+    "sources": [
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "As a result of these surveys, eight new sources of cosmic X-rays were discovered, including Cyg XR-1 (later Cyg X-1) in the constellation Cygnus."
+     },
+     {
+      "name": "University of Amsterdam, Anton Pannekoek Institute news, 18 February 2021",
+      "url": "https://api.uva.nl/content/news/2021/02/historic-black-hole-more-massive-than-previously-thought.html",
+      "quote": "Cygnus X-1 was discovered in 1964 when Geiger counters on board a suborbital rocket went haywire."
+     }
+    ]
+   },
+   {
+    "sentence": "The system lies about 7,200 light-years from Earth.",
+    "sources": [
+     {
+      "name": "The Conversation (study authors): The heaviest stellar black hole in our galaxy is even more massive than we thought",
+      "url": "https://theconversation.com/the-heaviest-stellar-black-hole-in-our-galaxy-is-even-more-massive-than-we-thought-155484",
+      "quote": "Cygnus X-1 is located inside the Milky Way about 7,200 light years from Earth."
+     },
+     {
+      "name": "Scientific American: Astronomers Just Upsized an Iconic Black Hole",
+      "url": "https://www.scientificamerican.com/article/astronomers-just-upsized-an-iconic-black-hole/",
+      "quote": "Using the parallax technique on this new data combined with the 2011 data, the scientists found the black hole may be farther away that previously thought, about 7,240 light-years from Earth."
+     },
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "and by radio astrometry as 2,220 ± 170 parsecs (7,240 ± 550 ly)."
+     }
+    ]
+   },
+   {
+    "sentence": "A blue supergiant star orbits an unseen partner, and gas pulled from the star spirals inward, growing so hot that it shines in X-rays.",
+    "sources": [
+     {
+      "name": "Scientific American: Astronomers Just Upsized an Iconic Black Hole",
+      "url": "https://www.scientificamerican.com/article/astronomers-just-upsized-an-iconic-black-hole/",
+      "quote": "Astronomers saw the first signs of the black hole in 1964 via gas it sucked away from a closely orbiting blue supergiant star. As this gas spiraled into the black hole, it became so hot it emitted high-energy X-rays and gamma-rays that satellites could detect."
+     },
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "A stellar wind from the star provides material for an accretion disk around the X-ray source. Matter in the inner disk is heated to millions of degrees, generating the observed X-rays."
+     }
+    ]
+   },
+   {
+    "sentence": "By tracking the star's motion around its partner, astronomers can weigh the hidden object.",
+    "sources": [
+     {
+      "name": "The Conversation (study authors): The heaviest stellar black hole in our galaxy is even more massive than we thought",
+      "url": "https://theconversation.com/the-heaviest-stellar-black-hole-in-our-galaxy-is-even-more-massive-than-we-thought-155484",
+      "quote": "With this knowledge and the measured motion of the star during its orbit around the black hole, we could determine the black hole’s mass."
+     },
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "Measurements of the Doppler shift of the star's spectrum demonstrated the companion's presence and allowed its mass to be estimated from the orbital parameters."
+     }
+    ]
+   },
+   {
+    "sentence": "Stephen Hawking once bet that Cygnus X-1 was not a black hole, and he conceded the bet in 1990.",
+    "sources": [
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "Hawking conceded the bet in 1990 after observational data had strengthened the case that there was indeed a black hole in the system."
+     },
+     {
+      "name": "University of Amsterdam, Anton Pannekoek Institute news, 18 February 2021",
+      "url": "https://api.uva.nl/content/news/2021/02/historic-black-hole-more-massive-than-previously-thought.html",
+      "quote": "Stephen Hawking even bet that Cygnus X-1 was not a black hole. He admitted defeat in 1990."
+     }
+    ]
+   },
+   {
+    "sentence": "It was a bet he had hoped to lose.",
+    "sources": [
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "Cygnus X-1 was the subject of a friendly scientific wager between physicists Stephen Hawking and Kip Thorne in 1975, with Hawking—betting that it was not a black hole—hoping to lose."
+     },
+     {
+      "name": "The Conversation (study authors): The heaviest stellar black hole in our galaxy is even more massive than we thought",
+      "url": "https://theconversation.com/the-heaviest-stellar-black-hole-in-our-galaxy-is-even-more-massive-than-we-thought-155484",
+      "quote": "Hawking bet it wasn’t, as a consolation prize in case black holes turned out not to exist (since this would mean a lot of the work he had done would be wasted)."
+     }
+    ]
+   },
+   {
+    "sentence": "A 2021 study put it at about twenty-one times the Sun's mass, but a 2025 study found a lower figure, roughly thirteen to eighteen.",
+    "sources": [
+     {
+      "name": "University of Amsterdam, Anton Pannekoek Institute news, 18 February 2021",
+      "url": "https://api.uva.nl/content/news/2021/02/historic-black-hole-more-massive-than-previously-thought.html",
+      "quote": "The mass of the well-known stellar black hole Cygnus X-1 turns out to be not 15, but 21 solar masses."
+     },
+     {
+      "name": "Scientific American: Astronomers Just Upsized an Iconic Black Hole",
+      "url": "https://www.scientificamerican.com/article/astronomers-just-upsized-an-iconic-black-hole/",
+      "quote": "These new findings led the researchers to revise what models of the motions of Cygnus X-1's companion star, which in turn led to a new estimated mass for the black hole — about 21.2 times that of the sun."
+     },
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "Measurements published in 2021 yielded an estimated mass of 21.2±2.2 solar masses."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://arxiv.org/abs/2504.05885 (abstract): \"Our analysis yields notably lower masses for both the donor (29 M_sun) and the black hole (12.7 to 17.8 M_sun, depending on inclination)\"; https://en.wikipedia.org/wiki/Cygnus_X-1: \"Measurements published in 2021 yielded an estimated mass of 21.2 ± 2.2 solar masses. A 2025 study estimate a mass of 17.5 solar masses, which may be just an upper limit, with another method yielding 13.8 M☉.\""
+     }
+    ]
+   },
+   {
+    "sentence": "Every one of these estimates is far more than a neutron star can hold, so the hidden partner is most likely a black hole.",
+    "sources": [
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "From various techniques, the mass of the compact object appears to be greater than the maximum mass for a neutron star."
+     },
+     {
+      "name": "Wikipedia: Cygnus X-1",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "quote": "In all cases, the object is most likely a black hole"
+     },
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "If the core mass exceeds three solar masses, the core collapse is too great to produce a neutron star; the imploding star is compressed into an even smaller and denser body—namely, a black hole."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html: \"If the core of the collapsing star is between about 1 and 3 solar masses, these newly-created neutrons can stop the collapse, leaving behind a neutron star.\""
+     }
+    ]
+   },
+   {
+    "sentence": "On September 14, 2015, a very different kind of evidence arrived.",
+    "sources": [
+     {
+      "name": "LIGO Caltech news release, 11 February 2016",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "quote": "The gravitational waves were detected on September 14, 2015 at 5:51 a.m. Eastern Daylight Time (09:51 UTC)"
+     },
+     {
+      "name": "Nobel Prize in Physics 2017 press release",
+      "url": "https://www.nobelprize.org/prizes/physics/2017/press-release/",
+      "quote": "On 14 September 2015, the universe’s gravitational waves were observed for the very first time."
+     }
+    ]
+   },
+   {
+    "sentence": "The twin LIGO detectors in Louisiana and Washington State recorded gravitational waves, ripples in the fabric of space itself.",
+    "sources": [
+     {
+      "name": "LIGO Caltech news release, 11 February 2016",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "quote": "by both of the twin Laser Interferometer Gravitational-wave Observatory (LIGO) detectors, located in Livingston, Louisiana, and Hanford, Washington, USA."
+     },
+     {
+      "name": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "quote": "LIGO operates two gravitational-wave observatories in unison, located 3,002 km (1,865 mi) apart: the LIGO Livingston Observatory"
+     },
+     {
+      "name": "Nobel Prize in Physics 2017 press release",
+      "url": "https://www.nobelprize.org/prizes/physics/2017/press-release/",
+      "quote": "However, gravitational waves are direct testimony to disruptions in spacetime itself."
+     }
+    ]
+   },
+   {
+    "sentence": "It was the first direct detection of these waves.",
+    "sources": [
+     {
+      "name": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "quote": "The first direct observation of gravitational waves was made on 14 September 2015 and was announced by the LIGO and Virgo collaborations on 11 February 2016."
+     },
+     {
+      "name": "LIGO Caltech news release, 11 February 2016",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "quote": "The new LIGO discovery is the first observation of gravitational waves themselves, made by measuring the tiny disturbances the waves make to space and time as they pass through the earth."
+     }
+    ]
+   },
+   {
+    "sentence": "They came from two black holes, about 36 and 29 times the Sun's mass, spiraling together and merging.",
+    "sources": [
+     {
+      "name": "LIGO Caltech news release, 11 February 2016",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "quote": "Based on the observed signals, LIGO scientists estimate that the black holes for this event were about 29 and 36 times the mass of the sun, and the event took place 1.3 billion years ago."
+     },
+     {
+      "name": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "quote": "matched the predictions of general relativity for a gravitational wave emanating from the inward spiral and merger of two black holes (of 36 M☉ and 29 M☉)"
+     }
+    ]
+   },
+   {
+    "sentence": "In a fraction of a second, about three Suns' worth of mass was converted into gravitational waves.",
+    "sources": [
+     {
+      "name": "LIGO Caltech news release, 11 February 2016",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "quote": "About 3 times the mass of the sun was converted into gravitational waves in a fraction of a second"
+     },
+     {
+      "name": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "quote": "The mass–energy of the missing 3.0±0.5 M☉ was radiated away in the form of gravitational waves."
+     }
+    ]
+   },
+   {
+    "sentence": "The waves had traveled for 1.3 billion years to reach us.",
+    "sources": [
+     {
+      "name": "Nobel Prize in Physics 2017 press release",
+      "url": "https://www.nobelprize.org/prizes/physics/2017/press-release/",
+      "quote": "It took 1.3 billion years for the waves to arrive at the LIGO detector in the USA."
+     },
+     {
+      "name": "LIGO Caltech news release, 11 February 2016",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "quote": "Based on the observed signals, LIGO scientists estimate that the black holes for this event were about 29 and 36 times the mass of the sun, and the event took place 1.3 billion years ago."
+     }
+    ]
+   },
+   {
+    "sentence": "The stretch they caused in the detectors was far smaller than the width of a single proton.",
+    "sources": [
+     {
+      "name": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "quote": "reached Earth as a ripple in spacetime that changed the length of a 1,120 km LIGO effective span by a thousandth of the width of a proton"
+     },
+     {
+      "name": "Nobel Prize in Physics 2017 press release",
+      "url": "https://www.nobelprize.org/prizes/physics/2017/press-release/",
+      "quote": "The LIGO project’s achievement was using a pair of gigantic laser interferometers to measure a change thousands of times smaller than an atomic nucleus, as the gravitational wave passed the Earth."
+     }
+    ]
+   },
+   {
+    "sentence": "The work behind it earned three of LIGO's leading scientists the 2017 Nobel Prize in Physics.",
+    "sources": [
+     {
+      "name": "Nobel Prize in Physics 2017 press release",
+      "url": "https://www.nobelprize.org/prizes/physics/2017/press-release/",
+      "quote": "“for decisive contributions to the LIGO detector and the observation of gravitational waves”"
+     },
+     {
+      "name": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "quote": "The 2017 Nobel Prize in Physics was awarded to Rainer Weiss, Barry Barish and Kip Thorne \"for decisive contributions to the LIGO detector and the observation of gravitational waves\"."
+     }
+    ]
+   },
+   {
+    "sentence": "To see a black hole's surroundings directly, astronomers linked radio telescopes across the globe into one Earth-sized virtual telescope, the Event Horizon Telescope.",
+    "sources": [
+     {
+      "name": "ESO press release eso1907 (10 April 2019)",
+      "url": "https://www.eso.org/public/news/eso1907/",
+      "quote": "The EHT links telescopes around the globe to form an unprecedented Earth-sized virtual telescope"
+     },
+     {
+      "name": "Wikipedia: Event Horizon Telescope",
+      "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+      "quote": "many independent radio antennas separated by hundreds or thousands of kilometres can act as a phased array, a virtual telescope which can be pointed electronically, with an effective aperture which is the diameter of the entire planet"
+     }
+    ]
+   },
+   {
+    "sentence": "On April 10, 2019, the team released the first image of a black hole, at the heart of the galaxy Messier 87.",
+    "sources": [
+     {
+      "name": "Wikipedia: Event Horizon Telescope",
+      "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+      "quote": "The first image of a black hole, at the center of galaxy Messier 87, was published by the EHT Collaboration on April 10, 2019, in a series of six scientific publications."
+     },
+     {
+      "name": "ESO press release eso1907 (10 April 2019)",
+      "url": "https://www.eso.org/public/news/eso1907/",
+      "quote": "Today, in coordinated press conferences across the globe, EHT researchers reveal that they have succeeded, unveiling the first direct visual evidence of a supermassive black hole and its shadow."
+     }
+    ]
+   },
+   {
+    "sentence": "That black hole lies about 55 million light-years away and holds about 6.5 billion times the Sun's mass.",
+    "sources": [
+     {
+      "name": "ESO press release eso1907 (10 April 2019)",
+      "url": "https://www.eso.org/public/news/eso1907/",
+      "quote": "This black hole resides 55 million light-years from Earth and has a mass 6.5 billion times that of the Sun"
+     },
+     {
+      "name": "ESA/Hubble Word Bank: Black hole",
+      "url": "https://esahubble.org/wordbank/black-hole/",
+      "quote": "In 2019 the Event Horizon Telescope collaboration produced the first-ever image of a black hole, lying at the centre of the galaxy M87, 55 million light-years away."
+     },
+     {
+      "name": "Wikipedia: Messier 87",
+      "url": "https://en.wikipedia.org/wiki/Messier_87",
+      "quote": "In April 2019, the Event Horizon Telescope collaboration released measurements of the black hole's mass as (6.5 ± 0.2stat ± 0.7sys) × 109  M☉."
+     }
+    ]
+   },
+   {
+    "sentence": "The image shows a glowing ring around a dark center, the black hole's shadow.",
+    "sources": [
+     {
+      "name": "ESO press release eso1907 (10 April 2019)",
+      "url": "https://www.eso.org/public/news/eso1907/",
+      "quote": "Multiple calibration and imaging methods have revealed a ring-like structure with a dark central region — the black hole’s shadow — that persisted over multiple independent EHT observations."
+     },
+     {
+      "name": "ESA/Hubble Word Bank: Black hole",
+      "url": "https://esahubble.org/wordbank/black-hole/",
+      "quote": "The image shows a bright ring with a dark centre, which is the black hole's shadow."
+     }
+    ]
+   },
+   {
+    "sentence": "In May 2022, the same collaboration revealed Sagittarius A-star, the black hole at the center of our own Milky Way.",
+    "sources": [
+     {
+      "name": "ESO press release eso2208 (12 May 2022)",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "quote": "Today, at simultaneous press conferences around the world, including at the European Southern Observatory (ESO) headquarters in Germany, astronomers have unveiled the first image of the supermassive black hole at the centre of our own Milky Way galaxy."
+     },
+     {
+      "name": "Wikipedia: Event Horizon Telescope",
+      "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+      "quote": "On May 12, 2022, the EHT Collaboration revealed an image of Sagittarius A*, the supermassive black hole at the center of the Milky Way galaxy."
+     }
+    ]
+   },
+   {
+    "sentence": "It lies about 27,000 light-years away and holds about four million times the Sun's mass.",
+    "sources": [
+     {
+      "name": "ESO press release eso2208 (12 May 2022)",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "quote": "Because the black hole is about 27 000 light-years away from Earth, it appears to us to have about the same size in the sky as a doughnut on the Moon."
+     },
+     {
+      "name": "ESO press release eso2208 (12 May 2022)",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "quote": "The new view captures light bent by the powerful gravity of the black hole, which is four million times more massive than our Sun."
+     },
+     {
+      "name": "Wikipedia: Event Horizon Telescope",
+      "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+      "quote": "The black hole is 27,000 light-years away from Earth; it is thousands of times smaller than M87*."
+     },
+     {
+      "name": "NASA Science: Black Hole Types",
+      "url": "https://science.nasa.gov/universe/black-holes/types/",
+      "quote": "The one at the center of our galaxy, Sagittarius A* (pronounced ey-star), is 4 million times the mass of the Sun"
+     }
+    ]
+   },
+   {
+    "sentence": "Astronomers had already tracked stars orbiting this invisible mass for decades, work that shared the 2020 Nobel Prize in Physics.",
+    "sources": [
+     {
+      "name": "ESO press release eso2208 (12 May 2022)",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "quote": "By measuring the orbits of several stars very close to our galactic centre over a period of 30 years, teams led by Reinhard Genzel"
+     },
+     {
+      "name": "ESO press release eso2208 (12 May 2022)",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "quote": "ESO's facilities (including the Very Large Telescope and the Very Large Telescope Interferometer ) and the Keck Observatory were used to carry out this research, which shared the 2020 Nobel Prize in Physics."
+     },
+     {
+      "name": "NASA Science: Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "quote": "Astronomers tracked the orbits of several stars near the center of the Milky Way to prove it houses a supermassive black hole, a discovery that won the 2020 Nobel Prize."
+     }
+    ]
+   },
+   {
+    "sentence": "Supermassive black holes hold from hundreds of thousands to billions of times the Sun's mass.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Types",
+      "url": "https://science.nasa.gov/universe/black-holes/types/",
+      "quote": "These monster objects have hundreds of thousands to billions of times the Sun’s mass, although some scientists place the lower boundary at tens of thousands."
+     },
+     {
+      "name": "Wikipedia: Schwarzschild radius",
+      "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+      "quote": "on the order of hundreds of thousands to billions of solar masses."
+     }
+    ]
+   },
+   {
+    "sentence": "Yet some already existed when the universe was less than a billion years old.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Types",
+      "url": "https://science.nasa.gov/universe/black-holes/types/",
+      "quote": "Observations of distant galaxies show that some supermassive black holes formed in the first billion years after the birth of the universe."
+     },
+     {
+      "name": "Wikipedia: Supermassive black hole",
+      "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+      "quote": "A major constraining factor for theories of supermassive black hole formation is the observation of distant luminous quasars, which indicate that supermassive black holes of billions of M☉ had already formed when the Universe was less than one billion years old."
+     }
+    ]
+   },
+   {
+    "sentence": "Nobody knows for sure.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Types",
+      "url": "https://science.nasa.gov/universe/black-holes/types/",
+      "quote": "Scientists aren’t sure how these monster objects came to be."
+     },
+     {
+      "name": "Wikipedia: Supermassive black hole",
+      "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+      "quote": "The origin of supermassive black holes remains an active field of research."
+     }
+    ]
+   },
+   {
+    "sentence": "One idea is that they grew from small seeds: black holes left by the first stars, perhaps tens to hundreds of times the Sun's mass.",
+    "sources": [
+     {
+      "name": "Wikipedia: Supermassive black hole",
+      "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+      "quote": "The early progenitor seeds may be black holes of tens or perhaps hundreds of M☉ that are left behind by the explosions of massive stars and grow by accretion of matter."
+     },
+     {
+      "name": "NASA: NASA Telescopes Discover Record-Breaking Black Hole",
+      "url": "https://www.nasa.gov/missions/chandra/nasa-telescopes-discover-record-breaking-black-hole/",
+      "quote": "Or do they come from explosions of the first stars that create black holes weighing only between about 10 and 100 Suns?"
+     }
+    ]
+   },
+   {
+    "sentence": "Another is that huge gas clouds collapsed directly into heavy seeds of roughly ten thousand to a hundred thousand Suns, giving them a head start.",
+    "sources": [
+     {
+      "name": "NASA: NASA Telescopes Discover Record-Breaking Black Hole",
+      "url": "https://www.nasa.gov/missions/chandra/nasa-telescopes-discover-record-breaking-black-hole/",
+      "quote": "Do they form directly from the collapse of massive clouds of gas, creating black holes weighing between about 10,000 and 100,000 Suns?"
+     },
+     {
+      "name": "NASA: NASA Telescopes Discover Record-Breaking Black Hole",
+      "url": "https://www.nasa.gov/missions/chandra/nasa-telescopes-discover-record-breaking-black-hole/",
+      "quote": "There are physical limits on how quickly black holes can grow once they’ve formed, but ones that are born more massive have a head start."
+     },
+     {
+      "name": "Wikipedia: Supermassive black hole",
+      "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+      "quote": "These objects have a typical mass of about 100,000 M☉ and are named direct collapse black holes."
+     },
+     {
+      "name": "independent verifier",
+      "note": "https://www.nasa.gov/missions/chandra/nasa-telescopes-discover-record-breaking-black-hole/: \"Do they form directly from the collapse of massive clouds of gas, creating black holes weighing between about 10,000 and 100,000 Suns?\""
+     }
+    ]
+   },
+   {
+    "sentence": "Each new deep view of the early universe adds clues, but the answer is not yet settled.",
+    "sources": [
+     {
+      "name": "NASA Science: Black Hole Types",
+      "url": "https://science.nasa.gov/universe/black-holes/types/",
+      "quote": "Scientists aren’t sure how these monster objects came to be."
+     },
+     {
+      "name": "Wikipedia: Supermassive black hole",
+      "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+      "quote": "The origin of supermassive black holes remains an active field of research."
+     }
+    ]
+   },
+   {
+    "sentence": "So a stellar black hole is what is left when a giant star builds an iron core, loses its fight with gravity, and collapses beyond return.",
+    "sources": [
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "These stars, nearing the end of their lives, build up an iron core as they fuse lighter elements into heavier ones."
+     },
+     {
+      "name": "Encyclopaedia Britannica: Supernova",
+      "url": "https://www.britannica.com/science/supernova",
+      "quote": "If the core mass exceeds three solar masses, the core collapse is too great to produce a neutron star; the imploding star is compressed into an even smaller and denser body—namely, a black hole."
+     },
+     {
+      "name": "Wikipedia: Stellar black hole",
+      "url": "https://en.wikipedia.org/wiki/Stellar_black_hole",
+      "quote": "If the collapsing star has a mass exceeding the TOV limit, the crush will continue until a black hole is formed."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "The collapsing core falls inward at up to about 70,000 km per second (about a quarter of light speed): only Wikipedia (Supernova) gives this figure; no independent source opened.",
+   "More than 99 percent of a core-collapse supernova's energy leaves as neutrinos: only Wikipedia (Supernova); cut.",
+   "The year Schwarzschild found his solution: Wikipedia contradicts itself (Schwarzschild radius article says 1916, Karl Schwarzschild article says 1915), so no year is given.",
+   "Sagittarius A* appears about as big in our sky as a doughnut on the Moon: only ESO eso2208 says this; no second source opened.",
+   "A 2025 study lowered the Cygnus X-1 mass estimate to about 17.5 solar masses: only Wikipedia; the script instead says estimates have shifted (15 to 21).",
+   "UHZ1 (Chandra plus Webb, 2023) as evidence that some early black holes were born heavy: NASA presents it so, but Wikipedia notes later work disputes it and 2026 arXiv reassessments (2602.02323, 2603.24893) find no compelling AGN evidence. Too contested to state; left out.",
+   "N6946-BH1 as a confirmed failed supernova: JWST (Beasor et al.) found the source is a blend of at least 3 sources and also matches a stellar merger, so the script calls it a proposed, uncertain case.",
+   "Record holders (heaviest known black hole, smallest stellar black hole, nearest black hole Gaia BH1): records change and were not needed; not claimed."
+  ]
+ }
+}
