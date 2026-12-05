@@ -38,6 +38,7 @@
     "reach_report": true,
     "debate_format": true,
     "lane_mix_v2": true,
+    "tool_first": true,
     "recovery_cohort": true,
     "comment_replies": true,
     "live_broadcast": true,

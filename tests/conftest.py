@@ -49,3 +49,11 @@ def _c6_upload_languages_off(monkeypatch):
     """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
     LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
     monkeypatch.setenv("UPLOAD_LANGUAGES", "")
+
+
+@pytest.fixture(autouse=True)
+def _a2_tool_first_off(monkeypatch):
+    """A2: `tool_first` is ON in config.json and makes every day with a tool signal a tool
+    day, which changes what older decide_format tests expect (Sunday roundup, Wednesday
+    debate). Off suite-wide; tests/test_a2_tool_first.py turns it on per test."""
+    monkeypatch.setenv("TOOL_FIRST", "0")

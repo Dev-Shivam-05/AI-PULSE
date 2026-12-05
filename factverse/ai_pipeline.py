@@ -1902,6 +1902,14 @@ def decide_format(force: str | None, ranked: list[dict], today: _dt.date | None 
         return "tool", None
     if force in ("news", "evergreen", "roundup", "tool", "debate"):
         return force, (viral_pick(ranked) if force == "news" else None)
+    # A2 (docs/strategy/MONETIZATION-1206.md): the tool lane is the only lane with measured
+    # demand (lifetime median 88 views vs news 8, evergreen 6, roundup 4). Keep the owner's
+    # daily cadence (2026-11-30) but make every day with a tool signal a tool day, Sunday and
+    # Wednesday included; the older mix below only runs when there is no tool signal.
+    if (fv.flag("tool_first", False) and fv.flag("tool_format", False)
+            and any(i.get("kind") == "tool" for i in ranked)):
+        print("  🧰 Tool-first (A2) — a tool signal exists, running the tool lane.")
+        return "tool", None
     day = today or _dt.date.today()
     if day.weekday() == 6:
         return "roundup", None
