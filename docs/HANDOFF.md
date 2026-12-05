@@ -1,46 +1,44 @@
-# HANDOFF — ToolDojo + clone channels — Phase growth A2 (monetization strategy) — 2026-12-05
+# HANDOFF — clone channels — Phase growth A3 (clone long explainers) — 2026-12-06
 
-Previous handoff on this branch (growth C8): `git show e13c04c:docs/HANDOFF.md`.
-Full report: `docs/director-report-A2.md`. Plan: `docs/strategy/MONETIZATION-1206.md`.
+Previous handoff on this branch (growth A2): `git show fc6d376:docs/HANDOFF.md`.
+Full report: `docs/director-report-A3.md`. Topic plan: `docs/strategy/CLONES-TOPIC-PLAN-A3.md`.
 
 ## Done
-- `py -3 scripts/ypp_gap.py --git origin/main` prints how far ToolDojo is from each YPP tier and the
-  date it would reach each one: 61.8 qualified h in 28 days, 25 subs, 114 h over 365 days. At that
-  rate no tier is reached within 5 years. Fan funding needs ~247 h per 30 days.
-- The plan is written: fan funding first (because ads need 8,000 h from 1 Feb 2027), ToolDojo
-  "Practical AI tools, guides and benchmarks", Chronicle Lane as the only clone with a weekly sleep
-  edition, live stays at >= 12 h a day in two sessions, and December 2027 as a stretch target
-  (reassess on 2 Jan 2027). It went through 3 ChatGPT review rounds (19 points, see `RESULT.md`).
-- `tool_first` (config on): after the merge, every CI day that has a tool candidate runs the tool
-  lane, and the old mix runs only on days without one. Daily cadence is kept.
-- `growth/sleep_edition.py` built a local 59.4-min "Silk Road for Sleep"
-  (`C:\a2work\silk_road\silk_road_sleep_v1.mp4`): NVENC, −19 LUFS, 0 silences over 6 s, frames
-  inspected. Not uploaded.
-- `scripts/benchmark_8gb.py` refuses to run on a crowded GPU and writes an evidence manifest. No
-  benchmark has run yet.
+- 11 new long explainers (8-12 min, Kokoro GPU voice, captions, chapters, sources, AI disclosure)
+  are uploaded PRIVATE with `publishAt` on Sun/Wed/Fri 6-13 Dec. All 11 were read back through the API at 03:02 IST.
+  - Chronicle Lane (15:00Z): b1df8Y-PWo8, bSrdP90mT8U, ZEE_CaDWdLc, VO8M36594MA
+  - Starward Explained (14:00Z): KOJcu3nFLnE, 3bmqfrEhDfg, BHpzvGAJnkM
+  - World Mechanisms (16:00Z): 5Barqlu-o4w, DRDnhHX08-U, VQaV96IYzVc, OIP1TSkP8gQ
+- 5 held originals with factual errors (Antikythera, Aqueducts, Venus, St Lawrence, Corinth) were
+  replaced by corrected re-renders. Each original has a `kept_private` row in the clones release log.
+- Every contact sheet was read. Loudness is -15.0 to -15.3 LUFS. ASR match is >= 0.95 (Pyramids 0.916).
+- Each heavy job is gated on commit headroom: start only at >= 5 GB free and C: >= 3 GB, run at
+  BelowNormal, kill below 3 GB. Work dir moved to `E:\a3work`.
 
 ## Files changed
-- `scripts/ypp_gap.py`, `tests/test_a2_ypp_gap.py` — distance and date to each tier (6 tests)
-- `factverse/ai_pipeline.py`, `config.json`, `tests/conftest.py`, `tests/test_a2_tool_first.py` — `tool_first` switch (4 tests; conftest pins it off)
-- `growth/sleep_edition.py`, `growth/sleep/silk_road.json`, `tests/test_a2_sleep_edition.py` — sleep-edition builder (7 tests)
-- `scripts/benchmark_8gb.py`, `tests/test_a2_benchmark.py` — Track 2 evidence harness (5 tests)
-- `docs/strategy/MONETIZATION-1206.md` — the plan, decision sheet, built/blocked table
-- `docs/debate/2026-12-05-monetization-a2/` — 3 rounds + `RESULT.md`
-- `docs/director-report-A2.md` — the report for the Director
+- `growth/explainer_a3.py`: stages prepare, audio, images, render, mix, meta, thumb, qa, plus the headroom guard
+- `growth/explainer_kokoro.py`: GPU Kokoro on lean ORT settings, guard per chapter and per sentence
+- `growth/explainer_upload.py`: private + publishAt, read-back, release row, `--supersedes`
+- `growth/explainers/*.json`: one evidence file per video (sources, image credits, QA)
+- `tests/test_a3_explainer_guard.py`, `tests/test_a3_explainer_upload.py`: 10 tests, all pass
+- `docs/director-report-A3.md`, `docs/strategy/CLONES-TOPIC-PLAN-A3.md`
 
 ## Decisions made
-- I built `tool_first` instead of suspending lanes, because the owner ordered daily posting on 30 Nov (df7f591).
-- No new blocking gate. A demand screen will RANK candidates, never block a day (D8).
-- Pausing Space/World and moving Chronicle to 1 explainer + 1 sleep a week are left as owner decisions (the owner set all three channels public on 5 Dec).
-- The sleep pilot stays local until the TTS licence is settled, a second source is added per chapter, and a human has listened.
+- Publish days are Sun/Wed/Fri, so they never collide with the auto runner's Mon/Tue/Thu/Sat slots.
+- A held video is replaced by a corrected re-upload, never by editing the original, because a
+  video's file cannot be swapped through the API.
+- The Commons file title of every still is checked before render. Wrong-subject images (the Alaric II
+  battle, a LEGO model) passed the visual check.
 
 ## Known broken / deliberately skipped
-- No GPU benchmark — only ~2 of 8 GB VRAM is free (the owner's PIS ASR server, apps and the live); the owner must pick a test hour.
-- Full test suite not run — the live was on air (commit limit). The touched modules (566 tests) and all 22 A2 tests pass.
-- Sleep pilot chapter 7 is titled "Silk, Paper ..." but never mentions paper — rename before any upload.
-- Not started: Track 2 renderer, pinned llama.cpp, live content ledger, S12/S13, Monday report.
+- No custom thumbnails: `thumbnails.set` returns 403 on all three channels until each is phone-verified.
+  Each thumb is at `E:\a3work\<slug>\thumb.jpg`.
+- Jupiter (Starward) not fixed. Aswan stays private. No Shorts made.
+- ASR QA ran on CPU (the GPU was being shared with the live). The full test suite was not run while the live was on air.
+- Intermediates in `E:\a3work` are not deleted (permission denied). About 5 MB is left in `C:\a3work\voices`.
 
 ## Next session starts here
-- Phase growth A3: after the owner merges `growth-c6-1205` then `growth-a2-1206`, read the first week of `tool_first` days and build the S12 search-demand ranking.
-- First command: `git -C E:/House/E/YOUTUBE/AI-PULSE-a2 push -u origin growth-a2-1206` (the owner runs it; the guard hook blocks Claude's push)
-- Watch out for: a verbatim-quote match is NOT a fact check — the sleep pilot still had 8 high errors after it; read every script against its sources before any upload.
+- Phase growth A4: fix Jupiter, then render the next topic-plan rows with the same pipeline (start at the
+  `docs/strategy/CLONES-TOPIC-PLAN-A3.md` row after the done ones).
+- First command: `git -C E:/House/E/YOUTUBE/AI-PULSE-a3 push -u origin growth-a3-1206` (the owner runs it; the guard hook blocks Claude's push)
+- Watch out for: before any Kokoro or ffmpeg job, check free commit; the live crashed at 00:00 IST on 12-06 (WinError 1455).
