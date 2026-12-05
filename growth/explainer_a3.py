@@ -1,7 +1,7 @@
 """A3 / clone channels: a 9-11 minute search-led explainer, accuracy first.
 
     py growth/explainer_a3.py --clones E:/House/E/YOUTUBE/AI-PULSE-clones \
-        --channel cl-space --work C:/a3work/<slug> [--stage all|prepare|audio|...]
+        --channel cl-space --work E:/a3work/<slug> [--stage all|prepare|audio|...]
 
 Input: <work>/draft.json (script + per-claim evidence, two independent sources per factual
 sentence, written by a research pass and re-read by an independent verifier before render).
@@ -42,8 +42,9 @@ XFADE_S = 0.7                               # dissolve between stills
 CARD_S = 3.2                                # chapter card (silent; the pad carries it)
 END_S = 5.0                                 # closing card
 BELOW_NORMAL = 0x00004000
-KOKORO_PY = Path(os.environ.get("A3_KOKORO_PY", "C:/a3work/venv_kokoro/Scripts/python.exe"))
-KOKORO_MODELS = Path("C:/a3work/kokoro_models")
+# E:, not C: - C: holds the page file and had ~4 GB free on 2026-12-06
+KOKORO_PY = Path(os.environ.get("A3_KOKORO_PY", "E:/a3work/venv_kokoro/Scripts/python.exe"))
+KOKORO_MODELS = Path(os.environ.get("A3_KOKORO_MODELS", "E:/a3work/kokoro_models"))
 FONT_BLACK = "C:/Windows/Fonts/arialbd.ttf"
 DESC_MAX_BYTES = 4900
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
@@ -76,10 +77,79 @@ def log(msg: str) -> None:
     print(time.strftime("%H:%M:%S"), msg, flush=True)
 
 
-def run(cmd: list, **kw) -> subprocess.CompletedProcess:
+START_FREE_GB = 5.0    # a heavy job starts only with this much free commit (owner rule 2026-12-06)
+STOP_FREE_GB = 3.0     # ...and is killed below this: at 00:00 IST on 12-06 a GPU TTS run took the
+                       # PC's commit to zero and crashed the 24/7 live encoder (WinError 1455)
+MIN_C_FREE_GB = 3.0    # C: holds the page file; a full C: takes everything down
+
+
+def free_commit_gb() -> float:
+    """Free commit (RAM + page file) in GB; inf off Windows. Same probe as growth/sleep_kokoro.py."""
+    if os.name != "nt":
+        return float("inf")
+    import ctypes
+
+    class MS(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    m = MS()
+    m.dwLength = ctypes.sizeof(MS)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ullAvailPageFile / 2**30
+
+
+def c_free_gb() -> float:
+    if os.name != "nt":
+        return float("inf")
+    import shutil
+    return shutil.disk_usage("C:/").free / 2**30
+
+
+def wait_for_headroom(wait_s: float = 900.0) -> None:
+    """Block until free commit >= START_FREE_GB and C: >= MIN_C_FREE_GB, or give up (SystemExit)."""
+    t0 = time.monotonic()
+    while True:
+        mem, cfree = free_commit_gb(), c_free_gb()
+        if mem >= START_FREE_GB and cfree >= MIN_C_FREE_GB:
+            return
+        if time.monotonic() - t0 > wait_s:
+            raise SystemExit(f"no headroom: free commit {mem:.1f} GB, C: {cfree:.1f} GB - not starting")
+        log(f"waiting for headroom: free commit {mem:.1f} GB, C: {cfree:.1f} GB")
+        time.sleep(20)
+
+
+def run(cmd: list, heavy: bool | None = None, **kw) -> subprocess.CompletedProcess:
+    """Run a child at BelowNormal. A heavy child (anything but ffprobe) waits for headroom first
+    and is killed if free commit falls under STOP_FREE_GB while it runs."""
+    cmd = [str(c) for c in cmd]
+    if heavy is None:
+        heavy = "ffprobe" not in Path(cmd[0]).name.lower()
     flags = BELOW_NORMAL if os.name == "nt" else 0
-    return subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", creationflags=flags, **kw)
+    if not heavy:
+        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", creationflags=flags, **kw)
+    wait_for_headroom()
+    import threading
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         encoding="utf-8", errors="replace", creationflags=flags, **kw)
+    low: list = []
+
+    def watch():
+        while p.poll() is None:
+            mem = free_commit_gb()
+            if mem < STOP_FREE_GB:
+                low.append(mem)
+                p.kill()
+                return
+            time.sleep(2)
+    threading.Thread(target=watch, daemon=True).start()
+    out, err = p.communicate()
+    if low:
+        raise SystemExit(f"stopped {Path(cmd[0]).name}: free commit {low[0]:.1f} GB < {STOP_FREE_GB} GB")
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
 
 
 def ffprobe_dur(path: Path) -> float:

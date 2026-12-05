@@ -2,7 +2,7 @@
 own long-form slot, then read it back and record it in the clone release log.
 
     py growth/explainer_upload.py --clones E:/House/E/YOUTUBE/AI-PULSE-clones \
-        --channel cl-space --work C:/a3work/<slug> --date 2026-12-06 [--check-only]
+        --channel cl-space --work E:/a3work/<slug> --date 2026-12-06 [--check-only]
 
 Uses ONLY the channel's existing token (channels/<id>/youtube_token.pickle in the clones
 worktree): no browser, no login. Guards, each before any upload slot is spent:

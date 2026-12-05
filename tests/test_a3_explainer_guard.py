@@ -1,0 +1,39 @@
+"""A3 memory guard: a heavy child must not start without commit headroom and must be killed
+when free commit falls under the stop line (owner rule after the 2026-12-06 WinError 1455 crash)."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "growth"))
+import explainer_a3 as ex  # noqa: E402
+
+
+def test_heavy_job_does_not_start_without_headroom(monkeypatch):
+    monkeypatch.setattr(ex, "free_commit_gb", lambda: 4.0)
+    monkeypatch.setattr(ex, "c_free_gb", lambda: 50.0)
+    with pytest.raises(SystemExit, match="no headroom"):
+        ex.wait_for_headroom(wait_s=0)
+
+
+def test_heavy_job_does_not_start_when_c_is_nearly_full(monkeypatch):
+    monkeypatch.setattr(ex, "free_commit_gb", lambda: 20.0)
+    monkeypatch.setattr(ex, "c_free_gb", lambda: 2.5)
+    with pytest.raises(SystemExit, match="C: 2.5"):
+        ex.wait_for_headroom(wait_s=0)
+
+
+def test_running_job_is_killed_below_stop_line(monkeypatch):
+    reads = iter([20.0] + [1.0] * 1000)     # headroom at start, then commit collapses
+    monkeypatch.setattr(ex, "free_commit_gb", lambda: next(reads))
+    monkeypatch.setattr(ex, "c_free_gb", lambda: 50.0)
+    with pytest.raises(SystemExit, match="free commit 1.0"):
+        ex.run([sys.executable, "-c", "import time; time.sleep(30)"])
+
+
+def test_ffprobe_is_not_gated(monkeypatch):
+    monkeypatch.setattr(ex, "free_commit_gb", lambda: 0.5)
+    called = {}
+    monkeypatch.setattr(ex.subprocess, "run", lambda cmd, **kw: called.setdefault("cmd", cmd))
+    ex.run(["ffprobe", "-version"])
+    assert called["cmd"][0] == "ffprobe"

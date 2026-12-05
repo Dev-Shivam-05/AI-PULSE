@@ -1,12 +1,12 @@
 """A3: voice an explainer with Kokoro-82M on the GPU, one WAV per chapter + sentence timings.
 
-Runs in its own venv (C:/a3work/venv_kokoro: onnxruntime-gpu + kokoro-onnx). The shared
+Runs in its own venv (E:/a3work/venv_kokoro: onnxruntime-gpu + kokoro-onnx). The shared
 Python's onnxruntime is CPU-only and the live stream imports from it, so that package is
 never swapped under a running service.
 
-    C:/a3work/venv_kokoro/Scripts/python.exe growth/explainer_kokoro.py \
-        --script-dir C:/a3work/<slug>/script --out-dir C:/a3work/<slug>/audio \
-        --models C:/a3work/kokoro_models --voice af_heart --speed 0.92
+    E:/a3work/venv_kokoro/Scripts/python.exe growth/explainer_kokoro.py \
+        --script-dir E:/a3work/<slug>/script --out-dir E:/a3work/<slug>/audio \
+        --models E:/a3work/kokoro_models --voice af_heart --speed 0.92
 
 Why sentence timings: the burned captions are cut from them, so a caption can never drift
 from the voice (no ASR guess of what was said, which mangles names: CLAUDE.md "Whisper word
@@ -27,6 +27,34 @@ PARA_GAP_S = 0.70        # a breath between paragraphs
 LEAD_S = 0.25            # silence before the first word of a chapter
 TAIL_S = 0.60            # silence after the last word of a chapter
 RATE = 24000
+
+
+START_FREE_GB, STOP_FREE_GB = 5.0, 3.0   # owner rule 2026-12-06: a GPU TTS run took the PC's commit
+# to zero at 00:00 IST and crashed the 24/7 live encoder (WinError 1455). Same probe as sleep_kokoro.py.
+
+
+def free_commit_gb() -> float:
+    import os
+    if os.name != "nt":
+        return float("inf")
+    import ctypes
+
+    class MS(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    m = MS()
+    m.dwLength = ctypes.sizeof(MS)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ullAvailPageFile / 2**30
+
+
+def guard(minimum: float = STOP_FREE_GB) -> None:
+    free = free_commit_gb()
+    if free < minimum:
+        raise SystemExit(f"free commit {free:.1f} GB < {minimum} GB - stopping so the live keeps running")
 
 
 def sentences(text: str) -> list[str]:
@@ -58,9 +86,16 @@ def load(models: Path, allow_cpu: bool):
     except Exception as exc:        # noqa: BLE001 - older ORT has no preload; report and go on
         print(f"preload_dlls: {exc}")
     from kokoro_onnx import Kokoro
-    sess = ort.InferenceSession(str(models / "kokoro-v1.0.onnx"),
-                                providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
-    print("providers:", sess.get_providers(), flush=True)
+    # lean memory, copied from growth/sleep_kokoro.py (A2b): no CPU arena, GPU arena grows only
+    # by what is asked - an arena-default run took the PC's commit to zero (WinError 1455)
+    so = ort.SessionOptions()
+    so.enable_cpu_mem_arena = False
+    so.enable_mem_pattern = False
+    cuda = {"arena_extend_strategy": "kSameAsRequested", "gpu_mem_limit": str(1536 * 2**20),
+            "cudnn_conv_algo_search": "HEURISTIC"}
+    sess = ort.InferenceSession(str(models / "kokoro-v1.0.onnx"), sess_options=so,
+                                providers=[("CUDAExecutionProvider", cuda), "CPUExecutionProvider"])
+    print("providers:", sess.get_providers(), f"free commit {free_commit_gb():.1f} GB", flush=True)
     if "CUDAExecutionProvider" not in sess.get_providers() and not allow_cpu:
         raise SystemExit("CUDA provider not active - owner rule: GPU when it works")
     return Kokoro.from_session(sess, str(models / "voices-v1.0.bin"))
@@ -77,6 +112,7 @@ def voice_chapter(kokoro, text: str, voice: str, speed: float):
         sents = sentences(para)
         for k, s in enumerate(sents):
             start = t
+            guard()
             for part in split_long(s):
                 samples, rate = kokoro.create(part, voice=voice, speed=speed, lang="en-us")
                 assert rate == RATE, rate
@@ -101,6 +137,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     import soundfile as sf
     a.out_dir.mkdir(parents=True, exist_ok=True)
+    guard(START_FREE_GB)
     kokoro = load(a.models, a.allow_cpu)
     only = {int(x) for x in a.only.split(",") if x.strip()}
     t0 = time.time()
@@ -109,6 +146,7 @@ def main(argv=None) -> int:
         wav, js = a.out_dir / f"ch{i:02d}.wav", a.out_dir / f"ch{i:02d}.json"
         if (only and i not in only) or (not only and wav.exists() and js.exists()):
             continue
+        guard(START_FREE_GB)          # one chapter at a time, each with headroom
         audio, timings = voice_chapter(kokoro, txt.read_text(encoding="utf-8"), a.voice, a.speed)
         sf.write(wav, audio, RATE, subtype="PCM_16")
         js.write_text(json.dumps(timings, indent=1, ensure_ascii=False), encoding="utf-8")
