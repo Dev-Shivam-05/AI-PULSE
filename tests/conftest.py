@@ -49,3 +49,10 @@ def _c6_upload_languages_off(monkeypatch):
     """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
     LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
     monkeypatch.setenv("UPLOAD_LANGUAGES", "")
+
+
+@pytest.fixture(autouse=True)
+def _shorts_pace_off(monkeypatch):
+    """config.json sets `shorts_pace` 0.98; older tests pin the Shorts commands without it.
+    tests/test_shorts_pace.py turns it on per test."""
+    monkeypatch.setenv("SHORTS_PACE", "1")

@@ -12,7 +12,7 @@ import datetime as dt
 import subprocess
 from pathlib import Path
 
-from factverse import captions, clone_gate, explainer, llm
+from factverse import captions, clone_gate, explainer, llm, pace
 from factverse import config as fv
 
 MIN_SPOKEN, MAX_SPOKEN = 55, 140          # words after the check (the writer is asked 90-110)
@@ -119,7 +119,8 @@ def _render(board: dict, narration: str) -> tuple:
     tmp = fv.TEMP / "learning_short"
     tmp.mkdir(parents=True, exist_ok=True)
     voice = tmp / "voice.mp3"
-    words = captions.synth_with_words(narration, fv.VOICE, fv.RATE, str(voice))
+    words = captions.synth_with_words(narration, fv.VOICE,
+                                      pace.edge_rate(fv.RATE, pace.pace()), str(voice))
     probe = subprocess.run([fv.FFPROBE or "ffprobe", "-v", "error", "-show_entries",
                             "format=duration", "-of", "csv=p=0", str(voice)],
                            capture_output=True, text=True, timeout=60)

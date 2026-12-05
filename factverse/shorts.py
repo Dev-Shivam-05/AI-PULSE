@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw
 from factverse import config as fv
 from factverse import captions as cap
 from factverse import branding as br
+from factverse import pace
 from factverse import storyboard as sb
 
 sys.path.insert(0, str(fv.BASE / "scripts"))
@@ -263,6 +264,19 @@ def _storyboard_raw(content_video, start, length, words, source_domain, overlays
     return None
 
 
+def caption_args(raw: str, ass_name: str, final: str, p: float = 1.0) -> list:
+    """PURE. The last pass: burn the captions, and - when the Shorts pace is not 1.0 -
+    stretch picture and sound AFTER the burn, so every caption moves with its word."""
+    vf, audio, extra = f"ass={ass_name}", ["-c:a", "copy"], []
+    if p != 1.0:
+        vf = f"{vf},{pace.video_filter(p)}"
+        audio = ["-af", pace.audio_filter(p), "-c:a", "aac", "-b:a", "128k"]
+        extra = list(pace.TIMING)
+    return [_ff(), "-y", "-i", str(raw), "-vf", vf, *extra,
+            "-c:v", "libx264", "-preset", "fast", "-crf", "22",
+            *audio, "-movflags", "+faststart", str(final)]
+
+
 def make_shorts(content_video, script, words, scene_starts=None,
                 cta_text="Full video on the channel", max_count=3, tag="",
                 source_domain="", today=None, storyboard=None):
@@ -277,6 +291,7 @@ def make_shorts(content_video, script, words, scene_starts=None,
         return []
     brand = fv.CHANNEL_NAME
     fonts_dir = _ensure_font()
+    speed = pace.pace()          # Shorts narrate slower than the long they are cut from
     out_shorts = []
     # v3-G.3a: each output Short's fact-checked hook, in output order — the honest
     # fallback title when the metadata model reaches for hype
@@ -357,9 +372,7 @@ def make_shorts(content_video, script, words, scene_starts=None,
             ass = cap.build_ass(sub, str(fv.TEMP / f"sh{tag}_{idx}.ass"),
                                 play_w=VW, play_h=VH, fontsize=68, max_words=3, margin_v=620)
             ap = Path(ass)
-            r = subprocess.run([_ff(), "-y", "-i", str(raw), "-vf", f"ass={ap.name}",
-                                "-c:v", "libx264", "-preset", "fast", "-crf", "22",
-                                "-c:a", "copy", "-movflags", "+faststart", str(final)],
+            r = subprocess.run(caption_args(str(raw), ap.name, str(final), speed),
                                cwd=str(ap.parent), capture_output=True, text=True, timeout=600)
             done = r.returncode == 0 and final.exists() and final.stat().st_size > 10000
             if not done:
@@ -370,7 +383,8 @@ def make_shorts(content_video, script, words, scene_starts=None,
         if not done:
             # captions failed or no words in window — ship the hooked raw cut
             try:
-                shutil.copy2(str(raw), str(final))
+                if speed == 1.0 or not pace.retime(str(raw), str(final), speed):
+                    shutil.copy2(str(raw), str(final))     # a normal-pace Short beats none
                 done = final.exists() and final.stat().st_size > 10000
             except Exception:
                 done = False
