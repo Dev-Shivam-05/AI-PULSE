@@ -16,9 +16,9 @@ Read back from the API at 07:02:
 |---|---|---|---|
 | world long `d9zN0HYePVQ` (private, no time) | `jycT3q_2-B4` | 5 Dec 21:30 | money paragraph spoken once (scenes 18-19 dropped), 0 labels, 1/24 off-topic frame (Suez bridge) |
 | world board `bPnOu3z8KpM` (private, no time) | `7a0ig_ROrUA` | 6 Dec 07:00 | same checked board + narration, 4 boxes at ~1/14/22/26 s of 33 s |
-| history long `plg60HrLYdE` | **unchanged** | 5 Dec 20:30 | 3 re-renders, 0 "Filter:", but each had 2/24 off-topic frames (bar <= 1) |
+| history long `plg60HrLYdE` (private, no time) | `2E0BX0pejzQ` | 5 Dec 20:30 | Director's call at 07:20: pass 3, 0 "Filter:", no repeats, 2/24 off-topic (gallery crowd) vs ~5 before |
 
-`IU-Dy4c6R-k` and the new board link `jycT3q_2-B4`. The new world long has no custom thumbnail
+`IU-Dy4c6R-k` and the new board link `jycT3q_2-B4`; `HjE5NKIfx4I` and `v0jgfR_oPik` link `2E0BX0pejzQ`. The new world long has no custom thumbnail
 (the channel still needs youtube.com/verify). Best history candidate (pass 3, metadata matches):
 `output/cl-history/videos/Silk_Road_6400_km_Relay_Trade_20261205_070821_final.mp4`; to swap it in:
 `py -3 scripts/clone_rerender.py cl-history plg60HrLYdE --upload long`, then
