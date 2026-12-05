@@ -9,11 +9,13 @@ Every burned line is MEASURED with the font that draws it (short.ttf = Arial Bol
 usage: make_short.py <name> <src.mp4> <words.json> <start_s> <end_s> "<hook>" <out.mp4>
 """
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 from PIL import ImageFont
+
+sys.path.insert(0, "E:/House/E/YOUTUBE/AI-PULSE-a3/growth")
+import explainer_a3 as ex  # noqa: E402  (the memory-gated, BelowNormal ffmpeg runner)
 
 FONT_DIR = Path("E:/House/E/YOUTUBE/AI-PULSE-clones/assets/fonts")
 FONT = FONT_DIR / "short.ttf"          # family "Arial", Bold
@@ -97,7 +99,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Arial,{CAP_SIZE},&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,5,60,60,0,1
+Style: Cap,Arial,{CAP_SIZE},&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
+Style: CapBox,Arial,{CAP_SIZE},&H00FFFFFF,&H00FFFFFF,&H40000000,&H40000000,-1,0,0,0,100,100,0,0,3,12,0,5,60,60,0,1
 Style: Hook,Arial,{hsize},&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,8,50,50,0,1
 Style: End,Arial,64,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,5,60,60,0,1
 
@@ -117,7 +120,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for k, x in enumerate(g):
                 t = esc(x["w"])
                 parts.append("{\\c&H00D7FF&}" + t + "{\\c&HFFFFFF&}" if k == wi else t)
-            ev.append(f"Dialogue: 0,{ts(s)},{ts(max(e, s + 0.05))},Cap,,0,0,0,,"
+            # A5 dark box on its own layer (invisible text, one run): colouring a word on the
+            # box layer would split it into overlapping, darker boxes
+            plain = " ".join(esc(x["w"]) for x in g)
+            ev.append(f"Dialogue: 0,{ts(s)},{ts(max(e, s + 0.05))},CapBox,,0,0,0,,"
+                      f"{{\\pos({W // 2},{CAP_Y})\\1a&HFF&}}{plain}")
+            ev.append(f"Dialogue: 1,{ts(s)},{ts(max(e, s + 0.05))},Cap,,0,0,0,,"
                       f"{{\\pos({W // 2},{CAP_Y})}}" + " ".join(parts))
     ev.append(f"Dialogue: 2,{ts(dur - END_CARD)},{ts(dur)},End,,0,0,0,,"
               f"{{\\pos({W // 2},{FG_Y + FG_H + 330})}}Full video: link below")
@@ -161,11 +169,13 @@ def main():
         f"fade=t=out:st={dur - 0.25}:d=0.25,format=yuv420p,settb=AVTB,setpts=PTS/{PACE}[v];"
         f"[0:a]afade=t=in:d=0.12,afade=t=out:st={dur - 0.3}:d=0.3,"
         f"atempo={PACE},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[au]")
-    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}", "-i", src,
+    cmd = ["ffmpeg", "-v", "error", "-y", "-hwaccel", "cuda", "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}", "-i", src,
            "-filter_complex", graph, "-map", "[v]", "-map", "[au]",
            "-fps_mode", "passthrough", "-enc_time_base:v", "1/90000", "-video_track_timescale", "90000",
            "-c:v", "h264_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out]
-    subprocess.run(cmd, check=True)
+    r = ex.run(cmd)
+    if r.returncode:
+        raise SystemExit(r.stderr[-1500:])
     print(json.dumps({"name": name, "out": out, "start": round(t0, 2), "dur": round(dur / PACE, 3),
                       "first_words": " ".join(w["w"] for w in words[:12])}))
 

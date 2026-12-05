@@ -17,6 +17,9 @@ DAYS = {
     "aqueducts_fix": "2026-12-14",
     "dam_electricity": "2026-12-07", "panama_canal_works": "2026-12-10", "stlawrence_fix": "2026-12-12",
     "corinth_fix": "2026-12-14",
+    "jupiter_fix": "2026-12-14",
+    # A6: Shorts from A5's Wed 16 Dec longs
+    "moon_form": "2026-12-17", "great_wall_built": "2026-12-17", "water_to_house": "2026-12-17",
 }
 DISCLOSURE = ("Narration: AI voice (Kokoro-82M). Researched and drafted with AI assistance; every "
               "factual sentence was checked against two independent sources.")

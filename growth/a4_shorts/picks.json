@@ -285,5 +285,77 @@
   ],
   "hashtags": "#Shorts #space #jupiter #astronomy",
   "why": "answers the video's search question directly"
+ },
+ "moon_form": {
+  "ch": 4,
+  "first_k": 11,
+  "last_k": 17,
+  "start": 463.848,
+  "end": 499.301,
+  "span": 35.45,
+  "first_sentence": "When the Moon formed, a day on Earth may have lasted only about five hours.",
+  "last_sentence": "So the Moon moves farther away, and Earth's days slowly grow longer.",
+  "hook": "Did Earth's day once last just 5 hours?",
+  "title": "Did Earth's Day Once Last Only 5 Hours? The Moon Is Still Drifting",
+  "intro": "When the Moon formed, a day on Earth may have lasted only about five hours, and the Moon began much closer than it is now. Laser reflectors left by Apollo astronauts show it still drifts outward by about 3.8 centimetres every year, as tides pass spin from Earth to the Moon's orbit.",
+  "tags": [
+   "how did the moon form",
+   "moon moving away from earth",
+   "how long was a day on early earth",
+   "apollo laser reflectors",
+   "tides and the moon",
+   "moon facts",
+   "astronomy"
+  ],
+  "hashtags": "#Shorts #space #moon #astronomy",
+  "why": "Surprising fact opener, a measured proof (reflectors, 3.8 cm) and the mechanism (tides)."
+ },
+ "great_wall_built": {
+  "ch": 3,
+  "first_k": 7,
+  "last_k": 14,
+  "start": 319.662,
+  "end": 365.042,
+  "span": 45.38,
+  "first_sentence": "Out here, builders had to improvise.",
+  "last_sentence": "In the ruins near the Jade Gate, he found records written on strips of wood and bamboo, left by the frontier garrisons.",
+  "hook": "A Great Wall built with reeds?",
+  "title": "How Did Han Builders Make a Great Wall From Reeds and Gravel?",
+  "intro": "In the desert, Han builders used what was there: gravel, clay and bundles of reeds and tamarisk twigs, laid in layers and stamped down again and again. Aurel Stein surveyed these walls in the early 1900s and found records on wood and bamboo strips near the Jade Gate.",
+  "tags": [
+   "how was the great wall of china built",
+   "han dynasty great wall",
+   "great wall reeds",
+   "yumen pass",
+   "jade gate dunhuang",
+   "aurel stein",
+   "ancient engineering"
+  ],
+  "hashtags": "#Shorts #history #china #greatwall",
+  "why": "A surprising material with a clear layer-by-layer method; every still in the range is a real Han site or map."
+ },
+ "water_to_house": {
+  "ch": 4,
+  "first_k": 2,
+  "last_k": 13,
+  "start": 365.426,
+  "end": 410.139,
+  "span": 44.71,
+  "first_sentence": "A water tower is simply a tank raised high above the ground.",
+  "last_sentence": "Utilities therefore place storage tanks higher than the homes they serve.",
+  "hook": "Why do water towers stand so tall?",
+  "title": "Why Are Water Towers So Tall? Height Is What Pushes Your Tap",
+  "intro": "A water tower is a tank raised high above the ground, so it stores water and pressurises the pipes below it. Each metre of height adds roughly ten kilopascals of pressure, which is why utilities place storage tanks higher than the homes they serve.",
+  "tags": [
+   "why are water towers so tall",
+   "how do water towers work",
+   "water pressure explained",
+   "how water gets to your house",
+   "water tower",
+   "municipal water system",
+   "civil engineering"
+  ],
+  "hashtags": "#Shorts #engineering #water #science",
+  "why": "The searched question answered with gravity, a number, and the practical rule."
  }
 }

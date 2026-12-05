@@ -7,8 +7,10 @@ cd /e/House/E/YOUTUBE/AI-PULSE-clones || exit 1
 PLAN=E:/a3work/a4_shorts/upload_plan.json
 LOG=/e/a3work/a4_shorts/upload.log
 declare -A dead
-for key in black_holes_form pyramids_built dam_electricity pluto_not_planet rome_fell panama_canal_works \
-           venus_fix antikythera_fix stlawrence_fix aqueducts_fix corinth_fix; do
+# keys: the arguments, else the A4 batch
+[ $# -gt 0 ] || set -- black_holes_form pyramids_built dam_electricity pluto_not_planet rome_fell \
+  panama_canal_works venus_fix antikythera_fix stlawrence_fix aqueducts_fix corinth_fix
+for key in "$@"; do
   ch=$(py -3 -c "import json;print(json.load(open('$PLAN',encoding='utf-8'))['$key']['channel'])")
   if [ -n "${dead[$ch]}" ]; then echo "SKIP $key ($ch refused earlier this run)" | tee -a $LOG; continue; fi
   echo "== $key ($ch) $(date -u +%FT%TZ)" | tee -a $LOG

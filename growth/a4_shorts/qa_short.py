@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, "E:/House/E/YOUTUBE/AI-PULSE-a3/growth")
+import explainer_a3 as ex  # noqa: E402  (the memory-gated, BelowNormal ffmpeg runner)
 
 
 def probe(p: Path) -> dict:
@@ -27,10 +29,10 @@ def main():
         info = probe(mp4)
         dur = float(info["format"]["duration"])
         v = [s for s in info["streams"] if s["codec_type"] == "video"][0]
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-filter_complex",
-                            "[0:a]ebur128=peak=true[a];[0:v]blackdetect=d=0.3:pix_th=0.10[v]",
-                            "-map", "[a]", "-map", "[v]", "-f", "null", "-"],
-                           capture_output=True, text=True)
+        r = ex.run(["ffmpeg", "-hide_banner", "-nostats", "-hwaccel", "cuda", "-i", str(mp4),
+                    "-filter_complex",
+                    "[0:a]ebur128=peak=true[a];[0:v]blackdetect=d=0.3:pix_th=0.10[v]",
+                    "-map", "[a]", "-map", "[v]", "-f", "null", "-"])
         err = r.stderr
         summ = err[err.rfind("Summary:"):]
         lufs = float(re.search(r"I:\s+(-?[\d.]+) LUFS", summ).group(1))
@@ -41,8 +43,8 @@ def main():
         frames = []
         for i, t in enumerate(times):
             f = HERE / f"_f_{slug}_{i:02d}.jpg"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4),
-                            "-frames:v", "1", "-vf", "scale=360:640", str(f)], check=True)
+            ex.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4),
+                    "-frames:v", "1", "-vf", "scale=360:640", str(f)])
             frames.append(f)
         sheet = HERE / f"{slug}_sheet.jpg"
         args = ["ffmpeg", "-v", "error", "-y"]
@@ -50,7 +52,9 @@ def main():
             args += ["-i", str(f)]
         args += ["-filter_complex", "".join(f"[{i}:v]" for i in range(n)) + f"xstack=inputs={n}:grid=6x2",
                  "-q:v", "3", str(sheet)]
-        subprocess.run(args, check=True)
+        r = ex.run(args)
+        if r.returncode:
+            raise SystemExit(r.stderr[-1500:])
         for f in frames:
             f.unlink()
         res = {"slug": slug, "w": v["width"], "h": v["height"], "fps": v["r_frame_rate"],
