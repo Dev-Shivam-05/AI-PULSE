@@ -2604,6 +2604,22 @@ def check_captions(ass: str, words: list) -> str:
     return retry
 
 
+def lead_card_s(scene_clips: list, shares: list) -> float:
+    """Seconds the stat card that opens scene 2 is on screen, else 0. Under quality_v3 the
+    lower third waits that long, because it was drawn over the card's label (sample
+    2026-12-05). step5_build splits a scene equally between its clips. Never raises:
+    it runs after the render, where a raise would cost the day."""
+    try:
+        if not fv.flag("quality_v3") or len(scene_clips) < 2 or len(shares) < 2:
+            return 0.0
+        clips = scene_clips[1] or []
+        if not clips or not Path(str(clips[0])).name.startswith("statcard_"):
+            return 0.0
+        return float(shares[1]) / len(clips)
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = None) -> dict | None:
     """Clips -> voice -> word timing -> build -> captions -> branding -> L2 -> QA.
     Returns what run() needs downstream, or None after recording why (the
@@ -2753,7 +2769,8 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
     if not arm:
         # spec ai-pulse-maic brand pack: the lower third, once, early in scene 2 (content
         # timeline - the sting / cold-open reorder below carries it along)
-        video = brandpack.apply_lower_third(video, brandpack.lower_third_at(starts))
+        video = brandpack.apply_lower_third(
+            video, brandpack.lower_third_at(starts, lead_card_s(scene_clips, shares)))
 
     if arm or cohort_on():
         # round 3 §2: NO brand-only sting anywhere in a pilot video, and the human

@@ -197,10 +197,12 @@ def overlay_args(video: str, frames_dir: str, out: str, at: float) -> list[str]:
             "-c:a", "copy", "-movflags", "+faststart", str(out)]
 
 
-def lower_third_at(starts: list | None) -> float | None:
+def lower_third_at(starts: list | None, after_s: float = 0.0) -> float | None:
+    """When scene 2 opens with a full-frame card, `after_s` is that card's slot: the lower
+    third waits for it (quality-v3 sample 2026-12-05: it covered the stat card's label)."""
     if not starts or len(starts) < 2:
         return None
-    return round(float(starts[1]) + LOWER_AT, 3)
+    return round(float(starts[1]) + max(0.0, float(after_s or 0.0)) + LOWER_AT, 3)
 
 
 def apply_lower_third(video: str, at: float | None) -> str:

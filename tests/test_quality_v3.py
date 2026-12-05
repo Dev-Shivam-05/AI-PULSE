@@ -232,3 +232,18 @@ def test_qv3_card_snippet_never_cuts_a_word(monkeypatch):
                         "generate_json", lambda *a, **k: None, raising=False)
     cards = ig.plan_cards({"scenes": [{"narration": "Hook."}, {"narration": long_text}]})
     assert all(not c["label"].endswith("Wikipedi") for c in cards)
+
+
+# ------------------------------------------------------------------ lower third vs stat card
+def test_qv3_lower_third_waits_for_a_leading_stat_card(monkeypatch):
+    from factverse import brandpack
+    clips = [["a.mp4"], ["/t/statcard_02.mp4", "b.mp4"], ["c.mp4"]]
+    shares = [10.0, 20.0, 8.0]
+    monkeypatch.setenv("QUALITY_V3", "0")
+    assert ap.lead_card_s(clips, shares) == 0.0          # switch off: unchanged
+    monkeypatch.setenv("QUALITY_V3", "1")
+    assert ap.lead_card_s(clips, shares) == 10.0         # card gets 20 s / 2 clips
+    assert brandpack.lower_third_at([0.0, 10.0, 30.0], 10.0) == 20.5
+    assert ap.lead_card_s([["a"], ["b.mp4", "/t/statcard_02.mp4"]], shares) == 0.0
+    assert ap.lead_card_s([["a"]], shares) == 0.0
+    assert ap.lead_card_s(None, shares) == 0.0           # never raises

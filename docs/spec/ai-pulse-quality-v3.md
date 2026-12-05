@@ -38,6 +38,7 @@ this PC on 2026-12-05 (noted). Nothing else is new.
 | X7 | Captions | every ASS line measured with the drawn font (Arial Bold) at the drawn size in VIDEO px (PlayRes scaled): >= X1/X2 and no wider than the safe area |
 | X8 | What "fails" means | diagram: no diagram (the scene keeps its clips); captions in the daily run: rebuilt at 3 words per phrase, then `::warning::` (losing the day to one wide caption is worse); the sample renders: `TextCheckError` (strict) |
 | X9 | Fitting | text shrinks in 2 px steps from its start size to the minimum until it fits in <= 2 lines; it never goes below the minimum |
+| X10 | Lower third vs stat card | when scene 2 opens with a stat card, the lower third starts after the card's slot (scene share / clip count) + the usual 0.5 s, not 0.5 s into the scene: it covered the card's label in the first sample |
 
 ## Diagrams (`factverse/flowanim.py`, `assets/explainer/flow.html`)
 
