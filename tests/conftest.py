@@ -42,3 +42,10 @@ def _r2_cohort_off(monkeypatch):
     behaviour without it, so it is OFF here; tests/test_r2_cohort.py turns it on
     per test (the same env override fv.flag honours)."""
     monkeypatch.setenv("RECOVERY_COHORT", "0")
+
+
+@pytest.fixture(autouse=True)
+def _c6_upload_languages_off(monkeypatch):
+    """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
+    LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
+    monkeypatch.setenv("UPLOAD_LANGUAGES", "")
