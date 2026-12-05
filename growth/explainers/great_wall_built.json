@@ -1,0 +1,1755 @@
+{
+ "slug": "great_wall_built",
+ "channel": "cl-history",
+ "upload": {
+  "status": "uploaded",
+  "video_id": "V4c7GA1M224",
+  "uploaded": "2026-12-06 05:08:13",
+  "publish_at": "2026-12-16T15:00:00Z",
+  "channel": "cl-history",
+  "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=V4c7GA1M",
+  "readback": {
+   "privacy": "private",
+   "upload": "uploaded",
+   "publishAt": "2026-12-16T15:00:00Z"
+  },
+  "release_row": {
+   "at": "2026-12-05T23:38:14Z",
+   "video_id": "V4c7GA1M224",
+   "kind": "long",
+   "publish_at": "2026-12-16T15:00:00Z",
+   "action": "scheduled",
+   "detail": "read back 2026-12-16T15:00:00Z",
+   "source": "growth A3 explainer",
+   "verified_by": "A5 (Claude): new script, 81 two-source claims (22 cut for a single source) re-checked by an independent verifier (0 high, 5 medium, 6 low - all applied: earliest walls placed in the Spring and Autumn period, 8,850 km is the Ming defence line of which about 6,260 km is built wall, the 21,196 km survey counts damaged and lost sections, sticky-rice mortar evidence is Nanjing's city wall not the Great Wall); a duplicated sentence left by a fix was removed; pinyin respelled for the voice only (Qin, Qi, Xiongnu) and chapters 1-3 re-voiced; every Commons file title read, foreign houses, a plantation and a 1688 garrison map rejected; contact sheet read three times (Nanjing, Shouchang and Shanhaiguan sentences re-placed on matching stills; captions in the dark box); thumbnail at full size; loudness -15.0 LUFS, -0.4 dBTP; ASR read-back >= 0.967 per chapter; the one black span is the end card",
+   "evidence": "growth/explainers/great_wall_built.json"
+  }
+ },
+ "qa": {
+  "duration_min": 11.36,
+  "integrated_lufs": "-15.0",
+  "true_peak_dbfs": "-0.4",
+  "silences_over_4s": 6,
+  "black_segments_over_1s": [
+   [
+    "676.466341",
+    "681.433008"
+   ]
+  ],
+  "contact_sheet": "E:\\a3work\\great_wall_built\\qa\\contact_sheet.jpg",
+  "asr": {
+   "device": "cpu",
+   "chapters": [
+    {
+     "ratio": 0.967,
+     "diffs": [
+      [
+       "states",
+       "streets"
+      ],
+      [
+       "link up",
+       "ling cup"
+      ],
+      [
+       "han",
+       "hand"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.996,
+     "diffs": [
+      [
+       "far",
+       "fire"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.974,
+     "diffs": [
+      [
+       "xiongnu",
+       "shaiangnu"
+      ],
+      [
+       "xiongnu",
+       "shaiangnu"
+      ],
+      [
+       "labour",
+       "labor"
+      ],
+      [
+       "wall s",
+       "walls"
+      ],
+      [
+       "labour",
+       "labor"
+      ],
+      [
+       "labour",
+       "labor"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.979,
+     "diffs": [
+      [
+       "yumen",
+       "yu men"
+      ],
+      [
+       "defences",
+       "defenses"
+      ],
+      [
+       "again",
+       "agains"
+      ],
+      [
+       "aurel stein",
+       "orlstein"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.967,
+     "diffs": [
+      [
+       "labour",
+       "labor"
+      ],
+      [
+       "six hundred",
+       "600"
+      ],
+      [
+       "analysed",
+       "analyzed"
+      ],
+      [
+       "amylopectin",
+       "amylopetin"
+      ],
+      [
+       "eight hundred",
+       "800"
+      ],
+      [
+       "shouchang",
+       "shaoxiang"
+      ],
+      [
+       "badaling",
+       "baddaing"
+      ],
+      [
+       "mutianyu",
+       "mu xinyu"
+      ]
+     ]
+    },
+    {
+     "ratio": 0.976,
+     "diffs": [
+      [
+       "watchtowers",
+       "watch towers"
+      ],
+      [
+       "shanhaiguan",
+       "shanhaguan"
+      ],
+      [
+       "jiayuguan",
+       "jayuguan"
+      ],
+      [
+       "defence",
+       "defense"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "kilometres",
+       "kilometers"
+      ],
+      [
+       "colour",
+       "color"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "verify": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "sentence": "During the Warring States period, rival states built long walls to defend their own borders.",
+    "severity": "medium",
+    "problem": "Wrong period for the earliest walls. The next sentence dates the earliest walls to the 7th century BC, and the paragraph after that features the Qi wall, which was begun under Duke Huan of Qi (ruled 685 to 643 BC). That is the Spring and Autumn period. The Warring States period only began in 475 BC. Read together, these sentences tell viewers the 7th century BC walls were Warring States walls. The writer's own Wikipedia quote begins 'During this time and the subsequent Warring States period', where 'this time' means the Spring and Autumn period.",
+    "fix": "From the Spring and Autumn period onward, and even more in the Warring States period that followed, rival states built long walls to defend their own borders.",
+    "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China : 'The Chinese were already familiar with the techniques of wall-building by the time of the Spring and Autumn period between the 8th and 5th centuries BC. During this time and the subsequent Warring States period, the states of ... all constructed extensive fortifications to defend their own borders.' Also https://govt.chinadaily.com.cn/s/202112/20/WS61c035cb498e6a12c121b6af/shandong-province-great-wall-of-the-state-of-qi.html : 'the construction of the Great Wall of Qi began during the reign of Duke Huan (r. 685-643 BC)'"
+   },
+   {
+    "sentence": "In 2009, a survey of the Ming wall alone measured about 8,850 kilometres.",
+    "severity": "medium",
+    "problem": "Viewers will hear this as 8,850 kilometres of Ming wall. The figure is the length of the whole Ming defence line: 6,259.6 km of built wall, 359.7 km of trenches and 2,232.5 km of hills and rivers. Only about 6,260 km is actually wall. The sentence before it mentions natural barriers in general but does not say they make up a quarter of this number. The year is correct: the survey ran for two years and was announced in April 2009.",
+    "fix": "In 2009, a survey put the Ming defence line at about 8,850 kilometres, but only about 6,260 kilometres of that is built wall. The rest is trenches, hills and rivers.",
+    "source": "https://www.globaltimes.cn/content/426736.shtml : 'The Ming Dynasty (1368-1644) Great Wall is 8851.8 kilometers long ... It has an artificial wall of 6259.6 kilometers, 359.7 kilometers of trench cutting part, and 2232.5 kilometers of natural defensive barriers such as hills and rivers.'"
+   },
+   {
+    "sentence": "In 2012, a national survey counted surviving walls and trenches from all periods and reached about 21,196 kilometres, or roughly 13,170 miles.",
+    "severity": "medium",
+    "problem": "Calling everything 'surviving' is too strong. The 2012 total is a count of recorded wall sites from every period. Smithsonian (one of the writer's own sources) says the figure includes sections that no longer exist. The next sentence ('Much of what it counts is badly damaged...') still holds, but should also say that some counted sections are gone.",
+    "fix": "In 2012, a national survey added up wall sites from all periods, including trenches, and reached about 21,196 kilometres, or roughly 13,170 miles. Much of what it counts is badly damaged, in some places only the foundation remains, and some counted sections no longer stand at all.",
+    "source": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/ : 'The wall's official length was released in 2012 ... putting it at 13,170 miles, but experts point out that this includes sections of the wall that no longer exist.' https://www.livescience.com/20840-great-wall-china-long-thought.html : 'A large amount of the wall has collapsed and in some sections, only its foundation remains'"
+   },
+   {
+    "sentence": "To bind the bricks, builders used lime mortar mixed with sticky rice soup.",
+    "severity": "medium",
+    "problem": "Stated as a fact about the whole Ming brick wall, but the evidence for the Great Wall itself is weak. The 2010 chemistry study that explains sticky rice mortar analysed Nanjing's Ming city wall and other buildings, not the Great Wall. Popular articles, including Smithsonian, describe it as Great Wall research, and Wikipedia's 'extensively used' rests on that same coverage. What is well documented is that Ming builders used lime mortar mixed with sticky rice, for example in Nanjing's city wall and in Ming tombs. The description_intro ('the Ming used stone, brick and sticky rice mortar') has the same problem.",
+    "fix": "To bind the bricks, builders used lime mortar. In the Ming era, lime was often mixed with sticky rice soup, as in the six hundred year old city wall of Nanjing.",
+    "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science : 'An analysis of mortar from the 600-year-old city wall in Nanjing confirmed its mortar is a mix of powdered limestone and sticky-rice soup. The tip-off was the presence of amylopectin ... according to the study, led by Bingjian Zhang'"
+   },
+   {
+    "sentence": "Builders mostly used what the local land offered: packed earth, stone, and later fired brick.",
+    "severity": "medium",
+    "problem": "Contradicts the Ming chapter. Fired brick was not something the local land offered: the script later says brick projects needed kilns, quarries and transport routes 'instead of being able to draw on local resources'. The sentence lumps brick in with local materials.",
+    "fix": "Builders mostly used what the local land offered, packed earth and stone, and much later they added fired brick.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China : 'Instead of being able to draw on local resources, building projects now required brick-kilns, quarries, and transportation routes to deliver bricks to the work site.'"
+   },
+   {
+    "sentence": "In 2010, chemists led by Bingjian Zhang reported why it works.",
+    "severity": "low",
+    "problem": "Writer's flag 2. The sentence does not say the study tested the Great Wall, but it comes straight after a sentence about bricks on the Ming Great Wall, so viewers will assume it did. The study analysed other structures, such as Nanjing's city wall. Name the sample so nobody draws that conclusion.",
+    "fix": "In 2010, chemists led by Bingjian Zhang, who analysed mortar from old buildings such as Nanjing's city wall, reported why it works.",
+    "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science : 'An analysis of mortar from the 600-year-old city wall in Nanjing confirmed its mortar is a mix of powdered limestone and sticky-rice soup.'"
+   },
+   {
+    "sentence": "It is treated as legend, because no physical evidence supports it.",
+    "severity": "low",
+    "problem": "Writer's flag 1. As worded this is fair and sourced. HISTORY.com (2025, written by a historian and fact-checked) says 'no physical evidence supports these stories', and Wikipedia agrees. Smithsonian (2017) states 'Many of the workers who died ... were buried in its foundation' but cites no evidence. The same Smithsonian article also misdescribes the sticky rice study as Great Wall research, which makes it a weak source here. The only change worth making: 'treated as legend' sounds like everyone agrees, when some popular articles still state it as fact. Say that briefly instead of adding a claim about remains that no fetched source documents.",
+    "fix": "Some popular articles still repeat it as fact, but no physical evidence has been found to support it.",
+    "source": "https://www.history.com/articles/great-wall-china-builders : 'folk tales arose about dead workers being buried in the wall, although no physical evidence supports these stories.' https://en.wikipedia.org/wiki/Great_Wall_of_China : 'no human bones or body parts were ever incorporated into the mortar or any part of the wall, contrary to urban legend.'"
+   },
+   {
+    "sentence": "For most of them, the work was forced labour.",
+    "severity": "low",
+    "problem": "No source gives the quantifier 'most'. The sources say Qin's wall was built with forced labour by conscripts and captured soldiers. The Simatai page says the main workforce in most dynasties was border soldiers doing it as part of their duty.",
+    "fix": "For many of them, the work was forced labour.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China : 'The walls were built of rammed earth, constructed using forced labour'; https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en : 'The main force used to build the Great Wall in past dynasties was the army.'"
+   },
+   {
+    "sentence": "A photo taken from the International Space Station in 2004 did catch small sections, but only with a camera lens and the right light.",
+    "severity": "low",
+    "problem": "Correct as far as it goes (Leroy Chiao, 24 November 2004, 180 mm lens). NASA says it took a sunny day plus recent snow, and that Chiao himself did not see the wall and was not sure the photo showed it. That detail makes the myth-busting point more strongly.",
+    "fix": "A photo taken from the International Space Station in 2004 did catch small sections, but only through a long camera lens, on a sunny day after fresh snow, and the astronaut who took it was not sure he had caught the wall.",
+    "source": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf : 'It was a sunny day and a recent snowfall had helped make the wall more visible.' ... 'Chiao himself said he didn't see the wall, and wasn't sure if the picture showed it.'"
+   },
+   {
+    "sentence": "Conservators have since used sticky rice mortar to repair old buildings.",
+    "severity": "low",
+    "problem": "'Since' says the repairs came after the 2010 study. National Geographic says sticky rice had ALREADY been used in recent conservation projects before the study, for example at Shouchang Bridge.",
+    "fix": "Conservators have also used sticky rice mortar to repair old buildings, such as the eight hundred year old Shouchang Bridge.",
+    "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science : 'Sticky rice, the study authors note, has already been successfully used in recent conservation projects, such as at the 800-year-old Shouchang Bridge in eastern China.'"
+   },
+   {
+    "sentence": "It is a chain of many walls, raised by different states and dynasties over about two thousand years.",
+    "severity": "low",
+    "problem": "The script's own dates run from at least the 7th century BC to 1644, which is about 2,300 years, or longer if the 2025 Qi dating holds. 'About two thousand' undersells this. 'More than two thousand' matches both the sources and the script.",
+    "fix": "It is a chain of many walls, raised by different states and dynasties over more than two thousand years.",
+    "source": "https://www.history.com/articles/great-wall-china-builders : 'the Great Wall of China was constructed and reconstructed over the course of more than two millennia.'"
+   }
+  ],
+  "checked_urls": 27,
+  "notes": "I fetched all 27 distinct source URLs. All 81 claims were checked against them, and every quoted passage is on its page verbatim; no quote was invented. Writer's flags: (1) Burial: the narration is fair. HISTORY.com and Wikipedia both say there is no evidence; Smithsonian 2017 asserts foundation burials without evidence and is unreliable on this topic (see sticky rice). Only a light rewording is suggested. (2) Sticky rice: no sentence says the 2010 study tested the Great Wall, but the brick sentence and the description_intro present sticky rice mortar on the Great Wall as settled. Fixed by tying it to Nanjing's Ming city wall. (3) HISTORY.com (Nate Barksdale, 2025, fact-checked, cites Sima Qian) and the Google Arts and Culture Simatai page (partner content, flagged as possibly made by a third party) are independent of each other. They disagree on numbers (100,000 vs 300,000), so neither copies the other. Both figures exist in Sima Qian's Shiji (my own knowledge: about 100,000 in the Xiongnu chapter, 300,000 in the Annals and in Meng Tian's biography), so 'accounts differ' is accurate. 'Records point to three main groups' is fair: Simatai says 'According to records found in literature and an analysis'. Simatai's 'nine years' fits 215 to 206 BC, and the writer did not use it. (4) Dates: 221 BC, 215 BC, 221 to 206 BC, Ming 1368 to 1644, Tumu 1449, 16th-century two-skin brick walls, Stein 1907 and Emperor Wu all check out. The 7th century BC date is right, but it sat under the Warring States heading (fixed). The Qi 2025 study (late Western Zhou to Spring and Autumn, about 300 years older) is consistent with 'at least'. Length figures: 8,850 km is the 2009 Ming defence line including about 2,232 km of hills and rivers. 21,196 km is the 2012 all-period total of wall sites, and it includes sections that no longer exist. Wikipedia wrongly files the Ming figure under the 2012 conclusion; Global Times, Live Science and The World all date it to 2009, as the script does. (5) Space: Moon, low Earth orbit, Yang Liwei, the 2004 ISS photo, and cities at night and roads are all supported by NASA and Scientific American. Unclaimed sentences are connective or rhetorical only, with no new facts. 'That northern threat would shape everything that came next' is an interpretation and fine as such."
+ },
+ "verified": {
+  "verified_by": "A5 (Claude): new script, 81 two-source claims (22 cut for a single source) re-checked by an independent verifier (0 high, 5 medium, 6 low - all applied: earliest walls placed in the Spring and Autumn period, 8,850 km is the Ming defence line of which about 6,260 km is built wall, the 21,196 km survey counts damaged and lost sections, sticky-rice mortar evidence is Nanjing's city wall not the Great Wall); a duplicated sentence left by a fix was removed; pinyin respelled for the voice only (Qin, Qi, Xiongnu) and chapters 1-3 re-voiced; every Commons file title read, foreign houses, a plantation and a 1688 garrison map rejected; contact sheet read three times (Nanjing, Shouchang and Shanhaiguan sentences re-placed on matching stills; captions in the dark box); thumbnail at full size; loudness -15.0 LUFS, -0.4 dBTP; ASR read-back >= 0.967 per chapter; the one black span is the end card",
+  "date": "2026-12-06 05:05 IST"
+ },
+ "script": {
+  "slug": "great_wall_built",
+  "search_question": "how was the great wall of china built",
+  "youtube_title": "How Was the Great Wall of China Built? Earth, Reeds, Brick",
+  "alt_titles": [
+   "How the Great Wall of China Was Really Built",
+   "The Great Wall of China: Many Walls, Built Over 2,000 Years"
+  ],
+  "thumb_text": [
+   "EARTH, REEDS",
+   "AND BRICK"
+  ],
+  "description_intro": "The Great Wall of China is many walls, built by different states and dynasties over about two thousand years. See how rammed earth walls were made, how Han builders layered reeds and gravel in the desert, and how the Ming used stone, brick and sticky rice mortar. We also check what the wall's length figures measure and whether you can see it from space.",
+  "tags": [
+   "how was the great wall of china built",
+   "great wall of china",
+   "great wall of china history",
+   "rammed earth",
+   "ming great wall",
+   "sticky rice mortar",
+   "qin shi huang great wall",
+   "han dynasty great wall",
+   "great wall visible from space",
+   "how long is the great wall of china",
+   "great wall watchtowers",
+   "chinese history documentary"
+  ],
+  "chapters": [
+   {
+    "title": "Many Walls, Not One",
+    "wiki": "Great_Wall_of_China",
+    "image_queries": [
+     "Great Wall Mutianyu",
+     "Great Wall Jinshanling",
+     "Han dynasty Great Wall Dunhuang",
+     "Great Wall Badaling"
+    ],
+    "topic_words": [
+     "Great Wall",
+     "China",
+     "wall"
+    ],
+    "text": "The Great Wall of China was not built in one go. It is a chain of many walls, raised by different states and dynasties over more than two thousand years. Builders mostly used what the local land offered, packed earth and stone, and much later they added fired brick.\n\nSo how was it actually built? Let's go step by step. First come the earth walls of rival states, then the first emperor's great link-up. Next, Han dynasty walls of reeds and gravel in the desert, and finally the Ming brick wall that most visitors climb today. Along the way, we will meet the people who did the work, see how towers passed warnings, and test two famous myths."
+   },
+   {
+    "title": "Rival States, Walls of Earth",
+    "wiki": "Rammed_earth",
+    "image_queries": [
+     "Great Wall of Qi",
+     "rammed earth wall Great Wall",
+     "Qi Great Wall Shandong",
+     "rammed earth"
+    ],
+    "topic_words": [
+     "rammed earth",
+     "Qi",
+     "Shandong",
+     "Great Wall"
+    ],
+    "text": "The story starts long before China was a single country. From the Spring and Autumn period onward, and even more in the Warring States period that followed, rival states built long walls to defend their own borders. The earliest known walls go back at least to the 7th century BC.\n\nMost of these early walls were made of rammed earth. Rammed earth is a damp mix of soil, sand, gravel and clay, packed hard inside a frame. Workers set up temporary wooden boards to make that frame. They poured in a shallow layer of soil and gravel, then pounded it down by hand with long ramming poles. Then they added another layer, and another, until the wall reached the top of the frame.\n\nIt sounds simple, and that was the point. Suitable soil was usually right on site, so builders did not have to haul most of their material far. It was heavy work, done by hand. In Shandong province, ruins of the wall built by the state of Qi still survive, with stone walls, rammed earth walls and beacon towers. Their age is still being studied: in 2025, archaeologists suggested the oldest parts may be about 300 years older than once thought.\n\nSome of these early walls marked boundaries between rival Chinese states. Others faced the nomadic peoples of the northern steppe, who raided on horseback. That northern threat would shape everything that came next. In 221 BC, the state of Qin conquered all of its rivals."
+   },
+   {
+    "title": "The First Emperor Links the Walls",
+    "wiki": "Qin_Shi_Huang",
+    "image_queries": [
+     "Qin Shi Huang",
+     "Qin Great Wall",
+     "Meng Tian",
+     "Great Wall Inner Mongolia ruins"
+    ],
+    "topic_words": [
+     "Qin",
+     "Meng Tian",
+     "Great Wall"
+    ],
+    "text": "Qin's ruler became China's first emperor, known as Qin Shi Huang. He ordered the walls that divided the old rival states to be torn down. The northern walls were a different matter. To guard against the Xiongnu, a nomadic people to the north, he had new walls built to connect the old ones along the frontier.\n\nIn 215 BC, he sent his general Meng Tian north with a large army. Meng Tian's army forced the Xiongnu to retreat, and then his troops built walls that linked up older border walls. Accounts of the size of his force differ, from more than 100,000 to 300,000 soldiers.\n\nWho did the heavy work? Labour was the wall's real raw material. Records point to three main groups: soldiers, civilians called up for labour, and prisoners being punished for crimes. For many of them, the work was forced labour. Most of the Qin wall was rammed earth, like the walls before it. That kept most materials local, but supplies and extra workers still had to be carried to remote sites.\n\nThe work was brutal, and many people died doing it. Chinese poems and folk tales remembered the wall as a place of suffering. One popular story says that workers who died were buried inside the wall itself. Some popular articles still repeat it as fact, but no physical evidence has been found to support it. After the Qin dynasty fell, much of its wall fell into disrepair."
+   },
+   {
+    "title": "Reeds and Gravel in the Desert",
+    "wiki": "Yumen_Pass",
+    "image_queries": [
+     "Han dynasty Great Wall Dunhuang",
+     "Yumen Pass",
+     "Han Great Wall Yumenguan",
+     "Dunhuang beacon tower Han"
+    ],
+    "topic_words": [
+     "Han",
+     "Dunhuang",
+     "Yumen",
+     "Great Wall"
+    ],
+    "text": "The Qin dynasty was short-lived, lasting from 221 to 206 BC. The Han dynasty that followed kept building walls. Under Emperor Wu, the Han pushed their walls and watchtowers far to the west, along the Hexi Corridor. That corridor is a narrow string of oases, hemmed in by desert and mountains. The line reached a frontier post called the Jade Gate, or Yumen Pass, near the oasis town of Dunhuang.\n\nThe pass also guarded the Silk Road, the trade route that linked China with Central Asia. These Han defences reached well beyond Jiayuguan, the spot that later became the western end of the Ming wall. Out here, builders had to improvise. They used what the desert offered: gravel, clay, and bundles of reeds and tamarisk twigs. The method worked like a giant layer cake. Workers laid a bed of reeds and twigs, then spread a layer of clay and gravel on top and stamped it down. Then came more brushwood, then more gravel, again and again. The Han also built beacon towers and forts along the line.\n\nThe British explorer Aurel Stein surveyed these desert walls in the early 1900s. In the ruins near the Jade Gate, he found records written on strips of wood and bamboo, left by the frontier garrisons. These western walls look nothing like the brick wall on postcards. But Western Han earth walls still stand in Gansu province, helped by the dry desert air."
+   },
+   {
+    "title": "The Ming Wall of Brick and Stone",
+    "wiki": "Ming_Great_Wall",
+    "image_queries": [
+     "Great Wall Jinshanling",
+     "Great Wall Mutianyu",
+     "Great Wall Badaling",
+     "Great Wall brick"
+    ],
+    "topic_words": [
+     "Ming",
+     "Great Wall",
+     "brick",
+     "Jinshanling"
+    ],
+    "text": "The wall most visitors see today was built by the Ming dynasty, which ruled China from 1368 to 1644. After a crushing defeat at the Battle of Tumu in 1449, the Ming moved more and more onto the defensive. The earliest Ming additions, in the west, were still packed earth. But in many areas, the Ming built from a stone base covered with brick.\n\nStones cut into rectangular blocks formed the foundation. In the 16th century, builders raised two brick walls on that base and filled the space between them with packed dirt, gravel and sand. Bricks had to be fired in kilns, so projects now needed kilns, quarries and transport routes. Soldiers, conscripts and prisoners still did much of the labour, but skilled masons were needed as well.\n\nTo bind the bricks, builders used lime mortar. In the Ming era, lime was often mixed with sticky rice soup, as in the six hundred year old city wall of Nanjing. This kind of mortar was also used in tombs, pagodas and city walls, and it was already in use in China about 1,500 years ago. In 2010, chemists led by Bingjian Zhang, who analysed mortar from old buildings such as Nanjing's city wall, reported why it works. A carbohydrate in the rice, called amylopectin, controls how calcium carbonate crystals grow in the lime. The result is a tighter mortar that resists water better than plain lime.\n\nConservators have also used sticky rice mortar to repair old buildings, such as the eight hundred year old Shouchang Bridge. Today, the most famous Ming sections stand around Beijing and in Hebei province. Badaling, northwest of Beijing, is the best-known section. Mutianyu, also north of Beijing, winds along steep, rugged mountains. And at Jinshanling, in Hebei province, the wall climbs extremely steep slopes."
+   },
+   {
+    "title": "Towers, Signals, Length and Myths",
+    "wiki": "Great_Wall_of_China",
+    "image_queries": [
+     "Great Wall watchtower",
+     "Jiayuguan Pass",
+     "Shanhaiguan Old Dragon Head",
+     "Great Wall beacon tower"
+    ],
+    "topic_words": [
+     "watchtower",
+     "beacon",
+     "pass",
+     "Great Wall"
+    ],
+    "text": "A wall alone could not stop raiders; it only worked if soldiers watched it. So the Great Wall is really a system of walls, watchtowers, beacon towers, forts and fortified passes. Traditionally, its eastern end is Shanhaiguan in Hebei province, and its western end is Jiayuguan in Gansu province.\n\nSignal towers stood on hilltops and other high points, where they could be seen from far away. Guards burned smoke during the day and lit fires at night, because fire is hard to see in sunlight. These signals could warn garrisons of enemy movements and call for reinforcements. By Ming times, the sound of cannon fire was added to the signals.\n\nSo how long is it? That depends on what you count. Surveys count built walls, dug trenches, and even hills and rivers used as natural barriers. In 2009, a survey put the Ming defence line at about 8,850 kilometres, but only about 6,260 kilometres of that is built wall. The rest is trenches, hills and rivers.\n\nIn 2012, a national survey added up wall sites from all periods, including trenches, and reached about 21,196 kilometres, or roughly 13,170 miles. Much of what it counts is badly damaged, in some places only the foundation remains, and some counted sections no longer stand at all.\n\nNow the myths. The wall is not visible from the Moon. From low Earth orbit, it is very hard to see with the naked eye, because it is about the same colour as the land around it. China's first astronaut, Yang Liwei, said he could not see it. A photo taken from the International Space Station in 2004 did catch small sections, but only through a long camera lens, on a sunny day after fresh snow, and the astronaut who took it was not sure he had caught the wall. Many other human works are easier to spot from orbit, such as cities at night and major roads. In short, the Great Wall was built by many hands over many centuries, from earth, reeds, stone and brick, wherever the frontier ran."
+   }
+  ],
+  "claims": [
+   {
+    "sentence": "The Great Wall of China was not built in one go.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Successive dynasties expanded the wall system; the best-known sections were built by the Ming dynasty (1368–1644)."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "Rather than one continuous wall, it consists of many smaller pieces, all built during different eras in history."
+     }
+    ]
+   },
+   {
+    "sentence": "It is a chain of many walls, raised by different states and dynasties over more than two thousand years.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "Built by a series of governments over 2,000 years, the wall isn’t one long, unbroken stretch of fearsome architecture. It is actually a chain of different structures"
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The Great Wall of China is a series of fortifications in China."
+     },
+     {
+      "name": "Verifier source (history.com)",
+      "note": "https://www.history.com/articles/great-wall-china-builders : 'the Great Wall of China was constructed and reconstructed over the course of more than two millennia.'",
+      "url": "https://www.history.com/articles/great-wall-china-builders"
+     }
+    ]
+   },
+   {
+    "sentence": "Builders mostly used what the local land offered, packed earth and stone, and much later they added fired brick.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "builders always tried to use local resources; stone was used in montane areas, while rammed earth was used while building in the plains."
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "The military architects of the fortifications deserve high marks for their skill and ability to take advantage of the local terrain and building materials."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "Cooked in kilns at 2102 ̊F (1150 ̊C) for seven days, many of the Great Wall's bricks were as strong as reinforced concrete."
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China : 'Instead of being able to draw on local resources, building projects now required brick-kilns, quarries, and transportation routes to deliver bricks to the work site.'",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China"
+     }
+    ]
+   },
+   {
+    "sentence": "From the Spring and Autumn period onward, and even more in the Warring States period that followed, rival states built long walls to defend their own borders.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "During this time and the subsequent Warring States period, the states of Zheng, Chu, Qin, Wei, Zhao, Qi, Lu, Han, Yan, Zhongshan and Zhou all constructed extensive fortifications to defend their own borders."
+     },
+     {
+      "name": "National Geographic Education: The Great Wall of China",
+      "url": "https://education.nationalgeographic.org/resource/great-wall-china/",
+      "quote": "For centuries during the Warring States Period, before China was unified into one nation, such walls defended the borders."
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/Great_Wall_of_China : 'The Chinese were already familiar with the techniques of wall-building by the time of the Spring and Autumn period between the 8th and 5th centuries BC. During this time and the subsequent Warring States period, the states of ... all constructed extensive fortifications to defend their own borders.' Also https://govt.chinadaily.com.cn/s/202112/20/WS61c035cb498e6a12c121b6af/shandong-province-great-wall-of-the-state-of-qi.html : 'the construction of the Great Wall of Qi began during the reign of Duke Huan (r. 685-643 BC)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+     }
+    ]
+   },
+   {
+    "sentence": "The earliest known walls go back at least to the 7th century BC.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The first walls date to the 7th century BC"
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "The earliest fortifications date back as far as the seventh century B.C."
+     }
+    ]
+   },
+   {
+    "sentence": "Most of these early walls were made of rammed earth.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "were mostly constructed of tamped earth, with some parts built with stones."
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "Instead, the early walls were made using a tamped earth technique, where layers of soil and gravel were packed tightly between temporary wooden barriers."
+     }
+    ]
+   },
+   {
+    "sentence": "Rammed earth is a damp mix of soil, sand, gravel and clay, packed hard inside a frame.",
+    "sources": [
+     {
+      "name": "Wikipedia: Rammed earth",
+      "url": "https://en.wikipedia.org/wiki/Rammed_earth",
+      "quote": "Making rammed earth involves compacting a damp mixture of subsoil that has suitable proportions of sand, gravel, clay, silt, and stabilizer if any, into a formwork (an externally supported frame or mold)."
+     },
+     {
+      "name": "National Geographic Education: The Great Wall of China",
+      "url": "https://education.nationalgeographic.org/resource/great-wall-china/",
+      "quote": "rammed earth noun mixture of soil, clay, and rocks packed together as building material."
+     }
+    ]
+   },
+   {
+    "sentence": "Workers set up temporary wooden boards to make that frame.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "layers of soil and gravel were packed tightly between temporary wooden barriers."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "these walls were made mostly of stone or by stamping earth and gravel between board frames."
+     }
+    ]
+   },
+   {
+    "sentence": "They poured in a shallow layer of soil and gravel, then pounded it down by hand with long ramming poles.",
+    "sources": [
+     {
+      "name": "Wikipedia: Rammed earth",
+      "url": "https://en.wikipedia.org/wiki/Rammed_earth",
+      "quote": "Soil mix is poured into the formwork to a depth of 10 to 25 cm (4 to 10 in) and then compacted to approximately 50% of its original volume."
+     },
+     {
+      "name": "Wikipedia: Rammed earth",
+      "url": "https://en.wikipedia.org/wiki/Rammed_earth",
+      "quote": "Tamping was historically manual with a long ramming pole by hand"
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "the soldiers, peasants and prisoners who pounded earth and laid brick and stone to build its barriers."
+     }
+    ]
+   },
+   {
+    "sentence": "Then they added another layer, and another, until the wall reached the top of the frame.",
+    "sources": [
+     {
+      "name": "Wikipedia: Rammed earth",
+      "url": "https://en.wikipedia.org/wiki/Rammed_earth",
+      "quote": "The soil is compacted iteratively in batches or courses so as to gradually erect the wall up to the top of the formwork."
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "layers of soil and gravel were packed tightly between temporary wooden barriers."
+     }
+    ]
+   },
+   {
+    "sentence": "Suitable soil was usually right on site, so builders did not have to haul most of their material far.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "Although most of the walls were of rammed earth, so the bulk of the building material could be found in situ, transportation of additional supplies and labour remained difficult"
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "The military architects of the fortifications deserve high marks for their skill and ability to take advantage of the local terrain and building materials."
+     }
+    ]
+   },
+   {
+    "sentence": "It was heavy work, done by hand.",
+    "sources": [
+     {
+      "name": "Wikipedia: Rammed earth",
+      "url": "https://en.wikipedia.org/wiki/Rammed_earth",
+      "quote": "Tamping was historically manual with a long ramming pole by hand"
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "Wall-building was backbreaking work"
+     }
+    ]
+   },
+   {
+    "sentence": "In Shandong province, ruins of the wall built by the state of Qi still survive, with stone walls, rammed earth walls and beacon towers.",
+    "sources": [
+     {
+      "name": "China Daily: Shandong province, Great Wall of the State of Qi",
+      "url": "https://govt.chinadaily.com.cn/s/202112/20/WS61c035cb498e6a12c121b6af/shandong-province-great-wall-of-the-state-of-qi.html",
+      "quote": "The sites include stone walls, rammed walls, beacon towers, castles, gates, and barracks"
+     },
+     {
+      "name": "Smithsonian Magazine: The Great Wall of China Might Be Older Than We Thought (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/the-great-wall-of-china-might-be-older-than-we-thought-180986112/",
+      "quote": "Archaeologists recently excavated an area of the Great Wall known as the Qi wall in China's Shandong Province."
+     }
+    ]
+   },
+   {
+    "sentence": "Their age is still being studied: in 2025, archaeologists suggested the oldest parts may be about 300 years older than once thought.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: The Great Wall of China Might Be Older Than We Thought (2025)",
+      "url": "https://www.smithsonianmag.com/smart-news/the-great-wall-of-china-might-be-older-than-we-thought-180986112/",
+      "quote": "Now, new research suggests the earliest known section of the landmark may be roughly 300 years older than previously thought."
+     },
+     {
+      "name": "Archaeology Magazine: Oldest Section of China's Great Wall Uncovered (2025)",
+      "url": "https://archaeology.org/news/2025/02/21/oldest-section-of-chinas-great-wall-uncovered/",
+      "quote": "making it 300 years older than previously thought."
+     }
+    ]
+   },
+   {
+    "sentence": "Some of these early walls marked boundaries between rival Chinese states.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "This Warring States Period saw plenty of walls constructed to form boundaries between the different groups."
+     },
+     {
+      "name": "HISTORY.com: Great Wall of China",
+      "url": "https://www.history.com/articles/great-wall-of-china",
+      "quote": "ordered that earlier fortifications between states be removed"
+     }
+    ]
+   },
+   {
+    "sentence": "Others faced the nomadic peoples of the northern steppe, who raided on horseback.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "They were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups from the Eurasian Steppe."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "Astride their quick, hardy steppe ponies and armed with powerful bows and arrows, their warriors were capable of launching effective raids on the bordering Chinese states"
+     }
+    ]
+   },
+   {
+    "sentence": "In 221 BC, the state of Qin conquered all of its rivals.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The state of Qin emerged victorious in 221 BC"
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "In 221 BC, the state of Qin completed its conquest over the other Warring States and united China under Qin Shi Huang, the first emperor of China."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "The first emperor of a united China, Qin Shi Huang Di (221-210 B.C.), created one of the first unified lines of fortifications along the entire northern border, linking existing structures built by previous states."
+     }
+    ]
+   },
+   {
+    "sentence": "Qin's ruler became China's first emperor, known as Qin Shi Huang.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "united China under Qin Shi Huang, the first emperor of China."
+     },
+     {
+      "name": "National Geographic Education: The Great Wall of China",
+      "url": "https://education.nationalgeographic.org/resource/great-wall-china/",
+      "quote": "Around 220 B.C.E., Qin Shi Huang, also called the First Emperor , united China."
+     }
+    ]
+   },
+   {
+    "sentence": "He ordered the walls that divided the old rival states to be torn down.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "he ordered the destruction of the sections of the walls that divided his empire among the former states."
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "With Qin as emperor, the walls between states were removed"
+     }
+    ]
+   },
+   {
+    "sentence": "To guard against the Xiongnu, a nomadic people to the north, he had new walls built to connect the old ones along the frontier.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "To position the empire against the Xiongnu people from the north, however, he ordered the building of new walls to connect the remaining fortifications along the northern frontier."
+     },
+     {
+      "name": "UNESCO World Heritage Centre: The Great Wall",
+      "url": "https://whc.unesco.org/en/list/438/",
+      "quote": "In c. 220 B.C., under Qin Shi Huang, sections of earlier fortifications were joined together to form a united defence system against invasions from the north."
+     }
+    ]
+   },
+   {
+    "sentence": "In 215 BC, he sent his general Meng Tian north with a large army.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "in the year 215 BC, the emperor sent the famed general Meng Tian to the Ordos region to drive out the Xiongnu nomads"
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "In 215 B.C., Qin ordered his general Meng Tian to take more than 100,000 soldiers to his empire’s northern frontier to build a “long wall,”"
+     }
+    ]
+   },
+   {
+    "sentence": "Meng Tian's army forced the Xiongnu to retreat, and then his troops built walls that linked up older border walls.",
+    "sources": [
+     {
+      "name": "Simatai Great Wall (Google Arts & Culture): How Was The Great Wall Built?",
+      "url": "https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en",
+      "quote": "After Meng Tian led 300,000 troops to force the Huns to retreat, it took nine years for the troops to complete the construction of the Great Wall."
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "General Meng Tian erected walls beyond the northern loop of the Yellow River, effectively linking the border walls of Qin, Zhao, and Yan."
+     }
+    ]
+   },
+   {
+    "sentence": "Accounts of the size of his force differ, from more than 100,000 to 300,000 soldiers.",
+    "sources": [
+     {
+      "name": "Simatai Great Wall (Google Arts & Culture): How Was The Great Wall Built?",
+      "url": "https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en",
+      "quote": "After Meng Tian led 300,000 troops to force the Huns to retreat"
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "to take more than 100,000 soldiers to his empire’s northern frontier"
+     }
+    ]
+   },
+   {
+    "sentence": "Records point to three main groups: soldiers, civilians called up for labour, and prisoners being punished for crimes.",
+    "sources": [
+     {
+      "name": "Simatai Great Wall (Google Arts & Culture): How Was The Great Wall Built?",
+      "url": "https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en",
+      "quote": "the people used to build the Great Wall throughout history would have mainly come from the following three groups. First, the army – that is, the foot soldiers guarding the border. Second, civilian workers. Third, all kinds of prisoners who were being punished for breaking the law."
+     },
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "the soldiers, peasants and prisoners who pounded earth and laid brick and stone to build its barriers."
+     }
+    ]
+   },
+   {
+    "sentence": "For many of them, the work was forced labour.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "Approximately 300,000 captured soldiers and conscripts were forced to complete Qin’s section of the wall"
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "The walls were built of rammed earth, constructed using forced labour"
+     },
+     {
+      "name": "Verifier source (en.wikipedia.org)",
+      "note": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China : 'The walls were built of rammed earth, constructed using forced labour'; https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en : 'The main force used to build the Great Wall in past dynasties was the army.'",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China"
+     }
+    ]
+   },
+   {
+    "sentence": "Most of the Qin wall was rammed earth, like the walls before it.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "Approximately 300,000 captured soldiers and conscripts were forced to complete Qin’s section of the wall, which were mostly made of rammed earth."
+     },
+     {
+      "name": "National Geographic Education: The Great Wall of China",
+      "url": "https://education.nationalgeographic.org/resource/great-wall-china/",
+      "quote": "At that time, rammed earth and wood made up most of the wall."
+     }
+    ]
+   },
+   {
+    "sentence": "That kept most materials local, but supplies and extra workers still had to be carried to remote sites.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "so the bulk of the building material could be found in situ, transportation of additional supplies and labour remained difficult"
+     },
+     {
+      "name": "Simatai Great Wall (Google Arts & Culture): How Was The Great Wall Built?",
+      "url": "https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en",
+      "quote": "In ancient times, the only ways to transport a large amount of bricks, lime, and stones to a construction site on a mountain involved either animals or people carrying the materials on their backs and shoulders."
+     }
+    ]
+   },
+   {
+    "sentence": "The work was brutal, and many people died doing it.",
+    "sources": [
+     {
+      "name": "Simatai Great Wall (Google Arts & Culture): How Was The Great Wall Built?",
+      "url": "https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en",
+      "quote": "Building the Great Wall was very hard work, and it is certain that many people lost their lives to it."
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "Peasants and soldiers forced into labor suffered under terrible conditions"
+     }
+    ]
+   },
+   {
+    "sentence": "Chinese poems and folk tales remembered the wall as a place of suffering.",
+    "sources": [
+     {
+      "name": "UNESCO World Heritage Centre: The Great Wall",
+      "url": "https://whc.unesco.org/en/list/438/",
+      "quote": "Because its construction implied suffering, it is one of the essential references in Chinese literature"
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "The wall had such a reputation for suffering that it was an indispensible reference in Chinese literature"
+     }
+    ]
+   },
+   {
+    "sentence": "One popular story says that workers who died were buried inside the wall itself.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "folk tales arose about dead workers being buried in the wall"
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "no human bones or body parts were ever incorporated into the mortar or any part of the wall, contrary to urban legend."
+     }
+    ]
+   },
+   {
+    "sentence": "Some popular articles still repeat it as fact, but no physical evidence has been found to support it.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "although no physical evidence supports these stories."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "no human bones or body parts were ever incorporated into the mortar or any part of the wall, contrary to urban legend."
+     },
+     {
+      "name": "Verifier source (history.com)",
+      "note": "https://www.history.com/articles/great-wall-china-builders : 'folk tales arose about dead workers being buried in the wall, although no physical evidence supports these stories.' https://en.wikipedia.org/wiki/Great_Wall_of_China : 'no human bones or body parts were ever incorporated into the mortar or any part of the wall, contrary to urban legend.'",
+      "url": "https://www.history.com/articles/great-wall-china-builders"
+     }
+    ]
+   },
+   {
+    "sentence": "After the Qin dynasty fell, much of its wall fell into disrepair.",
+    "sources": [
+     {
+      "name": "HISTORY.com: Great Wall of China",
+      "url": "https://www.history.com/articles/great-wall-of-china",
+      "quote": "With the death of Qin Shi Huang and the fall of the Qin Dynasty, much of the Great Wall fell into disrepair."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "most of the ancient walls have eroded away over the centuries, and very few sections remain today."
+     }
+    ]
+   },
+   {
+    "sentence": "The Qin dynasty was short-lived, lasting from 221 to 206 BC.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "the emperor who united most of China for a short-lived dynasty , from 221 to 206 B.C."
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "Qin dynasty (221–206 BC)"
+     }
+    ]
+   },
+   {
+    "sentence": "The Han dynasty that followed kept building walls.",
+    "sources": [
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "The emperors of the succeeding Han dynasty attempted economic as well as military strategies to deal with outsiders. They paid subsidies while simultaneously conducting campaigns on the steppes and building a new defensive wall."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Later, the Han, the Northern dynasties and the Sui all repaired, rebuilt, or expanded sections of the Great Wall at great cost to defend themselves against northern invaders."
+     }
+    ]
+   },
+   {
+    "sentence": "Under Emperor Wu, the Han pushed their walls and watchtowers far to the west, along the Hexi Corridor.",
+    "sources": [
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "The Han emperors, especially beginning with Wu-Ti (141-87 BCE) extended the wall and its network of watchtowers along the Hexi corridor"
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "the sporadic and non-continuous Han Great Wall followed the northern edge of the Hexi Corridor"
+     }
+    ]
+   },
+   {
+    "sentence": "That corridor is a narrow string of oases, hemmed in by desert and mountains.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "the Hexi Corridor, a narrow string of oases bounded by the Gobi Desert to the north and the high Tibetan Plateau to the south."
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "The most logical route from the interior of China to the West moves through the \"funnel\" of the Gansu or Hexi Corridor, bounded on north and south by mountains."
+     }
+    ]
+   },
+   {
+    "sentence": "The line reached a frontier post called the Jade Gate, or Yumen Pass, near the oasis town of Dunhuang.",
+    "sources": [
+     {
+      "name": "Wikipedia: Yumen Pass",
+      "url": "https://en.wikipedia.org/wiki/Yumen_Pass",
+      "quote": "During the Early Han, \"a defensive line was established from Jiuquan (known as the  Dunhuang Watchtowers or Beacons) in the Gansu Corridor west to the Jade Gate Pass at its end.\""
+     },
+     {
+      "name": "University of Washington (Daniel C. Waugh): The Yumen Guan (Jade Gate)",
+      "url": "https://faculty.washington.edu/dwaugh/CA/cities/dunhuang/yumen1.htm",
+      "quote": "While the Great Wall extended to the Jade Gate itself"
+     }
+    ]
+   },
+   {
+    "sentence": "The pass also guarded the Silk Road, the trade route that linked China with Central Asia.",
+    "sources": [
+     {
+      "name": "Wikipedia: Yumen Pass",
+      "url": "https://en.wikipedia.org/wiki/Yumen_Pass",
+      "quote": "During the Han dynasty (202 BC – AD 220), this was a pass through which the Silk Road passed, and was the one road connecting Central Asia with East Asia (China)"
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "For centuries, a significant portion of the traffic between the Chinese heartland and inner Asia was funneled through Dunhuang."
+     }
+    ]
+   },
+   {
+    "sentence": "These Han defences reached well beyond Jiayuguan, the spot that later became the western end of the Ming wall.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "Yumen Pass was the most westerly of all Han Chinese fortifications – further west than the western terminus of the Ming Great Wall at Jiayu Pass"
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "through the \"bottleneck\" at Jiayu Guan (later to be the western boundary of China under the Ming) along both sides of the broadening valley past Anxi and well beyond Dunhuang."
+     }
+    ]
+   },
+   {
+    "sentence": "They used what the desert offered: gravel, clay, and bundles of reeds and tamarisk twigs.",
+    "sources": [
+     {
+      "name": "University of Washington (Daniel C. Waugh): The Yumen Guan (Jade Gate)",
+      "url": "https://faculty.washington.edu/dwaugh/CA/cities/dunhuang/yumen1.htm",
+      "quote": "Layers of fascines, six inched thick, made up of mixed tamarisk twigs and reeds, alternated with strata three to four inches thick of coarse clay and gravel"
+     },
+     {
+      "name": "China Daily: Yumen Pass and the Great Wall beacon tower ruins (2019)",
+      "url": "https://www.chinadaily.com.cn/a/201911/18/WS5dd20895a310cf3e355780d6_2.html",
+      "quote": "The Western Han Dynasty Great Wall was constructed with laminated plates of gravels and reeds/rose willows."
+     }
+    ]
+   },
+   {
+    "sentence": "Workers laid a bed of reeds and twigs, then spread a layer of clay and gravel on top and stamped it down.",
+    "sources": [
+     {
+      "name": "University of Washington (Daniel C. Waugh): The Yumen Guan (Jade Gate)",
+      "url": "https://faculty.washington.edu/dwaugh/CA/cities/dunhuang/yumen1.htm",
+      "quote": "I counted eight double layers of fascines and stamped clay."
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "the construction material tended to be pounded earth layered with reed mats or grids to provide stability."
+     },
+     {
+      "name": "China Daily: Yumen Pass and the Great Wall beacon tower ruins (2019)",
+      "url": "https://www.chinadaily.com.cn/a/201911/18/WS5dd20895a310cf3e355780d6_2.html",
+      "quote": "The Western Han Dynasty Great Wall was constructed with laminated plates of gravels and reeds/rose willows."
+     }
+    ]
+   },
+   {
+    "sentence": "Then came more brushwood, then more gravel, again and again.",
+    "sources": [
+     {
+      "name": "University of Washington (Daniel C. Waugh): The Yumen Guan (Jade Gate)",
+      "url": "https://faculty.washington.edu/dwaugh/CA/cities/dunhuang/yumen1.htm",
+      "quote": "Layers of fascines, six inched thick, made up of mixed tamarisk twigs and reeds, alternated with strata three to four inches thick of coarse clay and gravel"
+     },
+     {
+      "name": "China Daily: Yumen Pass and the Great Wall beacon tower ruins (2019)",
+      "url": "https://www.chinadaily.com.cn/a/201911/18/WS5dd20895a310cf3e355780d6_2.html",
+      "quote": "The Western Han Dynasty Great Wall was constructed with laminated plates of gravels and reeds/rose willows."
+     }
+    ]
+   },
+   {
+    "sentence": "The Han also built beacon towers and forts along the line.",
+    "sources": [
+     {
+      "name": "China Daily: Yumen Pass and the Great Wall beacon tower ruins (2019)",
+      "url": "https://www.chinadaily.com.cn/a/201911/18/WS5dd20895a310cf3e355780d6_2.html",
+      "quote": "There are nearly 80 beacon towers along the Great Wall."
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "there are extensive sections of wall, dozens of watchtowers, and many ruins of forts or supply depots, most apparently dating from Han times."
+     }
+    ]
+   },
+   {
+    "sentence": "The British explorer Aurel Stein surveyed these desert walls in the early 1900s.",
+    "sources": [
+     {
+      "name": "Wikipedia: Yumen Pass",
+      "url": "https://en.wikipedia.org/wiki/Yumen_Pass",
+      "quote": "In 1907, Sir Aurel Stein found bamboo slips naming the site as Yumenguan"
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "The British explorer Aurel Stein made the exciting discovery that the Han \"limes\" extended all the way to Lop Nor"
+     }
+    ]
+   },
+   {
+    "sentence": "In the ruins near the Jade Gate, he found records written on strips of wood and bamboo, left by the frontier garrisons.",
+    "sources": [
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "Stein's discovery of documents (mainly written on strips of wood) in the ruins of the fortifications at the \"Jade Gate\" (Yumen guan)"
+     },
+     {
+      "name": "Wikipedia: Yumen Pass",
+      "url": "https://en.wikipedia.org/wiki/Yumen_Pass",
+      "quote": "In 1907, Sir Aurel Stein found bamboo slips naming the site as Yumenguan"
+     }
+    ]
+   },
+   {
+    "sentence": "These western walls look nothing like the brick wall on postcards.",
+    "sources": [
+     {
+      "name": "University of Washington (Daniel C. Waugh): The Yumen Guan (Jade Gate)",
+      "url": "https://faculty.washington.edu/dwaugh/CA/cities/dunhuang/yumen1.htm",
+      "quote": "It is very unlike what we normally see in the familiar pictures of the Great Wall in eastern China--instead of masonry and crenellated towers, that in the west is constructed of the familiar local materials."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Many western sections of the wall are constructed from mud, rather than brick and stone"
+     }
+    ]
+   },
+   {
+    "sentence": "But Western Han earth walls still stand in Gansu province, helped by the dry desert air.",
+    "sources": [
+     {
+      "name": "UNESCO World Heritage Centre: The Great Wall",
+      "url": "https://whc.unesco.org/en/list/438/",
+      "quote": "the rammed-earth sections of fortifications dating from the Western Han that are conserved in the Gansu province"
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "The arid conditions have helped ensure the survival of major sections of the wall, forts and beacon towers."
+     }
+    ]
+   },
+   {
+    "sentence": "The wall most visitors see today was built by the Ming dynasty, which ruled China from 1368 to 1644.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "the best-known sections were built by the Ming dynasty (1368–1644)."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "the best-preserved sections were built during the Ming dynasty (1368-1644)."
+     }
+    ]
+   },
+   {
+    "sentence": "After a crushing defeat at the Battle of Tumu in 1449, the Ming moved more and more onto the defensive.",
+    "sources": [
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "going on the attack would prove disastrous in 1449, when they suffered a devastating defeat at the Battle of Tumu. From the 15th century on, the dynasty moved more and more onto the defensive."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The Ming dynasty made substantial contributions to the Great Wall, following their defeat to the Oirats in the Battle of Tumu."
+     }
+    ]
+   },
+   {
+    "sentence": "The earliest Ming additions, in the west, were still packed earth.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "Construction of the earliest Ming additions to the Great Wall began in the west, with traditional packed-earth fortifications."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Many western sections of the wall are constructed from mud, rather than brick and stone"
+     }
+    ]
+   },
+   {
+    "sentence": "But in many areas, the Ming built from a stone base covered with brick.",
+    "sources": [
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "Earlier fortifications had taken the form of earthworks, but under the Ming program, they would be made from a stone base covered with brick."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "During the Ming, however, bricks were heavily used in many areas of the wall, as were materials such as tiles, lime, and stone."
+     }
+    ]
+   },
+   {
+    "sentence": "Stones cut into rectangular blocks formed the foundation.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "stones cut into rectangular shapes were used for the foundation, inner and outer brims, and gateways of the wall."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "two brick walls were built on a stone base."
+     }
+    ]
+   },
+   {
+    "sentence": "In the 16th century, builders raised two brick walls on that base and filled the space between them with packed dirt, gravel and sand.",
+    "sources": [
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "In the 16th century, a new system was developed (illustrated her) in which two brick walls were built on a stone base. The space inside was filled with compacted dirt, gravel, and sand."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "sections of the ram-earth wall were faced with bricks."
+     }
+    ]
+   },
+   {
+    "sentence": "Bricks had to be fired in kilns, so projects now needed kilns, quarries and transport routes.",
+    "sources": [
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "Instead of being able to draw on local resources, building projects now required brick-kilns, quarries, and transportation routes to deliver bricks to the work site."
+     },
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "Cooked in kilns at 2102 ̊F (1150 ̊C) for seven days, many of the Great Wall's bricks were as strong as reinforced concrete."
+     }
+    ]
+   },
+   {
+    "sentence": "Soldiers, conscripts and prisoners still did much of the labour, but skilled masons were needed as well.",
+    "sources": [
+     {
+      "name": "HISTORY.com (Nate Barksdale): Who Built the Great Wall of China?",
+      "url": "https://www.history.com/articles/great-wall-china-builders",
+      "quote": "they were likely a mix of soldiers, conscripts, prisoners and peasants, although the Ming fortifications required an additional cadre of skilled masons."
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "Also, masons had to be hired since the local peasantry proved inadequate for the level of sophistication that brick constructions required."
+     },
+     {
+      "name": "Simatai Great Wall (Google Arts & Culture): How Was The Great Wall Built?",
+      "url": "https://artsandculture.google.com/story/how-was-the-great-wall-built-simatai-great-wall-tourist-area/xwWRR5eX6exH1g?hl=en",
+      "quote": "The use of soldiers to build the Great Wall was most prominent during the Ming Dynasty."
+     }
+    ]
+   },
+   {
+    "sentence": "To bind the bricks, builders used lime mortar. In the Ming era, lime was often mixed with sticky rice soup, as in the six hundred year old city wall of Nanjing.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Sticky rice mortar, consisting of sticky rice soup mixed with slaked lime, was extensively used to hold bricks together"
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "The Great Wall is held together with mortar made using sticky rice."
+     },
+     {
+      "name": "Verifier source (nationalgeographic.com)",
+      "note": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science : 'An analysis of mortar from the 600-year-old city wall in Nanjing confirmed its mortar is a mix of powdered limestone and sticky-rice soup. The tip-off was the presence of amylopectin ... according to the study, led by Bingjian Zhang'",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science"
+     }
+    ]
+   },
+   {
+    "sentence": "This kind of mortar was also used in tombs, pagodas and city walls, and it was already in use in China about 1,500 years ago.",
+    "sources": [
+     {
+      "name": "ScienceDaily / American Chemical Society: Revealing the ancient Chinese secret of sticky rice mortar (2010, on Yang, Zhang and Ma, Accounts of Chemical Research)",
+      "url": "https://www.sciencedaily.com/releases/2010/05/100530093704.htm",
+      "quote": "construction workers in ancient China developed sticky rice mortar about 1,500 years ago by mixing sticky rice soup with the standard mortar ingredient."
+     },
+     {
+      "name": "ScienceDaily / American Chemical Society: Revealing the ancient Chinese secret of sticky rice mortar (2010, on Yang, Zhang and Ma, Accounts of Chemical Research)",
+      "url": "https://www.sciencedaily.com/releases/2010/05/100530093704.htm",
+      "quote": "Builders used the material to construct important buildings like tombs, pagodas, and city walls, some of which still exist today."
+     },
+     {
+      "name": "National Geographic: Sticky Rice Holds Ancient Chinese Buildings Together (2010)",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+      "quote": "it's long been known that sticky-rice mortar was used in China as far back as 1,500 years ago, and probably longer."
+     },
+     {
+      "name": "Wikipedia: Sticky rice mortar",
+      "url": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+      "quote": "It played a major role in maintaining the durability of the Great Wall, as well as tombs, pagodas, and city walls."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2010, chemists led by Bingjian Zhang, who analysed mortar from old buildings such as Nanjing's city wall, reported why it works.",
+    "sources": [
+     {
+      "name": "ScienceDaily / American Chemical Society: Revealing the ancient Chinese secret of sticky rice mortar (2010, on Yang, Zhang and Ma, Accounts of Chemical Research)",
+      "url": "https://www.sciencedaily.com/releases/2010/05/100530093704.htm",
+      "quote": "Bingjian Zhang, Ph.D., and colleagues note that construction workers in ancient China developed sticky rice mortar"
+     },
+     {
+      "name": "National Geographic: Sticky Rice Holds Ancient Chinese Buildings Together (2010)",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+      "quote": "according to the study, led by Bingjian Zhang of Zhejiang University in China."
+     },
+     {
+      "name": "Verifier source (nationalgeographic.com)",
+      "note": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science : 'An analysis of mortar from the 600-year-old city wall in Nanjing confirmed its mortar is a mix of powdered limestone and sticky-rice soup.'",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science"
+     }
+    ]
+   },
+   {
+    "sentence": "A carbohydrate in the rice, called amylopectin, controls how calcium carbonate crystals grow in the lime.",
+    "sources": [
+     {
+      "name": "ScienceDaily / American Chemical Society: Revealing the ancient Chinese secret of sticky rice mortar (2010, on Yang, Zhang and Ma, Accounts of Chemical Research)",
+      "url": "https://www.sciencedaily.com/releases/2010/05/100530093704.htm",
+      "quote": "we found that amylopectin in the mortar acted as an inhibitor: The growth of the calcium carbonate crystal was controlled, and a compact microstructure was produced"
+     },
+     {
+      "name": "National Geographic: Sticky Rice Holds Ancient Chinese Buildings Together (2010)",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+      "quote": "the addition of the rice's amylopectin to the lime's calcium carbonate results in smaller calcium carbonate crystals than in regular mortar."
+     }
+    ]
+   },
+   {
+    "sentence": "The result is a tighter mortar that resists water better than plain lime.",
+    "sources": [
+     {
+      "name": "National Geographic: Sticky Rice Holds Ancient Chinese Buildings Together (2010)",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+      "quote": "The result is a more tightly bonded mixture that's especially water resistant and more likely to hold its shape over time"
+     },
+     {
+      "name": "ScienceDaily / American Chemical Society: Revealing the ancient Chinese secret of sticky rice mortar (2010, on Yang, Zhang and Ma, Accounts of Chemical Research)",
+      "url": "https://www.sciencedaily.com/releases/2010/05/100530093704.htm",
+      "quote": "The mortar was stronger and more resistant to water than pure lime mortar"
+     }
+    ]
+   },
+   {
+    "sentence": "Conservators have also used sticky rice mortar to repair old buildings, such as the eight hundred year old Shouchang Bridge.",
+    "sources": [
+     {
+      "name": "ScienceDaily / American Chemical Society: Revealing the ancient Chinese secret of sticky rice mortar (2010, on Yang, Zhang and Ma, Accounts of Chemical Research)",
+      "url": "https://www.sciencedaily.com/releases/2010/05/100530093704.htm",
+      "quote": "remains the best available material for restoring ancient buildings."
+     },
+     {
+      "name": "National Geographic: Sticky Rice Holds Ancient Chinese Buildings Together (2010)",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+      "quote": "Sticky rice, the study authors note, has already been successfully used in recent conservation projects"
+     },
+     {
+      "name": "Verifier source (nationalgeographic.com)",
+      "note": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science : 'Sticky rice, the study authors note, has already been successfully used in recent conservation projects, such as at the 800-year-old Shouchang Bridge in eastern China.'",
+      "url": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science"
+     }
+    ]
+   },
+   {
+    "sentence": "Today, the most famous Ming sections stand around Beijing and in Hebei province.",
+    "sources": [
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "The Ming wall remains the most famous portion of the structure, with its iconic stone towers and gates around Beijing, Tianjin and Hebei."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The sections of the Great Wall around Beijing were frequently renovated, and are regularly visited by tourists today."
+     }
+    ]
+   },
+   {
+    "sentence": "Badaling, northwest of Beijing, is the best-known section.",
+    "sources": [
+     {
+      "name": "HISTORY.com: Great Wall of China",
+      "url": "https://www.history.com/articles/great-wall-of-china",
+      "quote": "The best-known section of the Great Wall of China—Badaling, located 43 miles (70 km) northwest of Beijing"
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The Badaling Great Wall near Zhangjiakou is the most famous stretch of the wall"
+     }
+    ]
+   },
+   {
+    "sentence": "Mutianyu, also north of Beijing, winds along steep, rugged mountains.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Southeast of Jinshanling is the Mutianyu Great Wall which winds along lofty, cragged mountains from the southeast to the northwest"
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "the Mutianyu section of the wall (about 40 miles north of Beijing)"
+     }
+    ]
+   },
+   {
+    "sentence": "And at Jinshanling, in Hebei province, the wall climbs extremely steep slopes.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "One of the most striking sections of the Ming Great Wall is where it climbs extremely steep slopes in Jinshanling."
+     },
+     {
+      "name": "National Geographic Education: The Great Wall of China",
+      "url": "https://education.nationalgeographic.org/resource/great-wall-china/",
+      "quote": "The Jinshanling section in Hebei Province, China, pictured here"
+     }
+    ]
+   },
+   {
+    "sentence": "A wall alone could not stop raiders; it only worked if soldiers watched it.",
+    "sources": [
+     {
+      "name": "National Geographic History: The Great Wall of China's long legacy",
+      "url": "https://www.nationalgeographic.com/history/world-history-magazine/article/the-great-wall-of-china",
+      "quote": "For all the Great Wall’s magnificence as a structure, it was only effective if manned by disciplined troops."
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "But it turns out the wall wasn’t very effective way of keeping the invaders out."
+     }
+    ]
+   },
+   {
+    "sentence": "So the Great Wall is really a system of walls, watchtowers, beacon towers, forts and fortified passes.",
+    "sources": [
+     {
+      "name": "UNESCO World Heritage Centre: The Great Wall",
+      "url": "https://whc.unesco.org/en/list/438/",
+      "quote": "Its main body consists of walls, horse tracks, watch towers, and shelters on the wall, and includes fortresses and passes along the Wall."
+     },
+     {
+      "name": "China Daily: Great Wall beacon towers (2024)",
+      "url": "https://www.chinadaily.com.cn/a/202406/03/WS665d2cdca31082fc043ca8d0.html",
+      "quote": "The construction of the Great Wall in China is mostly in three parts: wall, pass and beacon tower."
+     }
+    ]
+   },
+   {
+    "sentence": "Traditionally, its eastern end is Shanhaiguan in Hebei province, and its western end is Jiayuguan in Gansu province.",
+    "sources": [
+     {
+      "name": "UNESCO World Heritage Centre: The Great Wall",
+      "url": "https://whc.unesco.org/en/list/438/",
+      "quote": "The Great Wall begins in the east at Shanhaiguan in Hebei province and ends at Jiayuguan in Gansu province to the west."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The Jiayu Pass, located in Gansu province, is the western terminus of the Ming Great Wall."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "At the edge of the Bohai Gulf is Shanhai Pass, considered the traditional end of the Great Wall"
+     }
+    ]
+   },
+   {
+    "sentence": "Signal towers stood on hilltops and other high points, where they could be seen from far away.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Signal towers were built upon hill tops or other high points along the wall for their visibility."
+     },
+     {
+      "name": "University of Washington, Silk Road Seattle (Daniel C. Waugh): Dunhuang as a Military Outpost",
+      "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html",
+      "quote": "beacon towers commanded heights or passages through the valleys"
+     }
+    ]
+   },
+   {
+    "sentence": "Guards burned smoke during the day and lit fires at night, because fire is hard to see in sunlight.",
+    "sources": [
+     {
+      "name": "China Daily: Great Wall beacon towers (2024)",
+      "url": "https://www.chinadaily.com.cn/a/202406/03/WS665d2cdca31082fc043ca8d0.html",
+      "quote": "The method of transmission was to burn smoke during the day and light a fire at night, because the daytime sunlight lowers the visibility of fire."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "signaling capabilities through the means of smoke or fire"
+     }
+    ]
+   },
+   {
+    "sentence": "These signals could warn garrisons of enemy movements and call for reinforcements.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "Communication between the army units along the length of the Great Wall, including the ability to call reinforcements and warn garrisons of enemy movements, was of high importance."
+     },
+     {
+      "name": "China Daily: Great Wall beacon towers (2024)",
+      "url": "https://www.chinadaily.com.cn/a/202406/03/WS665d2cdca31082fc043ca8d0.html",
+      "quote": "The function of the beacon tower was to transmit military information."
+     }
+    ]
+   },
+   {
+    "sentence": "By Ming times, the sound of cannon fire was added to the signals.",
+    "sources": [
+     {
+      "name": "China Daily: Great Wall beacon towers (2024)",
+      "url": "https://www.chinadaily.com.cn/a/202406/03/WS665d2cdca31082fc043ca8d0.html",
+      "quote": "By the Ming Dynasty(1368-1644), in addition to lighting smoke or flames, the sound of artillery was also applied for more accurate “telegraphs”."
+     },
+     {
+      "name": "Wikipedia: History of the Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+      "quote": "Firearms and artillery were mounted on the walls and towers during this time, for both defence and signalling purposes."
+     }
+    ]
+   },
+   {
+    "sentence": "Surveys count built walls, dug trenches, and even hills and rivers used as natural barriers.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "This consists of 6,259 km (3,889 mi) of wall sections, 359 km (223 mi) of trenches and 2,232 km (1,387 mi) of natural defensive barriers such as hills and rivers."
+     },
+     {
+      "name": "Global Times / Xinhua: The Ming Dynasty Great Wall is 8851.8 kilometers long (2009)",
+      "url": "https://www.globaltimes.cn/content/426736.shtml",
+      "quote": "It has an artificial wall of 6259.6 kilometers, 359.7 kilometers of trench cutting part, and 2232.5 kilometers of natural defensive barriers such as hills and rivers."
+     }
+    ]
+   },
+   {
+    "sentence": "In 2009, a survey put the Ming defence line at about 8,850 kilometres, but only about 6,260 kilometres of that is built wall. The rest is trenches, hills and rivers.",
+    "sources": [
+     {
+      "name": "Global Times / Xinhua: The Ming Dynasty Great Wall is 8851.8 kilometers long (2009)",
+      "url": "https://www.globaltimes.cn/content/426736.shtml",
+      "quote": "The Ming Dynasty (1368-1644) Great Wall is 8851.8 kilometers long, said the State Administration of Cultural Heritage (SACH) and State Bureau of Surveying and Mapping (SBSM)."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "It was further concluded that the Ming Great Wall measures 8,850 km (5,500 mi)."
+     },
+     {
+      "name": "Verifier source (globaltimes.cn)",
+      "note": "https://www.globaltimes.cn/content/426736.shtml : 'The Ming Dynasty (1368-1644) Great Wall is 8851.8 kilometers long ... It has an artificial wall of 6259.6 kilometers, 359.7 kilometers of trench cutting part, and 2232.5 kilometers of natural defensive barriers such as hills and rivers.'",
+      "url": "https://www.globaltimes.cn/content/426736.shtml"
+     }
+    ]
+   },
+   {
+    "sentence": "In 2012, a national survey added up wall sites from all periods, including trenches, and reached about 21,196 kilometres, or roughly 13,170 miles. Much of what it counts is badly damaged, in some places only the foundation remains, and some counted sections no longer stand at all.",
+    "sources": [
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "with the walls and trenches spanning a total length of 21,196.18 km (13,170.70 mi)."
+     },
+     {
+      "name": "CBC News: Great Wall of China even longer than previously thought (2012)",
+      "url": "https://www.cbc.ca/news/world/great-wall-of-china-even-longer-than-previously-thought-1.1263111",
+      "quote": "The results of an archaeological survey have found that the historic structure, comprised of a series of fortifications and built over centuries, is 21,196 kilometers long."
+     },
+     {
+      "name": "Smithsonian Magazine: Sticky Rice Mortar, the View From Space, and More Fun Facts About China's Great Wall",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/",
+      "quote": "putting it at 13,170 miles"
+     },
+     {
+      "name": "Verifier source (smithsonianmag.com)",
+      "note": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/ : 'The wall's official length was released in 2012 ... putting it at 13,170 miles, but experts point out that this includes sections of the wall that no longer exist.' https://www.livescience.com/20840-great-wall-china-long-thought.html : 'A large amount of the wall has collapsed and in some sections, only its foundation remains'",
+      "url": "https://www.smithsonianmag.com/history/sticky-rice-mortar-view-space-and-more-fun-facts-about-chinas-great-wall-180962197/"
+     }
+    ]
+   },
+   {
+    "sentence": "Much of what it counts is badly damaged, and in some places only the foundation remains.",
+    "sources": [
+     {
+      "name": "Live Science: Great Wall of China Twice As Long As Thought (2012)",
+      "url": "https://www.livescience.com/20840-great-wall-china-long-thought.html",
+      "quote": "A large amount of the wall has collapsed and in some sections, only its foundation remains, the five-year survey concluded."
+     },
+     {
+      "name": "The World (PRI/GlobalPost): Great Wall of China length announced after five-year study (2012)",
+      "url": "https://theworld.org/stories/2012-06-06/great-wall-china-length-announced-after-five-year-study",
+      "quote": "The Great Wall is much longer than previously thought, a Chinese government survey has found, but most of it is badly damaged."
+     }
+    ]
+   },
+   {
+    "sentence": "The wall is not visible from the Moon.",
+    "sources": [
+     {
+      "name": "NASA: China's Wall Less Great in View from Space (2005)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "quote": "It certainly isn't visible from the Moon."
+     },
+     {
+      "name": "Wikipedia: Great Wall of China",
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The Great Wall of China cannot be seen by the naked human eye from the Moon"
+     }
+    ]
+   },
+   {
+    "sentence": "From low Earth orbit, it is very hard to see with the naked eye, because it is about the same colour as the land around it.",
+    "sources": [
+     {
+      "name": "NASA: China's Wall Less Great in View from Space (2005)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "quote": "generally the Great Wall is hard to see and hard to photograph, because the material from which it is made is about the same color and texture as the area surrounding it."
+     },
+     {
+      "name": "Scientific American: Is China's Great Wall Visible from Space? (2008)",
+      "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+      "quote": "the color of the wall is not that different from the ground on either side of it."
+     }
+    ]
+   },
+   {
+    "sentence": "China's first astronaut, Yang Liwei, said he could not see it.",
+    "sources": [
+     {
+      "name": "NASA: China's Wall Less Great in View from Space (2005)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "quote": "China's own astronaut, Yang Liwei, said he couldn’t see the historic structure."
+     },
+     {
+      "name": "Scientific American: Is China's Great Wall Visible from Space? (2008)",
+      "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+      "quote": "When \"taikonaut\" Yang Liwei, China's first man in space, returned from the 14-orbit Shenzhou 5 mission in 2003 and admitted to reporters that he had not seen the Great Wall"
+     }
+    ]
+   },
+   {
+    "sentence": "A photo taken from the International Space Station in 2004 did catch small sections, but only through a long camera lens, on a sunny day after fresh snow, and the astronaut who took it was not sure he had caught the wall.",
+    "sources": [
+     {
+      "name": "NASA: China's Wall Less Great in View from Space (2005)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "quote": "Taken with a 180mm lens and a digital camera last Nov."
+     },
+     {
+      "name": "Scientific American: Is China's Great Wall Visible from Space? (2008)",
+      "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+      "quote": "In 2004 American astronaut Leroy Chiao snapped a photo from the International Space Station of a swath of Inner Mongolia, around 200 miles (320 kilometers) north of Beijing, while the sun's angle was favorable."
+     },
+     {
+      "name": "Verifier source (nasa.gov)",
+      "note": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf : 'It was a sunny day and a recent snowfall had helped make the wall more visible.' ... 'Chiao himself said he didn't see the wall, and wasn't sure if the picture showed it.'",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf"
+     }
+    ]
+   },
+   {
+    "sentence": "Many other human works are easier to spot from orbit, such as cities at night and major roads.",
+    "sources": [
+     {
+      "name": "NASA: China's Wall Less Great in View from Space (2005)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "quote": "Perhaps most visible from low Earth orbit are cities at night."
+     },
+     {
+      "name": "Scientific American: Is China's Great Wall Visible from Space? (2008)",
+      "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+      "quote": "desert roads, for example—appear more prominent from an orbital perspective."
+     }
+    ]
+   }
+  ],
+  "cut": [
+   "Warring States walls were built to withstand swords and spears (Wikipedia only).",
+   "Qin Shi Huang tore down internal walls to stop feudal lords re-emerging (motive in Wikipedia only).",
+   "The Qin walls linked specifically the walls of Qin, Zhao and Yan (Wikipedia only); narration says 'older border walls'.",
+   "Size of Meng Tian's force: 300,000 (Simatai, Wikipedia: Meng Tian) vs more than 100,000 (HISTORY.com) - figures conflict, no number given.",
+   "Qin and Han punishment of a multi-year sentence building the wall (Simatai only).",
+   "Derk Bodde estimate that dozens of supply workers were needed per wall builder (Wikipedia only).",
+   "Death toll of up to 400,000 workers (Smithsonian, HISTORY.com repeat it as an estimate with no primary source; left out).",
+   "Smithsonian (2017) says many dead workers were buried in the wall's foundation; HISTORY.com and Wikipedia say no physical evidence supports burial in the wall. Narration gives the legend-with-no-evidence view; the conflict is recorded here.",
+   "Best preserved Han wall near Yumen Pass is about 400 metres long and 3.25 metres high (China Daily only).",
+   "Reed and tamarisk layers acted like reinforcement / gave stability (one University of Washington author only; comparison to steel bars cut).",
+   "Aurel Stein counted eight double layers of brushwood and clay (Stein via UW only).",
+   "Ming bricks fired at 1150 degrees Celsius for seven days (National Geographic only).",
+   "Up to 25,000 watchtowers on the Ming wall (Wikipedia only).",
+   "Qi Jiguang built 1,200 watchtowers; dates disagree between Wikipedia articles (1567-1570 vs 1569-1571) and no independent source opened.",
+   "Hollow brick watchtowers where soldiers lived and stored weapons (Wikipedia only).",
+   "Amounts of smoke and fire showed the number of enemies (China Daily only).",
+   "Wolf dung as smoke fuel (disputed; travel sites only).",
+   "Badaling was the first section opened to the public in the PRC (Wikipedia only; HISTORY.com gives opening year 1957 but not 'first').",
+   "Old Dragon Head is where the wall meets the sea at Shanhaiguan (Wikipedia only).",
+   "A 2004 ISS photo by Leroy Chiao with a 180 mm lens showed small sections (NASA only for the lens detail).",
+   "UNESCO's own page repeats the 'seen from the moon' claim in its Criterion (i) text; not used, NASA contradicts it.",
+   "Ming wall measured from Hushan in Liaoning (2009 survey) vs traditional Shanhaiguan start: narration uses 'traditionally'."
+  ]
+ }
+}
