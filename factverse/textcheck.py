@@ -78,7 +78,6 @@ def _overlap(a: dict, b: dict) -> bool:
 _STYLE = re.compile(r"^Style:[ \t]*([^,\n]+),([^,\n]+),(\d+(?:\.\d+)?),", re.M)
 _PLAYY = re.compile(r"^PlayResY:\s*(\d+)", re.M)
 _PLAYX = re.compile(r"^PlayResX:\s*(\d+)", re.M)
-_DIALOG = re.compile(r"^Dialogue:[^,\n]*,[^,\n]*,[^,\n]*,([^,\n]*),[^,\n]*,[^,\n]*,[^,\n]*,[^,\n]*,[^,\n]*,(.*)$", re.M)
 _TAG = re.compile(r"\{[^}]*\}")
 
 

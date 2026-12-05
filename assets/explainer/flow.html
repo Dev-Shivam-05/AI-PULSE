@@ -110,7 +110,7 @@
     // boxes start 40 px under the title and stop above the caption band
     const top = Math.max(V ? 400 : 250, (titleBottom || 0) + 40), bottom = V ? 1400 : 820;
     const area = { x: V ? 90 : 96, y: top, w: W - (V ? 180 : 192), h: bottom - top };
-    const gapX = V ? 0 : (cols > 4 ? 64 : 90), gapY = V ? 110 : 90;
+    const gapX = V ? 0 : (cols > 4 ? 64 : 90), gapY = V ? 110 : 64;
     const bw = (area.w - gapX * (cols - 1)) / cols;
     const bh = Math.min(V ? 220 : 240, (area.h - gapY * (rows - 1)) / rows);
     const usedH = rows * bh + (rows - 1) * gapY;

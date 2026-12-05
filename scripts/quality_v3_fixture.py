@@ -39,6 +39,9 @@ LONG = {
     "source_url": "https://arxiv.org/abs/2005.11401",
     "signal_title": "Retrieval-Augmented Generation (Lewis et al., 2020)",
     "sources": SOURCES,
+    # what the writer was given (the real pipeline fetches it); the description lists a
+    # source only when its URL is in here (knowledge.trusted_sources)
+    "grounding": " | ".join(f"{s['title']} {s['url']}" for s in SOURCES),
     "explainer": {
         "scene_num": 3, "kind": "architecture", "title": "How RAG answers a question",
         "nodes": [
@@ -59,22 +62,24 @@ LONG = {
          "see the pipeline, you will also see exactly where it goes wrong."},
         {"scene_num": 2, "narration": "The idea comes from a 2020 paper by Patrick Lewis and colleagues at "
          "Facebook AI Research. Before writing a single word, their model searched 21 million Wikipedia "
-         "passages, each 100 words long. That matters because a model's memory stops at its training date, "
+         "passages, each 100 words long. The paper was accepted at NeurIPS 2020. That matters because a model's memory stops at its training date, "
          "but a search index can be updated every day."},
         {"scene_num": 3, "narration": "Here is the whole pipeline. It starts with your documents, before you "
          "ask anything. They are split into small chunks, and each chunk is turned into an embedding, a list "
          "of numbers that captures its meaning. OpenAI's small embedding model, for example, turns any text "
          "into 1536 numbers. Those go into a vector database. Now your question is embedded the same way. The "
-         "database returns the closest matches, often the top 5. They are pasted into the prompt next to your "
+         "database returns the closest matches, often the top 5. Closest means the smallest angle "
+         "between two lists of numbers, a measure called cosine similarity. They are pasted into the prompt next to your "
          "question, and the model writes an answer grounded in that text, with sources."},
-        {"scene_num": 4, "narration": "Picture a support bot asked about refunds. It pulls the three "
+        {"scene_num": 4, "narration": "Picture a support bot asked about refunds. It pulls the 3 "
          "paragraphs of the policy that mention refunds, so the answer quotes the policy instead of guessing. "
          "That is why a good RAG answer can show you its source."},
         {"scene_num": 5, "narration": "It is also where RAG fails. If the right chunk is never retrieved, the "
          "model never sees it, and it may fill the gap with a confident guess. A 2023 Stanford study called "
          "Lost in the Middle found that models use facts at the start and end of a long prompt far better "
-         "than facts buried in the middle."},
-        {"scene_num": 6, "narration": "So builders tune three things: how big each chunk is, how many chunks "
+         "than facts buried in the middle. So the most useful chunk belongs at the start or the end of the "
+         "prompt."},
+        {"scene_num": 6, "narration": "So builders tune 3 things: how big each chunk is, how many chunks "
          "come back, and where the best ones sit in the prompt. Many add a re-ranking step that scores the "
          "results again before the model sees them."},
         {"scene_num": 7, "narration": "Why it matters to you: when an AI tool cites a source, open it. If the "

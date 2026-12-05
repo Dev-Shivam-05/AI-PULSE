@@ -215,3 +215,18 @@ def test_qv3_writer_prompt_gets_the_rules_only_when_on(monkeypatch):
     monkeypatch.setenv("QUALITY_V3", "1")
     on = ap._output_contract("5", "50")
     assert "KNOWLEDGE RULES" in on and '"sources":[' in on and '"nodes":' in on and '"edges"' in on
+
+
+# ------------------------------------------------------------------ stat-card fallback label
+def test_qv3_card_snippet_never_cuts_a_word(monkeypatch):
+    from factverse import infographics as ig
+    long_text = ("The idea comes from a 2020 paper by Patrick Lewis and colleagues at Facebook AI "
+                 "Research. Before writing a single word, their model searched 21 million Wikipedia "
+                 "passages, each 100 words long. That matters because a model's memory stops.")
+    snip = ig._snippet(long_text, 160)
+    assert long_text.startswith(snip) and long_text[len(snip)] == " "
+    assert ig._snippet("short", 160) == "short"
+    monkeypatch.setattr(ig.llm if hasattr(ig, "llm") else __import__("factverse.llm").llm,
+                        "generate_json", lambda *a, **k: None, raising=False)
+    cards = ig.plan_cards({"scenes": [{"narration": "Hook."}, {"narration": long_text}]})
+    assert all(not c["label"].endswith("Wikipedi") for c in cards)

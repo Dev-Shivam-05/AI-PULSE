@@ -34,12 +34,26 @@ _STAT_RE = re.compile(
     re.IGNORECASE)
 
 
+SNIPPET_CHARS = 240
+
+
+def _snippet(text: str, n: int = SNIPPET_CHARS) -> str:
+    """The first n chars of a narration, cut on a word boundary. A plain [:160] cut the
+    fallback label "Wikipedia passages" to "Wikipedi" on screen (quality-v3 sample,
+    2026-12-05): the fallback label is the words after the stat in this snippet."""
+    s = str(text or "")
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    return cut.rsplit(" ", 1)[0] if " " in cut else cut
+
+
 def plan_cards(script: dict, max_cards: int = 4) -> list[dict]:
     """Which scenes get a stat-card. LLM plans it; regex fallback."""
     from factverse import llm
     import json as _json
     scenes = script.get("scenes", [])
-    snippets = [{"n": i + 1, "text": sc.get("narration", "")[:160]}
+    snippets = [{"n": i + 1, "text": _snippet(sc.get("narration", ""))}
                 for i, sc in enumerate(scenes) if _STAT_RE.search(sc.get("narration", ""))]
     if not snippets:
         return []
