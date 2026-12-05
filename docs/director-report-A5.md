@@ -14,7 +14,7 @@ nothing public now, no push.
 | World Mechanisms | How Does Water Get to Your House? From River to Tap | 5V_6gpdxahw | Wed 16 Dec 16:00 / 21:30 | 9:30 | -15.1 LUFS, -0.4 dBTP | 0.967 | `E:\a3work\water_to_house\qa\contact_sheet.jpg` |
 
 Read back 05:10 IST (`E:\a3work\a5_readback.json`): all three `private` with the publishAt above.
-Moon and Water are `processed`. Great Wall was still `uploaded` (processing) one minute after upload.
+All three are `processed` (Great Wall re-checked at 05:13 IST).
 Thumbnails are beside each video (`E:\a3work\<slug>\thumb.jpg`). The API refused them with 403
 again: each channel must be phone-verified first, the same as in A3.
 
