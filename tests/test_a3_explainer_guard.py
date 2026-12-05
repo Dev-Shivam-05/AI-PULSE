@@ -47,3 +47,13 @@ def test_captions_sit_in_a_dark_box():
     assert f[15] == "3"                                    # BorderStyle: opaque box
     alpha = int(f[5][2:4], 16)                             # OutlineColour &HAABBGGRR = the box
     assert f[5].endswith("000000") and alpha <= 0x50       # black, at least ~69 percent opaque
+
+
+def test_voice_respelling_is_whole_word_and_leaves_other_words():
+    """A5: pinyin respelled for the voice only - "Qi" must not hit "Qin", and plain English
+    words that contain a key are left alone."""
+    import explainer_kokoro as kk
+    say = {"Qin": "Chin", "Qi": "Chee", "Xiongnu": "Shyong-noo"}
+    assert kk.spoken("The state of Qi fell to Qin.", say) == "The state of Chee fell to Chin."
+    assert kk.spoken("Qin's walls faced the Xiongnu, quietly.", say) == "Chin's walls faced the Shyong-noo, quietly."
+    assert kk.spoken("Qingdao and Qiang are untouched.", say) == "Qingdao and Qiang are untouched."

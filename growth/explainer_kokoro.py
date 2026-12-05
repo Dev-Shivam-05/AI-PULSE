@@ -63,6 +63,15 @@ def sentences(text: str) -> list[str]:
     return [s for s in parts if any(ch.isalnum() for ch in s)]
 
 
+def spoken(text: str, say: dict) -> str:
+    """Respell whole words for the VOICE only (e.g. pinyin "Qin" -> "Chin"); the caption timings
+    keep the written word. Kokoro's English G2P reads pinyin letters as English ("Qin" -> "kin").
+    Case-sensitive whole-word match, longest key first. PURE."""
+    for k in sorted(say, key=len, reverse=True):
+        text = re.sub(rf"(?<![\w-]){re.escape(k)}(?![\w-])", say[k], text)
+    return text
+
+
 def split_long(sentence: str) -> list[str]:
     """A sentence longer than the window is cut at commas/semicolons, never mid-word. PURE."""
     if len(sentence) <= MAX_CHUNK:
@@ -101,7 +110,7 @@ def load(models: Path, allow_cpu: bool):
     return Kokoro.from_session(sess, str(models / "voices-v1.0.bin"))
 
 
-def voice_chapter(kokoro, text: str, voice: str, speed: float):
+def voice_chapter(kokoro, text: str, voice: str, speed: float, say: dict | None = None):
     """-> (float32 samples, [{"text", "start", "end"}]) for one chapter."""
     import numpy as np
     pieces = [np.zeros(int(LEAD_S * RATE), dtype="float32")]
@@ -113,7 +122,7 @@ def voice_chapter(kokoro, text: str, voice: str, speed: float):
         for k, s in enumerate(sents):
             start = t
             guard()
-            for part in split_long(s):
+            for part in split_long(spoken(s, say or {})):
                 samples, rate = kokoro.create(part, voice=voice, speed=speed, lang="en-us")
                 assert rate == RATE, rate
                 pieces.append(samples.astype("float32"))
@@ -134,12 +143,14 @@ def main(argv=None) -> int:
     ap.add_argument("--speed", type=float, default=0.92)
     ap.add_argument("--allow-cpu", action="store_true")
     ap.add_argument("--only", default="", help="comma list of chapter numbers to (re)voice")
+    ap.add_argument("--say", default="", help="JSON object: written word -> spoken respelling (voice only)")
     a = ap.parse_args(argv)
     import soundfile as sf
     a.out_dir.mkdir(parents=True, exist_ok=True)
     guard(START_FREE_GB)
     kokoro = load(a.models, a.allow_cpu)
     only = {int(x) for x in a.only.split(",") if x.strip()}
+    say = json.loads(a.say) if a.say else {}
     t0 = time.time()
     for txt in sorted(a.script_dir.glob("[0-9][0-9].txt")):
         i = int(txt.stem)
@@ -147,7 +158,7 @@ def main(argv=None) -> int:
         if (only and i not in only) or (not only and wav.exists() and js.exists()):
             continue
         guard(START_FREE_GB)          # one chapter at a time, each with headroom
-        audio, timings = voice_chapter(kokoro, txt.read_text(encoding="utf-8"), a.voice, a.speed)
+        audio, timings = voice_chapter(kokoro, txt.read_text(encoding="utf-8"), a.voice, a.speed, say)
         sf.write(wav, audio, RATE, subtype="PCM_16")
         js.write_text(json.dumps(timings, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"chapter {i}: {len(timings)} sentences, {len(audio) / RATE:.1f}s audio, "

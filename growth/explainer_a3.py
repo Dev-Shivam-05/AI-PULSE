@@ -316,7 +316,9 @@ def stage_audio(plan: dict, work: Path) -> None:
     r = run([KOKORO_PY, Path(__file__).with_name("explainer_kokoro.py"),
              "--script-dir", work / "script", "--out-dir", work / "audio",
              "--models", KOKORO_MODELS, "--voice", plan.get("voice", prof["voice"]),
-             "--speed", str(plan.get("speed", prof["speed"]))] + (["--allow-cpu"] if plan.get("allow_cpu") else []))
+             "--speed", str(plan.get("speed", prof["speed"]))] + (["--allow-cpu"] if plan.get("allow_cpu") else [])
+            + (["--say", json.dumps(plan["say"])] if plan.get("say") else [])
+            + (["--only", ",".join(str(i) for i in plan["revoice"])] if plan.get("revoice") else []))
     log(r.stdout[-900:])
     if r.returncode:
         raise SystemExit(f"kokoro: {r.stderr[-1200:]}")
