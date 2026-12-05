@@ -1,0 +1,52 @@
+name: ToolDojo - swap scheduled Shorts for the slower files
+
+# Shorts pace 0.98 (owner 2026-12-05). Runs only on a push to branch shorts-pace-replace that
+# changes promo/pace/plan.json (or by "Run workflow" on that branch, to retry what is left).
+# Each scheduled Short is re-uploaded with the same slot and metadata, then the old one is
+# taken off the schedule (never deleted). promo/pace/result.json is committed back as proof.
+# That branch is an upload trigger: do NOT merge it into main (it carries the MP4s).
+on:
+  push:
+    branches: [shorts-pace-replace]
+    paths: [promo/pace/plan.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-pace-replace
+  cancel-in-progress: false
+
+jobs:
+  swap:
+    if: github.ref == 'refs/heads/shorts-pace-replace'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the YouTube client
+        run: pip install "google-api-python-client>=2.100" "google-auth>=2.23" "google-auth-httplib2>=0.1" requests
+
+      - name: Write credentials from secrets
+        env:
+          YT_TOKEN_B64: ${{ secrets.YT_TOKEN_B64 }}
+        run: echo "$YT_TOKEN_B64" | base64 -d > youtube_token.pickle
+
+      - name: Swap the Shorts
+        run: python scripts/pace_replace_ci.py promo/pace/plan.json
+
+      - name: Commit the API read-back to the branch
+        if: always()
+        run: |
+          rm -f youtube_token.pickle
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promo/pace/result.json || true
+          git commit -m "promo: Shorts pace swap result [skip ci]" || true
+          git push origin HEAD:shorts-pace-replace || true
