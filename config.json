@@ -82,6 +82,7 @@
     "brand_pack": true,
     "realism": true,
     "camera_moves": true,
+    "quality_v3": false,
     "music_bed": true,
     "site_pages": true,
     "telegram": true,

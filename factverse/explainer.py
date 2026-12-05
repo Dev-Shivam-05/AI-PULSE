@@ -261,6 +261,10 @@ def place(script: dict, scene_clips: list, durs: list | None, words: list | None
     try:
         if not fv.flag("explainers", False) or not isinstance(script, dict):
             return None
+        if fv.flag("quality_v3", False):
+            # spec ai-pulse-quality-v3 "Diagrams": the same field, drawn as a motion diagram
+            from factverse import flowanim
+            return flowanim.place(script, scene_clips, durs, words)
         ex = normalize(script.get("explainer"))
         if not ex or not scene_clips or not durs or len(durs) != len(scene_clips):
             return None
@@ -302,3 +306,5 @@ WRITER_RULE = (
     "  Every number on the board must be spoken in that scene, written in digits.")
 WRITER_JSON = ('"explainer":{"scene_num":4,"kind":"flow","title":"...","steps":'
                '[{"label":"...","detail":"...","cue":"..."}]},\n')
+WRITER_JSON_V3 = ('"explainer":{"scene_num":3,"kind":"architecture","title":"...","nodes":'
+                  '[{"id":"a","label":"...","sub":"...","cue":"..."}],"edges":[["a","b"]]},\n')

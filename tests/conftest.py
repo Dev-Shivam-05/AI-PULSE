@@ -52,7 +52,7 @@ def _maic_switches_off(monkeypatch):
     run. `edge_voice_b` would send every older dialogue fixture through the edge
     two-voice join (ffmpeg). MAIC.1b's `realism` (grade, ducked bed, whooshes) and
     `camera_moves` (Pillow frames piped to ffmpeg) are render paths too. Off here; tests/test_maic_explainers.py turns them on."""
-    for name in ("EXPLAINERS", "BRAND_PACK", "REALISM", "CAMERA_MOVES"):
+    for name in ("EXPLAINERS", "BRAND_PACK", "REALISM", "CAMERA_MOVES", "QUALITY_V3"):
         monkeypatch.setenv(name, "0")
     monkeypatch.setenv("EDGE_VOICE_B", "")
 

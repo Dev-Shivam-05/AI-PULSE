@@ -75,10 +75,10 @@ def _overlap(a: dict, b: dict) -> bool:
 
 
 # ------------------------------------------------------------------ captions (ASS)
-_STYLE = re.compile(r"^Style:\s*([^,]+),([^,]+),(\d+(?:\.\d+)?),", re.M)
+_STYLE = re.compile(r"^Style:[ \t]*([^,\n]+),([^,\n]+),(\d+(?:\.\d+)?),", re.M)
 _PLAYY = re.compile(r"^PlayResY:\s*(\d+)", re.M)
 _PLAYX = re.compile(r"^PlayResX:\s*(\d+)", re.M)
-_DIALOG = re.compile(r"^Dialogue:[^,]*,[^,]*,[^,]*,([^,]*),[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(.*)$", re.M)
+_DIALOG = re.compile(r"^Dialogue:[^,\n]*,[^,\n]*,[^,\n]*,([^,\n]*),[^,\n]*,[^,\n]*,[^,\n]*,[^,\n]*,[^,\n]*,(.*)$", re.M)
 _TAG = re.compile(r"\{[^}]*\}")
 
 
@@ -97,10 +97,24 @@ def _font(name: str, px: int):
 
 def caption_lines(ass_text: str) -> list[tuple[str, str]]:
     """(style, plain text) of every Dialogue line. PURE."""
+    # the [Events] Format line says how many fields precede Text (captions.build_ass
+    # writes no MarginV, so a fixed field count would mis-split its lines)
+    fields = ["Layer", "Start", "End", "Style", "Name", "MarginL", "MarginR", "MarginV", "Effect", "Text"]
+    ev = ass_text.split("[Events]", 1)[-1]
+    for line in ev.splitlines():
+        if line.startswith("Format:"):
+            fields = [f.strip() for f in line[len("Format:"):].split(",")]
+            break
+    si, n = fields.index("Style") if "Style" in fields else 3, len(fields)
     out = []
-    for style, text in _DIALOG.findall(ass_text):
-        plain = _TAG.sub("", text).replace("\\h", " ")
-        out.append((style.strip(), plain))
+    for line in ev.splitlines():
+        if not line.startswith("Dialogue:"):
+            continue
+        parts = line[len("Dialogue:"):].split(",", n - 1)
+        if len(parts) < n:
+            continue
+        plain = _TAG.sub("", parts[-1]).replace("\\h", " ").strip()
+        out.append((parts[si].strip(), plain))
     return out
 
 

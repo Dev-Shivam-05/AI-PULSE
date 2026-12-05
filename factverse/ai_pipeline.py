@@ -485,6 +485,11 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
         desc += f"\n\nSource: {source_url}"
     if "#AI" not in desc:
         desc += "\n\n#AI #ArtificialIntelligence #TechNews"
+    if fv.flag("quality_v3", False):
+        # spec ai-pulse-quality-v3 "Knowledge": only sources whose URL is in the material
+        # the writer was given; appended once (this function runs after every rewrite)
+        from factverse import knowledge
+        desc = knowledge.add_to_description(desc, knowledge.trusted_sources(s, source_url))
     s["description"] = desc
     # setdefault only fills a MISSING key. The model answers `tags` as a comma
     # string / null / an object often enough that trusting the type raised out of
@@ -581,10 +586,20 @@ def _output_contract(scene_range: str, words_per_scene: str, tool: bool = False,
                "still have AFTER this video and that it does NOT answer (a setup case, a limit, "
                "a comparison). Never a question the video answers.")
         mem_json = '"question_answered":"...","questions_open":["..."],\n'
-    if fv.flag("explainers", False):
+    if fv.flag("explainers", False) and fv.flag("quality_v3", False):
+        # spec ai-pulse-quality-v3: the board becomes a motion diagram (nodes + edges),
+        # and the writer gets the knowledge rules and the `sources` field
+        from factverse import flowanim, knowledge
+        mem += "\n" + flowanim.WRITER_RULE + "\n" + knowledge.WRITER_RULE
+        mem_json += explainer.WRITER_JSON_V3 + knowledge.WRITER_JSON
+    elif fv.flag("explainers", False):
         # spec ai-pulse-maic: one OpenMAIC-style board per long-form (explainer.place)
         mem += "\n" + explainer.WRITER_RULE
         mem_json += explainer.WRITER_JSON
+    elif fv.flag("quality_v3", False):
+        from factverse import knowledge
+        mem += "\n" + knowledge.WRITER_RULE
+        mem_json += knowledge.WRITER_JSON
     return f"""OUTPUT FIELDS:
 - titles: 3 DIFFERENT title options, each <=60 chars, the key ENTITY (model/company/tool name)
   in the first 30 chars, ONE concrete number where honest, consequence framing over event
@@ -1318,6 +1333,7 @@ _CARRY = ("format", "grounding", "roundup_items", "signal_title", "synthesis_cla
           # v3-M.1 row 9: the rewrite prompts never show them, so every pass would
           # reset them to empty; "followup" is run()'s and is popped in _validate_script
           "question_answered", "questions_open", "followup",
+          "sources",         # quality-v3: model-written source list (filtered in _validate_script)
           # v3-R D11: the one-line answer — description line 1 and the channel comment
           "answer_line",
           # spec ai-pulse-maic: the writer's "how it works" board - model-authored, so
@@ -2567,6 +2583,27 @@ def _make_extras(video: str, script: dict, words, starts, src_domain: str, tool_
     return thumb, shorts
 
 
+def check_captions(ass: str, words: list) -> str:
+    """spec ai-pulse-quality-v3 "Text": every caption line >= 44 px at 1080p, <= 2 lines,
+    inside the safe area. A failing set is rebuilt with 3 words per phrase; if that fails
+    too the run says so loudly (::warning::) and keeps it - losing the day's video to one
+    wide caption is worse than the caption (the fail-soft law)."""
+    from factverse import textcheck
+    probs = textcheck.check_ass(ass, int(fv.VIDEO_W), int(fv.VIDEO_H))
+    if not probs:
+        print("  ✅ text check: captions pass")
+        return ass
+    retry = captions.build_ass(words, str(fv.TEMP / "captions.ass"), play_w=captions.LAYOUT_W,
+                               play_h=captions.LAYOUT_H, box=brandpack.on(), max_words=3,
+                               max_gap=captions.PHRASE_GAP if fv.flag("realism", True) else 0.7)
+    probs = textcheck.check_ass(retry, int(fv.VIDEO_W), int(fv.VIDEO_H))
+    if probs:
+        print(f"::warning::captions fail the text check: {probs[0]}")
+    else:
+        print("  ✅ text check: captions pass (3 words per phrase)")
+    return retry
+
+
 def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = None) -> dict | None:
     """Clips -> voice -> word timing -> build -> captions -> branding -> L2 -> QA.
     Returns what run() needs downstream, or None after recording why (the
@@ -2601,6 +2638,11 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         print("  ❌ Voice step failed.")
         record_run(status="VOICE_FAILED", format=fmt, title=script["title"])
         return None
+    if fv.flag("quality_v3", False):
+        # spec ai-pulse-quality-v3 "Voice": EQ, de-ess, compression, room tone, -16 LUFS.
+        # Timing is untouched, so edge's word boundaries stay valid. Fail soft: raw voice.
+        from factverse import voicepolish
+        audio = voicepolish.polish(audio) or audio
     words = captions.transcribe_words(audio) or edge_words
     if not words:
         print("  ❌ Caption timing failed.")
@@ -2698,6 +2740,8 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
                              play_w=captions.LAYOUT_W, play_h=captions.LAYOUT_H,
                              box=brandpack.on(),   # spec ai-pulse-maic: a backing strip
                              max_gap=captions.PHRASE_GAP if fv.flag("realism", True) else 0.7)
+    if fv.flag("quality_v3", False):
+        ass = check_captions(ass, words)
     # on-screen source chips during fact delivery (content timeline; frames carry
     # the overlay through the cold-open re-order untouched)
     cites = []
