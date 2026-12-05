@@ -1025,10 +1025,23 @@ def yt_upload(path, title, desc, tags, thumb=None, is_short=False, retries=3, pu
             body["status"]["privacyStatus"] = "private"
             body["status"]["publishAt"] = str(publish_at)
 
+        # growth C6 2026-12-05: translated title + first paragraph for the markets that search
+        # this niche (factverse/localize.py, config upload_languages). Fail soft: None = as before.
+        parts = "snippet,status"
+        try:
+            from factverse import localize
+            locs = localize.localizations(body["snippet"]["title"], body["snippet"]["description"])
+        except Exception:
+            locs = None
+        if locs:
+            body["localizations"] = locs
+            parts = "snippet,status,localizations"
+            print(f"(+{len(locs) - 1} languages)", end=" ")
+
         for attempt in range(retries):
             try:
                 media = MediaFileUpload(path,mimetype="video/mp4",resumable=True,chunksize=5*1024*1024)
-                req = yt.videos().insert(part="snippet,status",body=body,media_body=media)
+                req = yt.videos().insert(part=parts,body=body,media_body=media)
                 resp = None
                 last = 0
                 conn_retries = 0
