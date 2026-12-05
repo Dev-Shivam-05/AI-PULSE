@@ -129,3 +129,5 @@ and the line at 1:15, "about refunds", read as off-topic.
 - The arXiv/Wikipedia stills are not zoomed to the paragraph being discussed (option 2b in the review).
 - The Short was not re-rendered (the review asked for the long sample only). Its captions sit on the dark board.
 - Not pushed, as instructed.
+- Tests after this fix: quality_v3 (24) + maic_explainers + pipeline_logic + r2_cohort + g3_packaging +
+  s1_native = **472 passed, 0 failed**. The full suite is still not run (Radar Live is on this PC).
