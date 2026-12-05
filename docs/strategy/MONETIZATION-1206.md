@@ -298,3 +298,28 @@ One heavy job at a time (lock), BelowNormal priority, NVENC, start only with >= 
   tests for weeks. Stated as a known conflict, not solved by padding.
 - `ypp_gap.py` spreads the expiry of old hours evenly; replace with real daily cohorts when the
   collector keeps 365 days.
+
+## 12. Morning decision sheet (review round 3)
+
+| Decision | Recommendation | Your word |
+|---|---|---|
+| Merge `growth-a2-1206` (turns on `tool_first`) | Yes - after growth-c6-1205 (tests run: see director report) | "merge a2" |
+| Pause Space and World new renders for 8 weeks | Yes | "pause space world" / "keep all" |
+| Chronicle Lane: 1 explainer + 1 sleep edition a week (instead of 4 renders) | Yes | "chronicle 1+1" |
+| Daily GPU test hour | 14:00-15:00 IST, PIS speech server paused only in that hour and checked healthy after | "gpu 14" or another hour |
+| Sleep pilot | Watch locally; upload only after the TTS licence and the first-upload checks (s4B) | "upload sleep" later |
+| Daily live >= 12 h | Kept (your rule); repetition is disclosed, not padded | - |
+| Monday report | Automate next (scheduled task), not a new chat each week | "build monday report" |
+
+## 13. Built / tested / blocked / not started (6 Dec morning)
+
+| Item | State |
+|---|---|
+| `scripts/ypp_gap.py` (distance to each tier) | Built, 6 tests |
+| `tool_first` switch (config on, conftest off) | Built, 4 tests; 566 tests in the touched modules green (full suite not run: live day, commit limit); acts only after the merge |
+| `growth/sleep_edition.py` + Silk Road pilot | Built, 7 tests; pilot render: see `docs/director-report-A2.md` |
+| `scripts/benchmark_8gb.py` (Track 2 evidence harness, whisper only) | Built, 5 tests; **no GPU benchmark has run yet** (2 GB free VRAM tonight) |
+| Track 2 video renderer, llama.cpp pinned runtime | Not started |
+| Two-session live, content ledger | Not started (blocked: GitHub sign-in on this PC) |
+| S12 search-demand ranking, S13 packaging engine, Monday report | Not started |
+| Clone Analytics API | Blocked (owner task 4) |
