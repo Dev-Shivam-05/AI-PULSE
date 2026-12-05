@@ -2639,7 +2639,7 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         record_run(status="VOICE_FAILED", format=fmt, title=script["title"])
         return None
     if fv.flag("quality_v3", False):
-        # spec ai-pulse-quality-v3 "Voice": EQ, de-ess, compression, room tone, -16 LUFS.
+        # spec ai-pulse-quality-v3 "Voice": denoise, EQ, room tone, -16 LUFS.
         # Timing is untouched, so edge's word boundaries stay valid. Fail soft: raw voice.
         from factverse import voicepolish
         audio = voicepolish.polish(audio) or audio

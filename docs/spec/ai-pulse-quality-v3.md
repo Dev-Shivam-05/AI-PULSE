@@ -66,7 +66,22 @@ this PC on 2026-12-05 (noted). Nothing else is new.
 
 | # | Rule | Value |
 |---|---|---|
-| V1 | Chain | afftdn nr 12 / nf -50, high-pass 70 Hz, -2 dB at 250 Hz (Q 1), +1.5 dB at 2.5 kHz (Q 1.2), deesser i 0.6, compressor -20 dB / 2.5:1 / 8 ms / 150 ms / makeup 1.5, pink room tone 0.0008 low-passed 3 kHz |
+| V1 | Chain | afftdn nr 12 / nf -50, high-pass 70 Hz, -2 dB at 250 Hz (Q 1), +1.5 dB at 2.5 kHz (Q 1.2), pink room tone 0.0008 low-passed 3 kHz. NO de-esser and NO compressor: see V5 |
 | V2 | Loudness | measured pass (ebur128) then ONE linear gain to -16 LUFS + limiter 0.5 dB under -1.5 dBTP. Single-pass `loudnorm` was tried first: its dynamic mode lifted quiet passages 6 dB (measured) |
 | V3 | Timing | untouched (no tempo, no trim): the polished file's length must match the raw one within 0.1 s, else the raw voice is kept |
 | V4 | Provider | unchanged: Chatterbox where `chatterbox_python` is set, else edge Emma +10% (CI). The GPU (RTX 3070 Ti 8 GB) had 1.6 GB free on 2026-12-05 (6.5 GB held by the PIS Indic ASR server), so CI keeps Emma |
+| V5 | Evidence for V1 | UTMOS-22 strong (predicted MOS, 1-5) on the same sentence, 2026-12-05, `output/quality_v3/voice_ab/`. Each step was removed in turn from the first chain; de-esser and compressor each lowered the score, so they were dropped |
+
+| Chain | Chatterbox | Edge Emma +10% |
+|---|---|---|
+| raw (loudness only) | 4.281 | 4.448 |
+| first chain (with de-esser + compressor) | 4.303 | 4.148 |
+| without de-esser | 4.391 | 4.369 |
+| without compressor | 4.382 | 4.291 |
+| without denoise | 4.127 | 4.210 |
+| gain only | 4.200 | 4.441 |
+| **V1 (no de-esser, no compressor)** | **4.436** | **4.433** |
+
+5-9 kHz energy against the full band: raw Chatterbox -16.5 dB, V1 -15.1 dB; raw Emma -19.1 dB,
+V1 -18.1 dB (about 1 dB more "s", from the presence lift). A light de-esser (i 0.2) changed
+neither number nor score. Gap floor: raw -120 dB (digital silence), V1 about -75 dB (room tone).

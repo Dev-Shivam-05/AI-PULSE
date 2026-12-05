@@ -2,9 +2,11 @@
 Voice polish (spec docs/spec/ai-pulse-quality-v3.md, "Voice").
 
 One ffmpeg pass over the narration, whichever provider spoke it, under `quality_v3`:
-a light FFT denoise, rumble high-pass, a small cut in the boxy low-mids, a small presence lift, a de-esser,
-gentle compression, a room-tone floor so sentence gaps are not digital silence, and
-loudness to -16 LUFS. Timing is untouched (no tempo, no trim), so word timings and
+a light FFT denoise, rumble high-pass, a small cut in the boxy low-mids, a small presence lift,
+a room-tone floor so sentence gaps are not digital silence, and loudness to -16 LUFS.
+There is no de-esser and no compressor: in a UTMOS ablation (2026-12-05) each of them LOWERED
+the predicted MOS of both voices (Chatterbox 4.44 -> 4.30 with both, Edge Emma 4.43 -> 4.15),
+and the TTS voices are already level, so compression only flattened them. Timing is untouched (no tempo, no trim), so word timings and
 scene durations measured on the raw voice stay valid.
 
 Fail soft: polish() returns the new path or None; the caller keeps the raw voice.
@@ -23,8 +25,6 @@ HIGHPASS_HZ = 70
 DENOISE = "afftdn=nr=12:nf=-50:tn=1"
 MUD_HZ, MUD_GAIN_DB = 250, -2.0
 PRESENCE_HZ, PRESENCE_GAIN_DB = 2500, 1.5   # below the 5-9 kHz sibilance band
-DEESS = "deesser=i=0.6:m=0.5:f=0.5:s=o"
-COMPRESS = "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150:makeup=1.5"
 ROOM_TONE_AMP = 0.0008            # pink noise, low-passed: a floor about 60 dB under the voice
 ROOM_TONE_LP_HZ = 3000
 TARGET_LUFS, TARGET_TP, TARGET_LRA = -16.0, -1.5, 11
@@ -35,8 +35,7 @@ def chain() -> str:
     """The voice's filter chain (before the room tone is mixed in). PURE."""
     return (f"{DENOISE},highpass=f={HIGHPASS_HZ},"
             f"equalizer=f={MUD_HZ}:t=q:w=1.0:g={MUD_GAIN_DB},"
-            f"equalizer=f={PRESENCE_HZ}:t=q:w=1.2:g={PRESENCE_GAIN_DB},"
-            f"{DEESS},{COMPRESS}")
+            f"equalizer=f={PRESENCE_HZ}:t=q:w=1.2:g={PRESENCE_GAIN_DB}")
 
 
 def polish_args(inp: str, out: str, seconds: float, gain_db: float | None = None) -> list[str]:
@@ -97,7 +96,7 @@ def polish(path: str, out: str | None = None) -> str | None:
         if abs(_seconds(out) - secs) > 0.1:      # timing must not move (word timings)
             print("   ⚠️ voice polish changed the length — raw voice kept")
             return None
-        print(f"   🎚️ voice polished (EQ, de-ess, compression, room tone, {TARGET_LUFS:.0f} LUFS)")
+        print(f"   🎚️ voice polished (denoise, EQ, room tone, {TARGET_LUFS:.0f} LUFS)")
         return out
     except Exception as e:  # noqa: BLE001
         print(f"   ⚠️ voice polish skipped: {str(e)[:120]}")

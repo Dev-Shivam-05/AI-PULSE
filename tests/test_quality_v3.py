@@ -153,9 +153,11 @@ def test_qv3_polish_args_measure_then_linear_gain():
     m = voicepolish.polish_args("in.wav", "out.wav", 12.0)
     g = m[m.index("-filter_complex") + 1]
     assert "ebur128" in g and m[-3:] == ["-f", "null", "-"]
-    for part in ("afftdn", "highpass=f=70", "equalizer=f=250", "deesser", "acompressor",
+    for part in ("afftdn", "highpass=f=70", "equalizer=f=250", "equalizer=f=2500",
                  "anoisesrc=color=pink", "duration=12.000", "normalize=0"):
         assert part in g, part
+    # the UTMOS ablation dropped both (each lowered predicted MOS for both voices)
+    assert "deesser" not in g and "acompressor" not in g
     r = voicepolish.polish_args("in.wav", "out.wav", 12.0, gain_db=3.25)
     g2 = r[r.index("-filter_complex") + 1]
     assert "volume=3.25dB" in g2 and "alimiter" in g2 and "loudnorm" not in g2 and r[-1] == "out.wav"
