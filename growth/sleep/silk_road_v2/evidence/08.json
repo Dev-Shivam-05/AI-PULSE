@@ -1,0 +1,213 @@
+{
+  "chapter": 8,
+  "title": "The Long Road Grows Quiet",
+  "second_sources": [
+    {"name": "Encyclopaedia Britannica, Silk Road (archived copy, Nov 2024 revision)", "url": "https://www.britannica.com/topic/Silk-Road-trade-route"},
+    {"name": "National Geographic Education, Silk Road (encyclopedic entry)", "url": "https://education.nationalgeographic.org/resource/silk-road/"},
+    {"name": "UNESCO Silk Roads Programme, About the Silk Roads", "url": "https://en.unesco.org/silkroad/about-silk-roads"},
+    {"name": "UNESCO World Heritage Centre, Silk Roads: the Routes Network of Chang'an-Tianshan Corridor", "url": "https://whc.unesco.org/en/list/1442/"},
+    {"name": "Asia Society, Geographical Setting of the Silk Roads", "url": "https://asiasociety.org/node/13210"},
+    {"name": "University of Washington, Silk Road Seattle: Silk Road Trade Routes", "url": "https://depts.washington.edu/silkroad/exhibit/trade/essay.html"},
+    {"name": "University of Washington, Silk Road Seattle: Dunhuang military", "url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html"},
+    {"name": "UNESCO Silk Roads Programme, Mashhad", "url": "https://en.unesco.org/silkroad/content/mashhad"},
+    {"name": "UNESCO Silk Roads Programme, Did You Know?: The Silk Roads Glass Trade in China and South East Asia", "url": "https://en.unesco.org/silkroad/content/did-you-know-silk-roads-glass-trade-china-and-south-east-asia"}
+  ],
+  "claims": [
+    {
+      "claim": "The Silk Road was a network of Asian trade routes active from the second century BCE until the mid-15th century.",
+      "wikipedia": "a network of Asian trade routes active from the second century BCE until the mid-15th century",
+      "second": {"url": "https://education.nationalgeographic.org/resource/silk-road/", "quote": "from when the Han dynasty of China opened trade in 130 B.C.E. until 1453 C.E."},
+      "action": "kept",
+      "note": "UNESCO WHC 1442 says the Tianshan corridor 'remained in use as a major trade route until the 16th century'; end date is a convention, kept as Wikipedia + NatGeo agree."
+    },
+    {
+      "claim": "It spanned more than 6,400 kilometers of difficult terrain.",
+      "wikipedia": "Spanning over 6,400 km (4,000 mi) on land",
+      "second": {"url": "https://www.britannica.com/topic/Silk-Road-trade-route", "quote": "the 4,000-mile (6,400-km) road, actually a caravan tract"},
+      "action": "kept",
+      "note": "Asia Society: 'The terrain of the Silk Road was difficult'."
+    },
+    {
+      "claim": "The name 'Silk Road' became known only in the late 19th century, long after the first caravans set out.",
+      "wikipedia": "first popularized in 1877 by Ferdinand von Richthofen ... However, the term itself had been in use in decades prior",
+      "second": {"url": "https://depts.washington.edu/silkroad/exhibit/trade/essay.html", "quote": "Ferdinand von Richthofen labeled numerous primary and secondary overland routes ... in the late nineteenth century"},
+      "action": "corrected",
+      "note": "Was 'only coined in the late 19th century, long after the caravans had stopped moving'. Wikipedia's own body says the term was used decades before 1877, and UNESCO says caravanserais were built 'until as late as the 19th century', so caravans had not stopped. Now 'became known', and the contrast is with the start of the routes."
+    },
+    {
+      "claim": "The route takes its name from the lucrative trade in silk, a fabric first made in China.",
+      "wikipedia": "derives its name from the highly lucrative trade of silk textiles that were primarily produced in China",
+      "second": {"url": "https://en.unesco.org/silkroad/about-silk-roads", "quote": "Silk is a textile of ancient Chinese origin ... Regarded as an extremely high value product ... one of the early impetuses for the development of trading routes"},
+      "action": "kept",
+      "note": "Light rewording."
+    },
+    {
+      "claim": "By the first century CE, Chinese silk was widely sought after in Rome.",
+      "wikipedia": "By the first century CE, Chinese silk was widely sought after in Rome, Egypt, and Greece.",
+      "second": {"url": "https://en.unesco.org/silkroad/about-silk-roads", "quote": "during the 1st century BCE, silk was introduced to the Roman Empire, where it was considered an exotic luxury that became extremely popular"},
+      "action": "corrected",
+      "note": "Egypt and Greece dropped: no second source found for them."
+    },
+    {
+      "claim": "Silk was a fabric of immense value (atmospheric framing: shimmering as it traveled west).",
+      "wikipedia": "highly lucrative trade of silk textiles",
+      "second": {"url": "https://www.britannica.com/topic/Silk-Road-trade-route", "quote": "Silk went westward"},
+      "action": "corrected",
+      "note": "'traveled across the world' narrowed to 'traveled west'."
+    },
+    {
+      "claim": "Other prized goods from the East included tea and porcelain.",
+      "wikipedia": "Other lucrative commodities from the East included tea, dyes, perfumes, and porcelain",
+      "second": {"url": "https://education.nationalgeographic.org/resource/silk-road/", "quote": "Other favorite commodities from Asia included jade and other precious stones, porcelain, tea, and spices."},
+      "action": "corrected",
+      "note": "Dyes and perfumes cut: not in the second source."
+    },
+    {
+      "claim": "Under the Han emperors, the Great Wall and its watchtowers were extended westward, and they kept watch over the road.",
+      "wikipedia": "The Chinese took great interest in the security of their trade products, and extended the Great Wall of China to ensure the protection of the trade route.",
+      "second": {"url": "https://depts.washington.edu/silkroad/cities/china/dh/dhmil.html", "quote": "The Han emperors, especially beginning with Wu-Ti (141-87 BCE) extended the wall and its network of watchtowers"},
+      "action": "corrected",
+      "note": "Script gave no time and made trade protection the sole purpose. UW frames the westward push as a campaign against the Xiongnu nomads; UNESCO WHC 1442 lists Great Wall sections and beacon towers on the corridor and says posthouses and beacon towers 'facilitated trade'. Placed under the Han, purpose softened to 'kept watch over the road'."
+    },
+    {
+      "claim": "No single ruler held the whole network, and security was sparse in many remote areas.",
+      "wikipedia": "The network was highly decentralized, and security was sparse",
+      "second": {"url": "https://education.nationalgeographic.org/resource/silk-road/", "quote": "With no one government to provide upkeep, the roads were typically in poor condition."},
+      "action": "kept",
+      "note": "Reworded 'highly decentralized' in plain words."
+    },
+    {
+      "claim": "Travelers faced the constant threat of bandits and raiders.",
+      "wikipedia": "travelers faced constant threats of banditry and nomadic raiders",
+      "second": {"url": "https://education.nationalgeographic.org/resource/silk-road/", "quote": "Robbers were common."},
+      "action": "corrected",
+      "note": "Dropped 'who lurked in the shadows' and 'nomadic'; second source says robbers."
+    },
+    {
+      "claim": "Few people traveled the entire length; goods passed along a succession of middlemen at stopping points.",
+      "wikipedia": "Few individuals traveled the entire length of the Silk Road, instead relying on a succession of middlemen based at various stopping points along the way.",
+      "second": {"url": "https://www.britannica.com/topic/Silk-Road-trade-route", "quote": "Few persons traveled the entire route, and goods were handled in a staggered progression by middlemen."},
+      "action": "corrected",
+      "note": "Cut the invented reason 'for it was a journey too long and too dangerous for one person'."
+    },
+    {
+      "claim": "In this relay trade, goods changed hands many times.",
+      "wikipedia": "\"relay trade\" in which goods changed \"hands many times before reaching their final destinations\"",
+      "second": {"url": "https://whc.unesco.org/en/list/1442/", "quote": "transported over vast distances ... and probably by a string of different merchants"},
+      "action": "kept",
+      "note": "NatGeo also: 'a host of middlemen and trading posts along the way'."
+    },
+    {
+      "claim": "Two important Silk Road paths from Merv went through Nisa and Sarakhs and joined in Mashhad.",
+      "wikipedia": "Two important Silk Road paths from Merv went through Nisa and Sarakhs. They joined together in Mashhad",
+      "second": {"url": "", "quote": "No non-Wikipedia source found for this junction."},
+      "action": "cut",
+      "note": "UNESCO says Mashhad is 'not an ancient city' and grew around a 9th-century shrine, so placing an ancient junction there is doubtful."
+    },
+    {
+      "claim": "Mashhad, in Khurasan, became a great center of pilgrimage and trade where merchants passing along these routes rested.",
+      "wikipedia": "Mashhad, a big religious and trade city in Khurasan",
+      "second": {"url": "https://en.unesco.org/silkroad/content/mashhad", "quote": "holds the most sacred religious shrine in all of Iran ... a vital resting point and trade centre for the many merchants who passed along the same routes"},
+      "action": "corrected",
+      "note": "'became' avoids implying it was a great city in early Silk Road times."
+    },
+    {
+      "claim": "The old road went from Mashhad to Nishapur along the edge of the Dasht-e Kevir desert (salt flats).",
+      "wikipedia": "went from Mashhad to Nishapur, then along the edge of the Dasht-e Kevir desert and the Alborz Mountains",
+      "second": {"url": "", "quote": "No non-Wikipedia source found."},
+      "action": "cut",
+      "note": "Also the salt-flat description that hung on it."
+    },
+    {
+      "claim": "The overland Silk Road divided into northern and southern routes bypassing the Taklamakan Desert and Lop Nur.",
+      "wikipedia": "divided into northern and southern routes bypassing the Taklamakan Desert and Lop Nur",
+      "second": {"url": "https://asiasociety.org/node/13210", "quote": "whether to skirt the fierce Taklamakan Desert along the northern or along the southern rim of the Tarim Basin"},
+      "action": "corrected",
+      "note": "Merged into the Kashgar sentence; Lop Nur dropped (no second source as placed). Wikipedia also used 'northern route' for the whole road from Chang'an and 'southern route' for the Karakoram road, which made the script contradict itself; terms now 'the road', 'one route ... one route', 'another way'."
+    },
+    {
+      "claim": "The road began at Chang'an, an ancient capital of China now called Xi'an.",
+      "wikipedia": "The northern route started at Chang'an (now called Xi'an), an ancient capital of China",
+      "second": {"url": "https://www.britannica.com/topic/Silk-Road-trade-route", "quote": "Originating at Xi'an (Sian), the 4,000-mile (6,400-km) road"},
+      "action": "kept",
+      "note": "UW Silk Road Seattle: 'the Chinese capitals at Ch'ang-an (modern Xi'an)'."
+    },
+    {
+      "claim": "From there it travelled northwest through Gansu.",
+      "wikipedia": "The northern route travelled northwest through the Chinese province of Gansu from Shaanxi Province",
+      "second": {"url": "https://asiasociety.org/node/13210", "quote": "Gansu Corridor ... forms in effect a narrow funnel through which all trade passed on the Silk Road into and out of China"},
+      "action": "kept",
+      "note": "Britannica: 'followed the Great Wall of China to the northwest'. Shaanxi dropped as redundant."
+    },
+    {
+      "claim": "Routes followed the mountains north and south of the Taklamakan Desert and rejoined at Kashgar.",
+      "wikipedia": "two of them following the mountain ranges to the north and south of the Taklamakan Desert to rejoin at Kashgar",
+      "second": {"url": "https://asiasociety.org/node/13210", "quote": "Either way, the route converges again at Kashgar, at the foot of the Pamir Mountains"},
+      "action": "kept",
+      "note": "UW: 'to Kashgar, where the southern route reconnects'."
+    },
+    {
+      "claim": "Another route went north of the Tian Shan mountains through Turpan (Talgar and Almaty).",
+      "wikipedia": "the other going north of the Tian Shan mountains through Turpan, Talgar, and Almaty",
+      "second": {"url": "https://asiasociety.org/node/13210", "quote": "go northwest through Hami, Turfan and Urumqi, traveling north of the Tian (Heavenly) Mountains"},
+      "action": "corrected",
+      "note": "Talgar and Almaty dropped (fewer names; not in the second source)."
+    },
+    {
+      "claim": "West of Kashgar the routes split again; a southern branch went via Erkeshtam and the Alay Valley toward Termez and Balkh.",
+      "wikipedia": "The routes split again west of Kashgar, with a southern branch heading down Erkeshtam and the Alay Valley towards Termez (in modern Uzbekistan) and Balkh (Afghanistan)",
+      "second": {"url": "https://asiasociety.org/node/13210", "quote": "Still another branch route took a more southerly pass through the Pamirs, and went on to Bactria"},
+      "action": "corrected",
+      "note": "Script dropped 'west of Kashgar', so the branch read as part of the Tian Shan route (wrong relation). Restored the split at Kashgar; kept only Balkh (ancient Bactra); Erkeshtam, Alay Valley and Termez dropped."
+    },
+    {
+      "claim": "Another branch crossed the Torugart Pass to Kokand in the Fergana Valley.",
+      "wikipedia": "the other travelled through Torugart Pass to Kokand in the Fergana Valley",
+      "second": {"url": "https://asiasociety.org/node/13210", "quote": "Kashgar ... where the route crosses the Turugart Pass leading to Kokand and points west"},
+      "action": "kept",
+      "note": "Cut the descriptive 'valleys deep and green' and 'narrow gateway ... beauty and danger' lines, which described real places without a source."
+    },
+    {
+      "claim": "The northern Silk Road brought dates, saffron and pistachios from Persia; frankincense, aloes and myrrh from Somalia; sandalwood from India to China.",
+      "wikipedia": "dates, saffron powder and pistachio nuts from Persia; frankincense, aloes and myrrh from Somalia; sandalwood from India",
+      "second": {"url": "", "quote": "No non-Wikipedia source found for this list as placed (the Wikipedia quote comes from a single popular source)."},
+      "action": "cut",
+      "note": "Also cut the attached claim that the aromatics were used in rituals and medicines."
+    },
+    {
+      "claim": "Glass from the lands of the west made the long journey east to China.",
+      "wikipedia": "glass bottles from Egypt",
+      "second": {"url": "https://en.unesco.org/silkroad/content/did-you-know-silk-roads-glass-trade-china-and-south-east-asia", "quote": "glassware was imported to China from regions to the West ... Sasanian (224-651 CE) glassware ... brought to China via the overland Silk Roads"},
+      "action": "corrected",
+      "note": "'from Egypt' widened to 'from the lands of the west'; UNESCO names the Mediterranean, the Iranian Plateau and Arabia."
+    },
+    {
+      "claim": "In exchange, the caravans carried silk (brocade, lacquer-ware, porcelain) away from China.",
+      "wikipedia": "In exchange, the caravans sent back bolts of silk brocade, lacquer-ware, and porcelain.",
+      "second": {"url": "https://www.britannica.com/topic/Silk-Road-trade-route", "quote": "Silk went westward"},
+      "action": "corrected",
+      "note": "Lacquer-ware and porcelain dropped for this overland northern road: UNESCO notes Chinese ceramics were traded mostly by sea from the 8th century; no second source for the list as placed."
+    },
+    {
+      "claim": "A southern way ran from China through the Karakoram mountains.",
+      "wikipedia": "The southern route or Karakoram route was mainly a single route from China through the Karakoram mountains",
+      "second": {"url": "https://depts.washington.edu/silkroad/exhibit/trade/essay.html", "quote": "Capillary routes through the Karakoram mountains directly linked the silk routes of eastern Central Asia"},
+      "action": "corrected",
+      "note": "'The southern route' renamed 'Another way' so it is not confused with the southern-rim route around the Taklamakan. Britannica: a paved highway now connects Pakistan and Xinjiang."
+    },
+    {
+      "claim": "The network facilitated an unprecedented exchange of religious, philosophical and scientific thought.",
+      "wikipedia": "the network facilitated an unprecedented exchange of religious (especially Buddhist), philosophical, and scientific thought",
+      "second": {"url": "https://en.unesco.org/silkroad/about-silk-roads", "quote": "the widespread transmission of knowledge, ideas, cultures and beliefs ... Science, arts and literature ... were thus shared"},
+      "action": "corrected",
+      "note": "Now 'the roads carried religions, ideas and science'; 'unprecedented' dropped as unprovable. Also cut 'Ideas traveled as quickly as goods' (speed claim)."
+    },
+    {
+      "claim": "These items moved slowly, carried by people who knew the dangers of the road well.",
+      "wikipedia": "(no direct statement)",
+      "second": {"url": "", "quote": "Not checked as a sourced fact."},
+      "action": "cut",
+      "note": "Implied historical fact with no source."
+    }
+  ]
+}

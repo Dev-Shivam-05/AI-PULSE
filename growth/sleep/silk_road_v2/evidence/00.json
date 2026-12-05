@@ -1,0 +1,188 @@
+{
+  "chapter": 0,
+  "title": "The Gates of Chang'an",
+  "second_sources": [
+    {"name": "Shaanxi Provincial Government - Chang'an, the First International Metropolis in Chinese History", "url": "https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595633.html"},
+    {"name": "Xie Libin (2024), A Study of Military Defense in the Ancient Chinese City of Chang'an During the Han Dynasty, MINDEN Journal of History and Archaeology 1(1), Universiti Sains Malaysia", "url": "https://ejournal.usm.my/mjha/article/download/4780/5349"},
+    {"name": "UNESCO World Heritage Centre - Silk Roads: the Routes Network of Chang'an-Tianshan Corridor", "url": "https://whc.unesco.org/en/list/1442"},
+    {"name": "UNESCO World Heritage Centre - Mausoleum of the First Qin Emperor", "url": "https://whc.unesco.org/en/list/441"},
+    {"name": "Shaanxi Provincial Government - Weiyang Palace Site", "url": "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171219_1595472_wap.html"},
+    {"name": "Shaanxi Provincial Government - Banpo Museum", "url": "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171221_1595503_wap.html"},
+    {"name": "University of Washington, Silk Road Seattle (D. Waugh) - Chang'an (Xi'an)", "url": "https://depts.washington.edu/silkroad/cities/china/xian/xian.html"},
+    {"name": "China Ministry of Culture, chinaculture.org - Capital of the Western Han Dynasty", "url": "https://en.chinaculture.org/library/2008-01/15/content_39349.htm"},
+    {"name": "Chinese Civilisation Centre, chiculture.org.hk - Han palaces", "url": "https://chiculture.org.hk/en/china-five-thousand-years/3446"},
+    {"name": "Chen Xiao-ming (2021), Exploring the Root of Chinese Traditional Garden Culture, Atlantis Press ASSEHR vol. 543", "url": "https://atlantis-press.com/article/125955187.pdf"},
+    {"name": "Magli, G., Royal Mausoleums of the Western-Han and of the Song Chinese Dynasties: A Contextual Approach (Politecnico di Milano repository; read via search abstract, PDF returned 403)", "url": "https://re.public.polimi.it/retrieve/e0c31c0e-5040-4599-e053-1705fe0aef77/11311-1077449%20Magli.pdf"},
+    {"name": "Malabarba and Pezzetti (2021), Xi'an's Fragile Urban Form inside the Ming City Wall, University of Strathclyde", "url": "https://strathprints.strath.ac.uk/80494/1/Malabarba_Pezzetti_ISFU_2021_Xians_fragile_urban_form_inside_the_Ming_City_Wall.pdf"}
+  ],
+  "claims": [
+    {
+      "claim": "The site has held human life since the Neolithic Yangshao culture.",
+      "wikipedia": "has been inhabited since Neolithic times, when the Yangshao culture had a major center at Banpo",
+      "second": {"url": "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171221_1595503_wap.html", "quote": "The Banpo Site is a typical Neolithic matriarchal community of the Yangshao Culture dating back about 6,000 years."},
+      "action": "kept",
+      "note": "Direction of Banpo (south vs east) not stated in the script, so no conflict."
+    },
+    {
+      "claim": "Liu Bang's court moved here in 200 BC and he chose the Changle Palace as his seat of power.",
+      "wikipedia": "Liu Bang moved his court to the Changle Palace in 200 BC, soon after the establishment of the Western Han.",
+      "second": {"url": "https://chiculture.org.hk/en/china-five-thousand-years/3446", "quote": "Emperor Gaozu (Liu Bang ...) generally dealt with state affairs here [Changle Palace]; Shaanxi gov: Liu moved the capital to Guanzhong and built Chang'an on the original Changle Palace of Qin."},
+      "action": "corrected",
+      "note": "Kept Changle as his seat; dropped the exact year 200 BC (second sources give 202-200 BC or only 'from 202 BC'). Now 'soon after the Han dynasty is founded'."
+    },
+    {
+      "claim": "The broad avenues were lined with locust, poplar and cypress trees.",
+      "wikipedia": "The wide main avenues were lined with locust, poplar, cypress, and other trees.",
+      "second": {"url": "https://en.chinaculture.org/library/2008-01/15/content_39349.htm", "quote": "The city had eight main avenues, each forty-five meters in width."},
+      "action": "corrected",
+      "note": "Broad avenues confirmed; tree species not found in any accessible non-Wikipedia source, so the trees were cut."
+    },
+    {
+      "claim": "An arsenal stood between the two great palaces, guarding the imperial heart.",
+      "wikipedia": "An arsenal was placed directly between the two palaces to protect them and the nascent city.",
+      "second": {"url": "https://ejournal.usm.my/mjha/article/download/4780/5349", "quote": "an armory could also be found ... between Changle Palace in the city's center and Weiyang Palace"},
+      "action": "kept",
+      "note": "Named the two palaces so 'the two great palaces' has a referent."
+    },
+    {
+      "claim": "Streets were set at a two-degree angle to the palaces.",
+      "wikipedia": "constructed at a 2 degree difference in alignment from the grid used within the palaces",
+      "second": {"url": "", "quote": "No non-Wikipedia source found."},
+      "action": "cut",
+      "note": "No second source."
+    },
+    {
+      "claim": "Walls begun by Liu Ying in 195 BC and completed in September 191 BC.",
+      "wikipedia": "Liu Bang's son and successor Liu Ying ... began work on the city walls. He completed the walls in September 191 BC",
+      "second": {"url": "https://en.chinaculture.org/library/2008-01/15/content_39349.htm", "quote": "it was not until the reign of Emperor Hui Di (194-187 BC) that the walls ... were constructed, taking five years to complete"},
+      "action": "corrected",
+      "note": "Builder confirmed (Liu Ying = Emperor Hui); exact start/end dates differ between sources (195 vs 194 BC), so dates replaced with 'over several years, after the first palaces are already standing'."
+    },
+    {
+      "claim": "Hundreds of thousands of workers built the walls in thirty-day corvees.",
+      "wikipedia": "having used 146,000-290,000 workers serving 30-day corvees, as well as 20,000 convicts",
+      "second": {"url": "https://ctext.org/han-shu/hui-di-ji", "quote": "Page blocked (403/anti-scrape); only a search-engine summary was seen, not the text itself."},
+      "action": "cut",
+      "note": "Could not read a second source directly. Number-dense; cut."
+    },
+    {
+      "claim": "A common theory says the wall's curve echoes the Little Dipper.",
+      "wikipedia": "led to a common theory that the wall attempted to mimic the Little Dipper asterism",
+      "second": {"url": "https://re.public.polimi.it/retrieve/e0c31c0e-5040-4599-e053-1705fe0aef77/11311-1077449%20Magli.pdf", "quote": "historical sources report that the circuit wall of the capital was inspired by the stylized form of two constellations, the Northern Dipper (Ursa Major), and the Southern Dipper (essentially our Sagittarius)"},
+      "action": "corrected",
+      "note": "Error copied from Wikipedia: the traditional account names the Northern (Big) Dipper and Southern Dipper, not the Little Dipper. Now 'the shape of the Dipper stars'. Irregular, bending walls confirmed by Xie 2024 (south, west and north walls zigzagged)."
+    },
+    {
+      "claim": "Weiyang Palace covered 4.8 square kilometres, nearly seven times the size of the later Forbidden City.",
+      "wikipedia": "covering 4.8 km2 (1,200 acres) - nearly seven times larger than the Forbidden City",
+      "second": {"url": "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171219_1595472_wap.html", "quote": "The palace occupied 4.84 square kilometers, about seven times the size of the Forbidden City in Beijing."},
+      "action": "corrected",
+      "note": "Both confirmed; dropped the area figure to reduce numbers, kept 'about seven times'. Located inside the walls (UNESCO: southwest corner of the Han capital)."
+    },
+    {
+      "claim": "Xiao He began the renovation that turned the Zhangtai Palace into the Weiyang Palace.",
+      "wikipedia": "Xiao He had already begun renovating the Zhangtai Palace ... as the 5x7 li Weiyang Palace",
+      "second": {"url": "https://ejournal.usm.my/mjha/article/download/4780/5349", "quote": "While constructing Weiyang Palace, Xiao He ... founded Taicang"},
+      "action": "corrected",
+      "note": "Xiao He building Weiyang confirmed; the Zhangtai origin was not found in a second source and was dropped."
+    },
+    {
+      "claim": "In time, two-thirds of the city's area was filled with imperial buildings.",
+      "wikipedia": "the area within the city walls was fully two-thirds occupied by imperial palaces",
+      "second": {"url": "https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595633.html", "quote": "the large-sized palace complexes taking more than 2/3 of its entire coverage"},
+      "action": "corrected",
+      "note": "Confirmed; reworded to 'most of the space inside the walls' to cut a number."
+    },
+    {
+      "claim": "The centre of the imperial park held a recreation of the three islands of the immortals (script placed it inside the walls by context).",
+      "wikipedia": "In 120 BC, Shanglin Park ... was turned into an imperial park again. In the center of the park was a recreation of the three islands of the immortals",
+      "second": {"url": "https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595633.html", "quote": "Outside Chang'an City there was a massive imperial garden called Shanglin Garden. (Chen 2021: the One Pond with Three Hills rule was formed in the Han Dynasty when the Jianzhang Palace was built; Taiye Pond was in the west of ancient Chang'an)"},
+      "action": "corrected",
+      "note": "Wrong place: the script's paragraph opened 'The walls enclose a world...' and put the park inside them. Now 'Beyond the walls lies a vast imperial park. Under Emperor Wu...'."
+    },
+    {
+      "claim": "'One pond, three hills' became a pattern in Chinese gardens.",
+      "wikipedia": "This became a theme in Chinese gardening, with the idea of 'one pond, three hills'",
+      "second": {"url": "https://atlantis-press.com/article/125955187.pdf", "quote": "the idea of One Pond with Three Hills had gradually turned into the major layout pattern for ancient Chinese imperial palaces and private gardens"},
+      "action": "kept",
+      "note": ""
+    },
+    {
+      "claim": "We walk past the site where the First Emperor's mausoleum and Terracotta Army lie to the east.",
+      "wikipedia": "The First Emperor's mausoleum and its Terracotta Army lay beside Mount Li to its east.",
+      "second": {"url": "https://whc.unesco.org/en/list/441", "quote": "Located at the northern foot of Lishan Mountain, 35 kilometers northeast of Xi'an"},
+      "action": "corrected",
+      "note": "Wrong place: we cannot walk past a site 35 km away. Now 'Far to the east, at the foot of Mount Li'."
+    },
+    {
+      "claim": "City population recorded as 246,200 in the AD 2 census.",
+      "wikipedia": "By the AD 2 census, the population of the walled city was recorded as 246,200 in 80,000 households",
+      "second": {"url": "https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595633.html", "quote": "With a population of more than 500,000 (different figure, different basis)"},
+      "action": "cut",
+      "note": "No second source confirms the census figure; the one found gives a different number. Sentence was also a grammatical fragment."
+    },
+    {
+      "claim": "The same census counted 682,000 people across the metropolitan region.",
+      "wikipedia": "the population of the entire metropolitan region reckoned as 682,000",
+      "second": {"url": "", "quote": "No non-Wikipedia source found."},
+      "action": "cut",
+      "note": "No second source."
+    },
+    {
+      "claim": "Much of the population belonged to the scholar gentry, rather than workshops.",
+      "wikipedia": "Much of this population consisted of the scholar gentry class whose education was being sponsored by their wealthy aristocratic families.",
+      "second": {"url": "", "quote": "No non-Wikipedia source found (Shaanxi gov only says Chang'an had the most advanced education and culture)."},
+      "action": "cut",
+      "note": "No second source; 'rather than the clang of workshops' also leaned on the misread 'consumer city'."
+    },
+    {
+      "claim": "The Ming dynasty raised walls around the former Sui and Tang palace district.",
+      "wikipedia": "the Ming settled on Xi'an and erected its city walls around the former Sui and Tang palace district",
+      "second": {"url": "https://strathprints.strath.ac.uk/80494/1/Malabarba_Pezzetti_ISFU_2021_Xians_fragile_urban_form_inside_the_Ming_City_Wall.pdf", "quote": "The former Tang Imperial Palace became the only inhabited area ... unchanged until 1368, when the Ming dynasty enlarged it northward and eastward, extending and restoring the existing walls"},
+      "action": "kept",
+      "note": "Moved after the Tang paragraph so the chapter runs in time order (the script said 'Before that, around 750 AD' after the Ming)."
+    },
+    {
+      "claim": "The Ming walls enclosed about an eighth of the medieval city.",
+      "wikipedia": "an area about an eighth the size of the medieval city at its height",
+      "second": {"url": "https://strathprints.strath.ac.uk/80494/1/Malabarba_Pezzetti_ISFU_2021_Xians_fragile_urban_form_inside_the_Ming_City_Wall.pdf", "quote": "Ming city grew from the former Tang Imperial Palace area (much smaller than the Tang city); other sources give about one-seventh (12 vs 84 km2)."},
+      "action": "corrected",
+      "note": "Ratio varies (1/7 vs 1/8); now 'much smaller than the Tang city once was'."
+    },
+    {
+      "claim": "Around 750 AD the Tang city was called a 'million-man city'.",
+      "wikipedia": "Around 750 AD, Chang'an was called a 'million-man city' in Chinese records",
+      "second": {"url": "https://depts.washington.edu/silkroad/cities/china/xian/xian.html", "quote": "occupying some 84 sq. km. with around one million inhabitants ... Chang'an was the most populous, cosmopolitan, and civilized city in the world (mid-eighth century)"},
+      "action": "kept",
+      "note": ""
+    },
+    {
+      "claim": "(Tang) Chang'an served as the cosmopolitan eastern terminus of the overland Silk Road.",
+      "wikipedia": "Subsequently [after Zhang Qian, under Emperor Wu], Chang'an was ... the cosmopolitan eastern terminus of the overland Silk Road.",
+      "second": {"url": "https://whc.unesco.org/en/list/1442", "quote": "Starting on the Loess plateau at Chang'an, the central capital of China in the Han and Tang Dynasties, the routes ... passed westwards through the Hosi Corridor ... to the Yumen Pass of Dunhuang."},
+      "action": "corrected",
+      "note": "Wrong time: Wikipedia places this in the Han; the script attached it to 750 AD. Now 'Under the Han ... eastern end of the overland Silk Road', with 'cosmopolitan' kept for the Tang (UW source)."
+    },
+    {
+      "claim": "The city was more a consumer of culture than a centre of manufacturing.",
+      "wikipedia": "It was a consumer city, a city whose existence was not primarily predicated upon manufacturing or trade but upon its role as the political and military center of China.",
+      "second": {"url": "", "quote": "No non-Wikipedia source found."},
+      "action": "cut",
+      "note": "Misreads the economic term 'consumer city' as 'consumer of culture', and moved it from Han to Tang. Cut."
+    },
+    {
+      "claim": "The Han capital lay five kilometres northwest of Ming and Qing Xi'an, inside the modern city.",
+      "wikipedia": "The Han capital was located 5 km (3 mi) northwest of Xi'an under the Ming and Qing, although the modern city has expanded to include it.",
+      "second": {"url": "https://ejournal.usm.my/mjha/article/download/4780/5349", "quote": "on the south bank of the Wei River, which is now the northwest area of Xi'an City"},
+      "action": "corrected",
+      "note": "Direction and inclusion in the modern city confirmed; distance figure dropped (other sources say 3 km)."
+    },
+    {
+      "claim": "The path ahead leads west through the Hexi Corridor toward the oasis of Dunhuang.",
+      "wikipedia": "(Not in this chapter's article; transition to the next chapter.)",
+      "second": {"url": "https://whc.unesco.org/en/list/1442", "quote": "the routes of the Tian-shan corridor passed westwards through the Hosi Corridor across the Qin and Qilian Mountains to the Yumen Pass of Dunhuang"},
+      "action": "kept",
+      "note": "Transition line only; added 'west'. Covered by the next chapter's own source."
+    }
+  ]
+}
