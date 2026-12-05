@@ -93,7 +93,7 @@ report, the Great Wall evidence and the plan update.
 - Starward's next topic is "How Do Stars Form and Die?". Week 3 rows (Sun 20 Dec) are next for all
   three channels.
 
-## A6 - one Short from each 16 Dec long (6 Dec, 05:25 IST)
+## A6 - one Short from each 16 Dec long (6 Dec, 05:22 IST)
 
 Status: all three Shorts built and QA'd. **Two are scheduled; Chronicle Lane refused with
 `uploadLimitExceeded`**, so its Short is kept on disk. No token error, no browser login, nothing public.
