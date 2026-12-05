@@ -348,12 +348,14 @@ def kept_images(plan: dict, work: Path, i: int) -> list[dict]:
     order = (plan.get("image_order") or {}).get(str(i))
     if order:
         # a hand-picked list may borrow stills from other chapters (prefix match on the
-        # file name, as the review sheet prints the first 8 characters)
+        # file name, as the review sheet prints the first 8 characters). It is a SEQUENCE:
+        # a repeat is kept on purpose, so a still can be placed under the sentence it shows
+        # (de-duplicating made the list cycle and put pictures on the wrong sentences).
         every = [c for lst in manifest.values() for c in lst if c["file"] not in reject]
         out = []
         for f in order:
             hit = next((c for c in every if c["file"].startswith(f)), None)
-            if hit and hit not in out:
+            if hit:
                 out.append(hit)
         return out
     return [c for c in (manifest.get(str(i)) or []) if c["file"] not in reject]
