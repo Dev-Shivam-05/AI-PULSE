@@ -1,8 +1,8 @@
 # Director report A1 - Shorts pace, OpenMAIC, merges, live - 2026-12-05, 22:10 IST
 
 ## Do these first (in this order)
-1. **Before 15:00 IST on 6 Dec:** push the ToolDojo swap (command 1 in section 3).
-2. **Before 08:45 IST on 6 Dec (optional):** swap the one remaining Starward Short (section 1).
+1. **Before 08:45 IST on 6 Dec (optional):** swap the one remaining Starward Short (section 1).
+2. **Before 15:00 IST on 6 Dec:** push the ToolDojo swap (command 1 in section 3).
 3. Merge, then fix the live (sections 3 and 4).
 
 ## 1. Shorts are now 2% slower
