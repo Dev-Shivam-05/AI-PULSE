@@ -3,14 +3,20 @@
     py -3 growth/sleep_edition.py --clones E:/House/E/YOUTUBE/AI-PULSE-clones \
         --plan growth/sleep/silk_road.json --work C:/a2work/silk_road [--stage all]
 
-Stages (each caches its artifact in --work, so a rerun resumes): ground, script, check,
-audio, images, render, qa. Nothing is uploaded.
+Stages (each caches its artifact in --work, so a rerun resumes): ground, facts, script,
+check, audio, images, render, meta, qa. Nothing is uploaded.
 
 Why it is built this way (docs/strategy/MONETIZATION-1206.md, section 4):
-- One chapter = one Wikipedia article. The writer sees only that article, and a checker
-  then lists every sentence the article does not support; those sentences are DROPPED, and
-  any sentence with a number that is not in the article is dropped too. The release gate
-  held 5 Chronicle Lane videos for false claims, so accuracy is the binding constraint.
+- One chapter = one Wikipedia article. Facts are extracted with a verbatim quote that must
+  string-match the article; the writer sees only those facts; a checker drops sentences the
+  facts do not support, and code drops any number not in the facts. The release gate held
+  5 Chronicle Lane videos for false claims, so accuracy is the binding constraint.
+- THAT IS NOT ENOUGH ON ITS OWN (measured on the Silk Road pilot, 2026-12-05): after all of
+  it an independent read still found 8 high errors per 9 chapters - facts moved to the wrong
+  time or place, two facts merged into a false sequence, manuscripts called frescoes, an
+  inverted outcome, and errors copied from the article itself. A quote proves the article
+  says it, not that the script uses it correctly. A full read against the sources (and a
+  second source) is mandatory before any upload; the pilot's record is AUDIT.md in --work.
 - Never a stitch of existing explainers (reused-content policy): every chapter is written
   new for slow, calm listening (105-125 words a minute).
 - Stills come only from Wikimedia Commons / the article itself with a free licence
