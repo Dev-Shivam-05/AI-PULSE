@@ -133,6 +133,7 @@ def judge_stills(items: list, subject: str, asker=None) -> list:
             "about. A generic landscape or plant, a random street or statue, an unrelated map, "
             "another era or another topic is false. A flat political or flag-coloured country map "
             "is false unless it shows the very region and period of the narration.\n"
+            f"{STILL_ERA_RULE}\n"
             "'text_heavy' is true if it is a diagram, chart, labelled map, document, poster or "
             "screenshot where words must be read to understand it.\n"
             'Return ONLY JSON {"frames":[{"n":1,"shows":"<max 8 words>","relevant":true|false,'
@@ -145,6 +146,13 @@ def judge_stills(items: list, subject: str, asker=None) -> list:
                         "shows": str(r.get("shows", ""))[:80]} if ok else None)
         return out
     return _in_batches(list(items), one)
+
+
+# A present-day photo of a city the narration only names passed the screen for an ancient
+# trade route (St Peter's at night, a modern festival crowd; Silk Road re-render, 2026-12-05)
+STILL_ERA_RULE = ("When the narration is about the past, a present-day photograph is false "
+                  "(modern buildings, traffic, night-time city lights, today's crowds, festivals "
+                  "or costumes) unless it shows a surviving site or object the narration names.")
 
 
 def judge_frames(paths: list, subject: str, asker=None) -> list:

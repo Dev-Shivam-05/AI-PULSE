@@ -225,3 +225,17 @@ def test_cl6_real_scenes_that_share_a_subject_are_not_duplicates():
          "connectivity that made the network an economic engine also made it a vector.")
     assert not clone_gate.repeats(a, b)
     assert clone_gate.clean_scenes({"scenes": "junk"}) == ({"scenes": "junk"}, [])
+
+
+def test_cl6_the_still_screen_refuses_present_day_photos_for_a_past_narration(tmp_path):
+    """Silk Road re-render (5 Dec): St Peter's at night and a festival crowd passed the screen."""
+    seen = {}
+
+    def asker(prompt, images):
+        seen["prompt"] = prompt
+        return {"frames": [{"n": 1, "shows": "St Peter's at night", "relevant": False,
+                            "text_heavy": False}]}
+    got = vision.judge_stills([(str(tmp_path / "a.jpg"), "the Golden Road from Rome")],
+                              "Silk Road", asker)
+    assert vision.STILL_ERA_RULE in seen["prompt"] and "present-day" in vision.STILL_ERA_RULE
+    assert got == [{"relevant": False, "text_heavy": False, "shows": "St Peter's at night"}]
