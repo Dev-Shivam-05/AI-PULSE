@@ -274,6 +274,9 @@ def ass_events(timings: list[dict], offset: float) -> list[str]:
     return ev
 
 
+# Captions sit in a semi-opaque dark box (BorderStyle 3: OutlineColour is the box, alpha 0x40 =
+# about 75 percent opaque, Outline 12 = padding). A4's review: a white outline caption over a
+# light grey or white still was only borderline readable even with the bottom gradient.
 ASS_HEAD = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1920
@@ -283,7 +286,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Arial,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3.2,1.2,2,220,220,64,1
+Style: Cap,Arial,54,&H00FFFFFF,&H00FFFFFF,&H40000000,&H40000000,-1,0,0,0,100,100,0,0,3,12,0,2,220,220,64,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

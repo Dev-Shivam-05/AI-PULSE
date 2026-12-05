@@ -37,3 +37,13 @@ def test_ffprobe_is_not_gated(monkeypatch):
     monkeypatch.setattr(ex.subprocess, "run", lambda cmd, **kw: called.setdefault("cmd", cmd))
     ex.run(["ffprobe", "-version"])
     assert called["cmd"][0] == "ffprobe"
+
+
+def test_captions_sit_in_a_dark_box():
+    """A5: captions use an opaque-box style (BorderStyle 3) with a mostly opaque dark box, so
+    white text stays readable over white or light grey stills."""
+    style = next(ln for ln in ex.ASS_HEAD.splitlines() if ln.startswith("Style: Cap,"))
+    f = style.split(",")
+    assert f[15] == "3"                                    # BorderStyle: opaque box
+    alpha = int(f[5][2:4], 16)                             # OutlineColour &HAABBGGRR = the box
+    assert f[5].endswith("000000") and alpha <= 0x50       # black, at least ~69 percent opaque
