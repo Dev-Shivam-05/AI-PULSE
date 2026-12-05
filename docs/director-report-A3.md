@@ -25,7 +25,7 @@ Held long videos (gate kept them private) and why:
 
 ## After
 
-Read back 6 Dec 03:02 IST with each channel's own token (`E:3workfter.json`). All are
+Read back 6 Dec 03:02 IST with each channel's own token (`E:\a3work\after.json`). All are
 PRIVATE + `publishAt`; YouTube makes each public at its slot. Thumbnails could not be set (see owner steps).
 
 | Channel | Video id | Title | Publishes (UTC / IST) | Length | Loudness | ASR min | Replaces |
@@ -55,8 +55,8 @@ Every corrected re-render wrote a `kept_private` row for its held original in
 Subscriber and view counts are unchanged (1 / 1 / 0 subs) - nothing new is public yet; the first
 three go out tonight (6 Dec 19:30-21:30 IST).
 
-Contact sheets (16 frames each, read frame by frame) and thumbnails - `E:3work\<slug>\qa\contact_sheet.jpg`
-and `E:3work\<slug>	humb.jpg`, slugs: `pyramids_built`, `rome_fell`, `antikythera_fix`,
+Contact sheets (16 frames each, read frame by frame) and thumbnails - `E:\a3work\<slug>\qa\contact_sheet.jpg`
+and `E:\a3work\<slug>\thumb.jpg`, slugs: `pyramids_built`, `rome_fell`, `antikythera_fix`,
 `aqueducts_fix`, `black_holes_form`, `pluto_not_planet`, `venus_fix`, `dam_electricity`,
 `panama_canal_works`, `stlawrence_fix`, `corinth_fix`. Per-video evidence (script, claims,
 verifier, QA, sign-off, upload read-back): `growth/explainers/<slug>.json`.
@@ -125,14 +125,14 @@ Fixes made while reviewing the frames (not caught by any automatic check):
 - **ASR read-back runs on the CPU** (faster-whisper small.en): this Python has no cuBLAS 12 for
   ctranslate2, and the GPU is shared with the live stream. Renders and Kokoro used the GPU (NVENC / CUDA).
 - **Upload limit:** Chronicle Lane took 5 uploads in one Pacific day (1 Short + 4 long) without
-  `uploadLimitExceeded`; Starward 3, World Mechanisms 4 long. The earlier refusal pattern did not hit.
-- **Disk:** everything is on `E:3work` (8.7 GB moved from C:). Deleting intermediates was
+  `uploadLimitExceeded`; Starward 4 (1 Short + 3 long), World Mechanisms 4 long. The earlier refusal pattern did not hit.
+- **Disk:** everything is on `E:\a3work` (8.7 GB moved from C:). Deleting intermediates was
   refused by the permission layer, so chapter mp4s and canvases are still there - safe to delete
-  `E:3work\<slug>ideo\*.mp4` and `canvas\` for all 11 slugs now that they are uploaded.
-  A 5 MB `C:3workoices` folder (Kokoro voice samples, duplicated on E:) remains on C:.
-  Scratch: `E:3work\_ak_tmp`, `_rome_tmp`, `zz_test`, `C:3scratch_bh`.
-- `docs/strategy/CLONES-TOPIC-PLAN-A3.md` cites `C:3work\suggest.json`; the file is now
-  `E:3work\suggest.json`.
+  `E:\a3work\<slug>\video\*.mp4` and `canvas\` for all 11 slugs now that they are uploaded.
+  A 5 MB `C:\a3work\voices` folder (Kokoro voice samples, duplicated on E:) remains on C:.
+  Scratch: `E:\a3work\_ak_tmp`, `_rome_tmp`, `zz_test`, `C:\a3scratch_bh`.
+- `docs/strategy/CLONES-TOPIC-PLAN-A3.md` cites `C:\a3work\suggest.json`; the file is now
+  `E:\a3work\suggest.json`.
 - Release rows were written to the clones worktree state (`AI-PULSE-clones/state/*/release.jsonl`,
   uncommitted there by design - that worktree's own runner commits its state).
 - The clone `ai_desk nightly.py` was running on all three channels during this work; it was not
