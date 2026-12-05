@@ -1,0 +1,196 @@
+{
+ "shorts": {
+  "promo/c8/td_gpu2.mp4": {
+   "id": "9lyEmEWZwgw",
+   "publish_at": "2026-12-06T10:30:00Z",
+   "url": "https://www.youtube.com/shorts/9lyEmEWZwgw",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  "promo/c8/td_mac1.mp4": {
+   "id": "MTtLfNTcNHc",
+   "publish_at": "2026-12-06T13:30:00Z",
+   "url": "https://www.youtube.com/shorts/MTtLfNTcNHc",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  "promo/c8/td_gpu1.mp4": {
+   "id": "vPTfRVzTeGs",
+   "publish_at": "2026-12-07T10:30:00Z",
+   "url": "https://www.youtube.com/shorts/vPTfRVzTeGs",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  "promo/c8/td_fable1.mp4": {
+   "id": "nB0rMFH5x2Q",
+   "publish_at": "2026-12-07T13:30:00Z",
+   "url": "https://www.youtube.com/shorts/nB0rMFH5x2Q",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  "promo/c8/td_mac2.mp4": {
+   "id": "3d0eRn0EDzs",
+   "publish_at": "2026-12-08T10:30:00Z",
+   "url": "https://www.youtube.com/shorts/3d0eRn0EDzs",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  "promo/c8/td_openbot1.mp4": {
+   "id": "04JdvRVNPBA",
+   "publish_at": "2026-12-08T13:30:00Z",
+   "url": "https://www.youtube.com/shorts/04JdvRVNPBA",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  "promo/c8/td_zcode1.mp4": {
+   "id": "Rd7bbViO6rw",
+   "publish_at": "2026-12-09T10:30:00Z",
+   "url": "https://www.youtube.com/shorts/Rd7bbViO6rw",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  }
+ },
+ "proof": [
+  {
+   "id": "9lyEmEWZwgw",
+   "title": "Why GeForce RTX Cards Are Capped for AI, and the Free Tool That Unlocks It #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-06T10:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  {
+   "id": "MTtLfNTcNHc",
+   "title": "Turn Off Mac Analytics, Ads and Pop-ups with a Free Tool (RemoveMacAI) #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-06T13:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  {
+   "id": "vPTfRVzTeGs",
+   "title": "gpu-unlock: What It Will NOT Speed Up (Gaming, INT8, Token Generation) #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-07T10:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  {
+   "id": "nB0rMFH5x2Q",
+   "title": "Claude Fable 5.2: Physics Problems, 3 Devices and Fermat's Last Theorem #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-07T13:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  {
+   "id": "3d0eRn0EDzs",
+   "title": "Free Up Gigabytes on Your Mac: Remove Apple Intelligence Models #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-08T10:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  {
+   "id": "04JdvRVNPBA",
+   "title": "OpenBot: Open-Source AI Agents That Get Their Own Computer #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-08T13:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  },
+  {
+   "id": "Rd7bbViO6rw",
+   "title": "ZCode: Open-Source AI Coding Agent You Can Run on Your Own Machine #Shorts",
+   "privacy": "private",
+   "publishAt": "2026-12-09T10:30:00Z",
+   "languages": [
+    "en",
+    "hi",
+    "id",
+    "ru",
+    "ur",
+    "vi"
+   ]
+  }
+ ],
+ "checked_at": "2026-12-05T11:11:40Z"
+}
