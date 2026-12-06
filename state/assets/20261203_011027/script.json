@@ -1,0 +1,150 @@
+{
+  "title": "AI agents: what they actually do and how they work",
+  "thumb_text": "",
+  "description": "Discover what AI agents are and how these autonomous digital systems move beyond simple chat to execute complex multi-step workflows. While traditional AI tools wait for your next prompt, AI agents reason, plan, use external tools, and complete tasks from start to finish. This comprehensive breakdown cuts through the marketing hype to examine the core architecture, real-world capabilities, and practical implications for modern work. Learn how these systems operate under the hood and what their rise means for productivity and software development.\n\n#AI #AIAgents #ArtificialIntelligence #TechExplained #Automation #SoftwareEngineering #FutureOfWork\n\nSubscribe to ToolDojo\n\nChapters:\n0:00 The Rise Of AI Agents\n1:09 Power Of Tool Use\n2:01 Memory And Context\n3:06 Reliability And Error Handling\n3:52 Enterprise Operations In Action\n\n▶ Watch next: https://youtube.com/watch?v=n17G6-Hs4ew",
+  "tags": [
+    "AI agents",
+    "what are AI agents",
+    "artificial intelligence",
+    "autonomous agents",
+    "LLM agents",
+    "AI workflow",
+    "future of work",
+    "tech explained",
+    "automation",
+    "machine learning",
+    "ai",
+    "ai news",
+    "tech news",
+    "ai explained",
+    "technology",
+    "deep learning",
+    "tooldojo"
+  ],
+  "scenes": [
+    {
+      "scene_num": 1,
+      "narration": "Traditional AI waits for your every word, but a new class of software called AI agents can execute multi-step tasks entirely on their own. By the end of this video, you will be able to distinguish genuine autonomous agents from basic chatbots and evaluate how they function under the hood.",
+      "visual_query": "person typing code",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 2,
+      "narration": "To understand an AI agent, look at the core loop: perception, reasoning, memory, and action. Unlike standard language models that simply predict the next token in a text string, an agent takes an overarching goal, breaks it down into smaller objectives, and executes them sequentially.",
+      "visual_query": "computer chip macro",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 3,
+      "narration": "Imagine asking a regular chatbot to book a flight and hotel for a conference. It will give you a list of suggestions, and you still have to open multiple tabs, enter your credit card, and click confirmation. You are doing the heavy lifting.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 4,
+      "narration": "An AI agent approaches the exact same request differently. You give it the goal, and it writes down a plan, accesses a browser tool, searches flight databases, filters by your preferences, and proceeds through checkout until the task is marked complete.",
+      "visual_query": "smartphone screen app",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 5,
+      "narration": "This autonomy relies on a concept called tool use. Large language models cannot natively browse the live web, run code, or send emails, so developers equip them with external APIs that the model can call whenever its internal knowledge falls short.",
+      "visual_query": "data center servers",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 6,
+      "narration": "Mechanically, this happens through structured text generation. The model outputs a specific JSON payload containing the function name and arguments, which an underlying software wrapper intercepts, executes against a live database or API, and feeds back into the model's context window as the next observation.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 7,
+      "narration": "When an agent encounters an error, such as a broken link or an invalid login, it reads the error message, adjusts its strategy, and tries a different approach. This self-correction loop is what separates a simple script from an intelligent agent.",
+      "visual_query": "engineer at computer",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 8,
+      "narration": "Memory is the second pillar. Short-term memory holds the immediate context of the current task, while long-term memory allows the agent to store past interactions in vector databases, retrieving relevant instructions or user preferences weeks later.",
+      "visual_query": "glowing server racks",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 9,
+      "narration": "This separation solves the context window limitation. Instead of crashing when a conversation grows too long, the agent continuously compresses historical interactions into semantic embeddings, querying them like a local hard drive whenever a relevant keyword or historical pattern reappears.",
+      "visual_query": "database vector search animation",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 10,
+      "narration": "And the strangest part comes later, when multiple specialized agents begin talking to each other autonomously, creating digital organizations where a writer agent passes a draft to an editor agent and finishes with a publisher agent.",
+      "visual_query": "circuit board macro",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 11,
+      "narration": "Let's filter out the noise. You can completely ignore flashy marketing claims about artificial general intelligence or sentient machines, because current agents are narrow software pipelines governed by deterministic code and probabilistic models.",
+      "visual_query": "server room cables",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 12,
+      "narration": "What actually matters is reliability and error handling. If an agent has a success rate of ninety percent on a ten-step task, the cumulative probability of failure across all steps means it will fail nearly half the time.",
+      "visual_query": "code on monitor",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 13,
+      "narration": "This math explains why deploying agents in production environments remains difficult. Developers must build strict guardrails, human-in-the-loop checkpoints, and authorization limits so an agent does not accidentally delete a database or spend thousands of dollars.",
+      "visual_query": "security monitoring screen",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 14,
+      "narration": "In software engineering, coding agents can now ingest an entire repository, write unit tests, fix bugs, and open pull requests. They operate inside sandboxed environments to test their own code before showing the result to a human reviewer.",
+      "visual_query": "software developer working",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 15,
+      "narration": "For enterprise operations, agents parse unstructured invoices, reconcile accounting discrepancies, and update customer relationship management systems without manual data entry. They act as digital glue between disconnected legacy software.",
+      "visual_query": "office desk monitors",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 16,
+      "narration": "Real economic implications follow directly from this capability. By cutting down the friction of routine administrative processing, businesses can reallocate human labor toward strategic oversight, though this also shifts the nature of entry-level knowledge work across industries.",
+      "visual_query": "business analytics dashboard",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 17,
+      "narration": "As these systems become faster and cheaper to run, the bottleneck shifts from execution speed to human clarity. An agent is only as good as the instructions and constraints it receives, making precise communication a core professional skill.",
+      "visual_query": "person writing notes",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 18,
+      "narration": "AI agents are transforming software from a passive tool you operate into an active digital assistant that executes complex workflows on your behalf. What task would you delegate to an autonomous agent first, and subscribe to ToolDojo for more deep dives into core tech.",
+      "visual_query": "modern office workspace",
+      "speaker": "a"
+    }
+  ],
+  "titles": [
+    "AI agents: what they actually do and how they work",
+    "How AI agents move from answering to executing tasks",
+    "AI agents explained: the shift to digital workers"
+  ],
+  "synthesis_claim": "The transition from prompt-based language models to autonomous agents marks the fundamental shift of software from a tool that requires direct manipulation into an independent workforce that operates under human supervision.",
+  "question_answered": "What are AI agents and how do they function differently from standard conversational AI models?",
+  "questions_open": [
+    "How do multi-agent systems coordinate complex tasks without getting stuck in infinite loops?",
+    "What legal and security frameworks will govern AI agents that execute financial transactions autonomously?"
+  ],
+  "deliverable": null,
+  "filter_segment": true,
+  "source_url": "",
+  "format": "evergreen",
+  "signal_title": "AI Agents Explained: Your Future Digital Assistants (or Overlords?)"
+}

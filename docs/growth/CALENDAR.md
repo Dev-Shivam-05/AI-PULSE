@@ -35,28 +35,29 @@ description, PRIVATE + publishAt. Clone ones read back from the API after schedu
 
 | When (IST) | Channel | Short | Parent long | Title | Languages |
 |---|---|---|---|---|---|
-| 5 Dec 16:00 | ToolDojo | `td_gpu2` (pending owner push) | `4MTEDi4MdnQ` | Why GeForce RTX Cards Are Capped for AI, and the Free Tool That Unlocks It | en + 5 via CI |
-| 5 Dec 19:00 | ToolDojo | `td_mac1` (pending owner push) | `xm2GvY4QttA` | Turn Off Mac Analytics, Ads and Pop-ups with a Free Tool (RemoveMacAI) | en + 5 via CI |
-| 5 Dec 23:45 | Starward Explained | `ldmdPi4CgZE` | `-X_LM1gFEm4` | What Happens If Earth Enters a Nebula? The Real Density Numbers | en hi ur id vi ru |
+| 5 Dec 23:45 | Starward Explained | `aC_UEvEmmj0` (A1 swapped in the 2% slower file; `ldmdPi4CgZE` is now private, unscheduled) | `-X_LM1gFEm4` | What Happens If Earth Enters a Nebula? The Real Density Numbers | en hi ur id vi ru |
 | 6 Dec 00:45 | Chronicle Lane | `kIVeQGXKGw0` | `2E0BX0pejzQ` | Did the Silk Road Spread the Black Death? The Dark Side of Trade | en hi ur id vi ru |
 | 6 Dec 09:30 | Starward Explained | `W0YME-QbzeY` | `-X_LM1gFEm4` | Is Our Solar System Already Moving Through Interstellar Gas? | en hi ur id vi ru |
-| 6 Dec 16:00 | ToolDojo | `td_gpu1` (pending owner push) | `4MTEDi4MdnQ` | gpu-unlock: What It Will NOT Speed Up (Gaming, INT8, Token Generation) | en + 5 via CI |
-| 6 Dec 19:00 | ToolDojo | `td_fable1` (pending owner push) | `1WjTgUKfG2M` | Claude Fable 5.2: Physics Problems, 3 Devices and Fermat's Last Theorem | en + 5 via CI |
-| 7 Dec 16:00 | ToolDojo | `td_mac2` (pending owner push) | `xm2GvY4QttA` | Free Up Gigabytes on Your Mac: Remove Apple Intelligence Models | en + 5 via CI |
-| 7 Dec 19:00 | ToolDojo | `td_openbot1` (pending owner push) | `eMbE-1FrjeA` | OpenBot: Open-Source AI Agents That Get Their Own Computer | en + 5 via CI |
-| 8 Dec 16:00 | ToolDojo | `td_zcode1` (pending owner push) | `-zMkp0hnACk` | ZCode: Open-Source AI Coding Agent You Can Run on Your Own Machine | en + 5 via CI |
+| 6 Dec 10:00 | Chronicle Lane | `HbcN6Qtf9i4` (C8b, 2% slower file) | `2E0BX0pejzQ` | How the Silk Road Split Around the Taklamakan Desert | en hi ur id vi ru |
+| 6 Dec 16:00 | ToolDojo | `9lyEmEWZwgw` (td_gpu2) | `4MTEDi4MdnQ` | Why GeForce RTX Cards Are Capped for AI, and the Free Tool That Unlocks It | en hi ur id vi ru |
+| 6 Dec 19:00 | ToolDojo | `MTtLfNTcNHc` (td_mac1) | `xm2GvY4QttA` | Turn Off Mac Analytics, Ads and Pop-ups with a Free Tool (RemoveMacAI) | en hi ur id vi ru |
+| 7 Dec 16:00 | ToolDojo | `vPTfRVzTeGs` (td_gpu1) | `4MTEDi4MdnQ` | gpu-unlock: What It Will NOT Speed Up (Gaming, INT8, Token Generation) | en hi ur id vi ru |
+| 7 Dec 19:00 | ToolDojo | `nB0rMFH5x2Q` (td_fable1) | `1WjTgUKfG2M` | Claude Fable 5.2: Physics Problems, 3 Devices and Fermat's Last Theorem | en hi ur id vi ru |
+| 8 Dec 16:00 | ToolDojo | `3d0eRn0EDzs` (td_mac2) | `xm2GvY4QttA` | Free Up Gigabytes on Your Mac: Remove Apple Intelligence Models | en hi ur id vi ru |
+| 8 Dec 19:00 | ToolDojo | `04JdvRVNPBA` (td_openbot1) | `eMbE-1FrjeA` | OpenBot: Open-Source AI Agents That Get Their Own Computer | en hi ur id vi ru |
+| 9 Dec 16:00 | ToolDojo | `Rd7bbViO6rw` (td_zcode1) | `-zMkp0hnACk` | ZCode: Open-Source AI Coding Agent You Can Run on Your Own Machine | en hi ur id vi ru |
 
-ToolDojo times hold only if branch `growth-c8-shorts` is pushed before 15:30 IST on 5 Dec;
-a later push moves the WHOLE ToolDojo plan by one day (same order, same gaps).
+ToolDojo: branch `growth-c8-shorts` was pushed after 15:30 IST on 5 Dec, so the uploader moved
+the WHOLE plan one day later as designed; all 7 read back private + publishAt by the CI run
+(`promo/c8/result.json` on that branch, 2026-12-05 11:11 UTC). They are at the original pace;
+A1's `shorts-pace-replace` swaps them for the 2% slower files once pushed.
 
-**Not uploaded:**
-- World Mechanisms `world1` (6 Dec 01:45) and `world2` (6 Dec 10:30): YouTube answered
-  `uploadLimitExceeded` for the channel on world2; world1 was not attempted. Files kept in
-  `temp/c8_shorts/` (gitignored) for a later day.
-- Chronicle Lane `history3` (Silk Road routes, planned 6 Dec 10:00): `uploadLimitExceeded`
-  for the channel as well. File kept in `temp/c8_shorts/`.
-- Chronicle `history2`: held - the long's stills under that narration (an art-gallery crowd under
-  a maritime-trade line) do not match what is said.
+**Not uploaded (World Mechanisms):** `world1` and `world2` (2% slower files in
+`temp/pace098/clone_c8/`). World answered `uploadLimitExceeded` again at 6 Dec 00:05 IST, ~10.5 h
+after the first refusal, so its cap is not a midnight-Pacific reset. One attempt only, nothing
+retried. Their plan slots (6 Dec 09:30 and 12:30 IST) have passed by the next try: give new ones.
+Chronicle `history2` stays held - the long's stills under that narration (an art-gallery crowd
+under a maritime-trade line) do not match what is said.
 
 ## Next renders (Task Scheduler, this PC)
 | Channel | Days | Time | Last run |

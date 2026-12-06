@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": false,
+    "claim": "Zagitta/gpu-unlock directly addresses NVIDIA's deliberate market segmentation by restoring full tensor core performance to consumer GeForce cards, which are physically capable but software-capped."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline includes specific details about Windows support (unofficial port) and RTX 50 cards (not supported) that are not explicitly stated in the provided source text. The source text mentions an u"
+  },
+  "confidence": {
+    "score": 0.94,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

@@ -326,7 +326,8 @@ name that is not written there. If a decision is missing, add a row and get one 
   the thumbnail and Shorts (after it, `else: _make_extras` for every non-arm render). On
   2026-11-12 they were read as one chain, a "missing thumbnail" bug was reported that never
   existed, and dead code was added; an independent review caught it.
-- **`recovery_cohort` is ON in config.json** and reaches `decide_format`, `run()`'s first lines,
+- **`recovery_cohort` was turned OFF on 2026-11-30** (owner: back to daily posting; the cohort
+  had published 0 videos in 18 days). Turned on, it reaches `decide_format`, `run()`'s first lines,
   `_fallback_format`, the tool lane, `script_tool`, the rewrite passes, the render, the Shorts
   slots and `screencap`. conftest turns it off suite-wide; a test that needs it sets
   `RECOVERY_COHORT=1` (`tests/test_r2_cohort.py`).

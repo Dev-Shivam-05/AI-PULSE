@@ -1,0 +1,192 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.60,Live,,0,0,0,{\k14}Your {\k54}smartphone {\k38}{\k16}your {\k28}car
+Dialogue: 0,0:00:01.92,0:00:03.20,Live,,0,0,0,{\k34}even {\k20}your {\k28}smart {\k46}speaker
+Dialogue: 0,0:00:03.20,0:00:04.54,Live,,0,0,0,{\k26}are {\k42}powered {\k22}by {\k44}silicon
+Dialogue: 0,0:00:04.54,0:00:06.50,Live,,0,0,0,{\k52}brains {\k48}that {\k34}process {\k62}information
+Dialogue: 0,0:00:06.50,0:00:08.30,Live,,0,0,0,{\k38}in {\k34}ways {\k92}unimaginable {\k16}a
+Dialogue: 0,0:00:08.30,0:00:10.10,Live,,0,0,0,{\k46}generation {\k30}ago {\k66}{\k20}But {\k18}how
+Dialogue: 0,0:00:10.10,0:00:11.70,Live,,0,0,0,{\k16}do {\k38}these {\k30}AI {\k76}marvels
+Dialogue: 0,0:00:11.70,0:00:13.52,Live,,0,0,0,{\k52}actually {\k50}achieve {\k24}their {\k56}incredible
+Dialogue: 0,0:00:13.52,0:00:15.18,Live,,0,0,0,{\k38}feats {\k16}of {\k48}intelligence {\k54}{\k10}The
+Dialogue: 0,0:00:15.18,0:00:16.38,Live,,0,0,0,{\k36}secret {\k32}lies {\k34}not {\k18}in
+Dialogue: 0,0:00:16.38,0:00:17.24,Live,,0,0,0,{\k8}a {\k28}single {\k30}type {\k20}of
+Dialogue: 0,0:00:17.24,0:00:18.24,Live,,0,0,0,{\k20}chip {\k50}{\k10}but {\k12}in {\k8}a
+Dialogue: 0,0:00:18.24,0:00:20.28,Live,,0,0,0,{\k40}family {\k22}of {\k44}specialized {\k88}processors
+Dialogue: 0,0:00:20.54,0:00:21.80,Live,,0,0,0,{\k34}each {\k52}engineered {\k30}for {\k10}a
+Dialogue: 0,0:00:21.80,0:00:22.72,Live,,0,0,0,{\k32}distinct {\k50}purpose
+Dialogue: 0,0:00:23.34,0:00:25.10,Live,,0,0,0,{\k58}Understanding {\k38}them {\k56}unlocks {\k24}the
+Dialogue: 0,0:00:25.10,0:00:26.22,Live,,0,0,0,{\k24}true {\k44}potential {\k30}of {\k14}the
+Dialogue: 0,0:00:26.22,0:00:28.30,Live,,0,0,0,{\k36}AI {\k66}revolution {\k54}{\k36}At {\k16}the
+Dialogue: 0,0:00:28.30,0:00:29.30,Live,,0,0,0,{\k22}heart {\k22}of {\k26}many {\k30}AI
+Dialogue: 0,0:00:29.30,0:00:31.24,Live,,0,0,0,{\k60}systems {\k32}are {\k38}Graphics {\k64}Processing
+Dialogue: 0,0:00:31.24,0:00:33.82,Live,,0,0,0,{\k36}Units {\k68}or {\k66}GPUs {\k64}{\k24}Originally
+Dialogue: 0,0:00:33.82,0:00:35.76,Live,,0,0,0,{\k68}designed {\k28}for {\k36}rendering {\k62}complex
+Dialogue: 0,0:00:35.76,0:00:37.70,Live,,0,0,0,{\k58}3D {\k44}graphics {\k50}{\k20}they {\k22}found
+Dialogue: 0,0:00:37.70,0:00:38.58,Live,,0,0,0,{\k10}a {\k28}second {\k24}life {\k26}in
+Dialogue: 0,0:00:38.58,0:00:39.88,Live,,0,0,0,{\k40}AI {\k62}due {\k12}to {\k16}their
+Dialogue: 0,0:00:39.88,0:00:42.22,Live,,0,0,0,{\k46}massive {\k48}parallel {\k64}processing {\k66}capabilities
+Dialogue: 0,0:00:42.82,0:00:43.68,Live,,0,0,0,{\k28}Think {\k12}of {\k18}them {\k28}as
+Dialogue: 0,0:00:43.68,0:00:44.72,Live,,0,0,0,{\k16}an {\k34}army {\k22}of {\k32}small
+Dialogue: 0,0:00:44.72,0:00:47.00,Live,,0,0,0,{\k78}calculators {\k50}working {\k90}simultaneously
+Dialogue: 0,0:00:47.78,0:00:49.52,Live,,0,0,0,{\k28}A {\k38}GPU {\k60}has {\k48}thousands
+Dialogue: 0,0:00:49.52,0:00:51.22,Live,,0,0,0,{\k28}of {\k28}simple {\k38}cores {\k50}{\k26}each
+Dialogue: 0,0:00:51.22,0:00:52.72,Live,,0,0,0,{\k34}capable {\k22}of {\k42}performing {\k52}basic
+Dialogue: 0,0:00:52.72,0:00:54.68,Live,,0,0,0,{\k38}arithmetic {\k78}operations {\k44}{\k24}This {\k12}is
+Dialogue: 0,0:00:54.68,0:00:56.18,Live,,0,0,0,{\k42}perfect {\k34}for {\k56}AI's {\k18}need
+Dialogue: 0,0:00:56.18,0:00:57.44,Live,,0,0,0,{\k18}to {\k38}process {\k38}vast {\k32}amounts
+Dialogue: 0,0:00:57.44,0:00:58.94,Live,,0,0,0,{\k24}of {\k28}data {\k38}{\k18}like {\k42}training
+Dialogue: 0,0:00:58.94,0:01:00.50,Live,,0,0,0,{\k22}a {\k28}neural {\k46}network {\k60}where
+Dialogue: 0,0:01:00.50,0:01:02.24,Live,,0,0,0,{\k36}millions {\k24}of {\k60}calculations {\k54}happen
+Dialogue: 0,0:01:02.24,0:01:02.74,Live,,0,0,0,{\k18}at {\k22}once
+Dialogue: 0,0:01:03.42,0:01:04.40,Live,,0,0,0,{\k16}It's {\k10}like {\k26}having {\k46}thousands
+Dialogue: 0,0:01:04.40,0:01:05.86,Live,,0,0,0,{\k22}of {\k34}students {\k44}solving {\k46}simple
+Dialogue: 0,0:01:05.86,0:01:08.28,Live,,0,0,0,{\k28}math {\k58}problems {\k92}simultaneously {\k64}for
+Dialogue: 0,0:01:08.28,0:01:09.88,Live,,0,0,0,{\k12}a {\k16}big {\k46}test {\k58}{\k28}But
+Dialogue: 0,0:01:09.88,0:01:12.00,Live,,0,0,0,{\k28}even {\k96}GPUs {\k10}{\k14}while {\k54}powerful
+Dialogue: 0,0:01:12.32,0:01:13.42,Live,,0,0,0,{\k30}aren't {\k28}always {\k22}the {\k30}most
+Dialogue: 0,0:01:13.42,0:01:14.62,Live,,0,0,0,{\k42}efficient {\k38}tool {\k26}for {\k14}the
+Dialogue: 0,0:01:14.62,0:01:15.80,Live,,0,0,0,{\k26}job {\k40}{\k18}They {\k10}are {\k24}good
+Dialogue: 0,0:01:15.80,0:01:17.00,Live,,0,0,0,{\k14}at {\k14}many {\k46}things {\k26}{\k20}but
+Dialogue: 0,0:01:17.00,0:01:18.86,Live,,0,0,0,{\k22}not {\k68}necessarily {\k72}optimized {\k24}for
+Dialogue: 0,0:01:18.86,0:01:20.62,Live,,0,0,0,{\k14}the {\k38}specific {\k56}mathematical {\k68}structures
+Dialogue: 0,0:01:20.62,0:01:22.38,Live,,0,0,0,{\k26}of {\k38}AI {\k66}{\k24}This {\k22}is
+Dialogue: 0,0:01:22.38,0:01:23.50,Live,,0,0,0,{\k24}where {\k34}purpose {\k28}built {\k26}chips
+Dialogue: 0,0:01:23.50,0:01:25.10,Live,,0,0,0,{\k34}come {\k24}in {\k54}{\k32}Enter {\k16}the
+Dialogue: 0,0:01:25.10,0:01:26.88,Live,,0,0,0,{\k30}Tensor {\k54}Processing {\k36}Unit {\k58}or
+Dialogue: 0,0:01:26.88,0:01:29.08,Live,,0,0,0,{\k74}TPU {\k46}{\k46}Developed {\k12}by {\k32}Google
+Dialogue: 0,0:01:29.50,0:01:30.90,Live,,0,0,0,{\k68}TPUs {\k10}are {\k32}designed {\k30}from
+Dialogue: 0,0:01:30.90,0:01:31.72,Live,,0,0,0,{\k14}the {\k24}ground {\k28}up {\k16}to
+Dialogue: 0,0:01:31.72,0:01:33.58,Live,,0,0,0,{\k46}accelerate {\k40}machine {\k42}learning {\k48}workloads
+Dialogue: 0,0:01:33.94,0:01:36.30,Live,,0,0,0,{\k58}particularly {\k32}the {\k38}matrix {\k108}multiplications
+Dialogue: 0,0:01:36.30,0:01:37.68,Live,,0,0,0,{\k42}that {\k28}form {\k18}the {\k50}foundation
+Dialogue: 0,0:01:37.68,0:01:39.60,Live,,0,0,0,{\k26}of {\k22}neural {\k46}networks {\k42}{\k56}They
+Dialogue: 0,0:01:39.60,0:01:40.70,Live,,0,0,0,{\k12}do {\k22}one {\k26}thing {\k34}{\k16}but
+Dialogue: 0,0:01:40.70,0:01:42.08,Live,,0,0,0,{\k20}they {\k26}do {\k30}it {\k62}incredibly
+Dialogue: 0,0:01:42.08,0:01:44.36,Live,,0,0,0,{\k56}fast {\k60}{\k52}Imagine {\k26}a {\k34}GPU
+Dialogue: 0,0:01:44.36,0:01:45.72,Live,,0,0,0,{\k56}is {\k10}a {\k30}general {\k40}purpose
+Dialogue: 0,0:01:45.72,0:01:47.22,Live,,0,0,0,{\k54}workshop {\k32}with {\k22}many {\k32}tools
+Dialogue: 0,0:01:47.56,0:01:48.68,Live,,0,0,0,{\k10}A {\k54}TPU {\k38}is {\k10}a
+Dialogue: 0,0:01:48.68,0:01:50.76,Live,,0,0,0,{\k36}highly {\k74}specialized {\k46}factory {\k52}dedicated
+Dialogue: 0,0:01:50.76,0:01:52.16,Live,,0,0,0,{\k58}solely {\k24}to {\k26}building {\k32}one
+Dialogue: 0,0:01:52.16,0:01:53.96,Live,,0,0,0,{\k46}specific {\k54}component {\k42}{\k18}like {\k20}an
+Dialogue: 0,0:01:53.96,0:01:55.56,Live,,0,0,0,{\k30}engine {\k66}{\k22}It's {\k18}built {\k24}for
+Dialogue: 0,0:01:55.56,0:01:57.00,Live,,0,0,0,{\k36}speed {\k30}and {\k36}efficiency {\k42}in
+Dialogue: 0,0:01:57.00,0:01:57.68,Live,,0,0,0,{\k14}that {\k16}one {\k28}task
+Dialogue: 0,0:01:58.36,0:01:59.38,Live,,0,0,0,{\k16}A {\k20}key {\k34}difference {\k32}is
+Dialogue: 0,0:01:59.38,0:02:00.62,Live,,0,0,0,{\k20}how {\k20}they {\k36}handle {\k38}data
+Dialogue: 0,0:02:01.30,0:02:02.96,Live,,0,0,0,{\k68}TPUs {\k10}are {\k54}optimized {\k34}for
+Dialogue: 0,0:02:02.96,0:02:04.74,Live,,0,0,0,{\k30}tensor {\k64}operations {\k52}{\k22}which {\k10}are
+Dialogue: 0,0:02:04.74,0:02:06.78,Live,,0,0,0,{\k58}essentially {\k50}multi {\k50}dimensional {\k46}arrays
+Dialogue: 0,0:02:06.78,0:02:08.56,Live,,0,0,0,{\k26}of {\k28}numbers {\k54}{\k10}Their {\k60}architecture
+Dialogue: 0,0:02:08.56,0:02:09.80,Live,,0,0,0,{\k36}is {\k36}tailored {\k18}to {\k34}perform
+Dialogue: 0,0:02:09.80,0:02:11.58,Live,,0,0,0,{\k34}these {\k60}operations {\k50}with {\k34}far
+Dialogue: 0,0:02:11.58,0:02:12.74,Live,,0,0,0,{\k30}fewer {\k34}steps {\k38}than {\k14}a
+Dialogue: 0,0:02:12.74,0:02:14.98,Live,,0,0,0,{\k34}GPU {\k52}might {\k46}require {\k60}{\k32}But
+Dialogue: 0,0:02:14.98,0:02:16.52,Live,,0,0,0,{\k34}here's {\k10}the {\k42}problem {\k68}AI
+Dialogue: 0,0:02:16.52,0:02:17.94,Live,,0,0,0,{\k56}isn't {\k20}just {\k30}about {\k36}training
+Dialogue: 0,0:02:17.94,0:02:19.72,Live,,0,0,0,{\k42}models {\k58}{\k22}It's {\k26}also {\k30}about
+Dialogue: 0,0:02:19.72,0:02:21.18,Live,,0,0,0,{\k30}running {\k18}them {\k36}inference {\k54}{\k8}For
+Dialogue: 0,0:02:21.18,0:02:22.98,Live,,0,0,0,{\k26}many {\k62}applications {\k52}{\k10}like {\k30}real
+Dialogue: 0,0:02:22.98,0:02:24.66,Live,,0,0,0,{\k30}time {\k42}object {\k52}recognition {\k44}or
+Dialogue: 0,0:02:24.66,0:02:25.76,Live,,0,0,0,{\k28}voice {\k54}processing {\k18}on {\k10}your
+Dialogue: 0,0:02:25.76,0:02:27.50,Live,,0,0,0,{\k34}phone {\k56}{\k4}you {\k22}need {\k58}efficiency
+Dialogue: 0,0:02:27.50,0:02:29.02,Live,,0,0,0,{\k36}and {\k22}low {\k32}power {\k52}consumption
+Dialogue: 0,0:02:29.62,0:02:30.74,Live,,0,0,0,{\k34}This {\k22}is {\k26}where {\k30}Neural
+Dialogue: 0,0:02:30.74,0:02:32.94,Live,,0,0,0,{\k56}Processing {\k40}Units {\k64}or {\k60}NPUs
+Dialogue: 0,0:02:32.94,0:02:33.62,Live,,0,0,0,{\k58}shine
+Dialogue: 0,0:02:34.38,0:02:35.78,Live,,0,0,0,{\k70}NPUs {\k10}are {\k34}designed {\k26}to
+Dialogue: 0,0:02:35.78,0:02:37.80,Live,,0,0,0,{\k36}perform {\k46}inference {\k28}tasks {\k82}efficiently
+Dialogue: 0,0:02:38.20,0:02:39.70,Live,,0,0,0,{\k28}often {\k36}directly {\k38}on {\k38}devices
+Dialogue: 0,0:02:40.10,0:02:40.88,Live,,0,0,0,{\k18}They {\k14}are {\k12}the {\k34}smart
+Dialogue: 0,0:02:40.88,0:02:42.20,Live,,0,0,0,{\k50}assistants {\k38}built {\k30}into {\k14}your
+Dialogue: 0,0:02:42.20,0:02:44.50,Live,,0,0,0,{\k50}devices {\k52}{\k34}running {\k46}AI {\k48}without
+Dialogue: 0,0:02:44.50,0:02:45.62,Live,,0,0,0,{\k34}needing {\k24}to {\k18}send {\k36}data
+Dialogue: 0,0:02:45.62,0:02:46.70,Live,,0,0,0,{\k34}to {\k10}a {\k32}distant {\k32}data
+Dialogue: 0,0:02:46.70,0:02:48.40,Live,,0,0,0,{\k40}center {\k56}{\k38}Think {\k16}of {\k20}an
+Dialogue: 0,0:02:48.40,0:02:49.90,Live,,0,0,0,{\k50}NPU {\k42}as {\k10}a {\k48}specialized
+Dialogue: 0,0:02:49.90,0:02:51.88,Live,,0,0,0,{\k62}AI {\k56}interpreter {\k34}{\k30}It's {\k16}not
+Dialogue: 0,0:02:51.88,0:02:53.00,Live,,0,0,0,{\k52}designed {\k22}for {\k14}the {\k24}heavy
+Dialogue: 0,0:02:53.00,0:02:54.50,Live,,0,0,0,{\k34}lifting {\k16}of {\k34}training {\k28}{\k38}but
+Dialogue: 0,0:02:54.50,0:02:56.04,Live,,0,0,0,{\k12}for {\k34}quickly {\k70}understanding {\k38}and
+Dialogue: 0,0:02:56.04,0:02:57.06,Live,,0,0,0,{\k36}acting {\k26}on {\k10}the {\k30}results
+Dialogue: 0,0:02:57.06,0:02:58.62,Live,,0,0,0,{\k22}of {\k16}that {\k42}training {\k44}{\k32}making
+Dialogue: 0,0:02:58.62,0:03:00.62,Live,,0,0,0,{\k38}AI {\k84}responsive {\k34}and {\k44}accessible
+Dialogue: 0,0:03:00.62,0:03:02.54,Live,,0,0,0,{\k34}on {\k42}everyday {\k50}hardware {\k44}{\k22}Unlike
+Dialogue: 0,0:03:02.54,0:03:03.54,Live,,0,0,0,{\k22}the {\k28}vast {\k34}number {\k16}of
+Dialogue: 0,0:03:03.54,0:03:04.48,Live,,0,0,0,{\k24}general {\k38}cores {\k24}in {\k8}a
+Dialogue: 0,0:03:04.48,0:03:06.28,Live,,0,0,0,{\k36}GPU {\k94}or {\k18}the {\k32}highly
+Dialogue: 0,0:03:06.28,0:03:07.94,Live,,0,0,0,{\k78}optimized {\k32}matrix {\k36}units {\k20}in
+Dialogue: 0,0:03:07.94,0:03:10.14,Live,,0,0,0,{\k12}a {\k44}TPU {\k56}{\k76}NPUs {\k32}often
+Dialogue: 0,0:03:10.14,0:03:11.70,Live,,0,0,0,{\k36}feature {\k46}dedicated {\k42}blocks {\k32}for
+Dialogue: 0,0:03:11.70,0:03:13.44,Live,,0,0,0,{\k48}specific {\k32}neural {\k42}network {\k42}layers
+Dialogue: 0,0:03:13.76,0:03:15.64,Live,,0,0,0,{\k22}like {\k92}convolutional {\k26}or {\k48}recurrent
+Dialogue: 0,0:03:15.64,0:03:18.24,Live,,0,0,0,{\k26}layers {\k70}{\k28}This {\k82}specialization {\k54}drastically
+Dialogue: 0,0:03:18.24,0:03:20.06,Live,,0,0,0,{\k60}reduces {\k44}power {\k32}draw {\k46}and
+Dialogue: 0,0:03:20.06,0:03:21.62,Live,,0,0,0,{\k44}increases {\k44}speed {\k28}for {\k30}inference
+Dialogue: 0,0:03:22.22,0:03:23.52,Live,,0,0,0,{\k36}So {\k62}why {\k12}does {\k20}this
+Dialogue: 0,0:03:23.52,0:03:24.84,Live,,0,0,0,{\k26}matter {\k32}{\k22}Because {\k20}the {\k32}demands
+Dialogue: 0,0:03:24.84,0:03:26.22,Live,,0,0,0,{\k34}of {\k22}AI {\k48}are {\k34}growing
+Dialogue: 0,0:03:26.22,0:03:27.08,Live,,0,0,0,{\k76}exponentially
+Dialogue: 0,0:03:27.84,0:03:29.26,Live,,0,0,0,{\k22}Running {\k52}complex {\k44}models {\k24}for
+Dialogue: 0,0:03:29.26,0:03:30.82,Live,,0,0,0,{\k32}tasks {\k42}like {\k44}natural {\k38}language
+Dialogue: 0,0:03:30.82,0:03:32.74,Live,,0,0,0,{\k54}processing {\k50}or {\k38}computer {\k50}vision
+Dialogue: 0,0:03:32.74,0:03:34.40,Live,,0,0,0,{\k68}requires {\k60}hardware {\k22}that {\k16}can
+Dialogue: 0,0:03:34.40,0:03:35.50,Live,,0,0,0,{\k20}keep {\k20}up {\k34}without {\k36}draining
+Dialogue: 0,0:03:35.50,0:03:36.86,Live,,0,0,0,{\k20}your {\k34}battery {\k48}or {\k34}breaking
+Dialogue: 0,0:03:36.86,0:03:38.70,Live,,0,0,0,{\k20}the {\k26}bank {\k64}{\k18}The {\k56}strangest
+Dialogue: 0,0:03:38.70,0:03:40.34,Live,,0,0,0,{\k34}part {\k44}{\k26}These {\k30}chips {\k30}aren't
+Dialogue: 0,0:03:40.34,0:03:41.86,Live,,0,0,0,{\k18}just {\k28}about {\k36}speed {\k52}{\k18}they're
+Dialogue: 0,0:03:41.86,0:03:43.08,Live,,0,0,0,{\k18}about {\k12}a {\k42}fundamental {\k50}shift
+Dialogue: 0,0:03:43.08,0:03:44.28,Live,,0,0,0,{\k38}in {\k18}how {\k18}we {\k36}compute
+Dialogue: 0,0:03:44.64,0:03:45.52,Live,,0,0,0,{\k8}We're {\k26}moving {\k30}away {\k24}from
+Dialogue: 0,0:03:45.52,0:03:47.22,Live,,0,0,0,{\k38}general {\k30}purpose {\k68}processors {\k34}trying
+Dialogue: 0,0:03:47.22,0:03:48.70,Live,,0,0,0,{\k16}to {\k12}do {\k50}everything {\k70}towards
+Dialogue: 0,0:03:48.70,0:03:50.80,Live,,0,0,0,{\k56}highly {\k74}optimized {\k42}silicon {\k38}built
+Dialogue: 0,0:03:50.80,0:03:52.54,Live,,0,0,0,{\k20}for {\k42}specific {\k48}intelligent {\k54}tasks
+Dialogue: 0,0:03:53.12,0:03:54.24,Live,,0,0,0,{\k28}The {\k32}choice {\k26}of {\k26}chip
+Dialogue: 0,0:03:54.24,0:03:57.12,Live,,0,0,0,{\k62}GPU {\k18}TPU {\k158}or {\k50}NPU
+Dialogue: 0,0:03:57.12,0:03:58.86,Live,,0,0,0,{\k56}directly {\k76}impacts {\k18}an {\k24}AI
+Dialogue: 0,0:03:58.86,0:04:01.52,Live,,0,0,0,{\k98}application's {\k38}performance {\k54}{\k22}energy {\k54}efficiency
+Dialogue: 0,0:04:01.52,0:04:03.36,Live,,0,0,0,{\k58}and {\k30}cost {\k50}{\k8}A {\k38}large
+Dialogue: 0,0:04:03.36,0:04:04.88,Live,,0,0,0,{\k30}scale {\k38}AI {\k44}training {\k40}job
+Dialogue: 0,0:04:04.88,0:04:06.26,Live,,0,0,0,{\k48}might {\k26}use {\k36}clusters {\k28}of
+Dialogue: 0,0:04:06.26,0:04:08.50,Live,,0,0,0,{\k82}GPUs {\k12}and {\k76}TPUs {\k54}while
+Dialogue: 0,0:04:08.50,0:04:10.02,Live,,0,0,0,{\k18}your {\k52}phone's {\k28}AI {\k54}features
+Dialogue: 0,0:04:10.02,0:04:11.26,Live,,0,0,0,{\k46}rely {\k30}on {\k8}an {\k40}efficient
+Dialogue: 0,0:04:11.26,0:04:11.90,Live,,0,0,0,{\k54}NPU
+Dialogue: 0,0:04:12.60,0:04:14.34,Live,,0,0,0,{\k28}This {\k82}specialization {\k48}is {\k16}what
+Dialogue: 0,0:04:14.34,0:04:15.80,Live,,0,0,0,{\k36}allows {\k30}AI {\k38}to {\k42}perform
+Dialogue: 0,0:04:15.80,0:04:16.90,Live,,0,0,0,{\k38}tasks {\k40}that {\k12}were {\k20}once
+Dialogue: 0,0:04:16.90,0:04:19.06,Live,,0,0,0,{\k40}science {\k52}fiction {\k36}{\k22}from {\k66}understanding
+Dialogue: 0,0:04:19.06,0:04:20.46,Live,,0,0,0,{\k42}spoken {\k46}language {\k32}in {\k20}real
+Dialogue: 0,0:04:20.46,0:04:22.12,Live,,0,0,0,{\k40}time {\k56}to {\k60}powering {\k10}the
+Dialogue: 0,0:04:22.12,0:04:24.04,Live,,0,0,0,{\k46}intelligent {\k46}features {\k58}we {\k42}interact
+Dialogue: 0,0:04:24.04,0:04:25.36,Live,,0,0,0,{\k36}with {\k28}daily {\k36}{\k20}It's {\k12}the
+Dialogue: 0,0:04:25.36,0:04:26.56,Live,,0,0,0,{\k36}silent {\k38}engine {\k30}of {\k16}the
+Dialogue: 0,0:04:26.56,0:04:27.64,Live,,0,0,0,{\k32}AI {\k66}revolution
+Dialogue: 0,0:04:28.26,0:04:30.34,Live,,0,0,0,{\k68}Understanding {\k38}these {\k46}specialized {\k56}chips
+Dialogue: 0,0:04:30.34,0:04:32.32,Live,,0,0,0,{\k48}reveals {\k36}the {\k50}tangible {\k64}engineering
+Dialogue: 0,0:04:32.32,0:04:33.88,Live,,0,0,0,{\k56}that {\k16}makes {\k34}AI {\k50}so
+Dialogue: 0,0:04:33.88,0:04:35.84,Live,,0,0,0,{\k50}powerful {\k38}today {\k70}{\k24}They {\k14}are
+Dialogue: 0,0:04:35.84,0:04:37.60,Live,,0,0,0,{\k12}the {\k36}silent {\k52}workhorses {\k76}enabling
+Dialogue: 0,0:04:37.60,0:04:39.90,Live,,0,0,0,{\k74}everything {\k28}from {\k56}sophisticated {\k72}research
+Dialogue: 0,0:04:39.90,0:04:42.10,Live,,0,0,0,{\k56}to {\k46}everyday {\k60}convenience {\k58}As
+Dialogue: 0,0:04:42.10,0:04:43.84,Live,,0,0,0,{\k28}AI {\k64}continues {\k28}to {\k44}evolve
+Dialogue: 0,0:04:43.98,0:04:45.04,Live,,0,0,0,{\k28}so {\k34}too {\k22}will {\k22}these
+Dialogue: 0,0:04:45.04,0:04:47.10,Live,,0,0,0,{\k38}silicon {\k54}brains {\k66}becoming {\k48}even
+Dialogue: 0,0:04:47.10,0:04:48.84,Live,,0,0,0,{\k20}more {\k58}powerful {\k32}and {\k54}specialized
+Dialogue: 0,0:04:49.30,0:04:51.08,Live,,0,0,0,{\k66}Subscribe {\k30}to {\k26}Tool {\k56}Dojo
+Dialogue: 0,0:04:51.08,0:04:52.42,Live,,0,0,0,{\k36}for {\k22}more {\k32}deep {\k44}dives
+Dialogue: 0,0:04:52.42,0:04:53.88,Live,,0,0,0,{\k18}into {\k14}the {\k58}technology {\k56}shaping
+Dialogue: 0,0:04:53.88,0:04:54.54,Live,,0,0,0,{\k20}our {\k36}future

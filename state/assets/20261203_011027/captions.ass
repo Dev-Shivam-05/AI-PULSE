@@ -1,0 +1,197 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.64,Live,,0,0,0,{\k48}Traditional {\k38}AI {\k52}waits {\k26}for
+Dialogue: 0,0:00:01.64,0:00:02.98,Live,,0,0,0,{\k14}your {\k26}every {\k44}word {\k28}{\k22}but
+Dialogue: 0,0:00:02.98,0:00:03.66,Live,,0,0,0,{\k10}a {\k16}new {\k26}class {\k16}of
+Dialogue: 0,0:00:03.66,0:00:05.68,Live,,0,0,0,{\k46}software {\k40}called {\k46}AI {\k70}agents
+Dialogue: 0,0:00:05.68,0:00:07.20,Live,,0,0,0,{\k32}can {\k46}execute {\k40}multi {\k34}step
+Dialogue: 0,0:00:07.20,0:00:08.82,Live,,0,0,0,{\k52}tasks {\k72}entirely {\k26}on {\k12}their
+Dialogue: 0,0:00:08.82,0:00:09.18,Live,,0,0,0,{\k26}own
+Dialogue: 0,0:00:09.80,0:00:10.38,Live,,0,0,0,{\k18}By {\k12}the {\k18}end {\k10}of
+Dialogue: 0,0:00:10.38,0:00:11.56,Live,,0,0,0,{\k16}this {\k28}video {\k58}{\k8}you {\k8}will
+Dialogue: 0,0:00:11.56,0:00:12.48,Live,,0,0,0,{\k12}be {\k20}able {\k14}to {\k46}distinguish
+Dialogue: 0,0:00:12.48,0:00:14.46,Live,,0,0,0,{\k64}genuine {\k58}autonomous {\k48}agents {\k28}from
+Dialogue: 0,0:00:14.46,0:00:16.06,Live,,0,0,0,{\k38}basic {\k34}chat {\k22}bots {\k66}and
+Dialogue: 0,0:00:16.06,0:00:17.38,Live,,0,0,0,{\k46}evaluate {\k28}how {\k18}they {\k40}function
+Dialogue: 0,0:00:17.38,0:00:18.40,Live,,0,0,0,{\k26}under {\k14}the {\k18}hood {\k36}{\k8}To
+Dialogue: 0,0:00:18.40,0:00:20.12,Live,,0,0,0,{\k50}understand {\k22}an {\k32}AI {\k58}agent
+Dialogue: 0,0:00:20.32,0:00:20.84,Live,,0,0,0,{\k12}look {\k12}at {\k10}the {\k18}core
+Dialogue: 0,0:00:20.84,0:00:23.62,Live,,0,0,0,{\k22}loop {\k58}{\k40}perception {\k50}{\k32}reasoning {\k44}{\k22}memory
+Dialogue: 0,0:00:23.82,0:00:24.34,Live,,0,0,0,{\k8}and {\k34}action
+Dialogue: 0,0:00:25.10,0:00:26.58,Live,,0,0,0,{\k26}Unlike {\k44}standard {\k36}language {\k42}models
+Dialogue: 0,0:00:26.58,0:00:27.78,Live,,0,0,0,{\k26}that {\k38}simply {\k28}predict {\k28}the
+Dialogue: 0,0:00:27.78,0:00:28.78,Live,,0,0,0,{\k18}next {\k54}token {\k18}in {\k10}a
+Dialogue: 0,0:00:28.78,0:00:30.26,Live,,0,0,0,{\k14}text {\k44}string {\k50}{\k10}an {\k30}agent
+Dialogue: 0,0:00:30.26,0:00:31.74,Live,,0,0,0,{\k30}takes {\k18}an {\k40}overarching {\k50}goal
+Dialogue: 0,0:00:32.12,0:00:32.96,Live,,0,0,0,{\k20}breaks {\k16}it {\k24}down {\k24}into
+Dialogue: 0,0:00:32.96,0:00:35.00,Live,,0,0,0,{\k38}smaller {\k58}objectives {\k50}{\k10}and {\k48}executes
+Dialogue: 0,0:00:35.00,0:00:37.18,Live,,0,0,0,{\k24}them {\k60}sequentially {\k46}{\k36}Imagine {\k52}asking
+Dialogue: 0,0:00:37.18,0:00:38.46,Live,,0,0,0,{\k20}a {\k34}regular {\k50}chatbot {\k24}to
+Dialogue: 0,0:00:38.46,0:00:39.24,Live,,0,0,0,{\k14}book {\k12}a {\k30}flight {\k22}and
+Dialogue: 0,0:00:39.24,0:00:40.64,Live,,0,0,0,{\k34}hotel {\k44}for {\k10}a {\k42}conference
+Dialogue: 0,0:00:41.16,0:00:41.76,Live,,0,0,0,{\k20}It {\k8}will {\k16}give {\k16}you
+Dialogue: 0,0:00:41.76,0:00:42.76,Live,,0,0,0,{\k12}a {\k16}list {\k20}of {\k52}suggestions
+Dialogue: 0,0:00:42.76,0:00:44.00,Live,,0,0,0,{\k68}and {\k10}you {\k26}still {\k20}have
+Dialogue: 0,0:00:44.00,0:00:45.62,Live,,0,0,0,{\k18}to {\k30}open {\k42}multiple {\k62}tabs
+Dialogue: 0,0:00:45.88,0:00:47.08,Live,,0,0,0,{\k30}enter {\k16}your {\k22}credit {\k42}card
+Dialogue: 0,0:00:47.26,0:00:48.36,Live,,0,0,0,{\k20}and {\k26}click {\k54}confirmation
+Dialogue: 0,0:00:48.98,0:00:49.82,Live,,0,0,0,{\k24}You {\k10}are {\k30}doing {\k20}the
+Dialogue: 0,0:00:49.82,0:00:50.54,Live,,0,0,0,{\k20}heavy {\k42}lifting
+Dialogue: 0,0:00:51.14,0:00:52.76,Live,,0,0,0,{\k24}An {\k28}AI {\k62}agent {\k48}approaches
+Dialogue: 0,0:00:52.76,0:00:54.08,Live,,0,0,0,{\k22}the {\k34}exact {\k44}same {\k32}request
+Dialogue: 0,0:00:54.08,0:00:55.46,Live,,0,0,0,{\k64}differently {\k48}You {\k14}give {\k12}it
+Dialogue: 0,0:00:55.46,0:00:56.22,Live,,0,0,0,{\k12}the {\k24}goal {\k26}{\k4}and {\k10}it
+Dialogue: 0,0:00:56.22,0:00:57.32,Live,,0,0,0,{\k16}writes {\k32}down {\k14}a {\k38}plan
+Dialogue: 0,0:00:57.58,0:00:59.04,Live,,0,0,0,{\k52}accesses {\k14}a {\k22}browser {\k48}tool
+Dialogue: 0,0:00:59.30,0:01:00.54,Live,,0,0,0,{\k36}searches {\k32}flight {\k46}databases
+Dialogue: 0,0:01:01.28,0:01:02.56,Live,,0,0,0,{\k26}filters {\k32}by {\k14}your {\k46}preferences
+Dialogue: 0,0:01:02.86,0:01:04.20,Live,,0,0,0,{\k8}and {\k40}proceeds {\k42}through {\k44}checkout
+Dialogue: 0,0:01:04.20,0:01:05.46,Live,,0,0,0,{\k56}until {\k14}the {\k26}task {\k30}is
+Dialogue: 0,0:01:05.46,0:01:07.70,Live,,0,0,0,{\k32}marked {\k38}complete {\k68}{\k34}This {\k52}autonomy
+Dialogue: 0,0:01:07.70,0:01:08.90,Live,,0,0,0,{\k40}relies {\k28}on {\k10}a {\k42}concept
+Dialogue: 0,0:01:08.90,0:01:10.68,Live,,0,0,0,{\k32}called {\k38}tool {\k30}use {\k48}{\k30}Large
+Dialogue: 0,0:01:10.68,0:01:12.54,Live,,0,0,0,{\k36}language {\k46}models {\k36}cannot {\k68}natively
+Dialogue: 0,0:01:12.54,0:01:13.80,Live,,0,0,0,{\k32}browse {\k26}the {\k20}live {\k38}web
+Dialogue: 0,0:01:14.14,0:01:15.46,Live,,0,0,0,{\k12}run {\k32}code {\k34}{\k26}or {\k28}send
+Dialogue: 0,0:01:15.46,0:01:17.54,Live,,0,0,0,{\k56}emails {\k44}{\k20}so {\k44}developers {\k44}equip
+Dialogue: 0,0:01:17.54,0:01:19.06,Live,,0,0,0,{\k26}them {\k20}with {\k50}external {\k56}APIs
+Dialogue: 0,0:01:19.06,0:01:20.40,Live,,0,0,0,{\k72}that {\k14}the {\k26}model {\k22}can
+Dialogue: 0,0:01:20.40,0:01:21.76,Live,,0,0,0,{\k26}call {\k34}whenever {\k32}its {\k44}internal
+Dialogue: 0,0:01:21.76,0:01:23.04,Live,,0,0,0,{\k48}knowledge {\k38}falls {\k32}short
+Dialogue: 0,0:01:23.74,0:01:25.60,Live,,0,0,0,{\k68}Mechanically {\k36}{\k12}this {\k36}happens {\k34}through
+Dialogue: 0,0:01:25.60,0:01:27.62,Live,,0,0,0,{\k50}structured {\k34}text {\k58}generation {\k42}{\k18}The
+Dialogue: 0,0:01:27.62,0:01:29.14,Live,,0,0,0,{\k30}model {\k50}outputs {\k24}a {\k48}specific
+Dialogue: 0,0:01:29.14,0:01:31.32,Live,,0,0,0,{\k48}JSON {\k58}payload {\k80}containing {\k32}the
+Dialogue: 0,0:01:31.32,0:01:32.76,Live,,0,0,0,{\k32}function {\k30}name {\k28}and {\k44}arguments
+Dialogue: 0,0:01:33.24,0:01:34.76,Live,,0,0,0,{\k26}which {\k12}an {\k44}underlying {\k70}software
+Dialogue: 0,0:01:34.76,0:01:37.26,Live,,0,0,0,{\k40}wrapper {\k100}intercepts {\k24}{\k54}executes {\k32}against
+Dialogue: 0,0:01:37.26,0:01:38.62,Live,,0,0,0,{\k16}a {\k26}live {\k50}database {\k44}or
+Dialogue: 0,0:01:38.62,0:01:40.42,Live,,0,0,0,{\k52}API {\k64}{\k8}and {\k22}feeds {\k34}back
+Dialogue: 0,0:01:40.42,0:01:41.52,Live,,0,0,0,{\k24}into {\k12}the {\k42}model's {\k32}context
+Dialogue: 0,0:01:41.52,0:01:42.88,Live,,0,0,0,{\k56}window {\k44}as {\k14}the {\k22}next
+Dialogue: 0,0:01:42.88,0:01:44.42,Live,,0,0,0,{\k64}observation {\k34}{\k16}When {\k12}an {\k28}agent
+Dialogue: 0,0:01:44.42,0:01:45.98,Live,,0,0,0,{\k56}encounters {\k28}an {\k22}error {\k50}such
+Dialogue: 0,0:01:45.98,0:01:46.82,Live,,0,0,0,{\k16}as {\k6}a {\k34}broken {\k28}link
+Dialogue: 0,0:01:46.82,0:01:48.32,Live,,0,0,0,{\k36}or {\k20}an {\k40}invalid {\k44}login
+Dialogue: 0,0:01:48.64,0:01:49.54,Live,,0,0,0,{\k16}it {\k30}reads {\k20}the {\k24}error
+Dialogue: 0,0:01:49.54,0:01:51.70,Live,,0,0,0,{\k56}message {\k90}adjusts {\k6}its {\k54}strategy
+Dialogue: 0,0:01:52.00,0:01:52.68,Live,,0,0,0,{\k4}and {\k28}tries {\k14}a {\k22}different
+Dialogue: 0,0:01:52.68,0:01:54.68,Live,,0,0,0,{\k54}approach {\k58}{\k26}This {\k28}self {\k34}correction
+Dialogue: 0,0:01:54.68,0:01:55.90,Live,,0,0,0,{\k30}loop {\k26}is {\k18}what {\k48}separates
+Dialogue: 0,0:01:55.90,0:01:57.16,Live,,0,0,0,{\k24}a {\k30}simple {\k40}script {\k32}from
+Dialogue: 0,0:01:57.16,0:01:59.26,Live,,0,0,0,{\k12}an {\k44}intelligent {\k56}agent {\k56}{\k42}Memory
+Dialogue: 0,0:01:59.26,0:02:00.62,Live,,0,0,0,{\k44}is {\k14}the {\k32}second {\k36}pillar
+Dialogue: 0,0:02:01.00,0:02:02.22,Live,,0,0,0,{\k14}Short {\k24}term {\k40}memory {\k44}holds
+Dialogue: 0,0:02:02.22,0:02:03.74,Live,,0,0,0,{\k30}the {\k40}immediate {\k48}context {\k34}of
+Dialogue: 0,0:02:03.74,0:02:05.26,Live,,0,0,0,{\k14}the {\k26}current {\k50}task {\k40}{\k22}while
+Dialogue: 0,0:02:05.26,0:02:06.98,Live,,0,0,0,{\k38}long {\k24}term {\k46}memory {\k64}allows
+Dialogue: 0,0:02:06.98,0:02:08.04,Live,,0,0,0,{\k26}the {\k34}agent {\k20}to {\k26}store
+Dialogue: 0,0:02:08.04,0:02:09.64,Live,,0,0,0,{\k38}past {\k54}interactions {\k36}in {\k32}vector
+Dialogue: 0,0:02:09.64,0:02:12.52,Live,,0,0,0,{\k62}databases {\k62}{\k50}retrieving {\k40}relevant {\k64}instructions
+Dialogue: 0,0:02:12.96,0:02:14.30,Live,,0,0,0,{\k12}or {\k34}user {\k50}preferences {\k38}weeks
+Dialogue: 0,0:02:14.30,0:02:16.84,Live,,0,0,0,{\k36}later {\k68}{\k32}This {\k62}separation {\k56}solves
+Dialogue: 0,0:02:16.84,0:02:18.62,Live,,0,0,0,{\k20}the {\k46}context {\k48}window {\k54}limitation
+Dialogue: 0,0:02:18.96,0:02:20.32,Live,,0,0,0,{\k40}Instead {\k20}of {\k42}crashing {\k34}when
+Dialogue: 0,0:02:20.32,0:02:21.66,Live,,0,0,0,{\k8}a {\k60}conversation {\k38}grows {\k28}too
+Dialogue: 0,0:02:21.66,0:02:23.60,Live,,0,0,0,{\k40}long {\k30}{\k22}the {\k32}agent {\k70}continuously
+Dialogue: 0,0:02:23.60,0:02:25.88,Live,,0,0,0,{\k66}compresses {\k50}historical {\k64}interactions {\k48}into
+Dialogue: 0,0:02:25.88,0:02:28.18,Live,,0,0,0,{\k46}semantic {\k68}embeddings {\k56}{\k36}querying {\k24}them
+Dialogue: 0,0:02:28.18,0:02:29.24,Live,,0,0,0,{\k30}like {\k12}a {\k30}local {\k34}hard
+Dialogue: 0,0:02:29.24,0:02:31.12,Live,,0,0,0,{\k46}drive {\k66}whenever {\k36}a {\k40}relevant
+Dialogue: 0,0:02:31.12,0:02:33.06,Live,,0,0,0,{\k46}keyword {\k48}or {\k52}historical {\k48}pattern
+Dialogue: 0,0:02:33.06,0:02:35.02,Live,,0,0,0,{\k82}reappears {\k42}{\k6}And {\k10}the {\k56}strangest
+Dialogue: 0,0:02:35.02,0:02:36.52,Live,,0,0,0,{\k24}part {\k34}comes {\k40}later {\k52}when
+Dialogue: 0,0:02:36.52,0:02:38.46,Live,,0,0,0,{\k40}multiple {\k64}specialized {\k54}agents {\k36}begin
+Dialogue: 0,0:02:38.46,0:02:39.46,Live,,0,0,0,{\k42}talking {\k22}to {\k16}each {\k20}other
+Dialogue: 0,0:02:39.46,0:02:42.42,Live,,0,0,0,{\k84}autonomously {\k52}{\k26}creating {\k50}digital {\k84}organizations
+Dialogue: 0,0:02:42.42,0:02:43.94,Live,,0,0,0,{\k62}where {\k12}a {\k32}writer {\k46}agent
+Dialogue: 0,0:02:43.94,0:02:45.16,Live,,0,0,0,{\k44}passes {\k24}a {\k24}draft {\k30}to
+Dialogue: 0,0:02:45.16,0:02:46.48,Live,,0,0,0,{\k8}an {\k28}editor {\k48}agent {\k48}and
+Dialogue: 0,0:02:46.48,0:02:47.62,Live,,0,0,0,{\k38}finishes {\k32}with {\k6}a {\k38}publisher
+Dialogue: 0,0:02:47.62,0:02:48.12,Live,,0,0,0,{\k40}agent
+Dialogue: 0,0:02:48.74,0:02:49.74,Live,,0,0,0,{\k38}Let's {\k28}filter {\k22}out {\k12}the
+Dialogue: 0,0:02:49.74,0:02:51.16,Live,,0,0,0,{\k28}noise {\k52}{\k8}You {\k14}can {\k40}completely
+Dialogue: 0,0:02:51.16,0:02:53.00,Live,,0,0,0,{\k52}ignore {\k44}flashy {\k46}marketing {\k42}claims
+Dialogue: 0,0:02:53.00,0:02:54.94,Live,,0,0,0,{\k28}about {\k52}artificial {\k60}general {\k54}intelligence
+Dialogue: 0,0:02:54.94,0:02:57.24,Live,,0,0,0,{\k62}or {\k42}sentient {\k56}machines {\k26}{\k44}because
+Dialogue: 0,0:02:57.24,0:02:58.60,Live,,0,0,0,{\k36}current {\k38}agents {\k30}are {\k32}narrow
+Dialogue: 0,0:02:58.60,0:03:00.70,Live,,0,0,0,{\k52}software {\k48}pipelines {\k50}{\k36}governed {\k24}by
+Dialogue: 0,0:03:00.70,0:03:02.96,Live,,0,0,0,{\k80}deterministic {\k34}code {\k46}and {\k66}probabilistic
+Dialogue: 0,0:03:02.96,0:03:03.46,Live,,0,0,0,{\k40}models
+Dialogue: 0,0:03:04.08,0:03:05.56,Live,,0,0,0,{\k30}What {\k44}actually {\k38}matters {\k36}is
+Dialogue: 0,0:03:05.56,0:03:07.60,Live,,0,0,0,{\k56}reliability {\k74}and {\k28}error {\k36}handling
+Dialogue: 0,0:03:07.86,0:03:08.72,Live,,0,0,0,{\k16}If {\k10}an {\k34}agent {\k26}has
+Dialogue: 0,0:03:08.72,0:03:09.66,Live,,0,0,0,{\k12}a {\k26}success {\k34}rate {\k22}of
+Dialogue: 0,0:03:09.66,0:03:11.02,Live,,0,0,0,{\k34}90 {\k42}{\k32}on {\k10}a {\k18}10
+Dialogue: 0,0:03:11.02,0:03:12.84,Live,,0,0,0,{\k30}step {\k54}task {\k32}{\k18}the {\k48}cumulative
+Dialogue: 0,0:03:12.84,0:03:14.54,Live,,0,0,0,{\k76}probability {\k24}of {\k34}failure {\k36}across
+Dialogue: 0,0:03:14.54,0:03:16.08,Live,,0,0,0,{\k30}all {\k42}steps {\k60}means {\k22}it
+Dialogue: 0,0:03:16.08,0:03:17.12,Live,,0,0,0,{\k10}will {\k30}fail {\k28}nearly {\k36}half
+Dialogue: 0,0:03:17.12,0:03:18.88,Live,,0,0,0,{\k16}the {\k32}time {\k60}{\k36}This {\k32}math
+Dialogue: 0,0:03:18.88,0:03:20.80,Live,,0,0,0,{\k52}explains {\k44}why {\k52}deploying {\k44}agents
+Dialogue: 0,0:03:20.80,0:03:22.64,Live,,0,0,0,{\k30}in {\k28}production {\k78}environments {\k48}remains
+Dialogue: 0,0:03:22.64,0:03:24.78,Live,,0,0,0,{\k64}difficult {\k38}{\k56}Developers {\k20}must {\k36}build
+Dialogue: 0,0:03:24.78,0:03:26.58,Live,,0,0,0,{\k32}strict {\k70}guardrails {\k42}{\k22}human {\k14}in
+Dialogue: 0,0:03:26.58,0:03:27.96,Live,,0,0,0,{\k10}the {\k14}loop {\k60}checkpoints {\k44}{\k10}and
+Dialogue: 0,0:03:27.96,0:03:29.58,Live,,0,0,0,{\k50}authorization {\k48}limits {\k36}{\k14}so {\k14}an
+Dialogue: 0,0:03:29.58,0:03:30.96,Live,,0,0,0,{\k26}agent {\k24}does {\k18}not {\k70}accidentally
+Dialogue: 0,0:03:30.96,0:03:32.36,Live,,0,0,0,{\k34}delete {\k14}a {\k40}database {\k52}or
+Dialogue: 0,0:03:32.36,0:03:33.82,Live,,0,0,0,{\k32}spend {\k46}thousands {\k22}of {\k36}dollars
+Dialogue: 0,0:03:34.42,0:03:36.44,Live,,0,0,0,{\k34}In {\k42}software {\k56}engineering {\k50}{\k20}coding
+Dialogue: 0,0:03:36.44,0:03:37.92,Live,,0,0,0,{\k46}agents {\k22}can {\k28}now {\k52}ingest
+Dialogue: 0,0:03:37.92,0:03:40.10,Live,,0,0,0,{\k14}an {\k46}entire {\k86}repository {\k54}{\k18}write
+Dialogue: 0,0:03:40.10,0:03:41.84,Live,,0,0,0,{\k30}unit {\k40}tests {\k50}{\k14}fix {\k30}bugs
+Dialogue: 0,0:03:42.06,0:03:43.34,Live,,0,0,0,{\k12}and {\k32}open {\k30}pull {\k54}requests
+Dialogue: 0,0:03:43.34,0:03:45.78,Live,,0,0,0,{\k50}They {\k44}operate {\k56}inside {\k94}sandboxed
+Dialogue: 0,0:03:45.78,0:03:47.04,Live,,0,0,0,{\k52}environments {\k32}to {\k20}test {\k22}their
+Dialogue: 0,0:03:47.04,0:03:48.74,Live,,0,0,0,{\k28}own {\k46}code {\k54}before {\k42}showing
+Dialogue: 0,0:03:48.74,0:03:49.62,Live,,0,0,0,{\k18}the {\k32}result {\k26}to {\k12}a
+Dialogue: 0,0:03:49.62,0:03:51.76,Live,,0,0,0,{\k30}human {\k66}reviewer {\k42}{\k32}For {\k44}enterprise
+Dialogue: 0,0:03:51.76,0:03:54.58,Live,,0,0,0,{\k82}operations {\k56}{\k34}agents {\k34}parse {\k76}unstructured
+Dialogue: 0,0:03:54.58,0:03:57.54,Live,,0,0,0,{\k68}invoices {\k46}{\k44}reconcile {\k56}accounting {\k72}discrepancies
+Dialogue: 0,0:03:57.98,0:03:59.64,Live,,0,0,0,{\k12}and {\k32}update {\k58}customer {\k64}relationship
+Dialogue: 0,0:03:59.64,0:04:01.86,Live,,0,0,0,{\k40}management {\k72}systems {\k56}without {\k54}manual
+Dialogue: 0,0:04:01.86,0:04:03.46,Live,,0,0,0,{\k34}data {\k40}entry {\k34}{\k16}They {\k36}act
+Dialogue: 0,0:04:03.46,0:04:04.88,Live,,0,0,0,{\k24}as {\k34}digital {\k36}glue {\k48}between
+Dialogue: 0,0:04:04.88,0:04:07.56,Live,,0,0,0,{\k60}disconnected {\k46}legacy {\k54}software {\k62}{\k46}Real
+Dialogue: 0,0:04:07.56,0:04:10.00,Live,,0,0,0,{\k64}economic {\k80}implications {\k46}follow {\k54}directly
+Dialogue: 0,0:04:10.00,0:04:11.82,Live,,0,0,0,{\k24}from {\k20}this {\k56}capability {\k46}{\k36}By
+Dialogue: 0,0:04:11.82,0:04:12.86,Live,,0,0,0,{\k34}cutting {\k24}down {\k14}the {\k32}friction
+Dialogue: 0,0:04:12.86,0:04:15.00,Live,,0,0,0,{\k28}of {\k36}routine {\k70}administrative {\k70}processing
+Dialogue: 0,0:04:15.56,0:04:17.30,Live,,0,0,0,{\k30}businesses {\k38}can {\k66}reallocate {\k40}human
+Dialogue: 0,0:04:17.30,0:04:19.60,Live,,0,0,0,{\k40}labor {\k46}toward {\k74}strategic {\k60}oversight
+Dialogue: 0,0:04:19.86,0:04:21.00,Live,,0,0,0,{\k26}though {\k12}this {\k42}also {\k34}shifts
+Dialogue: 0,0:04:21.00,0:04:22.10,Live,,0,0,0,{\k24}the {\k28}nature {\k30}of {\k28}entry
+Dialogue: 0,0:04:22.10,0:04:23.56,Live,,0,0,0,{\k34}level {\k32}knowledge {\k32}work {\k48}across
+Dialogue: 0,0:04:23.56,0:04:25.46,Live,,0,0,0,{\k58}industries {\k44}{\k24}As {\k22}these {\k42}systems
+Dialogue: 0,0:04:25.46,0:04:27.02,Live,,0,0,0,{\k38}become {\k60}faster {\k24}and {\k34}cheaper
+Dialogue: 0,0:04:27.02,0:04:28.60,Live,,0,0,0,{\k22}to {\k32}run {\k46}{\k6}the {\k52}bottleneck
+Dialogue: 0,0:04:28.60,0:04:30.24,Live,,0,0,0,{\k32}shifts {\k36}from {\k44}execution {\k52}speed
+Dialogue: 0,0:04:30.24,0:04:32.24,Live,,0,0,0,{\k42}to {\k28}human {\k44}clarity {\k66}{\k20}An
+Dialogue: 0,0:04:32.24,0:04:33.36,Live,,0,0,0,{\k30}agent {\k28}is {\k34}only {\k20}as
+Dialogue: 0,0:04:33.36,0:04:34.46,Live,,0,0,0,{\k18}good {\k18}as {\k10}the {\k54}instructions
+Dialogue: 0,0:04:34.64,0:04:36.34,Live,,0,0,0,{\k36}and {\k46}constraints {\k22}it {\k56}receives
+Dialogue: 0,0:04:36.66,0:04:38.48,Live,,0,0,0,{\k22}making {\k40}precise {\k82}communication {\k38}a
+Dialogue: 0,0:04:38.48,0:04:40.22,Live,,0,0,0,{\k18}core {\k50}professional {\k46}skill {\k60}AI
+Dialogue: 0,0:04:40.22,0:04:42.20,Live,,0,0,0,{\k56}agents {\k26}are {\k58}transforming {\k58}software
+Dialogue: 0,0:04:42.20,0:04:43.34,Live,,0,0,0,{\k26}from {\k10}a {\k36}passive {\k42}tool
+Dialogue: 0,0:04:43.34,0:04:44.70,Live,,0,0,0,{\k48}you {\k44}operate {\k30}into {\k14}an
+Dialogue: 0,0:04:44.70,0:04:46.64,Live,,0,0,0,{\k38}active {\k38}digital {\k54}assistant {\k26}{\k38}that
+Dialogue: 0,0:04:46.64,0:04:48.52,Live,,0,0,0,{\k54}executes {\k52}complex {\k52}workflows {\k30}on
+Dialogue: 0,0:04:48.52,0:04:49.06,Live,,0,0,0,{\k12}your {\k32}behalf
+Dialogue: 0,0:04:49.66,0:04:50.60,Live,,0,0,0,{\k30}What {\k32}task {\k20}would {\k12}you
+Dialogue: 0,0:04:50.60,0:04:51.98,Live,,0,0,0,{\k42}delegate {\k36}to {\k12}an {\k48}autonomous
+Dialogue: 0,0:04:51.98,0:04:53.94,Live,,0,0,0,{\k48}agent {\k38}first {\k28}{\k38}and {\k44}subscribe
+Dialogue: 0,0:04:53.94,0:04:55.26,Live,,0,0,0,{\k28}to {\k24}Tool {\k54}Dojo {\k26}for
+Dialogue: 0,0:04:55.26,0:04:56.48,Live,,0,0,0,{\k24}more {\k24}deep {\k48}dives {\k26}into
+Dialogue: 0,0:04:56.48,0:04:57.14,Live,,0,0,0,{\k56}Cortec

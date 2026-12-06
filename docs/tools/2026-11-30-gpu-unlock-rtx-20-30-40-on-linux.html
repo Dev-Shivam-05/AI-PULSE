@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gpu-unlock: RTX 20, 30, 40 on Linux?</title><meta name="description" content="gpu-unlock by Zagitta unlocks GeForce tensor core performance for AI workloads on Linux, potentially doubling FP16/BF16/TF32 tensor throughput."><link rel="canonical" href="https://dev-shivam-05.github.io/AI-PULSE/tools/2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.html"><meta property="og:title" content="gpu-unlock: RTX 20, 30, 40 on Linux?"><meta property="og:description" content="gpu-unlock by Zagitta unlocks GeForce tensor core performance for AI workloads on Linux, potentially doubling FP16/BF16/TF32 tensor throughput."><meta property="og:url" content="https://dev-shivam-05.github.io/AI-PULSE/tools/2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.html"><meta property="og:type" content="article"><meta property="og:site_name" content="ToolDojo"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://i.ytimg.com/vi/HqDUpWRuh0A/maxresdefault.jpg"><style>*{box-sizing:border-box}
+body{margin:0;background:#0D1117;color:#E6EDF3;font:16px/1.6 -apple-system,BlinkMacSystemFont,
+"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+a{color:#E6EDF3}
+.brand{display:inline-block;font-weight:700;letter-spacing:.02em;text-decoration:none;
+font-size:15px;margin-bottom:28px}
+.brand span{color:#DC2626}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+h1 span{color:#DC2626}
+h2{font-size:13px;letter-spacing:.10em;text-transform:uppercase;color:#8B949E;
+margin:36px 0 10px;font-weight:600}
+.meta{color:#8B949E;font-size:14px;margin:0 0 28px}
+.cmd{background:#161B22;border:1px solid #30363D;border-radius:8px;padding:14px 16px;
+display:flex;gap:12px;align-items:flex-start}
+.cmd code{font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+white-space:pre-wrap;word-break:break-word;flex:1;color:#E6EDF3}
+.copy{flex:none;background:#DC2626;color:#fff;border:0;border-radius:6px;padding:7px 13px;
+font:600 13px/1 inherit;cursor:pointer}
+ul{margin:0;padding-left:20px} li{margin:6px 0}
+.embed{position:relative;padding-top:56.25%;margin:12px 0 0;border-radius:8px;
+overflow:hidden;background:#161B22}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btn{display:inline-block;border:1px solid #30363D;border-radius:8px;padding:12px 18px;
+text-decoration:none;font-weight:600;background:#161B22}
+.src{color:#8B949E;font-size:14px;word-break:break-word}
+.src a{color:#8B949E}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #30363D;color:#8B949E;font-size:13px}
+.row{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid #30363D}
+.row .d{color:#8B949E;font-size:13px}
+.row .t{font-weight:600;font-size:18px;margin:2px 0 4px}
+.row .w{color:#8B949E;font-size:14px}
+.row:last-of-type{border-bottom:0}
+.decision{background:#161B22;border:1px solid #30363D;border-left:4px solid #DC2626;
+border-radius:8px;padding:16px 18px;margin:20px 0 0}
+.decision p{margin:8px 0 0}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;
+text-transform:uppercase;border:1px solid #30363D;border-radius:999px;padding:3px 10px;
+color:#E6EDF3;background:#0D1117}
+.verdict{font-weight:600;font-size:17px}
+.state{border:1px solid #DC2626;border-radius:8px;padding:12px 16px;margin:16px 0 0;
+font-size:15px}
+.state b{color:#DC2626}
+.res{border:1px solid #30363D;border-radius:8px;padding:14px 16px;margin:10px 0 0;
+background:#161B22}
+.res .n{font-weight:700;font-size:17px}
+.res .s{margin:4px 0 0}
+.res .l{color:#8B949E;font-size:14px;margin:6px 0 0;word-break:break-word}
+.res .l a{color:#8B949E}
+.note{color:#8B949E;font-size:14px}
+.follow{border:1px dashed #30363D;border-radius:8px;padding:14px 16px;margin:12px 0 0}
+.hist li{margin:8px 0}
+@media(max-width:520px){body{font-size:15px}h1{font-size:25px}
+.cmd{flex-direction:column}.copy{align-self:flex-start}}</style></head><body><div class="wrap"><a class="brand" href="../index.html">Tool<span>Dojo</span></a><h1>gpu-unlock: RTX 20, 30, 40 on Linux?</h1><p class="meta">2026-11-30 · Zagitta/gpu-unlock</p><div class="embed"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/HqDUpWRuh0A" title="gpu-unlock: RTX 20, 30, 40 on Linux?" allowfullscreen allow="accelerometer;clipboard-write;encrypted-media;picture-in-picture"></iframe></div><div class="decision"><span class="badge">Not tested</span><p class="verdict">Not independently tested.</p><p><b>Skip it if:</b> Not for Windows or RTX 50 cards. Laptop users may face challenges due to power management. RTX 20 series support is experimental.</p></div><h2>The exact command</h2><div class="cmd"><code id="cmd">git clone https://github.com/Zagitta/gpu-unlock</code><button class="copy" id="c" type="button">Copy</button></div><h2>What it is</h2><p>gpu-unlock by Zagitta unlocks GeForce tensor core performance for AI workloads on Linux, potentially doubling FP16/BF16/TF32 tensor throughput.</p><h2>Before you start</h2><ol><li>git clone https://github.com/Zagitta/gpu-unlock</li><li>cd gpu-unlock</li><li>make install</li><li>Append gpu_unlock.targets=all to your kernel command line (e.g., in /etc/default/grub for Debian/Ubuntu/Mint)</li><li>sudo update-grub (for Debian/Ubuntu/Mint)</li></ol><h2>What to make with it</h2><ul><li>Up to 55% faster LLM prefill</li><li>Up to 50% faster LLM fine-tuning</li><li>Double BF16 tensor throughput on RTX 3090</li></ul><h2>Evidence</h2><div class="res"><span class="badge">Not tested</span><p class="s"><b>Not independently tested.</b></p><p class="l">Tested 2026-11-30</p></div><h2>Limitations</h2><p>We have not run this tool. Everything on this page comes from its own documentation.</p><h2>Take it with you</h2><a class="btn" href="2026-11-30-gpu-unlock-rtx-20-30-40-on-linux.pdf">⬇ Download the 1-page PDF</a><h2>Source</h2><p class="src"><a href="https://github.com/Zagitta/gpu-unlock" rel="noopener">https://github.com/Zagitta/gpu-unlock</a></p><footer>ToolDojo · <a href="https://youtube.com/@tooldojo">youtube.com/@tooldojo</a></footer></div><script>(function(){var b=document.getElementById('c'),t=document.getElementById('cmd');
+if(!b||!t)return;b.addEventListener('click',function(){var s=t.textContent;
+function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+function sel(){var r=document.createRange();r.selectNodeContents(t);
+var g=window.getSelection();g.removeAllRanges();g.addRange(r)}
+try{navigator.clipboard.writeText(s).then(ok,sel)}catch(e){sel()}})})();</script></body></html>

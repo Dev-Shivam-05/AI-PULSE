@@ -14,7 +14,7 @@ What it does on each run:
      laptop's .env). Preference: the one stream whose data is arriving right now, then the
      stream bound to the newest broadcast, then the only stream.
   2. If a broadcast that is upcoming or live is already bound to it, does nothing.
-  3. Otherwise inserts a PUBLIC broadcast with auto-start and auto-stop, and binds it. The
+  3. Otherwise inserts a PUBLIC broadcast with auto-start (auto-stop OFF since 2026-11-30), and binds it. The
      next time data arrives, YouTube starts it by itself; when the session ends, auto-stop
      completes it and the next run makes a fresh one.
 
@@ -136,8 +136,11 @@ def broadcast_body(now: dt.datetime) -> dict:
         "snippet": {"title": title_for(ist),
                     "description": DESCRIPTION, "scheduledStartTime": start},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
-        # v3-L.2 section 3: auto-start, auto-stop, DVR on
-        "contentDetails": {"enableAutoStart": True, "enableAutoStop": True,
+        # v3-L.2 section 3 had auto-stop on. Owner 2026-11-30 ("jab tak laptop chal raha hai"):
+        # OFF, because auto-stop completed the broadcast at every session restart (lag watchdog,
+        # 6 h cap) and the next session had nothing to go live on until someone ran this job.
+        # With it off, a reconnecting session resumes the same public broadcast.
+        "contentDetails": {"enableAutoStart": True, "enableAutoStop": False,
                            "enableDvr": True},
     }
 

@@ -87,7 +87,7 @@ def test_l7_waiting_broadcast_counts_only_open_states_on_that_stream():
     assert lb.waiting_broadcast([_bcast("B1", "S1", "live")], "S1") == "B1"
 
 
-def test_l7_body_is_public_auto_start_auto_stop_with_the_contract_title():
+def test_l7_body_is_public_auto_start_no_auto_stop_with_the_contract_title():
     body = lb.broadcast_body(NOW)
     assert body["snippet"]["title"] == ("New AI Tools Today: Free & Open-Source Picks Trending "
                                          "on GitHub + Hugging Face | Nov 25")
@@ -99,7 +99,7 @@ def test_l7_body_is_public_auto_start_auto_stop_with_the_contract_title():
     assert body["snippet"]["scheduledStartTime"] == "2026-11-24T20:01:00Z"
     assert body["status"] == {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
     assert body["contentDetails"]["enableAutoStart"] is True
-    assert body["contentDetails"]["enableAutoStop"] is True
+    assert body["contentDetails"]["enableAutoStop"] is False     # owner 2026-11-30
 
 
 def test_l7_ensure_does_nothing_when_one_is_already_waiting():
