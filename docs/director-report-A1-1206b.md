@@ -79,8 +79,27 @@ Owner steps: **`docs/OWNER-STEPS-A1-1206b.md`** (10 steps, each 2 minutes or les
   - `feat/maic-explainers` (conftest) and `v3-live-keeper-dispatch` (live_broadcast) conflict
     with **main itself**, not with this work.
 
-## GPU hour (14:00-15:00 IST)
-(filled in at 14:00)
+## GPU hour (14:00-15:00 IST) - gate failed, benchmark refused itself, no model loaded
+
+| Check | Required | Measured |
+|---|---|---|
+| Free VRAM (nvidia-smi) | 5.5 GB for whisper large-v3 float16 | **2.4 GB** (5.6 of 8 GB in use: PIS speech server on 8791 = PID 4204, desktop apps, the live) |
+| Free commit | >= 5 GB | 18.9 GB - passed |
+| One job, BelowNormal | yes | yes (the only heavy job started; priority set BelowNormal) |
+
+- **Preflight at 13:39** (`benchmark_8gb.py preflight --need-vram-gb 5.5`): `go: false`, same
+  reason.
+- **The run itself** started at 14:00:03 (whisper large-v3 float16 on `ch00.wav`, Silk Road
+  chapter 0 with its script as the WER reference). It refused before loading or downloading
+  anything and ended at 14:00:07.
+  - Evidence: `state/benchmarks/whisper-large-v3-float16/20261206-140003.json`, status `REFUSED`.
+  - Guards on the run: hard stop at 14:55, stop below 3 GB commit, model cache on E:.
+- **Nothing was stopped:** not the live encoder, not the PIS speech server.
+- **Measured numbers: none.** Not one speed or VRAM number exists yet, so no "Will It Run on 8GB?"
+  video can be made.
+- **What unblocks it:** one hour in which the PIS speech server is paused, which is your call
+  under the PC rule. Or a smaller test (e.g. whisper small) that fits in 2.4 GB. That one would
+  not answer the series question, so I did not run it as a substitute.
 
 ## Not done / decisions I made
 - **On-screen live CTA and video narration CTAs are unchanged:**

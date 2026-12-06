@@ -1,0 +1,24 @@
+{
+  "series": "Will It Run on 8GB?",
+  "kind": "whisper",
+  "run_id": "20261206-140003",
+  "model": "large-v3",
+  "compute_type": "float16",
+  "beam_size": 5,
+  "language": "en",
+  "warmup": 1,
+  "measured_runs": 3,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3070 Ti",
+    "driver": "610.88",
+    "total_mib": 8192,
+    "used_mib": 5611,
+    "free_mib": 2407
+  },
+  "free_commit_gb_at_start": 18.92,
+  "audio": "ch00.wav",
+  "status": "REFUSED",
+  "reasons": [
+    "free VRAM 2.4 GB < 5.5 GB needed (5.5 GB in use by other processes)"
+  ]
+}
