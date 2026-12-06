@@ -17,6 +17,13 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
+def _shorts_pace_off(monkeypatch):
+    """config.json sets `shorts_pace` 0.98; older tests pin the Shorts commands without it.
+    tests/test_shorts_pace.py turns it on per test."""
+    monkeypatch.setenv("SHORTS_PACE", "1")
+
+
+@pytest.fixture(autouse=True)
 def _p1_evidence_switches_off(monkeypatch):
     for name in ("EVIDENCE_ENGINE", "EVIDENCE_REQUIRED", "CLAIM_SUBSTANTIATION",
                  "PILOT_A", "QUERY_MAP", "PILOT_RETENTION"):

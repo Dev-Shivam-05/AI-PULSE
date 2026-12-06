@@ -30,6 +30,7 @@ from factverse import config as fv
 from factverse import captions as cap
 from factverse import gates
 from factverse import llm
+from factverse import pace
 from factverse import storyboard as sb
 
 # ------------------------------------------------------------------ locked values
@@ -463,11 +464,13 @@ def voice(text: str):
     from factverse import tts_kokoro  # noqa: PLC0415
     if str(getattr(fv, "TTS_PROVIDER", "") or "kokoro").lower() in ("kokoro", "clone") \
             and tts_kokoro.available():
-        out = tts_kokoro.synth(text, str(fv.TEMP / "nv_voice.wav"))
+        p = pace.pace()                   # Shorts only: the long keeps its speed
+        kw = {} if p == 1.0 else {"speed": pace.kokoro_speed(fv.VOICE_SPEED, p)}
+        out = tts_kokoro.synth(text, str(fv.TEMP / "nv_voice.wav"), **kw)
         if out:
             return out, None
     out = str(fv.TEMP / "nv_voice.mp3")
-    words = cap.synth_with_words(text, fv.VOICE, fv.RATE, out)
+    words = cap.synth_with_words(text, fv.VOICE, pace.edge_rate(fv.RATE, pace.pace()), out)
     return (out, words) if words else (None, None)
 
 
