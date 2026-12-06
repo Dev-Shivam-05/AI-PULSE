@@ -1,7 +1,8 @@
 # Director report A5 - next week's long videos, one per clone channel (Wed 16 Dec)
 
 > **Open issue found by A6:** the Great Wall long `V4c7GA1M224` shows a modern replica under the Ming
-> narration. Decide before Wed 16 Dec 15:00 UTC. See section A6 at the end.
+> narration. **A7 fixed the video. The owner still has to run one command, after 13:30 IST and before
+> Wed 16 Dec 20:00 IST. See section A7 at the end.**
 
 Status: DONE 6 Dec 05:10 IST. Three new long videos made with A3's pipeline, each uploaded
 PRIVATE with `publishAt` on Wed 16 Dec, read back from the API with the channel's own token, and
@@ -154,3 +155,93 @@ with the same plan reached the long about a minute after the refusal, so the tok
   `git -C E:/House/E/YOUTUBE/AI-PULSE-a3 push -u origin growth-a3-1206`
 - Minor: during the Moon upload, `gemini-2.5-flash` answered 404 "no longer available to new users".
   Translations still came through (6 languages), so some call in the upload path names a retired model.
+
+## A7 - Great Wall long: wrong pictures replaced (6 Dec, 05:45 IST)
+
+Status: **corrected video built and QA'd. Not uploaded yet.** The one allowed upload attempt (05:43 IST)
+got `uploadLimitExceeded`, so I did not retry. `V4c7GA1M224` is unchanged: private, publishAt 16 Dec
+15:00 UTC. It will still publish unless the owner runs the command below.
+
+### Every still checked
+
+All 73 stills (58 Commons pages) were checked: each still's time, the sentence under it, and the
+Commons title, description and categories (`E:\a3work\great_wall_built\a7\inventory_before.md`).
+After that I looked at each still myself. Chapters 0, 3 and 5 had no problems. Ten slots in chapters
+1, 2 and 4 were changed:
+
+| At | Was | Why it went | Now (Commons, licence) |
+|---|---|---|---|
+| 1:54-2:03 | 齐长城烽火台 ("Qi wall beacon tower") | Clearly a modern rebuild: uniform cut stone, crenellations and a paved deck. The narration says "ruins" | 1929 photo of the Qi wall near Boshan, Qingshi Pass (亜細亜大観 06 110, public domain) |
+| 2:12-2:21 | Ponting 1907, a Ming wall | Shown under "Qi wall age / early walls marked boundaries" | 1929 photo of the Qingshi Pass gate on the old Qi-Lu border (06 111, public domain) |
+| 2:21-2:30 | "Muntianyu, near Beijing" (a travel company's upload) | A Ming brick wall under "early walls faced the steppe nomads". The label is doubtful: the landscape is not Mutianyu | Zhao wall remains near Baotou (赵长城遗址, 天王星, CC BY-SA 3.0) |
+| 3:53-4:01 | Mutianyu | A Ming brick wall under "most of the Qin wall was rammed earth ... remote sites" | Earthen Great Wall remnant, Ningxia (Matthew Summerton, CC BY-SA 3.0) |
+| 4:19-4:28 | Láscar, a Ming wall | A Ming wall under "after the Qin fell, its wall fell into disrepair" | Same Ningxia remnant series, second frame (CC BY-SA 3.0) |
+| 7:06-7:15 | **Red brick "Great Wall" west of Chaoyangzhuang 01** | Commons: "modern construction, not a cultural heritage site" | Ming brick from the Great Wall, Capital Museum (Gary Todd, CC0), moved here from 7:25 |
+| 7:15-7:25 | **Chaoyangzhuang 05** | Same replica | City Wall of Nanjing, Ming (Mattias Hill, CC BY-SA 3.0), under "as in the city wall of Nanjing" |
+| 7:25-7:34 | Ming brick (moved to 7:06) | - | Inscribed Nanjing city-wall brick and mortar (南京城墙成砖06, CC BY-SA 4.0) |
+| 7:43-7:52 | **Chaoyangzhuang 04** (bare concrete stairs) | Same replica | Nanjing city wall at Jiefang Gate (Ryu Cheol, CC BY-SA 3.0), under "analysed mortar from ... Nanjing's city wall" |
+| 8:02-8:11 | **Chaoyangzhuang 03** | Same replica | Nanjing city wall, south section (Chainwit., CC BY 4.0) |
+
+Choices worth knowing:
+- No "Shouchang Bridge" photo. The 2010 sources say only "the 800-year-old Shouchang Bridge in eastern
+  China". Commons' Shouchang Bridge is in Deqing, so I could not confirm it is the same bridge.
+- The Ningxia remnants are a Great Wall of unstated date. Commons has no usable Qin-wall photo (only a
+  379-px map). They replace Ming brick under sentences that say "rammed earth", so they are closer to
+  the narration, but they are not labelled Qin. The two frames are from the same site.
+- Kept as A5 chose: the French pisé wall and the Vietnamese ramming crew (they illustrate the method,
+  correctly labelled), the modern Qin Shi Huang statues (described as modern on Commons) and the
+  museum Qi stones.
+- Rejected while choosing: the Zhonghua Gate "fake pavilion" files (Commons says they are cardboard and
+  plywood), a Jiming Temple pagoda shot (a modern rebuild), and an authorless Nanjing photo.
+- The description is rebuilt. Credits now list the new authors, and the replica photographer and the
+  three removed Ming photos are gone. It is 4,627 bytes and the chapter times are unchanged.
+
+### Re-render and QA
+
+Only chapters 1, 2 and 4 were re-rendered. Voice, captions (A5 dark box) and timing are unchanged.
+The old clips are in `old_a7\`, and the old final is `old_a7\great_wall_built.v1.mp4`.
+
+| | A5 | A7 |
+|---|---|---|
+| Length | 11:22 | 11:21.5 (681.5 s) |
+| Loudness / true peak | -15.0 LUFS / -0.4 dBTP | -15.0 LUFS / -0.4 dBTP |
+| ASR read-back per chapter | 0.967 0.996 0.974 0.979 0.967 0.976 | identical |
+| Black over 1 s | end card only | end card only (676.5-681.4 s) |
+
+Sheets I read: `E:\a3work\great_wall_built\qa\contact_sheet.jpg` (16 frames) and
+`E:\a3work\great_wall_built\qa\a7_replaced_sheet.jpg` (each new slot, plus every 4 s from 6:58 to
+8:18). No red brick is left, and each new still sits under its own sentence. Memory gate: 14.6 GB free
+commit at the start, the built-in gate stayed on, one ffmpeg job ran at a time, and C: stayed at 16.9 GB.
+
+### Code (growth-a3-1206)
+
+- `growth/explainer_upload.py --supersedes OLD`: the date guard lets OLD's own slot through. It uploads
+  and reads back the new video **first**. Only then does it run `videos.update` on OLD (private, no
+  publishAt), read that back, and write the `kept_private` row. A rerun finishes a missing step and
+  never uploads twice. (Before this, `--supersedes` only wrote a log row and the old video still
+  published.) The old record is archived as `upload.v1_V4c7GA1M224.json`.
+- `growth/a7_relink_short.py` points only the `great_wall_built` Short at the new long id.
+- `growth/a7_greatwall_replace.ps1` runs (a) to (d) in order and stops at the first failure.
+  `-DryRun` was run at 05:42 IST. It passed: the token is Chronicle Lane, the slot is 16 Dec 15:00 UTC,
+  `V4c7GA1M224` was found private, and the Short relink correctly waits for the long.
+- Tests: `test_a3_explainer_upload.py`, `test_a3_explainer_guard.py` and `test_a7_relink_short.py`
+  pass (18). The full suite was not run.
+
+### Owner: one command (after 13:30 IST today, before Wed 16 Dec 20:00 IST)
+
+```
+powershell -ExecutionPolicy Bypass -File E:\House\E\YOUTUBE\AI-PULSE-a3\growth\a7_greatwall_replace.ps1
+```
+
+It (a) uploads the corrected long PRIVATE with publishAt Wed 16 Dec 15:00 UTC and reads it back.
+(b) Only then, it removes the publishAt of `V4c7GA1M224`, which stays private, and reads that back.
+(c) It writes the release rows: `scheduled` for the new id, and `kept_private` / superseded for the old.
+(d) It points the Great Wall Short at the new long and uploads it for Thu 17 Dec 04:30 UTC.
+
+If it prints `uploadLimitExceeded`, stop and run the same line the next day; it is safe to repeat.
+Add `-DryRun` to check without changing anything. If (a) is still refused on 16 Dec, the old video
+publishes with the replica stills at 15:00 UTC. To stop that without a replacement, ask a session to
+run step (b) alone.
+
+Left: the command above, and the branch is still unpushed
+(`git -C E:/House/E/YOUTUBE/AI-PULSE-a3 push -u origin growth-a3-1206`).
