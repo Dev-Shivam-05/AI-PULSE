@@ -1,0 +1,119 @@
+{
+ "shorts": {
+  "promo/pace/td_gpu2.mp4": {
+   "publish_at": "2026-12-06T10:30:00Z",
+   "new_id": "45TEfJL3AXw",
+   "state": "swapped",
+   "old_id": "9lyEmEWZwgw"
+  },
+  "promo/pace/td_mac1.mp4": {
+   "publish_at": "2026-12-06T13:30:00Z",
+   "new_id": "B6onaw9V6nI",
+   "state": "swapped",
+   "old_id": "MTtLfNTcNHc"
+  },
+  "promo/pace/td_gpu1.mp4": {
+   "publish_at": "2026-12-07T10:30:00Z",
+   "new_id": "wHvvpPQV-1Y",
+   "state": "swapped",
+   "old_id": "vPTfRVzTeGs"
+  },
+  "promo/pace/td_fable1.mp4": {
+   "publish_at": "2026-12-07T13:30:00Z",
+   "new_id": "F3WRRfX2Tcc",
+   "state": "swapped",
+   "old_id": "nB0rMFH5x2Q"
+  },
+  "promo/pace/td_mac2.mp4": {
+   "publish_at": "2026-12-08T10:30:00Z",
+   "new_id": "nz2mStDc7OM",
+   "state": "swapped",
+   "old_id": "3d0eRn0EDzs"
+  },
+  "promo/pace/td_openbot1.mp4": {
+   "publish_at": "2026-12-08T13:30:00Z",
+   "new_id": "ctdENRBD1gI",
+   "state": "swapped",
+   "old_id": "04JdvRVNPBA"
+  },
+  "promo/pace/td_zcode1.mp4": {
+   "publish_at": "2026-12-09T10:30:00Z",
+   "new_id": "iIl_6im14Iw",
+   "state": "swapped",
+   "old_id": "Rd7bbViO6rw"
+  }
+ },
+ "proof": [
+  {
+   "id": "9lyEmEWZwgw",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "MTtLfNTcNHc",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "vPTfRVzTeGs",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "nB0rMFH5x2Q",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "3d0eRn0EDzs",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "04JdvRVNPBA",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "Rd7bbViO6rw",
+   "privacy": "private",
+   "publishAt": null
+  },
+  {
+   "id": "45TEfJL3AXw",
+   "privacy": "private",
+   "publishAt": "2026-12-06T10:30:00Z"
+  },
+  {
+   "id": "B6onaw9V6nI",
+   "privacy": "private",
+   "publishAt": "2026-12-06T13:30:00Z"
+  },
+  {
+   "id": "wHvvpPQV-1Y",
+   "privacy": "private",
+   "publishAt": "2026-12-07T10:30:00Z"
+  },
+  {
+   "id": "F3WRRfX2Tcc",
+   "privacy": "private",
+   "publishAt": "2026-12-07T13:30:00Z"
+  },
+  {
+   "id": "nz2mStDc7OM",
+   "privacy": "private",
+   "publishAt": "2026-12-08T10:30:00Z"
+  },
+  {
+   "id": "ctdENRBD1gI",
+   "privacy": "private",
+   "publishAt": "2026-12-08T13:30:00Z"
+  },
+  {
+   "id": "iIl_6im14Iw",
+   "privacy": "private",
+   "publishAt": "2026-12-09T10:30:00Z"
+  }
+ ],
+ "checked_at": "2026-12-06T01:49:47Z"
+}
