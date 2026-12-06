@@ -52,6 +52,8 @@ from factverse import thumbnail
 from factverse import infographics
 from factverse import screencap
 from factverse import receipts
+from factverse import support
+from factverse import demand
 from factverse import deliverable
 from factverse import debate
 from factverse import site
@@ -1682,11 +1684,11 @@ def pinned_comment(script: dict, prev_url: str = "") -> str:
             # same promise as the description, so the same destination (v3-F.1 #5)
             txt += ("\n📄 Free cheat sheet: "
                     + site.public_url(site.page_name(script["cheat_sheet"])))
-        return txt + "\nWhat should I test next?"
+        return support.add_to_comment(txt + "\nWhat should I test next?")
     base = lead + ("Sources are in the description. What's your take — hype or turning point? 👇")
     if prev_url:
         base += f"\n\nMissed the last one: {prev_url}"
-    return base
+    return support.add_to_comment(base)   # A1-1206b: unchanged while support_url is ""
 
 
 def build_chapters(script: dict, starts: list, shift: float) -> str:
@@ -1902,6 +1904,14 @@ def decide_format(force: str | None, ranked: list[dict], today: _dt.date | None 
         return "tool", None
     if force in ("news", "evergreen", "roundup", "tool", "debate"):
         return force, (viral_pick(ranked) if force == "news" else None)
+    # A2 (docs/strategy/MONETIZATION-1206.md): the tool lane is the only lane with measured
+    # demand (lifetime median 88 views vs news 8, evergreen 6, roundup 4). Keep the owner's
+    # daily cadence (2026-11-30) but make every day with a tool signal a tool day, Sunday and
+    # Wednesday included; the older mix below only runs when there is no tool signal.
+    if (fv.flag("tool_first", False) and fv.flag("tool_format", False)
+            and any(i.get("kind") == "tool" for i in ranked)):
+        print("  🧰 Tool-first (A2) — a tool signal exists, running the tool lane.")
+        return "tool", None
     day = today or _dt.date.today()
     if day.weekday() == 6:
         return "roundup", None
@@ -2051,7 +2061,9 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         queue = ([q for q in cohort_queue_items() if not too_many_failures(q["title"])]
                  if cohort else [])
         # v3-M.1 row 9: a follow-up candidate goes first and passes every gate below
-        for c in queue + [f for f in memory.followup_items() if not too_many_failures(f["title"])] + ranked:
+        # A1-1206b S12: the feed's candidates in order of our own search demand (rank only)
+        for c in (queue + [f for f in memory.followup_items() if not too_many_failures(f["title"])]
+                  + demand.rank_tools(ranked)):
             if c.get("kind") != "tool":
                 continue
             blocked, term = gates.tool_unsuitable(c["title"])
@@ -3033,6 +3045,8 @@ def run(publish: bool = False, force_format: str | None = None,
             script["description"] = (script["description"].rstrip()
                                      + f"\n\n▶ Watch next: {prev_url}")
 
+        # A1-1206b: fan-funding line, last paragraph, only when support_url is set
+        script["description"] = support.add_to_description(script["description"])
         yt_url = eng.yt_upload(video, script["title"], script["description"],
                                script.get("tags", []), thumb, publish_at=long_publish_at)
         if not yt_url:

@@ -1,0 +1,162 @@
+{
+  "chapter": 1,
+  "title": "The Hexi Corridor and Dunhuang",
+  "second_sources": [
+    {"name": "Encyclopaedia Britannica, Dunhuang", "url": "https://www.britannica.com/place/Dunhuang"},
+    {"name": "UNESCO World Heritage Centre, Mogao Caves", "url": "https://whc.unesco.org/en/list/440/"},
+    {"name": "UNESCO World Heritage Centre, Silk Roads: the Routes Network of Chang'an-Tianshan Corridor", "url": "https://whc.unesco.org/en/list/1442/"},
+    {"name": "Encyclopaedia Iranica, DUNHUANG i. The cave sites; Manichean texts (G. Mikkelsen)", "url": "https://www.iranicaonline.org/articles/dunhuang-1"},
+    {"name": "Encyclopaedia Iranica, CHINESE-IRANIAN RELATIONS xiii (E. de la Vaissiere)", "url": "https://iranicaonline.org/articles/chinese-iranian-xiii"},
+    {"name": "Getty, 14 Fascinating Facts about the Cave Temples of Dunhuang", "url": "https://www.getty.edu/news/14-facts-cave-temples-dunhuang/"},
+    {"name": "Voice of America, China's growing desert (2007)", "url": "https://voanews.com/a/a-13-2007-11-19-voa40/400714.html"}
+  ],
+  "claims": [
+    {
+      "claim": "Dunhuang is an oasis town at the edge of the desert.",
+      "wikipedia": "Dunhuang is situated in an oasis containing Crescent Lake and the Singing Sand Dunes.",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "Situated in an oasis in the Gansu-Xinjiang desert region"},
+      "action": "corrected",
+      "note": "Old opening 'We step out of the city walls of Dunhuang' implied the town has walls today; Britannica and Wikipedia say the present town was built in the 18th century beside the ruined old city. Walls removed. Getty also: 'an oasis town at the edge of the Gobi Desert'."
+    },
+    {
+      "claim": "Crescent Lake is a pool in the oasis.",
+      "wikipedia": "an oasis containing Crescent Lake and the Singing Sand Dunes",
+      "second": {"url": "", "quote": "No non-Wikipedia credible source found in this pass (Britannica, UNESCO, Iranica, Getty pages do not mention it)."},
+      "action": "cut",
+      "note": "Cut for lack of a second source."
+    },
+    {
+      "claim": "The Singing Sand Dunes rise close to the town.",
+      "wikipedia": "an oasis containing Crescent Lake and the Singing Sand Dunes",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "the Mingsha ('Gurgling Sand') Dunes are southwest of it"},
+      "action": "kept",
+      "note": "Iranica also names the 'Dunes of the Singing Sands (Mingshashan)'."
+    },
+    {
+      "claim": "Dunhuang sits at the western end of the Hexi Corridor, which runs east toward the old capital Chang'an; the road leaves the corridor here for the desert.",
+      "wikipedia": "Located in the western end of the Hexi Corridor ... the narrow Hexi Corridor, which leads straight to the heart of the north Chinese plains and the ancient capitals of Chang'an",
+      "second": {"url": "https://whc.unesco.org/en/list/1442/", "quote": "Starting ... at Chang'an ... the routes ... passed westwards through the Hosi Corridor across the Qin and Qilian Mountains to the Yumen Pass of Dunhuang."},
+      "action": "corrected",
+      "note": "Added: the chapter is titled for the Hexi Corridor but never mentioned it. Backed by both sources; no number."
+    },
+    {
+      "claim": "Caravans stopped in the oasis to rest and take on supplies before the desert crossing.",
+      "wikipedia": "a key supply base for caravans ... those setting out for the arduous trek across the desert loaded up with water and food supplies",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "Dunhuang remained an important caravan town and commercial centre for trade with Central Asia."},
+      "action": "corrected",
+      "note": "Moved into the past ('long ago') and generalised from 'water and food' to 'supplies'; UNESCO 1442 also describes way stations that 'accommodated travellers'."
+    },
+    {
+      "claim": "Travellers coming in from the west were glad to see the town's walls.",
+      "wikipedia": "others arriving from the west gratefully looked upon the mirage-like sight of Dunhuang's walls, which signified safety and comfort",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "Dunhuang was the first trading town reached by foreign merchants entering Chinese-administered territory from the west."},
+      "action": "corrected",
+      "note": "Detached from the beacon towers (the old sentence fused the towers and the travellers' relief into one image) and put in the past tense."
+    },
+    {
+      "claim": "Ruins of old Han-era beacon towers still stand in the desert.",
+      "wikipedia": "The Great Wall was extended to Dunhuang, and a line of fortified beacon towers stretched westwards into the desert.",
+      "second": {"url": "https://whc.unesco.org/en/list/1442/", "quote": "The numerous sites of beacon towers and forts that survive between the Hoxi corridor and the Tian-shan range need further survey"},
+      "action": "corrected",
+      "note": "Old text said the towers 'stretch westwards' today as one line; reworded to ruins that still stand, from the Han (Britannica: Han defensive line and garrison)."
+    },
+    {
+      "claim": "The Kumtag Desert creeps toward the town.",
+      "wikipedia": "The spreading Kumtag Desert ... has reached the edges of the city.",
+      "second": {"url": "https://voanews.com/a/a-13-2007-11-19-voa40/400714.html", "quote": "state media reports it is creeping closer and closer to the city of Dunhuang"},
+      "action": "corrected",
+      "note": "Old text said its edges now touch the town; the second source (2007) only supports 'creeping toward'. Overgrazing cause not used."
+    },
+    {
+      "claim": "Dunhuang night market on Dong Dajie: jade, scrolls, sculptures, leather shadow puppets, Central Asian nut-and-fruit confection sliced to order.",
+      "wikipedia": "Dunhuang Night Market is a night market held on the main thoroughfare, Dong Dajie ... jade, jewelry, scrolls ... leather shows puppets ... a large, sweet confection made with nuts and dried fruit",
+      "second": {"url": "", "quote": "Only travel-agency pages and state-media features found; none confirms Dong Dajie, shadow puppets or the confection."},
+      "action": "cut",
+      "note": "Whole paragraph cut: no credible second source; 'a market that never truly sleeps' and 'shadow puppets' (Wikipedia says 'leather shows puppets') were also embellishments."
+    },
+    {
+      "claim": "The Mogao Caves lie about 25 km southeast of Dunhuang, cut into cliffs.",
+      "wikipedia": "the Mogao Caves, which is located 25 km (16 mi) southeast of Dunhuang",
+      "second": {"url": "https://whc.unesco.org/en/list/440/", "quote": "At the eastern foot of Mount Mingsha, 25 kilometres southeast of the County seat ... Carved into the cliffs above the Dachuan River"},
+      "action": "kept",
+      "note": "Old text said 'the town'; kept wording 'to the southeast'. The only number left in the chapter."
+    },
+    {
+      "claim": "The Mogao Caves are also called the Caves of a Thousand Buddhas.",
+      "wikipedia": "a place of worship and pilgrimage called the Mogao Caves or \"Caves of a Thousand Buddhas.\"",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "the Mogao Caves - also called the Caves of the Thousand Buddhas (Qianfo Dong)"},
+      "action": "kept",
+      "note": "Script now names Mogao explicitly; before it said only 'the complex'."
+    },
+    {
+      "claim": "The complex holds 735 chambers, each a repository of murals and statues.",
+      "wikipedia": "There are 735 caves in Mogao ... Many of these caves were covered with murals and contain many Buddhist statues.",
+      "second": {"url": "https://whc.unesco.org/en/list/440/", "quote": "492 caves are presently preserved, housing about 45,000 square meters of murals and more than 2,000 painted sculptures."},
+      "action": "corrected",
+      "note": "Now 'Hundreds of caves ... many of them covered with murals and filled with painted statues'. Counts differ by source (UNESCO 492 decorated; Iranica 'more than 730 in total (of which almost 500 belong to the better preserved southern section)'), and 'each' was false: Wikipedia says 'many'. Getty: 'hundreds of caves'."
+    },
+    {
+      "claim": "The cave walls carry Buddhist art whose colours have lasted.",
+      "wikipedia": "the caves in Mogao are particularly noted for their Buddhist art",
+      "second": {"url": "https://www.getty.edu/news/14-facts-cave-temples-dunhuang/", "quote": "the sculptures and wall paintings in the Dunhuang caves remain remarkably well preserved"},
+      "action": "kept",
+      "note": "Lanterns, silence and footsteps are atmosphere."
+    },
+    {
+      "claim": "Christian, Jewish and Manichaean writings have been found in the caves, signs of the many peoples on the Silk Road.",
+      "wikipedia": "Several Christian, Jewish, and Manichaean artifacts have also been found in the caves ... testimony to the wide variety of people who made their way along the Silk Road.",
+      "second": {"url": "https://www.iranicaonline.org/articles/dunhuang-1", "quote": "The contents of the cave ... reveal the presence here of other religions, in particular, Daoism, Nestorian Christianity, Zoroastrianism, and Manicheism."},
+      "action": "corrected",
+      "note": "'Artifacts' changed to 'writings' (the finds are manuscripts). Jewish part: Getty 'Discovered at the site were Confucian, Daoist, and Christian texts ... Even Hebrew manuscripts were found there.'"
+    },
+    {
+      "claim": "Among them an excerpt from a Christian Bible of the Yuan dynasty.",
+      "wikipedia": "Discoveries continue to be found in the caves, including excerpts from a Christian Bible dating to the Yuan dynasty.",
+      "second": {"url": "https://regional.chinadaily.com.cn/gansu/2024-02/20/c_963652_4.htm", "quote": "Only news reports (China Daily; a Chicago Tribune reprint) of Syriac psalm pages 'believed to be' Yuan, found in the northern caves, a different find from the Library Cave."},
+      "action": "cut",
+      "note": "Cut: no encyclopedia/museum/scholarly second source found, the date is hedged even in the news reports, and the old sentence placed it 'among' the other artifacts."
+    },
+    {
+      "claim": "One cave held a hidden hoard of manuscripts, sealed away for centuries.",
+      "wikipedia": "the hoard of manuscripts, the Dunhuang manuscripts, found hidden in a sealed-up cave",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "about 60,000 paper manuscripts ... was walled up about 1015. When discovered in 1900"},
+      "action": "corrected",
+      "note": "Now tied to one cave inside Mogao instead of floating after the Sogdian line. No dates added. Getty and Iranica agree it was sealed in the early 11th century."
+    },
+    {
+      "claim": "In later centuries Dunhuang held one of the largest Sogdian communities in China, merchants who wove together trade, language and belief.",
+      "wikipedia": "From the reconquest of 848 to about 1036 ... Dunhuang was a multicultural entrepot that contained one of the largest ethnic Sogdian communities in China",
+      "second": {"url": "https://iranicaonline.org/articles/chinese-iranian-xiii", "quote": "some Sogdian districts were known near Turfan and Dunhuang ... In Dunhuang and Turfan the Sogdian communities survived up to the tenth century"},
+      "action": "corrected",
+      "note": "Now 'Sogdian families from Central Asia lived in Dunhuang too, and their community lasted here into the tenth century.' Dropped 'one of the largest' (no second source), 'merchants' (Iranica: many were peasants or artisans, and long-distance trade collapsed after the mid-8th century) and the vague 'in later centuries'."
+    },
+    {
+      "claim": "The region receives bright sunshine in abundance.",
+      "wikipedia": "the city receives 3,258 hours of bright sunshine annually, making it one of the sunniest nationwide",
+      "second": {"url": "", "quote": "Not checked against a second source."},
+      "action": "cut",
+      "note": "Cut: modern climate statistic, not history. The dawn line is now atmosphere only."
+    },
+    {
+      "claim": "A solar park to the southwest turns the light into power for the town.",
+      "wikipedia": "The Gansu Dunhuang Solar Park was built in the southwest suburbs of the city",
+      "second": {"url": "", "quote": "No non-Wikipedia credible source found."},
+      "action": "cut",
+      "note": "Cut for lack of a second source; also modern, not history."
+    },
+    {
+      "claim": "The ruins of the ancient Yumen Pass lie to the northwest, out in the desert; the road through the Hexi Corridor reached it, with the western lands beyond.",
+      "wikipedia": "The Yumen Pass, built in 111 BC, located 90 km (56 mi) northwest of Dunhuang in the Gobi desert.",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "ruins of the ancient Yumen and Yangguan passes (the westernmost gates of the Great Wall) are in the northwestern part of the city"},
+      "action": "corrected",
+      "note": "UNESCO 1442: routes 'passed westwards through the Hosi Corridor ... to the Yumen Pass of Dunhuang'. Dropped 'built in 111 BC' (Britannica gives 111 BCE for the Dunhuang commandery, not the pass; other accounts say shortly after 121 BC), 'some ninety kilometres' (figures vary, 80 to 90 km), and 'still marks the threshold of the Gobi' (overstated)."
+    },
+    {
+      "claim": "Ahead, the road divides north and south (toward the Taklamakan).",
+      "wikipedia": "near the historic junction of the Northern and Southern Silk Roads",
+      "second": {"url": "https://www.britannica.com/place/Dunhuang", "quote": "Dunhuang was the point at which the two branches of the Silk Road, running around the Tarim Basin on the north and on the south, converged."},
+      "action": "corrected",
+      "note": "Old line 'Ahead lies the crossing of the Taklamakan' implied the route crossed the desert; the branches ran around it. The Taklamakan is kept only as the next chapter's name."
+    }
+  ]
+}

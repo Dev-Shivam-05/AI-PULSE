@@ -1,0 +1,311 @@
+{
+  "channel": "cl-history",
+  "channel_id": "UCMiT1MkgcrsA0dPSnZFbIaA",
+  "slug": "silk_road_sleep_v2",
+  "title": "The Silk Road, Slowly",
+  "youtube_title": "The Silk Road for Sleep: A Calm Journey from Chang'an to Byzantium (1 Hour)",
+  "description_intro": "A slow, calm journey along the Silk Road, told in nine quiet chapters: from the gates of Chang'an, past the desert oases and the markets of Samarkand, to the silk workshops of Byzantium. No music, no sudden sounds - a soft background hum and a calm voice, for listening, studying or falling asleep.",
+  "tags": [
+    "silk road",
+    "history for sleep",
+    "sleep history",
+    "silk road history",
+    "history documentary",
+    "calm history",
+    "boring history for sleep",
+    "chronicle lane"
+  ],
+  "hashtags": "#History #HistoryForSleep #SilkRoad",
+  "chapters": [
+    {
+      "title": "The Gates of Chang'an",
+      "wiki": "Chang'an",
+      "focus": "Chang'an as the eastern starting point of the Silk Road: the city, its markets and its place in Han and Tang China.",
+      "image_queries": [
+        "Chang'an Tang dynasty",
+        "Xi'an city wall",
+        "Tang dynasty painting"
+      ],
+      "topic_words": [
+        "chang",
+        "xi'an",
+        "tang",
+        "han",
+        "xian"
+      ],
+      "sources": [
+        {
+          "name": "Shaanxi Provincial Government",
+          "url": "https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595633.html"
+        },
+        {
+          "name": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/1442"
+        }
+      ]
+    },
+    {
+      "title": "The Hexi Corridor and Dunhuang",
+      "wiki": "Dunhuang",
+      "focus": "Dunhuang as the gateway oasis at the edge of the desert, and the Mogao Caves.",
+      "image_queries": [
+        "Mogao Caves",
+        "Dunhuang",
+        "Crescent Lake Dunhuang"
+      ],
+      "topic_words": [
+        "dunhuang",
+        "mogao",
+        "gansu"
+      ],
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/place/Dunhuang"
+        },
+        {
+          "name": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/440"
+        }
+      ]
+    },
+    {
+      "title": "Around the Taklamakan",
+      "wiki": "Taklamakan_Desert",
+      "focus": "The desert itself, the routes around its edges and the oasis towns along them.",
+      "image_queries": [
+        "Taklamakan Desert",
+        "Taklamakan dunes",
+        "Tarim Basin"
+      ],
+      "topic_words": [
+        "taklamakan",
+        "tarim",
+        "desert",
+        "xinjiang"
+      ],
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/place/Takla-Makan-Desert"
+        },
+        {
+          "name": "Univ. of Washington",
+          "url": "https://depts.washington.edu/silkroad/exhibit/trade/essay.html"
+        }
+      ]
+    },
+    {
+      "title": "The Markets of Kashgar",
+      "wiki": "Kashgar",
+      "focus": "Kashgar as a meeting point of routes at the western end of the Tarim Basin.",
+      "image_queries": [
+        "Kashgar old town",
+        "Kashgar bazaar",
+        "Id Kah Mosque"
+      ],
+      "topic_words": [
+        "kashgar",
+        "kashi",
+        "id kah"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/kashgar-kasgar-town-in-xinjiang"
+        },
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/place/Kashgar"
+        }
+      ]
+    },
+    {
+      "title": "Samarkand and the Sogdian Traders",
+      "wiki": "Sogdia",
+      "focus": "The Sogdians as the great merchants of the Silk Road, and their cities around Samarkand.",
+      "image_queries": [
+        "Sogdian",
+        "Afrasiyab mural",
+        "Samarkand Registan"
+      ],
+      "topic_words": [
+        "sogdian",
+        "sogdia",
+        "samarkand",
+        "afrasiyab",
+        "panjakent"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/sogdiana-iii-history-and-archaeology"
+        },
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/sogdian-trade"
+        }
+      ]
+    },
+    {
+      "title": "A Night at the Caravanserai",
+      "wiki": "Caravanserai",
+      "focus": "Caravanserais: the roadside inns where travellers and animals rested, how they were built and used.",
+      "image_queries": [
+        "caravanserai",
+        "caravanserai courtyard",
+        "Sultan Han caravanserai"
+      ],
+      "topic_words": [
+        "caravanserai",
+        "han",
+        "khan",
+        "inn"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/caravansary"
+        },
+        {
+          "name": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/1668"
+        }
+      ]
+    },
+    {
+      "title": "Monks and Scriptures on the Silk Road",
+      "wiki": "Silk_Road_transmission_of_Buddhism",
+      "focus": "How Buddhism travelled along the routes with monks and merchants.",
+      "image_queries": [
+        "Bezeklik Thousand Buddha Caves",
+        "Kizil Caves",
+        "Gandhara Buddha"
+      ],
+      "topic_words": [
+        "buddh",
+        "bezeklik",
+        "kizil",
+        "gandhara",
+        "monk"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopedia of Buddhism (Gale)",
+          "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/silk-road"
+        }
+      ]
+    },
+    {
+      "title": "The Silk Workshops of Byzantium",
+      "wiki": "Byzantine_silk",
+      "focus": "Silk in the Byzantine Empire: how silkworms reached it and how silk was made and controlled there.",
+      "image_queries": [
+        "Byzantine silk",
+        "Byzantine textile",
+        "Constantinople mosaic"
+      ],
+      "topic_words": [
+        "byzantine",
+        "silk",
+        "constantinople",
+        "textile"
+      ],
+      "sources": [
+        {
+          "name": "Encyclopedia of Clothing and Fashion (Gale)",
+          "url": "https://www.encyclopedia.com/fashion/encyclopedias-almanacs-transcripts-and-maps/textiles-byzantine"
+        },
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/topic/silk"
+        }
+      ]
+    },
+    {
+      "title": "The Long Road Grows Quiet",
+      "wiki": "Silk_Road",
+      "focus": "The Silk Road as a whole network, and how the overland routes gradually declined. Close the journey calmly.",
+      "image_queries": [
+        "Silk Road map",
+        "Bactrian camel caravan",
+        "Silk Road caravan"
+      ],
+      "topic_words": [
+        "silk road",
+        "caravan",
+        "camel",
+        "route"
+      ],
+      "max_chars": 16000,
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://www.britannica.com/topic/Silk-Road-trade-route"
+        },
+        {
+          "name": "National Geographic",
+          "url": "https://education.nationalgeographic.org/resource/silk-road"
+        }
+      ]
+    }
+  ],
+  "tts": "kokoro",
+  "kokoro": {
+    "python": "C:/a2work/venv_kokoro/Scripts/python.exe",
+    "models": "C:/a2work/kokoro_models",
+    "voice": "af_heart",
+    "speed": 0.72,
+    "gap": 1.0
+  },
+  "dirs": {
+    "script": "script_v2",
+    "audio": "audio_kokoro",
+    "video": "video_v2",
+    "qa": "qa_v2"
+  },
+  "disclosure": "Narration: an AI-generated voice (Kokoro-82M, Apache-2.0). The script was drafted with AI and checked claim by claim against the sources below. Background: generated brown noise, no music.",
+  "thumb": {
+    "image": "d90c14b06bc4.jpg",
+    "x": 0.6,
+    "brightness": 0.55,
+    "top": 120,
+    "lines": [
+      {
+        "text": "SILK ROAD",
+        "size": 150,
+        "max_w": 0.62,
+        "fill": [
+          245,
+          214,
+          140
+        ],
+        "gap": 18
+      },
+      {
+        "text": "for Sleep",
+        "size": 110,
+        "max_w": 0.5,
+        "fill": [
+          240,
+          232,
+          215
+        ],
+        "gap": 34
+      },
+      {
+        "text": "1 HOUR  -  CALM HISTORY",
+        "size": 56,
+        "max_w": 0.52,
+        "fill": [
+          220,
+          200,
+          160
+        ],
+        "font": "C:/Windows/Fonts/arialbd.ttf",
+        "stroke": 2
+      }
+    ]
+  },
+  "para_gap_s": 1.6
+}

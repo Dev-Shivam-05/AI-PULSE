@@ -56,3 +56,25 @@ def _c6_upload_languages_off(monkeypatch):
     """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
     LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
     monkeypatch.setenv("UPLOAD_LANGUAGES", "")
+
+
+@pytest.fixture(autouse=True)
+def _a2_tool_first_off(monkeypatch):
+    """A2: `tool_first` is ON in config.json and makes every day with a tool signal a tool
+    day, which changes what older decide_format tests expect (Sunday roundup, Wednesday
+    debate). Off suite-wide; tests/test_a2_tool_first.py turns it on per test."""
+    monkeypatch.setenv("TOOL_FIRST", "0")
+
+
+@pytest.fixture(autouse=True)
+def _a1b_demand_rank_off(monkeypatch):
+    """A1-1206b: `demand_rank` is ON in config.json and reorders the tool lane's feed
+    candidates by the REAL state/analytics.jsonl search terms, so an older tool-lane test
+    would depend on what viewers searched. Off suite-wide; tests/test_a1b_monetize.py turns
+    it on per test.
+
+    A1c: `support_url` is now the live Ko-fi page, which would append a support line to every
+    pinned comment and description older tests pin verbatim. Off here too; the A1b tests set
+    it per test with `_a1b_support`."""
+    monkeypatch.setenv("DEMAND_RANK", "0")
+    monkeypatch.setenv("SUPPORT_URL", "")

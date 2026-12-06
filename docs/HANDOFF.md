@@ -1,45 +1,46 @@
-# HANDOFF — ToolDojo + clone channels — Phase growth C8 (Shorts from longs + live narration) — 2026-12-05
+# HANDOFF — ToolDojo + clone channels — Phase growth A2 (monetization strategy) — 2026-12-05
 
-Previous handoff on this branch (Radar Live 12 h days, 2026-11-26): `git show 623f5ca:docs/HANDOFF.md`.
-Full report: `docs/director-report-C8.md`.
+Previous handoff on this branch (growth C8): `git show e13c04c:docs/HANDOFF.md`.
+Full report: `docs/director-report-A2.md`. Plan: `docs/strategy/MONETIZATION-1206.md`.
 
 ## Done
-- **3 clone Shorts cut from long videos are scheduled** (private + publishAt, en hi ur id vi ru,
-  read back from the API): Starward `ldmdPi4CgZE` (5 Dec 23:45 IST), `W0YME-QbzeY` (6 Dec 09:30),
-  Chronicle Lane `kIVeQGXKGw0` (6 Dec 00:45). Each description links the parent long.
-- **7 ToolDojo Shorts are rendered, checked on contact sheets and committed** on branch
-  `growth-c8-shorts` (commit `288c320`) with `promo/c8/plan.json`. Pushing that branch runs
-  `.github/workflows/c8_shorts_upload.yml`, which uploads them private + publishAt (16:00 / 19:00
-  IST, 5-8 Dec) and commits `promo/c8/result.json`. NOT uploaded yet: needs the owner's push.
-- **Radar Live narration asks the Groq key pool first, Gemini second** (commit `6ec7f76`): same
-  prompt, same 70-200-word gate, same 1,400-char cap. 64 tests pass. Not active on this PC: no
-  Groq key exists here, so the runner was not restarted.
-- Calendar rows for all of the above: `docs/growth/CALENDAR.md` (commit `623f5ca`).
+- `py -3 scripts/ypp_gap.py --git origin/main` prints how far ToolDojo is from each YPP tier and the
+  date it would reach each one: 61.8 qualified h in 28 days, 25 subs, 114 h over 365 days. At that
+  rate no tier is reached within 5 years. Fan funding needs ~247 h per 30 days.
+- The plan is written: fan funding first (because ads need 8,000 h from 1 Feb 2027), ToolDojo
+  "Practical AI tools, guides and benchmarks", Chronicle Lane as the only clone with a weekly sleep
+  edition, live stays at >= 12 h a day in two sessions, and December 2027 as a stretch target
+  (reassess on 2 Jan 2027). It went through 3 ChatGPT review rounds (19 points, see `RESULT.md`).
+- `tool_first` (config on): after the merge, every CI day that has a tool candidate runs the tool
+  lane, and the old mix runs only on days without one. Daily cadence is kept.
+- `growth/sleep_edition.py` built a local 59.4-min "Silk Road for Sleep"
+  (`C:\a2work\silk_road\silk_road_sleep_v1.mp4`): NVENC, −19 LUFS, 0 silences over 6 s, frames
+  inspected. Not uploaded.
+- `scripts/benchmark_8gb.py` refuses to run on a crowded GPU and writes an evidence manifest. No
+  benchmark has run yet.
 
 ## Files changed
-- `factverse/llm.py` — `groq_generate` / `groq_json` over the `GROQ_API_KEYS` pool, fail-soft, key in header.
-- `factverse/radar.py` — `llm_spotlight` tries Groq then Gemini; `llm_available()`.
-- `scripts/radar_live.py` — one line: `have_llm = rd.llm_available()` (rest of the file's diff is another session's, unstaged).
-- `tests/test_radar_groq.py` — 5 tests for the provider order, fallback, 429 bench, no key in URL.
-- `scripts/c8_shorts_upload.py`, `.github/workflows/c8_shorts_upload.yml`, `tests/test_c8_shorts_upload.py` — CI uploader for ToolDojo Shorts (whole-plan day shift on a late push).
-- `promo/c8/*` (branch `growth-c8-shorts` only) — 7 MP4s + plan.json.
-- `docs/growth/CALENDAR.md`, `docs/director-report-C8.md` — schedule and report.
-- Gitignored: `temp/c8_shorts/` (renderer `make_short.py`, transcripts, word files, sheets, logs, unuploaded MP4s); `AI-PULSE-clones/temp/c8_upload_short.py` (clone uploader).
+- `scripts/ypp_gap.py`, `tests/test_a2_ypp_gap.py` — distance and date to each tier (6 tests)
+- `factverse/ai_pipeline.py`, `config.json`, `tests/conftest.py`, `tests/test_a2_tool_first.py` — `tool_first` switch (4 tests; conftest pins it off)
+- `growth/sleep_edition.py`, `growth/sleep/silk_road.json`, `tests/test_a2_sleep_edition.py` — sleep-edition builder (7 tests)
+- `scripts/benchmark_8gb.py`, `tests/test_a2_benchmark.py` — Track 2 evidence harness (5 tests)
+- `docs/strategy/MONETIZATION-1206.md` — the plan, decision sheet, built/blocked table
+- `docs/debate/2026-12-05-monetization-a2/` — 3 rounds + `RESULT.md`
+- `docs/director-report-A2.md` — the report for the Director
 
 ## Decisions made
-- ToolDojo Shorts go through a push-triggered Actions workflow — the token lives only in Actions secrets and Studio is not logged in on this PC.
-- A late push shifts the WHOLE ToolDojo plan by whole days, never single slots, so two Shorts never share a time.
-- history2 held (stills do not match the narration); space1 re-cut to avoid the long's own contradictory numbers.
-- Live runner not restarted: without a Groq key a restart changes nothing and costs air time.
+- I built `tool_first` instead of suspending lanes, because the owner ordered daily posting on 30 Nov (df7f591).
+- No new blocking gate. A demand screen will RANK candidates, never block a day (D8).
+- Pausing Space/World and moving Chronicle to 1 explainer + 1 sleep a week are left as owner decisions (the owner set all three channels public on 5 Dec).
+- The sleep pilot stays local until the TTS licence is settled, a second source is added per chapter, and a human has listened.
 
 ## Known broken / deliberately skipped
-- World Mechanisms world1/world2 and Chronicle history3 — YouTube answered `uploadLimitExceeded` (channels unverified). Files kept in `temp/c8_shorts/`; not retried.
-- `@tooldojo/live` is not public — no broadcast bound; owner runs `live_broadcast.yml`.
-- Groq "after" narration sample — not produced, no key on this PC.
-- Full test suite not run (memory shared with the live runner); targeted suites 64 + 3 passed.
-- td_zcode1 picture is a mostly Chinese README — honest but weak; last slot, drop from plan.json if unwanted.
+- No GPU benchmark — only ~2 of 8 GB VRAM is free (the owner's PIS ASR server, apps and the live); the owner must pick a test hour.
+- Full test suite not run — the live was on air (commit limit). The touched modules (566 tests) and all 22 A2 tests pass.
+- Sleep pilot chapter 7 is titled "Silk, Paper ..." but never mentions paper — rename before any upload.
+- Not started: Track 2 renderer, pinned llama.cpp, live content ledger, S12/S13, Monday report.
 
 ## Next session starts here
-- Phase growth C9: after the owner's push, read `promo/c8/result.json` on `growth-c8-shorts`, then upload world1/world2/history3 once the clone channels are verified.
-- First command: `git -C E:/House/E/YOUTUBE/AI-PULSE fetch origin growth-c8-shorts && git -C E:/House/E/YOUTUBE/AI-PULSE show origin/growth-c8-shorts:promo/c8/result.json`
-- Watch out for: `c8_upload_short.py` is idempotent only through `temp/c8_shorts/plan.results.json` — never run two uploads at once (they race on that file), and check the channel before any retry so nothing uploads twice.
+- Phase growth A3: after the owner merges `growth-c6-1205` then `growth-a2-1206`, read the first week of `tool_first` days and build the S12 search-demand ranking.
+- First command: `git -C E:/House/E/YOUTUBE/AI-PULSE-a2 push -u origin growth-a2-1206` (the owner runs it; the guard hook blocks Claude's push)
+- Watch out for: a verbatim-quote match is NOT a fact check — the sleep pilot still had 8 high errors after it; read every script against its sources before any upload.
