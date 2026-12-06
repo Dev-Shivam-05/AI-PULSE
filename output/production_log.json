@@ -6592,5 +6592,52 @@
     ],
     "format": "news",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-06T21:11:11.020311",
+    "title": "Local LLMs: Run Private AI On Your Own Computer",
+    "description": "Exploration of how to run a local LLM on a computer completely offline, ensuring total data privacy and zero subscription fees. Examination of why open-weights AI models are replacing cloud-dependent services and how consumer hardware is utilized to get started with local inference. This comprehensive overview covers choosing open-source models and setting up a machine for high-performance offline AI.\n\nWhether exploring secure code completion or absolute control over data, running models locally changes everything. We break down the software tools, hardware requirements, and practical steps involved in deploying powerful language models right on a desktop or laptop.\n\n#LocalLLM #ArtificialIntelligence #Privacy #OpenSource #TechTutorial #MachineLearning #ToolDojo\n\n#AI #ArtificialIntelligence #TechNews\n\nChapters:\n0:00 The Cloud AI Trap\n0:59 Rise of Open Weights\n2:01 Local Model Efficiency\n2:51 Simple Desktop Setup\n3:43 Absolute Digital Sovereignty",
+    "tags": [
+      "local llm",
+      "run llm locally",
+      "private AI",
+      "open source AI",
+      "offline AI",
+      "ollama tutorial",
+      "consumer hardware",
+      "AI privacy",
+      "open weights model",
+      "machine learning",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Local_LLMs_Run_Private_AI_On_Your_Own_Computer_20261206_205617_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261206_210050.mp4",
+      "output/shorts/short_2_20261206_210147.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261206_205910.jpg",
+    "youtube_url": null,
+    "youtube_shorts": [],
+    "shorts_meta": [
+      {
+        "title": "Running Llama 3 locally using Ollama #Shorts",
+        "description": "See how to run the Llama 3 model privately on your own computer with Ollama.",
+        "instagram_caption": "🤖 Running Llama 3 locally using Ollama on a personal computer. This tool lets you execute private AI tasks offline without sending data to the cloud. Follow @tooldojo! #localllm #ollama #llama3 #privateai #artificialintelligence #ai #tech #coding #developer #opensource #privacy #machinelearning #computervision #software #hardware #localai #deeplearning #techhacks #productivity #automation"
+      },
+      {
+        "title": "Comparing RAM usage for Llama 3 8B #Shorts",
+        "description": "A look at the RAM requirements for running the Llama 3 8B model locally.",
+        "instagram_caption": "📊 Checking the system RAM usage required to run Llama 3 8B. This shows the hardware resources needed for local AI execution. Follow @tooldojo! #localllm #llama3 #hardware #ram #pcbuild #tech #ai #artificialintelligence #privateai #developer #opensource #techspecs #localai #coding #machinelearning #computers #software #productivity #techtips #automation"
+      }
+    ],
+    "format": "evergreen",
+    "status": "HELD"
   }
 ]
