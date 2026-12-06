@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 7,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The consolidation of AI agent development into curated app stores, mirroring traditional software models, signals a critical shift from experimental, standalone tools to integrated, user-friendly AI applications that prioritize discoverability and developer ecosystems."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline introduces specific structuring, narrative sequencing, and connective phrasing (such as 'By the end of this video, you will understand...', framing the startup failure around the 'last-mil"
+  },
+  "confidence": {
+    "score": 0.904,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.9,
+      "policy": 0.44000000000000006
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}
