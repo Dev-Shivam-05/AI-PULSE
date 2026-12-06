@@ -23,7 +23,9 @@ def _a1b_vid(n: int) -> str:
 
 # ------------------------------------------------------------------ support
 def test_a1b_support_is_off_until_a_real_https_link_exists(monkeypatch):
-    assert json.loads((BASE / "config.json").read_text(encoding="utf-8"))["support_url"] == ""
+    # A1c: the owner's Ko-fi page went live on 6 Dec; the line is on from the next upload
+    assert (json.loads((BASE / "config.json").read_text(encoding="utf-8"))["support_url"]
+            == "https://ko-fi.com/tooldojo")
     for bad in ("", "http://buymeacoffee.com/x", "javascript:alert(1)", "https://a b"):
         _a1b_support(monkeypatch, bad)
         assert support.support_line() == ""

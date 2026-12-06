@@ -71,5 +71,10 @@ def _a1b_demand_rank_off(monkeypatch):
     """A1-1206b: `demand_rank` is ON in config.json and reorders the tool lane's feed
     candidates by the REAL state/analytics.jsonl search terms, so an older tool-lane test
     would depend on what viewers searched. Off suite-wide; tests/test_a1b_monetize.py turns
-    it on per test. `support_url` is "" in config.json, so no fixture is needed for it."""
+    it on per test.
+
+    A1c: `support_url` is now the live Ko-fi page, which would append a support line to every
+    pinned comment and description older tests pin verbatim. Off here too; the A1b tests set
+    it per test with `_a1b_support`."""
     monkeypatch.setenv("DEMAND_RANK", "0")
+    monkeypatch.setenv("SUPPORT_URL", "")
