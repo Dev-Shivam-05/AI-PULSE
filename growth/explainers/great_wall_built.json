@@ -1751,5 +1751,273 @@
    "UNESCO's own page repeats the 'seen from the moon' claim in its Criterion (i) text; not used, NASA contradicts it.",
    "Ming wall measured from Hushan in Liaoning (2009 survey) vs traditional Shanhaiguan start: narration uses 'traditionally'."
   ]
+ },
+ "a7": {
+  "replaced": [
+   {
+    "chapter": 1,
+    "at": "1:54-2:03",
+    "old": "File:齐长城烽火台.jpg",
+    "new": "File:亜細亜大観 06 110 \"山東の長城 （博山城外）\".jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_110_%22%E5%B1%B1%E6%9D%B1%E3%81%AE%E9%95%B7%E5%9F%8E_%EF%BC%88%E5%8D%9A%E5%B1%B1%E5%9F%8E%E5%A4%96%EF%BC%89%22.jpg",
+    "new_credit": "Black Dragon Society / Wikimedia Commons",
+    "new_licence": "Public domain",
+    "sentences": [
+     "In Shandong province, ruins of the wall built by the state of Qi still survive, with stone walls, rammed earth walls and beacon towers."
+    ]
+   },
+   {
+    "chapter": 1,
+    "at": "2:12-2:21",
+    "old": "File:Greatwall China (1907) Herbert G. Ponting (RESTORED) (4071712625).jpg",
+    "new": "File:亜細亜大観 06 111 \"長城の一關門 （博山城外）\".jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_111_%22%E9%95%B7%E5%9F%8E%E3%81%AE%E4%B8%80%E9%97%9C%E9%96%80_%EF%BC%88%E5%8D%9A%E5%B1%B1%E5%9F%8E%E5%A4%96%EF%BC%89%22.jpg",
+    "new_credit": "Black Dragon Society / Wikimedia Commons",
+    "new_licence": "Public domain",
+    "sentences": [
+     "Their age is still being studied: in 2025, archaeologists suggested the oldest parts may be about 300 years older than once thought.",
+     "Some of these early walls marked boundaries between rival Chinese states."
+    ]
+   },
+   {
+    "chapter": 1,
+    "at": "2:21-2:30",
+    "old": "File:The Great Wall of China, Muntianyu, near Beijing (17049109746).jpg",
+    "new": "File:赵长城遗址 - panoramio.jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E9%95%BF%E5%9F%8E%E9%81%97%E5%9D%80_-_panoramio.jpg",
+    "new_credit": "天王星 / Wikimedia Commons",
+    "new_licence": "CC BY-SA 3.0",
+    "sentences": [
+     "Some of these early walls marked boundaries between rival Chinese states.",
+     "Others faced the nomadic peoples of the northern steppe, who raided on horseback.",
+     "That northern threat would shape everything that came next."
+    ]
+   },
+   {
+    "chapter": 2,
+    "at": "3:53-4:01",
+    "old": "File:Great Wall of China, Mutianyu Section.jpg",
+    "new": "File:The Western Part of The Great Wall, Ningxia - panoramio.jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:The_Western_Part_of_The_Great_Wall,_Ningxia_-_panoramio.jpg",
+    "new_credit": "Matthew Summerton / Wikimedia Commons",
+    "new_licence": "CC BY-SA 3.0",
+    "sentences": [
+     "That kept most materials local, but supplies and extra workers still had to be carried to remote sites.",
+     "The work was brutal, and many people died doing it."
+    ]
+   },
+   {
+    "chapter": 2,
+    "at": "4:19-4:28",
+    "old": "File:Lascar The Great Wall of China (4475570857).jpg",
+    "new": "File:The Western Part of The Great Wall, Ningxia - panoramio (1).jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:The_Western_Part_of_The_Great_Wall,_Ningxia_-_panoramio_(1).jpg",
+    "new_credit": "Matthew Summerton / Wikimedia Commons",
+    "new_licence": "CC BY-SA 3.0",
+    "sentences": [
+     "Some popular articles still repeat it as fact, but no physical evidence has been found to support it.",
+     "After the Qin dynasty fell, much of its wall fell into disrepair."
+    ]
+   },
+   {
+    "chapter": 4,
+    "at": "7:06-7:15",
+    "old": "File:20260823 Red brick Great Wall west of Chaoyangzhuang 01.jpg",
+    "new": "File:Ming Brick from Great Wall (9886547506).jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:Ming_Brick_from_Great_Wall_(9886547506).jpg",
+    "new_credit": "Gary Todd from Xinzheng, China / Wikimedia Commons",
+    "new_licence": "CC0",
+    "sentences": [
+     "Bricks had to be fired in kilns, so projects now needed kilns, quarries and transport routes.",
+     "Soldiers, conscripts and prisoners still did much of the labour, but skilled masons were needed as well."
+    ]
+   },
+   {
+    "chapter": 4,
+    "at": "7:15-7:25",
+    "old": "File:20260823 Red brick Great Wall west of Chaoyangzhuang 05.jpg",
+    "new": "File:City Wall of Nanjing.jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:City_Wall_of_Nanjing.jpg",
+    "new_credit": "Mattias Hill / Wikimedia Commons",
+    "new_licence": "CC BY-SA 3.0",
+    "sentences": [
+     "Soldiers, conscripts and prisoners still did much of the labour, but skilled masons were needed as well.",
+     "To bind the bricks, builders used lime mortar.",
+     "In the Ming era, lime was often mixed with sticky rice soup, as in the six hundred year old city wall of Nanjing."
+    ]
+   },
+   {
+    "chapter": 4,
+    "at": "7:25-7:34",
+    "old": "File:Ming Brick from Great Wall (9886547506).jpg",
+    "new": "File:南京城墙成砖06.jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E5%9F%8E%E5%A2%99%E6%88%90%E7%A0%9606.jpg",
+    "new_credit": "西安兵马俑 / Wikimedia Commons",
+    "new_licence": "CC BY-SA 4.0",
+    "sentences": [
+     "In the Ming era, lime was often mixed with sticky rice soup, as in the six hundred year old city wall of Nanjing.",
+     "This kind of mortar was also used in tombs, pagodas and city walls, and it was already in use in China about 1,500 years ago."
+    ]
+   },
+   {
+    "chapter": 4,
+    "at": "7:43-7:52",
+    "old": "File:20260823 Red brick Great Wall west of Chaoyangzhuang 04.jpg",
+    "new": "File:City-wall-of-Nanjing.JPG",
+    "new_page": "https://commons.wikimedia.org/wiki/File:City-wall-of-Nanjing.JPG",
+    "new_credit": "Ryu, Cheol / Wikimedia Commons",
+    "new_licence": "CC BY-SA 3.0",
+    "sentences": [
+     "In 2010, chemists led by Bingjian Zhang, who analysed mortar from old buildings such as Nanjing's city wall, reported why it works."
+    ]
+   },
+   {
+    "chapter": 4,
+    "at": "8:02-8:11",
+    "old": "File:20260823 Red brick Great Wall west of Chaoyangzhuang 03.jpg",
+    "new": "File:2024Apr - Nanjing City Wall (south section) - img 03.jpg",
+    "new_page": "https://commons.wikimedia.org/wiki/File:2024Apr_-_Nanjing_City_Wall_(south_section)_-_img_03.jpg",
+    "new_credit": "Chainwit. / Wikimedia Commons",
+    "new_licence": "CC BY 4.0",
+    "sentences": [
+     "The result is a tighter mortar that resists water better than plain lime.",
+     "Conservators have also used sticky rice mortar to repair old buildings, such as the eight hundred year old Shouchang Bridge."
+    ]
+   }
+  ],
+  "chapters_rerendered": [
+   1,
+   2,
+   4
+  ],
+  "qa": {
+   "duration_min": 11.36,
+   "integrated_lufs": "-15.0",
+   "true_peak_dbfs": "-0.4",
+   "silences_over_4s": 6,
+   "black_segments_over_1s": [
+    [
+     "676.466341",
+     "681.433008"
+    ]
+   ],
+   "contact_sheet": "E:\\a3work\\great_wall_built\\qa\\contact_sheet.jpg",
+   "asr_ratios": [
+    0.967,
+    0.996,
+    0.974,
+    0.979,
+    0.967,
+    0.976
+   ]
+  },
+  "verified": {
+   "verified_by": "A7 (Claude): pictures corrected, script and voice unchanged. All 73 stills (58 Commons pages) re-read against title, description and categories (a7/inventory_before.md). Removed: the 4 'Red brick Great Wall west of Chaoyangzhuang' files (Commons: modern structure, not a heritage site), a 'Qi wall beacon tower' that is visibly a new rebuild (cut stone, crenels, paved deck), a travel-company 'Muntianyu' photo, and Ming brick walls under Qi and Qin sentences. New: two 1929 photos of the Qi wall at Qingshi Pass (public domain), the Zhao wall near Baotou, two earthen Great Wall remnants in Ningxia, four Nanjing Ming city wall stills under the Nanjing and mortar sentences; no 'Shouchang Bridge' photo (the 2010 reports do not say which bridge). Chapters 1, 2, 4 re-rendered; full contact sheet and a 31-frame sheet of the replaced slots read; loudness -15.0 LUFS, -0.4 dBTP; ASR read-back 0.967-0.996 (unchanged); the one black span is the end card",
+   "date": "2026-12-06 05:43 IST",
+   "a5": {
+    "verified_by": "A5 (Claude): new script, 81 two-source claims (22 cut for a single source) re-checked by an independent verifier (0 high, 5 medium, 6 low - all applied: earliest walls placed in the Spring and Autumn period, 8,850 km is the Ming defence line of which about 6,260 km is built wall, the 21,196 km survey counts damaged and lost sections, sticky-rice mortar evidence is Nanjing's city wall not the Great Wall); a duplicated sentence left by a fix was removed; pinyin respelled for the voice only (Qin, Qi, Xiongnu) and chapters 1-3 re-voiced; every Commons file title read, foreign houses, a plantation and a 1688 garrison map rejected; contact sheet read three times (Nanjing, Shouchang and Shanhaiguan sentences re-placed on matching stills; captions in the dark box); thumbnail at full size; loudness -15.0 LUFS, -0.4 dBTP; ASR read-back >= 0.967 per chapter; the one black span is the end card",
+    "date": "2026-12-06 05:05 IST"
+   }
+  },
+  "sheets": [
+   "E:/a3work/great_wall_built/qa/contact_sheet.jpg",
+   "E:/a3work/great_wall_built/qa/a7_replaced_sheet.jpg"
+  ],
+  "inventory": [
+   "E:/a3work/great_wall_built/a7/inventory_before.md",
+   "E:/a3work/great_wall_built/a7/inventory.md"
+  ],
+  "upload": {
+   "status": "refused",
+   "reason": "<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]\">",
+   "checked": "2026-12-06 05:43:26"
+  },
+  "image_order": {
+   "0": [
+    "5ecbf3a9",
+    "3b284a8d",
+    "4deead56",
+    "e8800ebe",
+    "6d635465"
+   ],
+   "1": [
+    "3b284a8d",
+    "89be3276",
+    "4eb309f8",
+    "e3ec73d7",
+    "e741a438",
+    "2857551c",
+    "3b284a8d",
+    "9c92b4c4",
+    "89be3276",
+    "e94417e4",
+    "8bdd30bb",
+    "e05ed41a"
+   ],
+   "2": [
+    "57f95d95",
+    "e05ed41a",
+    "7347c613",
+    "fc9b25c5",
+    "3de0cad1",
+    "cc1ed6e9",
+    "89be3276",
+    "4eb309f8",
+    "7e443112",
+    "d7f3e785",
+    "7b951439",
+    "564c06eb"
+   ],
+   "3": [
+    "bbf86ffc",
+    "f0193738",
+    "773f69b8",
+    "79832f5c",
+    "9092a2e2",
+    "da03ff8e",
+    "aae89b09",
+    "6a3372d4",
+    "206e645a",
+    "93153265",
+    "610800f2",
+    "4deead56"
+   ],
+   "4": [
+    "c388a231",
+    "856f0ee5",
+    "4eb309f8",
+    "c512c0d9",
+    "c3f705ce",
+    "e8800ebe",
+    "8bc8e279",
+    "127fc744",
+    "f6c05ae1",
+    "609d31fe",
+    "c3f705ce",
+    "e8ef80ae",
+    "3143822c",
+    "466846ae",
+    "5ecbf3a9"
+   ],
+   "5": [
+    "4047d9c1",
+    "3ab9d4d3",
+    "a3e9ec14",
+    "d8d48b25",
+    "1378d0ff",
+    "bc49f391",
+    "7b951439",
+    "d33e5355",
+    "7e7fc502",
+    "f882b995",
+    "6d635465",
+    "137d3002",
+    "365e2599",
+    "77dce5db",
+    "c5c9dfb3",
+    "84b1c763",
+    "5ecbf3a9"
+   ]
+  }
  }
 }
