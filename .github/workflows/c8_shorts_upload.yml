@@ -1,0 +1,52 @@
+name: ToolDojo - C8 Shorts from top long videos
+
+# growth C8 (2026-12-05). Runs only on a push to branch growth-c8-shorts that changes
+# promo/c8/plan.json. Uploads the Shorts listed there as PRIVATE + publishAt (YouTube
+# releases them), with translated titles (factverse/localize.py), and commits
+# promo/c8/result.json (the API's own read-back) back to the branch.
+# This branch is an upload trigger: do NOT merge it into main (it carries the MP4s).
+on:
+  push:
+    branches: [growth-c8-shorts]
+    paths: [promo/c8/plan.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: c8-shorts-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the YouTube client
+        run: pip install "google-api-python-client>=2.100" "google-auth>=2.23" "google-auth-httplib2>=0.1" requests
+
+      - name: Write credentials from secrets
+        env:
+          YT_TOKEN_B64: ${{ secrets.YT_TOKEN_B64 }}
+        run: echo "$YT_TOKEN_B64" | base64 -d > youtube_token.pickle
+
+      - name: Upload and schedule the Shorts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/c8_shorts_upload.py promo/c8/plan.json
+
+      - name: Commit the API read-back to the branch
+        if: always()
+        run: |
+          rm -f youtube_token.pickle
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promo/c8/result.json || true
+          git commit -m "promo: C8 Shorts upload result [skip ci]" || true
+          git push origin HEAD:growth-c8-shorts || true

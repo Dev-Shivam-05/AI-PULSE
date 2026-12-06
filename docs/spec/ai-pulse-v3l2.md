@@ -75,6 +75,12 @@ Why it is not a loop:
 - **Stream settings** (Studio → Stream → Edit, names as seen in Studio, not re-verified here):
   enable auto-start and auto-stop, DVR on. Visibility: **Private for the first test**.
 
+> **Superseded 2026-12-05 (growth C6, owner brief):** the broadcast keeper now sets the title
+> `New AI Tools Today: Free & Open-Source Picks Trending on GitHub + Hugging Face | <Mon D>`, a
+> description that opens with what the viewer gets (AI-voice disclosure kept, moved to the end),
+> 12 tags, category 28, and replaces the old keeper title on a live broadcast
+> (`factverse/live_broadcast.py`, `docs/growth/DIAGNOSIS-2026-12-05.md`).
+
 ## 4. Acceptance criteria
 
 - [ ] Unit tests: parsing and screening, pool order and cooldown, the narration gate, phrases and

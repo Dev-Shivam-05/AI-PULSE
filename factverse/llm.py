@@ -24,8 +24,11 @@ _RETRYABLE = {429, 500, 502, 503, 504}
 # The 3.5 pair is LAST on purpose: keys created after 2026-10 get a 404 ("no longer
 # available to new users") on every 2.x model, while older keys (CI's) still use them.
 # A 404 fails fast in _gemini_once, so an old key never reaches these.
+# growth C6 2026-12-05: on this PC's (new) key the 3.5 pair was over its daily quota and every
+# 2.x model 404s, so Radar Live fell back to template narration all morning; the
+# "gemini-flash-latest" alias still answered (separate quota). Last, so it only adds a try.
 _FALLBACK_MODELS = ("gemini-2.5-flash-lite", "gemini-2.5-flash",
-                    "gemini-3.5-flash-lite", "gemini-3.5-flash")
+                    "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest")
 
 
 def _strip_json(text: str | None):
@@ -113,3 +116,65 @@ def generate_exact(prompt: str, model: str, *, temperature: float = 0.7,
 def generate_json(prompt: str, **kw):
     """Generate and parse the first JSON object/array found in the response."""
     return _strip_json(generate(prompt, **kw))
+
+
+# ------------------------------------------------------------------ Groq (key pool)
+# growth C8 2026-12-05: Radar Live's narration asks Groq first because this PC's Gemini key
+# answered only on gemini-flash-latest at ~44 s a call, past the live's 20 s "slow" breaker,
+# so every session ran on template text. Groq answers in seconds. The key comes from the
+# GROQ_API_KEYS pool (factverse/keyring.py): round-robin, and a 429 benches that key for
+# THIS model only. The key travels in a header, never the URL, so a requests exception
+# message (which quotes the URL) cannot leak it.
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_ENV = "GROQ_API_KEY"
+
+
+def groq_available() -> bool:
+    from factverse import keyring
+    return keyring.size(GROQ_ENV) > 0
+
+
+def groq_generate(prompt: str, model: str, *, temperature: float = 0.4,
+                  max_tokens: int = 2048, timeout: float = 20, post=None) -> str | None:
+    """ONE Groq model over the key pool: the next free key, and on a 429 the next one after
+    benching it. Text, or None (no key, every key cooling, HTTP error, empty answer).
+    Fail-soft: never raises."""
+    from factverse import keyring
+    try:
+        send = post or requests.post
+        tried: set = set()
+        for _ in range(max(1, keyring.size(GROQ_ENV))):
+            key = keyring.next_free(GROQ_ENV, model)
+            if not key or key in tried:
+                return None
+            tried.add(key)
+            try:
+                r = send(GROQ_URL, json={"model": model, "temperature": temperature,
+                                         "max_tokens": max_tokens,
+                                         "messages": [{"role": "user", "content": prompt}]},
+                         headers={"Authorization": f"Bearer {key}",
+                                  "Content-Type": "application/json"},
+                         timeout=timeout)
+            except requests.RequestException:
+                return None
+            status = getattr(r, "status_code", 0)
+            if status == 429:
+                keyring.cool(GROQ_ENV, key, model, keyring.cool_seconds(
+                    (getattr(r, "headers", None) or {}).get("Retry-After"),
+                    getattr(r, "text", "")))
+                continue
+            if status != 200:
+                print(f"   ⚠️ Groq {model} HTTP {status}")
+                return None
+            msg = ((r.json().get("choices") or [{}])[0] or {}).get("message") or {}
+            text = re.sub(r"<think>[\s\S]*?</think>", " ", str(msg.get("content") or ""),
+                          flags=re.I).strip()
+            return text or None
+        return None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def groq_json(prompt: str, model: str, **kw):
+    """groq_generate, then the first JSON object/array in the answer (None if none)."""
+    return _strip_json(groq_generate(prompt, model, **kw))

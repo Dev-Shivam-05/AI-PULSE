@@ -19,7 +19,8 @@ def test_shut_down_gemini_2_0_flash_is_gone_and_the_order_is_unchanged():
     # every call to it is a wasted round-trip before the next model is tried
     assert "gemini-2.0-flash" not in llm._FALLBACK_MODELS
     assert llm._FALLBACK_MODELS == ("gemini-2.5-flash-lite", "gemini-2.5-flash",
-                                    "gemini-3.5-flash-lite", "gemini-3.5-flash")
+                                    "gemini-3.5-flash-lite", "gemini-3.5-flash",
+                                    "gemini-flash-latest")
 
 
 def test_a_new_key_falls_through_the_2x_models_to_a_current_one(monkeypatch):

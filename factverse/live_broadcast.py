@@ -29,13 +29,31 @@ import pickle
 
 from factverse import config as fv
 
-# v3-L.7 row (docs/PHASES.md), verbatim
-TITLE = "ToolDojo Radar LIVE | AI Tools & Models | {date}"
-# v3-L.2 spec section 3, description paragraph 1, verbatim
-DESCRIPTION = ("An automated live board of AI tools trending right now. Data refreshes every "
-               "15 minutes from the GitHub and Hugging Face public APIs; the narration is an "
-               "AI voice. Nobody is watching chat during the stream; comments are read "
-               "afterwards.")
+# growth-C6 (owner brief 2026-12-05, docs/growth/DIAGNOSIS-2026-12-05.md): the old title
+# ("ToolDojo Radar LIVE | AI Tools & Models | date") and a description that opened with
+# "An automated live board ... Nobody is watching chat" told a stranger nothing about what they
+# would get and read as a bot. The title now leads with the searched phrase ("new ai tools",
+# ~197K searches/month, vidIQ 2026-12-05) plus the "free / open source" hook; the AI-voice
+# disclosure stays, moved to the end. OLD_TITLE_PREFIX lets refresh_meta() fix a broadcast the
+# keeper created before this change, without clobbering a title a person typed in Studio.
+TITLE = "New AI Tools Today: Free & Open-Source Picks Trending on GitHub + Hugging Face | {date}"
+OLD_TITLE_PREFIX = "ToolDojo Radar LIVE"
+DESCRIPTION = (
+    "Which new AI tools are worth trying today? This live show walks through the free and "
+    "open-source AI tools trending right now on GitHub and Hugging Face: what each one does, "
+    "who it is for, and where to get it.\n\n"
+    "Every tool we have covered, with links and install steps: "
+    "https://dev-shivam-05.github.io/AI-PULSE/\n"
+    "Full tutorials: https://www.youtube.com/@tooldojo/videos\n"
+    "Shorts: https://www.youtube.com/@tooldojo/shorts\n\n"
+    "The board updates every 15 minutes with fresh data from the public GitHub and Hugging Face "
+    "APIs. Comments are read every day - tell us which tool you want explained next.\n\n"
+    "Narration uses an AI voice.\n\n"
+    "#AITools #OpenSource #HuggingFace")
+TAGS = ["new ai tools", "ai tools", "free ai tools", "open source ai tools", "latest ai tools",
+        "ai tools to try", "trending ai tools", "github trending", "hugging face",
+        "ai tools today", "best free ai tools", "ai news"]
+CATEGORY_ID = "28"          # Science & Technology, same as the channel's uploads
 WAITING = ("created", "ready", "testing", "testStarting", "liveStarting", "live")
 
 
@@ -90,12 +108,32 @@ def waiting_broadcast(broadcasts: list, stream_id: str) -> str:
     return ""
 
 
+def title_for(ist: dt.datetime) -> str:
+    """The title for an IST day: '... | Dec 5' (no year: shorter, and it is always this year)."""
+    return TITLE.format(date=f"{ist.strftime('%b')} {ist.day}")
+
+
+def wanted_snippet(current: dict, start_iso: str) -> dict | None:
+    """PURE. The videos.update snippet for a broadcast still carrying the OLD keeper title,
+    or None when it needs nothing (already new, or a person retitled it in Studio)."""
+    title = str((current or {}).get("title") or "")
+    if not title.startswith(OLD_TITLE_PREFIX):
+        return None
+    try:
+        start = dt.datetime.strptime(str(start_iso)[:19], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        start = dt.datetime.utcnow()
+    ist = start + dt.timedelta(hours=5, minutes=30)
+    return {"title": title_for(ist), "description": DESCRIPTION, "tags": TAGS,
+            "categoryId": CATEGORY_ID, "defaultLanguage": "en", "defaultAudioLanguage": "en"}
+
+
 def broadcast_body(now: dt.datetime) -> dict:
     """The insert body. The date in the title is the IST day (the show's audience day)."""
     ist = now + dt.timedelta(hours=5, minutes=30)
     start = (now + dt.timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {
-        "snippet": {"title": TITLE.format(date=ist.strftime("%Y-%m-%d")),
+        "snippet": {"title": title_for(ist),
                     "description": DESCRIPTION, "scheduledStartTime": start},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
         # v3-L.2 section 3: auto-start, auto-stop, DVR on
@@ -131,17 +169,48 @@ def ensure(yt, now: dt.datetime) -> tuple:
     return "created", bid, stream_id
 
 
+def refresh_meta(yt, bid: str) -> bool:
+    """Give a broadcast the keeper made under the old title the new title/description/tags/
+    category (videos.update). True when it changed something. Callers catch everything."""
+    items = _items(yt.videos().list(part="snippet,liveStreamingDetails", id=bid).execute())
+    if not items:
+        return False
+    v = items[0]
+    sn = v.get("snippet") if isinstance(v.get("snippet"), dict) else {}
+    lsd = v.get("liveStreamingDetails") if isinstance(v.get("liveStreamingDetails"), dict) else {}
+    start = lsd.get("actualStartTime") or lsd.get("scheduledStartTime") or sn.get("publishedAt") or ""
+    want = wanted_snippet(sn, start)
+    if not want:
+        return False
+    yt.videos().update(part="snippet", body={"id": bid, "snippet": want}).execute()
+    return True
+
+
 def main(argv=None) -> int:
     try:
         if not enabled():
             print("  📡 live broadcast: off (live_broadcast)")
             return 0
-        action, bid, sid = ensure(_youtube(), dt.datetime.utcnow())
+        yt = _youtube()
+        action, bid, sid = ensure(yt, dt.datetime.utcnow())
         if action == "no_stream":
             print("  ⚠️ live broadcast: no stream key could be identified; nothing created")
         else:
             print(f"  📡 live broadcast {action}: https://www.youtube.com/watch?v={bid} "
                   f"(stream {sid[:6]}…)")
+            try:
+                # the insert sets title + description only; tags/category need videos.update,
+                # and a broadcast made before 2026-12-05 still has the old title
+                if action == "created":
+                    yt.videos().update(part="snippet", body={"id": bid, "snippet": {
+                        "title": title_for(dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)),
+                        "description": DESCRIPTION, "tags": TAGS, "categoryId": CATEGORY_ID,
+                        "defaultLanguage": "en", "defaultAudioLanguage": "en"}}).execute()
+                    print("  🏷️ live metadata: tags + category set")
+                elif refresh_meta(yt, bid):
+                    print("  🏷️ live metadata: old title replaced")
+            except Exception as e:  # noqa: BLE001 — metadata is cosmetic; never fail the run
+                print(f"  ⚠️ live metadata skipped: {type(e).__name__}")
     except Exception as e:  # noqa: BLE001 — never fail the workflow this lives in
         print(f"  ⚠️ live broadcast skipped: {type(e).__name__}: {str(e)[:160]}")
     return 0

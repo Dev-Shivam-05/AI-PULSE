@@ -758,3 +758,15 @@ first. Spec: `docs/spec/ai-pulse-v3c3.md`.*
   file. Closing owner apps or raising the page file is an owner decision.
 - **Runtime only.** `temp/live/keepalive_1126.ps1` restarts the runner and the GO LIVE watcher
   when mains power is on and either is gone. It is dated and gitignored, like the runner.
+
+## 2026-12-05 — growth C8: Shorts cut from long videos; Groq first for live narration
+- **ToolDojo Shorts upload through a push-triggered workflow** (`c8_shorts_upload.yml` on branch
+  `growth-c8-shorts`), because the OAuth token exists only in Actions secrets. The branch carries
+  MP4s and must never be merged into main.
+- **A late push shifts the whole plan by whole days**, never one slot, so the 2-3 h stagger and
+  the order survive and no two Shorts share a time.
+- **A Short is cut from the long's own narration and picture** (no new script, no new claims);
+  Whisper's words are corrected by hand before they are burned, and a cut that carries a
+  contradiction or a picture that does not match the words is held, not shipped.
+- **Radar narration: Groq pool first, Gemini fallback**, with the same prompt and gate so segment
+  length and timing are unchanged. Not activated: no Groq key on this PC.

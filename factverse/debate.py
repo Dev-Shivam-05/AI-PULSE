@@ -12,7 +12,6 @@ answers means no debate today, and the caller falls back to the normal lane.
 from __future__ import annotations
 
 import datetime as _dt
-import os
 import re
 import time
 from pathlib import Path
@@ -21,6 +20,7 @@ import requests
 
 from factverse import config as fv
 from factverse import gates
+from factverse import keyring
 from factverse import llm
 
 # ------------------------------------------------------------------ decisions
@@ -58,12 +58,23 @@ DEFAULT_PANEL = [
 
 
 # ------------------------------------------------------------------ panel
-def _key(provider: str) -> str:
+def _key(provider: str, model: str = "") -> str:
+    """The key for one call. `<ENV>S` (GROQ_API_KEYS) may list several, used round-robin
+    and skipping one that a 429 benched for `model`; with only `<ENV>` set this is that key
+    every time, as before (factverse/keyring.py)."""
     if provider == "gemini":
         k = str(fv.GEMINI_KEY or "")
         return "" if "PASTE" in k else k
     spec = PROVIDERS.get(provider)
-    return os.environ.get(spec[1], "").strip() if spec else ""
+    return keyring.next_key(spec[1], model) if spec else ""
+
+
+def _send(url: str, key: str, model: str, prompt: str, max_tokens: int):
+    return requests.post(url, json={"model": model, "temperature": 0.7, "max_tokens": max_tokens,
+                                    "messages": [{"role": "user", "content": prompt}]},
+                         headers={"Authorization": f"Bearer {key}",
+                                  "Content-Type": "application/json"},
+                         timeout=CALL_TIMEOUT)
 
 
 def panel() -> list[dict]:
@@ -138,14 +149,18 @@ def _chat(seat: dict, prompt: str, max_tokens: int) -> tuple[str | None, str]:
             txt = _clean(out)
             return (txt or None), (model if txt else "no answer")
         url, env = PROVIDERS[prov]
-        key = _key(prov)
+        key = _key(prov, model)
         if not key:
             return None, "no key"
-        r = requests.post(url, json={"model": model, "temperature": 0.7, "max_tokens": max_tokens,
-                                     "messages": [{"role": "user", "content": prompt}]},
-                          headers={"Authorization": f"Bearer {key}",
-                                   "Content-Type": "application/json"},
-                          timeout=CALL_TIMEOUT)
+        r = _send(url, key, model, prompt, max_tokens)
+        if r.status_code == 429 and keyring.size(env) > 1:
+            # bench this key for this model, then ONE retry on the next free key, if any
+            hdrs = getattr(r, "headers", None) or {}
+            keyring.cool(env, key, model,
+                         keyring.cool_seconds(hdrs.get("Retry-After"), getattr(r, "text", "")))
+            nxt = keyring.next_free(env, model)
+            if nxt and nxt != key:
+                r = _send(url, nxt, model, prompt, max_tokens)
         if r.status_code >= 400:
             return None, f"HTTP {r.status_code}"
         d = r.json()
