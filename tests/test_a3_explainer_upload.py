@@ -52,3 +52,27 @@ def test_upload_body_is_private_scheduled():
     assert body["status"]["publishAt"] == "2026-12-06T14:00:00Z"
     assert len(body["snippet"]["title"]) == 100 and len(body["snippet"]["tags"]) == 15
     assert body["snippet"]["categoryId"] == "28"
+
+
+def test_unschedule_body_keeps_private_and_drops_publish_at():
+    st = {"privacyStatus": "private", "publishAt": "2026-12-16T15:00:00Z", "uploadStatus": "processed",
+          "embeddable": True, "license": "youtube", "publicStatsViewable": True,
+          "selfDeclaredMadeForKids": False, "madeForKids": False}
+    body = up.unschedule_body("V4c7GA1M224", st)
+    assert body["id"] == "V4c7GA1M224"
+    assert body["status"]["privacyStatus"] == "private"
+    assert "publishAt" not in body["status"]
+    # read-only fields are not sent back; writable ones are carried so the update keeps them
+    assert "uploadStatus" not in body["status"] and "madeForKids" not in body["status"]
+    assert body["status"]["selfDeclaredMadeForKids"] is False and body["status"]["license"] == "youtube"
+
+
+def test_superseded_row_frees_the_slot_in_held_dates():
+    sched = {"kind": "long", "video_id": "V4c7GA1M224", "action": "scheduled",
+             "publish_at": "2026-12-16T15:00:00Z"}
+    new = {"kind": "long", "video_id": "NEWNEWNEW01", "action": "scheduled",
+           "publish_at": "2026-12-16T15:00:00Z"}
+    gone = up.superseded_row("V4c7GA1M224", "NEWNEWNEW01", "2026-12-06T08:00:00Z", "2026-12-16T15:00:00Z")
+    assert gone["action"] == "kept_private" and "NEWNEWNEW01" in gone["reasons"][0]
+    assert up.held_dates([sched]) == {"2026-12-16": "V4c7GA1M224"}
+    assert up.held_dates([sched, new, gone]) == {"2026-12-16": "NEWNEWNEW01"}
