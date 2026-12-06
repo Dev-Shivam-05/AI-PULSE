@@ -323,3 +323,21 @@ One heavy job at a time (lock), BelowNormal priority, NVENC, start only with >= 
 | Two-session live, content ledger | Not started (blocked: GitHub sign-in on this PC) |
 | S12 search-demand ranking, S13 packaging engine, Monday report | Not started |
 | Clone Analytics API | Blocked (owner task 4) |
+
+## 14. Executing - 6 Dec 2026 (chat A1-1206b, branch `growth-a1-1206b`)
+
+Section 12 recommendations treated as approved by the owner (Director order A1), except "upload
+sleep" (Chronicle Lane is not phone-verified for long uploads).
+
+| Item | State |
+|---|---|
+| Fan funding: description + pinned-comment line (`factverse/support.py`, `support_url`) | Built, tested; **off until the owner creates the Ko-fi page** (`docs/OWNER-STEPS-A1-1206b.md`) |
+| Fan funding: page copy, channel links, end screen, live-chat message | Paste-ready in `docs/OWNER-STEPS-A1-1206b.md` (owner login) |
+| Pause Space + World new renders | Done on this PC 6 Dec: tasks `AI-PULSE Clone cl-space` / `cl-world` disabled (already scheduled videos untouched) |
+| Chronicle 1+1 | Explainer task now Mondays 07:30 only (was Mon/Tue/Thu/Sat); the sleep slot waits for "upload sleep" |
+| `tool_first` | In this branch (contains growth-a2-1206), merged with today's main; acts after the owner merges |
+| Monday report (`scripts/monday_report.py`, task `AI-PULSE Monday report`) | Built, tested, registered (Mondays 09:00 IST, priority 7 / BelowNormal), dry-run through Task Scheduler on 6 Dec |
+| S12 demand ranking (`factverse/demand.py`, `demand_rank`) | Built, tested. Ranks only. Measured on the 38 real candidates in `state/shadow_queue.jsonl`: 0 would have moved - it acts only when a feed brings a tool in our search cluster |
+| S13 packaging list | Built, tested; in the Monday report. CTR: no snapshot carries Reporting API reach rows, so it ranks by search views |
+| GPU hour (benchmark_8gb.py) | See `docs/director-report-A1-1206b.md` |
+| Restore commands | `Enable-ScheduledTask -TaskName "AI-PULSE Clone cl-space"` (and `cl-world`); the old task XML is in `E:\House\E\YOUTUBE\a1b-task-backup` |
