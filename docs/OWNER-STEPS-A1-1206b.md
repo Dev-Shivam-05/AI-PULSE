@@ -8,6 +8,11 @@ Why fan funding first: YouTube's own fan funding (memberships, Super Thanks) nee
 Chat are not available yet - there is nothing to switch on in Studio.** A tip page outside
 YouTube is the only fan funding possible today.
 
+**Status 6 Dec, 15:00 IST (A1c):** steps 1-3 and 5 are DONE - https://ko-fi.com/tooldojo is live,
+and the ToolDojo channel link "Support the GPU tests" is published. Step 4 is done in code:
+`support_url` is set on branch `growth-a1-1206b`, so the line is live from the first upload after
+the merge (step 9). **Step 6 is NOT done** (the browser closed before Save). Steps 7-10 are open.
+
 ## 1. Create a Ko-fi page (2 min)
 
 Recommendation: **Ko-fi**, free plan. Ko-fi takes 0% of one-off tips on the free plan (5% on
@@ -54,10 +59,10 @@ Thank you! Reply with the AI tool or model you want tested next on 8GB.
 
 ## 4. Send the link back (30 s)
 
-Reply in the chat: `support url: https://ko-fi.com/<your page>`.
+Reply in the chat: `support url: https://ko-fi.com/tooldojo`.
 A chat then sets `"support_url"` in `config.json` (one line). From the next video on, every
 ToolDojo description ends with
-`☕ Support the free guides and GPU tests: https://ko-fi.com/<your page>` and the pinned comment
+`☕ Support the free guides and GPU tests: https://ko-fi.com/tooldojo` and the pinned comment
 carries the same line. Until then nothing changes (the code is off while the field is empty).
 
 ## 5. Add the link to the channel header (1 min per channel)
@@ -70,31 +75,36 @@ YouTube Studio (ToolDojo account) -> **Customization -> Profile** (or Basic info
 Chronicle Lane (optional, same steps, same Ko-fi page): title `Support Chronicle Lane`.
 Skip Starward and World Mechanisms: their new renders are paused for 8 weeks.
 
-## 6. One end screen on the video that earns 58% of the watch time (2 min)
+## 6. One end screen on the video that earns 58% of the watch time (2 min) - NOT DONE YET
 
-The gpu-unlock video `4MTEDi4MdnQ` is where most viewers are. An end screen turns some of them
-into subscribers - the number fan funding needs most (475 to go).
+The gpu-unlock video `4MTEDi4MdnQ` is where most viewers are; an end screen turns some of them
+into subscribers (475 to go for fan funding). End screens cannot be set through the API.
 
-Studio -> **Content** -> "Double Your AI Speed: gpu-unlock for GeForce RTX" -> **Editor** ->
-**End screen** -> add:
-1. **Subscribe** element.
-2. **Video -> Choose specific video** -> "gpu-unlock: RTX 20, 30, 40 on Linux?" (`HqDUpWRuh0A`).
+1. Open https://studio.youtube.com (ToolDojo account) -> **Content** -> click the title "Double Your AI Speed: gpu-unlock for GeForce RTX" (`4MTEDi4MdnQ`).
+2. Left menu **Editor** -> on the **End screen** row click **+** (or the pencil) to open the end-screen editor.
+3. Click **+ Element** -> **Subscribe** (it appears on the timeline in the last 20 s).
+4. Click **+ Element** -> **Video** -> **Choose specific video** -> pick "gpu-unlock: RTX 20, 30, 40 on Linux?" (`HqDUpWRuh0A`).
+5. Click **SAVE** (top right) and wait until "Saved" shows - only then close the tab.
 
-Save. (End screens cannot be set through the API, so only you can do this.)
+Optional, Ko-fi (30 s): Ko-fi -> **Edit page** -> status / short bio line:
+```
+AI tool guides and real 8GB GPU tests
+```
+(37 characters.)
 
 ## 7. Pinned comment on the same video (1 min) - after step 4
 
 Studio -> Comments on `4MTEDi4MdnQ` -> edit our pinned comment, add at the end:
 ```
 Next on ToolDojo: AI models tested on a real 8GB GPU. Subscribe so you see the results.
-☕ Support the GPU tests: https://ko-fi.com/<your page>
+☕ Support the GPU tests: https://ko-fi.com/tooldojo
 ```
 
 ## 8. Live chat message (30 s, when you are in a live)
 
 Pin this in the live chat (Studio live control room -> chat -> your message -> Pin):
 ```
-New here? Every tool on this board has a free guide on ToolDojo. Subscribe for practical AI tools tested on an 8GB GPU. ☕ Support: https://ko-fi.com/<your page>
+New here? Every tool on this board has a free guide on ToolDojo. Subscribe for practical AI tools tested on an 8GB GPU. ☕ Support: https://ko-fi.com/tooldojo
 ```
 The on-screen subscribe line of the live is unchanged (a spoken money ask every 15 minutes
 on a 25-subscriber channel costs more viewers than it earns).
