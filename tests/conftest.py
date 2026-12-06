@@ -57,3 +57,12 @@ def _a2_tool_first_off(monkeypatch):
     day, which changes what older decide_format tests expect (Sunday roundup, Wednesday
     debate). Off suite-wide; tests/test_a2_tool_first.py turns it on per test."""
     monkeypatch.setenv("TOOL_FIRST", "0")
+
+
+@pytest.fixture(autouse=True)
+def _a1b_demand_rank_off(monkeypatch):
+    """A1-1206b: `demand_rank` is ON in config.json and reorders the tool lane's feed
+    candidates by the REAL state/analytics.jsonl search terms, so an older tool-lane test
+    would depend on what viewers searched. Off suite-wide; tests/test_a1b_monetize.py turns
+    it on per test. `support_url` is "" in config.json, so no fixture is needed for it."""
+    monkeypatch.setenv("DEMAND_RANK", "0")

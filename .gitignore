@@ -20,6 +20,8 @@ output/samples/
 output/trials/
 # v3-R.4: the cohort read (channel numbers — never committed, never under docs/)
 output/cohort/
+# A1-1206b: the Monday report (channel numbers - never committed)
+output/reports/
 # v3-D: rewritten by every run's analytics step — a runtime artifact, not a fixture
 output/demo/learn/scoreboard.txt
 logs/
