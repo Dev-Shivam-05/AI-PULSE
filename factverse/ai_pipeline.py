@@ -49,6 +49,7 @@ from factverse import clone_gate
 from factverse import clone_short
 from factverse import explainer  # growth C6: the MAIC board in the long-form
 from factverse import captions
+from factverse import cinematic
 from factverse import branding
 from factverse import voice
 from factverse import tts_kokoro
@@ -2835,7 +2836,13 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         if screencap.recut(cap, scene_clips, shares) is None:
             print("  ⚠️ recording recut failed — provisional clips (may loop) this run.")
 
-    video = eng.step5_build(script, scene_clips, audio, None, scene_durs=durs)
+    # cinematic look (channel opt-in, factverse/cinematic.py): eased shots rendered to each
+    # slot's exact share - AFTER every inject_* has settled the clips, BEFORE the build
+    cine = None if arm else cinematic.current()
+    if cine:
+        scene_clips = cinematic.restage(scene_clips, shares, cine)
+    video = eng.step5_build(script, scene_clips, audio, None, scene_durs=durs,
+                            **({"xfade_s": cine["xfade_s"]} if cine else {}))
     if not video:
         print("  ❌ Build step failed.")
         mark_failed(script.get("signal_title", script["title"]))
@@ -2856,7 +2863,8 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
     print("  📝 Burning live word-by-word captions...")
     # the LAYOUT space, not the 1080p canvas: libass scales it (v3-G.4 decision 3)
     ass = captions.build_ass(words, str(fv.TEMP / "captions.ass"),
-                             play_w=captions.LAYOUT_W, play_h=captions.LAYOUT_H)
+                             play_w=captions.LAYOUT_W, play_h=captions.LAYOUT_H,
+                             **(cinematic.CAPTION_STYLE if cine else {}))
     # on-screen source chips during fact delivery (content timeline; frames carry
     # the overlay through the cold-open re-order untouched)
     cites = []
@@ -2864,7 +2872,15 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         for i in (1, len(starts) // 2, len(starts) - 2):
             cites.append((starts[i] + 0.4, starts[i] + 6.4, src_chip))
     cites = cohort_label_chip(script, starts) + cites
-    video = captions.burn_ass(video, ass, citations=cites)
+    # the finish and the title card go on HERE, after _make_extras: the Shorts are cut from
+    # the clean picture, so no letterbox or cropped title ever reaches them
+    look = {}
+    if cine:
+        look = {"finish": cinematic.finish_chain(cine),
+                "card": cinematic.make_title_card(script.get("title", ""), cine,
+                                                  str(fv.TEMP / "cine_title.png")),
+                "card_s": float(cine["title_card_s"]), "fade_s": float(cine["xfade_s"])}
+    video = captions.burn_ass(video, ass, citations=cites, **look)
 
     if arm or cohort_on():
         # round 3 §2: NO brand-only sting anywhere in a pilot video, and the human

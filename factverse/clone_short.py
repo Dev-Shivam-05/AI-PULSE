@@ -12,7 +12,7 @@ import datetime as dt
 import subprocess
 from pathlib import Path
 
-from factverse import captions, clone_gate, explainer, llm, pace
+from factverse import captions, cinematic, clone_gate, explainer, llm, pace
 from factverse import config as fv
 
 MIN_SPOKEN, MAX_SPOKEN = 55, 140          # words after the check (the writer is asked 90-110)
@@ -105,11 +105,13 @@ def _copied(narration: str, grounding: str) -> bool:
     return ap.verbatim_overlap(narration, grounding) > ap.MAX_OVERLAP
 
 
-def mux_args(board_mp4: str, voice: str, ass_name: str, length: float, out: str) -> list:
-    """PURE. Run with cwd = the folder holding the .ass file."""
+def mux_args(board_mp4: str, voice: str, ass_name: str, length: float, out: str,
+             look: str = "") -> list:
+    """PURE. Run with cwd = the folder holding the .ass file. `look` (cinematic
+    grade/vignette/grain, never a letterbox) goes under the captions."""
     return [fv.FFMPEG or "ffmpeg", "-y", "-loglevel", "error", "-i", str(board_mp4),
             "-i", str(voice), "-filter_complex",
-            f"[0:v]ass={ass_name}[v];[1:a]apad,atrim=0:{length:.3f}[a]",
+            f"[0:v]{look + ',' if look else ''}ass={ass_name}[v];[1:a]apad,atrim=0:{length:.3f}[a]",
             "-map", "[v]", "-map", "[a]", "-t", f"{length:.3f}", "-c:v", "libx264",
             "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", str(out)]
@@ -134,8 +136,11 @@ def _render(board: dict, narration: str) -> tuple:
                        max_words=3, margin_v=CAPTION_MARGIN_V)
     out = fv.SHORTS / f"short_board_{dt.datetime.now():%Y%m%d_%H%M%S}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(mux_args(clip, voice, "learn.ass", length, out), cwd=str(tmp),
-                       capture_output=True, text=True, timeout=600)
+    look = cinematic.short_look(cinematic.current())
+    args = mux_args(clip, voice, "learn.ass", length, out, look)
+    if look:
+        args = fv.gpu_args(args)
+    r = subprocess.run(args, cwd=str(tmp), capture_output=True, text=True, timeout=600)
     if r.returncode != 0 or not out.exists() or out.stat().st_size < 10000:
         print(f"  ↻ board Short mux failed: {(r.stderr or '')[-200:]}")
         return None, ""

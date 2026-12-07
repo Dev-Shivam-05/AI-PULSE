@@ -15,6 +15,7 @@ from pathlib import Path
 
 import edge_tts
 
+from factverse import cinematic
 from factverse import config as fv
 
 _LEAD = re.compile(r"^[^0-9A-Za-z]+", re.UNICODE)
@@ -149,7 +150,7 @@ LAYOUT_W, LAYOUT_H = 1280, 720
 
 def build_ass(words, out_ass: str, play_w: int = LAYOUT_W, play_h: int = LAYOUT_H,
               font: str = "Arial", fontsize: int = 50, max_words: int = 4,
-              max_gap: float = 0.7, margin_v: int = 70) -> str:
+              max_gap: float = 0.7, margin_v: int = 70, outline: int = 4) -> str:
     """Group words into short phrases and write a karaoke ASS (active word = cyan)."""
     lines, cur = [], []
     for (st, en, w) in words:
@@ -171,7 +172,7 @@ def build_ass(words, out_ass: str, play_w: int = LAYOUT_W, play_h: int = LAYOUT_
         "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
         "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Live,{font},{fontsize},&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,"
-        f"-1,0,0,0,100,100,0,0,1,4,1,2,80,80,{margin_v},1\n\n"
+        f"-1,0,0,0,100,100,0,0,1,{outline},1,2,80,80,{margin_v},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text\n"
     )
@@ -236,19 +237,30 @@ def _citation_filters(citations, ass_dir: Path) -> str:
     return "," + ",".join(parts)
 
 
-def burn_ass(video: str, ass: str, citations=None) -> str:
+def burn_ass(video: str, ass: str, citations=None, finish: str = "", card: str = "",
+             card_s: float = 0.0, fade_s: float = 0.9) -> str:
     """Burn karaoke captions (plus optional on-screen source citations) into the
-    video (cwd-relative to dodge Windows path bugs)."""
+    video (cwd-relative to dodge Windows path bugs).
+    `finish` / `card` are the cinematic look (factverse/cinematic.py): the same pass grades
+    the picture and lays the title card UNDER the captions. If that pass fails the plain
+    burn runs, so the look can never cost the captions."""
     out = str(video).replace(".mp4", "_cap.mp4")
     ap = Path(ass)
     ff = fv.FFMPEG or "ffmpeg"
     try:
-        vf = f"ass={ap.name}" + _citation_filters(citations, ap.parent)
-        r = subprocess.run(fv.gpu_args(
-            [ff, "-y", "-i", str(video), "-vf", vf,
-             "-c:v", "libx264", "-preset", "fast", "-crf", "21",
-             "-c:a", "copy", "-movflags", "+faststart", out]),
-            cwd=str(ap.parent), capture_output=True, text=True, timeout=1800)
+        chips = _citation_filters(citations, ap.parent)
+        if finish or card:
+            card_name = ""
+            if card:                      # resolved here: ffmpeg runs from the .ass folder
+                card_name = str(Path(card).resolve())
+            args = cinematic.burn_args(ff, str(Path(video).resolve()), ap.name, chips,
+                                       str(Path(out).resolve()), finish, card_name, card_s, fade_s)
+        else:
+            args = [ff, "-y", "-i", str(video), "-vf", f"ass={ap.name}" + chips,
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "21",
+                    "-c:a", "copy", "-movflags", "+faststart", out]
+        r = subprocess.run(fv.gpu_args(args),
+                           cwd=str(ap.parent), capture_output=True, text=True, timeout=1800)
         if r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 100000:
             os.replace(out, video)  # atomic: never leaves us with zero copies
             print("  ✅ Live captions burned!")
@@ -264,5 +276,8 @@ def burn_ass(video: str, ass: str, citations=None) -> str:
             os.remove(out)
         except Exception:
             pass
+    if finish or card:
+        print("  ⚠️ cinematic caption pass failed (logs/caption_error.log) — plain captions")
+        return burn_ass(video, ass, citations)
     print("  ⚠️ Caption burn failed (see logs/caption_error.log) — video kept without captions")
     return video

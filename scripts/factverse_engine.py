@@ -454,9 +454,9 @@ def xfade_graph(seg_durs, plan, fps=FPS, xd=XFADE_S):
     return ";".join(fc), cur
 
 
-def xfade_join_args(segments, seg_durs, plan, out):
+def xfade_join_args(segments, seg_durs, plan, out, xd=XFADE_S):
     """The transitions join. None when xfade_graph refuses the durations."""
-    g = xfade_graph(seg_durs, plan)
+    g = xfade_graph(seg_durs, plan, xd=xd)
     if not g:
         return None
     graph, label = g
@@ -473,7 +473,8 @@ def concat_join_args(concat_file, out):
             "-c:v", "libx264", "-preset", PRESET, "-crf", "23", "-an", str(out)]
 
 
-def join_scenes(segments, seg_scenes, n_scenes, joined, concat_file, ok, transitions=True):
+def join_scenes(segments, seg_scenes, n_scenes, joined, concat_file, ok, transitions=True,
+                xfade_s=None):
     """Join the scene segments. Returns (joined_ok, status) where status is what
     follows "transitions: " in the log: "N applied", "fallback (hard cuts)" or "off".
 
@@ -483,7 +484,8 @@ def join_scenes(segments, seg_scenes, n_scenes, joined, concat_file, ok, transit
     plan = dissolve_plan(seg_scenes, n_scenes) if transitions else []
     if transitions and any(plan):
         try:
-            args = xfade_join_args(segments, [dur(s) for s in segments], plan, joined)
+            args = xfade_join_args(segments, [dur(s) for s in segments], plan, joined,
+                                   **({"xd": float(xfade_s)} if xfade_s else {}))
             if args and safe_run(args, timeout=900, label="xfade") and ok():
                 return True, f"{sum(plan)} applied"
         except Exception as e:
@@ -499,7 +501,7 @@ def join_scenes(segments, seg_scenes, n_scenes, joined, concat_file, ok, transit
     return ok(), status
 
 
-def step5_build(script, scene_clips, audio_path, srt_path, scene_durs=None):
+def step5_build(script, scene_clips, audio_path, srt_path, scene_durs=None, xfade_s=None):
     print(f"\n[5/10] 🎬 Building video ({HEIGHT}p, ultrafast)...")
 
     adur = dur(audio_path)
@@ -613,7 +615,8 @@ def step5_build(script, scene_clips, audio_path, srt_path, scene_durs=None):
     # v3-G.4b: dissolves between scenes where nothing downstream cuts the video;
     # join_scenes falls back to the concat join above on any failure.
     ok_join, how = join_scenes(segments, seg_scenes, num, joined, cf, _join_ok,
-                               transitions=fv.flag("transitions", True))
+                               transitions=fv.flag("transitions", True),
+                               **({"xfade_s": xfade_s} if xfade_s else {}))
     print(f"  transitions: {how}")
     if not ok_join:
         print("  ❌ Join produced wrong duration!"); return None

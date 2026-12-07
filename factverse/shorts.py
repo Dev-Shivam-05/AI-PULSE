@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 
 from factverse import config as fv
 from factverse import captions as cap
+from factverse import cinematic
 from factverse import branding as br
 from factverse import pace
 from factverse import storyboard as sb
@@ -277,6 +278,12 @@ def caption_args(raw: str, ass_name: str, final: str, p: float = 1.0) -> list:
             *audio, "-movflags", "+faststart", str(final)]
 
 
+def crop_vf(overlays: str, look: str = "") -> str:
+    """PURE. The 9:16 centre cut. `look` (cinematic grade/vignette/grain) goes under the text."""
+    base = f"crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale={VW}:{VH},setsar=1"
+    return ",".join(p for p in (base, look, overlays) if p)
+
+
 def make_shorts(content_video, script, words, scene_starts=None,
                 cta_text="Full video on the channel", max_count=3, tag="",
                 source_domain="", today=None, storyboard=None):
@@ -347,7 +354,7 @@ def make_shorts(content_video, script, words, scene_starts=None,
         if sb_raw:
             raw = Path(sb_raw)
         else:
-            vf = f"crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale={VW}:{VH},setsar=1,{overlays}"
+            vf = crop_vf(overlays, cinematic.short_look(cinematic.current()))
             # -ss BEFORE -i (input seeking): timestamps reset to 0, so the drawtext
             # enable= windows (hook first 3.5s, CTA last 6s) land where intended.
             rc = subprocess.run(fv.gpu_args([_ff(), "-y", "-ss", str(start), "-i", str(content_video), "-t", str(length),
