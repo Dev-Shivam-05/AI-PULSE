@@ -108,6 +108,10 @@ CHANNELS = {
         "longform_slot_utc": "15:00",
         "youtube_category": "27",
         "live_board": "",
+        # docs/CINEMATIC.md: the opt-in film look, this channel only
+        "cinematic": {"grade": "warm_film", "vignette": True, "grain": 6, "letterbox": True,
+                      "ratio": 2.39, "xfade_s": 0.9, "shots": True, "title_card_s": 3.2,
+                      "title_font": "C:/Windows/Fonts/georgiab.ttf"},
     },
     "cl-world": {
         "_about": ("Clone 3: how-the-world-works explainers (geography, trade, infrastructure, energy). "

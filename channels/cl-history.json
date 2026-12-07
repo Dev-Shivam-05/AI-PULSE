@@ -130,5 +130,16 @@
   },
   "longform_slot_utc": "15:00",
   "youtube_category": "27",
-  "live_board": ""
+  "live_board": "",
+  "cinematic": {
+    "grade": "warm_film",
+    "vignette": true,
+    "grain": 6,
+    "letterbox": true,
+    "ratio": 2.39,
+    "xfade_s": 0.9,
+    "shots": true,
+    "title_card_s": 3.2,
+    "title_font": "C:/Windows/Fonts/georgiab.ttf"
+  }
 }
