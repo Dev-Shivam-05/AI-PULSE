@@ -578,7 +578,7 @@ def test_p2_script_tool_draws_a_slot_and_writes_the_pilot_structure(monkeypatch,
         assert "Scene 2 (the result scene) must begin with" in seen["p"]
 
 
-def _p2_run(monkeypatch, tmp_path, script, gates_seq):
+def _p2_run(monkeypatch, tmp_path, script, gates_seq, patch=None):
     rows, calls = [], {"render": 0, "l2": [], "brand": 0, "member": 0, "fix": 0}
     monkeypatch.setattr(ap.fv, "TEMP", tmp_path)
     monkeypatch.setattr(ap.llm, "generate_json", lambda *a, **k: None)
@@ -630,6 +630,8 @@ def _p2_run(monkeypatch, tmp_path, script, gates_seq):
     monkeypatch.setattr(ap, "_recheck_fixed", lambda s: "")
     monkeypatch.setattr(ap.querymap, "timestamps",
                         lambda s, p: {"t_signal": "S", "t_evidence": "E", "t_publication": ""})
+    if patch:
+        patch(calls)
     ap.run(publish=False)
     return rows, calls
 

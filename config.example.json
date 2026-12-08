@@ -67,6 +67,7 @@
     "evidence_required": true,
     "claim_substantiation": true,
     "pilot_a": true,
+    "pilot_a_blocks": false,
     "query_map": true,
     "pilot_retention": true,
     "transitions": true,

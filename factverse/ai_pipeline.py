@@ -2403,6 +2403,23 @@ def _pilot_arm(script: dict) -> str | None:
 _LINT_HARD = ("scene_count", "first_sentence_long", "first_sentence_content", "limitation_missing")
 
 
+def _pilot_release(script: dict, failures: list, stage: str) -> dict | None:
+    """growth C4: None = `pilot_a_blocks` is on, so the caller blocks the day as spec
+    v3-P.2 wrote it. Otherwise the script stops being a Pilot A video (no experiment,
+    no pilot member) and ships as the lane's normal tool video; the returned record is
+    what the published ledger row keeps under `opening`.
+
+    Why: the opening contract is about how an EXPERIMENT video opens, not about truth,
+    rights or a usable render, and from 2026-11-04 it published no pilot video at all
+    while it turned the tool days of 12-02 and 12-03 into evergreens."""
+    if fv.flag("pilot_a_blocks", True):
+        return None
+    script.pop("pilot", None)
+    print(f"  ↪️  Opening contract not met ({stage}: {failures}) — not a Pilot A video; "
+          f"shipping the normal tool video.")
+    return {"passed": False, "failures": [str(f) for f in failures], "stage": stage}
+
+
 def _pilot_lint(script: dict, arm: str) -> tuple[dict, list[str]]:
     """(script, hard issues left). One writer fix pass when the pre-render lint
     finds anything; only content issues block here — timing is the gate's job."""
@@ -2725,16 +2742,21 @@ def run(publish: bool = False, force_format: str | None = None,
     # length passes restructure scenes freely, which would move the result, the
     # limitation and the step out of the slots the renderer and the gate rely on.
     arm = _pilot_arm(script)
+    released = None                    # growth C4: why this is no longer a pilot video
     if arm:
         script, hard = _pilot_lint(script, arm)
         if hard:
+            released = _pilot_release(script, hard, "script")
+        if released:
+            arm = None
+        elif hard:
             print(f"  🛑 OPENING CONTRACT: the script breaks it before render: {hard}")
             record_run(status="OPENING_BLOCKED", format=fmt, title=script["title"],
                        opening={"passed": False, "failures": hard, "stage": "script"},
                        **pilot.ledger_fields(script))
             mark_failed(script.get("signal_title", script["title"]))
             return _fall_back(publish, fmt, force_format, fallback, attempt)
-    else:
+    if not arm:
         # critique first (it now cuts repetition), then the floor (sanity only),
         # then the CAP — padding is the enemy, not brevity
         if cohort_on():
@@ -2911,6 +2933,10 @@ def run(publish: bool = False, force_format: str | None = None,
         if gate["passed"]:
             break
         if repairs >= 1:                        # one automatic repair, then skip
+            released = _pilot_release(script, gate["failures"], "render")
+            if released:
+                arm = None
+                continue                        # render once more as a normal tool video
             print("  🛑 OPENING CONTRACT: still failing after one repair — skipping like the lane does.")
             record_run(status="OPENING_BLOCKED", format=fmt, title=script["title"],
                        opening=opening.ledger_view(gate), **pilot.ledger_fields(script))
@@ -2921,6 +2947,10 @@ def run(publish: bool = False, force_format: str | None = None,
             fixed = _pilot_fix(script, gate["failures"], arm)
             blocked = _recheck_fixed(fixed) if fixed else "no repair"
             if blocked:
+                released = _pilot_release(script, gate["failures"], "render")
+                if released:
+                    arm = None
+                    continue                    # the un-repaired script passed every gate
                 print(f"  🛑 OPENING CONTRACT: the repair was refused ({blocked}).")
                 record_run(status="OPENING_BLOCKED", format=fmt, title=script["title"],
                            opening=opening.ledger_view(gate), **pilot.ledger_fields(script))
@@ -2963,6 +2993,9 @@ def run(publish: bool = False, force_format: str | None = None,
                       duration_s=(gate or {}).get("duration_s"),
                       pilot_task=str((script.get("query_map") or {}).get("task") or ""),
                       **_ledger_ts)
+    if released:
+        # growth C4: no experiment fields (the pilot key is gone), but say why
+        _p2_ledger.update(opening=released, duration_s=None)
     # AFTER the opening repair loop, which may replace `script`: the ledger reads
     # the script that is actually uploaded. Both never raise.
     _ledger_memory = memory.ledger_fields(script)   # v3-M.1 row 9

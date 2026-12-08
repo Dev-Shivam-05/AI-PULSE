@@ -56,3 +56,11 @@ def _c6_upload_languages_off(monkeypatch):
     """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
     LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
     monkeypatch.setenv("UPLOAD_LANGUAGES", "")
+
+
+@pytest.fixture(autouse=True)
+def _c4_growth_switches_at_old_behaviour(monkeypatch):
+    """growth C4: config.json lets a failed Pilot A opening check ship the normal tool
+    video (`pilot_a_blocks` false). Older tests pin the blocking rule, so it is ON here;
+    tests/test_c4_tooldojo.py turns the new behaviour on per test."""
+    monkeypatch.setenv("PILOT_A_BLOCKS", "1")
