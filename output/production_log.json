@@ -6688,5 +6688,54 @@
     ],
     "format": "roundup",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-08T02:47:24.009844",
+    "title": "Google AI vs OpenAI: Who Wins?",
+    "description": "OpenAI vs Google AI. The world's leading AI labs are locked in a monumental battle for dominance, shaping the future of intelligence itself. We'll break down the core technologies powering OpenAI's models like GPT-4 and Google's Gemini, revealing their distinct approaches and surprising vulnerabilities. Understand the massive investments, the ethical tightropes, and who truly holds the advantage in this defining technological showdown. By the end, you'll grasp the fundamental differences driving this race and its impact on everything from your search engine to your creative tools. This isn't just about chatbots; it's about the next era of human-computer interaction. #AI #OpenAI #GoogleAI #TechBattle #FutureOfAI\n\nChapters:\n0:00 AI's Future Unfolds\n1:22 Massive AI Investment\n2:48 Openness Debate Heats\n3:56 Specialized AI Grows\n5:08 Responsible AI Race\n\n▶ Watch next: https://youtube.com/watch?v=5DbWz538Jow",
+    "tags": [
+      "OpenAI",
+      "Google AI",
+      "AI models",
+      "GPT-4",
+      "Gemini",
+      "Artificial Intelligence",
+      "Tech rivalry",
+      "AI development",
+      "Machine Learning",
+      "Future tech",
+      "ai",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Google_AI_vs_OpenAI_Who_Wins_20261208_022848_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261208_023539.mp4",
+      "output/shorts/short_1_20261208_023442.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261208_023332.jpg",
+    "youtube_url": "https://youtube.com/watch?v=z_xV0Pcorks",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=DMYwC0wo3Kc",
+      "https://youtube.com/watch?v=e09xGdwNSzQ"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Google AI vs OpenAI: Model Comparison #Shorts",
+        "description": "This clip shows a comparison of Google AI models and OpenAI models in a specific task. It details performance metrics.",
+        "instagram_caption": "📊 Comparing Google AI and OpenAI models side-by-side. See how their performance stacks up in real-world tests. Follow @tooldojo! #GoogleAI #OpenAI #AIcomparison #AImodels #Tech #ArtificialIntelligence #MachineLearning #DeepLearning #AIChatbot #AITools #TechReview #FutureofAI #AIperformance #Innovation #DigitalTransformation #GCP #Azure #LLM #GenerativeAI #AIdebate"
+      },
+      {
+        "title": "Google AI vs OpenAI: Tool Performance #Shorts",
+        "description": "This clip analyzes the performance of Google AI tools against OpenAI tools on a common benchmark. Results are presented numerically.",
+        "instagram_caption": "🚀 Which AI tool comes out on top? We put Google AI and OpenAI to the test to see their practical performance. Follow @tooldojo! #GoogleAI #OpenAI #AItools #Toolcomparison #AItech #ArtificialIntelligence #MachineLearning #DeepLearning #AIChatbot #TechTools #Performance #AIbenchmark #Innovation #DigitalTools #FutureTech #AICorporation #TechNews #LLM #GenerativeAI #AIanalysis"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
