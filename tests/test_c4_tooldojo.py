@@ -1,4 +1,5 @@
 """growth C4: ToolDojo changes. The switches are pinned to the OLD behaviour in conftest."""
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -85,3 +86,60 @@ def test_c4_pilot_a_blocks_on_keeps_the_old_block(monkeypatch, tmp_path):
 def test_c4_config_turns_the_pilot_block_off(name):
     cfg = json.loads((ROOT / name).read_text(encoding="utf-8"))
     assert cfg["pilot_a"] is True and cfg["pilot_a_blocks"] is False
+
+
+# =============================================================== tool is the default lane
+def _c4_lane(monkeypatch, default="1", viral=None, news_done=True):
+    monkeypatch.setenv("TOOL_DEFAULT_LANE", default)
+    monkeypatch.setenv("TOOL_FORMAT", "1")
+    monkeypatch.setenv("LANE_MIX_V2", "1")
+    monkeypatch.setenv("DEBATE_FORMAT", "1")
+    monkeypatch.setattr(ap, "viral_pick", lambda r: viral)
+    monkeypatch.setattr(ap, "news_published_this_week", lambda day, rows=None: news_done)
+    monkeypatch.setattr(ap.debate, "panel", lambda: [1] * 5)
+
+
+_C4_WEEK = [dt.date(2026, 12, 7) + dt.timedelta(days=i) for i in range(7)]   # Mon..Sun
+
+
+def _c4_sig(kind):
+    return {"kind": kind, "title": f"{kind} thing", "url": "https://github.com/a/b"}
+
+
+def test_c4_every_day_is_a_tutorial_day(monkeypatch):
+    _c4_lane(monkeypatch)
+    sigs = [_c4_sig("tool"), _c4_sig("news")]
+    assert [ap.decide_format(None, sigs, today=d)[0] for d in _C4_WEEK] == ["tool"] * 7
+
+
+def test_c4_switch_off_is_the_old_week(monkeypatch):
+    _c4_lane(monkeypatch, default="0")
+    sigs = [_c4_sig("tool"), _c4_sig("news")]
+    assert [ap.decide_format(None, sigs, today=d)[0] for d in _C4_WEEK] == [
+        "tool", "tool", "debate", "tool", "tool", "evergreen", "roundup"]
+
+
+def test_c4_hot_story_once_a_week_and_evergreen_only_without_a_tool(monkeypatch):
+    hot = (_c4_sig("news"), ap.VIRAL_THRESHOLD)
+    _c4_lane(monkeypatch, viral=hot, news_done=False)
+    assert ap.decide_format(None, [_c4_sig("tool")], today=_C4_WEEK[6]) == ("news", hot)
+    _c4_lane(monkeypatch)
+    assert ap.decide_format(None, [_c4_sig("news")], today=_C4_WEEK[0])[0] == "evergreen"
+    for forced in ("news", "evergreen", "roundup", "debate"):        # a dispatch is unchanged
+        assert ap.decide_format(forced, [_c4_sig("tool")], today=_C4_WEEK[0])[0] == forced
+
+
+def test_c4_a_blocked_tutorial_tries_a_tutorial_before_evergreen():
+    first = ap._fallback_format("tool", None, False, True, tool_first=True)
+    second = ap._fallback_format("tool", first, True, True, tool_first=True)
+    assert (first, second) == ("tool", "evergreen")
+    assert ap._fallback_format("tool", None, False, True) == "evergreen"          # switch off
+    assert ap._fallback_format("tool", "tool", False, True, tool_first=True) is None   # forced run
+    assert ap._fallback_format("news", None, False, True, tool_first=True) == "tool"
+    assert ap._fallback_format("evergreen", None, False, True, tool_first=True) is None
+
+
+@pytest.mark.parametrize("name", ["config.json", "config.example.json"])
+def test_c4_config_makes_tool_the_default_lane(name):
+    cfg = json.loads((ROOT / name).read_text(encoding="utf-8"))
+    assert cfg["tool_default_lane"] is True and cfg["tool_format"] is True

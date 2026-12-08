@@ -1903,6 +1903,8 @@ def decide_format(force: str | None, ranked: list[dict], today: _dt.date | None 
     if force in ("news", "evergreen", "roundup", "tool", "debate"):
         return force, (viral_pick(ranked) if force == "news" else None)
     day = today or _dt.date.today()
+    if tool_default_on():
+        return _tool_default_lane(ranked, day)
     if day.weekday() == 6:
         return "roundup", None
     if fv.flag("lane_mix_v2", False):
@@ -1975,6 +1977,28 @@ def _lane_mix_v2(ranked: list[dict], day: _dt.date):
         return "debate", None
     if fv.flag("tool_format", False) and any(i.get("kind") == "tool" for i in ranked):
         print("  🧰 Tool day — running the utility lane (tool video).")
+        return "tool", None
+    print("  🌤️  No tool signal today — banking an evergreen.")
+    return "evergreen", None
+
+
+def tool_default_on() -> bool:
+    return fv.flag("tool_default_lane", False) and fv.flag("tool_format", False)
+
+
+def _tool_default_lane(ranked: list[dict], day: _dt.date):
+    """growth C4 (`tool_default_lane`): every day is a tutorial day. No Sunday roundup,
+    no Saturday evergreen, no Wednesday debate: over 10-01..12-07 a tool long had a
+    median 24.5 views at 72 h against 2.5 news, 2 evergreen, 0 roundup
+    (docs/growth/ALGO-RESEARCH-2026-12-08.md). The once-a-week hot story of v3-B.5
+    keeps its slot; evergreen is only for a day with no tool signal at all."""
+    if not news_published_this_week(day):
+        viral = viral_pick(ranked)
+        if viral and viral[1] >= VIRAL_THRESHOLD:
+            print(f"  🔥 Hot story (viral score {viral[1]:.0f}/10): {viral[0]['title'][:70]}")
+            return "news", viral
+    if any(i.get("kind") == "tool" for i in ranked):
+        print("  🧰 Tutorial day — tool is the default lane.")
         return "tool", None
     print("  🌤️  No tool signal today — banking an evergreen.")
     return "evergreen", None
@@ -2340,7 +2364,7 @@ def already_published_today() -> bool:
 
 
 def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
-                     tool_on: bool) -> str | None:
+                     tool_on: bool, tool_first: bool = False) -> str | None:
     """What a gate-blocked run re-runs as (v3-B.1 decision 2), or None to stop.
 
     An owner-forced run (a dispatch or CLI format) never falls back — that is
@@ -2359,6 +2383,11 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
         return "tool"
     if fmt == "evergreen":
         return None
+    if tool_first and tool_on and fmt == "tool" and not fallback:
+        # growth C4: a blocked tutorial gets one more tutorial before evergreen. The
+        # same candidate is tried once more (mark_failed has counted this block);
+        # a second block retires it, as in the cohort lane above.
+        return "tool"
     if fallback or fmt == "tool" or not tool_on:
         return "evergreen"
     return "tool"
@@ -2377,7 +2406,8 @@ LAST_RANKED: list = []
 
 def _fall_back(publish: bool, fmt: str, force_format: str | None, fallback: bool,
                attempt: int = 1):
-    nxt = _fallback_format(fmt, force_format, fallback, fv.flag("tool_format", False))
+    nxt = _fallback_format(fmt, force_format, fallback, fv.flag("tool_format", False),
+                           tool_first=tool_default_on())
     if not nxt:
         return None
     if attempt >= MAX_DAY_ATTEMPTS:

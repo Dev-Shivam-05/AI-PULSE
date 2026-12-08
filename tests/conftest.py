@@ -64,3 +64,5 @@ def _c4_growth_switches_at_old_behaviour(monkeypatch):
     video (`pilot_a_blocks` false). Older tests pin the blocking rule, so it is ON here;
     tests/test_c4_tooldojo.py turns the new behaviour on per test."""
     monkeypatch.setenv("PILOT_A_BLOCKS", "1")
+    # `tool_default_lane` replaces the whole weekly lane mix the older tests pin
+    monkeypatch.setenv("TOOL_DEFAULT_LANE", "0")
