@@ -252,6 +252,10 @@ def test_c4_subject_of_each_lane():
     assert sh.subject_of({"format": "roundup", "title": "Apple: this week"}) == ""
     long = sh.subject_of({"format": "tool", "title": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"})
     assert long == "NVIDIA-Nemotron-3.5" and len(long) <= sh.SUBJECT_MAX_CHARS
+    wiki = {"format": "evergreen", "title": "How Was It Built?",
+            "source_url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"}
+    assert sh.subject_of(wiki) == "Great Pyramid of Giza"
+    assert sh.subject_of(dict(wiki, source_url="https://en.wikipedia.org/wiki/Mercury_(planet)")) == "Mercury"
 
 
 def test_c4_name_subject_adds_the_name_once():

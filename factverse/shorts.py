@@ -205,6 +205,12 @@ def subject_of(script) -> str:
     when that head is short ("FantasticML: ..."). A roundup has many subjects."""
     if not isinstance(script, dict) or script.get("format") == "roundup":
         return ""
+    url = str(script.get("source_url") or "")
+    if "en.wikipedia.org/wiki/" in url:        # an explainer's subject is its source article
+        from urllib.parse import unquote
+        name = unquote(url.split("/wiki/", 1)[1].split("#")[0]).replace("_", " ")
+        name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+        return name if len(name) <= 32 else ""
     if script.get("format") == "tool":
         head = str(script.get("signal_title") or script.get("title") or "").split(":")[0]
         name = head.split("/")[-1].strip()
