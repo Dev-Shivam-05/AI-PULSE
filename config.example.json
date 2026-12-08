@@ -66,6 +66,7 @@
     "receipts_check": true,
     "evidence_engine": true,
     "evidence_required": true,
+    "evidence_docs_route": true,
     "claim_substantiation": true,
     "pilot_a": true,
     "pilot_a_blocks": false,

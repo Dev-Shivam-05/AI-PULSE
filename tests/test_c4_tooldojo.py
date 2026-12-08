@@ -143,3 +143,53 @@ def test_c4_a_blocked_tutorial_tries_a_tutorial_before_evergreen():
 def test_c4_config_makes_tool_the_default_lane(name):
     cfg = json.loads((ROOT / name).read_text(encoding="utf-8"))
     assert cfg["tool_default_lane"] is True and cfg["tool_format"] is True
+
+
+# =============================================================== documentation route
+def _c4_tool_writer(monkeypatch, docs_route):
+    p2._p2_on(monkeypatch, pilot_a=False, query=False)
+    monkeypatch.setenv("EVIDENCE_DOCS_ROUTE", docs_route)
+    monkeypatch.setattr(ap, "_ledger_rows", lambda: [])
+    monkeypatch.setattr(ap.evidence, "gather", lambda item, probe_result=None: ap.evidence.empty("none"))
+    monkeypatch.setattr(ap, "fetch_text", lambda u, limit=4000: "README pip install demo-tool " * 80)
+    monkeypatch.setattr(ap, "_verified_facts", lambda u: {})
+    monkeypatch.setattr(ap, "_top_issues", lambda u: [])
+    seen = {}
+
+    def fake(prompt, **k):
+        seen["p"] = prompt
+        return {"title": "t", "description": "d", "scenes": p2._p2_scenes(),
+                "deliverable": {"kind": "command", "text": "pip install demo-tool", "url": p2._P2_GH}}
+    monkeypatch.setattr(ap.llm, "generate_json", fake)
+    return ap.script_tool({"title": "acme/demo-tool", "source": "github", "url": p2._P2_GH}), seen
+
+
+def test_c4_no_demo_evidence_uses_the_labelled_documentation_route(monkeypatch):
+    s, seen = _c4_tool_writer(monkeypatch, "1")
+    assert s["evidence"]["source"] == "docs" and "documentation only" in seen["p"]
+    assert ap.cohort_label_chip(s, [0.0, 9.0]) == [(0.0, 7.0, ap.evidence.LABELS["docs"])]
+    s["scenes"][0]["narration"] = "We tested it and it is fast."          # still a truth failure
+    assert ap.evidence.overclaims(s)
+
+
+def test_c4_docs_route_off_still_skips(monkeypatch):
+    s, seen = _c4_tool_writer(monkeypatch, "0")
+    assert s is None and "p" not in seen
+    assert ap.cohort_label_chip({"evidence": ap.evidence.docs_record(None)}, [0.0, 9.0]) == []
+
+
+def test_c4_docs_route_keeps_the_candidate_without_a_probe(monkeypatch):
+    p2._p2_on(monkeypatch, pilot_a=False, query=False)
+    monkeypatch.setenv("EVIDENCE_DOCS_ROUTE", "1")
+    monkeypatch.setattr(ap.evidence, "probe", lambda c: pytest.fail("probe gate must be off"))
+    monkeypatch.setattr(ap, "too_many_failures", lambda t: False)
+    tried = []
+    monkeypatch.setattr(ap, "script_tool", lambda c: tried.append(c["title"]) or {"scenes": []})
+    ap.build_script("tool", [{"kind": "tool", "title": "acme/demo-tool", "url": p2._P2_GH}])
+    assert tried == ["acme/demo-tool"]
+
+
+@pytest.mark.parametrize("name", ["config.json", "config.example.json"])
+def test_c4_config_turns_the_docs_route_on(name):
+    cfg = json.loads((ROOT / name).read_text(encoding="utf-8"))
+    assert cfg["evidence_engine"] is True and cfg["evidence_docs_route"] is True

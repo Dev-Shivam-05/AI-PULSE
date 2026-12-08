@@ -66,3 +66,5 @@ def _c4_growth_switches_at_old_behaviour(monkeypatch):
     monkeypatch.setenv("PILOT_A_BLOCKS", "1")
     # `tool_default_lane` replaces the whole weekly lane mix the older tests pin
     monkeypatch.setenv("TOOL_DEFAULT_LANE", "0")
+    # `evidence_docs_route` replaces P.1's "no demo evidence = skip" the older tests pin
+    monkeypatch.setenv("EVIDENCE_DOCS_ROUTE", "0")

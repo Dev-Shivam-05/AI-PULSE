@@ -845,7 +845,7 @@ def script_tool(item: dict) -> dict | None:
         if evidence.admissible(ev):
             ev_brief = evidence.writer_brief(ev)
             print(f"     🎞️ Evidence: {ev['label']} — {ev['wording']}")
-        elif cohort:
+        elif cohort or fv.flag("evidence_docs_route", False):
             # spec v3-R D4: the documentation route replaces row 17's skip — the
             # video is built from the project's docs and says so on screen
             ev, ev_brief = evidence.docs_record(ev), evidence.docs_brief()
@@ -1828,10 +1828,11 @@ def cohort_label_chip(script, starts) -> list:
     """D4/D5: a docs-route video carries its evidence label as an on-screen chip
     from 0:00 until scene 2 begins (at most COHORT_CHIP_MAX_S), so the evidence
     status is visible at 0:00 and never overlaps the first source chip (which
-    starts 0.4 s into scene 2). [] outside the cohort or for any other evidence:
+    starts 0.4 s into scene 2). [] outside the cohort / docs route or for any other evidence:
     an admissible clip burns its own label. Never raises."""
     try:
-        if not cohort_on() or not isinstance(script, dict):
+        if (not (cohort_on() or fv.flag("evidence_docs_route", False))
+                or not isinstance(script, dict)):
             return []
         lab = evidence.screen_label(script.get("evidence"))
         if not lab:
@@ -2100,8 +2101,9 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         # could not look (None) keeps the candidate: gather decides.
         # spec v3-R D4: in the cohort a candidate with no evidence source is NOT
         # skipped — script_tool gives it the documentation route instead.
+        # growth C4: the same for `evidence_docs_route` outside the cohort
         probe_gate = (fv.flag("evidence_engine", False) and fv.flag("evidence_required", True)
-                      and not cohort)
+                      and not cohort and not fv.flag("evidence_docs_route", False))
         picked = []
         for c in tools:
             if len(picked) >= 3:
