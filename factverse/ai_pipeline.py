@@ -426,6 +426,15 @@ def cohort_packaging(s: dict, tool_title: str) -> dict:
     return s
 
 
+def _clip_words(text: str, limit: int) -> str:
+    """At most `limit` characters, cut at a word boundary: a bare slice put half a word
+    on the thumbnail (growth C4). One word longer than the limit is still sliced."""
+    if len(text) <= limit:
+        return text
+    head = text[:limit + 1]
+    return (head.rsplit(" ", 1)[0] if " " in head else text[:limit]).strip()
+
+
 def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict | None:
     """Enforce the script contract so a partial LLM response can't crash mid-render."""
     if not s or not isinstance(s.get("scenes"), list) or len(s["scenes"]) < 5:
@@ -505,7 +514,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     # bare string or null — coerce, never trust the type (deliverable._as_list).
     s["titles"] = [re.sub(r"[<>*`]", "", t).strip()[:95] for t in gates.title_options(s)]
     s["titles"] = [t for t in s["titles"] if t]
-    s["thumb_text"] = re.sub(r"[<>*`]", "", str(s.get("thumb_text", ""))).strip()[:26]
+    s["thumb_text"] = _clip_words(re.sub(r"[<>*`]", "", str(s.get("thumb_text", ""))).strip(), 26)
     if "answer_line" in s:     # v3-R D11: raw LLM output — coerce, never trust the type
         s["answer_line"] = re.sub(r"[<>*`]", "", str(s.get("answer_line") or "")).strip()[:140]
     s["synthesis_claim"] = str(s.get("synthesis_claim", "")).strip()[:400]

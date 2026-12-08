@@ -797,6 +797,23 @@ def step6_shorts(video_path, script):
 # ============================================================
 # STEP 7: PROFESSIONAL THUMBNAIL
 # ============================================================
+def _fit_thumb_lines(draw, text: str, font, width: int, max_lines: int, budget: int = 1200):
+    """(lines, font): at most `max_lines` lines that measure inside `budget` px, no word
+    dropped. The old `textwrap.wrap(...)[:n]` silently cut the end of a long headline and
+    never measured it (growth C4). Text that already fits is laid out exactly as before."""
+    lines = textwrap.wrap(text, width=width)
+    if len(lines) > max_lines:
+        lines = textwrap.wrap(text, width=max(width, -(-len(text) // max_lines)))
+        while len(lines) > max_lines:
+            width += 2
+            lines = textwrap.wrap(text, width=max(width, -(-len(text) // max_lines)))
+    size = getattr(font, "size", 0)
+    while size > 24 and max((draw.textlength(l, font=font) for l in lines), default=0) > budget:
+        size -= 4
+        font = font.font_variant(size=size)
+    return lines, font
+
+
 def step7_thumb(video_path, title, thumb_text=None):
     """Thumbnail. `thumb_text` (2-4 punchy words) beats a full wrapped title for CTR;
     the title is only the fallback when no thumb_text was generated."""
@@ -864,11 +881,11 @@ def step7_thumb(video_path, title, thumb_text=None):
                 try: big = ImageFont.truetype(fp, 108); break
                 except: continue
             big = big or fl
-            lines = textwrap.wrap(thumb_text.upper(), width=13)[:2]
-            fl_use, line_h, y = big, 122, (430 if len(lines) == 1 else 350)
+            lines, fl_use = _fit_thumb_lines(draw, thumb_text.upper(), big, 13, 2)
+            line_h, y = 122, (430 if len(lines) == 1 else 350)
         else:
-            lines = textwrap.wrap(title, width=20)[:3]
-            fl_use, line_h, y = fl, 76, 380
+            lines, fl_use = _fit_thumb_lines(draw, title, fl, 20, 3)
+            line_h, y = 76, 380
         for line in lines:
             bb = draw.textbbox((0,0),line,font=fl_use)
             tw = bb[2]-bb[0]

@@ -193,3 +193,47 @@ def test_c4_docs_route_keeps_the_candidate_without_a_probe(monkeypatch):
 def test_c4_config_turns_the_docs_route_on(name):
     cfg = json.loads((ROOT / name).read_text(encoding="utf-8"))
     assert cfg["evidence_engine"] is True and cfg["evidence_docs_route"] is True
+
+
+# =============================================================== thumbnail text fits the frame
+_C4_LONG = "AI agents: what they actually do and how they work"     # published cut off, 12-03
+
+
+def _c4_width(line, font):
+    from PIL import Image, ImageDraw
+    return ImageDraw.Draw(Image.new("L", (8, 8))).textlength(line, font=font)
+
+
+@pytest.mark.parametrize("text", [_C4_LONG, "Neural Networks Explained: How AI Actually Learns",
+                                  "W" * 40, "OPENAI QUIETLY SHIPPED A NEW REASONING MODEL"])
+def test_c4_headline_is_measured_and_keeps_every_word(text):
+    from factverse import thumbnail as tn
+    lines, size, font = tn._fit_headline(text)
+    assert " ".join(lines).split() == text.upper().split() and len(lines) <= 4
+    assert all(_c4_width(l, font) <= tn.W - 2 * tn.X_EDGE for l in lines)
+
+
+@pytest.mark.parametrize("text", ["LINUX ONLY", "48 AI TASKS VERIFIED", "FREE", ""])
+def test_c4_a_headline_that_fitted_is_laid_out_as_before(text):
+    from factverse import thumbnail as tn
+    lines, size, font = tn._fit_headline(text)
+    assert lines == tn._wrap_two(text) and size == tn._headline_font(tn._wrap_two(text))[0]
+
+
+def test_c4_engine_fallback_thumbnail_drops_no_word():
+    from PIL import Image, ImageDraw, ImageFont
+    import factverse_engine as eng
+    from factverse import thumbnail as tn
+    draw = ImageDraw.Draw(Image.new("RGB", (1280, 720)))
+    font = tn._font(108)
+    lines, used = eng._fit_thumb_lines(draw, _C4_LONG.upper(), font, 13, 2)
+    assert " ".join(lines).split() == _C4_LONG.upper().split() and len(lines) <= 2
+    assert all(draw.textlength(l, font=used) <= 1200 for l in lines)
+    short, same = eng._fit_thumb_lines(draw, "LINUX ONLY", font, 13, 2)
+    assert short == ["LINUX ONLY"] and same is font
+
+
+def test_c4_thumb_text_is_never_cut_inside_a_word():
+    assert ap._clip_words("AI AGENTS: WHAT THEY ACTUALLY DO", 26) == "AI AGENTS: WHAT THEY"
+    assert ap._clip_words("LINUX RTX 20/30/40", 26) == "LINUX RTX 20/30/40"
+    assert ap._clip_words("X" * 40, 26) == "X" * 26

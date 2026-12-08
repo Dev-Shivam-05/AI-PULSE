@@ -244,6 +244,45 @@ def _wrap_two(text: str) -> list[str]:
     return [" ".join(words[:half]), " ".join(words[half:])]
 
 
+def _wrap_n(words: list[str], n: int) -> list[str]:
+    """`words` in at most `n` lines, every word kept, the longest line as short as possible."""
+    if n <= 1 or len(words) <= 1:
+        return [" ".join(words)] if words else []
+    best = None
+    for i in range(1, len(words)):
+        cand = [" ".join(words[:i])] + _wrap_n(words[i:], n - 1)
+        if best is None or max(map(len, cand)) < max(map(len, best)):
+            best = cand
+    return best
+
+
+def _fits(lines, font, x_edge: int = X_EDGE) -> bool:
+    d = ImageDraw.Draw(Image.new("L", (8, 8)))
+    return all(d.textlength(l, font=font) <= W - 2 * x_edge for l in lines)
+
+
+def _fit_headline(text: str):
+    """(lines, size, font) that MEASURE inside the frame with every word kept.
+
+    growth C4: `_headline_font` stops shrinking at its 72 px floor and the line was
+    then drawn anyway — a published thumbnail read "AI AGENTS: WHAT THEY ACTUA".
+    A headline that already fits two lines is laid out exactly as before; a longer
+    one gets a third and a fourth line before any size below the floor."""
+    lines = _wrap_two(text)
+    size, font = _headline_font(lines)
+    if _fits(lines, font):
+        return lines, size, font
+    words = text.upper().split()
+    from factverse import branding as _br
+    for n in (3, 4):
+        lines = _wrap_n(words, n)
+        size, font = _headline_font(lines, start=_SIZE_LADDER[2])
+        if _fits(lines, font):
+            return lines, size, font
+    size, font = _br.fit_font(_font, lines, size, W - 2 * X_EDGE, floor=1, step=2)
+    return lines, size, font
+
+
 # ------------------------------------------------------------------ creator style
 # The pattern that dominates high-CTR thumbnails: person CUTOUT with a thick
 # white stroke on a designed gradient background, radial glow behind the head,
@@ -343,10 +382,9 @@ def _brand(img: Image.Image, d: ImageDraw.ImageDraw):
 
 
 def _text_block(img: Image.Image, d: ImageDraw.ImageDraw, thumb_text: str):
-    lines = _wrap_two(thumb_text or "")
+    lines, size, f = _fit_headline(thumb_text or "")
     if not lines:
         return
-    size, f = _headline_font(lines)
     line_h = size + 30
     y = H // 2 - (line_h * len(lines)) // 2 + 6
     x = X_EDGE
@@ -429,9 +467,8 @@ def compose(frame: Path, thumb_text: str, out: str, face=None, title: str = "") 
         d.polygon([(33, 33), (33, 53), (49, 43)], fill=(255, 255, 255, 255))
         d.text((66, 30), fv.CHANNEL_NAME.upper(), font=_font(30), fill=(255, 255, 255, 235))
 
-        lines = _wrap_two(_headline(thumb_text, title))
+        lines, size, f = _fit_headline(_headline(thumb_text, title))
         if lines:
-            size, f = _headline_font(lines)
             line_h = size + 18
             y = H // 2 - (line_h * len(lines)) // 2 + 10
             for i, line in enumerate(lines):
