@@ -1,6 +1,7 @@
 """growth C4, clone side: Shorts name their subject, long videos link the next one.
 Both switches live in channels/<id>.json; without them every command is the one built before."""
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -156,3 +157,16 @@ def test_c4_for_new_upload_never_raises():
         raise RuntimeError("no token")
     assert wn.for_new_upload(boom, "t", "d", "2026-12-14T15:00:00Z") == "d"
     assert wn.for_new_upload(lambda: None, "t", "d", "2026-12-14T15:00:00Z") == "d"
+
+
+def test_c4_existing_longs_link_only_to_videos_public_first():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import clone_watch_next as cli
+    got = {v["id"]: t["id"] if t else None for v, t in cli.plan(VIDEOS, "2026-12-08T00:00:00")}
+    assert got["aaaaaaaaaaa"] and got["bbbbbbbbbbb"] and got["ccccccccccc"]   # public: link to public now
+    assert got["ddddddddddd"] == "bbbbbbbbbbb"
+    assert "ddddddddddd" not in got.values()                                  # not public yet for anyone
+    snip = cli.new_snippet({"title": "t", "categoryId": "27", "tags": ["a"], "defaultLanguage": "en",
+                            "publishedAt": "x", "channelId": "y"}, "new")
+    assert snip == {"title": "t", "categoryId": "27", "tags": ["a"], "defaultLanguage": "en",
+                    "description": "new"}
