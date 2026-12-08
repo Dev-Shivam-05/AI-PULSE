@@ -21,7 +21,15 @@ KICKER = "HOW IT WORKS"
 CAPTION_MARGIN_V = 380                    # captions sit below the board (it ends at y=1400)
 
 
-def prompt(title: str, grounding: str) -> str:
+def subject(script: dict) -> str:
+    """growth C4 (`shorts_name_subject`): what this Short is about, or "" (switch off)."""
+    if not fv.flag("shorts_name_subject", False):
+        return ""
+    from factverse import shorts            # imported late: shorts pulls in the engine
+    return shorts.subject_of(script)
+
+
+def prompt(title: str, grounding: str, name: str = "") -> str:
     return f"""Write one vertical learning Short for a documentary titled "{title}".
 It answers ONE concrete how or why question from the SOURCE with a drawn board.
 
@@ -30,7 +38,7 @@ Rules:
 - Say it in your own words, in short spoken sentences. Never copy a sentence from the SOURCE.
 - narration: 100-120 words. Start with the question. Explain the steps in order. End with a
   short check question the viewer can answer ("Which step ...?").
-- Nothing about plans, schedules or future missions.
+- Nothing about plans, schedules or future missions.{_name_rule(name)}
 - A number may appear in title, label or detail only if the narration says that same number
   in digits. Simplest: put no numbers there.
 - title: the board's headline, at most 6 words.
@@ -42,6 +50,11 @@ Return ONLY JSON:
 
 SOURCE:
 {grounding[:9000]}"""
+
+
+def _name_rule(name: str) -> str:
+    return (f'\n- The first sentence of narration names "{name}": a viewer who hears only that\n'
+            "  sentence knows what the Short is about." if name else "")
 
 
 def check(raw, grounding: str, asker=None) -> tuple:
@@ -117,7 +130,7 @@ def mux_args(board_mp4: str, voice: str, ass_name: str, length: float, out: str,
             "-movflags", "+faststart", str(out)]
 
 
-def _render(board: dict, narration: str) -> tuple:
+def _render(board: dict, narration: str, kicker: str = KICKER) -> tuple:
     tmp = fv.TEMP / "learning_short"
     tmp.mkdir(parents=True, exist_ok=True)
     voice = tmp / "voice.mp3"
@@ -129,7 +142,7 @@ def _render(board: dict, narration: str) -> tuple:
     length = round(float(probe.stdout.strip()) + 0.6, 3)
     reveals = explainer.reveal_times(board, length, words, 0.0)
     clip = explainer.render(board, length, str(tmp / "board.mp4"), reveals, vertical=True,
-                            kicker=KICKER)
+                            kicker=kicker)
     if not clip or not words:
         return None, ""
     captions.build_ass(words, str(tmp / "learn.ass"), play_w=1080, play_h=1920, fontsize=66,
@@ -153,9 +166,9 @@ def make(script: dict, asker=None) -> dict | None:
         grounding = str(script.get("grounding") or "")
         if not grounding:
             return None
-        why = ""
+        why, name = "", subject(script)
         for _ in range(TRIES):
-            raw = llm.generate_json(prompt(str(script.get("title") or ""), grounding),
+            raw = llm.generate_json(prompt(str(script.get("title") or ""), grounding, name),
                                     max_tokens=2048, temperature=0.4)
             board, narration, report = check(raw, grounding, asker)
             if board and _copied(narration, grounding):
@@ -167,11 +180,16 @@ def make(script: dict, asker=None) -> dict | None:
         else:
             print(f"  ↻ no board Short today ({why}) — keeping a second cut instead")
             return None
-        path, window = _render(board, narration)
+        # the board's top line is the first thing on screen: the subject, when we have it
+        path, window = (_render(board, narration, name.upper()) if name
+                        else _render(board, narration))
         if not path:
             return None
         first = clone_gate.sentences(narration)[0]
         hook = first if first.endswith("?") and len(first) <= 80 else board["title"]
+        if name:
+            from factverse import shorts
+            hook = shorts.name_subject(hook, name)
         print(f"    ✅ board Short {Path(path).name}")
         return {"path": path, "hook": hook, "window": window, "report": report}
     except Exception as e:  # noqa: BLE001 — a bonus Short must never cost the run

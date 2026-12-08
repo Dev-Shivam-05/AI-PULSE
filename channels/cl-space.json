@@ -5,6 +5,8 @@
   "tts_provider": "edge",
   "voice_rate": "+0%",
   "shorts_per_day": 2,
+  "shorts_name_subject": true,
+  "watch_next_cluster": true,
   "videos_per_run": 1,
   "upload_privacy": "schedule",
   "transitions": true,

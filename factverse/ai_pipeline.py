@@ -47,6 +47,7 @@ from factverse import sources
 from factverse import clone_ops
 from factverse import clone_gate
 from factverse import clone_short
+from factverse import watch_next
 from factverse import explainer  # growth C6: the MAIC board in the long-form
 from factverse import captions
 from factverse import cinematic
@@ -2436,7 +2437,22 @@ def normalize_shorts_meta(meta, n: int, script: dict, hooks: list | None = None)
                 print(f"  ✂️ Shorts title had hype ({', '.join(hype)}) — using its hook: {m['title']!r}")
         if not str(m.get("description", "")).strip():
             m["description"] = str(script.get("description", ""))[:400]
+        if fv.flag("shorts_name_subject", False):
+            m["title"] = _subject_title(m["title"], script)
     return out
+
+
+def _subject_title(title: str, script: dict) -> str:
+    """growth C4: the Short's title names its subject first, within YouTube's 100 chars."""
+    subject = shorts_mod.subject_of(script)
+    body = re.sub(r"\s*#shorts\b", "", str(title), flags=re.I).strip()
+    named = shorts_mod.name_subject(body, subject)
+    if named == body:
+        return title
+    limit = 100 - len(" #Shorts")
+    if len(named) > limit:
+        named = named[:limit + 1].rsplit(" ", 1)[0].strip()
+    return f"{named} #Shorts"
 
 
 def _s1_native_day(script: dict, crops: list, hooks: list) -> dict | None:
@@ -3309,6 +3325,13 @@ def run(publish: bool = False, force_format: str | None = None,
         if prev_url:
             script["description"] = (script["description"].rstrip()
                                      + f"\n\n▶ Watch next: {prev_url}")
+
+        if CLONE_LANE and fv.flag("watch_next_cluster", False):
+            # growth C4: a separate seam from prev_url on purpose — no "next episode is
+            # live" comment may go on the linked video while this one is still private
+            script["description"] = watch_next.for_new_upload(
+                eng.yt_auth, script["title"], script["description"],
+                long_publish_at or scheduling.long_slot())
 
         yt_url = eng.yt_upload(video, script["title"], script["description"],
                                script.get("tags", []), thumb, publish_at=long_publish_at)
