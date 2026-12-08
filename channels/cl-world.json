@@ -6,6 +6,7 @@
   "voice_rate": "+0%",
   "shorts_per_day": 2,
   "shorts_name_subject": true,
+  "shorts_length": {"min": 20, "max": 50, "prefer": [25, 40]},
   "watch_next_cluster": true,
   "videos_per_run": 1,
   "upload_privacy": "schedule",

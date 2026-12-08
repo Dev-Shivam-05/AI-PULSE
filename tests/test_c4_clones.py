@@ -21,17 +21,20 @@ SCRIPT = {"format": "evergreen", "title": "How Was It Built? What the Evidence S
 def _switches_unset(monkeypatch):
     monkeypatch.delenv("SHORTS_NAME_SUBJECT", raising=False)
     monkeypatch.delenv("WATCH_NEXT_CLUSTER", raising=False)
+    monkeypatch.delenv("SHORTS_LENGTH", raising=False)
 
 
 @pytest.mark.parametrize("cid", ["cl-history", "cl-space", "cl-world"])
 def test_c4_every_clone_channel_turns_both_on(cid):
     cfg = json.loads((ROOT / "channels" / f"{cid}.json").read_text(encoding="utf-8"))
     assert cfg["shorts_name_subject"] is True and cfg["watch_next_cluster"] is True
+    assert cfg["shorts_length"] == {"min": 20, "max": 50, "prefer": [25, 40]}
 
 
 def test_c4_tooldojos_own_config_has_neither_switch_here():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     assert "shorts_name_subject" not in cfg and "watch_next_cluster" not in cfg
+    assert "shorts_length" not in cfg
 
 
 def _short_commands(monkeypatch, tmp_path):
