@@ -2178,6 +2178,38 @@ def _last_published_url() -> str:
     return ""
 
 
+def watch_next_url(script: dict, publish_at, rows: list | None = None) -> str:
+    """growth C4 (`watch_next_cluster`): the published long-form closest to this one's
+    topic, from the run ledger: same task family, then shared subject words, then the same
+    lane, newest first. Only a video that is public before this one goes public. With the
+    switch off, or when the ledger gives nothing, the previous upload as before.
+    Never raises: it runs right before the upload."""
+    try:
+        if not fv.flag("watch_next_cluster", False):
+            return _last_published_url()
+        if rows is None:
+            rows = learn.read_runs(RUNS_LOG)
+        slot = str(publish_at or _dt.datetime.utcnow().isoformat())[:19]
+        family = _ledger_family(script)
+        terms = subject_terms(str(script.get("title") or ""))
+        best = None
+        for n, r in enumerate(rows or []):
+            if not isinstance(r, dict) or r.get("status") != "PUBLISHED":
+                continue
+            vid = learn.video_id(r.get("youtube_url"))
+            public_at = str(r.get("publish_at") or r.get("timestamp") or "")[:19]
+            if not vid or not public_at or public_at >= slot:
+                continue
+            score = (bool(family) and r.get("task_family") == family,
+                     len(terms & subject_terms(str(r.get("title") or ""))),
+                     r.get("format") == script.get("format"), public_at, n)
+            if best is None or score > best[0]:
+                best = (score, vid)
+        return f"https://youtube.com/watch?v={best[1]}" if best else _last_published_url()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def _recent_hook_patterns(n: int = 6) -> list[str]:
     out = []
     try:
@@ -3114,7 +3146,7 @@ def run(publish: bool = False, force_format: str | None = None,
             _p2_ledger["t_publication"] = str(long_publish_at or "")
         # chain design: the description carries a watch-next link to the previous
         # episode; comments stitch the chain in both directions after upload
-        prev_url = _last_published_url()
+        prev_url = watch_next_url(script, long_publish_at)
         if prev_url:
             script["description"] = (script["description"].rstrip()
                                      + f"\n\n▶ Watch next: {prev_url}")

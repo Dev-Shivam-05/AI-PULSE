@@ -301,3 +301,46 @@ def test_c4_moments_prompt_asks_for_the_subject_only_when_on(monkeypatch, on):
 @pytest.mark.parametrize("name", ["config.json", "config.example.json"])
 def test_c4_config_turns_subject_naming_on(name):
     assert json.loads((ROOT / name).read_text(encoding="utf-8"))["shorts_name_subject"] is True
+
+
+# =============================================================== Watch next, by topic
+def _c4_row(vid, title, fmt="tool", day="2026-12-01", status="PUBLISHED", **over):
+    r = {"status": status, "youtube_url": f"https://youtube.com/watch?v={vid}", "title": title,
+         "format": fmt, "publish_at": f"{day}T16:45:00Z", "timestamp": f"{day}T10:00:00"}
+    r.update(over)
+    return r
+
+
+_C4_ROWS = [_c4_row("aaaaaaaaaaa", "gpu-unlock: which GeForce cards work", day="2026-11-01"),
+            _c4_row("bbbbbbbbbbb", "Silicon Brains: How Chips Work", "evergreen", "2026-12-01"),
+            _c4_row("ccccccccccc", "RemoveMacAI cleans your Mac", day="2026-12-02"),
+            _c4_row("ddddddddddd", "gpu-unlock on a future day", day="2026-12-30"),
+            _c4_row("eeeeeeeeeee", "gpu-unlock held back", status="HELD")]
+_C4_SLOT = "2026-12-09T16:45:00Z"
+
+
+def test_c4_watch_next_picks_the_same_subject_that_is_already_public(monkeypatch):
+    monkeypatch.setenv("WATCH_NEXT_CLUSTER", "1")
+    monkeypatch.setattr(ap, "_ledger_family", lambda s: "")
+    pick = ap.watch_next_url({"title": "gpu-unlock needs Linux", "format": "tool"}, _C4_SLOT, _C4_ROWS)
+    assert pick == "https://youtube.com/watch?v=aaaaaaaaaaa"
+    other = ap.watch_next_url({"title": "A new coding agent", "format": "tool"}, _C4_SLOT, _C4_ROWS)
+    assert other.endswith("ccccccccccc")                        # no shared word: newest tutorial
+
+
+def test_c4_watch_next_off_or_empty_keeps_the_previous_upload(monkeypatch):
+    monkeypatch.setattr(ap, "_last_published_url", lambda: "PREV")
+    assert ap.watch_next_url({"title": "x"}, _C4_SLOT, _C4_ROWS) == "PREV"
+    monkeypatch.setenv("WATCH_NEXT_CLUSTER", "1")
+    assert ap.watch_next_url({"title": "x"}, _C4_SLOT, []) == "PREV"
+
+
+def test_c4_watch_next_never_raises_before_the_upload(monkeypatch):
+    monkeypatch.setenv("WATCH_NEXT_CLUSTER", "1")
+    monkeypatch.setattr(ap.learn, "read_runs", lambda p: (_ for _ in ()).throw(OSError("boom")))
+    assert ap.watch_next_url({"title": "x"}, _C4_SLOT) == ""
+
+
+@pytest.mark.parametrize("name", ["config.json", "config.example.json"])
+def test_c4_config_turns_watch_next_on(name):
+    assert json.loads((ROOT / name).read_text(encoding="utf-8"))["watch_next_cluster"] is True
