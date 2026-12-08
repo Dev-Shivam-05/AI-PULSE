@@ -68,3 +68,5 @@ def _c4_growth_switches_at_old_behaviour(monkeypatch):
     monkeypatch.setenv("TOOL_DEFAULT_LANE", "0")
     # `evidence_docs_route` replaces P.1's "no demo evidence = skip" the older tests pin
     monkeypatch.setenv("EVIDENCE_DOCS_ROUTE", "0")
+    # `shorts_name_subject` rewrites the hooks and Short titles older tests pin
+    monkeypatch.setenv("SHORTS_NAME_SUBJECT", "0")

@@ -20,6 +20,7 @@
     "declare_synthetic_media": false,
     "dialogue_news": true,
     "shorts_per_day": 2,
+    "shorts_name_subject": true,
     "longform_slot_utc": "16:45",
     "require_insight_block": false,
     "kokoro_voice_b": "am_michael",

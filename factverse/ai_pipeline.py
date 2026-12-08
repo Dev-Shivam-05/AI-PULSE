@@ -2269,7 +2269,19 @@ def normalize_shorts_meta(meta, n: int, script: dict, hooks: list | None = None)
                 print(f"  ✂️ Shorts title had hype ({', '.join(hype)}) — using its hook: {m['title']!r}")
         if not str(m.get("description", "")).strip():
             m["description"] = str(script.get("description", ""))[:400]
+        if fv.flag("shorts_name_subject", False):
+            m["title"] = _subject_title(m["title"], script)
     return out
+
+
+def _subject_title(title: str, script: dict) -> str:
+    """growth C4: the Short's title names its subject first, within YouTube's 100 chars."""
+    subject = shorts_mod.subject_of(script)
+    body = re.sub(r"\s*#shorts\b", "", str(title), flags=re.I).strip()
+    named = shorts_mod.name_subject(body, subject)
+    if named == body:
+        return title
+    return f"{_clip_words(named, 100 - len(' #Shorts'))} #Shorts"
 
 
 def _s1_native_day(script: dict, crops: list, hooks: list) -> dict | None:

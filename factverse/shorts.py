@@ -192,6 +192,55 @@ def _wrap_hook(hook: str, font_for):
     return lines, HOOK_SIZES[-1]
 
 
+# growth C4 (`shorts_name_subject`): a Short that never says what it is about loses the
+# swipe ("Faked madness to save his life" on a dam story: 10% stayed to watch).
+SUBJECT_MAX_WORDS = 4
+SUBJECT_MAX_CHARS = 24      # one word wider than this does not fit the hook overlay
+_SUBJECT_FILLER = {"a", "an", "the", "of", "and", "how", "why", "what", "ai", "vs", "to", "in"}
+
+
+def subject_of(script) -> str:
+    """The few words that name this video, or "" when none can be taken safely.
+    A tool video is its repo or model name; a story or explainer is the head of its title
+    when that head is short ("FantasticML: ..."). A roundup has many subjects."""
+    if not isinstance(script, dict) or script.get("format") == "roundup":
+        return ""
+    if script.get("format") == "tool":
+        head = str(script.get("signal_title") or script.get("title") or "").split(":")[0]
+        name = head.split("/")[-1].strip()
+    else:
+        name = re.split(r"[:?|\u2013\u2014]| - ", str(script.get("title") or ""))[0].strip()
+        if len(name.split()) > SUBJECT_MAX_WORDS:
+            return ""
+    name = re.sub(r"[<>*`]", "", name).strip()
+    if len(name) > SUBJECT_MAX_CHARS:
+        parts = re.split(r"(?<=[-_ ])", name)
+        short = ""
+        for part in parts:
+            if len(short + part) > SUBJECT_MAX_CHARS:
+                break
+            short += part
+        name = short.strip("-_ ")
+    return name
+
+
+def names_subject(line: str, subject: str) -> bool:
+    squash = re.sub(r"[^a-z0-9]", "", str(line).lower())
+    if re.sub(r"[^a-z0-9]", "", subject.lower()) in squash:
+        return True
+    words = [w for w in re.findall(r"[a-z0-9]+", subject.lower()) if w not in _SUBJECT_FILLER]
+    have = set(re.findall(r"[a-z0-9]+", str(line).lower()))
+    return bool(words) and all(w in have for w in words)
+
+
+def name_subject(line: str, subject: str) -> str:
+    """`line`, led by the subject when it does not already name it. No claim is added."""
+    line = " ".join(str(line or "").split())
+    if not subject or not line or names_subject(line, subject):
+        return line
+    return f"{subject}: {line}"
+
+
 def normalize_moments(raw, num_scenes: int) -> list:
     """Coerce eng.find_best_moments' RAW LLM output into indexable moments.
 
@@ -303,9 +352,10 @@ def make_shorts(content_video, script, words, scene_starts=None,
     engine_idx = sb.engine_index(today or date.today()) if sb_on else None
     print(f"\n[6/10] 📱 Creating {max_count} vertical Shorts (9:16, loop-cut, no bumpers)...")
 
+    subject = subject_of(script) if fv.flag("shorts_name_subject", False) else ""
     for idx, m in enumerate(moments[:max_count]):
         sn = m["scene_num"]
-        hook = m["hook_text"]
+        hook = name_subject(m["hook_text"], subject)   # the first line on screen
         # snap to the real start of the chosen scene's narration when we have it
         if scene_starts and sn - 1 < len(scene_starts):
             start = max(0.0, float(scene_starts[sn - 1]))

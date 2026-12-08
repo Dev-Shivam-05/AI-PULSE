@@ -237,3 +237,67 @@ def test_c4_thumb_text_is_never_cut_inside_a_word():
     assert ap._clip_words("AI AGENTS: WHAT THEY ACTUALLY DO", 26) == "AI AGENTS: WHAT THEY"
     assert ap._clip_words("LINUX RTX 20/30/40", 26) == "LINUX RTX 20/30/40"
     assert ap._clip_words("X" * 40, 26) == "X" * 26
+
+
+# =============================================================== Shorts name their subject
+_C4_TOOL = {"format": "tool", "signal_title": "Zagitta/gpu-unlock: unlock your GPU", "title": "t",
+            "scenes": [{"narration": "n"}] * 8, "description": "d"}
+
+
+def test_c4_subject_of_each_lane():
+    from factverse import shorts as sh
+    assert sh.subject_of(_C4_TOOL) == "gpu-unlock"
+    assert sh.subject_of({"format": "news", "title": "FantasticML: AI Research Benchmarks"}) == "FantasticML"
+    assert sh.subject_of({"format": "news", "title": "Apple Build an AI Agent App Store"}) == ""
+    assert sh.subject_of({"format": "roundup", "title": "Apple: this week"}) == ""
+    long = sh.subject_of({"format": "tool", "title": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"})
+    assert long == "NVIDIA-Nemotron-3.5" and len(long) <= sh.SUBJECT_MAX_CHARS
+
+
+def test_c4_name_subject_adds_the_name_once():
+    from factverse import shorts as sh
+    assert sh.name_subject("Why the price drop backfires", "gpu-unlock") == (
+        "gpu-unlock: Why the price drop backfires")
+    assert sh.name_subject("GPU Unlock needs Linux", "gpu-unlock") == "GPU Unlock needs Linux"
+    assert sh.name_subject("Any hook", "") == "Any hook"
+
+
+def test_c4_short_title_names_the_subject_only_when_on(monkeypatch):
+    meta = [{"title": "Only one OS works #Shorts", "description": "x"}]
+    assert ap.normalize_shorts_meta([dict(meta[0])], 1, _C4_TOOL)[0]["title"] == "Only one OS works #Shorts"
+    monkeypatch.setenv("SHORTS_NAME_SUBJECT", "1")
+    assert ap.normalize_shorts_meta([dict(meta[0])], 1, _C4_TOOL)[0]["title"] == (
+        "gpu-unlock: Only one OS works #Shorts")
+    long = ap.normalize_shorts_meta([{"title": "word " * 30 + "#Shorts"}], 1, _C4_TOOL)[0]["title"]
+    assert long.startswith("gpu-unlock: ") and long.endswith(" #Shorts") and len(long) <= 100
+
+
+@pytest.mark.parametrize("on,expected", [("0", "Why Linux only"), ("1", "gpu-unlock: Why Linux only")])
+def test_c4_first_caption_on_screen(monkeypatch, tmp_path, on, expected):
+    from factverse import shorts as sh
+    monkeypatch.setenv("SHORTS_NAME_SUBJECT", on)
+    monkeypatch.setenv("STORYBOARD_SHORTS", "0")
+    seen = []
+    monkeypatch.setattr(sh.eng, "dur", lambda p: 200.0)
+    monkeypatch.setattr(sh.eng, "find_best_moments",
+                        lambda s: [{"scene_num": 3, "hook_text": "Why Linux only"}])
+    monkeypatch.setattr(sh, "_ensure_font", lambda: tmp_path)
+    monkeypatch.setattr(sh, "_wrap_hook", lambda hook, font_for: (seen.append(hook) or [hook], 50))
+    monkeypatch.setattr(sh.subprocess, "run", lambda *a, **k: type("R", (), {"returncode": 1, "stderr": ""})())
+    sh.make_shorts("content.mp4", _C4_TOOL, [(0.0, 1.0, "w")], scene_starts=[0, 20, 40], max_count=1)
+    assert expected in seen
+
+
+@pytest.mark.parametrize("on", ["0", "1"])
+def test_c4_moments_prompt_asks_for_the_subject_only_when_on(monkeypatch, on):
+    import factverse_engine as eng
+    monkeypatch.setenv("SHORTS_NAME_SUBJECT", on)
+    seen = {}
+    monkeypatch.setattr(eng, "gemini", lambda p, **k: seen.setdefault("p", p) and None)
+    eng.find_best_moments({"scenes": [{"narration": "n"}] * 6})
+    assert ("starts with the name" in seen["p"]) is (on == "1")
+
+
+@pytest.mark.parametrize("name", ["config.json", "config.example.json"])
+def test_c4_config_turns_subject_naming_on(name):
+    assert json.loads((ROOT / name).read_text(encoding="utf-8"))["shorts_name_subject"] is True

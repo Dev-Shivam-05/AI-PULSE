@@ -21,6 +21,7 @@
     "video_provider": "none",
     "dialogue_news": true,
     "shorts_per_day": 2,
+    "shorts_name_subject": true,
     "shorts_pace": 0.98,
     "longform_slot_utc": "16:45",
     "require_insight_block": false,

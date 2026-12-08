@@ -667,6 +667,14 @@ def step5b_subs(video, srt):
 # ============================================================
 # STEP 6: SMART SHORTS (Best moments + CTA)
 # ============================================================
+def _subject_rule() -> str:
+    """growth C4: asked of the writer; factverse.shorts.name_subject enforces it."""
+    if not fv.flag("shorts_name_subject", False):
+        return ""
+    return ("\n- HOOK TEXT starts with the name of what the video is about (the tool, product,\n"
+            "  company or thing), so a viewer who sees only that line knows the subject.")
+
+
 def find_best_moments(script):
     print("  🧠 AI finding best moments for Shorts...")
     all_n = "\n".join(f"[Scene {i+1}]: {sc.get('narration','')}" for i,sc in enumerate(script["scenes"]))
@@ -687,7 +695,7 @@ Rules:
 - DO NOT pick Scene 1
 - Pick from different parts: early (3-5), middle (7-10), near end (12-15)
 - HOOK TEXT: 4-7 words, specific and concrete (a builder audience discounts hype
-  words like "insane"/"game-changing" instantly). Never overclaim.
+  words like "insane"/"game-changing" instantly). Never overclaim.{_subject_rule()}
 
 Return ONLY JSON:
 {{"moments":[
