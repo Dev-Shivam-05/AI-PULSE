@@ -72,3 +72,5 @@ def _c4_growth_switches_at_old_behaviour(monkeypatch):
     monkeypatch.setenv("SHORTS_NAME_SUBJECT", "0")
     # `watch_next_cluster` reads the REAL ledger; older tests pin the previous-upload link
     monkeypatch.setenv("WATCH_NEXT_CLUSTER", "0")
+    # `shorts_length` moves the cut end older Short tests pin
+    monkeypatch.setenv("SHORTS_LENGTH", "off")

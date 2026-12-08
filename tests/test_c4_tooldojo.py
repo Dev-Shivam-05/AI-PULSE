@@ -348,3 +348,12 @@ def test_c4_watch_next_never_raises_before_the_upload(monkeypatch):
 @pytest.mark.parametrize("name", ["config.json", "config.example.json"])
 def test_c4_config_turns_watch_next_on(name):
     assert json.loads((ROOT / name).read_text(encoding="utf-8"))["watch_next_cluster"] is True
+
+
+def test_c4_config_gives_tooldojo_the_short_length_rule():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    for name in ("config.json", "config.example.json"):
+        cfg = json.loads((root / name).read_text(encoding="utf-8-sig"))
+        assert cfg["shorts_length"] == {"min": 20, "max": 50, "prefer": [25, 40]}

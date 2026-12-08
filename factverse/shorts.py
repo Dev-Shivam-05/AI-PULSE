@@ -8,6 +8,8 @@ intro + outro.
 """
 from __future__ import annotations
 
+import difflib
+import json
 import math
 import os
 import re
@@ -247,6 +249,97 @@ def name_subject(line: str, subject: str) -> str:
     return f"{subject}: {line}"
 
 
+# growth C4 (`shorts_length`): how long a cut Short runs, and where it stops.
+#   "shorts_length": {"min": 20, "max": 50, "prefer": [25, 40]}   seconds as PUBLISHED (after pace)
+# With the key the cut always ends on a full sentence of the script; without it the cut is the
+# fixed MAX_SHORT one as before.
+END_TAIL_S = 0.3            # breath after the last word, never into the next one
+_SENTENCE_BREAK = re.compile(r"(?<=[.!?])[\"')\]”’]*\s+(?=[\"'(\[“‘]?[A-Z0-9])")
+_NOT_AN_END = re.compile(r"(?:^|\s)(?:(?:[A-Za-z]\.)+|e\.g\.|i\.e\.|vs\.|Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.|"
+                         r"St\.|Mt\.|No\.|approx\.|Fig\.)$", re.I)
+
+
+def length_rule():
+    """(min, prefer_low, prefer_high, max) in published seconds, or None (switch off)."""
+    raw = fv.setting("shorts_length", None)
+    try:
+        if isinstance(raw, str):
+            raw = json.loads(raw)
+        lo, hi = float(raw["min"]), float(raw["max"])
+        plo, phi = (float(x) for x in raw["prefer"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    return (lo, plo, phi, hi) if 0 < lo <= plo <= phi <= hi else None
+
+
+def _sentences(text: str) -> list:
+    out, held = [], ""
+    for part in _SENTENCE_BREAK.split(str(text or "").strip()):
+        held = f"{held} {part}".strip()
+        if held and not _NOT_AN_END.search(held):      # "U.S. Navy" is one sentence
+            out.append(held)
+            held = ""
+    return out + ([held] if held else [])
+
+
+def sentence_ends(script, words) -> list:
+    """PURE. When each script sentence's last word finishes being spoken. The spoken words carry
+    no punctuation, so the script's sentences are matched onto them; a sentence whose last word
+    does not match is left out rather than guessed."""
+    tokens, lasts = [], []
+    for scene in (script or {}).get("scenes", []) or []:
+        for sentence in _sentences(scene.get("narration") if isinstance(scene, dict) else ""):
+            cleaned = [cap._clean_word(w) for w in sentence.split()]
+            cleaned = [c.lower() for c in cleaned if any(ch.isalnum() for ch in c)]
+            if cleaned:
+                tokens += cleaned
+                lasts.append(len(tokens) - 1)
+    heard = [str(w[2]).lower() for w in words]
+    match = {}
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=heard, b=tokens, autojunk=False).get_opcodes():
+        if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
+            for k in range(j2 - j1):
+                match[j1 + k] = i1 + k
+    return sorted(float(words[match[j]][1]) for j in lasts if j in match)
+
+
+def cut_length(start: float, words, ends: list, vdur: float, rule: tuple, speed: float = 1.0):
+    """PURE. Source seconds from `start` to the best sentence end, or None when no sentence ends
+    inside the allowed window. Preferred band first, then closest to its middle."""
+    lo, plo, phi, hi = rule
+    best = None
+    for end in ends:
+        if not start < end <= vdur:
+            continue
+        following = min((float(w[0]) for w in words if float(w[0]) >= end - 0.001), default=vdur)
+        stop = min(end + END_TAIL_S, max(end, following - 0.02), vdur)
+        if following <= end + 0.001:
+            stop = end - 0.002                          # the next word starts at once
+        length = stop - start
+        out = length / (speed or 1.0)
+        if not lo <= out <= hi:
+            continue
+        key = (max(plo - out, 0.0, out - phi), abs(out - (plo + phi) / 2))
+        if best is None or key < best[0]:
+            best = (key, length)
+    return round(best[1], 3) if best else None
+
+
+def sentence_window(sn: int, start: float, scene_starts, words, ends: list, vdur: float,
+                    rule: tuple, speed: float, taken: list):
+    """PURE. (start, length) for scene `sn`: from the scene's own start, else from an earlier
+    scene's (a scene near the end has too little left) as long as that does not overlap a Short
+    already cut. None when there is no such window."""
+    if not scene_starts:                                # no scene times: begin after a sentence
+        start = max((e for e in ends if e <= start), default=0.0)
+    earlier = [float(x) for x in reversed(list(scene_starts or [])[:max(sn - 1, 0)])]
+    for i, s0 in enumerate([start] + earlier):
+        length = cut_length(s0, words, ends, vdur, rule, speed)
+        if length and (i == 0 or all(s0 + length <= a or s0 >= a + n for a, n in taken)):
+            return s0, length
+    return None
+
+
 def normalize_moments(raw, num_scenes: int) -> list:
     """Coerce eng.find_best_moments' RAW LLM output into indexable moments.
 
@@ -359,6 +452,9 @@ def make_shorts(content_video, script, words, scene_starts=None,
     print(f"\n[6/10] 📱 Creating {max_count} vertical Shorts (9:16, loop-cut, no bumpers)...")
 
     subject = subject_of(script) if fv.flag("shorts_name_subject", False) else ""
+    rule = length_rule()
+    ends = sentence_ends(script, words) if rule else []
+    taken: list = []                # (start, length) of the Shorts cut so far
     for idx, m in enumerate(moments[:max_count]):
         sn = m["scene_num"]
         hook = name_subject(m["hook_text"], subject)   # the first line on screen
@@ -367,12 +463,20 @@ def make_shorts(content_video, script, words, scene_starts=None,
             start = max(0.0, float(scene_starts[sn - 1]))
         else:
             start = max(0, (sn - 1) * scene_dur)
-        length = min(MAX_SHORT, vdur - start)
-        if length < 15:
-            start = max(0, start - 30)
+        if rule:
+            window = sentence_window(sn, start, scene_starts, words, ends, vdur, rule, speed, taken)
+            if not window:
+                print(f"    ⚠️ Short {idx+1}: no full-sentence cut of {rule[0]:g}-{rule[3]:g}s; skipped")
+                continue
+            start, length = window
+        else:
             length = min(MAX_SHORT, vdur - start)
-        if length < 15:
-            continue
+            if length < 15:
+                start = max(0, start - 30)
+                length = min(MAX_SHORT, vdur - start)
+            if length < 15:
+                continue
+        taken.append((start, length))
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
 
         def _esc(t):
