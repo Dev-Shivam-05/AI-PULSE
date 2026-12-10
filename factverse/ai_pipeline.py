@@ -48,6 +48,7 @@ from factverse import branding
 from factverse import voice
 from factverse import tts_kokoro
 from factverse import tts_eleven
+from factverse import tts_gemini
 from factverse import thumbnail
 from factverse import infographics
 from factverse import screencap
@@ -1580,7 +1581,19 @@ def synthesize_voice(narration: str, script: dict | None = None):
         print("     do not use the clone on monetized uploads).")
         out = voice.synth_clone(narration, str(fv.TEMP / "voice.wav"))
         if out:
+            tts_gemini.log_engine("clone")
             return out, None
+
+    # Gemini narrator (flag `gemini_voice`, default off). Words come from whisper, like kokoro.
+    # A two-speaker script stays on the current two-voice engine.
+    if tts_gemini.enabled() and not _dialogue_segments(script or {}, narration):
+        out = tts_gemini.synth(narration, str(fv.TEMP / "voice.wav"))
+        words = tts_gemini.word_timings(out) if out else []
+        if words:
+            g = tts_gemini.last()
+            tts_gemini.log_engine("gemini", voice=g["voice"], model=g["model"], calls=g["calls"],
+                                  rewrite_calls=g["rewrite_calls"], cached=g["cached"])
+            return out, words
 
     # spec v3-E #11: the flagged paid voice runs first and fails soft into the free
     # chain — merging this costs nothing until the key, flag and voice id all exist.
@@ -1590,6 +1603,7 @@ def synthesize_voice(narration: str, script: dict | None = None):
         out = tts_eleven.synth(narration, str(fv.TEMP / "voice.mp3"))
         if out:
             print("  🎙️  ElevenLabs voice (verdict-window flag).")
+            tts_gemini.log_engine("elevenlabs")
             return out
         print("   ⚠️ ElevenLabs unavailable — falling back to the free chain.")
     if provider in ("kokoro", "clone"):
@@ -1599,15 +1613,19 @@ def synthesize_voice(narration: str, script: dict | None = None):
                 print(f"  🎙️  Two-voice narration ({len(segs)} turns)...")
                 out = tts_kokoro.synth_multi(segs, str(fv.TEMP / "voice.wav"))
                 if out:
+                    tts_gemini.log_engine("kokoro", voice="two-voice")
                     return out, None
             print(f"  🎙️  Kokoro voice '{fv.KOKORO_VOICE}' (free, neural, local)...")
             out = tts_kokoro.synth(narration, str(fv.TEMP / "voice.wav"))
             if out:
+                tts_gemini.log_engine("kokoro", voice=str(fv.KOKORO_VOICE))
                 return out, None
         print("   ⚠️ Kokoro unavailable — falling back to edge-tts.")
 
     audio = str(fv.TEMP / "voice.mp3")
     words = captions.synth_with_words(narration, fv.VOICE, fv.RATE, audio)
+    if words:
+        tts_gemini.log_engine("edge", voice=str(fv.VOICE))
     return (audio, words) if words else (None, None)
 
 
@@ -2534,6 +2552,9 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
 
     print("\n[4/10] 🎙️ Voiceover...")
     audio, edge_words = synthesize_voice(narration, script)
+    # taken here, before a native Short voices its own text and overwrites last()
+    voice_ledger = ({"voice_engine": "gemini" if audio and tts_gemini.last().get("spoke") else "current"}
+                    if tts_gemini.enabled() else {})
     if not audio:
         print("  ❌ Voice step failed.")
         record_run(status="VOICE_FAILED", format=fmt, title=script["title"])
@@ -2666,7 +2687,7 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
     return {"video": video, "clean": clean, "words": words, "durs": durs, "starts": starts,
             "audio_dur": audio_dur, "scene_clips": scene_clips, "l2_rec": l2_rec,
             "intro_shift": intro_shift, "src_domain": src_domain, "tool_shot": tool_shot,
-            "thumb": thumb, "shorts": shorts, "opening": meta}
+            "thumb": thumb, "shorts": shorts, "opening": meta, "voice_ledger": voice_ledger}
 
 
 def run(publish: bool = False, force_format: str | None = None,
@@ -3147,7 +3168,7 @@ def run(publish: bool = False, force_format: str | None = None,
                claims_fixed=list(_sb["fixed"]),
                # Pilot B and Pilot A share experiment/pair_id/arm/slot: ONE splat, and
                # P.2's keys win on a day both pilots run (they are absent otherwise).
-               **{**_s1_ledger, **_p2_ledger},
+               **{**_s1_ledger, **_p2_ledger, **r.get("voice_ledger", {})},
                task_family=_ledger_task_family,
                video=eng._rel(video), youtube_url=yt_url, shorts_published=len(yt_shorts),
                shorts=short_rows,

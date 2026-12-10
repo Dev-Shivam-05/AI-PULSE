@@ -461,16 +461,27 @@ def meta_failures(meta: dict) -> list[str]:
 def voice(text: str):
     """Own TTS path (own files: the long-form's voice.* must never be overwritten).
     Kokoro when the long-form uses it, else edge-tts with word boundaries."""
-    from factverse import tts_kokoro  # noqa: PLC0415
+    from factverse import tts_gemini, tts_kokoro  # noqa: PLC0415
+    if tts_gemini.enabled():
+        out = tts_gemini.synth(text, str(fv.TEMP / "nv_voice.wav"))
+        words = tts_gemini.word_timings(out) if out else []
+        if words:
+            g = tts_gemini.last()
+            tts_gemini.log_engine("gemini", "short", voice=g["voice"], model=g["model"],
+                                  calls=g["calls"], cached=g["cached"])
+            return out, words
     if str(getattr(fv, "TTS_PROVIDER", "") or "kokoro").lower() in ("kokoro", "clone") \
             and tts_kokoro.available():
         p = pace.pace()                   # Shorts only: the long keeps its speed
         kw = {} if p == 1.0 else {"speed": pace.kokoro_speed(fv.VOICE_SPEED, p)}
         out = tts_kokoro.synth(text, str(fv.TEMP / "nv_voice.wav"), **kw)
         if out:
+            tts_gemini.log_engine("kokoro", "short", voice=str(fv.KOKORO_VOICE))
             return out, None
     out = str(fv.TEMP / "nv_voice.mp3")
     words = cap.synth_with_words(text, fv.VOICE, pace.edge_rate(fv.RATE, pace.pace()), out)
+    if words:
+        tts_gemini.log_engine("edge", "short", voice=str(fv.VOICE))
     return (out, words) if words else (None, None)
 
 

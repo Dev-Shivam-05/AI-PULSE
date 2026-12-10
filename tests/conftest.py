@@ -24,6 +24,13 @@ def _shorts_pace_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _gemini_voice_off(monkeypatch):
+    """`gemini_voice` would call the network from any test that reaches the voice step;
+    tests/test_voice_gemini.py turns it on per test."""
+    monkeypatch.setenv("GEMINI_VOICE", "0")
+
+
+@pytest.fixture(autouse=True)
 def _p1_evidence_switches_off(monkeypatch):
     for name in ("EVIDENCE_ENGINE", "EVIDENCE_REQUIRED", "CLAIM_SUBSTANTIATION",
                  "PILOT_A", "QUERY_MAP", "PILOT_RETENTION"):
