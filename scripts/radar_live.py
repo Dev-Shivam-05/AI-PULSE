@@ -868,8 +868,15 @@ def preroll(get, n: int, timeout: float, clock=time.monotonic) -> tuple:
 
 
 def remux(seg: dict, offset: float) -> bytes:
-    r = subprocess.run(remux_args(seg["ts"], offset, fv.FFMPEG or "ffmpeg"),
-                       capture_output=True, timeout=120)
+    """b"" = the caller skips this segment. A timeout is a skip too: from 2026-12-04 to 12-09 a
+    stalled disk pushed this stream copy past 120 s and the raise ended the whole session 19
+    times (median 4 min with nothing on screen before the next one was sending again)."""
+    try:
+        r = subprocess.run(remux_args(seg["ts"], offset, fv.FFMPEG or "ffmpeg"),
+                           capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        log("  remux timed out after 120 s")
+        return b""
     return r.stdout if r.returncode == 0 else b""
 
 

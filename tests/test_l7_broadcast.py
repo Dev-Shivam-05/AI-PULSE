@@ -171,8 +171,19 @@ def test_c6_refresh_meta_updates_an_old_broadcast_once():
     vids = _Videos([{"id": "B1", "snippet": {"title": "ToolDojo Radar LIVE | AI | 2026-12-05"},
                      "liveStreamingDetails": {"actualStartTime": "2026-12-05T00:26:00Z"}}])
     yt = type("YT", (), {"videos": lambda self: vids})()
-    assert lb.refresh_meta(yt, "B1") is True
+    day = dt.datetime(2026, 12, 5, 1)
+    assert lb.refresh_meta(yt, "B1", now=day) is True
     assert vids.updated["id"] == "B1" and vids.updated["snippet"]["title"].endswith("Dec 5")
     vids.items[0]["snippet"]["title"] = vids.updated["snippet"]["title"]
     vids.updated = None
-    assert lb.refresh_meta(yt, "B1") is False and vids.updated is None
+    assert lb.refresh_meta(yt, "B1", now=day) is False and vids.updated is None
+
+
+def test_live_redated_snippet_moves_only_the_keeper_title_to_today():
+    old = {"title": lb.title_for(dt.datetime(2026, 12, 6)), "description": "edited by hand",
+           "tags": ["a"], "categoryId": "28"}
+    want = lb.redated_snippet(old, dt.datetime(2026, 12, 9, 19, 0))     # 00:30 IST on Dec 10
+    assert want["title"].endswith("| Dec 10") and want["description"] == "edited by hand"
+    assert want["tags"] == ["a"] and want["categoryId"] == "28"
+    assert lb.redated_snippet(want, dt.datetime(2026, 12, 10, 5, 0)) is None
+    assert lb.redated_snippet({"title": "A title the owner typed"}, dt.datetime(2026, 12, 10)) is None

@@ -128,6 +128,22 @@ def wanted_snippet(current: dict, start_iso: str) -> dict | None:
             "categoryId": CATEGORY_ID, "defaultLanguage": "en", "defaultAudioLanguage": "en"}
 
 
+def redated_snippet(current: dict, now: dt.datetime) -> dict | None:
+    """PURE. The videos.update snippet that moves the keeper's own title to today's IST date, or
+    None when it is already today's or a person retitled it in Studio. Why: auto-stop is off, so
+    one broadcast stays live for days (LlioKtGeUm4 still read "Dec 6" on Dec 10). Only the title
+    changes; description, tags and category are sent back as they are."""
+    title = str((current or {}).get("title") or "")
+    if not title.startswith(TITLE.split("{date}")[0]):
+        return None
+    today = title_for(now + dt.timedelta(hours=5, minutes=30))
+    if title == today:
+        return None
+    keep = {k: current[k] for k in ("description", "tags", "defaultLanguage",
+                                    "defaultAudioLanguage") if current.get(k)}
+    return {**keep, "title": today, "categoryId": current.get("categoryId") or CATEGORY_ID}
+
+
 def broadcast_body(now: dt.datetime) -> dict:
     """The insert body. The date in the title is the IST day (the show's audience day)."""
     ist = now + dt.timedelta(hours=5, minutes=30)
@@ -172,9 +188,10 @@ def ensure(yt, now: dt.datetime) -> tuple:
     return "created", bid, stream_id
 
 
-def refresh_meta(yt, bid: str) -> bool:
+def refresh_meta(yt, bid: str, now: dt.datetime | None = None) -> bool:
     """Give a broadcast the keeper made under the old title the new title/description/tags/
-    category (videos.update). True when it changed something. Callers catch everything."""
+    category, or move a running one's title to today's date (videos.update). True when it
+    changed something. Callers catch everything."""
     items = _items(yt.videos().list(part="snippet,liveStreamingDetails", id=bid).execute())
     if not items:
         return False
@@ -182,7 +199,7 @@ def refresh_meta(yt, bid: str) -> bool:
     sn = v.get("snippet") if isinstance(v.get("snippet"), dict) else {}
     lsd = v.get("liveStreamingDetails") if isinstance(v.get("liveStreamingDetails"), dict) else {}
     start = lsd.get("actualStartTime") or lsd.get("scheduledStartTime") or sn.get("publishedAt") or ""
-    want = wanted_snippet(sn, start)
+    want = wanted_snippet(sn, start) or redated_snippet(sn, now or dt.datetime.utcnow())
     if not want:
         return False
     yt.videos().update(part="snippet", body={"id": bid, "snippet": want}).execute()
@@ -211,7 +228,7 @@ def main(argv=None) -> int:
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"}}).execute()
                     print("  🏷️ live metadata: tags + category set")
                 elif refresh_meta(yt, bid):
-                    print("  🏷️ live metadata: old title replaced")
+                    print("  🏷️ live metadata: title refreshed")
             except Exception as e:  # noqa: BLE001 — metadata is cosmetic; never fail the run
                 print(f"  ⚠️ live metadata skipped: {type(e).__name__}")
     except Exception as e:  # noqa: BLE001 — never fail the workflow this lives in

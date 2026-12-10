@@ -517,3 +517,11 @@ def test_l2_a_page_that_will_not_launch_is_a_failed_segment_too(monkeypatch, tmp
         raise RuntimeError("Executable doesn't exist")
     monkeypatch.setattr(rl, "Renderer", no_launch)
     assert p._encode({"length": 20}, None, tmp_path) is None and p.renderer is None
+
+
+def test_remux_timeout_skips_the_segment_instead_of_ending_the_session(monkeypatch):
+    def _stall(*a, **k):
+        raise rl.subprocess.TimeoutExpired("ffmpeg", 120)
+    monkeypatch.setattr(rl.subprocess, "run", _stall)
+    monkeypatch.setattr(rl, "log", lambda *a, **k: None)
+    assert rl.remux({"ts": "s.ts"}, 12.0) == b""
