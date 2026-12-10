@@ -1,0 +1,176 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.56,Live,,0,0,0,{\k40}Imagine {\k28}a {\k42}single {\k46}AI
+Dialogue: 0,0:00:01.56,0:00:03.16,Live,,0,0,0,{\k46}model {\k42}needing {\k26}the {\k46}equivalent
+Dialogue: 0,0:00:03.16,0:00:04.28,Live,,0,0,0,{\k24}of {\k34}hundreds {\k22}of {\k32}millions
+Dialogue: 0,0:00:04.28,0:00:05.52,Live,,0,0,0,{\k28}of {\k26}gallons {\k24}of {\k36}water
+Dialogue: 0,0:00:05.76,0:00:07.32,Live,,0,0,0,{\k30}not {\k20}for {\k32}drinking {\k54}{\k20}but
+Dialogue: 0,0:00:07.32,0:00:08.22,Live,,0,0,0,{\k20}just {\k22}to {\k18}keep {\k30}its
+Dialogue: 0,0:00:08.22,0:00:10.10,Live,,0,0,0,{\k34}digital {\k30}brain {\k30}cool {\k70}{\k24}You’ll
+Dialogue: 0,0:00:10.10,0:00:11.44,Live,,0,0,0,{\k38}understand {\k28}the {\k18}hidden {\k50}resource
+Dialogue: 0,0:00:11.44,0:00:12.76,Live,,0,0,0,{\k38}drain {\k44}behind {\k18}the {\k32}AI
+Dialogue: 0,0:00:12.76,0:00:13.96,Live,,0,0,0,{\k32}you {\k24}use {\k26}every {\k28}day
+Dialogue: 0,0:00:14.30,0:00:15.14,Live,,0,0,0,{\k12}and {\k28}what’s {\k16}being {\k28}done
+Dialogue: 0,0:00:15.14,0:00:16.32,Live,,0,0,0,{\k22}to {\k32}address {\k30}it {\k26}{\k8}The
+Dialogue: 0,0:00:16.32,0:00:18.08,Live,,0,0,0,{\k34}magic {\k20}of {\k40}artificial {\k82}intelligence
+Dialogue: 0,0:00:18.08,0:00:19.80,Live,,0,0,0,{\k46}from {\k52}generating {\k38}text {\k36}to
+Dialogue: 0,0:00:19.80,0:00:22.18,Live,,0,0,0,{\k40}recognizing {\k60}faces {\k80}happens {\k58}inside
+Dialogue: 0,0:00:22.18,0:00:23.78,Live,,0,0,0,{\k48}massive {\k40}buildings {\k40}called {\k32}data
+Dialogue: 0,0:00:23.78,0:00:24.34,Live,,0,0,0,{\k46}centers
+Dialogue: 0,0:00:24.94,0:00:26.02,Live,,0,0,0,{\k32}These {\k22}aren't {\k20}just {\k34}server
+Dialogue: 0,0:00:26.02,0:00:27.08,Live,,0,0,0,{\k38}rooms {\k28}{\k20}they {\k10}are {\k10}the
+Dialogue: 0,0:00:27.08,0:00:28.38,Live,,0,0,0,{\k68}powerhouses {\k22}of {\k8}the {\k32}digital
+Dialogue: 0,0:00:28.38,0:00:30.20,Live,,0,0,0,{\k54}age {\k36}{\k24}running {\k22}on {\k46}immense
+Dialogue: 0,0:00:30.20,0:00:32.26,Live,,0,0,0,{\k32}amounts {\k22}of {\k58}electricity {\k66}{\k28}When
+Dialogue: 0,0:00:32.26,0:00:33.16,Live,,0,0,0,{\k10}we {\k22}talk {\k30}about {\k18}AI
+Dialogue: 0,0:00:33.70,0:00:34.56,Live,,0,0,0,{\k10}we {\k32}often {\k28}think {\k16}of
+Dialogue: 0,0:00:34.56,0:00:36.28,Live,,0,0,0,{\k46}algorithms {\k40}and {\k36}code {\k34}{\k16}But
+Dialogue: 0,0:00:36.28,0:00:37.52,Live,,0,0,0,{\k12}the {\k30}physical {\k52}reality {\k30}is
+Dialogue: 0,0:00:37.52,0:00:39.30,Live,,0,0,0,{\k16}that {\k22}these {\k60}sophisticated {\k80}programs
+Dialogue: 0,0:00:39.30,0:00:41.64,Live,,0,0,0,{\k42}require {\k52}vast {\k74}computational {\k56}power
+Dialogue: 0,0:00:41.94,0:00:43.02,Live,,0,0,0,{\k24}which {\k14}in {\k24}turn {\k46}consumes
+Dialogue: 0,0:00:43.02,0:00:45.76,Live,,0,0,0,{\k56}enormous {\k66}energy {\k62}{\k48}Consider {\k42}training
+Dialogue: 0,0:00:45.76,0:00:47.60,Live,,0,0,0,{\k24}a {\k40}single {\k28}{\k60}large {\k32}AI
+Dialogue: 0,0:00:47.60,0:00:49.34,Live,,0,0,0,{\k54}model {\k50}{\k24}It {\k12}can {\k34}require
+Dialogue: 0,0:00:49.34,0:00:50.74,Live,,0,0,0,{\k28}the {\k34}energy {\k52}equivalent {\k26}of
+Dialogue: 0,0:00:50.74,0:00:51.88,Live,,0,0,0,{\k40}thousands {\k26}of {\k20}homes {\k28}for
+Dialogue: 0,0:00:51.88,0:00:53.48,Live,,0,0,0,{\k10}an {\k32}entire {\k42}year {\k54}{\k22}This
+Dialogue: 0,0:00:53.48,0:00:54.66,Live,,0,0,0,{\k28}isn’t {\k8}a {\k30}trivial {\k42}amount
+Dialogue: 0,0:00:54.98,0:00:56.02,Live,,0,0,0,{\k24}it’s {\k6}a {\k46}significant {\k28}chunk
+Dialogue: 0,0:00:56.02,0:00:57.16,Live,,0,0,0,{\k28}of {\k12}our {\k32}global {\k42}energy
+Dialogue: 0,0:00:57.16,0:00:58.56,Live,,0,0,0,{\k42}budget {\k38}{\k14}But {\k38}here's {\k8}the
+Dialogue: 0,0:00:58.56,0:01:00.38,Live,,0,0,0,{\k38}problem {\k56}{\k14}all {\k20}that {\k54}processing
+Dialogue: 0,0:01:00.38,0:01:01.50,Live,,0,0,0,{\k52}generates {\k24}a {\k18}lot {\k18}of
+Dialogue: 0,0:01:01.50,0:01:02.72,Live,,0,0,0,{\k18}heat {\k68}{\k10}Think {\k12}of {\k14}your
+Dialogue: 0,0:01:02.72,0:01:04.36,Live,,0,0,0,{\k36}laptop {\k36}getting {\k42}warm {\k50}after
+Dialogue: 0,0:01:04.36,0:01:06.02,Live,,0,0,0,{\k16}a {\k20}heavy {\k54}task {\k50}{\k26}Now
+Dialogue: 0,0:01:06.02,0:01:06.86,Live,,0,0,0,{\k32}scale {\k24}that {\k12}up {\k16}to
+Dialogue: 0,0:01:06.86,0:01:08.30,Live,,0,0,0,{\k42}thousands {\k24}of {\k38}servers {\k40}working
+Dialogue: 0,0:01:08.30,0:01:10.04,Live,,0,0,0,{\k26}non {\k32}stop {\k68}{\k16}To {\k32}prevent
+Dialogue: 0,0:01:10.04,0:01:11.66,Live,,0,0,0,{\k30}these {\k52}powerful {\k46}machines {\k34}from
+Dialogue: 0,0:01:11.66,0:01:13.58,Live,,0,0,0,{\k64}overheating {\k22}and {\k32}failing {\k60}{\k14}data
+Dialogue: 0,0:01:13.58,0:01:15.64,Live,,0,0,0,{\k42}centers {\k48}employ {\k64}sophisticated {\k52}cooling
+Dialogue: 0,0:01:15.64,0:01:17.16,Live,,0,0,0,{\k46}systems {\k44}{\k16}And {\k34}that's {\k12}where
+Dialogue: 0,0:01:17.16,0:01:18.24,Live,,0,0,0,{\k12}a {\k44}surprising {\k32}amount {\k20}of
+Dialogue: 0,0:01:18.24,0:01:19.42,Live,,0,0,0,{\k30}water {\k30}comes {\k24}into {\k24}play
+Dialogue: 0,0:01:19.92,0:01:21.60,Live,,0,0,0,{\k36}Many {\k56}large {\k24}data {\k52}centers
+Dialogue: 0,0:01:21.60,0:01:23.54,Live,,0,0,0,{\k38}use {\k58}evaporative {\k30}cooling {\k58}systems
+Dialogue: 0,0:01:23.92,0:01:25.72,Live,,0,0,0,{\k64}Essentially {\k28}{\k22}they {\k12}are {\k54}evaporating
+Dialogue: 0,0:01:25.72,0:01:26.76,Live,,0,0,0,{\k32}water {\k22}to {\k24}carry {\k26}away
+Dialogue: 0,0:01:26.76,0:01:28.60,Live,,0,0,0,{\k36}heat {\k66}This {\k48}process {\k34}is
+Dialogue: 0,0:01:28.60,0:01:30.26,Live,,0,0,0,{\k52}incredibly {\k64}effective {\k26}at {\k24}keeping
+Dialogue: 0,0:01:30.26,0:01:32.20,Live,,0,0,0,{\k36}hardware {\k48}running {\k50}smoothly {\k44}{\k16}One
+Dialogue: 0,0:01:32.20,0:01:34.26,Live,,0,0,0,{\k48}prominent {\k44}estimate {\k72}suggests {\k42}that
+Dialogue: 0,0:01:34.26,0:01:35.42,Live,,0,0,0,{\k12}a {\k36}single {\k46}large {\k22}data
+Dialogue: 0,0:01:35.42,0:01:36.80,Live,,0,0,0,{\k44}center {\k48}can {\k22}use {\k24}as
+Dialogue: 0,0:01:36.80,0:01:38.32,Live,,0,0,0,{\k20}much {\k24}as {\k64}400 {\k44}million
+Dialogue: 0,0:01:38.32,0:01:39.48,Live,,0,0,0,{\k44}gallons {\k26}of {\k22}water {\k24}per
+Dialogue: 0,0:01:39.48,0:01:41.20,Live,,0,0,0,{\k28}year {\k62}{\k36}That's {\k14}enough {\k32}water
+Dialogue: 0,0:01:41.20,0:01:42.72,Live,,0,0,0,{\k20}to {\k18}fill {\k42}nearly {\k72}600
+Dialogue: 0,0:01:42.72,0:01:44.46,Live,,0,0,0,{\k46}Olympic {\k42}sized {\k38}swimming {\k38}pools
+Dialogue: 0,0:01:45.06,0:01:46.62,Live,,0,0,0,{\k42}This {\k42}immense {\k38}water {\k34}usage
+Dialogue: 0,0:01:46.62,0:01:49.14,Live,,0,0,0,{\k44}raises {\k48}serious {\k68}questions {\k32}{\k60}especially
+Dialogue: 0,0:01:49.14,0:01:50.68,Live,,0,0,0,{\k26}in {\k32}regions {\k52}already {\k44}facing
+Dialogue: 0,0:01:50.68,0:01:52.30,Live,,0,0,0,{\k30}water {\k50}scarcity {\k50}The {\k32}demand
+Dialogue: 0,0:01:52.30,0:01:54.22,Live,,0,0,0,{\k36}from {\k30}AI {\k80}infrastructure {\k46}can
+Dialogue: 0,0:01:54.22,0:01:55.48,Live,,0,0,0,{\k18}put {\k38}additional {\k40}strain {\k30}on
+Dialogue: 0,0:01:55.48,0:01:57.60,Live,,0,0,0,{\k32}local {\k32}water {\k58}resources {\k60}{\k30}The
+Dialogue: 0,0:01:57.60,0:01:59.32,Live,,0,0,0,{\k48}electricity {\k76}powering {\k24}these {\k24}data
+Dialogue: 0,0:01:59.32,0:02:00.90,Live,,0,0,0,{\k44}centers {\k58}often {\k30}comes {\k26}from
+Dialogue: 0,0:02:00.90,0:02:02.92,Live,,0,0,0,{\k42}fossil {\k40}fuels {\k88}contributing {\k32}to
+Dialogue: 0,0:02:02.92,0:02:04.86,Live,,0,0,0,{\k36}carbon {\k46}emissions {\k68}{\k24}While {\k20}some
+Dialogue: 0,0:02:04.86,0:02:06.20,Live,,0,0,0,{\k44}companies {\k24}are {\k40}shifting {\k26}to
+Dialogue: 0,0:02:06.20,0:02:08.12,Live,,0,0,0,{\k30}renewable {\k46}energy {\k48}sources {\k54}{\k14}it's
+Dialogue: 0,0:02:08.12,0:02:09.40,Live,,0,0,0,{\k4}a {\k48}complex {\k36}and {\k40}ongoing
+Dialogue: 0,0:02:09.40,0:02:10.20,Live,,0,0,0,{\k70}transition
+Dialogue: 0,0:02:10.80,0:02:12.40,Live,,0,0,0,{\k20}The {\k58}strangest {\k34}part {\k28}{\k20}While
+Dialogue: 0,0:02:12.40,0:02:13.28,Live,,0,0,0,{\k12}we {\k30}focus {\k30}on {\k16}the
+Dialogue: 0,0:02:13.28,0:02:15.14,Live,,0,0,0,{\k30}AI {\k46}models {\k44}themselves {\k60}{\k6}the
+Dialogue: 0,0:02:15.14,0:02:16.92,Live,,0,0,0,{\k26}true {\k60}environmental {\k64}impact {\k28}is
+Dialogue: 0,0:02:16.92,0:02:18.00,Live,,0,0,0,{\k38}often {\k34}hidden {\k24}in {\k12}the
+Dialogue: 0,0:02:18.00,0:02:20.20,Live,,0,0,0,{\k44}vast {\k24}{\k44}unseen {\k64}infrastructure {\k44}that
+Dialogue: 0,0:02:20.20,0:02:22.62,Live,,0,0,0,{\k40}supports {\k34}them {\k58}{\k36}So {\k40}{\k34}what's
+Dialogue: 0,0:02:22.62,0:02:24.48,Live,,0,0,0,{\k14}being {\k30}done {\k62}{\k44}Researchers {\k36}and
+Dialogue: 0,0:02:24.48,0:02:25.96,Live,,0,0,0,{\k42}engineers {\k28}are {\k50}exploring {\k28}more
+Dialogue: 0,0:02:25.96,0:02:27.84,Live,,0,0,0,{\k50}efficient {\k28}cooling {\k42}methods {\k68}like
+Dialogue: 0,0:02:27.84,0:02:29.38,Live,,0,0,0,{\k30}liquid {\k42}cooling {\k40}directly {\k42}on
+Dialogue: 0,0:02:29.38,0:02:31.08,Live,,0,0,0,{\k28}chips {\k50}{\k14}which {\k20}uses {\k58}significantly
+Dialogue: 0,0:02:31.08,0:02:32.96,Live,,0,0,0,{\k40}less {\k36}water {\k36}{\k24}Another {\k52}approach
+Dialogue: 0,0:02:32.96,0:02:34.30,Live,,0,0,0,{\k26}is {\k16}to {\k58}optimize {\k34}AI
+Dialogue: 0,0:02:34.30,0:02:35.38,Live,,0,0,0,{\k50}models {\k48}themselves
+Dialogue: 0,0:02:36.10,0:02:37.28,Live,,0,0,0,{\k24}Making {\k18}them {\k40}smaller {\k36}and
+Dialogue: 0,0:02:37.28,0:02:38.66,Live,,0,0,0,{\k18}more {\k42}efficient {\k44}means {\k34}they
+Dialogue: 0,0:02:38.66,0:02:40.72,Live,,0,0,0,{\k28}require {\k42}less {\k60}computational {\k66}power
+Dialogue: 0,0:02:41.10,0:02:42.46,Live,,0,0,0,{\k18}and {\k32}therefore {\k34}less {\k52}energy
+Dialogue: 0,0:02:42.46,0:02:43.10,Live,,0,0,0,{\k28}and {\k26}cooling
+Dialogue: 0,0:02:43.82,0:02:45.50,Live,,0,0,0,{\k38}Companies {\k34}are {\k42}also {\k54}investing
+Dialogue: 0,0:02:45.50,0:02:47.08,Live,,0,0,0,{\k26}in {\k32}renewable {\k48}energy {\k52}sources
+Dialogue: 0,0:02:47.08,0:02:48.92,Live,,0,0,0,{\k48}and {\k50}exploring {\k36}ways {\k50}to
+Dialogue: 0,0:02:48.92,0:02:50.60,Live,,0,0,0,{\k38}reuse {\k32}waste {\k34}heat {\k64}generated
+Dialogue: 0,0:02:50.60,0:02:51.88,Live,,0,0,0,{\k32}by {\k24}data {\k42}centers {\k30}for
+Dialogue: 0,0:02:51.88,0:02:53.48,Live,,0,0,0,{\k22}other {\k50}purposes {\k42}{\k12}The {\k34}future
+Dialogue: 0,0:02:53.48,0:02:55.26,Live,,0,0,0,{\k30}of {\k24}AI {\k74}development {\k50}depends
+Dialogue: 0,0:02:55.26,0:02:56.42,Live,,0,0,0,{\k26}on {\k42}finding {\k18}a {\k30}balance
+Dialogue: 0,0:02:56.42,0:02:58.18,Live,,0,0,0,{\k38}between {\k22}its {\k50}incredible {\k66}capabilities
+Dialogue: 0,0:02:58.18,0:03:00.50,Live,,0,0,0,{\k72}and {\k26}its {\k56}environmental {\k68}footprint
+Dialogue: 0,0:03:01.00,0:03:02.42,Live,,0,0,0,{\k28}This {\k42}includes {\k32}making {\k40}smarter
+Dialogue: 0,0:03:02.42,0:03:04.32,Live,,0,0,0,{\k54}choices {\k42}about {\k38}where {\k56}and
+Dialogue: 0,0:03:04.32,0:03:05.44,Live,,0,0,0,{\k18}how {\k28}data {\k42}centers {\k24}are
+Dialogue: 0,0:03:05.44,0:03:06.74,Live,,0,0,0,{\k32}built {\k38}and {\k50}operated
+Dialogue: 0,0:03:07.40,0:03:09.10,Live,,0,0,0,{\k70}Understanding {\k30}the {\k34}real {\k36}world
+Dialogue: 0,0:03:09.10,0:03:10.42,Live,,0,0,0,{\k36}resource {\k38}demands {\k34}of {\k24}AI
+Dialogue: 0,0:03:10.42,0:03:12.12,Live,,0,0,0,{\k58}is {\k38}crucial {\k58}It’s {\k16}not
+Dialogue: 0,0:03:12.12,0:03:13.28,Live,,0,0,0,{\k24}just {\k28}about {\k14}the {\k40}software
+Dialogue: 0,0:03:13.72,0:03:14.40,Live,,0,0,0,{\k16}it’s {\k12}about {\k12}the {\k28}power
+Dialogue: 0,0:03:14.40,0:03:15.64,Live,,0,0,0,{\k32}plants {\k26}and {\k22}water {\k44}systems
+Dialogue: 0,0:03:15.64,0:03:16.44,Live,,0,0,0,{\k28}that {\k18}make {\k16}it {\k18}all
+Dialogue: 0,0:03:16.44,0:03:18.28,Live,,0,0,0,{\k56}possible {\k70}{\k12}The {\k20}next {\k26}time
+Dialogue: 0,0:03:18.28,0:03:19.04,Live,,0,0,0,{\k18}you {\k22}use {\k16}an {\k20}AI
+Dialogue: 0,0:03:19.04,0:03:20.56,Live,,0,0,0,{\k52}tool {\k36}{\k24}remember {\k22}the {\k18}hidden
+Dialogue: 0,0:03:20.56,0:03:22.56,Live,,0,0,0,{\k42}costs {\k76}powering {\k16}its {\k56}intelligence
+Dialogue: 0,0:03:23.18,0:03:24.16,Live,,0,0,0,{\k26}The {\k30}drive {\k24}for {\k18}more
+Dialogue: 0,0:03:24.16,0:03:26.18,Live,,0,0,0,{\k56}powerful {\k40}AI {\k56}is {\k40}relentless
+Dialogue: 0,0:03:26.60,0:03:27.36,Live,,0,0,0,{\k20}and {\k20}so {\k20}is {\k16}the
+Dialogue: 0,0:03:27.36,0:03:28.68,Live,,0,0,0,{\k34}thirst {\k24}for {\k48}energy {\k26}and
+Dialogue: 0,0:03:28.68,0:03:30.24,Live,,0,0,0,{\k34}water {\k40}{\k10}The {\k42}industry {\k30}is
+Dialogue: 0,0:03:30.24,0:03:31.70,Live,,0,0,0,{\k10}at {\k8}a {\k58}crossroads {\k56}{\k14}needing
+Dialogue: 0,0:03:31.70,0:03:33.00,Live,,0,0,0,{\k22}to {\k32}innovate {\k38}towards {\k38}greater
+Dialogue: 0,0:03:33.00,0:03:34.68,Live,,0,0,0,{\k64}efficiency {\k38}and {\k56}sustainability
+Dialogue: 0,0:03:35.34,0:03:36.88,Live,,0,0,0,{\k38}As {\k28}AI {\k54}becomes {\k34}more
+Dialogue: 0,0:03:36.88,0:03:38.28,Live,,0,0,0,{\k46}integrated {\k28}into {\k12}our {\k44}lives
+Dialogue: 0,0:03:38.66,0:03:40.30,Live,,0,0,0,{\k14}its {\k52}environmental {\k68}impact {\k30}will
+Dialogue: 0,0:03:40.30,0:03:41.04,Live,,0,0,0,{\k36}only {\k28}grow
+Dialogue: 0,0:03:41.68,0:03:43.34,Live,,0,0,0,{\k50}Proactive {\k40}measures {\k32}in {\k34}design
+Dialogue: 0,0:03:43.72,0:03:45.28,Live,,0,0,0,{\k34}energy {\k52}sourcing {\k22}{\k24}and {\k24}cooling
+Dialogue: 0,0:03:45.28,0:03:47.10,Live,,0,0,0,{\k70}technology {\k52}are {\k38}vital {\k22}to
+Dialogue: 0,0:03:47.10,0:03:49.10,Live,,0,0,0,{\k36}ensure {\k64}AI's {\k38}progress {\k62}doesn't
+Dialogue: 0,0:03:49.10,0:03:50.74,Live,,0,0,0,{\k42}outstrip {\k20}our {\k46}planet's {\k46}resources
+Dialogue: 0,0:03:51.12,0:03:51.86,Live,,0,0,0,{\k8}The {\k22}quest {\k24}for {\k20}more
+Dialogue: 0,0:03:51.86,0:03:53.66,Live,,0,0,0,{\k48}efficient {\k40}AI {\k68}is {\k24}not
+Dialogue: 0,0:03:53.66,0:03:55.10,Live,,0,0,0,{\k24}just {\k18}a {\k42}technical {\k50}challenge
+Dialogue: 0,0:03:55.54,0:03:57.50,Live,,0,0,0,{\k26}it's {\k8}an {\k62}environmental {\k90}imperative
+Dialogue: 0,0:03:58.14,0:03:59.22,Live,,0,0,0,{\k8}The {\k42}solutions {\k34}we {\k24}find
+Dialogue: 0,0:03:59.22,0:04:00.38,Live,,0,0,0,{\k34}now {\k30}will {\k30}shape {\k22}the
+Dialogue: 0,0:04:00.38,0:04:02.58,Live,,0,0,0,{\k68}sustainability {\k30}of {\k48}artificial {\k74}intelligence
+Dialogue: 0,0:04:02.58,0:04:04.28,Live,,0,0,0,{\k46}for {\k58}generations {\k30}to {\k26}come
+Dialogue: 0,0:04:05.00,0:04:06.18,Live,,0,0,0,{\k10}The {\k34}massive {\k52}energy {\k22}and
+Dialogue: 0,0:04:06.18,0:04:07.30,Live,,0,0,0,{\k26}water {\k30}demands {\k32}of {\k24}AI
+Dialogue: 0,0:04:07.30,0:04:08.78,Live,,0,0,0,{\k44}are {\k12}a {\k30}growing {\k52}concern
+Dialogue: 0,0:04:09.14,0:04:10.76,Live,,0,0,0,{\k18}but {\k38}innovation {\k52}is {\k44}underway
+Dialogue: 0,0:04:11.10,0:04:12.40,Live,,0,0,0,{\k40}Consider {\k32}how {\k30}these {\k28}hidden
+Dialogue: 0,0:04:12.40,0:04:14.16,Live,,0,0,0,{\k46}costs {\k52}might {\k52}influence {\k26}your
+Dialogue: 0,0:04:14.16,0:04:15.98,Live,,0,0,0,{\k46}perception {\k34}of {\k60}AI's {\k32}future
+Dialogue: 0,0:04:16.60,0:04:18.10,Live,,0,0,0,{\k44}Subscribe {\k28}to {\k26}Tool {\k52}Dojo
+Dialogue: 0,0:04:18.10,0:04:19.48,Live,,0,0,0,{\k32}for {\k20}more {\k42}insights {\k44}into
+Dialogue: 0,0:04:19.48,0:04:20.54,Live,,0,0,0,{\k14}the {\k20}tech {\k52}shaping {\k20}our
+Dialogue: 0,0:04:20.54,0:04:20.92,Live,,0,0,0,{\k28}world
