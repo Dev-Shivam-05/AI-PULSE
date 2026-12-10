@@ -105,7 +105,7 @@ def say_numbers(text: str, lang: str = "en") -> str:
 
 
 # --------------------------------------------------------------- cleaning ----
-ALLOWED_TAGS = ("<short pause>", "<breath>")
+ALLOWED_TAGS = ("<short pause>", "<breath>", "<chuckle>")
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0000FE0F\U0000200D]")
 
 
@@ -170,18 +170,32 @@ _LANG_RULE = {
 }
 
 
+# pure reactions: a free-form aside came back as an invented claim ("this is all growing very fast")
+_ASIDES = {
+    "en": '"Think about that." "Seriously." "Here\'s the thing." "Stay with me." "Wild, right?"',
+    "hi": '"सोचिए ज़रा।" "है ना?" "अब असली बात।" "ध्यान से सुनिए।"',
+    "gu": '"વિચારો જરા." "છે ને?" "હવે અસલી વાત." "ધ્યાનથી સાંભળો."',
+}
+
+
 def rewrite_prompt(text: str, lang: str) -> str:
+    """v3 (owner 2026-12-10: v2 was "still not like a real human"). Measured against human
+    narrators, v2 was slow, chopped (a stop after every short, same-sized sentence) and did not
+    talk TO anyone, so this asks for the opposite of those three."""
     figures = ("" if lang == "gu" else
                "- Keep every number, price, version and date exactly as written, in digits.\n")
-    return f"""Rewrite this YouTube narration as the exact words a good narrator would SAY aloud, talking to one person.
+    return f"""You are a YouTuber explaining this to ONE friend sitting across the table. Say the narration below the way you would really talk, not the way you would read it.
 Rules:
-- Same meaning, same facts, same order. Add no fact, claim, opinion, name, offer or call to action. Drop nothing.
-{figures}- Names of products, people and places stay as written.
-- Talk, do not write: short breaths of 5 to 14 words, uneven lengths, plain spoken grammar.
-- Fillers very sparingly: at most one in every 80 words ("so", "now", "and honestly" / "तो", "देखिए"), often none.
-- Use "..." for a hesitation at most once in a paragraph. You may put <short pause> before the one thing that matters and <breath> between two thoughts, at most one of each per paragraph. No other tags.
-- No headings, lists, links, emojis or brackets. Keep the paragraph breaks.
 - {_LANG_RULE.get(lang, _LANG_RULE["en"])}
+- Same facts, same order. Add no new fact, claim, number, name, offer or call to action. Add no explanation, cause or result of your own, not even an obvious one. Drop no fact.
+{figures}- Names of products, people and places stay as written.
+- Rhythm like real talk: mix sentence lengths a lot. Mostly flowing sentences of 15 to 30 words joined with "and", "so", "because", "which", and in every paragraph one very short sentence of 2 to 5 words.
+- Talk to "you". Say "I" or "we" now and then.
+- Natural spoken markers, about one every 25 words ("so", "now", "okay", "I mean", "and honestly", "right?" / "तो", "देखिए", "मतलब", "है ना?"), never two together.
+- Those short sentences, and about one aside every 75 words, may ONLY be taken word for word from this list: {_ASIDES.get(lang, _ASIDES["en"])}. Never make up a reaction or comment of your own.
+- Never read a list as a list: fold the items into one sentence.
+- At most one <short pause> before the biggest point and at most one <chuckle> or <breath> in the whole answer. No other tags.
+- Group into short paragraphs of one thought each (2 to 3 sentences). No headings, lists, links, emojis or brackets.
 Answer with the spoken words only.
 
 NARRATION:
@@ -215,7 +229,7 @@ def rewrite_problem(out: str, source: str, lang: str = "en") -> str | None:
         return "link, bracket or heading"
     bare = re.sub(r"<[^>]*>", " ", out)
     src_words, out_words = len(source.split()), len(bare.split())
-    low, high = (0.85, 1.25) if lang == "en" else (0.6, 1.7)
+    low, high = (0.85, 1.5) if lang == "en" else (0.6, 1.8)
     if not low * src_words <= out_words <= high * src_words + 6:
         return f"length {out_words} words for {src_words}"
     if lang != "gu":
@@ -249,12 +263,17 @@ def spoken(text: str, lang: str = "en", ask=None) -> tuple:
 
     if ask is None:
         return plain("no model")
-    try:
-        out = str(ask(rewrite_prompt(source, lang)) or "")
-    except Exception as exc:  # noqa: BLE001 - the plain rewrite is always available
-        return plain(type(exc).__name__)
-    out = re.sub(r"^```\w*\s*|\s*```$", "", out.strip()).strip("\"“” \n")
-    problem = rewrite_problem(out, source, lang)
+    prompt = rewrite_prompt(source, lang)
+    # one second try, only when a Hindi/Gujarati answer stayed in Latin letters
+    for again in ("", "\nYour whole answer must be written in that language's own script."):
+        try:
+            out = str(ask(prompt + again) or "")
+        except Exception as exc:  # noqa: BLE001 - the plain rewrite is always available
+            return plain(type(exc).__name__)
+        out = re.sub(r"^```\w*\s*|\s*```$", "", out.strip()).strip("\"“” \n")
+        problem = rewrite_problem(out, source, lang)
+        if problem != "not in the language's own script":
+            break
     if problem:
         return plain(problem)
     out = re.sub(r"<[^>\n]{0,30}>", lambda m: m.group(0) if m.group(0) in ALLOWED_TAGS else "", out)

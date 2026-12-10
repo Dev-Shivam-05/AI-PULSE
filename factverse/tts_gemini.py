@@ -21,6 +21,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -34,27 +35,43 @@ from factverse import spoken
 
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
-REWRITE_MODEL = "gemini-3.1-flash-lite"
+REWRITE_MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")
 RATE_HZ = 24000
 GAP_S = 0.35                       # silence between two chunks
 MAX_BYTES = 60 * 1024 * 1024       # one chunk is ~4 MB of base64 per 1.5 min
 DEADLINE_S = 180.0                 # wall clock per call: requests' timeout is not a deadline
 CHUNK_CHARS = 2500                 # ~2.5 min of speech; long takes drift
-CACHE_VERSION = "1"                # bump when the rewrite or the request shape changes
-
-_STYLE = "warm, relaxed storyteller talking to one friend, natural uneven pauses, medium pace"
+CACHE_VERSION = "3.5"              # bump when the rewrite or the request shape changes
+# one delivery per paragraph, so the energy moves the way a person's does. Short on purpose:
+# long director's notes make the voice drift (Google's TTS guide).
+MOODS = {
+    "hook": "smiling, bright and quick, like telling a friend something surprising",
+    "chat": "relaxed, fast conversation with one friend, thinking out loud",
+    "key": "leaning in, a little slower, stressing the important part",
+    "wrap": "warm and light, smiling, wrapping up",
+}
+# high-pass, gentle compression and a breath of room tone under the digital silence; loudness is
+# then set with one fixed gain (loudnorm's one-pass mode flattened the voice: range 1.7 LU).
+# amix normalize=0: the default would halve the voice.
+MASTER = ("[0:a]highpass=f=70,acompressor=threshold=-16dB:ratio=1.6:attack=15:release=250{tempo}[v];"
+          "[v][1:a]amix=inputs=2:duration=first:normalize=0[a]")
+ROOM = "anoisesrc=color=pink:amplitude=0.0008:sample_rate=24000"
+TARGET_LUFS = -14.0
+LIMITER_LOSS = 0.7  # the limiter shaves about this much off the gain (measured -14.7)
+TEMPO = 1.1        # measured: human narrators 192-198 words/min, this voice about 163 untouched
+_STYLE = "natural and unscripted"
 # Voice per channel (English), keeping each channel's current gender and accent. en-us-assistant-3
 # and Callirrhoe come from the 2026-12-08 audition (SiteBlitz AUDITION.md); the two male narrators
 # are library picks that nobody has auditioned yet.
 CHANNEL_VOICES = {
     "": ("en-us-assistant-3", _STYLE),                                  # ToolDojo (was af_heart)
     "cl-world": ("Callirrhoe", _STYLE),                                 # World Mechanisms (was Ava)
-    "cl-space": ("en-us-riko", "curious, calm documentary narrator, natural uneven pauses"),
-    "cl-history": ("en-gb-storyteller-4", "calm history storyteller, natural pace, uneven pauses"),
+    "cl-space": ("en-us-riko", "curious, natural and unscripted"),
+    "cl-history": ("en-gb-storyteller-4", "a history buff telling a story, natural and unscripted"),
 }
 LANGUAGE_VOICES = {
-    "hi": ("Leda", "young Indian woman speaking everyday Hinglish, warm, casual, natural uneven pauses"),
-    "gu": ("gu-in-techagent-1", "warm, casual Gujarati, natural uneven pauses"),
+    "hi": ("Leda", "everyday Hinglish, casual and unscripted"),
+    "gu": ("gu-in-techagent-1", "everyday Gujarati, casual and unscripted"),
 }
 
 _exhausted: set = set()            # (model, key index) that answered 429 in this process
@@ -83,13 +100,74 @@ def profile(lang: str) -> tuple:
             str(fv.setting("gemini_voice_style", "") or style))
 
 
-def request_body(text: str, voice: str, style: str) -> dict:
-    part = {"text": text}
-    if style:
-        part["speech_metadata"] = {"style": style}
-    return {"contents": [{"parts": [part]}],
+def request_body(parts: list, voice: str) -> dict:
+    """`parts` = [(words, style)]. The style travels in metadata, never in the words."""
+    out = []
+    for text, style in parts:
+        part = {"text": text}
+        if style:
+            part["speech_metadata"] = {"style": style}
+        out.append(part)
+    return {"contents": [{"parts": out}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"voice": voice}}}}
+
+
+def directed(say: str, base: str, first: bool, last: bool) -> list:
+    """[(paragraph, style)]: the hook smiles, the paragraph with the most figures slows down,
+    the end warms up, the rest is plain talk."""
+    paras = [p.strip() for p in say.split("\n\n") if p.strip()] or [say]
+    figures = [len(re.findall(r"\d+|percent|million|billion|प्रतिशत", p)) for p in paras]
+    start = 1 if first and len(paras) > 1 else 0
+    key = max(range(start, len(paras)), key=lambda i: (figures[i], -i))
+    out = []
+    for i, p in enumerate(paras):
+        mood = ("hook" if first and i == 0 else "wrap" if last and i == len(paras) - 1 and len(paras) > 2
+                else "key" if i == key and figures[i] else "chat")
+        if i < len(paras) - 1 and not p.endswith(">"):
+            p += " <short pause>"                       # a beat between two thoughts
+        out.append((p, f"{MOODS[mood]}, {base}" if base else MOODS[mood]))
+    return out
+
+
+def master_args(src: str, dst: str, tempo: float = 1.0) -> list:
+    """High-pass, compression, tempo and room tone. PURE."""
+    speed = f",atempo={tempo:.3f}" if abs(tempo - 1.0) > 0.001 else ""
+    return [fv.FFMPEG or "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-f", "lavfi", "-i", ROOM,
+            "-filter_complex", MASTER.format(tempo=speed), "-map", "[a]", "-ac", "1", "-c:a", "pcm_s16le", dst]
+
+
+def level_args(src: str, dst: str, gain_db: float) -> list:
+    """One fixed gain to the target, with a limiter at -1.5 dBFS. PURE."""
+    return [fv.FFMPEG or "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-af",
+            f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false", "-ar", str(RATE_HZ), "-ac", "1",
+            "-c:a", "pcm_s16le", dst]
+
+
+def loudness(report: str) -> float:
+    """Integrated LUFS from an ebur128 report. PURE."""
+    return float(re.findall(r"^\s*I:\s*(-?[\d.]+) LUFS", report, re.M)[-1])
+
+
+def master(wav: str) -> bool:
+    """Master in place. False keeps the raw take: a finish filter must never cost the video."""
+    mid, out = f"{wav}.mid.wav", f"{wav}.master.wav"
+    try:
+        tempo = min(1.25, max(0.9, float(fv.setting("gemini_tempo", TEMPO))))
+        subprocess.run(master_args(wav, mid, tempo), capture_output=True, check=True, timeout=600)
+        report = subprocess.run([fv.FFMPEG or "ffmpeg", "-nostdin", "-hide_banner", "-i", mid, "-af", "ebur128",
+                                 "-f", "null", "-"], capture_output=True, check=True, timeout=600).stderr
+        gain = TARGET_LUFS + LIMITER_LOSS - loudness(report.decode("utf-8", "replace"))
+        subprocess.run(level_args(mid, out, gain), capture_output=True, check=True, timeout=600)
+        os.replace(out, wav)
+        return True
+    except Exception as exc:  # noqa: BLE001
+        print(f"   ⚠️ voice mastering skipped ({type(exc).__name__})")
+        return False
+    finally:
+        for p in (mid, out):
+            if os.path.exists(p):
+                os.remove(p)
 
 
 def pcm_from(audio: bytes) -> bytes:
@@ -102,12 +180,12 @@ def pcm_from(audio: bytes) -> bytes:
         return w.readframes(w.getnframes())
 
 
-def _post(text: str, voice: str, style: str, model: str, key: str) -> tuple:
+def _post(parts: list, voice: str, model: str, key: str) -> tuple:
     """(status, pcm | None). The key goes in a header, never in the URL."""
     import requests  # noqa: PLC0415
 
     t0 = time.monotonic()
-    with requests.post(f"{BASE_URL}/{model}:generateContent", json=request_body(text, voice, style),
+    with requests.post(f"{BASE_URL}/{model}:generateContent", json=request_body(parts, voice),
                        headers={"x-goog-api-key": key}, timeout=60 + DEADLINE_S / 2, stream=True) as r:
         buf = bytearray()
         for block in r.iter_content(65536):
@@ -126,9 +204,9 @@ def _post(text: str, voice: str, style: str, model: str, key: str) -> tuple:
     return 200, None
 
 
-def _speak(text: str, voice: str, style: str, stats: dict) -> bytes:
+def _speak(parts: list, voice: str, stats: dict) -> bytes:
     """One chunk: every model on every key until one answers with believable audio."""
-    words = len(text.split())
+    words = sum(len(text.split()) for text, _ in parts)
     errors = []
     for model in MODELS:
         for i, key in enumerate(keys()):
@@ -137,7 +215,7 @@ def _speak(text: str, voice: str, style: str, stats: dict) -> bytes:
                 continue
             stats["calls"] += 1
             try:
-                status, pcm = _post(text, voice, style, model, key)
+                status, pcm = _post(parts, voice, model, key)
             except Exception as exc:  # noqa: BLE001 - never print the exception text: it quotes the request
                 errors.append(f"{model} {type(exc).__name__}")
                 continue
@@ -160,11 +238,15 @@ def _write_wav(path: str, pcm: bytes) -> None:
 
 
 def _ask(prompt: str):
-    return llm.generate_exact(prompt, REWRITE_MODEL, temperature=0.6, max_tokens=4096, retries=1)
+    for model in REWRITE_MODELS:
+        out = llm.generate_exact(prompt, model, temperature=0.6, max_tokens=4096, retries=1)
+        if out:
+            return out
+    return None
 
 
-def cache_path(text: str, lang: str, voice: str, style: str):
-    raw = "\x1f".join((CACHE_VERSION, lang, voice, style, text))
+def cache_path(text: str, lang: str, voice: str, style: str, where: str = ""):
+    raw = "\x1f".join((CACHE_VERSION, lang, voice, style, where, text))
     return fv.TEMP / "tts_cache" / f"{hashlib.sha256(raw.encode('utf-8')).hexdigest()[:32]}.wav"
 
 
@@ -185,8 +267,9 @@ def synth(text: str, out_wav: str, lang: str | None = None, voice: str | None = 
         if not keys():
             raise RuntimeError("no Gemini key")
         frames = []
-        for part in parts:
-            cached = cache_path(part, lang, name, style)
+        for n, part in enumerate(parts):
+            first, final = n == 0, n == len(parts) - 1
+            cached = cache_path(part, lang, name, style, f"{int(first)}{int(final)}")
             if cached.exists() and cached.stat().st_size > 1000:
                 frames.append(pcm_from(cached.read_bytes()))
                 stats["cached"] += 1
@@ -198,15 +281,18 @@ def synth(text: str, out_wav: str, lang: str | None = None, voice: str | None = 
 
             say, how = spoken.spoken(part, lang, ask)
             stats["rewrite"].append(how)
-            pcm = _speak(say, name, style, stats)
-            cached.parent.mkdir(parents=True, exist_ok=True)
-            tmp = f"{cached}.tmp"
-            _write_wav(tmp, pcm)
-            os.replace(tmp, cached)
-            cached.with_suffix(".txt").write_text(say, encoding="utf-8")
+            pcm = _speak(directed(say, style, first, final), name, stats)
+            # a Hindi/Gujarati take whose rewrite failed (Latin script) is not kept: next run retries
+            if how == "model" or lang == "en":
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                tmp = f"{cached}.tmp"
+                _write_wav(tmp, pcm)
+                os.replace(tmp, cached)
+                cached.with_suffix(".txt").write_text(say, encoding="utf-8")
             frames.append(pcm)
         stats["chunks"] = len(frames)
         _write_wav(str(out_wav), (b"\x00\x00" * int(RATE_HZ * GAP_S)).join(frames))
+        stats["mastered"] = master(str(out_wav))
         _last.update(stats)
         return str(out_wav)
     except Exception as exc:  # noqa: BLE001 - fail soft: the daily run is unattended
