@@ -101,6 +101,7 @@ def test_cl_live_resumes_the_same_broadcast():
 
 def test_cl_live_not_enabled_is_recognised():
     assert cb.not_enabled(Exception('403 ... "The user is not enabled for live streaming."'))
+    assert cb.not_enabled(Exception('403 ... "The user is blocked from live streaming."'))
     assert not cb.not_enabled(Exception("quota exceeded"))
 
 

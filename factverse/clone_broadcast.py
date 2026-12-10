@@ -22,8 +22,10 @@ STREAM_TITLE = "{name} live encoder"
 
 
 def not_enabled(exc: Exception) -> bool:
-    """The channel has never been enabled for live streaming (phone verification + up to 24 h)."""
-    return "not enabled for live streaming" in str(exc) or "liveStreamingNotEnabled" in str(exc)
+    """YouTube will not let this channel stream: never enabled (phone verification + up to 24 h),
+    or "livePermissionBlocked" (Starward's answer on 2026-12-10, a day after enabling)."""
+    return any(m in str(exc) for m in ("not enabled for live streaming", "liveStreamingNotEnabled",
+                                       "blocked from live streaming", "livePermissionBlocked"))
 
 
 def stream_body(name: str) -> dict:

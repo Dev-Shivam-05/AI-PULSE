@@ -602,3 +602,10 @@ def test_the_same_photo_under_two_names_is_used_once(tmp_path):
     assert sources.is_duplicate(sources.dhash(str(b)), seen)
     assert not sources.is_duplicate(sources.dhash(str(c)), seen)
     assert not sources.is_duplicate(None, seen)
+
+
+def test_live_board_encodes_on_nvenc_when_asked():
+    import clone_live
+    a = clone_live.stream_args("board.png", "rtmp://x/live2/KEY", 6000, None, True, encoder="nvenc")
+    assert a[a.index("-c:v") + 1] == "h264_nvenc" and "libx264" not in a
+    assert a[a.index("-g") + 1] == "60" and a[a.index("-b:v") + 1] == "6000k" and a[-1].endswith("KEY")

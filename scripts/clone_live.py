@@ -49,8 +49,9 @@ BED = ("aevalsrc='0.05*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.031*t))"
 
 
 def stream_args(board: str, out: str, kbps: int, seconds: int | None, realtime: bool,
-                ffmpeg: str = "ffmpeg") -> list:
-    """Pure: the encoder command (tests assert the ingest settings on it)."""
+                ffmpeg: str = "ffmpeg", encoder: str = "libx264") -> list:
+    """Pure: the encoder command (tests assert the ingest settings on it). "nvenc" keeps a
+    12 h board off the CPU, which this PC shares with ToolDojo's live."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import live_preflight as lp
     p = lp.PROFILES["1080p30"]
@@ -65,11 +66,14 @@ def stream_args(board: str, out: str, kbps: int, seconds: int | None, realtime: 
              "-f", "lavfi", "-i", BED]
     if seconds:
         args += ["-t", str(seconds)]
+    codec = (["-c:v", "h264_nvenc", "-rc", "cbr", "-no-scenecut", "1", "-forced-idr", "1"]
+             if encoder == "nvenc" else
+             ["-c:v", "libx264", "-preset", lp.X264_PRESET, "-sc_threshold", "0"])
     args += ["-map", "0:v", "-map", "1:a",
              "-vf", f"scale={p['w']}:{p['h']},format=yuv420p",
-             "-c:v", "libx264", "-preset", lp.X264_PRESET, "-profile:v", "high",
+             *codec, "-profile:v", "high",
              "-pix_fmt", "yuv420p", "-r", str(p["fps"]),
-             "-g", str(gop), "-keyint_min", str(gop), "-sc_threshold", "0",
+             "-g", str(gop), "-keyint_min", str(gop),
              "-b:v", k, "-minrate", k, "-maxrate", k, "-bufsize", k,
              "-c:a", "aac", "-b:a", f"{lp.AUDIO_KBPS}k", "-ar", str(lp.AUDIO_HZ), "-ac", "2",
              "-progress", "pipe:1", "-f", "flv", out]
@@ -108,7 +112,8 @@ def preflight(cid: str, seconds: int, kbps: int) -> int:
                          daemon=True)
     t.start()
     t0 = time.monotonic()
-    r = subprocess.run(stream_args(board, flv, kbps, seconds, realtime=True, ffmpeg=fv.FFMPEG or "ffmpeg"),
+    r = subprocess.run(stream_args(board, flv, kbps, seconds, realtime=True, ffmpeg=fv.FFMPEG or "ffmpeg",
+                                   encoder=os.environ.get("FV_ENCODER", "")),
                        capture_output=True, text=True, timeout=seconds * 6 + 60)
     stop.set()
     wall = time.monotonic() - t0
@@ -298,9 +303,10 @@ def session(cid: str, kind: str, minutes: float, privacy: str, kbps: int,
         bid = cb.open_broadcast(yt, stream_id, title, desc, privacy, dt.datetime.now(dt.timezone.utc))
     except Exception as exc:  # noqa: BLE001
         if cb.not_enabled(exc):
-            print(f"  ⛔ OWNER STEP: live streaming is not enabled on {fv.CHANNEL_NAME}. In that "
-                  "channel's Chrome window open youtube.com/verify, verify the phone, then wait "
-                  "up to 24 h and run this again.")
+            print(f"  ⛔ OWNER STEP: YouTube refuses live streaming on {fv.CHANNEL_NAME}: "
+                  f"{str(exc)[-220:]}")
+            print("  Enable it in that channel's Studio (youtube.com/verify, then Go live) and "
+                  "wait up to 24 h; if it still says blocked, read the notice on the Studio Live page.")
             return 3
         print(f"  ❌ could not open a broadcast: {type(exc).__name__}: {str(exc)[:200]}")
         return 1
@@ -323,7 +329,7 @@ def session(cid: str, kind: str, minutes: float, privacy: str, kbps: int,
         threading.Thread(target=_renderer, args=(board_mod, feeds, board, stop), daemon=True).start()
 
         def rebuild(left):
-            return stream_args(board, ingest, kbps, left, True, ff)
+            return stream_args(board, ingest, kbps, left, True, ff, os.environ.get("FV_ENCODER", ""))
 
     seen = []
 
