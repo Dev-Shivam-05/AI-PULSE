@@ -24,11 +24,12 @@ def gem(monkeypatch, tmp_path):
     monkeypatch.setattr(tg, "_ask", lambda prompt: None)
     calls = []
 
-    def post(text, voice, style, model, key):
-        calls.append((model, voice, text))
+    def post(parts, voice, model, key):
+        calls.append((model, voice, parts))
         return 200, SECOND * 10
 
     monkeypatch.setattr(tg, "_post", post)
+    monkeypatch.setattr(tg, "master", lambda wav: True)      # tests never run ffmpeg
     return calls
 
 
@@ -130,7 +131,7 @@ def test_gemini_chunks_split_only_between_sentences():
 
 # --------------------------------------------------------------- request ----
 def test_gemini_style_travels_in_metadata_not_in_the_words():
-    body = tg.request_body("Hello there.", "Leda", "warm")
+    body = tg.request_body([("Hello there.", "warm")], "Leda")
     assert body["contents"][0]["parts"] == [{"text": "Hello there.", "speech_metadata": {"style": "warm"}}]
     assert body["generationConfig"]["speechConfig"]["voiceConfig"] == {"voice": "Leda"}
 
@@ -152,7 +153,7 @@ def test_gemini_flag_is_off_in_the_committed_config():
 
 # --------------------------------------------------------------- fallback ----
 def test_gemini_429_on_one_model_moves_to_the_next(gem, monkeypatch, tmp_path):
-    monkeypatch.setattr(tg, "_post", lambda text, voice, style, model, key:
+    monkeypatch.setattr(tg, "_post", lambda parts, voice, model, key:
                         (429, None) if model == tg.MODELS[0] else (200, SECOND * 5))
     assert tg.synth("One short line to say.", str(tmp_path / "v.wav"))
     assert tg.last()["model"] == tg.MODELS[1] and tg.last()["calls"] == 2
@@ -174,8 +175,8 @@ def test_gemini_cut_off_audio_is_refused(gem, monkeypatch, tmp_path):
 
 def test_gemini_one_failed_chunk_fails_the_whole_video(gem, monkeypatch, tmp_path):
     monkeypatch.setenv("GEMINI_CHUNK_CHARS", "30")
-    monkeypatch.setattr(tg, "_post", lambda text, *a:
-                        (500, None) if "second" in text else (200, SECOND * 5))
+    monkeypatch.setattr(tg, "_post", lambda parts, *a:
+                        (500, None) if "second" in parts[0][0] else (200, SECOND * 5))
     assert tg.synth("The first sentence here. The second sentence here.", str(tmp_path / "v.wav")) is None
     assert not (tmp_path / "v.wav").exists()
 
@@ -259,3 +260,63 @@ def test_gemini_two_speaker_script_stays_on_the_current_engine(gem, monkeypatch,
     script = {"scenes": [{"speaker": "a", "narration": "Hi."}, {"speaker": "b", "narration": "Hello."}]}
     ap.synthesize_voice("Hi. Hello.", script)
     assert gem == []
+
+
+# ------------------------------------------------------------- v3 delivery ----
+def test_gemini_each_paragraph_gets_its_own_delivery():
+    say = "Guess what.\n\nIt is just talk here.\n\nIt used 400 million gallons.\n\nAnd that is it."
+    styles = [s for _, s in tg.directed(say, "natural", True, True)]
+    assert [s.startswith(tg.MOODS[m]) for s, m in zip(styles, ("hook", "chat", "key", "wrap"))] == [True] * 4
+    # a middle chunk of a long video neither hooks nor wraps up
+    middle = [s for _, s in tg.directed("One thing.\n\nAnother thing.\n\nA third.", "", False, False)]
+    assert middle == [tg.MOODS["chat"]] * 3
+
+
+def test_gemini_master_is_a_pure_ffmpeg_command():
+    cmd = tg.master_args("in.wav", "out.wav")
+    graph = cmd[cmd.index("-filter_complex") + 1]
+    assert "highpass=f=70" in graph and "acompressor" in graph and "anoisesrc" in cmd[cmd.index("lavfi") + 2]
+    assert "normalize=0" in graph and "atempo" not in graph and cmd[-1] == "out.wav"
+    assert "atempo=1.100" in " ".join(tg.master_args("in.wav", "out.wav", 1.1))
+    assert "volume=8.20dB,alimiter" in " ".join(tg.level_args("a.wav", "b.wav", 8.2))
+    assert tg.loudness("  I:   -30.0 LUFS\n...\nSummary:\n    I:         -22.2 LUFS\n") == -22.2
+
+
+def test_gemini_failed_mastering_keeps_the_raw_take(monkeypatch, tmp_path):
+    def boom(*a, **k):
+        raise OSError("no ffmpeg")
+
+    monkeypatch.setattr(tg.subprocess, "run", boom)
+    wav = tmp_path / "v.wav"
+    wav.write_bytes(b"raw")
+    assert tg.master(str(wav)) is False and wav.read_bytes() == b"raw"
+
+
+def test_gemini_rewrite_asks_for_talk_not_reading():
+    p = spoken.rewrite_prompt("A line.", "en")
+    assert "ONE friend" in p and 'Talk to "you"' in p and "15 to 30 words" in p
+
+
+def test_gemini_latin_hindi_answer_is_asked_once_more():
+    answers = ["Aap dekhiye.", "आप देखिए।"]
+    asked = []
+    say, how = spoken.spoken("Aap dekhiye.", "hi", lambda p: asked.append(p) or answers[len(asked) - 1])
+    assert (say, how, len(asked)) == ("आप देखिए।", "model", 2) and "own script" in asked[1]
+
+
+def test_gemini_a_beat_is_added_between_thoughts_only():
+    words = [p for p, _ in tg.directed("First thought.\n\nSecond thought.", "", True, True)]
+    assert words == ["First thought. <short pause>", "Second thought."]
+
+
+def test_gemini_failed_hindi_rewrite_is_not_cached(gem, monkeypatch, tmp_path):
+    for _ in range(2):
+        assert tg.synth("Aap dekhiye yeh video.", str(tmp_path / "v.wav"), lang="hi")
+    assert len(gem) == 2 and tg.last()["cached"] == 0
+
+
+def test_gemini_rewrite_tries_a_second_model(monkeypatch):
+    seen = []
+    monkeypatch.setattr(tg.llm, "generate_exact", lambda prompt, model, **kw:
+                        seen.append(model) or (None if len(seen) == 1 else "ok"))
+    assert tg._ask("p") == "ok" and seen == list(tg.REWRITE_MODELS)
