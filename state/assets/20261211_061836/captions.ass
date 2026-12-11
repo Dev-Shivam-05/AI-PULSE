@@ -1,0 +1,173 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.30,Live,,0,0,0,{\k14}An {\k30}AI {\k44}can {\k42}generate
+Dialogue: 0,0:00:01.30,0:00:02.80,Live,,0,0,0,{\k18}a {\k46}thousand {\k36}unique {\k50}images
+Dialogue: 0,0:00:02.80,0:00:03.84,Live,,0,0,0,{\k56}in {\k10}the {\k22}time {\k16}it
+Dialogue: 0,0:00:03.84,0:00:04.84,Live,,0,0,0,{\k28}takes {\k10}a {\k26}human {\k36}artist
+Dialogue: 0,0:00:04.84,0:00:06.48,Live,,0,0,0,{\k32}to {\k24}sketch {\k32}one {\k58}{\k18}But
+Dialogue: 0,0:00:06.48,0:00:07.64,Live,,0,0,0,{\k18}does {\k40}speed {\k42}equate {\k16}to
+Dialogue: 0,0:00:07.64,0:00:09.28,Live,,0,0,0,{\k30}soul {\k48}{\k22}You'll {\k42}understand {\k22}the
+Dialogue: 0,0:00:09.28,0:00:11.16,Live,,0,0,0,{\k42}fundamental {\k64}differences {\k40}between {\k42}AI
+Dialogue: 0,0:00:11.16,0:00:12.76,Live,,0,0,0,{\k58}generated {\k30}art {\k42}and {\k30}human
+Dialogue: 0,0:00:12.76,0:00:14.74,Live,,0,0,0,{\k42}artistic {\k60}creation {\k34}{\k32}and {\k30}decide
+Dialogue: 0,0:00:14.74,0:00:16.40,Live,,0,0,0,{\k28}what {\k44}truly {\k40}defines {\k44}art
+Dialogue: 0,0:00:17.08,0:00:18.68,Live,,0,0,0,{\k24}AI {\k46}image {\k56}generators {\k34}learn
+Dialogue: 0,0:00:18.68,0:00:20.20,Live,,0,0,0,{\k24}from {\k38}vast {\k28}data {\k52}sets
+Dialogue: 0,0:00:20.44,0:00:22.50,Live,,0,0,0,{\k46}remixing {\k30}styles {\k74}instantly {\k44}{\k12}Think
+Dialogue: 0,0:00:22.50,0:00:23.02,Live,,0,0,0,{\k8}of {\k12}it {\k20}as {\k12}a
+Dialogue: 0,0:00:23.02,0:00:24.32,Live,,0,0,0,{\k30}hyper {\k34}efficient {\k42}student {\k24}who
+Dialogue: 0,0:00:24.32,0:00:25.32,Live,,0,0,0,{\k10}has {\k28}studied {\k36}every {\k26}art
+Dialogue: 0,0:00:25.32,0:00:26.98,Live,,0,0,0,{\k22}book {\k28}ever {\k32}written {\k47}{\k37}This
+Dialogue: 0,0:00:26.98,0:00:28.50,Live,,0,0,0,{\k34}allows {\k50}AI {\k30}to {\k38}produce
+Dialogue: 0,0:00:28.50,0:00:31.06,Live,,0,0,0,{\k50}detailed {\k38}{\k34}complex {\k52}images {\k48}{\k34}often
+Dialogue: 0,0:00:31.06,0:00:32.70,Live,,0,0,0,{\k36}mimicking {\k42}famous {\k42}artists {\k44}or
+Dialogue: 0,0:00:32.70,0:00:34.04,Live,,0,0,0,{\k34}creating {\k24}new {\k42}fusions {\k34}with
+Dialogue: 0,0:00:34.04,0:00:36.50,Live,,0,0,0,{\k44}remarkable {\k62}speed {\k62}{\k32}Human {\k46}artists
+Dialogue: 0,0:00:36.50,0:00:38.16,Live,,0,0,0,{\k40}draw {\k26}from {\k26}lived {\k64}experience
+Dialogue: 0,0:00:38.72,0:00:41.46,Live,,0,0,0,{\k38}memories {\k46}{\k44}emotions {\k52}{\k34}cultural {\k50}context
+Dialogue: 0,0:00:41.70,0:00:43.42,Live,,0,0,0,{\k20}and {\k46}personal {\k52}perspective {\k46}{\k8}A
+Dialogue: 0,0:00:43.42,0:00:44.60,Live,,0,0,0,{\k36}painter {\k24}might {\k36}recall {\k22}a
+Dialogue: 0,0:00:44.60,0:00:46.22,Live,,0,0,0,{\k38}specific {\k42}ochre {\k24}from {\k48}Tuscany
+Dialogue: 0,0:00:46.54,0:00:47.70,Live,,0,0,0,{\k16}a {\k50}sculptor {\k20}might {\k30}imbue
+Dialogue: 0,0:00:47.70,0:00:48.74,Live,,0,0,0,{\k14}a {\k24}piece {\k30}with {\k36}protest
+Dialogue: 0,0:00:48.74,0:00:50.60,Live,,0,0,0,{\k50}energy {\k52}{\k36}This {\k26}is {\k22}about
+Dialogue: 0,0:00:50.60,0:00:52.40,Live,,0,0,0,{\k42}intent {\k60}{\k10}A {\k26}human {\k42}artist
+Dialogue: 0,0:00:52.40,0:00:53.46,Live,,0,0,0,{\k30}might {\k24}spend {\k28}weeks {\k24}on
+Dialogue: 0,0:00:53.46,0:00:55.02,Live,,0,0,0,{\k10}a {\k24}single {\k44}piece {\k78}imbuing
+Dialogue: 0,0:00:55.02,0:00:55.86,Live,,0,0,0,{\k18}it {\k18}with {\k10}a {\k38}specific
+Dialogue: 0,0:00:55.86,0:00:58.00,Live,,0,0,0,{\k44}message {\k42}or {\k50}emotional {\k68}charge
+Dialogue: 0,0:00:58.40,0:00:59.58,Live,,0,0,0,{\k18}Think {\k12}of {\k36}Frida {\k52}Kahlo's
+Dialogue: 0,0:00:59.58,0:01:01.72,Live,,0,0,0,{\k16}self {\k56}portraits {\k36}{\k14}raw {\k92}explorations
+Dialogue: 0,0:01:01.72,0:01:03.18,Live,,0,0,0,{\k14}of {\k30}pain {\k44}and {\k48}identity
+Dialogue: 0,0:01:03.50,0:01:04.92,Live,,0,0,0,{\k22}AI {\k54}doesn't {\k20}feel {\k36}joy
+Dialogue: 0,0:01:05.24,0:01:07.12,Live,,0,0,0,{\k24}sorrow {\k24}{\k16}or {\k42}nostalgia {\k64}{\k18}It
+Dialogue: 0,0:01:07.12,0:01:08.80,Live,,0,0,0,{\k46}simulates {\k62}emotions {\k40}based {\k20}on
+Dialogue: 0,0:01:08.80,0:01:10.44,Live,,0,0,0,{\k38}patterns {\k48}{\k16}but {\k12}the {\k50}underlying
+Dialogue: 0,0:01:10.44,0:01:12.76,Live,,0,0,0,{\k78}experience {\k36}is {\k36}absent {\k64}{\k18}An
+Dialogue: 0,0:01:12.76,0:01:14.12,Live,,0,0,0,{\k30}AI {\k40}can {\k42}generate {\k24}a
+Dialogue: 0,0:01:14.12,0:01:15.38,Live,,0,0,0,{\k26}weeping {\k42}figure {\k34}{\k14}but {\k10}it
+Dialogue: 0,0:01:15.38,0:01:16.60,Live,,0,0,0,{\k32}doesn't {\k44}comprehend {\k36}grief
+Dialogue: 0,0:01:17.22,0:01:18.26,Live,,0,0,0,{\k34}AI {\k42}art {\k18}can {\k10}be
+Dialogue: 0,0:01:18.26,0:01:20.72,Live,,0,0,0,{\k40}technically {\k58}perfect {\k48}{\k52}aesthetically {\k38}pleasing
+Dialogue: 0,0:01:20.94,0:01:22.26,Live,,0,0,0,{\k12}and {\k54}versatile {\k58}It's {\k8}a
+Dialogue: 0,0:01:22.26,0:01:23.66,Live,,0,0,0,{\k36}powerful {\k46}tool {\k26}for {\k32}rapid
+Dialogue: 0,0:01:23.66,0:01:26.52,Live,,0,0,0,{\k88}prototyping {\k26}{\k44}concept {\k58}generation {\k48}{\k22}or
+Dialogue: 0,0:01:26.52,0:01:28.32,Live,,0,0,0,{\k40}creating {\k42}unique {\k48}visual {\k40}assets
+Dialogue: 0,0:01:28.90,0:01:30.38,Live,,0,0,0,{\k50}Consider {\k46}concept {\k30}art {\k22}for
+Dialogue: 0,0:01:30.38,0:01:31.56,Live,,0,0,0,{\k28}games {\k46}or {\k34}movies
+Dialogue: 0,0:01:32.24,0:01:33.36,Live,,0,0,0,{\k28}AI {\k34}can {\k32}churn {\k18}out
+Dialogue: 0,0:01:33.36,0:01:34.68,Live,,0,0,0,{\k26}dozens {\k28}of {\k34}character {\k44}designs
+Dialogue: 0,0:01:34.68,0:01:37.02,Live,,0,0,0,{\k70}or {\k62}environmental {\k68}concepts {\k34}in
+Dialogue: 0,0:01:37.02,0:01:39.12,Live,,0,0,0,{\k36}hours {\k68}{\k12}saving {\k40}production {\k54}teams
+Dialogue: 0,0:01:39.12,0:01:40.66,Live,,0,0,0,{\k34}immense {\k38}time {\k40}{\k10}A {\k32}studio
+Dialogue: 0,0:01:40.66,0:01:42.00,Live,,0,0,0,{\k32}might {\k28}use {\k40}AI {\k34}for
+Dialogue: 0,0:01:42.00,0:01:43.52,Live,,0,0,0,{\k34}hundreds {\k18}of {\k32}creature {\k58}variations
+Dialogue: 0,0:01:44.08,0:01:45.28,Live,,0,0,0,{\k22}then {\k26}have {\k28}human {\k44}artists
+Dialogue: 0,0:01:45.28,0:01:47.26,Live,,0,0,0,{\k50}refine {\k24}the {\k36}best {\k60}{\k28}This
+Dialogue: 0,0:01:47.26,0:01:48.90,Live,,0,0,0,{\k36}speed {\k28}and {\k74}adaptability {\k26}are
+Dialogue: 0,0:01:48.90,0:01:50.86,Live,,0,0,0,{\k56}invaluable {\k34}for {\k44}iterative {\k52}design
+Dialogue: 0,0:01:51.18,0:01:52.50,Live,,0,0,0,{\k32}A {\k32}marketing {\k34}team {\k34}needing
+Dialogue: 0,0:01:52.50,0:01:53.64,Live,,0,0,0,{\k14}a {\k32}dozen {\k28}ad {\k40}visuals
+Dialogue: 0,0:01:53.64,0:01:54.66,Live,,0,0,0,{\k26}for {\k10}a {\k28}product {\k38}launch
+Dialogue: 0,0:01:54.66,0:01:55.90,Live,,0,0,0,{\k32}can {\k16}get {\k18}them {\k48}rapidly
+Dialogue: 0,0:01:56.24,0:01:57.30,Live,,0,0,0,{\k32}allowing {\k30}for {\k28}quick {\k16}a
+Dialogue: 0,0:01:57.30,0:01:58.82,Live,,0,0,0,{\k46}slash {\k16}be {\k38}testing {\k40}{\k12}The
+Dialogue: 0,0:01:58.82,0:02:00.04,Live,,0,0,0,{\k30}debate {\k36}isn't {\k22}about {\k34}AI
+Dialogue: 0,0:02:00.04,0:02:01.58,Live,,0,0,0,{\k50}cheating {\k44}{\k8}The {\k30}tool {\k22}is
+Dialogue: 0,0:02:01.58,0:02:03.30,Live,,0,0,0,{\k34}neutral {\k66}{\k6}The {\k22}real {\k44}question
+Dialogue: 0,0:02:03.30,0:02:04.16,Live,,0,0,0,{\k22}is {\k16}how {\k16}we {\k32}use
+Dialogue: 0,0:02:04.16,0:02:04.90,Live,,0,0,0,{\k18}it {\k24}and {\k18}what {\k14}we
+Dialogue: 0,0:02:04.90,0:02:06.78,Live,,0,0,0,{\k36}value {\k62}{\k28}Focus {\k28}on {\k34}results
+Dialogue: 0,0:02:06.78,0:02:08.42,Live,,0,0,0,{\k26}and {\k46}process {\k26}{\k20}not {\k36}labels
+Dialogue: 0,0:02:08.90,0:02:10.20,Live,,0,0,0,{\k18}A {\k52}photographer {\k40}uses {\k20}a
+Dialogue: 0,0:02:10.20,0:02:11.62,Live,,0,0,0,{\k26}camera {\k36}{\k12}a {\k32}painter {\k36}uses
+Dialogue: 0,0:02:11.62,0:02:13.48,Live,,0,0,0,{\k42}brushes {\k44}{\k20}an {\k32}AI {\k48}user
+Dialogue: 0,0:02:13.48,0:02:16.06,Live,,0,0,0,{\k50}employs {\k64}algorithms {\k64}{\k46}Human {\k34}art
+Dialogue: 0,0:02:16.06,0:02:17.62,Live,,0,0,0,{\k26}is {\k24}deeply {\k62}personal {\k34}{\k10}a
+Dialogue: 0,0:02:17.62,0:02:18.76,Live,,0,0,0,{\k44}reflection {\k34}of {\k10}a {\k26}unique
+Dialogue: 0,0:02:18.76,0:02:20.60,Live,,0,0,0,{\k42}journey {\k50}This {\k48}connection {\k44}creates
+Dialogue: 0,0:02:20.60,0:02:21.96,Live,,0,0,0,{\k22}a {\k36}profound {\k44}bond {\k34}with
+Dialogue: 0,0:02:21.96,0:02:23.20,Live,,0,0,0,{\k12}the {\k26}viewer {\k56}{\k20}When {\k10}we
+Dialogue: 0,0:02:23.20,0:02:24.08,Live,,0,0,0,{\k12}look {\k18}at {\k14}Van {\k44}Gogh's
+Dialogue: 0,0:02:24.08,0:02:25.34,Live,,0,0,0,{\k34}Starry {\k18}Night {\k38}{\k12}we {\k24}feel
+Dialogue: 0,0:02:25.34,0:02:27.14,Live,,0,0,0,{\k18}the {\k60}artist's {\k30}intense {\k72}emotional
+Dialogue: 0,0:02:27.14,0:02:29.24,Live,,0,0,0,{\k52}state {\k42}{\k30}The {\k38}ethical {\k48}landscape
+Dialogue: 0,0:02:29.24,0:02:30.22,Live,,0,0,0,{\k36}is {\k52}complex
+Dialogue: 0,0:02:30.92,0:02:32.26,Live,,0,0,0,{\k22}AI {\k48}models {\k36}train {\k28}on
+Dialogue: 0,0:02:32.26,0:02:34.24,Live,,0,0,0,{\k42}countless {\k50}images {\k46}{\k32}often {\k28}without
+Dialogue: 0,0:02:34.24,0:02:36.46,Live,,0,0,0,{\k46}consent {\k60}{\k32}raising {\k52}copyright {\k32}and
+Dialogue: 0,0:02:36.46,0:02:38.52,Live,,0,0,0,{\k36}ownership {\k66}questions {\k38}{\k40}Imagine {\k26}an
+Dialogue: 0,0:02:38.52,0:02:40.26,Live,,0,0,0,{\k42}AI {\k64}generating {\k40}art {\k28}in
+Dialogue: 0,0:02:40.26,0:02:41.62,Live,,0,0,0,{\k10}a {\k22}living {\k66}artist's {\k28}style
+Dialogue: 0,0:02:41.96,0:02:43.30,Live,,0,0,0,{\k56}devaluing {\k16}their {\k26}work {\k36}and
+Dialogue: 0,0:02:43.30,0:02:43.82,Live,,0,0,0,{\k42}livelihood
+Dialogue: 0,0:02:44.44,0:02:46.12,Live,,0,0,0,{\k40}Legal {\k52}systems {\k60}grapple {\k16}with
+Dialogue: 0,0:02:46.12,0:02:47.82,Live,,0,0,0,{\k24}these {\k40}boundaries {\k36}{\k42}For {\k28}human
+Dialogue: 0,0:02:47.82,0:02:49.48,Live,,0,0,0,{\k48}artists {\k54}{\k12}their {\k42}life's {\k10}work
+Dialogue: 0,0:02:49.48,0:02:50.20,Live,,0,0,0,{\k24}can {\k12}be {\k22}used {\k14}to
+Dialogue: 0,0:02:50.20,0:02:51.50,Live,,0,0,0,{\k26}create {\k14}a {\k48}competitor {\k42}without
+Dialogue: 0,0:02:51.50,0:02:53.76,Live,,0,0,0,{\k64}compensation {\k68}or {\k54}acknowledgment {\k40}of
+Dialogue: 0,0:02:53.76,0:02:55.80,Live,,0,0,0,{\k28}source {\k58}material {\k34}{\k32}Despite {\k52}mimicking
+Dialogue: 0,0:02:55.80,0:02:58.12,Live,,0,0,0,{\k34}and {\k48}generating {\k66}{\k18}AI {\k66}often
+Dialogue: 0,0:02:58.12,0:02:59.12,Live,,0,0,0,{\k22}lacks {\k26}the {\k34}spark {\k18}of
+Dialogue: 0,0:02:59.12,0:03:00.80,Live,,0,0,0,{\k26}human {\k60}vulnerability {\k66}or {\k16}the
+Dialogue: 0,0:03:00.80,0:03:02.80,Live,,0,0,0,{\k72}unexpected {\k46}{\k8}a {\k44}logical {\k30}leap
+Dialogue: 0,0:03:02.80,0:03:04.74,Live,,0,0,0,{\k18}of {\k52}imagination {\k36}{\k42}that {\k46}defines
+Dialogue: 0,0:03:04.74,0:03:06.02,Live,,0,0,0,{\k62}groundbreaking {\k56}art
+Dialogue: 0,0:03:06.66,0:03:08.28,Live,,0,0,0,{\k24}AI {\k72}operates {\k24}on {\k42}logic
+Dialogue: 0,0:03:08.28,0:03:10.02,Live,,0,0,0,{\k26}and {\k22}learned {\k38}patterns {\k46}{\k42}unlike
+Dialogue: 0,0:03:10.02,0:03:11.74,Live,,0,0,0,{\k78}surrealist {\k30}movements {\k34}that {\k30}tapped
+Dialogue: 0,0:03:11.74,0:03:13.88,Live,,0,0,0,{\k22}the {\k52}subconscious {\k56}{\k20}AI {\k64}produces
+Dialogue: 0,0:03:13.88,0:03:16.12,Live,,0,0,0,{\k52}endless {\k66}variations {\k34}{\k38}but {\k34}only
+Dialogue: 0,0:03:16.12,0:03:17.20,Live,,0,0,0,{\k14}a {\k28}human {\k38}artist {\k28}can
+Dialogue: 0,0:03:17.20,0:03:18.02,Live,,0,0,0,{\k28}decide {\k18}to {\k16}break {\k20}the
+Dialogue: 0,0:03:18.02,0:03:20.10,Live,,0,0,0,{\k30}theme {\k82}entirely {\k48}{\k24}guided {\k24}by
+Dialogue: 0,0:03:20.10,0:03:21.16,Live,,0,0,0,{\k54}internal {\k42}vision
+Dialogue: 0,0:03:21.78,0:03:23.54,Live,,0,0,0,{\k18}This {\k60}intentional {\k40}deviation {\k58}is
+Dialogue: 0,0:03:23.54,0:03:24.76,Live,,0,0,0,{\k22}where {\k56}innovation {\k34}lies
+Dialogue: 0,0:03:25.38,0:03:26.36,Live,,0,0,0,{\k10}A {\k26}human {\k28}might {\k34}distort
+Dialogue: 0,0:03:26.36,0:03:27.78,Live,,0,0,0,{\k52}features {\k30}to {\k38}express {\k22}a
+Dialogue: 0,0:03:27.78,0:03:29.72,Live,,0,0,0,{\k54}psychological {\k48}state {\k50}or {\k42}challenge
+Dialogue: 0,0:03:29.72,0:03:30.72,Live,,0,0,0,{\k36}beauty {\k54}standards
+Dialogue: 0,0:03:31.40,0:03:32.98,Live,,0,0,0,{\k28}AI {\k44}image {\k56}generators {\k30}are
+Dialogue: 0,0:03:32.98,0:03:35.64,Live,,0,0,0,{\k44}powerful {\k64}tools {\k36}{\k84}democratizing {\k38}visual
+Dialogue: 0,0:03:35.64,0:03:37.76,Live,,0,0,0,{\k58}creation {\k48}{\k18}Human {\k42}artists {\k46}provide
+Dialogue: 0,0:03:37.76,0:03:40.40,Live,,0,0,0,{\k94}irreplaceable {\k28}depth {\k50}{\k32}intent {\k26}{\k34}and
+Dialogue: 0,0:03:40.40,0:03:41.96,Live,,0,0,0,{\k48}emotional {\k44}narrative {\k36}born {\k28}from
+Dialogue: 0,0:03:41.96,0:03:43.80,Live,,0,0,0,{\k12}the {\k26}human {\k44}condition {\k64}{\k38}AI
+Dialogue: 0,0:03:43.80,0:03:45.50,Live,,0,0,0,{\k52}is {\k8}a {\k48}paintbrush {\k54}{\k8}the
+Dialogue: 0,0:03:45.50,0:03:46.62,Live,,0,0,0,{\k22}human {\k38}hand {\k30}guides {\k22}it
+Dialogue: 0,0:03:46.62,0:03:47.92,Live,,0,0,0,{\k20}with {\k38}purpose {\k28}and {\k34}feeling
+Dialogue: 0,0:03:48.54,0:03:49.60,Live,,0,0,0,{\k10}The {\k38}future {\k26}is {\k32}likely
+Dialogue: 0,0:03:49.60,0:03:51.48,Live,,0,0,0,{\k42}AI {\k76}asterisk {\k20}with {\k50}asterisk
+Dialogue: 0,0:03:51.48,0:03:53.58,Live,,0,0,0,{\k40}human {\k60}{\k54}Understanding {\k24}their {\k32}distinct
+Dialogue: 0,0:03:53.58,0:03:54.94,Live,,0,0,0,{\k50}roles {\k46}allows {\k24}us {\k16}to
+Dialogue: 0,0:03:54.94,0:03:57.50,Live,,0,0,0,{\k60}appreciate {\k80}algorithmic {\k54}efficiency {\k62}and
+Dialogue: 0,0:03:57.50,0:03:58.98,Live,,0,0,0,{\k12}the {\k76}irreplaceable {\k32}soul {\k28}of
+Dialogue: 0,0:03:58.98,0:04:00.88,Live,,0,0,0,{\k26}human {\k66}creativity {\k42}{\k38}Imagine {\k18}an
+Dialogue: 0,0:04:00.88,0:04:02.50,Live,,0,0,0,{\k40}architect {\k46}using {\k40}AI {\k36}for
+Dialogue: 0,0:04:02.50,0:04:04.48,Live,,0,0,0,{\k42}structural {\k82}simulations {\k62}then {\k12}a
+Dialogue: 0,0:04:04.48,0:04:06.00,Live,,0,0,0,{\k24}human {\k54}designer {\k56}infusing {\k18}the
+Dialogue: 0,0:04:06.00,0:04:07.44,Live,,0,0,0,{\k32}building {\k24}with {\k34}unique {\k54}aesthetic
+Dialogue: 0,0:04:07.44,0:04:08.70,Live,,0,0,0,{\k30}and {\k42}cultural {\k44}relevance
+Dialogue: 0,0:04:09.30,0:04:11.04,Live,,0,0,0,{\k42}So {\k30}{\k18}who {\k34}creates {\k40}better
+Dialogue: 0,0:04:11.15,0:04:12.14,Live,,0,0,0,{\k41}It {\k24}depends {\k20}on {\k14}your
+Dialogue: 0,0:04:12.14,0:04:12.74,Live,,0,0,0,{\k50}definition
+Dialogue: 0,0:04:13.36,0:04:14.88,Live,,0,0,0,{\k24}AI {\k54}offers {\k44}speed {\k30}and
+Dialogue: 0,0:04:14.88,0:04:16.98,Live,,0,0,0,{\k64}accessibility {\k58}{\k20}human {\k26}art {\k42}offers
+Dialogue: 0,0:04:16.98,0:04:18.90,Live,,0,0,0,{\k46}intent {\k44}and {\k24}lived {\k68}experience
+Dialogue: 0,0:04:19.24,0:04:20.86,Live,,0,0,0,{\k40}Decide {\k18}for {\k38}yourself {\k66}and
+Dialogue: 0,0:04:20.86,0:04:22.38,Live,,0,0,0,{\k46}subscribe {\k28}to {\k28}Tool {\k50}Dojo
+Dialogue: 0,0:04:22.38,0:04:23.86,Live,,0,0,0,{\k26}for {\k20}more {\k44}insights {\k58}into
+Dialogue: 0,0:04:23.86,0:04:24.92,Live,,0,0,0,{\k14}the {\k42}evolving {\k34}world {\k16}of
+Dialogue: 0,0:04:24.92,0:04:25.50,Live,,0,0,0,{\k48}technology
