@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The native integration of video and audio processing in GPT-6.3 Astra signifies a critical step towards AI that can infer context and intent with human-like comprehension, moving beyond pattern recognition to a more holistic understanding of dynamic environments."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline includes specific claims about GPT-6.3 Astra's capabilities and implications that are not directly stated or inferable from the provided source text. For example, the outline mentions 'GPT"
+  },
+  "confidence": {
+    "score": 0.94,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

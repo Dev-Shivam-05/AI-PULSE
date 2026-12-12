@@ -1,0 +1,223 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.84,Live,,0,0,0,{\k12}If {\k12}you're {\k30}building {\k30}with
+Dialogue: 0,0:00:00.84,0:00:02.56,Live,,0,0,0,{\k18}AI {\k48}today {\k48}{\k12}this {\k46}changes
+Dialogue: 0,0:00:02.56,0:00:03.26,Live,,0,0,0,{\k60}everything
+Dialogue: 0,0:00:03.92,0:00:05.70,Live,,0,0,0,{\k30}Open {\k62}AI's {\k28}latest {\k48}model
+Dialogue: 0,0:00:05.98,0:00:08.06,Live,,0,0,0,{\k58}GPT {\k34}6 {\k56}3 {\k50}Astra
+Dialogue: 0,0:00:08.44,0:00:09.76,Live,,0,0,0,{\k10}can {\k24}now {\k52}natively {\k46}understand
+Dialogue: 0,0:00:09.76,0:00:11.60,Live,,0,0,0,{\k44}video {\k26}and {\k38}audio {\k50}{\k26}meaning
+Dialogue: 0,0:00:11.60,0:00:12.30,Live,,0,0,0,{\k26}you'll {\k10}be {\k20}able {\k14}to
+Dialogue: 0,0:00:12.30,0:00:13.68,Live,,0,0,0,{\k34}create {\k28}and {\k46}interact {\k30}with
+Dialogue: 0,0:00:13.68,0:00:15.14,Live,,0,0,0,{\k34}AI {\k36}in {\k18}ways {\k58}we've
+Dialogue: 0,0:00:15.14,0:00:17.22,Live,,0,0,0,{\k26}only {\k38}dreamed {\k22}of {\k40}{\k72}Previously
+Dialogue: 0,0:00:17.52,0:00:18.52,Live,,0,0,0,{\k22}AI {\k44}had {\k12}to {\k22}break
+Dialogue: 0,0:00:18.52,0:00:19.86,Live,,0,0,0,{\k30}down {\k42}video {\k24}and {\k38}audio
+Dialogue: 0,0:00:19.86,0:00:21.40,Live,,0,0,0,{\k32}into {\k36}still {\k52}images {\k34}and
+Dialogue: 0,0:00:21.40,0:00:24.26,Live,,0,0,0,{\k26}text {\k118}transcripts {\k44}{\k60}GPT {\k38}6
+Dialogue: 0,0:00:24.26,0:00:26.86,Live,,0,0,0,{\k56}3 {\k58}Astra {\k14}{\k32}however {\k56}{\k44}processes
+Dialogue: 0,0:00:26.86,0:00:28.86,Live,,0,0,0,{\k36}these {\k48}complex {\k42}inputs {\k64}directly
+Dialogue: 0,0:00:29.14,0:00:30.02,Live,,0,0,0,{\k40}giving {\k16}it {\k6}a {\k26}much
+Dialogue: 0,0:00:30.02,0:00:31.76,Live,,0,0,0,{\k42}richer {\k66}understanding {\k38}of {\k28}what's
+Dialogue: 0,0:00:31.76,0:00:33.76,Live,,0,0,0,{\k48}actually {\k52}happening {\k36}{\k26}This {\k38}direct
+Dialogue: 0,0:00:33.76,0:00:35.44,Live,,0,0,0,{\k70}processing {\k36}leads {\k26}to {\k36}significant
+Dialogue: 0,0:00:35.44,0:00:37.86,Live,,0,0,0,{\k74}performance {\k54}boosts {\k34}{\k54}especially {\k26}for
+Dialogue: 0,0:00:37.86,0:00:38.90,Live,,0,0,0,{\k44}creative {\k50}tasks
+Dialogue: 0,0:00:39.58,0:00:41.12,Live,,0,0,0,{\k42}Imagine {\k50}AI {\k42}that {\k20}not
+Dialogue: 0,0:00:41.12,0:00:41.96,Live,,0,0,0,{\k26}only {\k26}sees {\k14}a {\k18}tennis
+Dialogue: 0,0:00:41.96,0:00:43.58,Live,,0,0,0,{\k50}match {\k40}{\k8}but {\k34}also {\k30}hears
+Dialogue: 0,0:00:43.58,0:00:45.02,Live,,0,0,0,{\k22}the {\k54}satisfying {\k56}thwack {\k12}of
+Dialogue: 0,0:00:45.02,0:00:45.88,Live,,0,0,0,{\k10}the {\k24}ball {\k40}and {\k12}the
+Dialogue: 0,0:00:45.88,0:00:46.82,Live,,0,0,0,{\k22}grunts {\k14}of {\k10}the {\k38}players
+Dialogue: 0,0:00:47.26,0:00:49.20,Live,,0,0,0,{\k56}understanding {\k32}the {\k48}entire {\k48}event
+Dialogue: 0,0:00:49.58,0:00:50.70,Live,,0,0,0,{\k30}According {\k26}to {\k28}news {\k28}from
+Dialogue: 0,0:00:50.70,0:00:52.20,Live,,0,0,0,{\k14}The {\k34}Verge {\k62}{\k14}this {\k26}means
+Dialogue: 0,0:00:52.20,0:00:54.70,Live,,0,0,0,{\k92}GPT {\k46}6 {\k56}3 {\k56}Astra
+Dialogue: 0,0:00:54.70,0:00:56.28,Live,,0,0,0,{\k22}can {\k36}detect {\k40}subtle {\k60}changes
+Dialogue: 0,0:00:56.28,0:00:57.40,Live,,0,0,0,{\k22}in {\k8}a {\k56}speaker's {\k26}tone
+Dialogue: 0,0:00:57.40,0:00:59.36,Live,,0,0,0,{\k70}while {\k34}better {\k46}aligning {\k46}sounds
+Dialogue: 0,0:00:59.36,0:01:01.16,Live,,0,0,0,{\k32}with {\k48}actions {\k32}{\k62}It's {\k6}a
+Dialogue: 0,0:01:01.16,0:01:02.48,Live,,0,0,0,{\k22}leap {\k24}from {\k22}just {\k64}recognizing
+Dialogue: 0,0:01:02.48,0:01:05.52,Live,,0,0,0,{\k80}content {\k58}to {\k68}understanding {\k88}context
+Dialogue: 0,0:01:05.70,0:01:06.98,Live,,0,0,0,{\k26}And {\k8}the {\k58}strangest {\k26}part
+Dialogue: 0,0:01:07.42,0:01:08.26,Live,,0,0,0,{\k18}It’s {\k18}not {\k24}just {\k24}about
+Dialogue: 0,0:01:08.26,0:01:09.08,Live,,0,0,0,{\k72}understanding
+Dialogue: 0,0:01:09.76,0:01:11.08,Live,,0,0,0,{\k24}Open {\k34}AI {\k48}says {\k26}this
+Dialogue: 0,0:01:11.08,0:01:11.98,Live,,0,0,0,{\k18}new {\k32}model {\k22}is {\k18}much
+Dialogue: 0,0:01:11.98,0:01:13.46,Live,,0,0,0,{\k36}better {\k18}at {\k48}generating {\k46}and
+Dialogue: 0,0:01:13.46,0:01:15.14,Live,,0,0,0,{\k34}editing {\k50}videos {\k54}{\k18}and {\k12}it
+Dialogue: 0,0:01:15.14,0:01:16.14,Live,,0,0,0,{\k6}does {\k20}so {\k18}more {\k56}efficiently
+Dialogue: 0,0:01:16.14,0:01:17.78,Live,,0,0,0,{\k34}by {\k46}processing {\k46}video {\k38}frames
+Dialogue: 0,0:01:17.78,0:01:19.34,Live,,0,0,0,{\k54}together {\k34}{\k24}not {\k24}one {\k20}by
+Dialogue: 0,0:01:19.34,0:01:21.56,Live,,0,0,0,{\k34}one {\k44}{\k14}This {\k62}efficiency {\k68}translates
+Dialogue: 0,0:01:21.56,0:01:23.34,Live,,0,0,0,{\k54}directly {\k38}into {\k30}cost {\k56}savings
+Dialogue: 0,0:01:23.34,0:01:26.62,Live,,0,0,0,{\k100}Mia {\k58}Gleese {\k52}{\k30}open {\k88}AI's
+Dialogue: 0,0:01:26.62,0:01:28.30,Live,,0,0,0,{\k26}vice {\k50}president {\k18}of {\k64}research
+Dialogue: 0,0:01:28.52,0:01:29.74,Live,,0,0,0,{\k44}stated {\k36}during {\k16}a {\k26}press
+Dialogue: 0,0:01:29.74,0:01:30.98,Live,,0,0,0,{\k48}briefing {\k30}that {\k22}this {\k24}makes
+Dialogue: 0,0:01:30.98,0:01:32.98,Live,,0,0,0,{\k40}video {\k58}analysis {\k70}faster {\k32}and
+Dialogue: 0,0:01:32.98,0:01:34.66,Live,,0,0,0,{\k26}less {\k64}expensive {\k22}to {\k46}process
+Dialogue: 0,0:01:34.98,0:01:36.16,Live,,0,0,0,{\k28}But {\k30}here's {\k8}the {\k42}problem
+Dialogue: 0,0:01:36.62,0:01:37.30,Live,,0,0,0,{\k14}for {\k24}those {\k16}of {\k14}us
+Dialogue: 0,0:01:37.30,0:01:38.68,Live,,0,0,0,{\k16}who {\k12}are {\k36}building {\k74}complex
+Dialogue: 0,0:01:38.68,0:01:40.70,Live,,0,0,0,{\k30}AI {\k80}applications {\k62}{\k6}the {\k24}sheer
+Dialogue: 0,0:01:40.70,0:01:41.94,Live,,0,0,0,{\k30}rate {\k14}of {\k50}advancement {\k30}can
+Dialogue: 0,0:01:41.94,0:01:43.74,Live,,0,0,0,{\k14}be {\k58}overwhelming {\k58}{\k34}Is {\k16}this
+Dialogue: 0,0:01:43.74,0:01:45.50,Live,,0,0,0,{\k26}just {\k42}another {\k58}incremental {\k40}update
+Dialogue: 0,0:01:45.86,0:01:46.56,Live,,0,0,0,{\k24}or {\k24}is {\k10}it {\k12}a
+Dialogue: 0,0:01:46.56,0:01:48.66,Live,,0,0,0,{\k60}foundational {\k48}shift {\k46}{\k20}The {\k36}Verge
+Dialogue: 0,0:01:48.66,0:01:50.60,Live,,0,0,0,{\k44}reports {\k34}that {\k78}GPT {\k38}6
+Dialogue: 0,0:01:50.60,0:01:53.14,Live,,0,0,0,{\k60}3 {\k76}Astra's {\k52}improvements {\k66}extend
+Dialogue: 0,0:01:53.14,0:01:54.42,Live,,0,0,0,{\k40}beyond {\k78}multimedia
+Dialogue: 0,0:01:55.08,0:01:57.50,Live,,0,0,0,{\k16}Its {\k52}performance {\k64}encoding {\k58}{\k52}3D
+Dialogue: 0,0:01:57.50,0:01:59.36,Live,,0,0,0,{\k46}modeling {\k42}{\k10}and {\k48}engineering {\k40}is
+Dialogue: 0,0:01:59.36,0:02:02.28,Live,,0,0,0,{\k46}also {\k72}superior {\k58}{\k82}outperforming {\k34}benchmarks
+Dialogue: 0,0:02:02.28,0:02:04.40,Live,,0,0,0,{\k48}like {\k58}Gemini {\k40}4 {\k56}Neon
+Dialogue: 0,0:02:04.90,0:02:06.04,Live,,0,0,0,{\k2}and {\k42}Claude {\k28}Fable {\k42}5
+Dialogue: 0,0:02:06.04,0:02:08.12,Live,,0,0,0,{\k68}2 {\k30}on {\k64}agentic {\k46}performance
+Dialogue: 0,0:02:08.12,0:02:09.94,Live,,0,0,0,{\k54}tests {\k44}{\k32}So {\k38}if {\k14}you're
+Dialogue: 0,0:02:09.94,0:02:11.28,Live,,0,0,0,{\k8}a {\k44}developer {\k50}{\k12}this {\k20}means
+Dialogue: 0,0:02:11.28,0:02:12.74,Live,,0,0,0,{\k30}your {\k34}AI {\k60}agents {\k22}can
+Dialogue: 0,0:02:12.74,0:02:14.64,Live,,0,0,0,{\k30}handle {\k26}more {\k72}complex {\k24}{\k38}multi
+Dialogue: 0,0:02:14.64,0:02:16.16,Live,,0,0,0,{\k32}step {\k50}tasks {\k40}with {\k30}greater
+Dialogue: 0,0:02:16.16,0:02:16.84,Live,,0,0,0,{\k58}proficiency
+Dialogue: 0,0:02:17.48,0:02:18.58,Live,,0,0,0,{\k22}Think {\k10}of {\k32}building {\k46}AI
+Dialogue: 0,0:02:18.58,0:02:20.22,Live,,0,0,0,{\k74}assistants {\k32}that {\k16}can {\k42}truly
+Dialogue: 0,0:02:20.22,0:02:21.50,Live,,0,0,0,{\k44}reason {\k32}and {\k28}act {\k24}on
+Dialogue: 0,0:02:21.50,0:02:24.36,Live,,0,0,0,{\k40}intricate {\k72}instructions {\k40}{\k62}Furthermore {\k42}{\k30}open
+Dialogue: 0,0:02:24.36,0:02:25.76,Live,,0,0,0,{\k32}AI {\k60}claims {\k22}it's {\k26}simply
+Dialogue: 0,0:02:25.76,0:02:27.28,Live,,0,0,0,{\k40}better {\k18}at {\k54}understanding {\k40}what
+Dialogue: 0,0:02:27.28,0:02:28.14,Live,,0,0,0,{\k34}users {\k42}mean
+Dialogue: 0,0:02:28.92,0:02:30.52,Live,,0,0,0,{\k10}This {\k72}improved {\k50}clarity {\k28}in
+Dialogue: 0,0:02:30.52,0:02:32.70,Live,,0,0,0,{\k76}communication {\k42}{\k44}combined {\k36}with {\k20}its
+Dialogue: 0,0:02:32.70,0:02:35.20,Live,,0,0,0,{\k48}enhanced {\k62}processing {\k56}power {\k50}{\k34}promises
+Dialogue: 0,0:02:35.20,0:02:36.80,Live,,0,0,0,{\k26}a {\k22}more {\k48}intuitive {\k64}user
+Dialogue: 0,0:02:36.80,0:02:38.90,Live,,0,0,0,{\k72}experience {\k30}for {\k64}advanced {\k44}AI
+Dialogue: 0,0:02:38.90,0:02:40.82,Live,,0,0,0,{\k54}tools {\k38}{\k26}A {\k44}significant {\k30}new
+Dialogue: 0,0:02:40.82,0:02:42.14,Live,,0,0,0,{\k38}feature {\k38}is {\k14}the {\k42}persistent
+Dialogue: 0,0:02:42.14,0:02:43.70,Live,,0,0,0,{\k28}mode {\k26}in {\k56}Codex {\k46}and
+Dialogue: 0,0:02:43.70,0:02:46.02,Live,,0,0,0,{\k12}the {\k54}Responses {\k58}API {\k67}{\k41}This
+Dialogue: 0,0:02:46.02,0:02:48.26,Live,,0,0,0,{\k38}allows {\k88}GPT {\k42}6 {\k56}3
+Dialogue: 0,0:02:48.26,0:02:49.56,Live,,0,0,0,{\k54}Astra {\k38}to {\k22}work {\k16}on
+Dialogue: 0,0:02:49.56,0:02:51.18,Live,,0,0,0,{\k8}a {\k40}single {\k36}{\k42}complex {\k36}task
+Dialogue: 0,0:02:51.18,0:02:53.32,Live,,0,0,0,{\k36}for {\k42}extended {\k52}periods {\k54}{\k30}even
+Dialogue: 0,0:02:53.32,0:02:54.78,Live,,0,0,0,{\k24}over {\k54}24 {\k42}hours {\k26}if
+Dialogue: 0,0:02:54.78,0:02:56.54,Live,,0,0,0,{\k34}needed {\k38}{\k20}by {\k52}challenging {\k32}its
+Dialogue: 0,0:02:56.54,0:02:58.36,Live,,0,0,0,{\k26}own {\k48}assumptions {\k40}and {\k58}experimenting
+Dialogue: 0,0:02:58.74,0:03:00.36,Live,,0,0,0,{\k30}This {\k56}persistent {\k38}mode {\k38}is
+Dialogue: 0,0:03:00.36,0:03:01.56,Live,,0,0,0,{\k12}a {\k26}game {\k58}changer {\k24}for
+Dialogue: 0,0:03:01.56,0:03:03.12,Live,,0,0,0,{\k34}tasks {\k38}that {\k40}require {\k44}deep
+Dialogue: 0,0:03:03.12,0:03:04.80,Live,,0,0,0,{\k42}iteration {\k40}and {\k30}self {\k46}correction
+Dialogue: 0,0:03:05.24,0:03:07.40,Live,,0,0,0,{\k30}like {\k52}advanced {\k74}scientific {\k60}research
+Dialogue: 0,0:03:07.40,0:03:09.96,Live,,0,0,0,{\k80}simulations {\k64}or {\k54}complex {\k58}software
+Dialogue: 0,0:03:09.96,0:03:11.68,Live,,0,0,0,{\k50}debugging {\k54}{\k30}according {\k26}to {\k12}The
+Dialogue: 0,0:03:11.68,0:03:13.84,Live,,0,0,0,{\k52}Verge's {\k46}reporting {\k76}Now {\k24}{\k18}what
+Dialogue: 0,0:03:13.84,0:03:14.84,Live,,0,0,0,{\k26}doesn't {\k30}matter {\k22}as {\k22}much
+Dialogue: 0,0:03:14.84,0:03:15.80,Live,,0,0,0,{\k18}for {\k16}the {\k36}average {\k26}tech
+Dialogue: 0,0:03:15.80,0:03:18.04,Live,,0,0,0,{\k92}enthusiast {\k48}{\k18}While {\k40}open {\k26}AI
+Dialogue: 0,0:03:18.04,0:03:19.86,Live,,0,0,0,{\k64}also {\k48}discussed {\k24}its {\k46}security
+Dialogue: 0,0:03:19.86,0:03:21.82,Live,,0,0,0,{\k70}implications {\k64}and {\k36}risks {\k26}in
+Dialogue: 0,0:03:21.82,0:03:24.02,Live,,0,0,0,{\k52}biological {\k54}and {\k36}chemical {\k68}capabilities
+Dialogue: 0,0:03:24.46,0:03:25.22,Live,,0,0,0,{\k28}for {\k24}day {\k12}to {\k12}day
+Dialogue: 0,0:03:25.22,0:03:26.62,Live,,0,0,0,{\k40}use {\k36}{\k6}the {\k22}core {\k36}breakthrough
+Dialogue: 0,0:03:26.62,0:03:28.24,Live,,0,0,0,{\k34}is {\k14}its {\k52}enhanced {\k62}perception
+Dialogue: 0,0:03:28.24,0:03:29.84,Live,,0,0,0,{\k22}of {\k56}multimedia {\k64}and {\k18}its
+Dialogue: 0,0:03:29.84,0:03:31.66,Live,,0,0,0,{\k44}improved {\k56}performance {\k34}on {\k48}complex
+Dialogue: 0,0:03:31.66,0:03:34.26,Live,,0,0,0,{\k50}tasks {\k50}{\k72}GPT {\k36}6 {\k52}3
+Dialogue: 0,0:03:34.26,0:03:35.88,Live,,0,0,0,{\k58}Astra {\k24}is {\k34}available {\k46}now
+Dialogue: 0,0:03:35.88,0:03:38.36,Live,,0,0,0,{\k24}for {\k36}Plus {\k64}{\k18}Pro {\k60}{\k36}Business
+Dialogue: 0,0:03:38.90,0:03:40.42,Live,,0,0,0,{\k18}Edu {\k42}{\k4}and {\k38}Enterprise {\k50}users
+Dialogue: 0,0:03:40.42,0:03:42.08,Live,,0,0,0,{\k24}on {\k36}chat {\k82}GPT {\k24}and
+Dialogue: 0,0:03:42.08,0:03:44.60,Live,,0,0,0,{\k66}Codex {\k68}{\k30}Open {\k38}AI {\k50}is
+Dialogue: 0,0:03:44.60,0:03:46.04,Live,,0,0,0,{\k40}also {\k42}tripling {\k28}its {\k34}usage
+Dialogue: 0,0:03:46.04,0:03:47.46,Live,,0,0,0,{\k48}allowance {\k56}compared {\k28}to {\k10}the
+Dialogue: 0,0:03:47.46,0:03:49.72,Live,,0,0,0,{\k50}previous {\k80}GPT {\k38}6 {\k58}2
+Dialogue: 0,0:03:49.72,0:03:51.42,Live,,0,0,0,{\k54}Astra {\k36}{\k28}This {\k22}means {\k30}more
+Dialogue: 0,0:03:51.42,0:03:53.62,Live,,0,0,0,{\k46}power {\k34}{\k24}more {\k48}access {\k46}{\k22}and
+Dialogue: 0,0:03:53.62,0:03:55.10,Live,,0,0,0,{\k20}more {\k54}capabilities {\k32}for {\k42}businesses
+Dialogue: 0,0:03:55.10,0:03:56.42,Live,,0,0,0,{\k40}and {\k44}advanced {\k38}users
+Dialogue: 0,0:03:57.06,0:03:58.72,Live,,0,0,0,{\k14}The {\k60}implications {\k34}for {\k58}industries
+Dialogue: 0,0:03:58.72,0:04:00.38,Live,,0,0,0,{\k44}that {\k30}rely {\k30}on {\k62}analyzing
+Dialogue: 0,0:04:00.38,0:04:01.72,Live,,0,0,0,{\k38}vast {\k44}amounts {\k24}of {\k28}video
+Dialogue: 0,0:04:01.72,0:04:03.06,Live,,0,0,0,{\k24}and {\k26}audio {\k42}data {\k42}are
+Dialogue: 0,0:04:03.06,0:04:05.96,Live,,0,0,0,{\k36}immense {\k58}{\k50}Ultimately {\k46}{\k62}GPT {\k38}6
+Dialogue: 0,0:04:05.96,0:04:07.96,Live,,0,0,0,{\k56}3 {\k60}Astra {\k60}represents {\k24}a
+Dialogue: 0,0:04:07.96,0:04:10.10,Live,,0,0,0,{\k52}significant {\k66}stride {\k44}towards {\k52}AI
+Dialogue: 0,0:04:10.10,0:04:12.00,Live,,0,0,0,{\k58}that {\k14}can {\k44}truly {\k74}understand
+Dialogue: 0,0:04:12.00,0:04:13.36,Live,,0,0,0,{\k30}and {\k48}interpret {\k26}the {\k32}richness
+Dialogue: 0,0:04:13.36,0:04:14.72,Live,,0,0,0,{\k32}of {\k16}the {\k26}real {\k52}world
+Dialogue: 0,0:04:14.98,0:04:16.20,Live,,0,0,0,{\k30}not {\k26}just {\k22}its {\k44}digital
+Dialogue: 0,0:04:16.20,0:04:18.72,Live,,0,0,0,{\k62}components {\k58}{\k60}Subscribe {\k36}to {\k36}Tool
+Dialogue: 0,0:04:18.72,0:04:20.40,Live,,0,0,0,{\k62}Dojo {\k28}for {\k26}more {\k52}insights
+Dialogue: 0,0:04:20.40,0:04:21.60,Live,,0,0,0,{\k40}into {\k12}the {\k40}future {\k28}of
+Dialogue: 0,0:04:21.60,0:04:23.74,Live,,0,0,0,{\k38}AI {\k50}{\k46}Consider {\k24}the {\k56}implications
+Dialogue: 0,0:04:23.74,0:04:26.10,Live,,0,0,0,{\k34}for {\k40}content {\k56}moderation {\k58}{\k48}Instead
+Dialogue: 0,0:04:26.10,0:04:27.42,Live,,0,0,0,{\k16}of {\k16}just {\k48}flagging {\k42}keywords
+Dialogue: 0,0:04:27.86,0:04:29.60,Live,,0,0,0,{\k16}an {\k36}AI {\k44}like {\k78}GPT
+Dialogue: 0,0:04:29.60,0:04:31.60,Live,,0,0,0,{\k44}6 {\k54}3 {\k52}Astra {\k50}could
+Dialogue: 0,0:04:31.60,0:04:33.10,Live,,0,0,0,{\k48}analyze {\k26}the {\k32}visual {\k44}context
+Dialogue: 0,0:04:33.10,0:04:34.64,Live,,0,0,0,{\k32}of {\k10}a {\k34}video {\k78}alongside
+Dialogue: 0,0:04:34.64,0:04:36.46,Live,,0,0,0,{\k38}the {\k32}spoken {\k46}dialogue {\k66}to
+Dialogue: 0,0:04:36.46,0:04:37.94,Live,,0,0,0,{\k38}detect {\k44}nuanced {\k44}forms {\k22}of
+Dialogue: 0,0:04:37.94,0:04:39.56,Live,,0,0,0,{\k16}hate {\k42}speech {\k38}or {\k56}misinformation
+Dialogue: 0,0:04:39.92,0:04:41.28,Live,,0,0,0,{\k36}that {\k16}might {\k58}otherwise {\k26}slip
+Dialogue: 0,0:04:41.28,0:04:42.50,Live,,0,0,0,{\k36}through {\k28}{\k8}It {\k16}can {\k34}discern
+Dialogue: 0,0:04:42.50,0:04:44.78,Live,,0,0,0,{\k80}sarcasm {\k46}{\k26}irony {\k36}{\k30}and {\k10}the
+Dialogue: 0,0:04:44.78,0:04:46.18,Live,,0,0,0,{\k44}emotional {\k48}subtext {\k40}of {\k8}a
+Dialogue: 0,0:04:46.18,0:04:48.06,Live,,0,0,0,{\k70}conversation {\k56}{\k20}a {\k22}level {\k20}of
+Dialogue: 0,0:04:48.06,0:04:50.58,Live,,0,0,0,{\k58}understanding {\k78}previously {\k80}unattainable {\k36}for
+Dialogue: 0,0:04:50.58,0:04:52.96,Live,,0,0,0,{\k48}automated {\k66}systems {\k32}{\k26}For {\k56}developers
+Dialogue: 0,0:04:53.34,0:04:54.44,Live,,0,0,0,{\k26}this {\k36}opens {\k22}up {\k26}new
+Dialogue: 0,0:04:54.44,0:04:55.94,Live,,0,0,0,{\k46}avenues {\k30}for {\k40}creating {\k34}more
+Dialogue: 0,0:04:55.94,0:04:57.86,Live,,0,0,0,{\k76}responsive {\k28}and {\k48}context {\k40}aware
+Dialogue: 0,0:04:57.86,0:04:58.70,Live,,0,0,0,{\k74}applications
+Dialogue: 0,0:04:59.44,0:05:00.88,Live,,0,0,0,{\k44}Imagine {\k34}a {\k30}smart {\k36}home
+Dialogue: 0,0:05:00.88,0:05:02.40,Live,,0,0,0,{\k52}system {\k52}that {\k30}doesn't {\k18}just
+Dialogue: 0,0:05:02.40,0:05:03.58,Live,,0,0,0,{\k40}respond {\k28}to {\k28}turn {\k22}on
+Dialogue: 0,0:05:03.58,0:05:05.22,Live,,0,0,0,{\k12}the {\k30}lights {\k26}{\k42}but {\k54}understands
+Dialogue: 0,0:05:05.22,0:05:06.66,Live,,0,0,0,{\k34}the {\k42}intent {\k44}behind {\k24}it's
+Dialogue: 0,0:05:06.66,0:05:07.84,Live,,0,0,0,{\k24}getting {\k38}dark {\k28}in {\k28}here
+Dialogue: 0,0:05:07.84,0:05:09.86,Live,,0,0,0,{\k54}by {\k74}correlating {\k22}the {\k52}ambient
+Dialogue: 0,0:05:09.86,0:05:10.94,Live,,0,0,0,{\k34}light {\k38}levels {\k26}in {\k10}the
+Dialogue: 0,0:05:10.94,0:05:12.14,Live,,0,0,0,{\k34}video {\k38}feed {\k36}with {\k12}the
+Dialogue: 0,0:05:12.14,0:05:14.04,Live,,0,0,0,{\k38}spoken {\k46}phrase {\k52}{\k24}This {\k30}level
+Dialogue: 0,0:05:14.04,0:05:16.60,Live,,0,0,0,{\k20}of {\k56}contextual {\k64}awareness {\k106}dramatically
+Dialogue: 0,0:05:17.04,0:05:19.14,Live,,0,0,0,{\k54}enhances {\k50}user {\k76}experience {\k30}and
+Dialogue: 0,0:05:19.14,0:05:21.04,Live,,0,0,0,{\k52}utility {\k34}{\k26}The {\k42}efficiency {\k36}gains
+Dialogue: 0,0:05:21.04,0:05:22.46,Live,,0,0,0,{\k28}in {\k22}video {\k50}processing {\k42}are
+Dialogue: 0,0:05:22.46,0:05:25.28,Live,,0,0,0,{\k60}particularly {\k80}noteworthy {\k66}{\k50}Processing {\k26}video
+Dialogue: 0,0:05:25.28,0:05:27.92,Live,,0,0,0,{\k36}frames {\k78}individually {\k54}is {\k96}computationally
+Dialogue: 0,0:05:27.92,0:05:29.76,Live,,0,0,0,{\k58}expensive {\k42}and {\k28}time {\k46}consuming
+Dialogue: 0,0:05:30.08,0:05:31.84,Live,,0,0,0,{\k44}By {\k60}analyzing {\k42}frames {\k30}in
+Dialogue: 0,0:05:31.84,0:05:34.50,Live,,0,0,0,{\k54}conjunction {\k62}{\k60}GPT {\k38}6 {\k52}3
+Dialogue: 0,0:05:34.50,0:05:36.32,Live,,0,0,0,{\k54}Astra {\k24}can {\k44}identify {\k60}patterns
+Dialogue: 0,0:05:36.32,0:05:38.14,Live,,0,0,0,{\k36}and {\k46}changes {\k30}more {\k60}holistically
+Dialogue: 0,0:05:38.54,0:05:39.84,Live,,0,0,0,{\k32}leading {\k20}to {\k24}faster {\k44}rendering
+Dialogue: 0,0:05:40.32,0:05:42.16,Live,,0,0,0,{\k22}editing {\k34}{\k16}and {\k42}analysis {\k48}{\k22}This
+Dialogue: 0,0:05:42.16,0:05:43.24,Live,,0,0,0,{\k14}is {\k38}crucial {\k26}for {\k30}real
+Dialogue: 0,0:05:43.24,0:05:45.32,Live,,0,0,0,{\k30}time {\k70}applications {\k26}{\k44}like {\k38}live
+Dialogue: 0,0:05:45.32,0:05:47.56,Live,,0,0,0,{\k44}streaming {\k58}analysis {\k70}or {\k52}autonomous
+Dialogue: 0,0:05:47.56,0:05:49.60,Live,,0,0,0,{\k42}vehicle {\k46}perception {\k64}systems {\k20}{\k32}The
+Dialogue: 0,0:05:49.60,0:05:51.06,Live,,0,0,0,{\k42}Verge {\k46}highlights {\k32}that {\k26}this
+Dialogue: 0,0:05:51.06,0:05:53.54,Live,,0,0,0,{\k56}enhanced {\k90}understanding {\k52}also {\k50}impacts
+Dialogue: 0,0:05:53.54,0:05:56.72,Live,,0,0,0,{\k92}accessibility {\k60}{\k32}For {\k52}example {\k62}{\k20}AI
+Dialogue: 0,0:05:56.72,0:05:58.34,Live,,0,0,0,{\k48}can {\k28}now {\k54}generate {\k32}more
+Dialogue: 0,0:05:58.34,0:06:00.40,Live,,0,0,0,{\k62}accurate {\k26}and {\k74}contextually {\k44}relevant
+Dialogue: 0,0:06:00.40,0:06:02.32,Live,,0,0,0,{\k44}audio {\k56}descriptions {\k34}for {\k48}videos
+Dialogue: 0,0:06:02.72,0:06:04.18,Live,,0,0,0,{\k34}making {\k24}them {\k24}more {\k64}accessible
+Dialogue: 0,0:06:04.18,0:06:06.40,Live,,0,0,0,{\k30}to {\k50}visually {\k52}impaired {\k80}individuals
+Dialogue: 0,0:06:06.74,0:06:07.92,Live,,0,0,0,{\k12}It {\k12}can {\k36}also {\k58}provide
+Dialogue: 0,0:06:07.92,0:06:09.60,Live,,0,0,0,{\k42}real {\k36}time {\k46}sign {\k44}language
+Dialogue: 0,0:06:09.60,0:06:12.04,Live,,0,0,0,{\k76}translation {\k62}by {\k66}analyzing {\k40}both
+Dialogue: 0,0:06:12.04,0:06:13.68,Live,,0,0,0,{\k20}the {\k50}gestures {\k82}and {\k12}the
+Dialogue: 0,0:06:13.68,0:06:15.52,Live,,0,0,0,{\k38}spoken {\k48}words {\k88}simultaneously

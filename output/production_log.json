@@ -6889,5 +6889,52 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-12T06:23:39.229531",
+    "title": "GPT-6.3 Astra: Video & Audio AI Now Native",
+    "description": "OpenAI's GPT-6.3 Astra is here, and it fundamentally changes how AI interacts with the world. This new flagship model natively understands video and audio, not just text and static images. Imagine AI that can truly grasp the nuance of a spoken word combined with a visual cue, leading to massive performance gains for creative professionals, developers, and engineers. We break down what this means for your workflow and the future of AI development. This isn't just an upgrade; it's a new paradigm in AI perception. Get ready for AI that's faster, cheaper to analyze, and gets what you mean. #AI #OpenAI #Tech #GPT63Astra #ArtificialIntelligence #FutureTech #MachineLearning\n\nSource: https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra\n\nChapters:\n0:00 GPT-6.3 Astra Arrives\n1:08 Beyond Understanding\n2:12 Complex Agent Tasks\n3:16 Less Important Details\n4:23 Content Moderation Leap\n\n▶ Watch next: https://youtube.com/watch?v=OHDBy3Zsc4A",
+    "tags": [
+      "AI",
+      "OpenAI",
+      "GPT-6.3 Astra",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Video Analysis",
+      "Audio Analysis",
+      "Tech News",
+      "Future of AI",
+      "Generative AI",
+      "ai news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/GPT-63_Astra_Video__Audio_AI_Now_Native_20261212_060620_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261212_061300.mp4",
+      "output/shorts/short_1_20261212_061203.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261212_061047.jpg",
+    "youtube_url": "https://youtube.com/watch?v=K7pKq7RZDbw",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=LoNzelp90GA",
+      "https://youtube.com/watch?v=sO4IWPfcNRs"
+    ],
+    "shorts_meta": [
+      {
+        "title": "GPT-6.3 Astra: Video AI #Shorts",
+        "description": "Demonstration of GPT-6.3 Astra's native video processing capabilities.",
+        "instagram_caption": "🚀 See GPT-6.3 Astra in action! This AI model now handles video natively, showcasing advanced processing. Follow @tooldojo! #AI #GPT63Astra #VideoAI #ArtificialIntelligence #Tech #Innovation #MachineLearning #DeepLearning #AICapabilities #FutureOfAI #AIAssistant #AItools #GPT #AstraAI #VideoProcessing #NativeAI #AIdevelopment #TechDemo #DigitalArt #CreativeTech"
+      },
+      {
+        "title": "GPT-6.3 Astra: Audio AI Native #Shorts",
+        "description": "Showcasing GPT-6.3 Astra's native audio AI features.",
+        "instagram_caption": "🎧 Discover GPT-6.3 Astra's native audio AI. Experience its integrated audio processing power. Follow @tooldojo! #AI #GPT63Astra #AudioAI #ArtificialIntelligence #Tech #Innovation #MachineLearning #DeepLearning #AICapabilities #FutureOfAI #AIAssistant #AItools #GPT #AstraAI #AudioProcessing #NativeAI #AIdevelopment #TechDemo #SoundTech #GenerativeAI"
+      }
+    ],
+    "format": "news",
+    "status": "PUBLISHED"
   }
 ]
