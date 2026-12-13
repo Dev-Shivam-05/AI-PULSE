@@ -458,7 +458,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     had_filter = any(sc.get("filter") for sc in s["scenes"])
     scenes = []
     for sc in s["scenes"]:
-        narration = str(sc.get("narration", "")).strip()
+        narration = speakable(str(sc.get("narration", "")))
         vq = str(sc.get("visual_query", "")).strip() or "computer technology"
         vq = _concrete_query(vq)
         if narration:
@@ -1492,6 +1492,36 @@ Return ONLY the full corrected JSON (same schema)."""
     return script
 
 
+def speakable(narration: str) -> str:
+    """Narration the voice can read as written. Markdown emphasis was READ ALOUD and burned
+    into the captions ("AI asterisk with asterisk human", OHDBy3Zsc4A 3:52), and "A/B
+    testing" came out "a slash B" (2:00). Every engine reads the scene text, and captions
+    spell from it, so it is cleaned here, once, before any engine sees it."""
+    # only at a word's EDGE: faster_whisper and llama_cpp keep their underscores
+    t = re.sub(r"(?<!\w)[*_`~]+(?=\w)|(?<=[\w.,!?])[*_`~]+(?!\w)", "", str(narration or ""))
+    t = re.sub(r"(?<!\S)[*_`#~]+(?!\S)", " ", t)
+    # a pair of capitals joined by a slash (A/B, I/O): spoken as "A-B", never "slash"
+    t = re.sub(r"\b([A-Z])/([A-Z])\b", r"\1-\2", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+
+_CTA = re.compile(r"\bsubscribe\b", re.I)
+
+
+def closing_last(script: dict) -> dict:
+    """The scene carrying the subscribe line stays the LAST scene. An expand pass appended
+    new scenes after it (K7pKq7RZDbw: "Subscribe to ToolDojo" at 4:20, then 114 s more and
+    no ending), so the video never closed. Move it back to the end and renumber."""
+    scenes = script.get("scenes") or []
+    idx = [i for i, sc in enumerate(scenes) if _CTA.search(str(sc.get("narration", "")))]
+    if idx and idx[-1] != len(scenes) - 1:
+        scenes.append(scenes.pop(idx[-1]))
+        for n, sc in enumerate(scenes, 1):
+            sc["scene_num"] = n
+        print("  ↻ closing scene moved back to the end (subscribe line was mid-video)")
+    return script
+
+
 def enforce_length(script: dict, min_words: int) -> dict:
     words = sum(len(sc["narration"].split()) for sc in script["scenes"])
     if words >= min_words:
@@ -1500,7 +1530,8 @@ def enforce_length(script: dict, min_words: int) -> dict:
         prompt = f"""This YouTube script is too short ({words} words; it needs {min_words}+ to hit the
 target watch time). Expand it by DEEPENING scenes (real examples, mechanisms, implications) — not
 padding. {_KEEP_QUOTES} Keep the same JSON schema, hooks, and visual_query values; add 2-4 new scenes with fresh
-visual_query values where depth is missing. Never invent numbers.
+visual_query values where depth is missing. New scenes go BEFORE the final scene: the final scene
+(takeaway, question, subscribe) stays last and unchanged. Never invent numbers.
 
 SCRIPT:
 {json.dumps({k: script[k] for k in ('title', 'thumb_text', 'description', 'tags', 'scenes')}, ensure_ascii=False)}
@@ -1513,7 +1544,7 @@ Return ONLY the full expanded JSON (same schema)."""
             if new_words > words:
                 _carry_over(script, bigger)
                 print(f"  ✍️  Expanded {words} -> {new_words} words.")
-                return bigger
+                return closing_last(bigger)
     except Exception as e:
         print(f"   ⚠️ length pass skipped: {e}")
     return script
@@ -1632,11 +1663,15 @@ def synthesize_voice(narration: str, script: dict | None = None):
                 print(f"  🎙️  Two-voice narration ({len(segs)} turns)...")
                 out = tts_kokoro.synth_multi(segs, str(fv.TEMP / "voice.wav"))
                 if out:
+                    tts_gemini.master(out)          # same -16 LUFS as the Gemini narrator
                     tts_gemini.log_engine("kokoro", voice="two-voice")
                     return out, None
             print(f"  🎙️  Kokoro voice '{fv.KOKORO_VOICE}' (free, neural, local)...")
             out = tts_kokoro.synth(narration, str(fv.TEMP / "voice.wav"))
             if out:
+                # the published Kokoro videos played at -22 LUFS, so the logo sting came in
+                # 7-8 LU over the voice; one gain to the repo target, fail soft
+                tts_gemini.master(out)
                 tts_gemini.log_engine("kokoro", voice=str(fv.KOKORO_VOICE))
                 return out, None
         print("   ⚠️ Kokoro unavailable — falling back to edge-tts.")
