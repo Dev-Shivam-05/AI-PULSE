@@ -54,3 +54,24 @@ per-minute limit; `tts_gemini` now waits once (`RATE_WAIT_S`) before it drops to
   session: the "listening" column is a second model, as in Sitara's audition. The owner's ear
   decides. To swap the voice, set `gemini_voice_name` (and `gemini_voice_b`) in config.json; no
   code change is needed.
+
+## Full-model retake of the two female voices (for the FEMALE option)
+
+callirrhoe and en-us-assistant-1 were first answered by the lite model, so both were made again on
+gemini-3.8-flash-tts only (same spoken text, same style line, same chain); the four full-model takes
+above were reused unchanged and everything was measured and judged again.
+
+| voice | score | human | warm | clarity | pitch span (st) | speed variation | words/s speaking | LUFS | longest silence (s) | listener's robot signs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| callirrhoe | 78 | 8 | 7 | 0.98 | 10.3 | 0.12 | 3.13 | -15.9 | 0.48 | none |
+| en-us-assistant-1 | 78 | 8 | 7 | 0.99 | 10.1 | 0.11 | 2.81 | -15.9 | 0.47 | "small glitched emphasis on word 'AI'" |
+
+- **Female narrator, if the owner picks FEMALE: callirrhoe.** Same score; no robot sign, while
+  en-us-assistant-1's one glitch is on "AI", the word this channel says most (Whisper heard its
+  "an AI" as "in AI"). callirrhoe's 3.13 words/s is also nearest the pace the word budget was
+  measured on (techagent-10, 3.01).
+- **The listening mark is noisy.** The same unchanged files scored differently in this second
+  judging (en-us-techagent-10 80 -> 76, en-us-assistant-3 77 -> 85). Differences of a few points
+  between voices mean nothing; the owner's ear decides.
+- With callirrhoe as narrator, a two-voice news script pairs it with en-us-assistant-1 (`gemini_voice_b`),
+  so both news voices are female. Set `gemini_voice_b` to `en-us-techagent-10` to keep a male/female pair.

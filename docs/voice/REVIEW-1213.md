@@ -27,3 +27,16 @@ frames at word starts and every 20 s. Evidence files are in `E:\House\E\Temp\voi
 
 Caption timing was checked at 24 word starts and was within about 0.1 s every time: not a problem.
 No silence over 1.0 s was found in any of the three (silencedetect -40 dB, 0.8 s).
+
+## Review of dabd351 (2026-12-13): fixes made before merge
+
+| Finding | Fix | Test |
+|---|---|---|
+| The cut-off gate (0.2 s per word) passed a take at 56 % of its length; scenes were then timed on missing words and the video ended early | `tts_gemini.word_timings` refuses the take when Whisper hears fewer than `HEARD_SHARE` (0.8) of the words the narrator was given; Kokoro speaks and the log says `cut-off take: heard N of M words` | 60 % take -> Kokoro, 85 % take -> Gemini |
+| The scaled budget (699-1015 words) is set before any audio exists; when Gemini then fails, Kokoro reads up to 1015 words at 2.5 w/s = 6:46 | `ai_pipeline.word_budget` scales only the floor: 699-900 with Gemini (4:08-5:19), 620-900 with Kokoro. The longest script the budget allows is 900 words = 6:00 on Kokoro, whoever speaks it | every format: cap / 2.5 <= 360 s |
+| Gemini switched on by the merge itself | `"gemini_voice": false` in config.json and config.example.json; the switch is a separate one-line commit (branch `feat/voice-human-on-1213`, female variant `feat/voice-female-on-1213`) | flag is a plain bool, example is off |
+| `closing_last` moved any scene with "subscribe", e.g. "subscribe to the Pro plan" | `_CTA` matches the channel's sign-off only, not "subscribe to the/a/an ..." or a sentence about a plan, tier, subscription, newsletter, feed or API | Pro-plan scene stays, real ending moves |
+| `pcm_from` took any non-WAV bytes as speech | bare audio needs mime `audio/L16` or `pcm` and an even byte count, else ValueError (the call counts as failed) | mpeg / json / empty type refused, torn sample refused |
+| Mastering gain unbounded on a near-silent take | `gain_to_target` clamps to +/-`MAX_GAIN_DB` (20 dB) | -70 LUFS -> +20 dB |
+| A 5xx on a later chunk finished the video on the lite model (two voices in one video) | `_run` speaks the whole video on ONE model; a failed chunk restarts the video on the next model. The cache key includes the model; the rewrite is not asked twice | 503 on chunk 2 -> both chunks on lite |
+| "A/B" rule turned N/A and URL paths into "N-A" | no change for N/A, or when the pair is part of a URL or path | N/A, github.com/A/B, /v1/X/Y unchanged |
