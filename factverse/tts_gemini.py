@@ -49,7 +49,10 @@ MAX_BYTES = 60 * 1024 * 1024       # one chunk is ~4 MB of base64 per 1.5 min
 DEADLINE_S = 180.0                 # wall clock per call: requests' timeout is not a deadline
 CHUNK_CHARS = 2500                 # ~2.5 min of speech; long takes drift
 RATE_WAIT_S = 35.0                 # one wait after a 429 (per-minute limit) before the next model
-CACHE_VERSION = "1213.1"           # bump when the rewrite or the request shape changes
+CACHE_VERSION = "1213.2"           # bump when the rewrite or the request shape changes
+# Whisper must hear at least this share of the words the narrator was given, or the take was
+# cut off mid-chunk (review 12-13: _speak's 0.2 s/word floor alone passes a 56 % take).
+HEARD_SHARE = 0.8
 
 # ONE short style line, the same for every paragraph (Sitara: "a SHORT style line").
 STYLE = "relaxed and warm, a little quick, natural uneven pauses, like explaining tech to a friend"
@@ -76,6 +79,7 @@ MASTER = "highpass=f=70,acompressor=threshold=-16dB:ratio=1.6:attack=15:release=
 # spliced into the same video to I=-16, so the narrator is mastered to the same level.
 TARGET_LUFS = -16.0
 LIMITER_LOSS = 0.4                 # the limiter shaves about this much off the gain
+MAX_GAIN_DB = 20.0                 # a near-silent or garbled take must not be blown up to -16
 
 _exhausted: set = set()            # (model, key index) that answered 429 in this process
 _last: dict = {}
@@ -173,6 +177,11 @@ def loudness(report: str) -> float:
     return float(re.findall(r"^\s*I:\s*(-?[\d.]+) LUFS", report, re.M)[-1])
 
 
+def gain_to_target(lufs: float) -> float:
+    """dB that brings a take measured at `lufs` to the target, never more than +/-MAX_GAIN_DB. PURE."""
+    return max(-MAX_GAIN_DB, min(MAX_GAIN_DB, TARGET_LUFS + LIMITER_LOSS - lufs))
+
+
 def master(wav: str) -> bool:
     """Master in place. False keeps the raw take: a finish filter must never cost the video."""
     mid, out = f"{wav}.mid.wav", f"{wav}.master.wav"
@@ -180,7 +189,7 @@ def master(wav: str) -> bool:
         subprocess.run(master_args(wav, mid), capture_output=True, check=True, timeout=600)
         report = subprocess.run([fv.FFMPEG or "ffmpeg", "-nostdin", "-hide_banner", "-i", mid, "-af", "ebur128",
                                  "-f", "null", "-"], capture_output=True, check=True, timeout=600).stderr
-        gain = TARGET_LUFS + LIMITER_LOSS - loudness(report.decode("utf-8", "replace"))
+        gain = gain_to_target(loudness(report.decode("utf-8", "replace")))
         subprocess.run(level_args(mid, out, gain), capture_output=True, check=True, timeout=600)
         os.replace(out, wav)
         return True
@@ -193,9 +202,15 @@ def master(wav: str) -> bool:
                 os.remove(p)
 
 
-def pcm_from(audio: bytes) -> bytes:
-    """24 kHz mono s16 frames from a WAV answer or from bare L16."""
+def pcm_from(audio: bytes, mime: str = "") -> bytes:
+    """24 kHz mono s16 frames from a WAV answer or from bare L16. Anything else (an mp3, a
+    JSON error body, a torn frame) raises, so it is never joined into the narration as noise."""
     if audio[:4] != b"RIFF":
+        m = str(mime or "").lower()
+        if not ("audio/l16" in m or "pcm" in m):
+            raise ValueError("unexpected audio type")
+        if len(audio) % 2:
+            raise ValueError("odd byte count for 16-bit audio")
         return audio
     with wave.open(io.BytesIO(audio)) as w:
         if (w.getframerate(), w.getnchannels(), w.getsampwidth()) != (RATE_HZ, 1, 2):
@@ -221,17 +236,18 @@ def _post(parts: list, voice: str, model: str, key: str, voices: dict | None = N
     if cand.get("finishReason") not in (None, "STOP"):
         return 200, None
     for part in (cand.get("content") or {}).get("parts") or []:
-        data = (part.get("inlineData") or {}).get("data")
-        if data:
-            return 200, pcm_from(base64.b64decode(data))
+        inline = part.get("inlineData") or {}
+        if inline.get("data"):
+            return 200, pcm_from(base64.b64decode(inline["data"]), inline.get("mimeType", ""))
     return 200, None
 
 
-def _speak(parts: list, voice: str, stats: dict, voices: dict | None = None) -> bytes:
-    """One chunk: every model on every key until one answers with believable audio."""
+def _speak(parts: list, voice: str, stats: dict, voices: dict | None = None, models=None) -> bytes:
+    """One chunk: every model in `models` (default MODELS) on every key until one answers
+    with believable audio."""
     words = sum(len(text.split()) for text, _, _ in parts)
     errors = []
-    for model in MODELS:
+    for model in models or MODELS:
         for i, key in enumerate(keys()):
             if (model, i) in _exhausted:
                 errors.append(f"{model} 429")
@@ -285,29 +301,50 @@ def _run(pieces: list, out_wav: str, lang: str, voice: str, style: str, stats: d
          voices: dict | None = None):
     """Rewrite, speak and join `pieces` (chunks of paragraphs). Fills stats["scenes"] with
     the spoken text of every paragraph, in order, so the caller can time scenes and spell
-    captions from the words actually said."""
+    captions from the words actually said.
+    The whole video is spoken by ONE model: if a later chunk fails on the model that spoke the
+    first ones (a 5xx, a cut-off, a 429 after the wait), the video starts again on the next
+    model instead of finishing with a second model's voice halfway through."""
     if not pieces:
         raise RuntimeError("empty script")
     if not keys():
         raise RuntimeError("no Gemini key")
+    rewritten: dict = {}                  # piece -> (say, how): a redo does not ask the rewrite again
+    errors = []
+    for model in MODELS:
+        try:
+            return _run_on(model, pieces, out_wav, lang, voice, style, stats, voices, rewritten)
+        except RuntimeError as exc:
+            errors.append(str(exc))
+            stats.setdefault("redo", []).append(model)
+    raise RuntimeError("; ".join(errors)[-200:])
+
+
+def _run_on(model: str, pieces: list, out_wav: str, lang: str, voice: str, style: str, stats: dict,
+            voices: dict | None, rewritten: dict):
     frames, said = [], []
+    stats["models"] = []
+    where = ("2v" if voices else "1v") + "|" + model      # a cached chunk belongs to its model
     for piece in pieces:
-        where = "2v" if voices else "1v"
         cached = cache_path(piece, lang, voice + "|" + voice_b() if voices else voice, style, where)
         if cached.exists() and cached.stat().st_size > 1000 and cached.with_suffix(".txt").exists():
             frames.append(pcm_from(cached.read_bytes()))
             said.append(cached.with_suffix(".txt").read_text(encoding="utf-8"))
             stats["cached"] += 1
+            stats["model"] = model
+            stats["models"].append(model)
             continue
 
         def ask(prompt):
             stats["rewrite_calls"] += 1
             return _ask(prompt)
 
-        say, how = spoken.spoken(piece, lang, ask)
-        stats["rewrite"].append(how)
+        if piece not in rewritten:
+            rewritten[piece] = spoken.spoken(piece, lang, ask)
+            stats["rewrite"].append(rewritten[piece][1])
+        say, how = rewritten[piece]
         parts = turns_to_parts(say, style) if voices else paragraphs_to_parts(say, style)
-        pcm = _speak(parts, voice, stats, voices)
+        pcm = _speak(parts, voice, stats, voices, models=(model,))
         if how == "model" or lang == "en":
             cached.parent.mkdir(parents=True, exist_ok=True)
             tmp = f"{cached}.tmp"
@@ -395,6 +432,14 @@ def word_timings(wav: str) -> list:
             words = captions.transcribe_words(_decode(wav))
         except Exception as exc:  # noqa: BLE001 - fail soft
             print(f"   ⚠️ could not time the Gemini audio ({type(exc).__name__})")
+    expected = sum(len(s.split()) for s in _last.get("scenes") or [])
+    if words and expected and len(words) < HEARD_SHARE * expected:
+        # a 200/STOP answer can still stop mid-chunk. _speak's 0.2 s/word floor lets a take
+        # through at 56 % of its length (real speech is ~0.36 s/word); the scenes would then be
+        # timed on missing words and the video would end early. Count what was actually said.
+        _last["reason"] = f"cut-off take: heard {len(words)} of {expected} words"
+        print(f"   ⚠️ {_last['reason']} — using Kokoro.")
+        words = []
     _last["spoke"] = bool(words)           # False: the video goes out with Kokoro
     return words
 

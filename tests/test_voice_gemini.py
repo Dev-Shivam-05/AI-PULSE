@@ -1,4 +1,5 @@
-"""The Gemini narrator (flag `gemini_voice`, ON since 2026-12-13): Sitara's method (spoken
+"""The Gemini narrator (flag `gemini_voice`, OFF in the committed config until the owner picks
+the voice; the switch is its own one-line commit): Sitara's method (spoken
 rewrite + one short style line + auditioned voice), Kokoro fallback, word budget, cache.
 No network, no ffmpeg."""
 import json
@@ -12,6 +13,11 @@ from factverse import config as fv
 from factverse import tts_gemini as tg
 
 SECOND = b"\x01\x00" * tg.RATE_HZ
+
+
+def _heard(text):
+    """Whisper's answer for a take that said every word of `text`."""
+    return [(i * 0.3, i * 0.3 + 0.25, w) for i, w in enumerate(text.split())]
 
 
 @pytest.fixture
@@ -195,9 +201,13 @@ def test_gemini_voice_and_overrides(monkeypatch):
     assert tg.profile("en")[0] == "Kore"
 
 
-def test_gemini_flag_is_on_in_the_committed_config():
-    cfg = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text(encoding="utf-8"))
-    assert cfg["gemini_voice"] is True and cfg["tts_provider"] == "kokoro"     # kokoro = the fallback
+def test_gemini_flag_is_a_plain_switch_and_off_by_default():
+    root = Path(__file__).resolve().parent.parent
+    cfg = json.loads((root / "config.json").read_text(encoding="utf-8"))
+    example = json.loads((root / "config.example.json").read_text(encoding="utf-8"))
+    # merging the branch changes nothing; switching on is one line in config.json
+    assert isinstance(cfg["gemini_voice"], bool) and cfg["tts_provider"] == "kokoro"   # kokoro = the fallback
+    assert example["gemini_voice"] is False
 
 
 def test_gemini_keys_take_the_comma_list_first(monkeypatch):
@@ -311,9 +321,9 @@ def _kokoro_only(monkeypatch, tmp_path):
 
 
 def test_gemini_speaks_the_video_and_is_logged(gem, monkeypatch, tmp_path):
-    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 0.4, "hello")])
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: _heard("Hello there friend."))
     audio, words = ap.synthesize_voice("Hello there friend.", {"scenes": []})
-    assert audio.endswith("voice.wav") and words == [(0.0, 0.4, "hello")] and len(gem) == 1
+    assert audio.endswith("voice.wav") and words == _heard("Hello there friend.") and len(gem) == 1
     row = _log(tmp_path)[-1]
     assert row["engine"] == "gemini" and row["voice"] == tg.VOICE_A and row["model"] == tg.MODELS[0]
 
@@ -344,7 +354,7 @@ def test_gemini_flag_off_never_reaches_gemini(gem, monkeypatch, tmp_path):
 
 
 def test_gemini_two_voice_script_uses_two_speaker_mode(gem, monkeypatch, tmp_path):
-    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 0.4, "hi")])
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: _heard("Hi there. Hello. Bye."))
     script = {"scenes": [{"speaker": "a", "narration": "Hi there."}, {"speaker": "b", "narration": "Hello."},
                          {"speaker": "a", "narration": "Bye."}]}
     audio, words = ap.synthesize_voice("Hi there. . . . Hello. . . . Bye.", script)
@@ -397,14 +407,121 @@ def test_word_budget_is_unchanged_for_kokoro(monkeypatch):
     assert ap.word_budget("news") == (620, 900) and ap.word_budget("tool") == (600, 900)
 
 
-def test_word_budget_scales_with_the_gemini_voice_speed(gem):
+def test_word_budget_scales_only_the_floor_with_the_gemini_voice_speed(gem):
     lo, hi = ap.word_budget("evergreen")
     scale = tg.WORDS_PER_S / tg.KOKORO_WORDS_PER_S
-    assert (lo, hi) == (round(620 * scale), round(900 * scale)) == (699, 1015)
-    # the runtime band the budget stands for (4:00-6:00 at Kokoro's 150 wpm) is kept
-    assert abs(lo / tg.WORDS_PER_S - 620 / 2.5) < 1 and abs(hi / tg.WORDS_PER_S - 900 / 2.5) < 1
+    assert (lo, hi) == (round(620 * scale), 900) == (699, 900)
+    # Gemini never runs under the old 4:08 floor
+    assert lo / tg.WORDS_PER_S >= 620 / 2.5 - 1
+
+
+@pytest.mark.parametrize("fmt", ["news", "evergreen", "roundup", "tool", "debate"])
+def test_word_budget_kokoro_fallback_never_runs_past_six_minutes(gem, fmt):
+    """Review 12-13: the budget is set before any audio exists. On a rate-limited day Gemini
+    fails AFTER the script was written to Gemini's budget and Kokoro reads it at 2.5 words/s:
+    the longest script the budget allows must still fit the old 4:08-6:00 band."""
+    lo, hi = ap.word_budget(fmt)
+    assert hi / tg.KOKORO_WORDS_PER_S <= 6 * 60          # 900 words = 6:00 exactly
+    assert lo / tg.KOKORO_WORDS_PER_S >= 600 / 2.5       # and never under the Kokoro floor
+    assert lo <= hi
 
 
 def test_word_budget_falls_back_to_kokoro_when_there_is_no_key(gem, monkeypatch):
     monkeypatch.setattr(fv, "GEMINI_KEY", "")
     assert ap.word_budget("news") == (620, 900)
+
+
+# --------------------------------------------------- review 12-13 fixes ----
+TWENTY = " ".join(f"word{i}" for i in range(20)) + "."
+
+
+@pytest.mark.parametrize("heard, engine", [(12, "gemini-failed"), (17, "gemini")])
+def test_gemini_cut_off_take_is_caught_by_the_words_heard(gem, monkeypatch, tmp_path, heard, engine):
+    """A 200/STOP answer that stopped at 60 % passes _speak's 0.2 s/word floor; Whisper hears
+    12 of 20 words and Kokoro speaks. 85 % (17 of 20, a few words merged by Whisper) is kept."""
+    kokoro = _kokoro_only(monkeypatch, tmp_path)
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: _heard(TWENTY)[:heard])
+    audio, words = ap.synthesize_voice(TWENTY, {"scenes": []})
+    row = [r for r in _log(tmp_path) if r["engine"].startswith("gemini")][-1]
+    assert row["engine"] == engine
+    if engine == "gemini":
+        assert len(words) == 17 and not kokoro
+    else:
+        assert words is None and kokoro and row["reason"] == "cut-off take: heard 12 of 20 words"
+
+
+def test_gemini_heard_share_is_eighty_percent():
+    assert tg.HEARD_SHARE == 0.8
+
+
+def test_gemini_a_later_chunk_failing_redoes_the_whole_video_on_one_model(gem, monkeypatch, tmp_path):
+    monkeypatch.setenv("GEMINI_CHUNK_CHARS", "30")
+    asked = []
+
+    def post(parts, voice, model, key, voices=None):
+        asked.append((model, parts[0][0]))
+        if model == tg.MODELS[0] and "second" in parts[0][0]:
+            return 503, None
+        return 200, SECOND * 5
+
+    monkeypatch.setattr(tg, "_post", post)
+    assert tg.synth("The first sentence here. The second sentence here.", str(tmp_path / "v.wav"))
+    g = tg.last()
+    # chunk 1 was made on the full model, chunk 2 failed there: BOTH were made again on lite
+    assert g["model"] == tg.MODELS[1] and g["models"] == [tg.MODELS[1]] * 2 and g["redo"] == [tg.MODELS[0]]
+    assert [m for m, _ in asked] == [tg.MODELS[0], tg.MODELS[0], tg.MODELS[1], tg.MODELS[1]]
+
+
+def test_gemini_cache_is_per_model(gem, monkeypatch, tmp_path):
+    assert tg.synth("Same words both times.", str(tmp_path / "v.wav"))
+    flash = tg.cache_path("Same words both times.", "en", tg.VOICE_A, tg.STYLE, "1v|" + tg.MODELS[0])
+    lite = tg.cache_path("Same words both times.", "en", tg.VOICE_A, tg.STYLE, "1v|" + tg.MODELS[1])
+    assert flash.exists() and not lite.exists()
+
+
+@pytest.mark.parametrize("mime", ["audio/L16;codec=pcm;rate=24000", "audio/pcm"])
+def test_gemini_bare_pcm_needs_an_l16_type_and_whole_samples(mime):
+    assert tg.pcm_from(b"\x01\x00\x02\x00", mime) == b"\x01\x00\x02\x00"
+    with pytest.raises(ValueError):
+        tg.pcm_from(b"\x01\x00\x02", mime)                      # torn sample
+
+
+@pytest.mark.parametrize("mime", ["audio/mpeg", "application/json", ""])
+def test_gemini_other_audio_types_are_refused(mime):
+    with pytest.raises(ValueError):
+        tg.pcm_from(b"ID3\x04\x00\x00", mime)
+
+
+def test_gemini_wav_answer_is_read_whatever_the_type(tmp_path):
+    wav = tmp_path / "a.wav"
+    tg._write_wav(str(wav), SECOND)
+    assert tg.pcm_from(wav.read_bytes(), "audio/wav") == SECOND
+
+
+def test_gemini_post_hands_the_mime_type_to_pcm_from(monkeypatch):
+    import base64
+    import requests
+
+    body = json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [
+        {"inlineData": {"mimeType": "audio/mpeg", "data": base64.b64encode(b"ID3xx").decode()}}]}}]}).encode()
+
+    class Resp:
+        status_code = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def iter_content(self, n):
+            yield body
+
+    monkeypatch.setattr(requests, "post", lambda *a, **k: Resp())
+    with pytest.raises(ValueError):
+        tg._post([("Hi.", tg.STYLE, "")], tg.VOICE_A, tg.MODELS[0], "k")
+
+
+@pytest.mark.parametrize("lufs, gain", [(-70.0, 20.0), (-36.4, 20.0), (-22.4, 6.8), (-15.6, 0.0), (10.0, -20.0)])
+def test_gemini_mastering_gain_is_clamped(lufs, gain):
+    assert tg.gain_to_target(lufs) == pytest.approx(gain)

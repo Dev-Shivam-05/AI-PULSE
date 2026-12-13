@@ -1500,12 +1500,26 @@ def speakable(narration: str) -> str:
     # only at a word's EDGE: faster_whisper and llama_cpp keep their underscores
     t = re.sub(r"(?<!\w)[*_`~]+(?=\w)|(?<=[\w.,!?])[*_`~]+(?!\w)", "", str(narration or ""))
     t = re.sub(r"(?<!\S)[*_`#~]+(?!\S)", " ", t)
-    # a pair of capitals joined by a slash (A/B, I/O): spoken as "A-B", never "slash"
-    t = re.sub(r"\b([A-Z])/([A-Z])\b", r"\1-\2", t)
+    # a pair of capitals joined by a slash (A/B, I/O): spoken as "A-B", never "slash". Not
+    # N/A (a word, not a pair) and not a piece of a URL or path (github.com/A/B, /v1/X/Y).
+    t = re.sub(r"(?<![\w/.:\-])(?!N/A\b)([A-Z])/([A-Z])(?![\w/])", r"\1-\2", t)
     return re.sub(r"[ \t]{2,}", " ", t).strip()
 
 
-_CTA = re.compile(r"\bsubscribe\b", re.I)
+# the channel's sign-off: "subscribe for more", "hit subscribe", "subscribe to ToolDojo".
+# Not a product's plan ("subscribe to the Pro plan", "subscribe to a tier"): a scene that
+# explains pricing is not the ending and must stay where the writer put it.
+_CTA = re.compile(r"\bsubscribe\b(?!\s+to\s+(?:the|a|an|its|their|this|that|his|her|any|one)\b)"
+                  r"(?![^.!?]*\b(?:plan|tier|subscription|newsletter|feed|api)\b)", re.I)
+
+
+def closing_scene(scenes: list) -> int | None:
+    """Index of the closing scene: the LAST scene that carries the channel's sign-off, or
+    None. A product's subscription ("subscribe to the Pro plan") is not a sign-off."""
+    for i in range(len(scenes) - 1, -1, -1):
+        if _CTA.search(str(scenes[i].get("narration", ""))):
+            return i
+    return None
 
 
 def closing_last(script: dict) -> dict:
@@ -1513,9 +1527,9 @@ def closing_last(script: dict) -> dict:
     new scenes after it (K7pKq7RZDbw: "Subscribe to ToolDojo" at 4:20, then 114 s more and
     no ending), so the video never closed. Move it back to the end and renumber."""
     scenes = script.get("scenes") or []
-    idx = [i for i, sc in enumerate(scenes) if _CTA.search(str(sc.get("narration", "")))]
-    if idx and idx[-1] != len(scenes) - 1:
-        scenes.append(scenes.pop(idx[-1]))
+    end = closing_scene(scenes)
+    if end is not None and end != len(scenes) - 1:
+        scenes.append(scenes.pop(end))
         for n, sc in enumerate(scenes, 1):
             sc["scene_num"] = n
         print("  ↻ closing scene moved back to the end (subscribe line was mid-video)")
@@ -2203,8 +2217,12 @@ def word_budget(fmt: str) -> tuple:
     """(min, max) words for this run's narrator. The runtime band is what the budget means,
     so a faster voice gets proportionally more words (CLAUDE.md: word budgets are a
     property of the voice). Kokoro and the default keep 620 / 900 exactly."""
-    scale = tts_gemini.words_per_s() / BUDGET_WPS
-    return round(MIN_WORDS.get(fmt, 620) * scale), round(MAX_WORDS * scale)
+    # Only the FLOOR scales. The budget is set before any audio exists, and when Gemini then
+    # fails (a rate-limited day) Kokoro reads the same words at 2.5 words/s: a scaled cap of
+    # 1015 words would run 6:46. With the cap left at 900 the fallback stays inside Kokoro's
+    # old 4:08-6:00 band, and Gemini reads 699-900 words in 4:08-5:19.
+    scale = max(1.0, tts_gemini.words_per_s() / BUDGET_WPS)
+    return min(round(MIN_WORDS.get(fmt, 620) * scale), MAX_WORDS), MAX_WORDS
 MAX_OVERLAP = 0.08
 
 # binge sequencing: every long-form belongs to exactly one topic playlist

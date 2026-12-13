@@ -26,6 +26,11 @@ def test_fix1213_markdown_and_letter_slashes_are_not_read_aloud(raw, said):
     "It is on github.com/zai-org/ZCode today.",
     "Written in C# and F#.",
     "Version 3.5 beats 2.0 by 40%.",
+    # review 12-13: N/A is a word, and a URL or path keeps its slashes
+    "Pricing is N/A for now.",
+    "Clone github.com/A/B to start.",
+    "Open https://x.io/A/B in a browser.",
+    "Call the /v1/X/Y endpoint.",
 ])
 def test_fix1213_names_paths_and_numbers_are_left_alone(keep):
     assert ap.speakable(keep) == keep
@@ -88,3 +93,17 @@ def test_fix1213_kokoro_voice_is_mastered_like_the_gemini_voice(monkeypatch, tmp
     two = {"scenes": [{"speaker": "a", "narration": "Hi."}, {"speaker": "b", "narration": "Hello."}]}
     ap.synthesize_voice("Hi. . . . Hello.", two)
     assert mastered == [audio, audio]
+
+
+def test_fix1213_a_mid_scene_about_a_paid_plan_is_not_the_ending():
+    """Review 12-13: "subscribe to the Pro plan" in scene 2 is about pricing, not the sign-off."""
+    s = _fix1213_scenes("Hook.", "To keep history, subscribe to the Pro plan for $20.", "Body.", "Wrap up.")
+    assert ap.closing_last(s) == _fix1213_scenes("Hook.", "To keep history, subscribe to the Pro plan for $20.",
+                                                 "Body.", "Wrap up.")
+
+
+def test_fix1213_only_the_real_closing_scene_moves():
+    s = ap.closing_last(_fix1213_scenes("Hook.", "You can subscribe to a team tier.",
+                                        "So what? Subscribe to ToolDojo.", "Extra one."))
+    assert [sc["narration"] for sc in s["scenes"]] == [
+        "Hook.", "You can subscribe to a team tier.", "Extra one.", "So what? Subscribe to ToolDojo."]
