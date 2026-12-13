@@ -2587,7 +2587,10 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         print("  ❌ Voice step failed.")
         record_run(status="VOICE_FAILED", format=fmt, title=script["title"])
         return None
-    words = captions.transcribe_words(audio) or edge_words
+    # Gemini's words ARE whisper's words already (word_timings): a second pass would cost
+    # another CPU transcription on the runner for the same answer.
+    words = (edge_words if voice_ledger.get("voice_engine") == "gemini"
+             else captions.transcribe_words(audio) or edge_words)
     if not words:
         print("  ❌ Caption timing failed.")
         record_run(status="TIMING_FAILED", format=fmt, title=script["title"])
