@@ -6936,5 +6936,53 @@
     ],
     "format": "news",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-13T05:21:55.336636",
+    "title": "OpenAI's 1% Growth & 42% Target Misses",
+    "description": "This week's AI Roundup dives into the critical shifts shaping the AI landscape. We start with a look at OpenAI's reported significant revenue slowdown and missed targets, a stark contrast to earlier explosive growth. Then, we explore how AI is being used for practical security gains, with Mozilla leveraging advanced models to find hundreds of Firefox bugs. We also touch upon the fascinating potential of AI agent 'swarms' for collaborative problem-solving. But the story that truly demands attention involves former AI safety insiders from leading companies turning to lawmakers, raising urgent questions about self-regulation and the future of AI governance. Get the full picture of what's happening behind the scenes and why it matters for everyone. #AI #AIRoundup #OpenAI #AISafety #TechNews\n\nSource: https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/\n\n🔗 Sources:\n1. Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers — https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/\n2. OpenAI’s new water and power numbers are missing the big picture — https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures\n3. Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? — https://huggingface.co/blog/training-swarms-part-2\n4. How Mozilla used GPT-6 Cyber to find 146 Firefox bugs — https://openai.com/business/customer-stories/mozilla-firefox-security\n5. OpenAI reportedly sees major revenue slowdown — https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/\n\nChapters:\n0:00 AI Buzz Shifts\n1:17 OpenAI Revenue Miss\n2:52 Augment Human Effort\n4:30 AI Environmental Footprint\n5:55 AI Industry Winds\n\n▶ Watch next: https://youtube.com/watch?v=K7pKq7RZDbw",
+    "tags": [
+      "AI",
+      "Artificial Intelligence",
+      "OpenAI",
+      "AI Safety",
+      "Tech News",
+      "Regulation",
+      "Revenue",
+      "Cybersecurity",
+      "Agent Swarms",
+      "Mozilla",
+      "ai news",
+      "machine learning",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/OpenAIs_1_Growth__42_Target_Misses_20261213_045151_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261213_050138.mp4",
+      "output/shorts/short_2_20261213_050244.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261213_050010.jpg",
+    "youtube_url": "https://youtube.com/watch?v=yrETyOYq3I8",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=QaSW4ZcleQc",
+      "https://youtube.com/watch?v=nEVsW5hp-Tk"
+    ],
+    "shorts_meta": [
+      {
+        "title": "OpenAI 1% growth, 42% target miss #Shorts",
+        "description": "Clip shows OpenAI's recent financial performance, highlighting a 1% growth rate and a 42% miss on its target.",
+        "instagram_caption": "📉 OpenAI reports a modest 1% growth rate, falling significantly short of its 42% target.  This data reveals a gap between their ambitions and current achievements. Follow @tooldojo! #OpenAI #AI #BusinessNews #Tech #Growth #Finance #Startup #ArtificialIntelligence #Innovation #AIgrowth #TechNews #BusinessStrategy #Performance #MissedTargets #AIcompany #TechIndustry #StartupLife #BusinessInsights #AIupdates #FutureOfAI"
+      },
+      {
+        "title": "OpenAI financial targets missed by 42% #Shorts",
+        "description": "This clip details OpenAI's financial results, specifically noting a 42% shortfall against its projected targets.",
+        "instagram_caption": "📈 OpenAI's recent financial targets were missed by a considerable 42%.  Understanding these figures offers a look into the company's current operational challenges. Follow @tooldojo! #OpenAI #AI #Business #Finance #Tech #GrowthMiss #Startup #ArtificialIntelligence #BusinessPerformance #Financials #AIbusiness #TechTrends #BusinessChallenges #StartupFinance #AIupdates #CompanyNews #TechInsight #BusinessMetrics #AIeconomy #FutureTech"
+      }
+    ],
+    "format": "roundup",
+    "status": "PUBLISHED"
   }
 ]

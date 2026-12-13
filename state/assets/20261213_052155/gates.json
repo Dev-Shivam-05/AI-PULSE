@@ -1,0 +1,57 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "Mozilla, a long-time guardian of web security, has found a powerful new ally",
+        "type": "name",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "The internal tensions and external pressures are reaching a boiling point",
+        "type": "quote",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "The revenue miss at OpenAI, while a business concern, also underscores the immense capital required for AI's advancement",
+        "type": "quote",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "The successful application of AI in finding bugs for Mozilla highlights AI's dual nature",
+        "type": "quote",
+        "critical": false,
+        "verdict": "unsupported"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": false,
+    "claim": "The dual pressures of internal safety concerns manifesting as external regulatory pleas and a dramatic deceleration in revenue growth suggest that the era of unchecked AI expansion may be giving way to a more scrutinized and commercially challenging period for industry giants."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline includes a specific mention of 'GPT-6 Cyber' and 'Mozilla built an agentic workflow' which is directly pulled from the OpenAI source. However, the outline also mentions 'OpenAI is reported"
+  },
+  "confidence": {
+    "score": 0.74,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 0.2,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "notify"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}
