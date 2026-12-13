@@ -48,6 +48,7 @@ from factverse import branding
 from factverse import voice
 from factverse import tts_kokoro
 from factverse import tts_eleven
+from factverse import tts_gemini
 from factverse import thumbnail
 from factverse import infographics
 from factverse import screencap
@@ -457,7 +458,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     had_filter = any(sc.get("filter") for sc in s["scenes"])
     scenes = []
     for sc in s["scenes"]:
-        narration = str(sc.get("narration", "")).strip()
+        narration = speakable(str(sc.get("narration", "")))
         vq = str(sc.get("visual_query", "")).strip() or "computer technology"
         vq = _concrete_query(vq)
         if narration:
@@ -1491,6 +1492,50 @@ Return ONLY the full corrected JSON (same schema)."""
     return script
 
 
+def speakable(narration: str) -> str:
+    """Narration the voice can read as written. Markdown emphasis was READ ALOUD and burned
+    into the captions ("AI asterisk with asterisk human", OHDBy3Zsc4A 3:52), and "A/B
+    testing" came out "a slash B" (2:00). Every engine reads the scene text, and captions
+    spell from it, so it is cleaned here, once, before any engine sees it."""
+    # only at a word's EDGE: faster_whisper and llama_cpp keep their underscores
+    t = re.sub(r"(?<!\w)[*_`~]+(?=\w)|(?<=[\w.,!?])[*_`~]+(?!\w)", "", str(narration or ""))
+    t = re.sub(r"(?<!\S)[*_`#~]+(?!\S)", " ", t)
+    # a pair of capitals joined by a slash (A/B, I/O): spoken as "A-B", never "slash". Not
+    # N/A (a word, not a pair) and not a piece of a URL or path (github.com/A/B, /v1/X/Y).
+    t = re.sub(r"(?<![\w/.:\-])(?!N/A\b)([A-Z])/([A-Z])(?![\w/])", r"\1-\2", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+
+# the channel's sign-off: "subscribe for more", "hit subscribe", "subscribe to ToolDojo".
+# Not a product's plan ("subscribe to the Pro plan", "subscribe to a tier"): a scene that
+# explains pricing is not the ending and must stay where the writer put it.
+_CTA = re.compile(r"\bsubscribe\b(?!\s+to\s+(?:the|a|an|its|their|this|that|his|her|any|one)\b)"
+                  r"(?![^.!?]*\b(?:plan|tier|subscription|newsletter|feed|api)\b)", re.I)
+
+
+def closing_scene(scenes: list) -> int | None:
+    """Index of the closing scene: the LAST scene that carries the channel's sign-off, or
+    None. A product's subscription ("subscribe to the Pro plan") is not a sign-off."""
+    for i in range(len(scenes) - 1, -1, -1):
+        if _CTA.search(str(scenes[i].get("narration", ""))):
+            return i
+    return None
+
+
+def closing_last(script: dict) -> dict:
+    """The scene carrying the subscribe line stays the LAST scene. An expand pass appended
+    new scenes after it (K7pKq7RZDbw: "Subscribe to ToolDojo" at 4:20, then 114 s more and
+    no ending), so the video never closed. Move it back to the end and renumber."""
+    scenes = script.get("scenes") or []
+    end = closing_scene(scenes)
+    if end is not None and end != len(scenes) - 1:
+        scenes.append(scenes.pop(end))
+        for n, sc in enumerate(scenes, 1):
+            sc["scene_num"] = n
+        print("  ↻ closing scene moved back to the end (subscribe line was mid-video)")
+    return script
+
+
 def enforce_length(script: dict, min_words: int) -> dict:
     words = sum(len(sc["narration"].split()) for sc in script["scenes"])
     if words >= min_words:
@@ -1499,7 +1544,8 @@ def enforce_length(script: dict, min_words: int) -> dict:
         prompt = f"""This YouTube script is too short ({words} words; it needs {min_words}+ to hit the
 target watch time). Expand it by DEEPENING scenes (real examples, mechanisms, implications) — not
 padding. {_KEEP_QUOTES} Keep the same JSON schema, hooks, and visual_query values; add 2-4 new scenes with fresh
-visual_query values where depth is missing. Never invent numbers.
+visual_query values where depth is missing. New scenes go BEFORE the final scene: the final scene
+(takeaway, question, subscribe) stays last and unchanged. Never invent numbers.
 
 SCRIPT:
 {json.dumps({k: script[k] for k in ('title', 'thumb_text', 'description', 'tags', 'scenes')}, ensure_ascii=False)}
@@ -1512,7 +1558,7 @@ Return ONLY the full expanded JSON (same schema)."""
             if new_words > words:
                 _carry_over(script, bigger)
                 print(f"  ✍️  Expanded {words} -> {new_words} words.")
-                return bigger
+                return closing_last(bigger)
     except Exception as e:
         print(f"   ⚠️ length pass skipped: {e}")
     return script
@@ -1571,6 +1617,16 @@ def _dialogue_segments(script: dict, narration: str):
     return segs if len(segs) > 1 else None
 
 
+def spoken_scenes(script: dict) -> list | None:
+    """The words the Gemini narrator said, one string per scene, or None when they cannot be
+    matched to the scenes 1:1 (then the written narration is used, as before)."""
+    said = tts_gemini.last().get("scenes") or []
+    scenes = script.get("scenes") or []
+    if len(said) != len(scenes) or not all(s.strip() for s in said):
+        return None
+    return said
+
+
 def synthesize_voice(narration: str, script: dict | None = None):
     """Provider chain: clone (local, non-commercial!) / kokoro -> edge. Returns (audio, words|None)."""
     provider = (str(fv.TTS_PROVIDER) or "kokoro").lower()
@@ -1580,7 +1636,28 @@ def synthesize_voice(narration: str, script: dict | None = None):
         print("     do not use the clone on monetized uploads).")
         out = voice.synth_clone(narration, str(fv.TEMP / "voice.wav"))
         if out:
+            tts_gemini.log_engine("clone")
             return out, None
+
+    # Gemini narrator (flag `gemini_voice`). Words come from whisper, like kokoro. A two-voice
+    # news script uses Gemini's two-speaker mode, one turn per scene. Any failure (no key,
+    # quota, cut-off audio, untimeable audio) falls through to Kokoro below, and the log
+    # line says which engine and voice spoke the video and why.
+    if tts_gemini.enabled():
+        if _dialogue_segments(script or {}, narration):
+            turns = [(sc.get("speaker", "a"), sc.get("narration", ""))
+                     for sc in (script or {}).get("scenes", [])]
+            out = tts_gemini.synth_dialogue(turns, str(fv.TEMP / "voice.wav"))
+        else:
+            out = tts_gemini.synth(narration, str(fv.TEMP / "voice.wav"))
+        words = tts_gemini.word_timings(out) if out else []
+        g = tts_gemini.last()
+        if words:
+            tts_gemini.log_engine("gemini", voice=g["voice"], model=g["model"], calls=g["calls"],
+                                  rewrite=g["rewrite"], rewrite_calls=g["rewrite_calls"], cached=g["cached"])
+            return out, words
+        print(f"   ⚠️ Gemini narrator failed ({g.get('reason') or 'no word timings'}) — Kokoro speaks.")
+        tts_gemini.log_engine("gemini-failed", reason=g.get("reason") or "no word timings")
 
     # spec v3-E #11: the flagged paid voice runs first and fails soft into the free
     # chain — merging this costs nothing until the key, flag and voice id all exist.
@@ -1590,6 +1667,7 @@ def synthesize_voice(narration: str, script: dict | None = None):
         out = tts_eleven.synth(narration, str(fv.TEMP / "voice.mp3"))
         if out:
             print("  🎙️  ElevenLabs voice (verdict-window flag).")
+            tts_gemini.log_engine("elevenlabs")
             return out
         print("   ⚠️ ElevenLabs unavailable — falling back to the free chain.")
     if provider in ("kokoro", "clone"):
@@ -1599,15 +1677,23 @@ def synthesize_voice(narration: str, script: dict | None = None):
                 print(f"  🎙️  Two-voice narration ({len(segs)} turns)...")
                 out = tts_kokoro.synth_multi(segs, str(fv.TEMP / "voice.wav"))
                 if out:
+                    tts_gemini.master(out)          # same -16 LUFS as the Gemini narrator
+                    tts_gemini.log_engine("kokoro", voice="two-voice")
                     return out, None
             print(f"  🎙️  Kokoro voice '{fv.KOKORO_VOICE}' (free, neural, local)...")
             out = tts_kokoro.synth(narration, str(fv.TEMP / "voice.wav"))
             if out:
+                # the published Kokoro videos played at -22 LUFS, so the logo sting came in
+                # 7-8 LU over the voice; one gain to the repo target, fail soft
+                tts_gemini.master(out)
+                tts_gemini.log_engine("kokoro", voice=str(fv.KOKORO_VOICE))
                 return out, None
         print("   ⚠️ Kokoro unavailable — falling back to edge-tts.")
 
     audio = str(fv.TEMP / "voice.mp3")
     words = captions.synth_with_words(narration, fv.VOICE, fv.RATE, audio)
+    if words:
+        tts_gemini.log_engine("edge", voice=str(fv.VOICE))
     return (audio, words) if words else (None, None)
 
 
@@ -2124,6 +2210,19 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
 # catches truly thin scripts; the CAP is what fights padding.
 MIN_WORDS = {"news": 620, "evergreen": 620, "roundup": 620, "tool": 600, "debate": 620}
 MAX_WORDS = 900
+BUDGET_WPS = 2.5        # the budgets above are a RUNTIME (4:00-6:00) written in words at 150 wpm
+
+
+def word_budget(fmt: str) -> tuple:
+    """(min, max) words for this run's narrator. The runtime band is what the budget means,
+    so a faster voice gets proportionally more words (CLAUDE.md: word budgets are a
+    property of the voice). Kokoro and the default keep 620 / 900 exactly."""
+    # Only the FLOOR scales. The budget is set before any audio exists, and when Gemini then
+    # fails (a rate-limited day) Kokoro reads the same words at 2.5 words/s: a scaled cap of
+    # 1015 words would run 6:46. With the cap left at 900 the fallback stays inside Kokoro's
+    # old 4:08-6:00 band, and Gemini reads 699-900 words in 4:08-5:19.
+    scale = max(1.0, tts_gemini.words_per_s() / BUDGET_WPS)
+    return min(round(MIN_WORDS.get(fmt, 620) * scale), MAX_WORDS), MAX_WORDS
 MAX_OVERLAP = 0.08
 
 # binge sequencing: every long-form belongs to exactly one topic playlist
@@ -2534,22 +2633,32 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
 
     print("\n[4/10] 🎙️ Voiceover...")
     audio, edge_words = synthesize_voice(narration, script)
+    # taken here, before a native Short voices its own text and overwrites last()
+    voice_ledger = ({"voice_engine": "gemini" if audio and tts_gemini.last().get("spoke") else "current"}
+                    if tts_gemini.enabled() else {})
     if not audio:
         print("  ❌ Voice step failed.")
         record_run(status="VOICE_FAILED", format=fmt, title=script["title"])
         return None
-    words = captions.transcribe_words(audio) or edge_words
+    # Gemini's words ARE whisper's words already (word_timings): a second pass would cost
+    # another CPU transcription on the runner for the same answer.
+    words = (edge_words if voice_ledger.get("voice_engine") == "gemini"
+             else captions.transcribe_words(audio) or edge_words)
     if not words:
         print("  ❌ Caption timing failed.")
         record_run(status="TIMING_FAILED", format=fmt, title=script["title"])
         return None
     # v3: captions must show the SCRIPT's spelling — whisper mishears proper
     # nouns ("Haapoja" -> "Hoppogja") and those typos were burned on screen
-    words = captions.correct_words(words, narration)
+    # The Gemini narrator speaks a spoken REWRITE of each scene, so spelling and scene
+    # timing must come from the words it was given, not from the written narration.
+    said = spoken_scenes(script) if voice_ledger.get("voice_engine") == "gemini" else None
+    words = captions.correct_words(words, " . . . ".join(said) if said else narration)
     if arm:
         audio, words = _trim_lead(audio, words)
     audio_dur = eng.dur(audio)
-    durs = scene_durations(script, words, audio_dur)
+    durs = scene_durations({"scenes": [{"narration": t} for t in said]} if said else script,
+                           words, audio_dur)
     starts = None
     if durs:
         starts = [0.0]
@@ -2666,7 +2775,7 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
     return {"video": video, "clean": clean, "words": words, "durs": durs, "starts": starts,
             "audio_dur": audio_dur, "scene_clips": scene_clips, "l2_rec": l2_rec,
             "intro_shift": intro_shift, "src_domain": src_domain, "tool_shot": tool_shot,
-            "thumb": thumb, "shorts": shorts, "opening": meta}
+            "thumb": thumb, "shorts": shorts, "opening": meta, "voice_ledger": voice_ledger}
 
 
 def run(publish: bool = False, force_format: str | None = None,
@@ -2745,14 +2854,16 @@ def run(publish: bool = False, force_format: str | None = None,
             # writer produced under the cohort contract is put back after them.
             keep = {k: script.get(k) for k in ("title", "titles", "thumb_text", "answer_line")
                     if script.get(k)}
-            script = enforce_length(script, MIN_WORDS.get(script.get("format", fmt), 620))
-            script = enforce_max_length(script, MAX_WORDS)
+            lo, hi = word_budget(script.get("format", fmt))
+            script = enforce_length(script, lo)
+            script = enforce_max_length(script, hi)
             script.update(keep)
             cohort_packaging(script, script.get("signal_title") or script["title"])
         else:
             script = critique_pass(script)
-            script = enforce_length(script, MIN_WORDS.get(script.get("format", fmt), 620))
-            script = enforce_max_length(script, MAX_WORDS)
+            lo, hi = word_budget(script.get("format", fmt))
+            script = enforce_length(script, lo)
+            script = enforce_max_length(script, hi)
 
     # spec v3-P.2 row 13: query-map packaging for a tool video with admissible evidence
     if (fv.flag("query_map", False) and script.get("format") == "tool"
@@ -3147,7 +3258,7 @@ def run(publish: bool = False, force_format: str | None = None,
                claims_fixed=list(_sb["fixed"]),
                # Pilot B and Pilot A share experiment/pair_id/arm/slot: ONE splat, and
                # P.2's keys win on a day both pilots run (they are absent otherwise).
-               **{**_s1_ledger, **_p2_ledger},
+               **{**_s1_ledger, **_p2_ledger, **r.get("voice_ledger", {})},
                task_family=_ledger_task_family,
                video=eng._rel(video), youtube_url=yt_url, shorts_published=len(yt_shorts),
                shorts=short_rows,

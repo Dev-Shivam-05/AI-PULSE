@@ -52,3 +52,4 @@ assets/voice_clone_test.wav
 
 # Radar Live music bed (v3-L.3): local, owner-downloaded, ~40 MB - never committed
 assets/music/radar/*.mp3
+samples/

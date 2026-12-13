@@ -86,7 +86,8 @@ def transcribe_words(mp3: str):
         if _WMODEL is None:
             from faster_whisper import WhisperModel
             _WMODEL = WhisperModel("base", device="cpu", compute_type="int8")
-        segments, _ = _WMODEL.transcribe(str(mp3), word_timestamps=True, beam_size=1)
+        audio = mp3 if hasattr(mp3, "dtype") else str(mp3)   # samples already decoded, or a path
+        segments, _ = _WMODEL.transcribe(audio, word_timestamps=True, beam_size=1)
         words = []
         for seg in segments:
             for w in (getattr(seg, "words", None) or []):
