@@ -24,6 +24,9 @@ def _heard(text):
 def gem(monkeypatch, tmp_path):
     """Flag on, one fake key, temp and logs in tmp_path, no rewrite model, 10 s of audio per call."""
     monkeypatch.setenv("GEMINI_VOICE", "1")
+    # the voice switch branches set gemini_voice_name in config.json: tests use the code defaults
+    monkeypatch.setenv("GEMINI_VOICE_NAME", "")
+    monkeypatch.setenv("GEMINI_VOICE_B", "")
     monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
     monkeypatch.setattr(fv, "GEMINI_KEY", "k-test")
     monkeypatch.setattr(fv, "TEMP", tmp_path)
@@ -195,6 +198,7 @@ def test_gemini_models_are_sitaras_order():
 
 
 def test_gemini_voice_and_overrides(monkeypatch):
+    monkeypatch.setenv("GEMINI_VOICE_NAME", "")
     assert tg.profile("en") == (tg.VOICE_A, tg.STYLE)
     assert tg.profile("hi")[0] == "Leda"
     monkeypatch.setenv("GEMINI_VOICE_NAME", "Kore")
