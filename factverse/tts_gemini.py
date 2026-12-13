@@ -61,10 +61,12 @@ LANGUAGE_VOICES = {
     "hi": ("Leda", "everyday Hinglish, relaxed and warm, natural uneven pauses"),
 }
 
-# Measured on the audition takes (words per second while speaking, docs/voice/AUDITION-1213.md).
-# The script's word budget is scaled by this against Kokoro's (CLAUDE.md: "word budgets are
-# a property of the voice"), so a video keeps its length when the narrator speeds up.
-WORDS_PER_S = 2.9
+# The word budget (ai_pipeline.word_budget) is a RUNTIME written at Kokoro's nominal 2.5 words/s.
+# Measured 2026-12-13 on the same 619-word script through the real render: Kokoro narrated it
+# in 267.8 s, this narrator (spoken rewrite included) in 237.1 s, i.e. 1.13x as fast. In
+# Kokoro's terms that is 2.5 * 267.8 / 237.1 = 2.82 written words a second, so a video keeps
+# its length when the narrator changes (CLAUDE.md: word budgets are a property of the voice).
+WORDS_PER_S = 2.82
 KOKORO_WORDS_PER_S = 2.5
 
 # high-pass and gentle compression, then ONE fixed gain to the target with a limiter

@@ -400,7 +400,7 @@ def test_word_budget_is_unchanged_for_kokoro(monkeypatch):
 def test_word_budget_scales_with_the_gemini_voice_speed(gem):
     lo, hi = ap.word_budget("evergreen")
     scale = tg.WORDS_PER_S / tg.KOKORO_WORDS_PER_S
-    assert (lo, hi) == (round(620 * scale), round(900 * scale))
+    assert (lo, hi) == (round(620 * scale), round(900 * scale)) == (699, 1015)
     # the runtime band the budget stands for (4:00-6:00 at Kokoro's 150 wpm) is kept
     assert abs(lo / tg.WORDS_PER_S - 620 / 2.5) < 1 and abs(hi / tg.WORDS_PER_S - 900 / 2.5) < 1
 
