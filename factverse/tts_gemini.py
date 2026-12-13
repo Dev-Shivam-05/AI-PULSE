@@ -1,18 +1,23 @@
-"""Gemini speech: the human-sounding narrator (owner 2026-12-10). OFF unless `gemini_voice`.
+"""Gemini speech: the human-sounding narrator (owner 2026-12-10, rebuilt 2026-12-13).
 
-Switch on:  "gemini_voice": true  in config.json   (or env GEMINI_VOICE=1)
+Switch:  "gemini_voice": true  in config.json   (env GEMINI_VOICE=0/1 overrides)
 
-Method accepted by the owner for the Sitara voice: a spoken rewrite (factverse/spoken.py),
-then Gemini TTS with a SHORT style and one chosen voice per channel and language. Gemini 3.8
-TTS reads `text` word for word, so the style travels in `speech_metadata`, never in the text.
+The method is Sitara's (SiteBlitz bots/sitara/voice-gemini.mjs), the one voice the owner
+accepted: the text is first rewritten into spoken words (factverse/spoken.py), then Gemini
+3.8 TTS reads it WORD FOR WORD with ONE short style line in `speech_metadata.style`
+(Google's guide: long director's notes make the voice drift), in a voice picked by audition
+(scripts/voice_audition.py, docs/voice/AUDITION-1213.md). No tempo change, no per-paragraph
+"moods": those were the 12-10 branch's ideas and Sitara has neither.
 
-Contract (like every provider seam here): `synth` returns None on ANY failure — no key, 429,
-timeout, truncated audio — and the caller runs the current engine. A video is never half one
-voice and half another: one failed chunk fails the whole call. Finished chunks are cached by
-a hash of their text, so a retry only pays for what is missing.
+A two-voice news script is spoken in Gemini's two-speaker mode: one request per chunk, each
+turn a part with its own `speaker`, so the two narrators keep their own voices.
 
-CLI (any script file, no pipeline):
-    py -3 -m factverse.tts_gemini --text-file story.txt --lang hi --out out.wav
+Contract (like every provider seam here): `synth` / `synth_dialogue` return None on ANY
+failure -- no key, 429, timeout, truncated audio -- and the caller runs Kokoro. A video is
+never half one voice and half another: one failed chunk fails the whole call. Finished
+chunks are cached by a hash of their text, so a retry only pays for what is missing.
+
+CLI:  py -3 -m factverse.tts_gemini --text-file story.txt --out out.wav [--voice NAME]
 """
 from __future__ import annotations
 
@@ -34,45 +39,41 @@ from factverse import llm
 from factverse import spoken
 
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+# Sitara's order: the full model first, the lite model when it fails or is out of quota.
 MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+# Sitara's rewrite models (3.1 first: it answered in 1.1 s on 2026-12-08).
 REWRITE_MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")
 RATE_HZ = 24000
-GAP_S = 0.35                       # silence between two chunks
+GAP_S = 0.45                       # silence between two chunks (= between two scenes)
 MAX_BYTES = 60 * 1024 * 1024       # one chunk is ~4 MB of base64 per 1.5 min
 DEADLINE_S = 180.0                 # wall clock per call: requests' timeout is not a deadline
 CHUNK_CHARS = 2500                 # ~2.5 min of speech; long takes drift
-CACHE_VERSION = "3.5"              # bump when the rewrite or the request shape changes
-# one delivery per paragraph, so the energy moves the way a person's does. Short on purpose:
-# long director's notes make the voice drift (Google's TTS guide).
-MOODS = {
-    "hook": "smiling, bright and quick, like telling a friend something surprising",
-    "chat": "relaxed, fast conversation with one friend, thinking out loud",
-    "key": "leaning in, a little slower, stressing the important part",
-    "wrap": "warm and light, smiling, wrapping up",
-}
-# high-pass, gentle compression and a breath of room tone under the digital silence; loudness is
-# then set with one fixed gain (loudnorm's one-pass mode flattened the voice: range 1.7 LU).
-# amix normalize=0: the default would halve the voice.
-MASTER = ("[0:a]highpass=f=70,acompressor=threshold=-16dB:ratio=1.6:attack=15:release=250{tempo}[v];"
-          "[v][1:a]amix=inputs=2:duration=first:normalize=0[a]")
-ROOM = "anoisesrc=color=pink:amplitude=0.0008:sample_rate=24000"
-TARGET_LUFS = -14.0
-LIMITER_LOSS = 0.7  # the limiter shaves about this much off the gain (measured -14.7)
-TEMPO = 1.1        # measured: human narrators 192-198 words/min, this voice about 163 untouched
-_STYLE = "natural and unscripted"
-# Voice per channel (English), keeping each channel's current gender and accent. en-us-assistant-3
-# and Callirrhoe come from the 2026-12-08 audition (SiteBlitz AUDITION.md); the two male narrators
-# are library picks that nobody has auditioned yet.
-CHANNEL_VOICES = {
-    "": ("en-us-assistant-3", _STYLE),                                  # ToolDojo (was af_heart)
-    "cl-world": ("Callirrhoe", _STYLE),                                 # World Mechanisms (was Ava)
-    "cl-space": ("en-us-riko", "curious, natural and unscripted"),
-    "cl-history": ("en-gb-storyteller-4", "a history buff telling a story, natural and unscripted"),
-}
+RATE_WAIT_S = 35.0                 # one wait after a 429 (per-minute limit) before the next model
+CACHE_VERSION = "1213.1"           # bump when the rewrite or the request shape changes
+
+# ONE short style line, the same for every paragraph (Sitara: "a SHORT style line").
+STYLE = "relaxed and warm, a little quick, natural uneven pauses, like explaining tech to a friend"
+# Chosen by audition on 2026-12-13 (docs/voice/AUDITION-1213.md). B is the second narrator
+# of a two-voice news script; it is the other gender, as Kokoro's af_heart / am_michael were.
+VOICE_A = "en-us-techagent-10"
+VOICE_B = "en-us-assistant-1"
 LANGUAGE_VOICES = {
-    "hi": ("Leda", "everyday Hinglish, casual and unscripted"),
-    "gu": ("gu-in-techagent-1", "everyday Gujarati, casual and unscripted"),
+    "hi": ("Leda", "everyday Hinglish, relaxed and warm, natural uneven pauses"),
 }
+
+# Measured on the audition takes (words per second while speaking, docs/voice/AUDITION-1213.md).
+# The script's word budget is scaled by this against Kokoro's (CLAUDE.md: "word budgets are
+# a property of the voice"), so a video keeps its length when the narrator speeds up.
+WORDS_PER_S = 2.9
+KOKORO_WORDS_PER_S = 2.5
+
+# high-pass and gentle compression, then ONE fixed gain to the target with a limiter
+# (loudnorm's one-pass mode flattened the voice: range 1.7 LU, 12-10).
+MASTER = "highpass=f=70,acompressor=threshold=-16dB:ratio=1.6:attack=15:release=250"
+# The repo's long-form speech target: factverse/l2.py loudnorms the insight clip that is
+# spliced into the same video to I=-16, so the narrator is mastered to the same level.
+TARGET_LUFS = -16.0
+LIMITER_LOSS = 0.4                 # the limiter shaves about this much off the gain
 
 _exhausted: set = set()            # (model, key index) that answered 429 in this process
 _last: dict = {}
@@ -83,58 +84,79 @@ def enabled() -> bool:
 
 
 def keys() -> list:
+    """GEMINI_API_KEYS (comma list, Sitara's name) first, else the pipeline's GEMINI_API_KEY."""
     many = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "").split(",") if k.strip()]
     return many or ([fv.GEMINI_KEY] if fv.GEMINI_KEY and "PASTE" not in fv.GEMINI_KEY else [])
 
 
 def language() -> str:
     lang = str(fv.setting("voice_language", "en") or "en").lower()[:2]
-    return lang if lang in ("en", "hi", "gu") else "en"
+    return lang if lang in ("en", "hi") else "en"
 
 
-def profile(lang: str) -> tuple:
-    """(voice, style). `gemini_voice_name` / `gemini_voice_style` override per channel config."""
-    voice, style = (LANGUAGE_VOICES.get(lang)
-                    or CHANNEL_VOICES.get(str(getattr(fv, "CHANNEL_ID", "") or ""), CHANNEL_VOICES[""]))
+def profile(lang: str = "en") -> tuple:
+    """(voice, style). `gemini_voice_name` / `gemini_voice_style` override in config."""
+    voice, style = LANGUAGE_VOICES.get(lang) or (VOICE_A, STYLE)
     return (str(fv.setting("gemini_voice_name", "") or voice),
             str(fv.setting("gemini_voice_style", "") or style))
 
 
-def request_body(parts: list, voice: str) -> dict:
-    """`parts` = [(words, style)]. The style travels in metadata, never in the words."""
+def voice_b() -> str:
+    return str(fv.setting("gemini_voice_b", "") or VOICE_B)
+
+
+def words_per_s() -> float:
+    """Speaking rate of the narrator the run will use (for the word budget)."""
+    return WORDS_PER_S if enabled() and keys() else KOKORO_WORDS_PER_S
+
+
+def request_body(parts: list, voice: str, voices: dict | None = None) -> dict:
+    """`parts` = [(words, style, speaker)]. The style travels in metadata, never in the
+    words. `voices` ({speaker: voice}) switches to two-speaker mode."""
     out = []
-    for text, style in parts:
-        part = {"text": text}
+    for text, style, speaker in parts:
+        meta = {}
+        if voices:
+            meta["speaker"] = speaker
         if style:
-            part["speech_metadata"] = {"style": style}
+            meta["style"] = style
+        part = {"text": text}
+        if meta:
+            part["speech_metadata"] = meta
         out.append(part)
+    if voices:
+        # generateContent's two-speaker shape (probed 2026-12-13: the Interactions API's
+        # `speakers` list is refused here with "Unknown name speakers").
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": s, "voiceConfig": {"voice": v}} for s, v in voices.items()]}}
+    else:
+        speech = {"voiceConfig": {"voice": voice}}
     return {"contents": [{"parts": out}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"voice": voice}}}}
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
 
 
-def directed(say: str, base: str, first: bool, last: bool) -> list:
-    """[(paragraph, style)]: the hook smiles, the paragraph with the most figures slows down,
-    the end warms up, the rest is plain talk."""
-    paras = [p.strip() for p in say.split("\n\n") if p.strip()] or [say]
-    figures = [len(re.findall(r"\d+|percent|million|billion|प्रतिशत", p)) for p in paras]
-    start = 1 if first and len(paras) > 1 else 0
-    key = max(range(start, len(paras)), key=lambda i: (figures[i], -i))
+def paragraphs_to_parts(say: str, style: str) -> list:
+    """One text part for a single narrator: the paragraphs with a beat between them."""
+    paras = [p.strip() for p in say.split("\n\n") if p.strip()]
+    text = "\n\n".join(p if (i == len(paras) - 1 or p.endswith(">")) else f"{p} <short pause>"
+                       for i, p in enumerate(paras))
+    return [(text, style, "")]
+
+
+def turns_to_parts(say: str, style: str) -> list:
+    """Two-speaker chunk: every paragraph is "A: ..." or "B: ..."; each becomes a part."""
     out = []
-    for i, p in enumerate(paras):
-        mood = ("hook" if first and i == 0 else "wrap" if last and i == len(paras) - 1 and len(paras) > 2
-                else "key" if i == key and figures[i] else "chat")
-        if i < len(paras) - 1 and not p.endswith(">"):
-            p += " <short pause>"                       # a beat between two thoughts
-        out.append((p, f"{MOODS[mood]}, {base}" if base else MOODS[mood]))
+    for p in (x.strip() for x in say.split("\n\n")):
+        m = re.match(r"^([AB]):\s*(.*)$", p, re.S)
+        if m and m.group(2).strip():
+            out.append((m.group(2).strip(), style, m.group(1)))
     return out
 
 
-def master_args(src: str, dst: str, tempo: float = 1.0) -> list:
-    """High-pass, compression, tempo and room tone. PURE."""
-    speed = f",atempo={tempo:.3f}" if abs(tempo - 1.0) > 0.001 else ""
-    return [fv.FFMPEG or "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-f", "lavfi", "-i", ROOM,
-            "-filter_complex", MASTER.format(tempo=speed), "-map", "[a]", "-ac", "1", "-c:a", "pcm_s16le", dst]
+def master_args(src: str, dst: str) -> list:
+    """High-pass and compression. PURE."""
+    return [fv.FFMPEG or "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src,
+            "-af", MASTER, "-ac", "1", "-c:a", "pcm_s16le", dst]
 
 
 def level_args(src: str, dst: str, gain_db: float) -> list:
@@ -153,8 +175,7 @@ def master(wav: str) -> bool:
     """Master in place. False keeps the raw take: a finish filter must never cost the video."""
     mid, out = f"{wav}.mid.wav", f"{wav}.master.wav"
     try:
-        tempo = min(1.25, max(0.9, float(fv.setting("gemini_tempo", TEMPO))))
-        subprocess.run(master_args(wav, mid, tempo), capture_output=True, check=True, timeout=600)
+        subprocess.run(master_args(wav, mid), capture_output=True, check=True, timeout=600)
         report = subprocess.run([fv.FFMPEG or "ffmpeg", "-nostdin", "-hide_banner", "-i", mid, "-af", "ebur128",
                                  "-f", "null", "-"], capture_output=True, check=True, timeout=600).stderr
         gain = TARGET_LUFS + LIMITER_LOSS - loudness(report.decode("utf-8", "replace"))
@@ -180,12 +201,12 @@ def pcm_from(audio: bytes) -> bytes:
         return w.readframes(w.getnframes())
 
 
-def _post(parts: list, voice: str, model: str, key: str) -> tuple:
+def _post(parts: list, voice: str, model: str, key: str, voices: dict | None = None) -> tuple:
     """(status, pcm | None). The key goes in a header, never in the URL."""
     import requests  # noqa: PLC0415
 
     t0 = time.monotonic()
-    with requests.post(f"{BASE_URL}/{model}:generateContent", json=request_body(parts, voice),
+    with requests.post(f"{BASE_URL}/{model}:generateContent", json=request_body(parts, voice, voices),
                        headers={"x-goog-api-key": key}, timeout=60 + DEADLINE_S / 2, stream=True) as r:
         buf = bytearray()
         for block in r.iter_content(65536):
@@ -204,9 +225,9 @@ def _post(parts: list, voice: str, model: str, key: str) -> tuple:
     return 200, None
 
 
-def _speak(parts: list, voice: str, stats: dict) -> bytes:
+def _speak(parts: list, voice: str, stats: dict, voices: dict | None = None) -> bytes:
     """One chunk: every model on every key until one answers with believable audio."""
-    words = sum(len(text.split()) for text, _ in parts)
+    words = sum(len(text.split()) for text, _, _ in parts)
     errors = []
     for model in MODELS:
         for i, key in enumerate(keys()):
@@ -215,7 +236,14 @@ def _speak(parts: list, voice: str, stats: dict) -> bytes:
                 continue
             stats["calls"] += 1
             try:
-                status, pcm = _post(parts, voice, model, key)
+                status, pcm = _post(parts, voice, model, key, voices)
+                if status == 429:
+                    # free keys allow only a few calls a MINUTE (12-13 audition: the 5th call in a
+                    # row went to the lite model, the next minute the full model answered). One
+                    # wait, then the same model again, so a video is not half one model's voice.
+                    time.sleep(RATE_WAIT_S)
+                    stats["calls"] += 1
+                    status, pcm = _post(parts, voice, model, key, voices)
             except Exception as exc:  # noqa: BLE001 - never print the exception text: it quotes the request
                 errors.append(f"{model} {type(exc).__name__}")
                 continue
@@ -224,6 +252,7 @@ def _speak(parts: list, voice: str, stats: dict) -> bytes:
             # a cut-off answer is still a 200: under a fifth of a second per word is not speech
             if pcm and len(pcm) / (2 * RATE_HZ) >= words / 5:
                 stats["model"] = model
+                stats.setdefault("models", []).append(model)
                 return pcm
             errors.append(f"{model} {status if status != 200 else 'no or short audio'}")
     raise RuntimeError(", ".join(errors[-4:]) or "no Gemini key")
@@ -250,56 +279,93 @@ def cache_path(text: str, lang: str, voice: str, style: str, where: str = ""):
     return fv.TEMP / "tts_cache" / f"{hashlib.sha256(raw.encode('utf-8')).hexdigest()[:32]}.wav"
 
 
+def _run(pieces: list, out_wav: str, lang: str, voice: str, style: str, stats: dict,
+         voices: dict | None = None):
+    """Rewrite, speak and join `pieces` (chunks of paragraphs). Fills stats["scenes"] with
+    the spoken text of every paragraph, in order, so the caller can time scenes and spell
+    captions from the words actually said."""
+    if not pieces:
+        raise RuntimeError("empty script")
+    if not keys():
+        raise RuntimeError("no Gemini key")
+    frames, said = [], []
+    for piece in pieces:
+        where = "2v" if voices else "1v"
+        cached = cache_path(piece, lang, voice + "|" + voice_b() if voices else voice, style, where)
+        if cached.exists() and cached.stat().st_size > 1000 and cached.with_suffix(".txt").exists():
+            frames.append(pcm_from(cached.read_bytes()))
+            said.append(cached.with_suffix(".txt").read_text(encoding="utf-8"))
+            stats["cached"] += 1
+            continue
+
+        def ask(prompt):
+            stats["rewrite_calls"] += 1
+            return _ask(prompt)
+
+        say, how = spoken.spoken(piece, lang, ask)
+        stats["rewrite"].append(how)
+        parts = turns_to_parts(say, style) if voices else paragraphs_to_parts(say, style)
+        pcm = _speak(parts, voice, stats, voices)
+        if how == "model" or lang == "en":
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            tmp = f"{cached}.tmp"
+            _write_wav(tmp, pcm)
+            os.replace(tmp, cached)
+            cached.with_suffix(".txt").write_text(say, encoding="utf-8")
+        frames.append(pcm)
+        said.append(say)
+    stats["chunks"] = len(frames)
+    _write_wav(str(out_wav), (b"\x00\x00" * int(RATE_HZ * GAP_S)).join(frames))
+    stats["mastered"] = master(str(out_wav))
+    paras = [p.strip() for s in said for p in s.split("\n\n") if p.strip()]
+    stats["scenes"] = [re.sub(r"^[AB]:\s*", "", spoken.strip_tags(p)) for p in paras]
+    _last.update(stats)
+    return str(out_wav)
+
+
+def _start(lang: str, voice: str, engine: str) -> dict:
+    stats = {"engine": engine, "voice": voice, "lang": lang, "model": "", "calls": 0,
+             "rewrite_calls": 0, "cached": 0, "chunks": 0, "rewrite": [], "reason": "", "scenes": []}
+    _last.clear()
+    _last.update(stats)
+    return stats
+
+
+def _failed(stats: dict, exc: Exception) -> None:
+    stats["engine"] = "fallback"
+    stats["reason"] = str(exc)[:200] if isinstance(exc, RuntimeError) else type(exc).__name__
+    _last.update(stats)
+    print(f"   ⚠️ Gemini voice unavailable ({stats['reason']}) — using Kokoro.")
+
+
 def synth(text: str, out_wav: str, lang: str | None = None, voice: str | None = None):
-    """Path of a WAV that speaks `text`, or None (the caller then uses the current engine).
+    """Path of a WAV that speaks `text` (paragraphs = scenes), or None (caller uses Kokoro).
     `last()` says what happened either way."""
     lang = lang or language()
     name, style = profile(lang)
     name = voice or name
-    stats = {"engine": "gemini", "voice": name, "lang": lang, "model": "", "calls": 0,
-             "rewrite_calls": 0, "cached": 0, "chunks": 0, "rewrite": [], "reason": ""}
-    _last.clear()
-    _last.update(stats)
+    stats = _start(lang, name, "gemini")
     try:
-        parts = spoken.chunks(text, int(fv.setting("gemini_chunk_chars", CHUNK_CHARS)))
-        if not parts:
-            raise RuntimeError("empty script")
-        if not keys():
-            raise RuntimeError("no Gemini key")
-        frames = []
-        for n, part in enumerate(parts):
-            first, final = n == 0, n == len(parts) - 1
-            cached = cache_path(part, lang, name, style, f"{int(first)}{int(final)}")
-            if cached.exists() and cached.stat().st_size > 1000:
-                frames.append(pcm_from(cached.read_bytes()))
-                stats["cached"] += 1
-                continue
-
-            def ask(prompt):
-                stats["rewrite_calls"] += 1
-                return _ask(prompt)
-
-            say, how = spoken.spoken(part, lang, ask)
-            stats["rewrite"].append(how)
-            pcm = _speak(directed(say, style, first, final), name, stats)
-            # a Hindi/Gujarati take whose rewrite failed (Latin script) is not kept: next run retries
-            if how == "model" or lang == "en":
-                cached.parent.mkdir(parents=True, exist_ok=True)
-                tmp = f"{cached}.tmp"
-                _write_wav(tmp, pcm)
-                os.replace(tmp, cached)
-                cached.with_suffix(".txt").write_text(say, encoding="utf-8")
-            frames.append(pcm)
-        stats["chunks"] = len(frames)
-        _write_wav(str(out_wav), (b"\x00\x00" * int(RATE_HZ * GAP_S)).join(frames))
-        stats["mastered"] = master(str(out_wav))
-        _last.update(stats)
-        return str(out_wav)
+        pieces = spoken.chunks(text, int(fv.setting("gemini_chunk_chars", CHUNK_CHARS)))
+        return _run(pieces, out_wav, lang, name, style, stats)
     except Exception as exc:  # noqa: BLE001 - fail soft: the daily run is unattended
-        stats["engine"] = "fallback"
-        stats["reason"] = str(exc)[:200] if isinstance(exc, RuntimeError) else type(exc).__name__
-        _last.update(stats)
-        print(f"   ⚠️ Gemini voice unavailable ({stats['reason']}) — using the current engine.")
+        _failed(stats, exc)
+        return None
+
+
+def synth_dialogue(turns: list, out_wav: str):
+    """`turns` = [("a"|"b", text)] one per scene. Two narrators in Gemini's two-speaker
+    mode, or None (caller uses Kokoro's two voices)."""
+    _, style = profile("en")
+    a = str(fv.setting("gemini_voice_name", "") or VOICE_A)
+    stats = _start("en", f"{a}+{voice_b()}", "gemini")
+    try:
+        paras = [f"{'B' if str(s).lower() in ('b', 'analyst') else 'A'}: {spoken.clean(t)}"
+                 for s, t in turns if spoken.clean(t)]
+        pieces = spoken.pack(paras, int(fv.setting("gemini_chunk_chars", CHUNK_CHARS)))
+        return _run(pieces, out_wav, "en", a, style, stats, voices={"A": a, "B": voice_b()})
+    except Exception as exc:  # noqa: BLE001 - fail soft
+        _failed(stats, exc)
         return None
 
 
@@ -313,12 +379,12 @@ def _decode(wav: str):
 
 def word_timings(wav: str) -> list:
     """[(start, end, word)] heard in the audio. Gemini sends no timings, and captions cannot be
-    built without them, so [] means: use the current engine, which brings its own.
+    built without them, so [] means: use Kokoro, which brings its own.
     Second try on decoded samples: where PyAV is newer than faster-whisper (this PC, av 19),
     opening the file fails and only the samples work."""
     if _last.get("lang", "en") != "en":
-        # whisper `base` returns Urdu script for Hindi and garbles Gujarati (checked 2026-12-10)
-        print("   ⚠️ no caption timing for Hindi/Gujarati yet — using the current engine.")
+        # whisper `base` returns Urdu script for Hindi (checked 2026-12-10)
+        print("   ⚠️ no caption timing for Hindi yet — using Kokoro.")
         _last["spoke"] = False
         return []
     words = captions.transcribe_words(wav)
@@ -327,7 +393,7 @@ def word_timings(wav: str) -> list:
             words = captions.transcribe_words(_decode(wav))
         except Exception as exc:  # noqa: BLE001 - fail soft
             print(f"   ⚠️ could not time the Gemini audio ({type(exc).__name__})")
-    _last["spoke"] = bool(words)           # False: the video goes out with the current engine
+    _last["spoke"] = bool(words)           # False: the video goes out with Kokoro
     return words
 
 
@@ -336,10 +402,11 @@ def last() -> dict:
 
 
 def log_engine(engine: str, kind: str = "long", **detail) -> None:
-    """One line per voiced video in logs/voice_engine.jsonl: which engine spoke it."""
+    """One line per voiced video in logs/voice_engine.jsonl: which engine and voice spoke it."""
     row = {"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "kind": kind,
            "channel": str(getattr(fv, "CHANNEL_ID", "") or "") or "tooldojo", "engine": engine, **detail}
-    print(f"   voice engine: {engine} ({kind})")   # plain ASCII: runs on a cp1252 console too
+    voice = detail.get("voice")
+    print(f"   voice engine: {engine}{f' / {voice}' if voice else ''} ({kind})")   # ASCII: cp1252 console
     try:
         fv.LOGS.mkdir(parents=True, exist_ok=True)
         with open(fv.LOGS / "voice_engine.jsonl", "a", encoding="utf-8") as f:
@@ -354,12 +421,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Speak a text file with the Gemini narrator.")
     ap.add_argument("--text-file", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--lang", default=None, choices=["en", "hi", "gu"])
+    ap.add_argument("--lang", default=None, choices=["en", "hi"])
     ap.add_argument("--voice", default=None)
     a = ap.parse_args(argv)
     with open(a.text_file, encoding="utf-8-sig") as f:
         ok = synth(f.read(), a.out, lang=a.lang, voice=a.voice)
-    print(json.dumps(last(), ensure_ascii=False))
+    print(json.dumps({k: v for k, v in last().items() if k != "scenes"}, ensure_ascii=False))
     return 0 if ok else 1
 
 

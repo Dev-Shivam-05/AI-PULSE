@@ -1,4 +1,6 @@
-"""The Gemini narrator (flag `gemini_voice`): spoken rewrite, fallback, cache. No network, no ffmpeg."""
+"""The Gemini narrator (flag `gemini_voice`, ON since 2026-12-13): Sitara's method (spoken
+rewrite + one short style line + auditioned voice), Kokoro fallback, word budget, cache.
+No network, no ffmpeg."""
 import json
 from pathlib import Path
 
@@ -21,11 +23,13 @@ def gem(monkeypatch, tmp_path):
     monkeypatch.setattr(fv, "TEMP", tmp_path)
     monkeypatch.setattr(fv, "LOGS", tmp_path)
     monkeypatch.setattr(tg, "_exhausted", set())
+    monkeypatch.setattr(tg, "_last", {})
+    monkeypatch.setattr(tg.time, "sleep", lambda s: None)
     monkeypatch.setattr(tg, "_ask", lambda prompt: None)
     calls = []
 
-    def post(parts, voice, model, key):
-        calls.append((model, voice, parts))
+    def post(parts, voice, model, key, voices=None):
+        calls.append((model, voice, parts, voices))
         return 200, SECOND * 10
 
     monkeypatch.setattr(tg, "_post", post)
@@ -90,12 +94,39 @@ def test_gemini_good_rewrite_is_used_and_asked_to_keep_figures():
      "new number"),
     ("It reached 737 K because the gas up there traps all the heat. Its sister planet did not.", "names"),
     ("Venus 737 K.", "length"),
+    ("Venus reached 737 K because the gas on Venus traps heat.\n\nIts sister Earth did not.", "paragraphs"),
     ("", "empty"),
 ])
 def test_gemini_doubtful_rewrite_falls_back_to_plain_code(answer, why):
     assert why in spoken.rewrite_problem(answer, SRC)
     say, how = spoken.spoken(SRC, "en", lambda p: answer)
     assert how.startswith("code") and "737 K" in say and "didn't" not in say[:5]
+
+
+def test_gemini_rewrite_keeps_one_paragraph_per_scene():
+    src = "First scene says 3 things. . . . Second scene ends it."
+    p = spoken.rewrite_prompt(spoken.clean(src), "en")
+    assert "Keep exactly 2 paragraphs" in p
+    say, how = spoken.spoken(src, "en", lambda _: "So the first scene says 3 things.\n\nAnd the second scene ends it.")
+    assert how == "model" and say.count("\n\n") == 1
+
+
+def test_gemini_rewrite_keeps_the_speaker_labels():
+    src = "A: Did you see GPT-6.3?\n\nB: It reads video now."
+    assert "keeps its speaker label" in spoken.rewrite_prompt(src, "en")
+    assert spoken.rewrite_problem("B: So did you see GPT-6.3?\n\nA: Yeah, it reads video now.", src) == \
+        "speaker labels changed"
+    say, how = spoken.spoken(src, "en", lambda _: "A: So, did you see GPT-6.3?\n\nB: Yeah. It reads video now.")
+    assert how == "model" and say.startswith("A: ") and "\n\nB: " in say
+
+
+def test_gemini_rewrite_is_sitaras_prompt_with_a_short_tag_budget():
+    p = spoken.rewrite_prompt("A line.", "en")
+    assert "Talk, do not write" in p and "one friend" in p and "No other tags" in p
+    assert "Add no new fact" in p and "Drop nothing that matters" in p
+    # the 12-10 branch's forced asides and 15-30 word sentences are gone (Sitara wins)
+    assert "15 to 30 words" not in p and "Wild, right?" not in p
+    assert spoken.ALLOWED_TAGS == ("<short pause>", "<breath>")
 
 
 def test_gemini_rewrite_model_error_never_raises():
@@ -112,15 +143,14 @@ def test_gemini_roman_hindi_is_spoken_from_devanagari():
     seen = []
     say, how = spoken.spoken(roman, "hi", lambda p: seen.append(p) or deva)
     assert (say, how) == (deva, "model") and "Devanagari" in seen[0]
-    # an answer still in Latin letters is not a conversion
     assert spoken.spoken(roman, "hi", lambda p: roman)[1].startswith("code (not in the language")
 
 
-def test_gemini_roman_gujarati_asks_for_gujarati_script():
-    roman = "Tame AI ne roj vaapro chho."
-    seen = []
-    say, how = spoken.spoken(roman, "gu", lambda p: seen.append(p) or "તમે AI ને રોજ વાપરો છો.")
-    assert how == "model" and "Gujarati letters" in seen[0]
+def test_gemini_latin_hindi_answer_is_asked_once_more():
+    answers = ["Aap dekhiye.", "आप देखिए।"]
+    asked = []
+    say, how = spoken.spoken("Aap dekhiye.", "hi", lambda p: asked.append(p) or answers[len(asked) - 1])
+    assert (say, how, len(asked)) == ("आप देखिए।", "model", 2) and "own script" in asked[1]
 
 
 def test_gemini_chunks_split_only_between_sentences():
@@ -129,34 +159,71 @@ def test_gemini_chunks_split_only_between_sentences():
     assert len(parts) > 1 and all(len(p) <= 120 and p.rstrip().endswith("today.") for p in parts)
 
 
+def test_gemini_strip_tags_leaves_only_the_words():
+    assert spoken.strip_tags("So <short pause> it works. <breath> Yes.") == "So it works. Yes."
+
+
 # --------------------------------------------------------------- request ----
-def test_gemini_style_travels_in_metadata_not_in_the_words():
-    body = tg.request_body([("Hello there.", "warm")], "Leda")
-    assert body["contents"][0]["parts"] == [{"text": "Hello there.", "speech_metadata": {"style": "warm"}}]
-    assert body["generationConfig"]["speechConfig"]["voiceConfig"] == {"voice": "Leda"}
+def test_gemini_one_short_style_travels_in_metadata_not_in_the_words():
+    parts = tg.paragraphs_to_parts("Hello there.\n\nSecond thought.", tg.STYLE)
+    body = tg.request_body(parts, "en-us-techagent-10")
+    assert body["contents"][0]["parts"] == [{"text": "Hello there. <short pause>\n\nSecond thought.",
+                                             "speech_metadata": {"style": tg.STYLE}}]
+    assert body["generationConfig"]["speechConfig"]["voiceConfig"] == {"voice": "en-us-techagent-10"}
+    # Sitara: a SHORT style line (long notes make the voice drift)
+    assert len(tg.STYLE.split()) <= 15 and "friend" in tg.STYLE
 
 
-def test_gemini_voice_per_channel_and_language(monkeypatch):
-    assert tg.profile("en")[0] == "en-us-assistant-3"
-    monkeypatch.setattr(fv, "CHANNEL_ID", "cl-history", raising=False)
-    assert tg.profile("en")[0] == "en-gb-storyteller-4"
+def test_gemini_two_speaker_request_names_each_turn():
+    parts = tg.turns_to_parts("A: Did you see it?\n\nB: I did.", tg.STYLE)
+    body = tg.request_body(parts, "", {"A": "va", "B": "vb"})
+    assert [p["speech_metadata"]["speaker"] for p in body["contents"][0]["parts"]] == ["A", "B"]
+    assert body["contents"][0]["parts"][1]["text"] == "I did."          # no "B:" read aloud
+    assert body["generationConfig"]["speechConfig"] == {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+        {"speaker": "A", "voiceConfig": {"voice": "va"}}, {"speaker": "B", "voiceConfig": {"voice": "vb"}}]}}
+
+
+def test_gemini_models_are_sitaras_order():
+    assert tg.MODELS == ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+    assert tg.REWRITE_MODELS == ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")
+
+
+def test_gemini_voice_and_overrides(monkeypatch):
+    assert tg.profile("en") == (tg.VOICE_A, tg.STYLE)
     assert tg.profile("hi")[0] == "Leda"
-    assert tg.profile("gu")[0] == "gu-in-techagent-1"
     monkeypatch.setenv("GEMINI_VOICE_NAME", "Kore")
     assert tg.profile("en")[0] == "Kore"
 
 
-def test_gemini_flag_is_off_in_the_committed_config():
+def test_gemini_flag_is_on_in_the_committed_config():
     cfg = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text(encoding="utf-8"))
-    assert cfg["gemini_voice"] is False
+    assert cfg["gemini_voice"] is True and cfg["tts_provider"] == "kokoro"     # kokoro = the fallback
+
+
+def test_gemini_keys_take_the_comma_list_first(monkeypatch):
+    monkeypatch.setattr(fv, "GEMINI_KEY", "single")
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+    assert tg.keys() == ["single"]
+    monkeypatch.setenv("GEMINI_API_KEYS", "k1, k2")
+    assert tg.keys() == ["k1", "k2"]
 
 
 # --------------------------------------------------------------- fallback ----
 def test_gemini_429_on_one_model_moves_to_the_next(gem, monkeypatch, tmp_path):
-    monkeypatch.setattr(tg, "_post", lambda parts, voice, model, key:
+    monkeypatch.setattr(tg, "_post", lambda parts, voice, model, key, voices=None:
                         (429, None) if model == tg.MODELS[0] else (200, SECOND * 5))
     assert tg.synth("One short line to say.", str(tmp_path / "v.wav"))
-    assert tg.last()["model"] == tg.MODELS[1] and tg.last()["calls"] == 2
+    # one wait and a second try on the full model (a per-minute limit), then the lite model
+    assert tg.last()["model"] == tg.MODELS[1] and tg.last()["calls"] == 3
+
+
+def test_gemini_a_per_minute_429_waits_and_keeps_the_full_model(gem, monkeypatch, tmp_path):
+    answers = [(429, None), (200, SECOND * 5)]
+    waited = []
+    monkeypatch.setattr(tg.time, "sleep", waited.append)
+    monkeypatch.setattr(tg, "_post", lambda *a, **k: answers.pop(0))
+    assert tg.synth("One short line to say.", str(tmp_path / "v.wav"))
+    assert tg.last()["model"] == tg.MODELS[0] and waited == [tg.RATE_WAIT_S]
 
 
 def test_gemini_429_everywhere_returns_none_and_stops_asking(gem, monkeypatch, tmp_path):
@@ -165,17 +232,23 @@ def test_gemini_429_everywhere_returns_none_and_stops_asking(gem, monkeypatch, t
     assert tg.synth("One line.", str(tmp_path / "v.wav")) is None
     assert "429" in tg.last()["reason"] and tg.last()["engine"] == "fallback"
     assert tg.synth("Another line.", str(tmp_path / "v.wav")) is None
-    assert len(hits) == len(tg.MODELS)
+    assert len(hits) == 2 * len(tg.MODELS)       # one retry each, then never again
+
+
+def test_gemini_no_key_returns_none(gem, monkeypatch, tmp_path):
+    monkeypatch.setattr(fv, "GEMINI_KEY", "")
+    assert tg.synth("One line.", str(tmp_path / "v.wav")) is None and gem == []
+    assert tg.last()["reason"] == "no Gemini key"
 
 
 def test_gemini_cut_off_audio_is_refused(gem, monkeypatch, tmp_path):
-    monkeypatch.setattr(tg, "_post", lambda *a: (200, SECOND))
+    monkeypatch.setattr(tg, "_post", lambda *a, **k: (200, SECOND))
     assert tg.synth("word " * 100, str(tmp_path / "v.wav")) is None
 
 
 def test_gemini_one_failed_chunk_fails_the_whole_video(gem, monkeypatch, tmp_path):
     monkeypatch.setenv("GEMINI_CHUNK_CHARS", "30")
-    monkeypatch.setattr(tg, "_post", lambda parts, *a:
+    monkeypatch.setattr(tg, "_post", lambda parts, *a, **k:
                         (500, None) if "second" in parts[0][0] else (200, SECOND * 5))
     assert tg.synth("The first sentence here. The second sentence here.", str(tmp_path / "v.wav")) is None
     assert not (tmp_path / "v.wav").exists()
@@ -185,101 +258,17 @@ def test_gemini_cache_by_text_hash_spends_no_second_call(gem, tmp_path):
     for _ in range(2):
         assert tg.synth("Same words both times.", str(tmp_path / "v.wav"))
     assert len(gem) == 1 and tg.last()["cached"] == 1 and tg.last()["calls"] == 0
+    assert tg.last()["scenes"] == ["Same words both times."]
     assert tg.synth("Different words this time.", str(tmp_path / "v.wav")) and len(gem) == 2
 
 
 def test_gemini_post_error_prints_no_request_detail(gem, monkeypatch, tmp_path, capsys):
-    def boom(*a):
+    def boom(*a, **k):
         raise ConnectionError("url with k-test inside")
 
     monkeypatch.setattr(tg, "_post", boom)
     assert tg.synth("One line.", str(tmp_path / "v.wav")) is None
     assert "k-test" not in capsys.readouterr().out
-
-
-# --------------------------------------------------------------- pipeline ----
-def _edge_only(monkeypatch, tmp_path):
-    monkeypatch.setattr(ap.tts_kokoro, "available", lambda: False)
-    monkeypatch.setattr(ap.tts_eleven, "available", lambda: False)
-    monkeypatch.setattr(ap.voice, "available", lambda: False)
-
-    def edge(text, voice_name, rate, out):
-        Path(out).write_bytes(b"mp3")
-        return [(0.0, 0.4, "edge")]
-
-    monkeypatch.setattr(captions, "synth_with_words", edge)
-
-
-def test_gemini_speaks_the_video_and_is_logged(gem, monkeypatch, tmp_path):
-    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 0.4, "hello")])
-    audio, words = ap.synthesize_voice("Hello there friend.", {"scenes": []})
-    assert audio.endswith("voice.wav") and words == [(0.0, 0.4, "hello")] and len(gem) == 1
-    assert _log(tmp_path)[-1]["engine"] == "gemini"
-
-
-def test_gemini_429_falls_back_to_the_current_engine(gem, monkeypatch, tmp_path):
-    _edge_only(monkeypatch, tmp_path)
-    monkeypatch.setattr(tg, "_post", lambda *a: (429, None))
-    audio, words = ap.synthesize_voice("Hello there friend.", {"scenes": []})
-    assert audio.endswith("voice.mp3") and words == [(0.0, 0.4, "edge")]
-    assert _log(tmp_path)[-1]["engine"] == "edge"
-
-
-def test_gemini_untimeable_audio_falls_back_to_the_current_engine(gem, monkeypatch, tmp_path):
-    _edge_only(monkeypatch, tmp_path)
-    monkeypatch.setattr(captions, "transcribe_words", lambda a: [])
-    monkeypatch.setattr(tg, "_decode", lambda wav: None)
-    audio, words = ap.synthesize_voice("Hello there friend.", {"scenes": []})
-    assert audio.endswith("voice.mp3") and tg.last()["spoke"] is False
-
-
-def test_gemini_word_timings_retry_on_decoded_samples(gem, monkeypatch):
-    samples = object()
-    monkeypatch.setattr(tg, "_decode", lambda wav: samples)
-    monkeypatch.setattr(captions, "transcribe_words",
-                        lambda a: [(0.0, 1.0, "ok")] if a is samples else [])
-    assert tg.word_timings("v.wav") == [(0.0, 1.0, "ok")]
-
-
-def test_gemini_hindi_is_not_burned_with_captions_it_cannot_time(gem, monkeypatch, tmp_path):
-    monkeypatch.setenv("VOICE_LANGUAGE", "hi")
-    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 1.0, "AI")])
-    assert tg.synth("आप सुन रहे हैं।", str(tmp_path / "v.wav"))
-    assert tg.word_timings(str(tmp_path / "v.wav")) == []
-
-
-def test_gemini_flag_off_never_reaches_gemini(gem, monkeypatch, tmp_path):
-    _edge_only(monkeypatch, tmp_path)
-    monkeypatch.setenv("GEMINI_VOICE", "0")
-    ap.synthesize_voice("Hello there friend.", {"scenes": []})
-    assert gem == []
-
-
-def test_gemini_two_speaker_script_stays_on_the_current_engine(gem, monkeypatch, tmp_path):
-    _edge_only(monkeypatch, tmp_path)
-    script = {"scenes": [{"speaker": "a", "narration": "Hi."}, {"speaker": "b", "narration": "Hello."}]}
-    ap.synthesize_voice("Hi. Hello.", script)
-    assert gem == []
-
-
-# ------------------------------------------------------------- v3 delivery ----
-def test_gemini_each_paragraph_gets_its_own_delivery():
-    say = "Guess what.\n\nIt is just talk here.\n\nIt used 400 million gallons.\n\nAnd that is it."
-    styles = [s for _, s in tg.directed(say, "natural", True, True)]
-    assert [s.startswith(tg.MOODS[m]) for s, m in zip(styles, ("hook", "chat", "key", "wrap"))] == [True] * 4
-    # a middle chunk of a long video neither hooks nor wraps up
-    middle = [s for _, s in tg.directed("One thing.\n\nAnother thing.\n\nA third.", "", False, False)]
-    assert middle == [tg.MOODS["chat"]] * 3
-
-
-def test_gemini_master_is_a_pure_ffmpeg_command():
-    cmd = tg.master_args("in.wav", "out.wav")
-    graph = cmd[cmd.index("-filter_complex") + 1]
-    assert "highpass=f=70" in graph and "acompressor" in graph and "anoisesrc" in cmd[cmd.index("lavfi") + 2]
-    assert "normalize=0" in graph and "atempo" not in graph and cmd[-1] == "out.wav"
-    assert "atempo=1.100" in " ".join(tg.master_args("in.wav", "out.wav", 1.1))
-    assert "volume=8.20dB,alimiter" in " ".join(tg.level_args("a.wav", "b.wav", 8.2))
-    assert tg.loudness("  I:   -30.0 LUFS\n...\nSummary:\n    I:         -22.2 LUFS\n") == -22.2
 
 
 def test_gemini_failed_mastering_keeps_the_raw_take(monkeypatch, tmp_path):
@@ -292,27 +281,107 @@ def test_gemini_failed_mastering_keeps_the_raw_take(monkeypatch, tmp_path):
     assert tg.master(str(wav)) is False and wav.read_bytes() == b"raw"
 
 
-def test_gemini_rewrite_asks_for_talk_not_reading():
-    p = spoken.rewrite_prompt("A line.", "en")
-    assert "ONE friend" in p and 'Talk to "you"' in p and "15 to 30 words" in p
+def test_gemini_master_is_a_pure_ffmpeg_command_to_the_repo_target():
+    cmd = tg.master_args("in.wav", "out.wav")
+    graph = cmd[cmd.index("-af") + 1]
+    assert "highpass=f=70" in graph and "acompressor" in graph and cmd[-1] == "out.wav"
+    # Sitara speeds nothing up and adds no room tone
+    assert "atempo" not in graph and "anoisesrc" not in " ".join(cmd)
+    assert "volume=8.20dB,alimiter" in " ".join(tg.level_args("a.wav", "b.wav", 8.2))
+    assert tg.loudness("  I:   -30.0 LUFS\n...\nSummary:\n    I:         -22.2 LUFS\n") == -22.2
+    assert tg.TARGET_LUFS == -16.0       # the level l2.py loudnorms the spliced insight clip to
 
 
-def test_gemini_latin_hindi_answer_is_asked_once_more():
-    answers = ["Aap dekhiye.", "आप देखिए।"]
-    asked = []
-    say, how = spoken.spoken("Aap dekhiye.", "hi", lambda p: asked.append(p) or answers[len(asked) - 1])
-    assert (say, how, len(asked)) == ("आप देखिए।", "model", 2) and "own script" in asked[1]
+# --------------------------------------------------------------- pipeline ----
+def _kokoro_only(monkeypatch, tmp_path):
+    """Kokoro answers (the production fallback); edge and the paid voice are off."""
+    monkeypatch.setattr(ap.tts_kokoro, "available", lambda: True)
+    monkeypatch.setattr(ap.tts_eleven, "available", lambda: False)
+    monkeypatch.setattr(ap.voice, "available", lambda: False)
+    spoken_by = []
+
+    def kokoro_multi(segs, out, speed=None):
+        spoken_by.append(segs)
+        Path(out).write_bytes(b"wav")
+        return out
+
+    monkeypatch.setattr(ap.tts_kokoro, "synth_multi", kokoro_multi)
+    monkeypatch.setattr(ap.tts_kokoro, "synth", lambda text, out, **k: kokoro_multi([("af_heart", text)], out))
+    return spoken_by
 
 
-def test_gemini_a_beat_is_added_between_thoughts_only():
-    words = [p for p, _ in tg.directed("First thought.\n\nSecond thought.", "", True, True)]
-    assert words == ["First thought. <short pause>", "Second thought."]
+def test_gemini_speaks_the_video_and_is_logged(gem, monkeypatch, tmp_path):
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 0.4, "hello")])
+    audio, words = ap.synthesize_voice("Hello there friend.", {"scenes": []})
+    assert audio.endswith("voice.wav") and words == [(0.0, 0.4, "hello")] and len(gem) == 1
+    row = _log(tmp_path)[-1]
+    assert row["engine"] == "gemini" and row["voice"] == tg.VOICE_A and row["model"] == tg.MODELS[0]
 
 
-def test_gemini_failed_hindi_rewrite_is_not_cached(gem, monkeypatch, tmp_path):
-    for _ in range(2):
-        assert tg.synth("Aap dekhiye yeh video.", str(tmp_path / "v.wav"), lang="hi")
-    assert len(gem) == 2 and tg.last()["cached"] == 0
+def test_gemini_429_falls_back_to_kokoro_and_logs_why(gem, monkeypatch, tmp_path):
+    kokoro = _kokoro_only(monkeypatch, tmp_path)
+    monkeypatch.setattr(tg, "_post", lambda *a, **k: (429, None))
+    audio, words = ap.synthesize_voice("Hello there friend.", {"scenes": []})
+    assert audio.endswith("voice.wav") and words is None and kokoro == [[("af_heart", "Hello there friend.")]]
+    rows = _log(tmp_path)
+    assert rows[-2]["engine"] == "gemini-failed" and "429" in rows[-2]["reason"]
+
+
+def test_gemini_untimeable_audio_falls_back_to_kokoro(gem, monkeypatch, tmp_path):
+    kokoro = _kokoro_only(monkeypatch, tmp_path)
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: [])
+    monkeypatch.setattr(tg, "_decode", lambda wav: None)
+    audio, _ = ap.synthesize_voice("Hello there friend.", {"scenes": []})
+    assert audio.endswith("voice.wav") and kokoro and tg.last()["spoke"] is False
+    assert _log(tmp_path)[-2]["reason"] == "no word timings"
+
+
+def test_gemini_flag_off_never_reaches_gemini(gem, monkeypatch, tmp_path):
+    _kokoro_only(monkeypatch, tmp_path)
+    monkeypatch.setenv("GEMINI_VOICE", "0")
+    ap.synthesize_voice("Hello there friend.", {"scenes": []})
+    assert gem == []
+
+
+def test_gemini_two_voice_script_uses_two_speaker_mode(gem, monkeypatch, tmp_path):
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 0.4, "hi")])
+    script = {"scenes": [{"speaker": "a", "narration": "Hi there."}, {"speaker": "b", "narration": "Hello."},
+                         {"speaker": "a", "narration": "Bye."}]}
+    audio, words = ap.synthesize_voice("Hi there. . . . Hello. . . . Bye.", script)
+    assert audio and len(gem) == 1
+    _, _, parts, voices = gem[0]
+    assert voices == {"A": tg.VOICE_A, "B": tg.VOICE_B} and [p[2] for p in parts] == ["A", "B", "A"]
+    assert tg.last()["scenes"] == ["Hi there.", "Hello.", "Bye."]
+
+
+def test_gemini_two_voice_failure_falls_back_to_kokoros_two_voices(gem, monkeypatch, tmp_path):
+    kokoro = _kokoro_only(monkeypatch, tmp_path)
+    monkeypatch.setattr(tg, "_post", lambda *a, **k: (503, None))
+    script = {"scenes": [{"speaker": "a", "narration": "Hi."}, {"speaker": "b", "narration": "Hello."}]}
+    ap.synthesize_voice("Hi. . . . Hello.", script)
+    assert len(kokoro[0]) == 2          # synth_multi with both Kokoro voices
+
+
+def test_gemini_spoken_scenes_feed_scene_timing_only_when_they_match(gem, tmp_path):
+    script = {"scenes": [{"narration": "One."}, {"narration": "Two."}]}
+    assert tg.synth("One. . . . Two.", str(tmp_path / "v.wav"))
+    assert ap.spoken_scenes(script) == ["One.", "Two."]
+    assert ap.spoken_scenes({"scenes": [{"narration": "Only one."}]}) is None
+
+
+def test_gemini_hindi_is_not_burned_with_captions_it_cannot_time(gem, monkeypatch, tmp_path):
+    monkeypatch.setenv("VOICE_LANGUAGE", "hi")
+    monkeypatch.setattr(captions, "transcribe_words", lambda a: [(0.0, 1.0, "AI")])
+    assert tg.synth("आप सुन रहे हैं।", str(tmp_path / "v.wav"))
+    assert tg.word_timings(str(tmp_path / "v.wav")) == []
+
+
+def test_gemini_word_timings_retry_on_decoded_samples(gem, monkeypatch):
+    samples = object()
+    monkeypatch.setattr(tg, "_decode", lambda wav: samples)
+    monkeypatch.setattr(captions, "transcribe_words",
+                        lambda a: [(0.0, 1.0, "ok")] if a is samples else [])
+    assert tg.word_timings("v.wav") == [(0.0, 1.0, "ok")]
 
 
 def test_gemini_rewrite_tries_a_second_model(monkeypatch):
@@ -320,3 +389,22 @@ def test_gemini_rewrite_tries_a_second_model(monkeypatch):
     monkeypatch.setattr(tg.llm, "generate_exact", lambda prompt, model, **kw:
                         seen.append(model) or (None if len(seen) == 1 else "ok"))
     assert tg._ask("p") == "ok" and seen == list(tg.REWRITE_MODELS)
+
+
+# ------------------------------------------------------------- word budget ----
+def test_word_budget_is_unchanged_for_kokoro(monkeypatch):
+    monkeypatch.setenv("GEMINI_VOICE", "0")
+    assert ap.word_budget("news") == (620, 900) and ap.word_budget("tool") == (600, 900)
+
+
+def test_word_budget_scales_with_the_gemini_voice_speed(gem):
+    lo, hi = ap.word_budget("evergreen")
+    scale = tg.WORDS_PER_S / tg.KOKORO_WORDS_PER_S
+    assert (lo, hi) == (round(620 * scale), round(900 * scale))
+    # the runtime band the budget stands for (4:00-6:00 at Kokoro's 150 wpm) is kept
+    assert abs(lo / tg.WORDS_PER_S - 620 / 2.5) < 1 and abs(hi / tg.WORDS_PER_S - 900 / 2.5) < 1
+
+
+def test_word_budget_falls_back_to_kokoro_when_there_is_no_key(gem, monkeypatch):
+    monkeypatch.setattr(fv, "GEMINI_KEY", "")
+    assert ap.word_budget("news") == (620, 900)

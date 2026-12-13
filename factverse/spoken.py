@@ -3,7 +3,7 @@
 The method is the one the owner accepted for the Sitara voice on 2026-12-08
 (SiteBlitz bots/sitara/spoken.mjs + knowledge/voice/HUMAN-SPEECH.md), ported to narration:
 short uneven breaths, fillers used sparingly, numbers spoken in words with no pause inside
-them, Hindi/Gujarati typed in Latin letters turned into their own script for the voice.
+them, Hindi typed in Latin letters turned into their own script for the voice.
 
 Two layers. A model rewrite (more natural) that is used only if it passes `rewrite_problem`,
 and a plain-code rewrite that always works. Facts are fact-gated BEFORE this step, so the
@@ -105,15 +105,26 @@ def say_numbers(text: str, lang: str = "en") -> str:
 
 
 # --------------------------------------------------------------- cleaning ----
-ALLOWED_TAGS = ("<short pause>", "<breath>", "<chuckle>")
+# Sitara keeps two tags; a narrator has no use for a chuckle either.
+ALLOWED_TAGS = ("<short pause>", "<breath>")
+_TAG = re.compile(r"</?(?:short pause|long pause|breath|chuckle|chuckles|sigh|laugh)>", re.I)
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0000FE0F\U0000200D]")
+
+
+# the pipeline joins scenes with " . . . "; the scene's own full stop before it is kept
+_JOINER = r"\s+\.\s+\.\s+\.(?:\s+|$)"
+
+
+def strip_tags(text: str) -> str:
+    """The words alone (captions and scene timing never see a tag)."""
+    return re.sub(r"[ \t]{2,}", " ", _TAG.sub(" ", str(text or ""))).strip()
 
 
 def clean(text: str) -> str:
     """What is never said aloud: links, hashtags, emojis, markdown, brackets. The pipeline's
     scene joiner " . . . " becomes a paragraph break."""
     s = str(text or "")
-    s = re.sub(r"\s*(?:\.\s){2,}\.\s*", "\n\n", s)
+    s = re.sub(_JOINER, "\n\n", s)
     s = re.sub(r"https?://\S+|\bwww\.\S+", "", s)
     s = re.sub(r"(?<!\S)#(?=[A-Za-z])\w+", "", s)
     s = _EMOJI.sub("", s)
@@ -146,7 +157,7 @@ def contract(text: str) -> str:
 
 
 # --------------------------------------------------------------- scripts ----
-_RANGE = {"hi": ("ऀ", "ॿ"), "gu": ("઀", "૿")}
+_RANGE = {"hi": ("ऀ", "ॿ")}
 
 
 def native_share(text: str, lang: str) -> float:
@@ -159,43 +170,31 @@ def native_share(text: str, lang: str) -> float:
 
 
 # --------------------------------------------------------- model rewrite ----
-_LANG_RULE = {
-    "en": "Speak natural everyday English, with contractions.",
-    "hi": ("Speak everyday Hindi / Hinglish. Write every Hindi word in Devanagari letters (है, नहीं, आप), "
-           "never in Latin letters, even where the script typed Hindi in Latin letters. English words "
-           "(AI, website, GPU, download) stay in Latin letters."),
-    "gu": ("Speak everyday Gujarati. Write every Gujarati word in Gujarati letters (છે, નથી, તમે), never in "
-           "Latin letters, even where the script typed Gujarati in Latin letters. English words (AI, website, "
-           "GPU) stay in Latin letters. Write numbers as Gujarati words."),
-}
-
-
-# pure reactions: a free-form aside came back as an invented claim ("this is all growing very fast")
-_ASIDES = {
-    "en": '"Think about that." "Seriously." "Here\'s the thing." "Stay with me." "Wild, right?"',
-    "hi": '"सोचिए ज़रा।" "है ना?" "अब असली बात।" "ध्यान से सुनिए।"',
-    "gu": '"વિચારો જરા." "છે ને?" "હવે અસલી વાત." "ધ્યાનથી સાંભળો."',
+_WHO = {
+    "en": "a tech YouTuber, in relaxed everyday English",
+    "hi": ("a tech YouTuber, in everyday Hinglish: Hindi words in Devanagari letters (है, नहीं, आप), "
+           "English words (AI, website, GPU, download) in Latin letters"),
 }
 
 
 def rewrite_prompt(text: str, lang: str) -> str:
-    """v3 (owner 2026-12-10: v2 was "still not like a real human"). Measured against human
-    narrators, v2 was slow, chopped (a stop after every short, same-sized sentence) and did not
-    talk TO anyone, so this asks for the opposite of those three."""
-    figures = ("" if lang == "gu" else
-               "- Keep every number, price, version and date exactly as written, in digits.\n")
-    return f"""You are a YouTuber explaining this to ONE friend sitting across the table. Say the narration below the way you would really talk, not the way you would read it.
+    """Sitara's rewrite (bots/sitara/spoken.mjs rewritePrompt), turned from a voice note to a
+    client into narration to one friend. Two additions only a video needs: the paragraphs map
+    1:1 to scenes (scene timing and caption spelling read them), and a two-voice script keeps
+    its speaker labels."""
+    n = len([p for p in text.split("\n\n") if p.strip()])
+    labels = re.search(r"(?m)^[AB]:", text)
+    return f"""Rewrite the narration below as the exact words {_WHO.get(lang, _WHO["en"])} would SAY out loud, explaining it to one friend sitting next to them.
 Rules:
-- {_LANG_RULE.get(lang, _LANG_RULE["en"])}
-- Same facts, same order. Add no new fact, claim, number, name, offer or call to action. Add no explanation, cause or result of your own, not even an obvious one. Drop no fact.
-{figures}- Names of products, people and places stay as written.
-- Rhythm like real talk: mix sentence lengths a lot. Mostly flowing sentences of 15 to 30 words joined with "and", "so", "because", "which", and in every paragraph one very short sentence of 2 to 5 words.
-- Talk to "you". Say "I" or "we" now and then.
-- Natural spoken markers, about one every 25 words ("so", "now", "okay", "I mean", "and honestly", "right?" / "तो", "देखिए", "मतलब", "है ना?"), never two together.
-- Those short sentences, and about one aside every 75 words, may ONLY be taken word for word from this list: {_ASIDES.get(lang, _ASIDES["en"])}. Never make up a reaction or comment of your own.
+- Same meaning and facts, same order. Add no new fact, claim, number, name, opinion or call to action. Drop nothing that matters.
+- Keep every number, price, version and date exactly as written, in digits. Names of products, people and companies stay exactly as written.
+- Talk, do not write: uneven sentence lengths, mostly short, loose spoken grammar, contractions. Talk to "you".
+- At most one small filler in a paragraph (like "so", "okay", "yeah", "honestly"{', "तो", "मतलब"' if lang == "hi" else ""}). Use "..." for one hesitation now and then.
+- At most one <short pause> before the thing that matters most, and at most one <breath> between two thoughts, in each paragraph. No other tags.
 - Never read a list as a list: fold the items into one sentence.
-- At most one <short pause> before the biggest point and at most one <chuckle> or <breath> in the whole answer. No other tags.
-- Group into short paragraphs of one thought each (2 to 3 sentences). No headings, lists, links, emojis or brackets.
+- No links, emojis, lists, headings or brackets.
+- Keep exactly {n} paragraph{'s' if n != 1 else ''}, one for each paragraph below, in the same order, separated by one blank line.{' Every paragraph keeps its speaker label ("A:" or "B:") at the start.' if labels else ''}
+- About the same length as the narration, never longer than it by more than a few words.
 Answer with the spoken words only.
 
 NARRATION:
@@ -221,21 +220,30 @@ def _names(text: str) -> set:
     return out
 
 
+def _paras(text: str) -> list:
+    return [p.strip() for p in str(text or "").split("\n\n") if p.strip()]
+
+
 def rewrite_problem(out: str, source: str, lang: str = "en") -> str | None:
     """Why a model's script cannot be used, or None."""
     if not out or not any(c.isalpha() for c in out):
         return "empty"
     if re.search(r"\{|\}|\[|\]|https?:|www\.|(?m:^#)", out):
         return "link, bracket or heading"
-    bare = re.sub(r"<[^>]*>", " ", out)
+    if len(_paras(out)) != len(_paras(source)):
+        return f"paragraphs {len(_paras(out))} for {len(_paras(source))}"
+    label = re.compile(r"^([AB]):")
+    if [bool(label.match(p)) and label.match(p).group(1) for p in _paras(out)] != \
+            [bool(label.match(p)) and label.match(p).group(1) for p in _paras(source)]:
+        return "speaker labels changed"
+    bare = strip_tags(re.sub(r"<[^>]*>", " ", out))
     src_words, out_words = len(source.split()), len(bare.split())
-    low, high = (0.85, 1.5) if lang == "en" else (0.6, 1.8)
+    low, high = (0.85, 1.2) if lang == "en" else (0.6, 1.8)
     if not low * src_words <= out_words <= high * src_words + 6:
         return f"length {out_words} words for {src_words}"
-    if lang != "gu":
-        want, got = _figures(source), _figures(bare)
-        if want != got:
-            return "figures changed"
+    want, got = _figures(source), _figures(bare)
+    if want != got:
+        return "figures changed"
     if lang == "en":
         had = {w for w in re.findall(r"[a-z]+", source.lower())}
         if any(w in _NUMBER_WORDS and w not in had for w in re.findall(r"[a-z]+", bare.lower())):
@@ -252,7 +260,7 @@ def rewrite_problem(out: str, source: str, lang: str = "en") -> str | None:
 
 def spoken(text: str, lang: str = "en", ask=None) -> tuple:
     """(words to say, how). `ask(prompt)` returns the model's text; any failure or doubt
-    gives the plain-code version."""
+    gives the plain-code version. Paragraphs (scenes) and speaker labels always survive."""
     source = clean(text)
     if not source:
         return "", "empty"
@@ -264,13 +272,15 @@ def spoken(text: str, lang: str = "en", ask=None) -> tuple:
     if ask is None:
         return plain("no model")
     prompt = rewrite_prompt(source, lang)
-    # one second try, only when a Hindi/Gujarati answer stayed in Latin letters
+    problem = "no answer"
+    # one second try, only when a Hindi answer stayed in Latin letters
     for again in ("", "\nYour whole answer must be written in that language's own script."):
         try:
             out = str(ask(prompt + again) or "")
         except Exception as exc:  # noqa: BLE001 - the plain rewrite is always available
             return plain(type(exc).__name__)
         out = re.sub(r"^```\w*\s*|\s*```$", "", out.strip()).strip("\"“” \n")
+        out = re.sub(r"\n\s*\n\s*", "\n\n", out)
         problem = rewrite_problem(out, source, lang)
         if problem != "not in the language's own script":
             break
@@ -282,18 +292,8 @@ def spoken(text: str, lang: str = "en", ask=None) -> tuple:
 
 
 # ---------------------------------------------------------------- chunks ----
-def chunks(text: str, max_chars: int) -> list:
-    """Paragraphs (then sentences) packed up to `max_chars`. A split only ever falls after a
-    sentence end followed by a space, so never inside a number."""
-    pieces: list[str] = []
-    for para in re.split(r"\n\s*\n|(?:\s*\.\s){2,}\.\s*", str(text or "")):
-        para = para.strip()
-        if not para:
-            continue
-        if len(para) <= max_chars:
-            pieces.append(para)
-        else:
-            pieces.extend(p for p in re.split(r"(?<=[.!?।])\s+", para) if p)
+def pack(pieces: list, max_chars: int) -> list:
+    """Paragraphs packed, in order, into chunks of up to `max_chars`."""
     out: list[str] = []
     for p in pieces:
         if out and len(out[-1]) + len(p) + 2 <= max_chars:
@@ -301,3 +301,18 @@ def chunks(text: str, max_chars: int) -> list:
         else:
             out.append(p)
     return out
+
+
+def chunks(text: str, max_chars: int) -> list:
+    """Paragraphs (then sentences) packed up to `max_chars`. A split only ever falls after a
+    sentence end followed by a space, so never inside a number."""
+    pieces: list[str] = []
+    for para in re.split(r"\n\s*\n|" + _JOINER, str(text or "")):
+        para = para.strip()
+        if not para:
+            continue
+        if len(para) <= max_chars:
+            pieces.append(para)
+        else:
+            pieces.extend(p for p in re.split(r"(?<=[.!?।])\s+", para) if p)
+    return pack(pieces, max_chars)

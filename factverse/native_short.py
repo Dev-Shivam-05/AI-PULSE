@@ -462,14 +462,8 @@ def voice(text: str):
     """Own TTS path (own files: the long-form's voice.* must never be overwritten).
     Kokoro when the long-form uses it, else edge-tts with word boundaries."""
     from factverse import tts_gemini, tts_kokoro  # noqa: PLC0415
-    if tts_gemini.enabled():
-        out = tts_gemini.synth(text, str(fv.TEMP / "nv_voice.wav"))
-        words = tts_gemini.word_timings(out) if out else []
-        if words:
-            g = tts_gemini.last()
-            tts_gemini.log_engine("gemini", "short", voice=g["voice"], model=g["model"],
-                                  calls=g["calls"], cached=g["cached"])
-            return out, words
+    # Native Shorts stay on Kokoro (with the 0.98 Shorts pace); only the long-form narrator
+    # moved to Gemini on 2026-12-13. The log line still says which engine spoke.
     if str(getattr(fv, "TTS_PROVIDER", "") or "kokoro").lower() in ("kokoro", "clone") \
             and tts_kokoro.available():
         p = pace.pace()                   # Shorts only: the long keeps its speed

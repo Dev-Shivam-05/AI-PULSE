@@ -1572,6 +1572,16 @@ def _dialogue_segments(script: dict, narration: str):
     return segs if len(segs) > 1 else None
 
 
+def spoken_scenes(script: dict) -> list | None:
+    """The words the Gemini narrator said, one string per scene, or None when they cannot be
+    matched to the scenes 1:1 (then the written narration is used, as before)."""
+    said = tts_gemini.last().get("scenes") or []
+    scenes = script.get("scenes") or []
+    if len(said) != len(scenes) or not all(s.strip() for s in said):
+        return None
+    return said
+
+
 def synthesize_voice(narration: str, script: dict | None = None):
     """Provider chain: clone (local, non-commercial!) / kokoro -> edge. Returns (audio, words|None)."""
     provider = (str(fv.TTS_PROVIDER) or "kokoro").lower()
@@ -1584,16 +1594,25 @@ def synthesize_voice(narration: str, script: dict | None = None):
             tts_gemini.log_engine("clone")
             return out, None
 
-    # Gemini narrator (flag `gemini_voice`, default off). Words come from whisper, like kokoro.
-    # A two-speaker script stays on the current two-voice engine.
-    if tts_gemini.enabled() and not _dialogue_segments(script or {}, narration):
-        out = tts_gemini.synth(narration, str(fv.TEMP / "voice.wav"))
+    # Gemini narrator (flag `gemini_voice`). Words come from whisper, like kokoro. A two-voice
+    # news script uses Gemini's two-speaker mode, one turn per scene. Any failure (no key,
+    # quota, cut-off audio, untimeable audio) falls through to Kokoro below, and the log
+    # line says which engine and voice spoke the video and why.
+    if tts_gemini.enabled():
+        if _dialogue_segments(script or {}, narration):
+            turns = [(sc.get("speaker", "a"), sc.get("narration", ""))
+                     for sc in (script or {}).get("scenes", [])]
+            out = tts_gemini.synth_dialogue(turns, str(fv.TEMP / "voice.wav"))
+        else:
+            out = tts_gemini.synth(narration, str(fv.TEMP / "voice.wav"))
         words = tts_gemini.word_timings(out) if out else []
+        g = tts_gemini.last()
         if words:
-            g = tts_gemini.last()
             tts_gemini.log_engine("gemini", voice=g["voice"], model=g["model"], calls=g["calls"],
-                                  rewrite_calls=g["rewrite_calls"], cached=g["cached"])
+                                  rewrite=g["rewrite"], rewrite_calls=g["rewrite_calls"], cached=g["cached"])
             return out, words
+        print(f"   ⚠️ Gemini narrator failed ({g.get('reason') or 'no word timings'}) — Kokoro speaks.")
+        tts_gemini.log_engine("gemini-failed", reason=g.get("reason") or "no word timings")
 
     # spec v3-E #11: the flagged paid voice runs first and fails soft into the free
     # chain — merging this costs nothing until the key, flag and voice id all exist.
@@ -2142,6 +2161,15 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
 # catches truly thin scripts; the CAP is what fights padding.
 MIN_WORDS = {"news": 620, "evergreen": 620, "roundup": 620, "tool": 600, "debate": 620}
 MAX_WORDS = 900
+BUDGET_WPS = 2.5        # the budgets above are a RUNTIME (4:00-6:00) written in words at 150 wpm
+
+
+def word_budget(fmt: str) -> tuple:
+    """(min, max) words for this run's narrator. The runtime band is what the budget means,
+    so a faster voice gets proportionally more words (CLAUDE.md: word budgets are a
+    property of the voice). Kokoro and the default keep 620 / 900 exactly."""
+    scale = tts_gemini.words_per_s() / BUDGET_WPS
+    return round(MIN_WORDS.get(fmt, 620) * scale), round(MAX_WORDS * scale)
 MAX_OVERLAP = 0.08
 
 # binge sequencing: every long-form belongs to exactly one topic playlist
@@ -2566,11 +2594,15 @@ def _render_longform(script: dict, narration: str, fmt: str, arm: str | None = N
         return None
     # v3: captions must show the SCRIPT's spelling — whisper mishears proper
     # nouns ("Haapoja" -> "Hoppogja") and those typos were burned on screen
-    words = captions.correct_words(words, narration)
+    # The Gemini narrator speaks a spoken REWRITE of each scene, so spelling and scene
+    # timing must come from the words it was given, not from the written narration.
+    said = spoken_scenes(script) if voice_ledger.get("voice_engine") == "gemini" else None
+    words = captions.correct_words(words, " . . . ".join(said) if said else narration)
     if arm:
         audio, words = _trim_lead(audio, words)
     audio_dur = eng.dur(audio)
-    durs = scene_durations(script, words, audio_dur)
+    durs = scene_durations({"scenes": [{"narration": t} for t in said]} if said else script,
+                           words, audio_dur)
     starts = None
     if durs:
         starts = [0.0]
@@ -2766,14 +2798,16 @@ def run(publish: bool = False, force_format: str | None = None,
             # writer produced under the cohort contract is put back after them.
             keep = {k: script.get(k) for k in ("title", "titles", "thumb_text", "answer_line")
                     if script.get(k)}
-            script = enforce_length(script, MIN_WORDS.get(script.get("format", fmt), 620))
-            script = enforce_max_length(script, MAX_WORDS)
+            lo, hi = word_budget(script.get("format", fmt))
+            script = enforce_length(script, lo)
+            script = enforce_max_length(script, hi)
             script.update(keep)
             cohort_packaging(script, script.get("signal_title") or script["title"])
         else:
             script = critique_pass(script)
-            script = enforce_length(script, MIN_WORDS.get(script.get("format", fmt), 620))
-            script = enforce_max_length(script, MAX_WORDS)
+            lo, hi = word_budget(script.get("format", fmt))
+            script = enforce_length(script, lo)
+            script = enforce_max_length(script, hi)
 
     # spec v3-P.2 row 13: query-map packaging for a tool video with admissible evidence
     if (fv.flag("query_map", False) and script.get("format") == "tool"

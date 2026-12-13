@@ -6,7 +6,7 @@
     "tts_provider": "kokoro",
     "kokoro_voice": "af_heart",
     "voice_speed": 1.0,
-    "gemini_voice": false,
+    "gemini_voice": true,
     "voice_language": "en",
     "voice": "en-US-GuyNeural",
     "voice_rate": "+5%",
