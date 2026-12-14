@@ -1,0 +1,45 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "Users there were more likely to say AI was too expensive.",
+        "type": "quote",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "over 80% described those impacts as negative.",
+        "type": "number",
+        "critical": false,
+        "verdict": "unsupported"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The global disparity in AI safety versus affordability demands a nuanced approach to AI development, suggesting that as AI becomes more accessible, its perceived risks and benefits will shift dramatically across different economic strata."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline presents a narrative structure with a clear thesis statement ('Only one matters. Here's how to tell:'). It also uses rhetorical devices like 'Forget the hype' and poses a 'problem' to enga"
+  },
+  "confidence": {
+    "score": 0.804,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 0.6,
+      "packaging": 0.9,
+      "policy": 0.44000000000000006
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

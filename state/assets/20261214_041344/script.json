@@ -1,0 +1,151 @@
+{
+  "titles": [
+    "Claude Users Demand AI Safety First",
+    "32% Want Safer AI: Claude User Survey",
+    "AI Safety Tops Claude User Requests"
+  ],
+  "title": "Claude Users Demand AI Safety First",
+  "thumb_text": "32% Want Safer AI",
+  "description": "Claude users' top request isn't speed or new features – it's safety. A massive survey from Anthropic reveals what users truly want from AI development. We break down the surprising results, including how wealth impacts AI safety concerns and the differing views on AI's pace. Discover how AI is already changing lives, and what users want to protect. See why this survey matters for the future of artificial intelligence.\n\n#AI #AISafety #ClaudeAI #TechCrunch #ArtificialIntelligence\n\nSource: https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/\n\nChapters:\n0:00 One Thing Matters\n1:05 Anthropic Users Only\n1:48 Rich Countries Safer AI\n2:55 AI Economic Impact\n3:43 AI Won't Change Jobs\n\n▶ Watch next: https://youtube.com/watch?v=yrETyOYq3I8",
+  "tags": [
+    "AI safety",
+    "Claude AI",
+    "Anthropic",
+    "AI development",
+    "TechCrunch",
+    "AI survey",
+    "AI impact",
+    "artificial intelligence",
+    "ai",
+    "ai news",
+    "machine learning",
+    "tech news",
+    "ai explained",
+    "technology",
+    "deep learning",
+    "tooldojo"
+  ],
+  "synthesis_claim": "The global disparity in AI safety versus affordability demands a nuanced approach to AI development, suggesting that as AI becomes more accessible, its perceived risks and benefits will shift dramatically across different economic strata.",
+  "question_answered": "What do Claude users want most from AI development?",
+  "questions_open": [
+    "How will Anthropic address the differing global demands for AI speed versus safety?",
+    "What specific safety measures do users envision beyond general requests for 'safer AI'?",
+    "Can AI affordability be genuinely improved without compromising safety standards?"
+  ],
+  "scenes": [
+    {
+      "scene_num": 1,
+      "narration": "N things happened. Only one matters. Here's how to tell: Forget the hype about AI getting faster or smarter for a second. The biggest thing users are asking for right now is actually… AI safety. We'll tell you why this is the top request and what it means for you.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 2,
+      "narration": "Anthropic, the company behind the AI model Claude, recently polled over half a million of its users. They asked about AI's impact and what people want changed. And when users were asked what they desired from Anthropic, a clear majority pointed towards a single, critical area.",
+      "visual_query": "user interface survey",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 3,
+      "narration": "Across the board, the most frequent response, coming in at 32% of participants, was a demand for AI to be developed more safely. That's a significant number, indicating a core concern among those actively using and engaging with AI technology.",
+      "visual_query": "percentage graph upwards",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 4,
+      "narration": "This wasn't just a small niche group. The study involved 490,074 users of Claude and Claude Code, hailing from 180 countries. Anthropic described it as the largest qualitative study ever conducted on AI user sentiment.",
+      "visual_query": "world map pins",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 5,
+      "narration": "Now, it's important to note that these results come specifically from Anthropic's user base. People who use AI tools like Claude might already be more inclined to find them helpful or have had positive initial experiences. This isn't a random sample of the general public.",
+      "visual_query": "AI chatbot conversation",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 6,
+      "narration": "There's also self-selection bias. Participants had to opt-in for a 15-minute interview. This means those with more time, or perhaps stronger feelings about AI, were more likely to participate. So, while huge, the data reflects a dedicated user segment.",
+      "visual_query": "person filling out form",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 7,
+      "narration": "But here's the problem: this massive user base isn't uniformly concerned about the same things. The survey revealed a striking divide in what users prioritize, and it's directly linked to economic status.",
+      "visual_query": "money falling down",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 8,
+      "narration": "According to Anthropic, the wealthier a country's economy, the more its citizens requested safer AI. Conversely, in less wealthy nations, the primary concern shifted. Users there were more likely to say AI was too expensive.",
+      "visual_query": "growing plant money",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 9,
+      "narration": "This is crucial because it highlights a fundamental tension: as AI tools become more powerful and potentially accessible, we might see a widening gap between users who worry about unintended consequences and those who are primarily concerned about affordability.",
+      "visual_query": "two diverging paths",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 10,
+      "narration": "Interestingly, the idea of slowing down or pausing AI development for safety reasons was also a recurring theme. This sentiment was most common in North America, Western Europe, and Oceania. In contrast, support for speeding up AI progress was more prevalent in Central and East Asia.",
+      "visual_query": "speedometer needle moving",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 11,
+      "narration": "So, what does this mean for the average person scrolling through AI news? The calls for 'faster AI' or 'more features' from some corners, while valid, are not the dominant user demand. The biggest stake for a large and active user base is ensuring AI's development doesn't outpace our ability to manage its risks.",
+      "visual_query": "spinning gears slowing down",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 12,
+      "narration": "On the economic front, users generally felt positive about AI's impact on their own lives. However, when asked about AI's effects on people around them, over 80% described those impacts as negative. This suggests a perception of localized job displacement or economic disruption.",
+      "visual_query": "person looking sad at computer",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 13,
+      "narration": "There were stark differences based on profession. Workers in manual and service jobs reported significantly more benefits from AI than harms. Retired individuals and those not currently employed also expressed very positive views.",
+      "visual_query": "construction worker smiling",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 14,
+      "narration": "Software and IT professionals, however, showed a much narrower positive margin. Even more striking, self-employed software and IT professionals reported more negative AI impacts than positive ones. And in media, design, and the arts, negative responses consistently outweighed positives, especially for the self-employed.",
+      "visual_query": "artist looking frustrated",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 15,
+      "narration": "When it came to areas people wanted AI to not change, work and jobs, along with friendships and social life, topped the list at 12% each. The arts also appeared, with 10% wanting to keep them untouched by AI.",
+      "visual_query": "person holding hands",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 16,
+      "narration": "Conversely, the areas users did want AI to transform were education and learning, work and the economy, and government and politics – all cited by around 27-29% of respondents. It's fascinating that work and jobs appeared on both lists.",
+      "visual_query": "graduation cap with circuit",
+      "speaker": "b"
+    },
+    {
+      "scene_num": 17,
+      "narration": "This immense survey from Anthropic underscores a fundamental truth: the users who are deeply involved with AI are not just excited about its potential; they are actively concerned about its responsible and safe implementation. This demand for safety is the signal to watch.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 18,
+      "narration": "So, what does this tell us? The most engaged AI users are prioritizing safety. What specific AI safety features will become standard, and will companies deliver? Subscribe to ToolDojo.",
+      "visual_query": "subscribe button animation",
+      "speaker": "b"
+    }
+  ],
+  "deliverable": null,
+  "filter_segment": true,
+  "source_url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+  "format": "news",
+  "signal_title": "Claude users’ biggest request is AI safety",
+  "hook_pattern": "filter"
+}

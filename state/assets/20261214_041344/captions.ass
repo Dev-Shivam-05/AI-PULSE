@@ -1,0 +1,192 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.90,Live,,0,0,0,{\k18}So {\k42}tons {\k12}of {\k18}stuff
+Dialogue: 0,0:00:00.90,0:00:02.32,Live,,0,0,0,{\k42}happened {\k32}but {\k38}only {\k30}one
+Dialogue: 0,0:00:02.32,0:00:04.44,Live,,0,0,0,{\k22}thing {\k58}actually {\k42}matters {\k62}{\k28}Forget
+Dialogue: 0,0:00:04.44,0:00:05.16,Live,,0,0,0,{\k14}all {\k12}the {\k16}hype {\k30}about
+Dialogue: 0,0:00:05.16,0:00:06.50,Live,,0,0,0,{\k16}AI {\k34}getting {\k42}smarter {\k42}or
+Dialogue: 0,0:00:06.50,0:00:07.50,Live,,0,0,0,{\k42}faster {\k26}for {\k10}a {\k12}minute
+Dialogue: 0,0:00:07.98,0:00:08.90,Live,,0,0,0,{\k12}The {\k28}biggest {\k22}thing {\k30}users
+Dialogue: 0,0:00:08.90,0:00:10.24,Live,,0,0,0,{\k30}want {\k34}right {\k34}now {\k36}is
+Dialogue: 0,0:00:10.24,0:00:12.20,Live,,0,0,0,{\k30}just {\k40}AI {\k50}safety {\k56}{\k20}I'll
+Dialogue: 0,0:00:12.20,0:00:12.90,Live,,0,0,0,{\k14}tell {\k16}you {\k16}why {\k24}that's
+Dialogue: 0,0:00:12.90,0:00:13.94,Live,,0,0,0,{\k10}the {\k18}top {\k32}request {\k44}and
+Dialogue: 0,0:00:13.94,0:00:14.72,Live,,0,0,0,{\k26}what {\k10}it {\k16}means {\k26}for
+Dialogue: 0,0:00:14.72,0:00:16.72,Live,,0,0,0,{\k18}you {\k66}{\k58}Anthropic {\k28}{\k10}the {\k20}team
+Dialogue: 0,0:00:16.72,0:00:18.46,Live,,0,0,0,{\k28}behind {\k50}Claude {\k42}{\k24}recently {\k30}polled
+Dialogue: 0,0:00:18.46,0:00:19.92,Live,,0,0,0,{\k38}over {\k40}half {\k20}a {\k48}million
+Dialogue: 0,0:00:19.92,0:00:21.44,Live,,0,0,0,{\k30}of {\k14}their {\k40}users {\k42}{\k26}They
+Dialogue: 0,0:00:21.44,0:00:22.30,Live,,0,0,0,{\k26}asked {\k18}about {\k14}the {\k28}impact
+Dialogue: 0,0:00:22.30,0:00:23.60,Live,,0,0,0,{\k26}of {\k22}AI {\k50}and {\k32}what
+Dialogue: 0,0:00:23.60,0:00:25.26,Live,,0,0,0,{\k34}people {\k24}want {\k46}changed {\k40}{\k22}When
+Dialogue: 0,0:00:25.26,0:00:26.18,Live,,0,0,0,{\k12}they {\k30}asked {\k18}what {\k32}users
+Dialogue: 0,0:00:26.18,0:00:27.72,Live,,0,0,0,{\k52}wanted {\k28}from {\k52}Anthropic {\k22}a
+Dialogue: 0,0:00:27.72,0:00:29.52,Live,,0,0,0,{\k54}clear {\k68}majority {\k34}pointed {\k24}to
+Dialogue: 0,0:00:29.52,0:00:31.86,Live,,0,0,0,{\k32}one {\k50}critical {\k46}area {\k54}{\k52}Across
+Dialogue: 0,0:00:31.86,0:00:32.98,Live,,0,0,0,{\k28}the {\k24}board {\k26}{\k6}the {\k28}most
+Dialogue: 0,0:00:32.98,0:00:34.62,Live,,0,0,0,{\k38}frequent {\k48}response {\k52}coming {\k26}in
+Dialogue: 0,0:00:34.62,0:00:36.38,Live,,0,0,0,{\k14}at {\k46}32 {\k36}{\k16}of {\k64}participants
+Dialogue: 0,0:00:36.38,0:00:37.76,Live,,0,0,0,{\k62}was {\k14}a {\k32}demand {\k30}for
+Dialogue: 0,0:00:37.76,0:00:40.02,Live,,0,0,0,{\k48}safer {\k36}AI {\k60}development {\k52}{\k30}That's
+Dialogue: 0,0:00:40.02,0:00:41.20,Live,,0,0,0,{\k6}a {\k22}huge {\k28}number {\k12}{\k40}honestly
+Dialogue: 0,0:00:41.32,0:00:42.12,Live,,0,0,0,{\k14}and {\k20}it {\k22}shows {\k24}a
+Dialogue: 0,0:00:42.12,0:00:43.50,Live,,0,0,0,{\k24}core {\k44}concern {\k34}among {\k36}people
+Dialogue: 0,0:00:43.50,0:00:45.42,Live,,0,0,0,{\k48}actively {\k54}using {\k22}this {\k58}technology
+Dialogue: 0,0:00:45.72,0:00:46.90,Live,,0,0,0,{\k36}This {\k36}wasn't {\k18}just {\k28}some
+Dialogue: 0,0:00:46.90,0:00:48.76,Live,,0,0,0,{\k50}small {\k38}niche {\k40}group {\k50}{\k8}The
+Dialogue: 0,0:00:48.76,0:00:51.24,Live,,0,0,0,{\k26}study {\k44}involved {\k126}four {\k52}hundred
+Dialogue: 0,0:00:51.24,0:00:52.84,Live,,0,0,0,{\k24}and {\k62}74 {\k48}users {\k26}of
+Dialogue: 0,0:00:52.84,0:00:54.20,Live,,0,0,0,{\k50}Claude {\k16}and {\k42}Claude {\k28}Code
+Dialogue: 0,0:00:54.20,0:00:57.10,Live,,0,0,0,{\k26}from {\k74}180 {\k102}countries {\k52}{\k36}Anthropic
+Dialogue: 0,0:00:57.10,0:00:58.26,Live,,0,0,0,{\k30}called {\k18}it {\k16}the {\k52}largest
+Dialogue: 0,0:00:58.26,0:01:00.04,Live,,0,0,0,{\k70}qualitative {\k38}study {\k40}ever {\k30}done
+Dialogue: 0,0:01:00.04,0:01:01.50,Live,,0,0,0,{\k32}on {\k20}AI {\k40}user {\k44}sentiment
+Dialogue: 0,0:01:02.10,0:01:03.00,Live,,0,0,0,{\k28}Now {\k12}{\k22}you {\k14}have {\k14}to
+Dialogue: 0,0:01:03.00,0:01:04.18,Live,,0,0,0,{\k20}note {\k22}{\k14}these {\k36}results {\k26}come
+Dialogue: 0,0:01:04.18,0:01:06.26,Live,,0,0,0,{\k74}specifically {\k44}from {\k62}Anthropic's {\k28}user
+Dialogue: 0,0:01:06.26,0:01:07.88,Live,,0,0,0,{\k26}base {\k42}{\k26}People {\k38}using {\k30}tools
+Dialogue: 0,0:01:07.88,0:01:09.36,Live,,0,0,0,{\k32}like {\k48}Claude {\k34}might {\k34}already
+Dialogue: 0,0:01:09.36,0:01:10.50,Live,,0,0,0,{\k30}find {\k20}them {\k38}helpful {\k26}or
+Dialogue: 0,0:01:10.50,0:01:11.72,Live,,0,0,0,{\k22}have {\k16}had {\k20}good {\k54}experiences
+Dialogue: 0,0:01:11.96,0:01:13.12,Live,,0,0,0,{\k22}This {\k30}isn't {\k18}a {\k46}random
+Dialogue: 0,0:01:13.12,0:01:14.04,Live,,0,0,0,{\k46}sample {\k16}of {\k8}the {\k22}general
+Dialogue: 0,0:01:14.04,0:01:16.02,Live,,0,0,0,{\k40}public {\k56}{\k52}There's {\k26}also {\k24}some
+Dialogue: 0,0:01:16.02,0:01:17.66,Live,,0,0,0,{\k30}self {\k46}selection {\k42}bias {\k36}here
+Dialogue: 0,0:01:18.14,0:01:19.28,Live,,0,0,0,{\k62}Participants {\k14}had {\k20}to {\k18}opt
+Dialogue: 0,0:01:19.28,0:01:20.44,Live,,0,0,0,{\k32}in {\k26}for {\k12}a {\k46}15
+Dialogue: 0,0:01:20.44,0:01:22.08,Live,,0,0,0,{\k32}minute {\k48}interview {\k46}{\k22}That {\k16}means
+Dialogue: 0,0:01:22.08,0:01:23.48,Live,,0,0,0,{\k38}people {\k24}with {\k24}more {\k54}time
+Dialogue: 0,0:01:23.48,0:01:25.12,Live,,0,0,0,{\k32}or {\k44}stronger {\k50}feelings {\k38}about
+Dialogue: 0,0:01:25.12,0:01:26.42,Live,,0,0,0,{\k40}AI {\k34}were {\k24}more {\k32}likely
+Dialogue: 0,0:01:26.42,0:01:27.86,Live,,0,0,0,{\k18}to {\k22}join {\k28}in {\k54}{\k22}So
+Dialogue: 0,0:01:27.86,0:01:29.44,Live,,0,0,0,{\k44}while {\k42}huge {\k38}{\k8}the {\k26}data
+Dialogue: 0,0:01:29.44,0:01:30.96,Live,,0,0,0,{\k34}really {\k38}reflects {\k24}a {\k56}dedicated
+Dialogue: 0,0:01:30.96,0:01:33.36,Live,,0,0,0,{\k52}user {\k40}segment {\k58}{\k50}But {\k40}here's
+Dialogue: 0,0:01:33.36,0:01:34.60,Live,,0,0,0,{\k6}the {\k34}problem {\k20}{\k12}this {\k52}massive
+Dialogue: 0,0:01:34.60,0:01:36.26,Live,,0,0,0,{\k32}user {\k22}base {\k54}isn't {\k58}uniformly
+Dialogue: 0,0:01:36.26,0:01:37.22,Live,,0,0,0,{\k44}concerned {\k24}about {\k12}the {\k16}same
+Dialogue: 0,0:01:37.22,0:01:39.06,Live,,0,0,0,{\k44}things {\k52}{\k18}The {\k32}survey {\k38}showed
+Dialogue: 0,0:01:39.06,0:01:40.56,Live,,0,0,0,{\k16}a {\k56}striking {\k46}divide {\k32}in
+Dialogue: 0,0:01:40.56,0:01:42.36,Live,,0,0,0,{\k16}what {\k28}users {\k70}prioritize {\k34}{\k32}and
+Dialogue: 0,0:01:42.36,0:01:43.54,Live,,0,0,0,{\k22}it's {\k26}directly {\k48}linked {\k22}to
+Dialogue: 0,0:01:43.54,0:01:44.50,Live,,0,0,0,{\k40}economic {\k46}status
+Dialogue: 0,0:01:45.30,0:01:46.84,Live,,0,0,0,{\k36}According {\k26}to {\k46}Anthropic {\k38}{\k8}the
+Dialogue: 0,0:01:46.84,0:01:48.54,Live,,0,0,0,{\k64}wealthier {\k12}a {\k42}country's {\k42}economy
+Dialogue: 0,0:01:48.76,0:01:49.60,Live,,0,0,0,{\k6}the {\k28}more {\k24}its {\k26}citizens
+Dialogue: 0,0:01:49.60,0:01:52.62,Live,,0,0,0,{\k60}requested {\k58}safer {\k48}AI {\k62}{\k64}Conversely
+Dialogue: 0,0:01:52.74,0:01:54.02,Live,,0,0,0,{\k16}in {\k26}less {\k40}wealthy {\k36}nations
+Dialogue: 0,0:01:54.14,0:01:55.96,Live,,0,0,0,{\k36}the {\k34}primary {\k42}concern {\k60}shifted
+Dialogue: 0,0:01:56.12,0:01:57.68,Live,,0,0,0,{\k32}because {\k50}users {\k40}there {\k34}were
+Dialogue: 0,0:01:57.68,0:01:58.54,Live,,0,0,0,{\k18}more {\k26}likely {\k20}to {\k22}say
+Dialogue: 0,0:01:58.54,0:02:00.08,Live,,0,0,0,{\k34}AI {\k28}was {\k26}too {\k56}expensive
+Dialogue: 0,0:02:00.44,0:02:02.24,Live,,0,0,0,{\k50}This {\k26}is {\k64}crucial {\k40}because
+Dialogue: 0,0:02:02.24,0:02:04.08,Live,,0,0,0,{\k50}it {\k46}highlights {\k30}a {\k58}fundamental
+Dialogue: 0,0:02:04.08,0:02:06.24,Live,,0,0,0,{\k60}tension {\k62}{\k18}As {\k34}AI {\k42}tools
+Dialogue: 0,0:02:06.24,0:02:07.60,Live,,0,0,0,{\k28}become {\k30}more {\k46}powerful {\k32}and
+Dialogue: 0,0:02:07.60,0:02:09.20,Live,,0,0,0,{\k60}accessible {\k44}{\k18}we {\k16}might {\k22}see
+Dialogue: 0,0:02:09.20,0:02:10.52,Live,,0,0,0,{\k18}a {\k58}widening {\k20}gap {\k36}between
+Dialogue: 0,0:02:10.52,0:02:11.70,Live,,0,0,0,{\k34}users {\k30}who {\k26}worry {\k28}about
+Dialogue: 0,0:02:11.70,0:02:14.30,Live,,0,0,0,{\k66}unintended {\k80}consequences {\k30}{\k54}and {\k30}those
+Dialogue: 0,0:02:14.30,0:02:15.58,Live,,0,0,0,{\k22}who {\k12}are {\k54}primarily {\k40}concerned
+Dialogue: 0,0:02:15.58,0:02:18.40,Live,,0,0,0,{\k40}about {\k86}affordability {\k52}{\k38}So {\k66}it’s
+Dialogue: 0,0:02:18.40,0:02:20.30,Live,,0,0,0,{\k32}pretty {\k64}interesting {\k32}that {\k62}pausing
+Dialogue: 0,0:02:20.30,0:02:21.98,Live,,0,0,0,{\k38}AI {\k56}development {\k26}for {\k48}safety
+Dialogue: 0,0:02:21.98,0:02:23.16,Live,,0,0,0,{\k34}was {\k14}a {\k34}recurring {\k36}theme
+Dialogue: 0,0:02:23.16,0:02:24.58,Live,,0,0,0,{\k64}You {\k20}see {\k12}this {\k46}mostly
+Dialogue: 0,0:02:24.58,0:02:26.72,Live,,0,0,0,{\k42}in {\k42}North {\k56}America {\k52}{\k22}Western
+Dialogue: 0,0:02:26.72,0:02:29.24,Live,,0,0,0,{\k42}Europe {\k44}{\k24}and {\k58}Oceania {\k66}{\k18}But
+Dialogue: 0,0:02:29.24,0:02:30.74,Live,,0,0,0,{\k34}then {\k44}in {\k50}Central {\k22}and
+Dialogue: 0,0:02:30.74,0:02:32.26,Live,,0,0,0,{\k30}East {\k32}Asia {\k44}{\k22}people {\k24}are
+Dialogue: 0,0:02:32.26,0:02:34.10,Live,,0,0,0,{\k52}actually {\k34}more {\k42}into {\k56}speeding
+Dialogue: 0,0:02:34.10,0:02:35.20,Live,,0,0,0,{\k34}up {\k24}the {\k42}progress
+Dialogue: 0,0:02:36.20,0:02:37.24,Live,,0,0,0,{\k30}So {\k40}what {\k16}does {\k18}this
+Dialogue: 0,0:02:37.24,0:02:38.10,Live,,0,0,0,{\k22}mean {\k24}for {\k16}the {\k24}average
+Dialogue: 0,0:02:38.10,0:02:39.78,Live,,0,0,0,{\k38}person {\k42}checking {\k32}AI {\k46}news
+Dialogue: 0,0:02:40.38,0:02:41.52,Live,,0,0,0,{\k22}People {\k34}asking {\k22}for {\k36}faster
+Dialogue: 0,0:02:41.52,0:02:43.04,Live,,0,0,0,{\k28}AI {\k54}or {\k28}more {\k42}features
+Dialogue: 0,0:02:43.04,0:02:45.04,Live,,0,0,0,{\k62}while {\k46}valid {\k32}{\k46}aren't {\k14}the
+Dialogue: 0,0:02:45.04,0:02:46.72,Live,,0,0,0,{\k18}main {\k30}demand {\k66}{\k24}The {\k30}big
+Dialogue: 0,0:02:46.72,0:02:47.72,Live,,0,0,0,{\k24}stake {\k22}for {\k28}most {\k26}active
+Dialogue: 0,0:02:47.72,0:02:48.82,Live,,0,0,0,{\k36}users {\k24}is {\k26}making {\k24}sure
+Dialogue: 0,0:02:48.82,0:02:50.22,Live,,0,0,0,{\k42}development {\k40}doesn't {\k36}outpace {\k22}our
+Dialogue: 0,0:02:50.22,0:02:51.84,Live,,0,0,0,{\k44}ability {\k58}to {\k38}manage {\k22}the
+Dialogue: 0,0:02:51.84,0:02:52.28,Live,,0,0,0,{\k34}risks
+Dialogue: 0,0:02:53.22,0:02:55.04,Live,,0,0,0,{\k64}Economically {\k30}{\k30}people {\k26}felt {\k32}pretty
+Dialogue: 0,0:02:55.04,0:02:56.54,Live,,0,0,0,{\k50}positive {\k32}about {\k44}AI’s {\k24}impact
+Dialogue: 0,0:02:56.54,0:02:57.60,Live,,0,0,0,{\k26}on {\k12}their {\k26}own {\k32}lives
+Dialogue: 0,0:02:57.88,0:02:59.02,Live,,0,0,0,{\k30}But {\k24}when {\k40}asked {\k20}about
+Dialogue: 0,0:02:59.02,0:03:00.26,Live,,0,0,0,{\k18}the {\k24}effects {\k26}on {\k46}others
+Dialogue: 0,0:03:00.58,0:03:02.02,Live,,0,0,0,{\k20}over {\k34}80 {\k42}{\k26}called {\k22}those
+Dialogue: 0,0:03:02.02,0:03:03.98,Live,,0,0,0,{\k32}impacts {\k48}negative {\k56}{\k20}It {\k40}really
+Dialogue: 0,0:03:03.98,0:03:05.28,Live,,0,0,0,{\k32}suggests {\k46}people {\k18}are {\k34}worried
+Dialogue: 0,0:03:05.28,0:03:07.36,Live,,0,0,0,{\k24}about {\k72}localized {\k48}job {\k64}displacement
+Dialogue: 0,0:03:07.36,0:03:08.90,Live,,0,0,0,{\k40}or {\k54}economic {\k50}disruption
+Dialogue: 0,0:03:09.68,0:03:10.62,Live,,0,0,0,{\k46}There {\k12}were {\k16}some {\k20}stark
+Dialogue: 0,0:03:10.62,0:03:11.66,Live,,0,0,0,{\k42}differences {\k36}based {\k12}on {\k14}your
+Dialogue: 0,0:03:11.66,0:03:13.54,Live,,0,0,0,{\k32}job {\k66}{\k26}Workers {\k26}in {\k38}manual
+Dialogue: 0,0:03:13.54,0:03:15.02,Live,,0,0,0,{\k44}and {\k36}service {\k36}roles {\k32}saw
+Dialogue: 0,0:03:15.02,0:03:16.24,Live,,0,0,0,{\k30}way {\k18}more {\k40}benefits {\k34}than
+Dialogue: 0,0:03:16.24,0:03:16.64,Live,,0,0,0,{\k30}harms
+Dialogue: 0,0:03:17.38,0:03:18.60,Live,,0,0,0,{\k36}Retired {\k40}folks {\k24}and {\k22}people
+Dialogue: 0,0:03:18.60,0:03:20.32,Live,,0,0,0,{\k18}not {\k26}currently {\k66}employed {\k62}also
+Dialogue: 0,0:03:20.32,0:03:21.54,Live,,0,0,0,{\k18}had {\k22}really {\k36}positive {\k36}views
+Dialogue: 0,0:03:22.00,0:03:23.44,Live,,0,0,0,{\k54}Software {\k28}and {\k32}IT {\k30}pros
+Dialogue: 0,0:03:23.44,0:03:24.68,Live,,0,0,0,{\k28}had {\k16}a {\k42}much {\k38}narrower
+Dialogue: 0,0:03:24.68,0:03:26.72,Live,,0,0,0,{\k60}positive {\k46}margin {\k38}{\k38}It’s {\k22}even
+Dialogue: 0,0:03:26.72,0:03:28.14,Live,,0,0,0,{\k24}more {\k42}striking {\k40}that {\k36}self
+Dialogue: 0,0:03:28.14,0:03:29.66,Live,,0,0,0,{\k62}employed {\k42}software {\k20}and {\k28}IT
+Dialogue: 0,0:03:29.66,0:03:31.50,Live,,0,0,0,{\k32}pros {\k54}reported {\k52}more {\k46}negative
+Dialogue: 0,0:03:31.50,0:03:33.14,Live,,0,0,0,{\k46}impacts {\k26}than {\k48}positive {\k34}ones
+Dialogue: 0,0:03:33.52,0:03:35.32,Live,,0,0,0,{\k34}And {\k20}in {\k48}media {\k34}{\k34}design
+Dialogue: 0,0:03:35.58,0:03:36.80,Live,,0,0,0,{\k6}and {\k12}the {\k30}arts {\k54}{\k20}negative
+Dialogue: 0,0:03:36.80,0:03:38.74,Live,,0,0,0,{\k56}responses {\k96}consistently {\k24}beat {\k18}out
+Dialogue: 0,0:03:38.74,0:03:40.26,Live,,0,0,0,{\k12}the {\k50}positives {\k18}{\k56}especially {\k16}for
+Dialogue: 0,0:03:40.26,0:03:41.76,Live,,0,0,0,{\k12}the {\k20}self {\k50}employed {\k38}{\k30}When
+Dialogue: 0,0:03:41.76,0:03:42.46,Live,,0,0,0,{\k12}it {\k16}came {\k16}to {\k26}areas
+Dialogue: 0,0:03:42.46,0:03:44.02,Live,,0,0,0,{\k50}people {\k58}didn't {\k26}want {\k22}AI
+Dialogue: 0,0:03:44.02,0:03:45.68,Live,,0,0,0,{\k28}to {\k34}change {\k44}{\k30}work {\k30}and
+Dialogue: 0,0:03:45.68,0:03:47.64,Live,,0,0,0,{\k46}jobs {\k26}{\k28}plus {\k56}friendships {\k40}and
+Dialogue: 0,0:03:47.64,0:03:49.30,Live,,0,0,0,{\k34}social {\k40}life {\k50}{\k18}topped {\k24}the
+Dialogue: 0,0:03:49.30,0:03:50.84,Live,,0,0,0,{\k28}list {\k16}at {\k26}12 {\k32}{\k42}each
+Dialogue: 0,0:03:51.06,0:03:52.46,Live,,0,0,0,{\k36}The {\k20}arts {\k52}also {\k32}appeared
+Dialogue: 0,0:03:52.46,0:03:54.02,Live,,0,0,0,{\k46}with {\k30}10 {\k28}{\k32}wanting {\k20}to
+Dialogue: 0,0:03:54.02,0:03:55.16,Live,,0,0,0,{\k16}keep {\k22}them {\k56}untouched {\k20}by
+Dialogue: 0,0:03:55.16,0:03:57.54,Live,,0,0,0,{\k30}AI {\k68}{\k72}Conversely {\k26}{\k8}the {\k34}areas
+Dialogue: 0,0:03:57.54,0:03:58.86,Live,,0,0,0,{\k40}users {\k38}did {\k30}want {\k24}AI
+Dialogue: 0,0:03:58.86,0:04:00.80,Live,,0,0,0,{\k20}to {\k52}transform {\k32}were {\k42}{\k38}education
+Dialogue: 0,0:04:00.94,0:04:02.40,Live,,0,0,0,{\k1}and {\k38}learning {\k36}{\k50}work {\k22}and
+Dialogue: 0,0:04:02.40,0:04:03.90,Live,,0,0,0,{\k10}the {\k50}economy {\k38}{\k16}and {\k36}government
+Dialogue: 0,0:04:03.90,0:04:05.50,Live,,0,0,0,{\k24}and {\k48}politics {\k38}{\k18}all {\k32}cited
+Dialogue: 0,0:04:05.50,0:04:07.00,Live,,0,0,0,{\k20}by {\k32}around {\k68}27 {\k26}{\k4}to
+Dialogue: 0,0:04:07.00,0:04:09.30,Live,,0,0,0,{\k48}29 {\k32}{\k14}of {\k52}respondents {\k46}{\k38}It's
+Dialogue: 0,0:04:09.30,0:04:11.08,Live,,0,0,0,{\k46}honestly {\k74}fascinating {\k30}that {\k28}work
+Dialogue: 0,0:04:11.08,0:04:12.26,Live,,0,0,0,{\k22}and {\k26}jobs {\k46}appeared {\k24}on
+Dialogue: 0,0:04:12.26,0:04:14.66,Live,,0,0,0,{\k32}both {\k56}lists {\k66}{\k28}This {\k58}massive
+Dialogue: 0,0:04:14.66,0:04:16.32,Live,,0,0,0,{\k40}survey {\k24}from {\k60}Anthropic {\k42}highlights
+Dialogue: 0,0:04:16.32,0:04:18.50,Live,,0,0,0,{\k26}a {\k48}fundamental {\k54}truth {\k64}{\k26}the
+Dialogue: 0,0:04:18.50,0:04:19.98,Live,,0,0,0,{\k36}users {\k38}deeply {\k38}involved {\k36}with
+Dialogue: 0,0:04:19.98,0:04:21.46,Live,,0,0,0,{\k36}AI {\k46}aren't {\k22}just {\k44}excited
+Dialogue: 0,0:04:21.46,0:04:23.02,Live,,0,0,0,{\k22}about {\k14}the {\k44}potential {\k54}{\k22}They
+Dialogue: 0,0:04:23.02,0:04:24.40,Live,,0,0,0,{\k14}are {\k52}actively {\k46}worried {\k26}about
+Dialogue: 0,0:04:24.40,0:04:26.80,Live,,0,0,0,{\k74}responsible {\k36}and {\k40}safe {\k80}implementation
+Dialogue: 0,0:04:27.54,0:04:28.60,Live,,0,0,0,{\k26}This {\k22}demand {\k22}for {\k36}safety
+Dialogue: 0,0:04:28.60,0:04:29.60,Live,,0,0,0,{\k28}is {\k14}the {\k36}signal {\k22}to
+Dialogue: 0,0:04:29.60,0:04:29.90,Live,,0,0,0,{\k20}watch
+Dialogue: 0,0:04:30.62,0:04:31.46,Live,,0,0,0,{\k24}So {\k32}what {\k12}does {\k16}this
+Dialogue: 0,0:04:31.46,0:04:32.76,Live,,0,0,0,{\k24}tell {\k30}us {\k40}{\k8}The {\k28}most
+Dialogue: 0,0:04:32.76,0:04:34.28,Live,,0,0,0,{\k58}engaged {\k22}AI {\k44}users {\k28}are
+Dialogue: 0,0:04:34.28,0:04:37.24,Live,,0,0,0,{\k86}prioritizing {\k52}safety {\k48}{\k44}What {\k66}specific
+Dialogue: 0,0:04:37.24,0:04:38.56,Live,,0,0,0,{\k28}AI {\k40}safety {\k42}features {\k22}will
+Dialogue: 0,0:04:38.56,0:04:40.44,Live,,0,0,0,{\k26}become {\k54}standard {\k68}and {\k40}will
+Dialogue: 0,0:04:40.44,0:04:42.94,Live,,0,0,0,{\k50}companies {\k54}deliver {\k44}{\k68}Subscribe {\k34}to
+Dialogue: 0,0:04:42.94,0:04:43.56,Live,,0,0,0,{\k52}ToolDojo

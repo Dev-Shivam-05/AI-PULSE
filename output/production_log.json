@@ -6984,5 +6984,53 @@
     ],
     "format": "roundup",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-14T04:13:44.973972",
+    "title": "Claude Users Demand AI Safety First",
+    "description": "Claude users' top request isn't speed or new features – it's safety. A massive survey from Anthropic reveals what users truly want from AI development. We break down the surprising results, including how wealth impacts AI safety concerns and the differing views on AI's pace. Discover how AI is already changing lives, and what users want to protect. See why this survey matters for the future of artificial intelligence.\n\n#AI #AISafety #ClaudeAI #TechCrunch #ArtificialIntelligence\n\nSource: https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/\n\nChapters:\n0:00 One Thing Matters\n1:05 Anthropic Users Only\n1:48 Rich Countries Safer AI\n2:55 AI Economic Impact\n3:43 AI Won't Change Jobs\n\n▶ Watch next: https://youtube.com/watch?v=yrETyOYq3I8",
+    "tags": [
+      "AI safety",
+      "Claude AI",
+      "Anthropic",
+      "AI development",
+      "TechCrunch",
+      "AI survey",
+      "AI impact",
+      "artificial intelligence",
+      "ai",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Claude_Users_Demand_AI_Safety_First_20261214_035731_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261214_040355.mp4",
+      "output/shorts/short_1_20261214_040246.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261214_040123.jpg",
+    "youtube_url": "https://youtube.com/watch?v=ygtMqME4ylY",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=oeAQtQigSeU",
+      "https://youtube.com/watch?v=voJ2tpbMtb8"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Claude Users Want AI Safety #Shorts",
+        "description": "Users of the Claude AI model express concerns and demand a focus on AI safety in development and deployment.",
+        "instagram_caption": "🤔 Users of the Claude AI are speaking out about the critical importance of AI safety. Ensuring responsible development is key for the future. Follow @tooldojo! #Claude #AISafety #AIethics #ResponsibleAI #Tech #ArtificialIntelligence #FutureOfAI #AIgovernance #TechNews #AIdevelopment #UserDemand #TechTrends #Innovation #DigitalEthics #AIcommunity #ClaudeAI #AIpolicy #TechWatch #ConsciousAI #AIforGood"
+      },
+      {
+        "title": "AI Safety Focus: Claude Users #Shorts",
+        "description": "A look at user sentiment regarding the prioritization of safety measures for the Claude AI model.",
+        "instagram_caption": "💡 The conversation around AI safety is growing, with Claude users highlighting its importance. What does responsible AI look like to you? Follow @tooldojo! #AI #ClaudeModel #SafetyFirst #AIdevelopment #TechEthics #ArtificialIntelligence #ResponsibleTech #AIgovernance #UserFeedback #TechIndustry #AIConcerns #DigitalFuture #TechUpdates #AIcommunity #ClaudeUsers #EthicalAI #AIprogress #TechInsights #AIfocus #SafeguardingAI"
+      }
+    ],
+    "format": "news",
+    "status": "PUBLISHED"
   }
 ]
