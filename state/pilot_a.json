@@ -29,7 +29,21 @@
       "first_arm": "proof"
     }
   ],
-  "members": [],
+  "members": [
+    {
+      "pair_id": "B1P1",
+      "arm": "context",
+      "slot": 1,
+      "stratum": "author|decide-before-installing",
+      "intent": "decide-before-installing",
+      "video_id": "qWtdahDU7GA",
+      "title": "freefall Demo Explained: Requirements and Limits",
+      "task": "Voice Screen Agent",
+      "published_at": "2026-12-15T16:45:00Z",
+      "duration_s": 189.58,
+      "recorded_at": "2026-12-15T10:25:54Z"
+    }
+  ],
   "avd_baseline": {
     "status": "frozen",
     "value_s": 72.0,

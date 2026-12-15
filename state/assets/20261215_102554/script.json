@@ -1,0 +1,156 @@
+{
+  "titles": [
+    "freefall Demo Explained: Requirements and Limits",
+    "Control your Mac with voice using Freefall",
+    "Control your Mac with voice using Freefall",
+    "Run open source screen agent using Freefall",
+    "Build a voice desktop agent with Freefall"
+  ],
+  "title": "freefall Demo Explained: Requirements and Limits",
+  "thumb_text": "1148 STARS FREE",
+  "description": "freefall (walidboulanouar/freefall) for voice screen agent, shown through the author's own demo: not independently tested.\n\n🔧 Try it yourself:\ngit clone https://github.com/walidboulanouar/freefall && cd freefall\nhttps://github.com/walidboulanouar/freefall\n📄 Free 1-page cheat sheet: https://dev-shivam-05.github.io/AI-PULSE/tools/2026-12-15-freefall-demo-explained-requirements-and.html\n\n🎞️ Author demo footage: https://github.com/walidboulanouar/freefall/blob/c1bfb38e422251cf3b04aecb8d99c80aa6b8e3dc/assets/freefall-hook-talk-small.gif — MIT License — Copyright (c) 2026 Freefall contributors — Modified by ToolDojo: last frame held, scaled to 1920x1080 and re-encoded; a source label is shown over it.\n\nControl your Mac using your voice and screen with Freefall, the open-source alternative to OpenAI Skydive that works with any AI model. Watch how to set up the repository, run the initial clone command, and start managing desktop actions through speech.\n\nFreefall is an open-source voice and screen agent for macOS that lets you connect local models via Ollama or commercial providers like Anthropic and OpenAI. It streams your screen, parses partial voice transcripts, and runs commands as they stream.\n\n#AI #OpenSource #MacApp #Python #VoiceAgent #Automation\n\nSubscribe to ToolDojo\n\nSource: https://github.com/walidboulanouar/freefall\n\nChapters:\n00:00 Task and requirements\n00:15 Observed result\n00:33 The author's demo, step by step\n00:44 Limitations\n02:50 Decision and next step\n\n▶ Watch next: https://youtube.com/watch?v=ygtMqME4ylY",
+  "tags": [
+    "walidboulanouar/freefall",
+    "Freefall",
+    "AI voice agent",
+    "macOS automation",
+    "open source AI",
+    "OpenAI Skydive",
+    "Python AI",
+    "screen agent",
+    "local AI models",
+    "CLI tools",
+    "GitHub trending",
+    "ai",
+    "artificial intelligence",
+    "ai news",
+    "machine learning",
+    "tech news",
+    "ai explained",
+    "technology",
+    "deep learning",
+    "tooldojo"
+  ],
+  "synthesis_claim": "By separating the fast decision model from the large planning model, Freefall bridges the gap between high-latency reasoning and real-time desktop interaction.",
+  "question_answered": "How do you clone and initialize the Freefall macOS agent repository on your local machine?",
+  "questions_open": [
+    "How well does the background input mode handle multi-monitor setups with Retina displays?",
+    "What specific steps are required to configure custom local models via Ollama?"
+  ],
+  "deliverable": {
+    "kind": "repo",
+    "text": "git clone https://github.com/walidboulanouar/freefall && cd freefall",
+    "url": "https://github.com/walidboulanouar/freefall"
+  },
+  "task": "Voice screen agent",
+  "scenes": [
+    {
+      "scene_num": 1,
+      "narration": "Control your macOS desktop with voice commands and automated screen actions. Freefall requires macOS 14 or later and Python 3.11 or higher. Linux and Windows are not yet supported.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 2,
+      "narration": "In the author's demonstration, Freefall fluidly navigates the screen, precisely positioning itself and executing intended actions. This functionality has not been independently tested.",
+      "visual_query": "computer screen macro",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 3,
+      "narration": "To begin, execute this documented starting command directly in your terminal. This will clone the repository and initiate the build process for the companion application: git clone https://github.com/walidboulanouar/freefall && cd freefall",
+      "visual_query": "terminal window code",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 4,
+      "narration": "Freefall's mechanics involve a change-gated and timestamped screen stream for accurate tracking. Partial voice transcripts are fed into a rapid decision-making model, enabling near real-time responses as you speak.",
+      "visual_query": "code scrolling fast",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 5,
+      "narration": "Freefall offers remarkable flexibility in model integration. You can seamlessly utilize any model vendor string, including popular options like OpenAI, Anthropic, Gemini, or even local models through Ollama. During the initial onboarding process, the application performs a crucial dry run. This simulated execution allows it to meticulously plan the necessary steps on your actual screen without actually performing any clicks or modifications. This planning phase is vital for understanding the interface and potential actions before any irreversible commands are issued.",
+      "visual_query": "engineer at computer",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 6,
+      "narration": "The core intelligence of Freefall resides in its brain server, which operates locally via a WebSocket connection. Concurrently, the macOS application diligently streams frames from your screen and captures audio input. A sophisticated safety gate system is in place to meticulously assess risks before the executor gains control of your mouse and keyboard, ensuring a secure user experience. This multi-layered approach prioritizes user safety and system integrity throughout the operation.",
+      "visual_query": "server rack lights",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 7,
+      "narration": "Support for Windows and Linux is currently listed as a 'help wanted' item within the project's open issues tracker. If your macOS version is below 14, you will likely encounter build failures for the native application components, as they are dependent on newer system frameworks. This highlights the specific platform requirements for optimal performance and compatibility with Freefall's advanced features.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 8,
+      "narration": "The precise clone command required to get started is readily available in the description section of this video. A key challenge during the onboarding process is to successfully complete the dry run without needing to enter any API keys. This demonstrates the tool's capability to plan actions even without direct access to proprietary model services. Successfully navigating this initial setup phase is crucial for unlocking the full potential of Freefall's voice-controlled automation.",
+      "visual_query": "desk setup keyboard",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 9,
+      "narration": "Freefall's innovative approach allows for dynamic command execution based on streaming voice input. This means that as you speak, the system is actively parsing your words and preparing to act, creating a highly responsive and interactive user experience. The ability to process partial transcripts ensures that even incomplete commands can be understood and acted upon, further enhancing its utility.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 10,
+      "narration": "The project's MIT license and copyright by Freefall contributors signify its open-source nature, encouraging community involvement and further development. This collaborative spirit is essential for the continued evolution of such advanced AI tools. The project is hosted on GitHub, a testament to its commitment to transparency and accessibility for developers worldwide.",
+      "visual_query": "github logo code",
+      "speaker": "a"
+    }
+  ],
+  "filter_segment": true,
+  "source_url": "https://github.com/walidboulanouar/freefall",
+  "format": "tool",
+  "verified_facts": {
+    "stars": 1148,
+    "license": "MIT",
+    "last_update": "2026-12-15",
+    "open_issues": 56
+  },
+  "evidence": {
+    "source": "author",
+    "status": "NOT_RUN",
+    "label": "Author demo",
+    "wording": "Not independently tested.",
+    "clip": "/home/runner/work/AI-PULSE/AI-PULSE/temp/evidence/walidboulanouar_freefall/evidence_author.mp4",
+    "clip_seconds": 8.0,
+    "url": "https://github.com/walidboulanouar/freefall/blob/c1bfb38e422251cf3b04aecb8d99c80aa6b8e3dc/assets/freefall-hook-talk-small.gif",
+    "captured_at": "2026-12-15",
+    "input": "",
+    "observed": "The README presents this demo as \"Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on screen and does it.\".",
+    "supported_claims": [],
+    "rights": {
+      "path": "assets/freefall-hook-talk-small.gif",
+      "commit": "c1bfb38e422251cf3b04aecb8d99c80aa6b8e3dc",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Freefall contributors",
+      "notice": "",
+      "modified": "Modified by ToolDojo: last frame held, scaled to 1920x1080 and re-encoded; a source label is shown over it."
+    },
+    "version": "c1bfb38e422251cf3b04aecb8d99c80aa6b8e3dc"
+  },
+  "pilot": {
+    "experiment": "pilot_a",
+    "pair_id": "B1P1",
+    "arm": "context",
+    "slot": 1,
+    "stratum": "author|decide-before-installing",
+    "intent": "decide-before-installing",
+    "source": "author",
+    "partner_seconds": null
+  },
+  "signal_title": "walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent fo",
+  "query_map": {
+    "name": "freefall",
+    "alias": "walidboulanouar/freefall",
+    "task": "Voice Screen Agent"
+  },
+  "cheat_sheet": "2026-12-15-freefall-demo-explained-requirements-and.pdf"
+}

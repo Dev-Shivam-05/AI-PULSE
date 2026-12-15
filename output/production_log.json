@@ -7032,5 +7032,57 @@
     ],
     "format": "news",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-15T10:25:54.999895",
+    "title": "freefall Demo Explained: Requirements and Limits",
+    "description": "freefall (walidboulanouar/freefall) for voice screen agent, shown through the author's own demo: not independently tested.\n\n🔧 Try it yourself:\ngit clone https://github.com/walidboulanouar/freefall && cd freefall\nhttps://github.com/walidboulanouar/freefall\n📄 Free 1-page cheat sheet: https://dev-shivam-05.github.io/AI-PULSE/tools/2026-12-15-freefall-demo-explained-requirements-and.html\n\n🎞️ Author demo footage: https://github.com/walidboulanouar/freefall/blob/c1bfb38e422251cf3b04aecb8d99c80aa6b8e3dc/assets/freefall-hook-talk-small.gif — MIT License — Copyright (c) 2026 Freefall contributors — Modified by ToolDojo: last frame held, scaled to 1920x1080 and re-encoded; a source label is shown over it.\n\nControl your Mac using your voice and screen with Freefall, the open-source alternative to OpenAI Skydive that works with any AI model. Watch how to set up the repository, run the initial clone command, and start managing desktop actions through speech.\n\nFreefall is an open-source voice and screen agent for macOS that lets you connect local models via Ollama or commercial providers like Anthropic and OpenAI. It streams your screen, parses partial voice transcripts, and runs commands as they stream.\n\n#AI #OpenSource #MacApp #Python #VoiceAgent #Automation\n\nSubscribe to ToolDojo\n\nSource: https://github.com/walidboulanouar/freefall\n\nChapters:\n00:00 Task and requirements\n00:15 Observed result\n00:33 The author's demo, step by step\n00:44 Limitations\n02:50 Decision and next step\n\n▶ Watch next: https://youtube.com/watch?v=ygtMqME4ylY",
+    "tags": [
+      "walidboulanouar/freefall",
+      "Freefall",
+      "AI voice agent",
+      "macOS automation",
+      "open source AI",
+      "OpenAI Skydive",
+      "Python AI",
+      "screen agent",
+      "local AI models",
+      "CLI tools",
+      "GitHub trending",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/freefall_Demo_Explained_Requirements_and_Limits_20261215_102141.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261215_102416.mp4",
+      "output/shorts/short_2_20261215_102452.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261215_102415.jpg",
+    "youtube_url": "https://youtube.com/watch?v=qWtdahDU7GA",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=UZ16eMLcwwk",
+      "https://youtube.com/watch?v=6gYYY5OHba4"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Freefall demo requirements #Shorts",
+        "description": "This short explains the requirements for performing a freefall demonstration, focusing on necessary equipment and safety protocols.",
+        "instagram_caption": "🚀 Learn what you need to safely conduct a freefall demo. This short breaks down the essential requirements. Follow @tooldojo!\n#FreefallDemo #Physics #ScienceExperiment #Demonstration #SafetyFirst #Engineering #Education #Lab #Experiment #ScienceEducation #PhysicsClass #STEM #Academic #Learning #Science #Demo #Freefall #Requirements #ToolDojo #ScienceExplained"
+      },
+      {
+        "title": "Freefall demo limits explained #Shorts",
+        "description": "Understand the limitations of a freefall demonstration, including environmental and equipment constraints. This short covers what to consider.",
+        "instagram_caption": "💡 Discover the limits of freefall demonstrations. This short details the constraints you should be aware of. Follow @tooldojo!\n#FreefallLimits #ScienceFacts #PhysicsFun #DemonstrationLimits #Safety #EngineeringTips #STEMEducation #LabSafety #ExperimentLimits #ScienceLessons #PhysicsLab #STEM #AcademicTips #LearningScience #ScienceFacts #DemoTips #FreefallPhysics #Limitations #ToolDojo #ScienceMadeEasy"
+      }
+    ],
+    "format": "tool",
+    "status": "PUBLISHED"
   }
 ]

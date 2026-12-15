@@ -1,0 +1,51 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 8,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "Linux and Windows are not yet supported",
+        "type": "quote",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "support for Windows and Linux is currently listed as a 'help wanted' item",
+        "type": "quote",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "macOS version is below 14",
+        "type": "number",
+        "critical": false,
+        "verdict": "contradicted"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": false,
+    "claim": "By separating the fast decision model from the large planning model, Freefall bridges the gap between high-latency reasoning and real-time desktop interaction."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline mentions \"intuitive voice commands and sophistica\" and \"Freefall fluidly navigates the screen, precisely\". While the source text describes Freefall as a \"voice and screen agent\" that \"stre"
+  },
+  "confidence": {
+    "score": 0.69,
+    "components": {
+      "format": 0.6,
+      "novelty": 0.9,
+      "facts": 0.3999999999999999,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "notify"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

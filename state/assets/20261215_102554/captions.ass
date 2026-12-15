@@ -1,0 +1,141 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.98,Live,,0,0,0,{\k28}Control {\k22}your {\k20}Mac {\k28}OS
+Dialogue: 0,0:00:00.98,0:00:02.24,Live,,0,0,0,{\k40}desktop {\k34}with {\k26}voice {\k26}commands
+Dialogue: 0,0:00:02.24,0:00:03.90,Live,,0,0,0,{\k36}and {\k48}automated {\k32}screen {\k40}actions
+Dialogue: 0,0:00:04.34,0:00:05.80,Live,,0,0,0,{\k40}Freefall {\k50}requires {\k30}Mac {\k26}OS
+Dialogue: 0,0:00:05.80,0:00:07.28,Live,,0,0,0,{\k48}14 {\k22}or {\k26}later {\k52}and
+Dialogue: 0,0:00:07.28,0:00:08.70,Live,,0,0,0,{\k38}Python {\k38}3 {\k44}11 {\k22}are
+Dialogue: 0,0:00:08.70,0:00:10.24,Live,,0,0,0,{\k32}higher {\k62}{\k14}Linux {\k22}and {\k24}Windows
+Dialogue: 0,0:00:10.24,0:00:11.38,Live,,0,0,0,{\k20}are {\k22}not {\k18}yet {\k44}supported
+Dialogue: 0,0:00:11.98,0:00:13.38,Live,,0,0,0,{\k34}In {\k12}the {\k32}author's {\k52}demonstration
+Dialogue: 0,0:00:13.78,0:00:15.34,Live,,0,0,0,{\k28}Freefall {\k62}fluidly {\k50}navigates {\k16}the
+Dialogue: 0,0:00:15.34,0:00:17.58,Live,,0,0,0,{\k36}screen {\k24}{\k50}precisely {\k78}positioning {\k36}itself
+Dialogue: 0,0:00:17.58,0:00:19.22,Live,,0,0,0,{\k30}and {\k44}executing {\k42}intended {\k38}actions
+Dialogue: 0,0:00:19.64,0:00:20.90,Live,,0,0,0,{\k18}This {\k54}functionality {\k28}has {\k26}not
+Dialogue: 0,0:00:20.90,0:00:22.98,Live,,0,0,0,{\k18}been {\k54}independently {\k36}tested {\k66}{\k34}To
+Dialogue: 0,0:00:22.98,0:00:24.82,Live,,0,0,0,{\k24}begin {\k34}{\k46}execute {\k28}this {\k52}documented
+Dialogue: 0,0:00:24.82,0:00:26.28,Live,,0,0,0,{\k44}starting {\k28}command {\k38}directly {\k36}in
+Dialogue: 0,0:00:26.28,0:00:27.62,Live,,0,0,0,{\k10}your {\k34}terminal {\k54}{\k22}This {\k14}will
+Dialogue: 0,0:00:27.62,0:00:28.80,Live,,0,0,0,{\k22}clone {\k12}the {\k54}repository {\k30}and
+Dialogue: 0,0:00:28.80,0:00:29.90,Live,,0,0,0,{\k36}initiate {\k18}the {\k18}build {\k38}process
+Dialogue: 0,0:00:29.90,0:00:31.32,Live,,0,0,0,{\k28}for {\k12}the {\k34}companion {\k58}application
+Dialogue: 0,0:00:31.88,0:00:33.12,Live,,0,0,0,{\k14}git {\k34}clone {\k40}and {\k36}cd
+Dialogue: 0,0:00:33.12,0:00:33.74,Live,,0,0,0,{\k52}freefall
+Dialogue: 0,0:00:34.64,0:00:36.20,Live,,0,0,0,{\k48}Freefall's {\k48}mechanics {\k40}involve {\k20}a
+Dialogue: 0,0:00:36.20,0:00:37.78,Live,,0,0,0,{\k32}change {\k40}gated {\k26}and {\k60}timestamped
+Dialogue: 0,0:00:37.78,0:00:39.12,Live,,0,0,0,{\k36}screen {\k36}stream {\k22}for {\k40}accurate
+Dialogue: 0,0:00:39.12,0:00:41.40,Live,,0,0,0,{\k42}tracking {\k64}{\k30}Partial {\k26}voice {\k66}transcripts
+Dialogue: 0,0:00:41.40,0:00:42.06,Live,,0,0,0,{\k10}are {\k18}fed {\k24}into {\k14}a
+Dialogue: 0,0:00:42.06,0:00:43.34,Live,,0,0,0,{\k30}rapid {\k38}decision {\k22}making {\k38}model
+Dialogue: 0,0:00:43.34,0:00:44.88,Live,,0,0,0,{\k70}enabling {\k40}near {\k22}real {\k22}time
+Dialogue: 0,0:00:44.88,0:00:46.16,Live,,0,0,0,{\k48}responses {\k28}as {\k12}you {\k30}speak
+Dialogue: 0,0:00:47.08,0:00:48.74,Live,,0,0,0,{\k30}Freefall {\k32}offers {\k44}remarkable {\k60}flexibility
+Dialogue: 0,0:00:48.74,0:00:50.54,Live,,0,0,0,{\k40}in {\k18}model {\k42}integration {\k64}{\k16}You
+Dialogue: 0,0:00:50.54,0:00:51.94,Live,,0,0,0,{\k12}can {\k40}seamlessly {\k48}utilize {\k40}any
+Dialogue: 0,0:00:51.94,0:00:53.36,Live,,0,0,0,{\k30}model {\k24}vendor {\k32}string {\k26}{\k30}including
+Dialogue: 0,0:00:53.36,0:00:54.62,Live,,0,0,0,{\k34}popular {\k40}options {\k26}like {\k26}open
+Dialogue: 0,0:00:54.62,0:00:57.00,Live,,0,0,0,{\k28}AI {\k92}Anthropic {\k18}{\k42}Gemini {\k38}{\k20}or
+Dialogue: 0,0:00:57.00,0:00:58.08,Live,,0,0,0,{\k20}even {\k30}local {\k32}models {\k26}through
+Dialogue: 0,0:00:58.08,0:01:00.00,Live,,0,0,0,{\k50}Ollama {\k34}{\k56}During {\k18}the {\k34}initial
+Dialogue: 0,0:01:00.00,0:01:01.76,Live,,0,0,0,{\k48}onboarding {\k36}process {\k40}{\k10}the {\k42}application
+Dialogue: 0,0:01:01.76,0:01:03.28,Live,,0,0,0,{\k44}performs {\k28}a {\k44}crucial {\k36}dry
+Dialogue: 0,0:01:03.28,0:01:05.44,Live,,0,0,0,{\k24}run {\k48}{\k26}This {\k56}simulated {\k62}execution
+Dialogue: 0,0:01:05.44,0:01:06.72,Live,,0,0,0,{\k38}allows {\k18}it {\k12}to {\k60}meticulously
+Dialogue: 0,0:01:06.72,0:01:07.98,Live,,0,0,0,{\k36}plan {\k16}the {\k38}necessary {\k36}steps
+Dialogue: 0,0:01:07.98,0:01:09.30,Live,,0,0,0,{\k24}on {\k14}your {\k52}actual {\k42}screen
+Dialogue: 0,0:01:09.30,0:01:10.98,Live,,0,0,0,{\k48}without {\k48}actually {\k44}performing {\k28}any
+Dialogue: 0,0:01:10.98,0:01:13.10,Live,,0,0,0,{\k34}clicks {\k28}or {\k42}modifications {\k52}{\k56}This
+Dialogue: 0,0:01:13.10,0:01:14.18,Live,,0,0,0,{\k26}planning {\k22}phase {\k28}is {\k32}vital
+Dialogue: 0,0:01:14.18,0:01:15.28,Live,,0,0,0,{\k18}for {\k38}understanding {\k22}the {\k32}interface
+Dialogue: 0,0:01:15.28,0:01:16.70,Live,,0,0,0,{\k32}and {\k30}potential {\k46}actions {\k34}before
+Dialogue: 0,0:01:16.70,0:01:18.18,Live,,0,0,0,{\k42}any {\k56}irreversible {\k30}commands {\k20}are
+Dialogue: 0,0:01:18.18,0:01:18.58,Live,,0,0,0,{\k30}issued
+Dialogue: 0,0:01:19.38,0:01:20.70,Live,,0,0,0,{\k34}The {\k30}core {\k50}intelligence {\k18}of
+Dialogue: 0,0:01:20.70,0:01:21.82,Live,,0,0,0,{\k38}Freefall {\k36}resides {\k24}in {\k14}its
+Dialogue: 0,0:01:21.82,0:01:23.28,Live,,0,0,0,{\k26}brain {\k42}server {\k52}which {\k26}operates
+Dialogue: 0,0:01:23.28,0:01:24.40,Live,,0,0,0,{\k40}locally {\k32}via {\k20}a {\k20}web
+Dialogue: 0,0:01:24.40,0:01:26.52,Live,,0,0,0,{\k26}socket {\k44}connection {\k46}{\k64}Concurrently {\k22}{\k10}the
+Dialogue: 0,0:01:26.52,0:01:28.42,Live,,0,0,0,{\k32}macOS {\k58}application {\k46}diligently {\k54}streams
+Dialogue: 0,0:01:28.42,0:01:29.30,Live,,0,0,0,{\k26}frames {\k20}from {\k16}your {\k26}screen
+Dialogue: 0,0:01:29.30,0:01:30.76,Live,,0,0,0,{\k28}and {\k32}captures {\k40}audio {\k36}input
+Dialogue: 0,0:01:31.62,0:01:32.88,Live,,0,0,0,{\k18}A {\k40}sophisticated {\k44}safety {\k24}gate
+Dialogue: 0,0:01:32.88,0:01:33.66,Live,,0,0,0,{\k34}system {\k18}is {\k10}in {\k16}place
+Dialogue: 0,0:01:33.66,0:01:35.30,Live,,0,0,0,{\k22}to {\k66}meticulously {\k28}assess {\k48}risks
+Dialogue: 0,0:01:35.30,0:01:36.54,Live,,0,0,0,{\k34}before {\k20}the {\k50}executor {\k20}gains
+Dialogue: 0,0:01:36.54,0:01:37.42,Live,,0,0,0,{\k38}control {\k20}of {\k8}your {\k22}mouse
+Dialogue: 0,0:01:37.42,0:01:39.12,Live,,0,0,0,{\k36}and {\k32}keyboard {\k54}{\k26}ensuring {\k22}a
+Dialogue: 0,0:01:39.12,0:01:41.30,Live,,0,0,0,{\k32}secure {\k36}user {\k52}experience {\k56}{\k42}This
+Dialogue: 0,0:01:41.30,0:01:42.96,Live,,0,0,0,{\k34}multi {\k24}layered {\k34}approach {\k74}prioritizes
+Dialogue: 0,0:01:42.96,0:01:44.20,Live,,0,0,0,{\k26}user {\k44}safety {\k22}and {\k32}system
+Dialogue: 0,0:01:44.20,0:01:45.80,Live,,0,0,0,{\k46}integrity {\k40}throughout {\k20}the {\k44}operation
+Dialogue: 0,0:01:46.38,0:01:47.60,Live,,0,0,0,{\k40}Support {\k26}for {\k30}Windows {\k26}and
+Dialogue: 0,0:01:47.60,0:01:49.00,Live,,0,0,0,{\k20}Linux {\k38}is {\k38}currently {\k44}listed
+Dialogue: 0,0:01:49.00,0:01:50.40,Live,,0,0,0,{\k22}as {\k18}a {\k50}help {\k50}wanted
+Dialogue: 0,0:01:50.40,0:01:51.90,Live,,0,0,0,{\k38}item {\k40}within {\k16}the {\k56}project's
+Dialogue: 0,0:01:51.90,0:01:53.68,Live,,0,0,0,{\k22}open {\k24}issues {\k34}tracker {\k56}{\k42}If
+Dialogue: 0,0:01:53.68,0:01:54.98,Live,,0,0,0,{\k14}your {\k56}macOS {\k38}version {\k22}is
+Dialogue: 0,0:01:54.98,0:01:56.98,Live,,0,0,0,{\k36}below {\k62}14 {\k30}{\k28}you'll {\k44}likely
+Dialogue: 0,0:01:56.98,0:01:58.44,Live,,0,0,0,{\k54}encounter {\k38}build {\k32}failures {\k22}for
+Dialogue: 0,0:01:58.44,0:01:59.96,Live,,0,0,0,{\k12}the {\k24}native {\k46}application {\k60}components
+Dialogue: 0,0:02:00.30,0:02:01.56,Live,,0,0,0,{\k36}as {\k36}they're {\k32}dependent {\k22}on
+Dialogue: 0,0:02:01.56,0:02:03.66,Live,,0,0,0,{\k36}newer {\k40}system {\k36}frameworks {\k66}{\k32}This
+Dialogue: 0,0:02:03.66,0:02:05.32,Live,,0,0,0,{\k48}highlights {\k24}the {\k44}specific {\k50}platform
+Dialogue: 0,0:02:05.32,0:02:07.56,Live,,0,0,0,{\k56}requirements {\k54}for {\k54}optimal {\k60}performance
+Dialogue: 0,0:02:07.56,0:02:09.08,Live,,0,0,0,{\k24}and {\k44}compatibility {\k44}with {\k40}Freefall's
+Dialogue: 0,0:02:09.08,0:02:10.70,Live,,0,0,0,{\k44}advanced {\k32}features {\k54}{\k20}You {\k12}can
+Dialogue: 0,0:02:10.70,0:02:11.72,Live,,0,0,0,{\k16}just {\k30}grab {\k20}the {\k36}exact
+Dialogue: 0,0:02:11.72,0:02:12.80,Live,,0,0,0,{\k42}clone {\k30}command {\k20}you {\k16}need
+Dialogue: 0,0:02:12.80,0:02:13.50,Live,,0,0,0,{\k22}right {\k24}there {\k16}in {\k8}the
+Dialogue: 0,0:02:13.50,0:02:15.42,Live,,0,0,0,{\k26}video {\k40}description {\k62}{\k34}The {\k30}main
+Dialogue: 0,0:02:15.42,0:02:16.34,Live,,0,0,0,{\k26}hurdle {\k28}here {\k20}is {\k18}getting
+Dialogue: 0,0:02:16.34,0:02:17.22,Live,,0,0,0,{\k22}through {\k14}the {\k24}dry {\k28}run
+Dialogue: 0,0:02:17.22,0:02:18.30,Live,,0,0,0,{\k22}without {\k28}putting {\k18}in {\k40}any
+Dialogue: 0,0:02:18.30,0:02:19.94,Live,,0,0,0,{\k42}API {\k28}keys {\k50}{\k28}It’s {\k16}cool
+Dialogue: 0,0:02:19.94,0:02:20.98,Live,,0,0,0,{\k32}because {\k20}it {\k22}shows {\k30}how
+Dialogue: 0,0:02:20.98,0:02:22.32,Live,,0,0,0,{\k18}the {\k22}tool {\k42}plans {\k52}actions
+Dialogue: 0,0:02:22.32,0:02:23.70,Live,,0,0,0,{\k38}without {\k40}needing {\k38}access {\k22}to
+Dialogue: 0,0:02:23.70,0:02:25.42,Live,,0,0,0,{\k18}those {\k46}proprietary {\k46}model {\k52}services
+Dialogue: 0,0:02:26.08,0:02:27.58,Live,,0,0,0,{\k56}Honestly {\k22}{\k32}nailing {\k14}this {\k26}setup
+Dialogue: 0,0:02:27.58,0:02:28.34,Live,,0,0,0,{\k20}is {\k14}the {\k24}key {\k18}to
+Dialogue: 0,0:02:28.34,0:02:30.06,Live,,0,0,0,{\k28}unlocking {\k86}everything {\k40}Freefall {\k18}can
+Dialogue: 0,0:02:30.06,0:02:30.94,Live,,0,0,0,{\k14}do {\k18}with {\k16}voice {\k30}control
+Dialogue: 0,0:02:32.04,0:02:33.24,Live,,0,0,0,{\k56}Freefall {\k14}is {\k22}pretty {\k28}clever
+Dialogue: 0,0:02:33.24,0:02:34.22,Live,,0,0,0,{\k24}since {\k16}it {\k24}handles {\k34}commands
+Dialogue: 0,0:02:34.22,0:02:35.80,Live,,0,0,0,{\k54}dynamically {\k42}while {\k20}you're {\k32}talking
+Dialogue: 0,0:02:36.34,0:02:37.78,Live,,0,0,0,{\k36}Basically {\k18}{\k4}the {\k30}system {\k56}parses
+Dialogue: 0,0:02:37.78,0:02:38.74,Live,,0,0,0,{\k18}your {\k26}words {\k34}and {\k18}gets
+Dialogue: 0,0:02:38.74,0:02:39.62,Live,,0,0,0,{\k24}ready {\k24}to {\k22}act {\k18}in
+Dialogue: 0,0:02:39.62,0:02:40.80,Live,,0,0,0,{\k20}real {\k28}time {\k38}{\k12}so {\k20}the
+Dialogue: 0,0:02:40.80,0:02:42.02,Live,,0,0,0,{\k12}whole {\k44}experience {\k22}feels {\k44}super
+Dialogue: 0,0:02:42.02,0:02:43.56,Live,,0,0,0,{\k46}responsive {\k46}{\k32}It {\k10}can {\k20}even
+Dialogue: 0,0:02:43.56,0:02:45.28,Live,,0,0,0,{\k36}process {\k54}partial {\k64}transcripts {\k6}{\k12}meaning
+Dialogue: 0,0:02:45.28,0:02:46.78,Live,,0,0,0,{\k26}it {\k48}understands {\k38}and {\k38}acts
+Dialogue: 0,0:02:46.78,0:02:48.00,Live,,0,0,0,{\k14}on {\k44}incomplete {\k40}commands {\k24}to
+Dialogue: 0,0:02:48.00,0:02:48.80,Live,,0,0,0,{\k14}make {\k20}things {\k24}way {\k22}more
+Dialogue: 0,0:02:48.80,0:02:49.22,Live,,0,0,0,{\k32}useful
+Dialogue: 0,0:02:50.59,0:02:51.78,Live,,0,0,0,{\k29}The {\k28}project {\k36}uses {\k26}an
+Dialogue: 0,0:02:51.78,0:02:53.30,Live,,0,0,0,{\k34}MIT {\k46}license {\k46}and {\k26}is
+Dialogue: 0,0:02:53.30,0:02:55.00,Live,,0,0,0,{\k58}copyrighted {\k16}by {\k46}Freefall {\k40}contributors
+Dialogue: 0,0:02:55.30,0:02:56.28,Live,,0,0,0,{\k24}which {\k24}just {\k20}means {\k30}it's
+Dialogue: 0,0:02:56.28,0:02:57.38,Live,,0,0,0,{\k20}open {\k28}source {\k38}and {\k24}wants
+Dialogue: 0,0:02:57.38,0:02:58.38,Live,,0,0,0,{\k18}the {\k36}community {\k30}to {\k16}help
+Dialogue: 0,0:02:58.38,0:02:58.76,Live,,0,0,0,{\k12}it {\k16}grow
+Dialogue: 0,0:02:59.62,0:03:01.06,Live,,0,0,0,{\k36}That {\k48}collaborative {\k30}vibe {\k30}is
+Dialogue: 0,0:03:01.06,0:03:02.22,Live,,0,0,0,{\k42}really {\k38}important {\k20}for {\k16}how
+Dialogue: 0,0:03:02.22,0:03:03.30,Live,,0,0,0,{\k20}these {\k38}advanced {\k16}AI {\k34}tools
+Dialogue: 0,0:03:03.30,0:03:04.86,Live,,0,0,0,{\k26}keep {\k42}evolving {\k48}{\k30}It’s {\k10}all
+Dialogue: 0,0:03:04.86,0:03:05.98,Live,,0,0,0,{\k32}hosted {\k20}on {\k22}GitHub {\k38}which
+Dialogue: 0,0:03:05.98,0:03:06.94,Live,,0,0,0,{\k22}shows {\k22}they’re {\k28}serious {\k24}about
+Dialogue: 0,0:03:06.94,0:03:08.34,Live,,0,0,0,{\k20}being {\k56}transparent {\k26}and {\k38}accessible
+Dialogue: 0,0:03:08.34,0:03:09.52,Live,,0,0,0,{\k34}for {\k38}developers {\k36}everywhere
