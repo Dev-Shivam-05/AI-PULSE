@@ -7084,5 +7084,54 @@
     ],
     "format": "tool",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-16T07:38:24.679020",
+    "title": "NVIDIA Kumo-Labs: Tables Talk to LLMs",
+    "description": "NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a groundbreaking model that allows Large Language Models (LLMs) to understand and predict based on tabular data. Much of the world's critical operational data, like financial transactions and patient records, exists in tables. Historically, LLMs struggled with this format, requiring data to be converted into text, which often lost crucial structural information and quickly filled up their limited processing windows. Kumo-Labs TLP, however, treats tables as a new type of input, enabling LLMs to process vast amounts of structured data more efficiently. This opens up new possibilities for analyzing complex datasets and integrating real-world information directly into AI decision-making processes. Learn how this technology works and why it's a significant step forward for AI capabilities. #AI #LLM #NVIDIA #DataScience #MachineLearning\n\nSource: https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model\n\nChapters:\n0:00 The Problem With Tables\n0:56 NVIDIA Kumo Tabular Model\n1:59 LLM In Context Learning\n2:48 Token Limits And Scale\n4:35 Synthetic Training Data\n\n▶ Watch next: https://youtube.com/watch?v=qWtdahDU7GA",
+    "tags": [
+      "NVIDIA",
+      "Kumo-Labs",
+      "LLM",
+      "Tabular Data",
+      "AI",
+      "Machine Learning",
+      "Data Science",
+      "In-Context Learning",
+      "Hugging Face",
+      "Open Source",
+      "artificial intelligence",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/NVIDIA_Kumo-Labs_Tables_Talk_to_LLMs_20261216_071938_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261216_072617.mp4",
+      "output/shorts/short_1_20261216_072525.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261216_072331.jpg",
+    "youtube_url": "https://youtube.com/watch?v=tPbhfeGMN90",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=WwtXr6WjJuw",
+      "https://youtube.com/watch?v=CFX7vyVyUkQ"
+    ],
+    "shorts_meta": [
+      {
+        "title": "NVIDIA Kumo-Labs: Tables and LLMs #Shorts",
+        "description": "See how NVIDIA Kumo-Labs enables Large Language Models to understand and process tabular data. This demonstration showcases the integration of table data into LLM interactions.",
+        "instagram_caption": "📊 Tables can now converse with LLMs thanks to NVIDIA Kumo-Labs. See how structured data is made accessible for advanced AI. Follow @tooldojo!\n#NVIDIA #KumoLabs #LLM #AI #MachineLearning #DataScience #ArtificialIntelligence #Tech #Innovation #FutureOfAI #DeepLearning #NLP #TableData #AICapabilities #ConversationalAI #TechDemo #AIResearch #DataProcessing #SmartTech #FutureTech"
+      },
+      {
+        "title": "Kumo-Labs: LLMs Process Table Data #Shorts",
+        "description": "NVIDIA's Kumo-Labs demonstrates the capability of Large Language Models to interpret and interact with data presented in tables. Explore the new possibilities for data analysis with LLMs.",
+        "instagram_caption": "🧠 Large Language Models are now talking to tables with NVIDIA Kumo-Labs. Discover how structured data becomes actionable for AI. Follow @tooldojo!\n#KumoLabs #NVIDIAAI #LLMs #AIDemo #TabularData #DataIntelligence #AIforBusiness #TechTrends #MachineLearningModels #NaturalLanguageProcessing #AIAdvancements #ComputerScience #DataAnalytics #InnovationInAI #ConversationalTech #AITools #KumoLabsDemo #LLMIntegration #FutureOfData #ArtificialIntelligenceExplained"
+      }
+    ],
+    "format": "news",
+    "status": "PUBLISHED"
   }
 ]

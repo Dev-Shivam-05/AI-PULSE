@@ -1,0 +1,39 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 10,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "80% of the world's critical operational data lives in tables",
+        "type": "number",
+        "critical": false,
+        "verdict": "unsupported"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "By bridging the gap between structured tabular data and the natural language processing power of LLMs, NVIDIA's Kumo-Labs TLP represents a significant evolution in how AI can interact with and derive insights from the vast, often overlooked, world of operational data."
+  },
+  "replication": {
+    "passed": false,
+    "distinct": ""
+  },
+  "confidence": {
+    "score": 0.843,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 0.8,
+      "packaging": 0.9,
+      "policy": 0.33000000000000007
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

@@ -1,0 +1,223 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.78,Live,,0,0,0,{\k10}Did {\k18}you {\k24}know {\k26}that
+Dialogue: 0,0:00:00.78,0:00:02.24,Live,,0,0,0,{\k46}80 {\k40}{\k18}of {\k10}the {\k32}world's
+Dialogue: 0,0:00:02.24,0:00:03.72,Live,,0,0,0,{\k36}critical {\k58}operational {\k28}data {\k26}lives
+Dialogue: 0,0:00:03.72,0:00:05.32,Live,,0,0,0,{\k16}in {\k42}tables {\k56}{\k24}Think {\k22}about
+Dialogue: 0,0:00:05.32,0:00:07.24,Live,,0,0,0,{\k60}payments {\k50}{\k22}medical {\k38}records {\k16}{\k6}or
+Dialogue: 0,0:00:07.24,0:00:09.94,Live,,0,0,0,{\k54}order {\k46}histories {\k62}{\k24}But {\k74}honestly
+Dialogue: 0,0:00:10.00,0:00:10.82,Live,,0,0,0,{\k4}for {\k14}all {\k12}their {\k42}power
+Dialogue: 0,0:00:11.00,0:00:12.14,Live,,0,0,0,{\k24}Large {\k28}Language {\k36}Models {\k26}have
+Dialogue: 0,0:00:12.14,0:00:13.16,Live,,0,0,0,{\k16}a {\k28}hard {\k28}time {\k30}making
+Dialogue: 0,0:00:13.16,0:00:14.08,Live,,0,0,0,{\k32}sense {\k24}of {\k8}it {\k18}all
+Dialogue: 0,0:00:14.62,0:00:16.84,Live,,0,0,0,{\k60}Until {\k44}now {\k38}{\k58}We're {\k22}about
+Dialogue: 0,0:00:16.84,0:00:17.80,Live,,0,0,0,{\k16}to {\k38}explore {\k22}a {\k20}new
+Dialogue: 0,0:00:17.80,0:00:18.80,Live,,0,0,0,{\k34}model {\k22}that {\k24}lets {\k20}AI
+Dialogue: 0,0:00:18.80,0:00:20.46,Live,,0,0,0,{\k56}finally {\k48}understand {\k20}the {\k42}structure
+Dialogue: 0,0:00:20.46,0:00:21.70,Live,,0,0,0,{\k28}and {\k30}meaning {\k38}within {\k28}these
+Dialogue: 0,0:00:21.70,0:00:23.74,Live,,0,0,0,{\k34}datasets {\k66}{\k52}This {\k30}is {\k22}in
+Dialogue: 0,0:00:23.74,0:00:25.66,Live,,0,0,0,{\k60}video's {\k38}Kumo {\k26}Labs {\k68}Tabular
+Dialogue: 0,0:00:25.66,0:00:27.46,Live,,0,0,0,{\k46}Language {\k50}Prediction {\k42}model {\k12}{\k30}or
+Dialogue: 0,0:00:27.46,0:00:29.38,Live,,0,0,0,{\k56}TLP {\k32}for {\k30}short {\k74}It’s
+Dialogue: 0,0:00:29.38,0:00:31.10,Live,,0,0,0,{\k10}a {\k92}multimodal {\k20}AI {\k50}system
+Dialogue: 0,0:00:31.10,0:00:32.56,Live,,0,0,0,{\k26}that {\k26}brings {\k64}tabular {\k30}data
+Dialogue: 0,0:00:32.56,0:00:33.50,Live,,0,0,0,{\k30}into {\k18}the {\k26}realm {\k20}of
+Dialogue: 0,0:00:33.50,0:00:34.86,Live,,0,0,0,{\k56}LLMs {\k40}{\k10}so {\k16}they {\k14}can
+Dialogue: 0,0:00:34.86,0:00:36.34,Live,,0,0,0,{\k36}predict {\k48}outcomes {\k52}based {\k12}on
+Dialogue: 0,0:00:36.34,0:00:37.42,Live,,0,0,0,{\k44}structured {\k54}information
+Dialogue: 0,0:00:38.14,0:00:39.32,Live,,0,0,0,{\k16}The {\k24}core {\k32}innovation {\k46}is
+Dialogue: 0,0:00:39.32,0:00:40.64,Live,,0,0,0,{\k24}how {\k16}it {\k40}handles {\k52}tabular
+Dialogue: 0,0:00:40.64,0:00:42.06,Live,,0,0,0,{\k34}data {\k42}{\k32}Instead {\k14}of {\k20}trying
+Dialogue: 0,0:00:42.06,0:00:43.04,Live,,0,0,0,{\k12}to {\k30}force {\k22}a {\k34}giant
+Dialogue: 0,0:00:43.04,0:00:44.68,Live,,0,0,0,{\k52}table {\k32}into {\k48}text {\k12}{\k20}which
+Dialogue: 0,0:00:44.68,0:00:46.38,Live,,0,0,0,{\k52}quickly {\k54}overwhelms {\k12}an {\k52}LLM's
+Dialogue: 0,0:00:46.38,0:00:48.06,Live,,0,0,0,{\k32}memory {\k62}{\k26}Kumo {\k24}Labs {\k24}treats
+Dialogue: 0,0:00:48.06,0:00:49.18,Live,,0,0,0,{\k24}the {\k26}table {\k36}itself {\k26}as
+Dialogue: 0,0:00:49.18,0:00:49.80,Live,,0,0,0,{\k8}a {\k20}new {\k20}kind {\k14}of
+Dialogue: 0,0:00:49.80,0:00:51.26,Live,,0,0,0,{\k32}input {\k62}{\k26}much {\k16}like {\k10}an
+Dialogue: 0,0:00:51.26,0:00:52.28,Live,,0,0,0,{\k32}image {\k30}is {\k16}for {\k24}vision
+Dialogue: 0,0:00:52.28,0:00:54.26,Live,,0,0,0,{\k28}language {\k34}models {\k64}{\k36}It {\k36}uses
+Dialogue: 0,0:00:54.26,0:00:55.98,Live,,0,0,0,{\k22}a {\k58}specialized {\k54}encoder {\k30}{\k8}in
+Dialogue: 0,0:00:55.98,0:00:57.92,Live,,0,0,0,{\k50}video's {\k38}Kumo {\k50}Tabular {\k56}foundation
+Dialogue: 0,0:00:57.92,0:00:59.00,Live,,0,0,0,{\k34}model {\k18}{\k8}to {\k28}read {\k20}the
+Dialogue: 0,0:00:59.00,0:01:00.32,Live,,0,0,0,{\k30}table {\k22}and {\k54}understand {\k26}its
+Dialogue: 0,0:01:00.32,0:01:02.40,Live,,0,0,0,{\k42}contents {\k60}{\k24}This {\k54}encoder {\k28}works
+Dialogue: 0,0:01:02.40,0:01:04.84,Live,,0,0,0,{\k74}alongside {\k38}the {\k52}LLM {\k46}{\k34}processing
+Dialogue: 0,0:01:04.84,0:01:06.08,Live,,0,0,0,{\k40}rows {\k30}and {\k10}a {\k34}query
+Dialogue: 0,0:01:06.20,0:01:08.14,Live,,0,0,0,{\k20}then {\k80}translating {\k36}that {\k58}understanding
+Dialogue: 0,0:01:08.14,0:01:09.18,Live,,0,0,0,{\k32}into {\k16}a {\k30}format {\k26}the
+Dialogue: 0,0:01:09.18,0:01:11.18,Live,,0,0,0,{\k44}LLM {\k16}can {\k34}use {\k68}{\k38}What’s
+Dialogue: 0,0:01:11.18,0:01:12.68,Live,,0,0,0,{\k40}truly {\k64}powerful {\k28}is {\k18}that
+Dialogue: 0,0:01:12.68,0:01:14.32,Live,,0,0,0,{\k40}Kumo {\k30}Labs {\k56}TLP {\k38}can
+Dialogue: 0,0:01:14.32,0:01:15.98,Live,,0,0,0,{\k40}interpret {\k46}text {\k48}descriptions {\k32}of
+Dialogue: 0,0:01:15.98,0:01:17.18,Live,,0,0,0,{\k16}the {\k28}table's {\k38}columns {\k38}and
+Dialogue: 0,0:01:17.18,0:01:19.00,Live,,0,0,0,{\k30}its {\k36}intended {\k44}task {\k72}This
+Dialogue: 0,0:01:19.00,0:01:20.20,Live,,0,0,0,{\k20}means {\k22}it {\k44}combines {\k34}its
+Dialogue: 0,0:01:20.20,0:01:21.56,Live,,0,0,0,{\k32}pre {\k32}trained {\k34}knowledge {\k38}with
+Dialogue: 0,0:01:21.56,0:01:23.56,Live,,0,0,0,{\k46}human {\k42}provided {\k48}context {\k64}to
+Dialogue: 0,0:01:23.56,0:01:24.72,Live,,0,0,0,{\k30}guide {\k22}its {\k40}predictions {\k24}more
+Dialogue: 0,0:01:24.72,0:01:25.26,Live,,0,0,0,{\k44}effectively
+Dialogue: 0,0:01:26.12,0:01:27.84,Live,,0,0,0,{\k24}In {\k32}tests {\k48}{\k32}providing {\k36}these
+Dialogue: 0,0:01:27.84,0:01:30.28,Live,,0,0,0,{\k38}relevant {\k58}descriptions {\k76}significantly {\k72}reduced
+Dialogue: 0,0:01:30.28,0:01:31.18,Live,,0,0,0,{\k26}the {\k20}number {\k14}of {\k30}example
+Dialogue: 0,0:01:31.18,0:01:32.44,Live,,0,0,0,{\k32}rows {\k34}needed {\k28}for {\k32}accurate
+Dialogue: 0,0:01:32.44,0:01:34.22,Live,,0,0,0,{\k52}predictions {\k38}{\k48}This {\k22}makes {\k18}the
+Dialogue: 0,0:01:34.22,0:01:35.88,Live,,0,0,0,{\k36}process {\k50}much {\k30}more {\k40}efficient
+Dialogue: 0,0:01:36.10,0:01:37.62,Live,,0,0,0,{\k78}especially {\k26}when {\k20}dealing {\k28}with
+Dialogue: 0,0:01:37.62,0:01:38.62,Live,,0,0,0,{\k38}complex {\k52}datasets
+Dialogue: 0,0:01:39.46,0:01:41.06,Live,,0,0,0,{\k52}LLMs {\k14}have {\k62}historically {\k32}struggled
+Dialogue: 0,0:01:41.06,0:01:42.30,Live,,0,0,0,{\k26}with {\k22}large {\k34}tables {\k42}because
+Dialogue: 0,0:01:42.30,0:01:44.14,Live,,0,0,0,{\k78}converting {\k38}rows {\k38}into {\k30}text
+Dialogue: 0,0:01:44.14,0:01:46.06,Live,,0,0,0,{\k46}format {\k60}obscures {\k46}structure {\k40}and
+Dialogue: 0,0:01:46.06,0:01:47.38,Live,,0,0,0,{\k40}consumes {\k44}vast {\k32}amounts {\k16}of
+Dialogue: 0,0:01:47.38,0:01:49.20,Live,,0,0,0,{\k44}processing {\k38}power {\k42}{\k32}Some {\k26}methods
+Dialogue: 0,0:01:49.20,0:01:51.54,Live,,0,0,0,{\k52}used {\k86}agentic {\k38}approaches {\k36}{\k22}calling
+Dialogue: 0,0:01:51.54,0:01:53.44,Live,,0,0,0,{\k54}analysis {\k48}libraries {\k38}{\k28}but {\k22}these
+Dialogue: 0,0:01:53.44,0:01:54.36,Live,,0,0,0,{\k22}don't {\k28}scale {\k26}well {\k16}for
+Dialogue: 0,0:01:54.36,0:01:55.52,Live,,0,0,0,{\k24}making {\k34}many {\k40}predictions {\k18}at
+Dialogue: 0,0:01:55.52,0:01:55.86,Live,,0,0,0,{\k24}once
+Dialogue: 0,0:01:56.60,0:01:58.10,Live,,0,0,0,{\k28}However {\k30}{\k42}LLMs {\k20}are {\k30}known
+Dialogue: 0,0:01:58.10,0:01:59.40,Live,,0,0,0,{\k28}for {\k22}their {\k34}in {\k46}context
+Dialogue: 0,0:01:59.40,0:02:01.06,Live,,0,0,0,{\k40}learning {\k48}abilities {\k26}with {\k42}text
+Dialogue: 0,0:02:01.34,0:02:02.06,Live,,0,0,0,{\k20}They {\k12}can {\k20}learn {\k20}from
+Dialogue: 0,0:02:02.06,0:02:02.90,Live,,0,0,0,{\k12}a {\k14}few {\k48}examples
+Dialogue: 0,0:02:03.66,0:02:05.24,Live,,0,0,0,{\k24}Kumo {\k24}Labs {\k50}TLP {\k60}marries
+Dialogue: 0,0:02:05.24,0:02:06.16,Live,,0,0,0,{\k18}this {\k40}ability {\k24}with {\k10}the
+Dialogue: 0,0:02:06.16,0:02:07.48,Live,,0,0,0,{\k30}power {\k16}of {\k36}foundation {\k50}models
+Dialogue: 0,0:02:07.48,0:02:09.24,Live,,0,0,0,{\k26}for {\k46}tabular {\k34}data {\k36}{\k34}which
+Dialogue: 0,0:02:09.24,0:02:10.82,Live,,0,0,0,{\k28}are {\k44}already {\k26}showing {\k60}performance
+Dialogue: 0,0:02:10.82,0:02:12.54,Live,,0,0,0,{\k52}competitive {\k26}with {\k34}specialized {\k50}models
+Dialogue: 0,0:02:13.04,0:02:14.30,Live,,0,0,0,{\k32}The {\k38}Kumo {\k22}Labs {\k34}TLP
+Dialogue: 0,0:02:14.30,0:02:15.62,Live,,0,0,0,{\k42}model {\k30}treats {\k22}a {\k38}table
+Dialogue: 0,0:02:15.62,0:02:16.62,Live,,0,0,0,{\k28}like {\k16}a {\k18}new {\k38}input
+Dialogue: 0,0:02:16.62,0:02:18.10,Live,,0,0,0,{\k60}modality {\k20}for {\k14}the {\k44}LLM
+Dialogue: 0,0:02:18.52,0:02:20.06,Live,,0,0,0,{\k16}The {\k38}NVIDIA {\k50}Kumo {\k50}tabular
+Dialogue: 0,0:02:20.06,0:02:21.18,Live,,0,0,0,{\k38}model {\k38}acts {\k20}as {\k16}the
+Dialogue: 0,0:02:21.18,0:02:23.12,Live,,0,0,0,{\k42}encoder {\k30}{\k34}reading {\k60}example {\k28}rows
+Dialogue: 0,0:02:23.12,0:02:24.50,Live,,0,0,0,{\k46}and {\k18}the {\k26}query {\k38}row
+Dialogue: 0,0:02:24.88,0:02:26.76,Live,,0,0,0,{\k18}A {\k50}small {\k26}{\k32}trained {\k62}projector
+Dialogue: 0,0:02:26.76,0:02:28.32,Live,,0,0,0,{\k44}then {\k32}maps {\k28}this {\k52}tabular
+Dialogue: 0,0:02:28.32,0:02:30.36,Live,,0,0,0,{\k66}understanding {\k60}into {\k28}the {\k50}LLM's
+Dialogue: 0,0:02:30.36,0:02:32.10,Live,,0,0,0,{\k24}token {\k30}space {\k34}{\k54}This {\k32}is
+Dialogue: 0,0:02:32.10,0:02:33.30,Live,,0,0,0,{\k12}the {\k18}game {\k38}changer {\k38}{\k14}These
+Dialogue: 0,0:02:33.30,0:02:34.48,Live,,0,0,0,{\k40}tabular {\k36}tokens {\k26}take {\k16}up
+Dialogue: 0,0:02:34.48,0:02:35.22,Live,,0,0,0,{\k10}a {\k26}fixed {\k20}amount {\k18}of
+Dialogue: 0,0:02:35.22,0:02:36.54,Live,,0,0,0,{\k12}the {\k46}LLM's {\k36}context {\k38}window
+Dialogue: 0,0:02:36.54,0:02:37.46,Live,,0,0,0,{\k18}no {\k18}matter {\k30}how {\k26}many
+Dialogue: 0,0:02:37.46,0:02:38.68,Live,,0,0,0,{\k24}rows {\k20}the {\k34}encoder {\k34}handles
+Dialogue: 0,0:02:39.06,0:02:40.80,Live,,0,0,0,{\k32}So {\k56}Kumo {\k28}Labs {\k58}TLP
+Dialogue: 0,0:02:40.80,0:02:41.86,Live,,0,0,0,{\k34}can {\k22}learn {\k22}from {\k28}tables
+Dialogue: 0,0:02:41.86,0:02:42.80,Live,,0,0,0,{\k18}that {\k12}are {\k38}way {\k26}too
+Dialogue: 0,0:02:42.80,0:02:43.78,Live,,0,0,0,{\k36}massive {\k26}to {\k16}turn {\k20}into
+Dialogue: 0,0:02:43.78,0:02:45.04,Live,,0,0,0,{\k44}text {\k20}{\k32}which {\k14}lets {\k16}you
+Dialogue: 0,0:02:45.04,0:02:46.28,Live,,0,0,0,{\k22}skip {\k22}those {\k42}context {\k38}window
+Dialogue: 0,0:02:46.28,0:02:48.44,Live,,0,0,0,{\k34}limits {\k42}{\k64}For {\k38}example {\k28}{\k10}a
+Dialogue: 0,0:02:48.44,0:02:50.18,Live,,0,0,0,{\k32}table {\k24}with {\k44}seventy-one {\k74}thousand
+Dialogue: 0,0:02:50.18,0:02:51.58,Live,,0,0,0,{\k32}rows {\k56}might {\k24}need {\k28}over
+Dialogue: 0,0:02:51.58,0:02:53.80,Live,,0,0,0,{\k58}21 {\k66}million {\k46}text {\k42}tokens
+Dialogue: 0,0:02:54.14,0:02:55.58,Live,,0,0,0,{\k36}That’s {\k16}about {\k44}80 {\k48}times
+Dialogue: 0,0:02:55.58,0:02:56.80,Live,,0,0,0,{\k16}the {\k30}context {\k42}window {\k34}of
+Dialogue: 0,0:02:56.80,0:02:58.08,Live,,0,0,0,{\k14}the {\k42}Nemotron {\k32}3 {\k40}Nano
+Dialogue: 0,0:02:58.08,0:02:59.86,Live,,0,0,0,{\k62}LLM {\k30}used {\k26}here {\k42}{\k18}and
+Dialogue: 0,0:02:59.86,0:03:00.90,Live,,0,0,0,{\k20}it's {\k26}way {\k40}bigger {\k18}than
+Dialogue: 0,0:03:00.90,0:03:01.92,Live,,0,0,0,{\k24}even {\k16}the {\k32}top {\k30}tier
+Dialogue: 0,0:03:01.92,0:03:03.04,Live,,0,0,0,{\k62}LLMs {\k16}we {\k16}have {\k18}right
+Dialogue: 0,0:03:03.04,0:03:03.42,Live,,0,0,0,{\k28}now
+Dialogue: 0,0:03:04.10,0:03:05.56,Live,,0,0,0,{\k32}This {\k42}breakthrough {\k40}means {\k32}AI
+Dialogue: 0,0:03:05.56,0:03:07.00,Live,,0,0,0,{\k28}can {\k44}finally {\k50}ingest {\k22}and
+Dialogue: 0,0:03:07.00,0:03:08.66,Live,,0,0,0,{\k28}reason {\k26}over {\k38}huge {\k74}operational
+Dialogue: 0,0:03:08.66,0:03:10.02,Live,,0,0,0,{\k24}data {\k42}sets {\k30}{\k24}Think {\k16}of
+Dialogue: 0,0:03:10.02,0:03:12.02,Live,,0,0,0,{\k50}faster {\k36}claims {\k62}processing {\k28}{\k24}better
+Dialogue: 0,0:03:12.02,0:03:13.54,Live,,0,0,0,{\k52}financial {\k32}risk {\k42}assessments {\k18}{\k8}or
+Dialogue: 0,0:03:13.54,0:03:15.56,Live,,0,0,0,{\k34}even {\k48}improved {\k24}medical {\k86}diagnostics
+Dialogue: 0,0:03:15.78,0:03:17.00,Live,,0,0,0,{\k10}all {\k30}thanks {\k26}to {\k56}LLMs
+Dialogue: 0,0:03:17.00,0:03:18.36,Live,,0,0,0,{\k18}that {\k46}actually {\k52}understand {\k20}your
+Dialogue: 0,0:03:18.36,0:03:20.02,Live,,0,0,0,{\k28}tables {\k64}{\k12}Take {\k26}a {\k36}real
+Dialogue: 0,0:03:20.02,0:03:22.16,Live,,0,0,0,{\k52}insurance {\k44}company {\k24}{\k32}processing {\k62}millions
+Dialogue: 0,0:03:22.16,0:03:23.62,Live,,0,0,0,{\k34}of {\k32}claims {\k38}every {\k32}year
+Dialogue: 0,0:03:24.06,0:03:25.08,Live,,0,0,0,{\k24}Each {\k34}claim {\k28}has {\k16}a
+Dialogue: 0,0:03:25.08,0:03:26.66,Live,,0,0,0,{\k48}complex {\k42}table {\k24}of {\k44}policy
+Dialogue: 0,0:03:26.66,0:03:28.80,Live,,0,0,0,{\k52}details {\k46}{\k26}incident {\k38}reports {\k34}{\k18}and
+Dialogue: 0,0:03:28.80,0:03:31.00,Live,,0,0,0,{\k26}repair {\k56}estimates {\k34}{\k64}Before {\k32}{\k8}an
+Dialogue: 0,0:03:31.00,0:03:32.54,Live,,0,0,0,{\k62}LLM {\k20}would {\k46}struggle {\k26}to
+Dialogue: 0,0:03:32.54,0:03:33.86,Live,,0,0,0,{\k26}handle {\k22}that {\k30}{\k26}maybe {\k28}needing
+Dialogue: 0,0:03:33.86,0:03:35.46,Live,,0,0,0,{\k44}manual {\k40}review {\k48}or {\k28}text
+Dialogue: 0,0:03:35.46,0:03:36.76,Live,,0,0,0,{\k50}summaries {\k22}that {\k22}lose {\k36}all
+Dialogue: 0,0:03:36.76,0:03:38.58,Live,,0,0,0,{\k14}the {\k40}detail {\k54}{\k38}With {\k36}Kumo
+Dialogue: 0,0:03:38.58,0:03:39.42,Live,,0,0,0,{\k22}Labs {\k52}TLP
+Dialogue: 0,0:03:40.02,0:03:41.20,Live,,0,0,0,{\k10}the {\k50}LLM {\k18}can {\k40}ingest
+Dialogue: 0,0:03:41.20,0:03:43.00,Live,,0,0,0,{\k38}these {\k32}claim {\k42}tables {\k50}{\k18}spot
+Dialogue: 0,0:03:43.00,0:03:44.42,Live,,0,0,0,{\k38}patterns {\k28}across {\k54}thousands {\k22}of
+Dialogue: 0,0:03:44.42,0:03:45.80,Live,,0,0,0,{\k28}claims {\k24}at {\k32}once {\k46}{\k8}and
+Dialogue: 0,0:03:45.80,0:03:47.20,Live,,0,0,0,{\k32}predict {\k46}fraud {\k30}or {\k32}settlement
+Dialogue: 0,0:03:47.20,0:03:49.08,Live,,0,0,0,{\k46}amounts {\k28}{\k30}way {\k48}faster {\k36}and
+Dialogue: 0,0:03:49.08,0:03:50.82,Live,,0,0,0,{\k18}more {\k46}accurately {\k60}{\k24}It {\k26}isn't
+Dialogue: 0,0:03:50.82,0:03:52.28,Live,,0,0,0,{\k18}just {\k26}about {\k48}processing {\k44}data
+Dialogue: 0,0:03:52.62,0:03:54.02,Live,,0,0,0,{\k22}it's {\k18}about {\k58}unlocking {\k42}insights
+Dialogue: 0,0:03:54.02,0:03:55.14,Live,,0,0,0,{\k34}that {\k16}were {\k34}hidden {\k28}by
+Dialogue: 0,0:03:55.14,0:03:56.66,Live,,0,0,0,{\k14}the {\k44}volume {\k32}and {\k52}complexity
+Dialogue: 0,0:03:57.04,0:03:58.48,Live,,0,0,0,{\k62}Another {\k28}big {\k26}use {\k28}is
+Dialogue: 0,0:03:58.48,0:04:00.62,Live,,0,0,0,{\k14}in {\k44}scientific {\k60}research {\k68}{\k28}Imagine
+Dialogue: 0,0:04:00.62,0:04:02.16,Live,,0,0,0,{\k32}a {\k50}genomics {\k40}lab {\k32}looking
+Dialogue: 0,0:04:02.16,0:04:03.54,Live,,0,0,0,{\k20}at {\k56}huge {\k26}data {\k36}sets
+Dialogue: 0,0:04:03.54,0:04:04.80,Live,,0,0,0,{\k12}of {\k32}patient {\k38}genetic {\k44}info
+Dialogue: 0,0:04:04.80,0:04:06.60,Live,,0,0,0,{\k64}linked {\k26}to {\k26}clinical {\k54}outcomes
+Dialogue: 0,0:04:07.08,0:04:08.54,Live,,0,0,0,{\k46}Traditional {\k62}LLMs {\k22}would {\k16}just
+Dialogue: 0,0:04:08.54,0:04:09.74,Live,,0,0,0,{\k22}be {\k70}crippled {\k14}by {\k14}the
+Dialogue: 0,0:04:09.74,0:04:11.10,Live,,0,0,0,{\k28}size {\k24}and {\k56}complexity {\k28}of
+Dialogue: 0,0:04:11.10,0:04:11.68,Live,,0,0,0,{\k16}those {\k32}tables
+Dialogue: 0,0:04:12.34,0:04:13.88,Live,,0,0,0,{\k38}Kumo {\k20}Labs {\k56}TLP {\k40}can
+Dialogue: 0,0:04:13.88,0:04:15.58,Live,,0,0,0,{\k46}ingest {\k28}these {\k42}massive {\k44}tables
+Dialogue: 0,0:04:15.86,0:04:17.44,Live,,0,0,0,{\k26}letting {\k50}researchers {\k52}ask {\k30}nuanced
+Dialogue: 0,0:04:17.44,0:04:19.32,Live,,0,0,0,{\k54}questions {\k34}like {\k48}{\k12}what {\k40}combinations
+Dialogue: 0,0:04:19.32,0:04:21.10,Live,,0,0,0,{\k38}of {\k26}genetic {\k56}markers {\k58}correlate
+Dialogue: 0,0:04:21.10,0:04:22.34,Live,,0,0,0,{\k26}with {\k16}a {\k38}specific {\k44}disease
+Dialogue: 0,0:04:22.34,0:04:24.12,Live,,0,0,0,{\k46}progression {\k64}{\k26}The {\k20}model {\k22}can
+Dialogue: 0,0:04:24.12,0:04:25.36,Live,,0,0,0,{\k24}then {\k34}find {\k28}those {\k38}complex
+Dialogue: 0,0:04:25.36,0:04:27.14,Live,,0,0,0,{\k66}relationships {\k44}{\k34}speeding {\k16}up {\k18}drug
+Dialogue: 0,0:04:27.14,0:04:29.06,Live,,0,0,0,{\k58}discovery {\k28}and {\k52}personalized {\k54}medicine
+Dialogue: 0,0:04:29.06,0:04:30.90,Live,,0,0,0,{\k50}by {\k34}directly {\k76}understanding {\k24}that
+Dialogue: 0,0:04:30.90,0:04:32.44,Live,,0,0,0,{\k48}structured {\k42}biological {\k54}data
+Dialogue: 0,0:04:33.14,0:04:34.28,Live,,0,0,0,{\k10}The {\k36}Kumo {\k30}Labs {\k38}TLP
+Dialogue: 0,0:04:34.28,0:04:35.72,Live,,0,0,0,{\k38}model {\k30}was {\k24}trained {\k52}only
+Dialogue: 0,0:04:35.72,0:04:37.02,Live,,0,0,0,{\k20}on {\k30}synthetic {\k40}data {\k28}{\k12}so
+Dialogue: 0,0:04:37.02,0:04:38.10,Live,,0,0,0,{\k30}it's {\k6}a {\k24}research {\k38}model
+Dialogue: 0,0:04:38.46,0:04:39.42,Live,,0,0,0,{\k20}It {\k12}is {\k26}available {\k38}now
+Dialogue: 0,0:04:39.42,0:04:40.48,Live,,0,0,0,{\k34}through {\k22}an {\k26}open {\k24}source
+Dialogue: 0,0:04:40.48,0:04:43.02,Live,,0,0,0,{\k38}library {\k42}under {\k16}the {\k158}OpenMDW1
+Dialogue: 0,0:04:43.02,0:04:44.78,Live,,0,0,0,{\k42}1 {\k38}license {\k44}{\k28}which {\k24}means
+Dialogue: 0,0:04:44.78,0:04:45.48,Live,,0,0,0,{\k28}you {\k12}can {\k18}use {\k12}it
+Dialogue: 0,0:04:45.48,0:04:47.16,Live,,0,0,0,{\k16}for {\k24}commercial {\k44}purposes {\k54}{\k30}So
+Dialogue: 0,0:04:47.16,0:04:48.66,Live,,0,0,0,{\k28}this {\k44}research {\k44}model {\k34}is
+Dialogue: 0,0:04:48.66,0:04:49.70,Live,,0,0,0,{\k22}part {\k18}of {\k10}the {\k54}NVIDIA
+Dialogue: 0,0:04:49.70,0:04:51.62,Live,,0,0,0,{\k40}Kumo {\k42}Structured {\k46}collection {\k36}{\k28}and
+Dialogue: 0,0:04:51.62,0:04:52.22,Live,,0,0,0,{\k14}you {\k14}can {\k20}grab {\k12}it
+Dialogue: 0,0:04:52.22,0:04:53.30,Live,,0,0,0,{\k12}on {\k22}Hugging {\k32}Face {\k26}{\k16}while
+Dialogue: 0,0:04:53.30,0:04:54.10,Live,,0,0,0,{\k14}the {\k28}actual {\k24}code {\k14}is
+Dialogue: 0,0:04:54.10,0:04:55.70,Live,,0,0,0,{\k16}over {\k14}on {\k18}GitHub {\k56}{\k56}That
+Dialogue: 0,0:04:55.70,0:04:57.22,Live,,0,0,0,{\k48}openness {\k28}is {\k52}basically {\k24}there
+Dialogue: 0,0:04:57.22,0:04:57.90,Live,,0,0,0,{\k10}to {\k16}help {\k18}the {\k24}AI
+Dialogue: 0,0:04:57.90,0:04:59.08,Live,,0,0,0,{\k36}community {\k44}build {\k22}on {\k16}it
+Dialogue: 0,0:04:59.08,0:05:00.28,Live,,0,0,0,{\k26}and {\k40}integrate {\k14}it {\k30}further
+Dialogue: 0,0:05:00.76,0:05:01.54,Live,,0,0,0,{\k50}What {\k8}does {\k10}that {\k10}mean
+Dialogue: 0,0:05:01.54,0:05:02.76,Live,,0,0,0,{\k18}for {\k16}you {\k54}{\k16}It {\k18}means
+Dialogue: 0,0:05:02.76,0:05:03.98,Live,,0,0,0,{\k18}a {\k30}future {\k40}where {\k34}AI
+Dialogue: 0,0:05:03.98,0:05:05.42,Live,,0,0,0,{\k48}handles {\k22}the {\k36}structured {\k38}data
+Dialogue: 0,0:05:05.42,0:05:06.68,Live,,0,0,0,{\k38}behind {\k22}our {\k28}digital {\k38}world
+Dialogue: 0,0:05:06.68,0:05:08.70,Live,,0,0,0,{\k56}much {\k42}better {\k38}{\k38}which {\k28}leads
+Dialogue: 0,0:05:08.70,0:05:10.00,Live,,0,0,0,{\k28}to {\k28}smarter {\k34}apps {\k40}and
+Dialogue: 0,0:05:10.00,0:05:11.44,Live,,0,0,0,{\k50}insights {\k28}from {\k18}your {\k48}operational
+Dialogue: 0,0:05:11.44,0:05:13.96,Live,,0,0,0,{\k44}tables {\k58}{\k50}What {\k60}complex {\k40}tabular
+Dialogue: 0,0:05:13.96,0:05:15.04,Live,,0,0,0,{\k30}data {\k20}are {\k26}you {\k32}thinking
+Dialogue: 0,0:05:15.04,0:05:16.14,Live,,0,0,0,{\k18}of {\k22}feeding {\k22}an {\k48}LLM
+Dialogue: 0,0:05:16.14,0:05:16.44,Live,,0,0,0,{\k20}next
