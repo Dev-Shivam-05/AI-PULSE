@@ -1,0 +1,188 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.86,Live,,0,0,0,{\k42}What {\k14}if {\k10}I {\k20}told
+Dialogue: 0,0:00:00.86,0:00:01.84,Live,,0,0,0,{\k28}you {\k36}that {\k12}the {\k22}most
+Dialogue: 0,0:00:01.84,0:00:03.98,Live,,0,0,0,{\k52}powerful {\k66}computational {\k72}intelligence {\k24}you
+Dialogue: 0,0:00:03.98,0:00:05.56,Live,,0,0,0,{\k32}interact {\k28}with {\k30}daily {\k48}{\k20}isn't
+Dialogue: 0,0:00:05.56,0:00:06.52,Live,,0,0,0,{\k14}a {\k54}supercomputer {\k20}in {\k8}a
+Dialogue: 0,0:00:06.52,0:00:07.68,Live,,0,0,0,{\k22}secret {\k30}lab {\k28}{\k22}but {\k14}the
+Dialogue: 0,0:00:07.68,0:00:08.74,Live,,0,0,0,{\k28}device {\k52}already {\k16}in {\k10}your
+Dialogue: 0,0:00:08.74,0:00:10.50,Live,,0,0,0,{\k30}pocket {\k62}{\k28}You're {\k32}using {\k24}AI
+Dialogue: 0,0:00:10.50,0:00:11.46,Live,,0,0,0,{\k32}more {\k12}than {\k14}you {\k28}think
+Dialogue: 0,0:00:11.90,0:00:12.44,Live,,0,0,0,{\k12}and {\k14}by {\k14}the {\k14}end
+Dialogue: 0,0:00:12.44,0:00:13.04,Live,,0,0,0,{\k8}of {\k12}this {\k12}{\k10}you'll {\k18}see
+Dialogue: 0,0:00:13.04,0:00:13.92,Live,,0,0,0,{\k46}exactly {\k32}how
+Dialogue: 0,0:00:14.90,0:00:16.36,Live,,0,0,0,{\k34}Consider {\k18}your {\k56}smartphone's {\k28}camera
+Dialogue: 0,0:00:16.70,0:00:17.28,Live,,0,0,0,{\k6}When {\k12}you {\k24}tap {\k16}to
+Dialogue: 0,0:00:17.28,0:00:18.18,Live,,0,0,0,{\k26}focus {\k34}or {\k20}when {\k10}it
+Dialogue: 0,0:00:18.18,0:00:19.54,Live,,0,0,0,{\k54}automatically {\k44}adjusts {\k10}for {\k28}lighting
+Dialogue: 0,0:00:19.54,0:00:21.04,Live,,0,0,0,{\k26}and {\k28}color {\k48}{\k24}that's {\k24}AI
+Dialogue: 0,0:00:21.04,0:00:22.56,Live,,0,0,0,{\k22}at {\k16}work {\k48}{\k28}It’s {\k38}analyzing
+Dialogue: 0,0:00:22.56,0:00:23.38,Live,,0,0,0,{\k30}the {\k16}scene {\k16}in {\k20}real
+Dialogue: 0,0:00:23.38,0:00:25.96,Live,,0,0,0,{\k34}time {\k46}{\k34}recognizing {\k52}faces {\k50}{\k32}objects
+Dialogue: 0,0:00:26.14,0:00:27.28,Live,,0,0,0,{\k4}and {\k56}estimating {\k26}depth {\k28}to
+Dialogue: 0,0:00:27.28,0:00:27.84,Live,,0,0,0,{\k12}give {\k14}you {\k12}a {\k18}better
+Dialogue: 0,0:00:27.84,0:00:29.76,Live,,0,0,0,{\k30}picture {\k68}For {\k28}instance {\k60}{\k6}when
+Dialogue: 0,0:00:29.76,0:00:30.34,Live,,0,0,0,{\k10}you {\k12}take {\k12}a {\k24}portrait
+Dialogue: 0,0:00:30.34,0:00:32.18,Live,,0,0,0,{\k36}shot {\k34}{\k12}AI {\k60}algorithms {\k42}identify
+Dialogue: 0,0:00:32.18,0:00:33.74,Live,,0,0,0,{\k28}the {\k40}subject {\k48}{\k24}separate {\k16}them
+Dialogue: 0,0:00:33.74,0:00:34.78,Live,,0,0,0,{\k14}from {\k12}the {\k38}background {\k32}{\k8}and
+Dialogue: 0,0:00:34.78,0:00:35.94,Live,,0,0,0,{\k30}blur {\k26}that {\k36}background {\k24}for
+Dialogue: 0,0:00:35.94,0:00:37.42,Live,,0,0,0,{\k12}a {\k48}professional {\k38}bokeh {\k40}effect
+Dialogue: 0,0:00:37.70,0:00:38.86,Live,,0,0,0,{\k30}It's {\k40}understanding {\k22}the {\k24}three
+Dialogue: 0,0:00:38.86,0:00:39.70,Live,,0,0,0,{\k32}dimensional {\k42}space
+Dialogue: 0,0:00:40.68,0:00:41.88,Live,,0,0,0,{\k20}Your {\k26}voice {\k42}assistant {\k32}relies
+Dialogue: 0,0:00:41.88,0:00:43.82,Live,,0,0,0,{\k22}on {\k36}sophisticated {\k56}AI {\k50}{\k30}Natural
+Dialogue: 0,0:00:43.82,0:00:45.40,Live,,0,0,0,{\k30}Language {\k48}Processing {\k36}or {\k44}NLP
+Dialogue: 0,0:00:45.40,0:00:47.06,Live,,0,0,0,{\k82}translates {\k24}your {\k32}spoken {\k28}words
+Dialogue: 0,0:00:47.06,0:00:49.54,Live,,0,0,0,{\k28}into {\k52}actionable {\k68}instructions {\k36}{\k64}deciphering
+Dialogue: 0,0:00:49.54,0:00:51.14,Live,,0,0,0,{\k30}accents {\k50}{\k10}slang {\k24}{\k10}and {\k36}even
+Dialogue: 0,0:00:51.14,0:00:52.80,Live,,0,0,0,{\k56}sarcasm {\k38}{\k30}It {\k20}breaks {\k22}down
+Dialogue: 0,0:00:52.80,0:00:54.42,Live,,0,0,0,{\k42}sounds {\k16}into {\k64}phonemes {\k10}{\k20}words
+Dialogue: 0,0:00:54.86,0:00:56.14,Live,,0,0,0,{\k22}sentences {\k34}{\k10}and {\k42}infers {\k20}your
+Dialogue: 0,0:00:56.14,0:00:56.54,Live,,0,0,0,{\k30}intent
+Dialogue: 0,0:00:57.48,0:00:59.04,Live,,0,0,0,{\k56}Streaming {\k32}services {\k40}use {\k28}AI
+Dialogue: 0,0:00:59.04,0:01:00.90,Live,,0,0,0,{\k36}powered {\k44}recommendation {\k58}engines {\k22}{\k26}They
+Dialogue: 0,0:01:00.90,0:01:02.22,Live,,0,0,0,{\k34}analyze {\k20}your {\k24}viewing {\k44}history
+Dialogue: 0,0:01:02.58,0:01:03.34,Live,,0,0,0,{\k22}compare {\k18}it {\k8}to {\k28}millions
+Dialogue: 0,0:01:03.34,0:01:04.58,Live,,0,0,0,{\k24}of {\k20}others {\k28}{\k26}and {\k26}predict
+Dialogue: 0,0:01:04.58,0:01:05.46,Live,,0,0,0,{\k22}what {\k16}you'll {\k16}watch {\k24}next
+Dialogue: 0,0:01:06.00,0:01:07.32,Live,,0,0,0,{\k16}These {\k32}engines {\k34}use {\k50}collaborative
+Dialogue: 0,0:01:07.32,0:01:09.24,Live,,0,0,0,{\k46}filtering {\k44}{\k28}content {\k20}based {\k44}filtering
+Dialogue: 0,0:01:09.40,0:01:10.34,Live,,0,0,0,{\k8}and {\k22}deep {\k28}learning {\k36}models
+Dialogue: 0,0:01:10.34,0:01:11.80,Live,,0,0,0,{\k42}to {\k24}create {\k20}a {\k60}personalized
+Dialogue: 0,0:01:11.80,0:01:13.40,Live,,0,0,0,{\k32}viewing {\k48}profile {\k54}{\k18}If {\k8}you
+Dialogue: 0,0:01:13.40,0:01:14.50,Live,,0,0,0,{\k22}watch {\k18}sci {\k16}fi {\k44}thrillers
+Dialogue: 0,0:01:14.78,0:01:15.64,Live,,0,0,0,{\k8}the {\k32}AI {\k18}will {\k28}surface
+Dialogue: 0,0:01:15.64,0:01:16.74,Live,,0,0,0,{\k36}similar {\k36}titles {\k22}and {\k16}look
+Dialogue: 0,0:01:16.74,0:01:17.72,Live,,0,0,0,{\k16}for {\k30}subtle {\k42}connections
+Dialogue: 0,0:01:18.88,0:01:20.24,Live,,0,0,0,{\k44}Online {\k40}searches {\k28}use {\k24}AI
+Dialogue: 0,0:01:20.24,0:01:21.70,Live,,0,0,0,{\k24}to {\k36}understand {\k42}intent {\k28}{\k16}not
+Dialogue: 0,0:01:21.70,0:01:23.52,Live,,0,0,0,{\k20}just {\k32}keywords {\k58}{\k28}Machine {\k44}learning
+Dialogue: 0,0:01:23.52,0:01:25.32,Live,,0,0,0,{\k46}refines {\k42}results {\k40}{\k28}predicting {\k24}what
+Dialogue: 0,0:01:25.32,0:01:26.40,Live,,0,0,0,{\k18}you're {\k38}truly {\k32}looking {\k20}for
+Dialogue: 0,0:01:26.40,0:01:27.98,Live,,0,0,0,{\k24}based {\k12}on {\k44}context {\k54}{\k24}For
+Dialogue: 0,0:01:27.98,0:01:29.86,Live,,0,0,0,{\k34}example {\k30}{\k26}searching {\k52}apple {\k46}can
+Dialogue: 0,0:01:29.86,0:01:31.14,Live,,0,0,0,{\k50}differentiate {\k28}the {\k26}fruit {\k20}{\k4}the
+Dialogue: 0,0:01:31.14,0:01:32.22,Live,,0,0,0,{\k30}company {\k20}{\k8}or {\k20}a {\k30}song
+Dialogue: 0,0:01:32.22,0:01:33.30,Live,,0,0,0,{\k34}based {\k16}on {\k12}your {\k36}history
+Dialogue: 0,0:01:34.30,0:01:35.28,Live,,0,0,0,{\k52}Predictive {\k16}text {\k18}on {\k12}your
+Dialogue: 0,0:01:35.28,0:01:36.30,Live,,0,0,0,{\k30}keyboard {\k26}is {\k28}powered {\k18}by
+Dialogue: 0,0:01:36.30,0:01:37.54,Live,,0,0,0,{\k28}AI {\k42}{\k16}It {\k18}learns {\k20}your
+Dialogue: 0,0:01:37.54,0:01:38.56,Live,,0,0,0,{\k20}writing {\k34}style {\k24}and {\k24}common
+Dialogue: 0,0:01:38.56,0:01:40.36,Live,,0,0,0,{\k34}phrases {\k54}{\k46}anticipating {\k26}your {\k20}next
+Dialogue: 0,0:01:40.36,0:01:41.14,Live,,0,0,0,{\k20}word {\k20}to {\k22}speed {\k16}up
+Dialogue: 0,0:01:41.14,0:01:42.92,Live,,0,0,0,{\k30}typing {\k52}{\k20}It {\k50}analyzes {\k26}word
+Dialogue: 0,0:01:42.92,0:01:44.78,Live,,0,0,0,{\k52}sequences {\k54}and {\k28}phrase {\k52}frequency
+Dialogue: 0,0:01:44.78,0:01:46.94,Live,,0,0,0,{\k26}for {\k34}relevant {\k52}suggestions {\k66}{\k38}Email
+Dialogue: 0,0:01:46.94,0:01:48.26,Live,,0,0,0,{\k38}spam {\k36}filters {\k34}are {\k24}a
+Dialogue: 0,0:01:48.26,0:01:50.40,Live,,0,0,0,{\k58}powerful {\k32}AI {\k70}demonstration {\k34}{\k20}They
+Dialogue: 0,0:01:50.40,0:01:51.96,Live,,0,0,0,{\k48}constantly {\k38}learn {\k20}to {\k50}identify
+Dialogue: 0,0:01:51.96,0:01:54.10,Live,,0,0,0,{\k52}and {\k48}quarantine {\k56}unwanted {\k48}messages
+Dialogue: 0,0:01:54.58,0:01:55.64,Live,,0,0,0,{\k16}saving {\k20}you {\k24}from {\k46}digital
+Dialogue: 0,0:01:55.64,0:01:57.38,Live,,0,0,0,{\k36}clutter {\k38}and {\k30}threats {\k48}{\k22}These
+Dialogue: 0,0:01:57.38,0:01:58.56,Live,,0,0,0,{\k32}filters {\k28}use {\k28}machine {\k30}learning
+Dialogue: 0,0:01:58.56,0:02:00.38,Live,,0,0,0,{\k56}algorithms {\k42}{\k18}trained {\k26}on {\k40}vast
+Dialogue: 0,0:02:00.38,0:02:02.50,Live,,0,0,0,{\k52}datasets {\k48}{\k18}to {\k44}recognize {\k50}patterns
+Dialogue: 0,0:02:02.50,0:02:04.34,Live,,0,0,0,{\k38}and {\k28}block {\k40}malicious {\k68}communications
+Dialogue: 0,0:02:05.08,0:02:06.58,Live,,0,0,0,{\k72}Navigation {\k30}apps {\k24}use {\k24}AI
+Dialogue: 0,0:02:06.58,0:02:08.22,Live,,0,0,0,{\k26}to {\k24}predict {\k44}traffic {\k50}{\k20}estimate
+Dialogue: 0,0:02:08.22,0:02:09.76,Live,,0,0,0,{\k36}arrival {\k38}times {\k44}and {\k36}reroute
+Dialogue: 0,0:02:09.76,0:02:11.62,Live,,0,0,0,{\k14}you {\k42}dynamically {\k64}{\k20}This {\k46}involves
+Dialogue: 0,0:02:11.62,0:02:13.52,Live,,0,0,0,{\k38}AI {\k72}analyzing {\k42}vast {\k38}amounts
+Dialogue: 0,0:02:13.52,0:02:15.00,Live,,0,0,0,{\k24}of {\k32}location {\k36}data {\k56}Real
+Dialogue: 0,0:02:15.00,0:02:16.70,Live,,0,0,0,{\k22}time {\k40}traffic {\k30}{\k30}historical {\k38}patterns
+Dialogue: 0,0:02:16.80,0:02:18.00,Live,,0,0,0,{\k34}and {\k18}road {\k42}closures {\k26}to
+Dialogue: 0,0:02:18.00,0:02:19.16,Live,,0,0,0,{\k24}provide {\k20}the {\k34}most {\k38}efficient
+Dialogue: 0,0:02:19.16,0:02:21.28,Live,,0,0,0,{\k28}route {\k50}{\k60}online {\k42}ads {\k32}actually
+Dialogue: 0,0:02:21.28,0:02:23.18,Live,,0,0,0,{\k44}use {\k42}AI {\k34}to {\k70}personalize
+Dialogue: 0,0:02:23.18,0:02:24.06,Live,,0,0,0,{\k14}what {\k14}you {\k28}see {\k32}based
+Dialogue: 0,0:02:24.06,0:02:25.44,Live,,0,0,0,{\k18}on {\k18}your {\k56}browsing {\k36}habits
+Dialogue: 0,0:02:25.70,0:02:27.04,Live,,0,0,0,{\k32}interests {\k28}{\k6}and {\k58}demographics
+Dialogue: 0,0:02:27.70,0:02:28.64,Live,,0,0,0,{\k24}The {\k12}whole {\k30}point {\k28}is
+Dialogue: 0,0:02:28.64,0:02:29.86,Live,,0,0,0,{\k24}built {\k22}on {\k20}these {\k56}massive
+Dialogue: 0,0:02:29.86,0:02:32.02,Live,,0,0,0,{\k46}datasets {\k42}{\k14}It {\k56}analyzes {\k58}millions
+Dialogue: 0,0:02:32.02,0:02:33.10,Live,,0,0,0,{\k32}of {\k26}people {\k20}to {\k30}train
+Dialogue: 0,0:02:33.10,0:02:34.72,Live,,0,0,0,{\k16}the {\k44}systems {\k24}{\k40}which {\k38}honestly
+Dialogue: 0,0:02:34.72,0:02:35.62,Live,,0,0,0,{\k24}makes {\k20}you {\k22}wonder {\k24}about
+Dialogue: 0,0:02:35.62,0:02:36.62,Live,,0,0,0,{\k40}privacy {\k28}and {\k18}how {\k14}that
+Dialogue: 0,0:02:36.62,0:02:37.98,Live,,0,0,0,{\k22}data {\k18}is {\k28}used {\k52}{\k16}Your
+Dialogue: 0,0:02:37.98,0:02:39.32,Live,,0,0,0,{\k34}digital {\k34}footprint {\k26}is {\k40}basically
+Dialogue: 0,0:02:39.32,0:02:40.86,Live,,0,0,0,{\k22}what {\k40}fuels {\k36}these {\k46}algorithms
+Dialogue: 0,0:02:41.56,0:02:42.80,Live,,0,0,0,{\k28}The {\k24}AI {\k34}itself {\k38}is
+Dialogue: 0,0:02:42.80,0:02:43.96,Live,,0,0,0,{\k40}neutral {\k28}{\k12}but {\k22}how {\k14}we
+Dialogue: 0,0:02:43.96,0:02:45.32,Live,,0,0,0,{\k22}use {\k18}it {\k40}isn't {\k38}{\k18}The
+Dialogue: 0,0:02:45.32,0:02:46.08,Live,,0,0,0,{\k18}same {\k18}tech {\k20}that {\k20}picks
+Dialogue: 0,0:02:46.08,0:02:47.70,Live,,0,0,0,{\k22}your {\k70}next {\k30}favorite {\k40}song
+Dialogue: 0,0:02:47.70,0:02:48.54,Live,,0,0,0,{\k32}can {\k14}be {\k24}used {\k14}for
+Dialogue: 0,0:02:48.54,0:02:50.18,Live,,0,0,0,{\k18}things {\k24}like {\k68}targeted {\k54}political
+Dialogue: 0,0:02:50.18,0:02:51.90,Live,,0,0,0,{\k46}messaging {\k36}or {\k46}social {\k44}engineering
+Dialogue: 0,0:02:51.90,0:02:52.46,Live,,0,0,0,{\k46}attacks
+Dialogue: 0,0:02:53.08,0:02:54.62,Live,,0,0,0,{\k50}Online {\k26}fraud {\k40}detection {\k38}uses
+Dialogue: 0,0:02:54.62,0:02:55.84,Live,,0,0,0,{\k36}AI {\k22}to {\k20}spot {\k44}weird
+Dialogue: 0,0:02:55.84,0:02:57.36,Live,,0,0,0,{\k54}transaction {\k50}patterns {\k28}that {\k20}might
+Dialogue: 0,0:02:57.36,0:02:58.00,Live,,0,0,0,{\k14}mean {\k14}a {\k18}card {\k18}was
+Dialogue: 0,0:02:58.00,0:02:59.38,Live,,0,0,0,{\k28}stolen {\k44}{\k28}so {\k16}it {\k22}protects
+Dialogue: 0,0:02:59.38,0:03:00.14,Live,,0,0,0,{\k22}your {\k18}money {\k18}in {\k18}real
+Dialogue: 0,0:03:00.14,0:03:01.54,Live,,0,0,0,{\k26}time {\k44}{\k14}These {\k28}systems {\k28}learn
+Dialogue: 0,0:03:01.54,0:03:02.68,Live,,0,0,0,{\k20}your {\k30}typical {\k36}habits {\k28}and
+Dialogue: 0,0:03:02.68,0:03:04.08,Live,,0,0,0,{\k24}flag {\k24}things {\k24}like {\k68}purchases
+Dialogue: 0,0:03:04.08,0:03:05.36,Live,,0,0,0,{\k30}in {\k24}foreign {\k40}countries {\k34}or
+Dialogue: 0,0:03:05.36,0:03:06.64,Live,,0,0,0,{\k32}high {\k30}value {\k56}transactions
+Dialogue: 0,0:03:07.26,0:03:08.84,Live,,0,0,0,{\k66}Smart {\k20}home {\k32}devices {\k40}like
+Dialogue: 0,0:03:08.84,0:03:10.02,Live,,0,0,0,{\k58}thermostats {\k22}that {\k22}learn {\k16}your
+Dialogue: 0,0:03:10.02,0:03:11.60,Live,,0,0,0,{\k38}schedule {\k36}or {\k58}lighting {\k26}that
+Dialogue: 0,0:03:11.60,0:03:12.66,Live,,0,0,0,{\k48}adjusts {\k8}when {\k20}you're {\k30}around
+Dialogue: 0,0:03:12.66,0:03:14.12,Live,,0,0,0,{\k42}use {\k32}AI {\k22}for {\k50}efficiency
+Dialogue: 0,0:03:14.12,0:03:15.64,Live,,0,0,0,{\k28}and {\k34}comfort {\k58}{\k14}A {\k18}smart
+Dialogue: 0,0:03:15.64,0:03:16.92,Live,,0,0,0,{\k42}thermostat {\k32}learns {\k22}your {\k32}routine
+Dialogue: 0,0:03:16.92,0:03:18.44,Live,,0,0,0,{\k26}to {\k16}save {\k38}energy {\k62}automatically
+Dialogue: 0,0:03:19.38,0:03:21.00,Live,,0,0,0,{\k30}Machine {\k58}translation {\k48}services {\k26}are
+Dialogue: 0,0:03:21.00,0:03:22.24,Live,,0,0,0,{\k16}a {\k46}huge {\k42}testament {\k20}to
+Dialogue: 0,0:03:22.24,0:03:23.74,Live,,0,0,0,{\k16}AI {\k50}progress {\k68}because {\k16}they
+Dialogue: 0,0:03:23.74,0:03:25.02,Live,,0,0,0,{\k14}let {\k12}you {\k46}communicate {\k56}instantly
+Dialogue: 0,0:03:25.02,0:03:26.86,Live,,0,0,0,{\k34}across {\k44}languages {\k50}{\k26}They're {\k30}powered
+Dialogue: 0,0:03:26.86,0:03:28.24,Live,,0,0,0,{\k24}by {\k38}vast {\k34}neural {\k42}networks
+Dialogue: 0,0:03:28.24,0:03:29.18,Live,,0,0,0,{\k20}that {\k20}try {\k12}to {\k42}understand
+Dialogue: 0,0:03:29.18,0:03:30.58,Live,,0,0,0,{\k44}grammar {\k36}and {\k42}idioms {\k18}for
+Dialogue: 0,0:03:30.58,0:03:31.38,Live,,0,0,0,{\k18}better {\k52}accuracy
+Dialogue: 0,0:03:32.12,0:03:34.02,Live,,0,0,0,{\k32}This {\k48}intelligence {\k44}becomes {\k66}invisible
+Dialogue: 0,0:03:34.02,0:03:35.40,Live,,0,0,0,{\k34}through {\k56}integration {\k28}that {\k20}feels
+Dialogue: 0,0:03:35.40,0:03:37.00,Live,,0,0,0,{\k28}like {\k48}magic {\k34}or {\k50}just
+Dialogue: 0,0:03:37.00,0:03:38.82,Live,,0,0,0,{\k18}an {\k38}intuitive {\k42}feature {\k44}{\k40}The
+Dialogue: 0,0:03:38.82,0:03:39.34,Live,,0,0,0,{\k14}goal {\k16}is {\k8}to {\k14}make
+Dialogue: 0,0:03:39.34,0:03:40.46,Live,,0,0,0,{\k18}tech {\k30}so {\k30}user {\k34}friendly
+Dialogue: 0,0:03:40.46,0:03:41.20,Live,,0,0,0,{\k26}that {\k18}you {\k14}don't {\k16}even
+Dialogue: 0,0:03:41.20,0:03:42.24,Live,,0,0,0,{\k34}realize {\k24}it's {\k28}powered {\k18}by
+Dialogue: 0,0:03:42.24,0:03:44.38,Live,,0,0,0,{\k42}complex {\k48}algorithms {\k46}{\k30}making {\k48}everything
+Dialogue: 0,0:03:44.38,0:03:45.34,Live,,0,0,0,{\k30}feel {\k56}effortless
+Dialogue: 0,0:03:46.32,0:03:47.62,Live,,0,0,0,{\k28}AI {\k40}isn't {\k16}some {\k46}future
+Dialogue: 0,0:03:47.62,0:03:49.12,Live,,0,0,0,{\k60}concept {\k44}{\k14}it's {\k6}a {\k26}present
+Dialogue: 0,0:03:49.12,0:03:50.34,Live,,0,0,0,{\k50}reality {\k28}woven {\k32}into {\k12}your
+Dialogue: 0,0:03:50.34,0:03:52.14,Live,,0,0,0,{\k26}daily {\k38}digital {\k38}life {\k42}{\k36}It's
+Dialogue: 0,0:03:52.14,0:03:53.20,Live,,0,0,0,{\k10}the {\k32}silent {\k38}architect {\k26}of
+Dialogue: 0,0:03:53.20,0:03:55.32,Live,,0,0,0,{\k10}your {\k48}convenience {\k40}{\k70}personalization {\k30}{\k14}and
+Dialogue: 0,0:03:55.32,0:03:57.22,Live,,0,0,0,{\k46}efficiency {\k56}{\k24}and {\k44}understanding {\k20}it
+Dialogue: 0,0:03:57.22,0:03:58.06,Live,,0,0,0,{\k16}helps {\k16}you {\k34}navigate {\k18}your
+Dialogue: 0,0:03:58.06,0:03:59.76,Live,,0,0,0,{\k26}world {\k18}more {\k38}consciously {\k88}So
+Dialogue: 0,0:03:59.76,0:04:00.74,Live,,0,0,0,{\k34}next {\k26}time {\k14}your {\k24}phone
+Dialogue: 0,0:04:00.74,0:04:02.18,Live,,0,0,0,{\k42}suggests {\k38}a {\k24}word {\k30}{\k10}your
+Dialogue: 0,0:04:02.18,0:04:03.06,Live,,0,0,0,{\k30}music {\k20}app {\k26}plays {\k12}a
+Dialogue: 0,0:04:03.06,0:04:04.14,Live,,0,0,0,{\k24}perfect {\k32}song {\k18}{\k4}or {\k30}your
+Dialogue: 0,0:04:04.14,0:04:05.00,Live,,0,0,0,{\k22}map {\k26}finds {\k18}the {\k20}quickest
+Dialogue: 0,0:04:05.00,0:04:06.58,Live,,0,0,0,{\k20}route {\k52}{\k28}remember {\k34}{\k8}the {\k16}AI
+Dialogue: 0,0:04:06.58,0:04:07.58,Live,,0,0,0,{\k34}working {\k24}behind {\k14}the {\k18}scenes
+Dialogue: 0,0:04:07.92,0:04:09.08,Live,,0,0,0,{\k16}It {\k24}shows {\k32}how {\k44}far
+Dialogue: 0,0:04:09.08,0:04:10.56,Live,,0,0,0,{\k30}we've {\k16}come {\k64}{\k16}What {\k22}other
+Dialogue: 0,0:04:10.56,0:04:11.74,Live,,0,0,0,{\k38}everyday {\k32}AI {\k26}wonders {\k22}have
+Dialogue: 0,0:04:11.74,0:04:12.16,Live,,0,0,0,{\k8}you {\k24}noticed
