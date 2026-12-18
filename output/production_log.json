@@ -7184,5 +7184,55 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-18T08:51:26.514378",
+    "title": "Nemotron 3.5 Arabic ASR: Prompt Language Matters",
+    "description": "NVIDIA Nemotron 3.5 Arabic ASR: Prompt Language Matters. Everyone's talking about AI models getting smarter, but what if the way we *ask* them to work makes a huge difference? We're diving into NVIDIA's Nemotron 3.5 and a surprising finding about transcribing Arabic. It turns out, the language you use in your prompt can dramatically impact accuracy. We'll break down why this happens, what it means for developers and users working with Arabic audio, and how this subtle change led to a significant improvement in transcription quality. Discover the impact of prompt engineering on real-world AI applications. #AI #NVIDIA #Nemotron #ASR #MachineLearning #LanguageModels #HuggingFace #Tech\n\nSource: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts\n\nChapters:\n0:00 AI Gets Smarter\n0:41 Word Specificity Matters\n1:29 Instructions Vary Widely\n2:09 English Instruction Output\n3:37 Arabic Voice Assistant\n\n▶ Watch next: https://youtube.com/watch?v=PQ_v1oHw4co",
+    "tags": [
+      "NVIDIA Nemotron",
+      "Arabic ASR",
+      "Speech Recognition",
+      "AI Models",
+      "Prompt Engineering",
+      "Hugging Face",
+      "Machine Learning",
+      "Natural Language Processing",
+      "Tech Explained",
+      "AI Accuracy",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Nemotron_35_Arabic_ASR_Prompt_Language_Matters_20261218_083501_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261218_084109.mp4",
+      "output/shorts/short_1_20261218_084003.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261218_083842.jpg",
+    "youtube_url": "https://youtube.com/watch?v=yE8wlDuhWTs",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=MZMUCiYrjbo",
+      "https://youtube.com/watch?v=X0B2-opC2OA"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Nemotron 3.5 Arabic ASR prompt language #Shorts",
+        "description": "Demonstration of Nemotron 3.5 Arabic Automatic Speech Recognition (ASR) with varying prompt languages.",
+        "instagram_caption": "🤖 See how prompt language impacts Nemotron 3.5's Arabic ASR performance.  The same audio is transcribed with different prompt language inputs. Follow @tooldojo! #Nemotron #ASR #Arabic #SpeechRecognition #AI #MachineLearning #NLP #DeepLearning #TechDemo #LanguageModel #ArtificialIntelligence #OpenAI #Research #Innovation #AICapabilities #PromptEngineering #VoiceAI #Technology #DatScience #AIModel"
+      },
+      {
+        "title": "Nemotron 3.5 ASR Arabic prompt test #Shorts",
+        "description": "Testing Nemotron 3.5's Arabic Automatic Speech Recognition (ASR) by altering the prompt language.",
+        "instagram_caption": "🗣️ Explore the effect of prompt language on Nemotron 3.5's Arabic ASR accuracy. This clip shows direct comparisons with different prompt inputs. Follow @tooldojo! #NemotronASR #ArabicSpeech #AIRecognition #PromptTesting #LanguageAI #SpeechTech #MachineIntelligence #AIResearch #NLPModels #DeepLearningAI #TechInnovation #VoiceTechnology #AIDemo #AIforGood #DataScienceAI #AICommunity #LLM #NaturalLanguageProcessing #TechTrends #AIExploration"
+      }
+    ],
+    "format": "news",
+    "status": "PUBLISHED"
   }
 ]

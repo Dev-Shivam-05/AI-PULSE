@@ -1,0 +1,39 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "According to blog posts from Hugging Face",
+        "type": "attribution",
+        "critical": false,
+        "verdict": "unsupported"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The surprising accuracy gains from using Arabic prompts in Nemotron 3.5 highlight that advanced AI models are not just processing raw data, but are deeply influenced by the contextual and linguistic nuances embedded within their instructions, suggesting a broader need to consider cultural and lingui"
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline includes a synthesis claim that is a high-level interpretation and conclusion drawn from the source text. This claim is not present in the source text itself and would require an additiona"
+  },
+  "confidence": {
+    "score": 0.836,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 0.8,
+      "packaging": 0.63,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

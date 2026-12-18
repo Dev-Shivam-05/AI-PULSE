@@ -1,0 +1,195 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.08,Live,,0,0,0,{\k24}Everyone {\k36}says {\k26}AI {\k22}is
+Dialogue: 0,0:00:01.08,0:00:02.24,Live,,0,0,0,{\k16}getting {\k44}smarter {\k26}at {\k30}handling
+Dialogue: 0,0:00:02.24,0:00:04.18,Live,,0,0,0,{\k44}complex {\k38}stuff {\k44}{\k34}But {\k34}we
+Dialogue: 0,0:00:04.18,0:00:05.56,Live,,0,0,0,{\k22}found {\k34}something {\k50}wild {\k32}about
+Dialogue: 0,0:00:05.56,0:00:07.30,Live,,0,0,0,{\k58}NVIDIA's {\k42}Neumatron {\k26}3 {\k48}5
+Dialogue: 0,0:00:07.30,0:00:09.32,Live,,0,0,0,{\k38}and {\k50}transcribing {\k42}Arabic {\k38}{\k34}Turns
+Dialogue: 0,0:00:09.32,0:00:10.42,Live,,0,0,0,{\k26}out {\k34}the {\k30}language {\k20}of
+Dialogue: 0,0:00:10.42,0:00:11.80,Live,,0,0,0,{\k12}your {\k26}prompt {\k70}matters {\k30}a
+Dialogue: 0,0:00:11.80,0:00:12.22,Live,,0,0,0,{\k32}lot
+Dialogue: 0,0:00:13.02,0:00:14.70,Live,,0,0,0,{\k40}Hugging {\k28}Facebook {\k68}posts {\k32}show
+Dialogue: 0,0:00:14.70,0:00:16.64,Live,,0,0,0,{\k32}that {\k46}testing {\k56}NVIDIA {\k60}Neumatron
+Dialogue: 0,0:00:16.64,0:00:18.40,Live,,0,0,0,{\k32}3 {\k50}5 {\k64}Transcribe {\k30}on
+Dialogue: 0,0:00:18.40,0:00:20.06,Live,,0,0,0,{\k50}Arabic {\k48}audio {\k54}with {\k14}an
+Dialogue: 0,0:00:20.06,0:00:21.98,Live,,0,0,0,{\k46}Arabic {\k58}prompt {\k62}cuts {\k26}down
+Dialogue: 0,0:00:21.98,0:00:23.18,Live,,0,0,0,{\k16}the {\k26}word {\k30}error {\k38}rate
+Dialogue: 0,0:00:23.40,0:00:24.38,Live,,0,0,0,{\k28}We {\k10}are {\k28}talking {\k32}about
+Dialogue: 0,0:00:24.38,0:00:26.82,Live,,0,0,0,{\k26}a {\k40}19 {\k76}9 {\k44}{\k58}improvement
+Dialogue: 0,0:00:26.82,0:00:27.80,Live,,0,0,0,{\k28}on {\k14}the {\k32}SADA {\k24}test
+Dialogue: 0,0:00:27.80,0:00:29.90,Live,,0,0,0,{\k24}set {\k70}{\k20}Just {\k28}think {\k40}{\k28}if
+Dialogue: 0,0:00:29.90,0:00:30.66,Live,,0,0,0,{\k12}you {\k20}tell {\k20}the {\k24}AI
+Dialogue: 0,0:00:30.66,0:00:32.10,Live,,0,0,0,{\k28}to {\k26}use {\k30}Arabic {\k50}script
+Dialogue: 0,0:00:32.38,0:00:33.30,Live,,0,0,0,{\k22}does {\k16}it {\k26}matter {\k28}if
+Dialogue: 0,0:00:33.30,0:00:34.18,Live,,0,0,0,{\k12}you {\k28}ask {\k18}in {\k30}English
+Dialogue: 0,0:00:34.18,0:00:36.04,Live,,0,0,0,{\k28}or {\k42}Arabic {\k42}{\k56}Apparently {\k18}it
+Dialogue: 0,0:00:36.04,0:00:37.18,Live,,0,0,0,{\k12}does {\k40}{\k32}and {\k8}the {\k22}results
+Dialogue: 0,0:00:37.18,0:00:38.32,Live,,0,0,0,{\k20}are {\k42}pretty {\k42}wild
+Dialogue: 0,0:00:39.16,0:00:40.38,Live,,0,0,0,{\k20}Follow {\k20}up {\k26}tests {\k56}confirmed
+Dialogue: 0,0:00:40.38,0:00:41.98,Live,,0,0,0,{\k26}this {\k52}{\k14}It {\k40}wasn't {\k28}just
+Dialogue: 0,0:00:41.98,0:00:43.22,Live,,0,0,0,{\k26}the {\k40}language {\k28}{\k8}but {\k22}the
+Dialogue: 0,0:00:43.22,0:00:44.60,Live,,0,0,0,{\k48}specific {\k40}wording {\k28}that {\k22}helped
+Dialogue: 0,0:00:44.60,0:00:46.74,Live,,0,0,0,{\k52}performance {\k62}{\k38}This {\k28}shows {\k34}a
+Dialogue: 0,0:00:46.74,0:00:48.32,Live,,0,0,0,{\k36}deep {\k38}link {\k40}between {\k44}how
+Dialogue: 0,0:00:48.32,0:00:49.86,Live,,0,0,0,{\k20}the {\k26}model {\k42}follows {\k56}instructions
+Dialogue: 0,0:00:50.18,0:00:51.66,Live,,0,0,0,{\k28}and {\k20}the {\k50}actual {\k50}structure
+Dialogue: 0,0:00:51.66,0:00:53.46,Live,,0,0,0,{\k20}of {\k10}the {\k26}prompt {\k68}{\k56}Once
+Dialogue: 0,0:00:53.46,0:00:54.58,Live,,0,0,0,{\k22}an {\k36}English {\k28}prompt {\k26}even
+Dialogue: 0,0:00:54.58,0:00:55.64,Live,,0,0,0,{\k18}gave {\k22}us {\k38}Tamil {\k28}script
+Dialogue: 0,0:00:55.64,0:00:57.72,Live,,0,0,0,{\k32}for {\k44}Arabic {\k50}audio {\k47}{\k35}The
+Dialogue: 0,0:00:57.72,0:00:59.02,Live,,0,0,0,{\k32}Arabic {\k44}prompt {\k12}{\k12}though {\k18}{\k12}got
+Dialogue: 0,0:00:59.02,0:00:59.92,Live,,0,0,0,{\k14}us {\k10}a {\k40}transcript {\k26}that
+Dialogue: 0,0:00:59.92,0:01:01.28,Live,,0,0,0,{\k20}matched {\k20}the {\k32}reference {\k64}perfectly
+Dialogue: 0,0:01:01.28,0:01:03.76,Live,,0,0,0,{\k48}after {\k58}normalization {\k50}{\k58}This {\k34}isn't
+Dialogue: 0,0:01:03.76,0:01:04.50,Live,,0,0,0,{\k18}just {\k18}a {\k18}one {\k20}off
+Dialogue: 0,0:01:04.50,0:01:06.24,Live,,0,0,0,{\k22}thing {\k58}{\k20}Further {\k38}tests {\k36}across
+Dialogue: 0,0:01:06.24,0:01:08.16,Live,,0,0,0,{\k42}six {\k48}Arabic {\k60}ASR {\k42}leaderboard
+Dialogue: 0,0:01:08.16,0:01:09.96,Live,,0,0,0,{\k26}sets {\k80}also {\k36}showed {\k38}lower
+Dialogue: 0,0:01:09.96,0:01:11.26,Live,,0,0,0,{\k32}error {\k24}rates {\k32}with {\k42}Arabic
+Dialogue: 0,0:01:11.26,0:01:13.08,Live,,0,0,0,{\k56}instructions {\k56}{\k22}even {\k22}with {\k26}different
+Dialogue: 0,0:01:13.08,0:01:13.88,Live,,0,0,0,{\k36}hardware {\k34}setups
+Dialogue: 0,0:01:14.48,0:01:15.90,Live,,0,0,0,{\k66}So {\k40}why {\k18}does {\k18}the
+Dialogue: 0,0:01:15.90,0:01:17.42,Live,,0,0,0,{\k42}instruction {\k40}language {\k40}change {\k30}things
+Dialogue: 0,0:01:17.42,0:01:18.84,Live,,0,0,0,{\k30}for {\k40}Arabic {\k46}Automatic {\k26}Speech
+Dialogue: 0,0:01:18.84,0:01:19.46,Live,,0,0,0,{\k52}Recognition
+Dialogue: 0,0:01:20.26,0:01:21.56,Live,,0,0,0,{\k42}Neumatron {\k20}3 {\k42}5 {\k26}is
+Dialogue: 0,0:01:21.56,0:01:22.84,Live,,0,0,0,{\k20}built {\k16}to {\k30}follow {\k62}instructions
+Dialogue: 0,0:01:22.84,0:01:24.28,Live,,0,0,0,{\k32}by {\k30}turning {\k46}audio {\k36}into
+Dialogue: 0,0:01:24.28,0:01:25.82,Live,,0,0,0,{\k40}numbers {\k35}{\k29}and {\k14}then {\k36}using
+Dialogue: 0,0:01:25.82,0:01:26.90,Live,,0,0,0,{\k28}your {\k28}text {\k36}to {\k16}shape
+Dialogue: 0,0:01:26.90,0:01:28.84,Live,,0,0,0,{\k20}the {\k30}output {\k70}{\k20}This {\k54}instruction
+Dialogue: 0,0:01:28.84,0:01:30.14,Live,,0,0,0,{\k24}can {\k14}be {\k44}anything {\k30}{\k18}like
+Dialogue: 0,0:01:30.14,0:01:31.90,Live,,0,0,0,{\k48}asking {\k24}for {\k54}verbatim {\k40}text
+Dialogue: 0,0:01:32.18,0:01:34.06,Live,,0,0,0,{\k6}a {\k26}cleaned {\k46}version {\k52}{\k48}translations
+Dialogue: 0,0:01:34.40,0:01:35.70,Live,,0,0,0,{\k26}or {\k32}even {\k32}speaker {\k30}labels
+Dialogue: 0,0:01:36.20,0:01:37.36,Live,,0,0,0,{\k24}The {\k26}prompt {\k22}is {\k44}basically
+Dialogue: 0,0:01:37.36,0:01:38.14,Live,,0,0,0,{\k32}part {\k20}of {\k10}the {\k16}whole
+Dialogue: 0,0:01:38.14,0:01:39.20,Live,,0,0,0,{\k50}transcription {\k46}setup
+Dialogue: 0,0:01:40.02,0:01:41.26,Live,,0,0,0,{\k28}Arabic {\k40}is {\k18}a {\k38}perfect
+Dialogue: 0,0:01:41.26,0:01:42.24,Live,,0,0,0,{\k26}case {\k30}study {\k28}since {\k14}the
+Dialogue: 0,0:01:42.24,0:01:43.22,Live,,0,0,0,{\k26}language {\k22}has {\k26}so {\k24}much
+Dialogue: 0,0:01:43.22,0:01:44.90,Live,,0,0,0,{\k42}variation {\k62}{\k22}You {\k12}have {\k30}Modern
+Dialogue: 0,0:01:44.90,0:01:47.44,Live,,0,0,0,{\k48}Standard {\k50}Arabic {\k42}{\k28}regional {\k76}dialects
+Dialogue: 0,0:01:47.58,0:01:48.14,Live,,0,0,0,{\k10}different {\k18}ways {\k18}to {\k10}write
+Dialogue: 0,0:01:48.14,0:01:49.92,Live,,0,0,0,{\k36}numbers {\k46}{\k26}and {\k24}code {\k36}switching
+Dialogue: 0,0:01:50.18,0:01:50.88,Live,,0,0,0,{\k12}so {\k10}the {\k22}model {\k26}needs
+Dialogue: 0,0:01:50.88,0:01:52.86,Live,,0,0,0,{\k32}clear {\k40}guidance {\k60}{\k34}Using {\k32}the
+Dialogue: 0,0:01:52.86,0:01:54.26,Live,,0,0,0,{\k20}wrong {\k36}writing {\k48}system {\k36}is
+Dialogue: 0,0:01:54.26,0:01:55.74,Live,,0,0,0,{\k12}a {\k24}clear {\k46}mistake {\k20}{\k46}but
+Dialogue: 0,0:01:55.74,0:01:57.70,Live,,0,0,0,{\k62}subtler {\k34}things {\k34}like {\k66}dialect
+Dialogue: 0,0:01:57.70,0:01:59.72,Live,,0,0,0,{\k46}or {\k66}informal {\k58}speech {\k32}need
+Dialogue: 0,0:01:59.72,0:02:01.14,Live,,0,0,0,{\k26}more {\k32}precise {\k62}instructions {\k22}to
+Dialogue: 0,0:02:01.14,0:02:02.12,Live,,0,0,0,{\k18}guide {\k16}the {\k28}model {\k12}{\k14}right
+Dialogue: 0,0:02:02.70,0:02:04.34,Live,,0,0,0,{\k14}The {\k42}Open {\k60}Universal {\k48}Arabic
+Dialogue: 0,0:02:04.34,0:02:06.36,Live,,0,0,0,{\k60}ASR {\k58}Leaderboard {\k50}actually {\k34}gives
+Dialogue: 0,0:02:06.36,0:02:07.32,Live,,0,0,0,{\k12}us {\k18}a {\k34}solid {\k32}basis
+Dialogue: 0,0:02:07.32,0:02:08.38,Live,,0,0,0,{\k24}for {\k24}these {\k48}evaluations
+Dialogue: 0,0:02:09.12,0:02:10.38,Live,,0,0,0,{\k68}So {\k34}let's {\k12}look {\k12}at
+Dialogue: 0,0:02:10.38,0:02:11.52,Live,,0,0,0,{\k10}the {\k28}numbers {\k48}{\k12}On {\k16}the
+Dialogue: 0,0:02:11.52,0:02:12.84,Live,,0,0,0,{\k36}SADA {\k32}test {\k38}set {\k26}with
+Dialogue: 0,0:02:12.84,0:02:16.04,Live,,0,0,0,{\k174}6189 {\k32}clips {\k46}{\k20}the {\k48}English
+Dialogue: 0,0:02:16.04,0:02:17.38,Live,,0,0,0,{\k62}instruction {\k26}had {\k14}a {\k32}word
+Dialogue: 0,0:02:17.38,0:02:18.70,Live,,0,0,0,{\k34}error {\k36}rate {\k12}of {\k50}56
+Dialogue: 0,0:02:18.70,0:02:21.90,Live,,0,0,0,{\k146}55% {\k32}{\k34}The {\k48}Arabic {\k60}instruction
+Dialogue: 0,0:02:21.90,0:02:23.76,Live,,0,0,0,{\k54}dropped {\k30}that {\k30}to {\k72}45
+Dialogue: 0,0:02:23.76,0:02:26.00,Live,,0,0,0,{\k152}27% {\k46}which {\k14}is {\k12}an
+Dialogue: 0,0:02:26.00,0:02:28.46,Live,,0,0,0,{\k32}11.28 {\k78}percentage {\k40}{\k34}point {\k52}improvement
+Dialogue: 0,0:02:29.20,0:02:30.32,Live,,0,0,0,{\k34}And {\k32}this {\k30}wasn't {\k16}just
+Dialogue: 0,0:02:30.32,0:02:31.92,Live,,0,0,0,{\k22}some {\k42}minor {\k60}accuracy {\k26}bump
+Dialogue: 0,0:02:32.48,0:02:34.34,Live,,0,0,0,{\k40}Honestly {\k28}{\k26}non {\k58}Arabic {\k34}outputs
+Dialogue: 0,0:02:34.34,0:02:35.84,Live,,0,0,0,{\k38}fell {\k26}from {\k30}over {\k56}2
+Dialogue: 0,0:02:35.84,0:02:37.96,Live,,0,0,0,{\k108}300 {\k36}clips {\k48}down {\k20}to
+Dialogue: 0,0:02:37.96,0:02:40.18,Live,,0,0,0,{\k16}just {\k28}over {\k56}400 {\k54}{\k68}Most
+Dialogue: 0,0:02:40.18,0:02:41.14,Live,,0,0,0,{\k24}of {\k20}that {\k24}gain {\k28}came
+Dialogue: 0,0:02:41.14,0:02:42.08,Live,,0,0,0,{\k26}from {\k32}clips {\k20}where {\k16}the
+Dialogue: 0,0:02:42.08,0:02:43.36,Live,,0,0,0,{\k32}English {\k28}prompt {\k30}gave {\k38}non
+Dialogue: 0,0:02:43.36,0:02:45.04,Live,,0,0,0,{\k54}Arabic {\k40}text {\k34}{\k26}but {\k14}the
+Dialogue: 0,0:02:45.04,0:02:46.66,Live,,0,0,0,{\k40}Arabic {\k38}prompt {\k42}correctly {\k42}used
+Dialogue: 0,0:02:46.66,0:02:47.36,Live,,0,0,0,{\k26}Arabic {\k34}script
+Dialogue: 0,0:02:48.18,0:02:48.94,Live,,0,0,0,{\k34}This {\k14}is {\k18}where {\k10}it
+Dialogue: 0,0:02:48.94,0:02:50.44,Live,,0,0,0,{\k12}gets {\k40}interesting {\k56}The {\k42}improvement
+Dialogue: 0,0:02:50.44,0:02:51.54,Live,,0,0,0,{\k32}from {\k36}switching {\k22}to {\k20}Arabic
+Dialogue: 0,0:02:51.54,0:02:53.10,Live,,0,0,0,{\k34}script {\k42}alone {\k56}accounted {\k24}for
+Dialogue: 0,0:02:53.10,0:02:54.56,Live,,0,0,0,{\k28}over {\k46}9 {\k38}{\k16}of {\k18}those
+Dialogue: 0,0:02:54.56,0:02:57.10,Live,,0,0,0,{\k38}percentage {\k38}points {\k60}{\k72}Accuracy {\k46}also
+Dialogue: 0,0:02:57.10,0:02:58.14,Live,,0,0,0,{\k46}improved {\k12}on {\k22}clips {\k24}that
+Dialogue: 0,0:02:58.14,0:02:59.38,Live,,0,0,0,{\k26}used {\k32}Arabic {\k38}script {\k28}under
+Dialogue: 0,0:02:59.38,0:03:00.98,Live,,0,0,0,{\k36}both {\k44}prompts {\k36}{\k28}showing {\k16}a
+Dialogue: 0,0:03:00.98,0:03:02.48,Live,,0,0,0,{\k40}broader {\k46}positive {\k54}impact
+Dialogue: 0,0:03:03.22,0:03:04.18,Live,,0,0,0,{\k30}Think {\k20}about {\k12}the {\k34}mechanism
+Dialogue: 0,0:03:04.18,0:03:06.40,Live,,0,0,0,{\k38}here {\k50}{\k50}Nemotron {\k28}3 {\k56}5
+Dialogue: 0,0:03:06.40,0:03:08.28,Live,,0,0,0,{\k52}processes {\k62}instructions {\k34}by {\k40}mapping
+Dialogue: 0,0:03:08.28,0:03:10.10,Live,,0,0,0,{\k26}them {\k20}to {\k56}internal {\k70}representations
+Dialogue: 0,0:03:10.62,0:03:11.42,Live,,0,0,0,{\k28}When {\k12}the {\k20}prompt {\k20}is
+Dialogue: 0,0:03:11.42,0:03:12.64,Live,,0,0,0,{\k10}in {\k34}Arabic {\k40}{\k8}the {\k30}model
+Dialogue: 0,0:03:12.64,0:03:14.38,Live,,0,0,0,{\k54}leverages {\k24}its {\k60}associations {\k36}with
+Dialogue: 0,0:03:14.38,0:03:16.18,Live,,0,0,0,{\k36}Arabic {\k40}linguistic {\k64}structures {\k40}like
+Dialogue: 0,0:03:16.18,0:03:18.06,Live,,0,0,0,{\k40}script {\k40}{\k28}grammar {\k26}{\k4}and {\k40}phrasing
+Dialogue: 0,0:03:18.44,0:03:20.10,Live,,0,0,0,{\k40}This {\k60}alignment {\k38}leads {\k28}to
+Dialogue: 0,0:03:20.10,0:03:21.74,Live,,0,0,0,{\k8}a {\k20}more {\k42}robust {\k84}interpretation
+Dialogue: 0,0:03:22.22,0:03:23.20,Live,,0,0,0,{\k24}like {\k24}how {\k18}an {\k32}Arabic
+Dialogue: 0,0:03:23.20,0:03:24.84,Live,,0,0,0,{\k44}prompt {\k14}{\k14}like {\k56}Ahrid {\k36}Anass
+Dialogue: 0,0:03:24.84,0:03:26.42,Live,,0,0,0,{\k24}al {\k44}Arabi {\k28}Fakat {\k38}{\k24}Output
+Dialogue: 0,0:03:26.42,0:03:28.38,Live,,0,0,0,{\k32}Arabic {\k24}text {\k48}only {\k48}{\k44}signals
+Dialogue: 0,0:03:28.38,0:03:29.74,Live,,0,0,0,{\k26}the {\k42}desired {\k36}script {\k32}and
+Dialogue: 0,0:03:29.74,0:03:31.36,Live,,0,0,0,{\k46}reduces {\k56}ambiguity {\k40}from {\k20}a
+Dialogue: 0,0:03:31.36,0:03:33.62,Live,,0,0,0,{\k62}translated {\k42}English {\k50}instruction {\k50}{\k22}The
+Dialogue: 0,0:03:33.62,0:03:35.04,Live,,0,0,0,{\k44}implications {\k36}are {\k40}huge {\k22}for
+Dialogue: 0,0:03:35.04,0:03:37.34,Live,,0,0,0,{\k64}developers {\k28}and {\k48}businesses {\k68}{\k22}Imagine
+Dialogue: 0,0:03:37.34,0:03:38.76,Live,,0,0,0,{\k42}building {\k28}an {\k36}Arabic {\k36}voice
+Dialogue: 0,0:03:38.76,0:03:40.88,Live,,0,0,0,{\k46}assistant {\k42}or {\k78}content {\k46}moderation
+Dialogue: 0,0:03:40.88,0:03:43.16,Live,,0,0,0,{\k50}system {\k46}{\k40}Small {\k54}transcription {\k38}errors
+Dialogue: 0,0:03:43.16,0:03:45.06,Live,,0,0,0,{\k36}lead {\k24}to {\k100}misinterpretations {\k30}or
+Dialogue: 0,0:03:45.06,0:03:46.78,Live,,0,0,0,{\k34}biased {\k40}outcomes {\k45}{\k35}By {\k18}just
+Dialogue: 0,0:03:46.78,0:03:48.30,Live,,0,0,0,{\k56}ensuring {\k38}prompts {\k26}are {\k32}in
+Dialogue: 0,0:03:48.30,0:03:50.08,Live,,0,0,0,{\k20}the {\k26}target {\k46}language {\k50}{\k36}developers
+Dialogue: 0,0:03:50.08,0:03:52.10,Live,,0,0,0,{\k38}unlock {\k58}higher {\k68}accuracy {\k38}without
+Dialogue: 0,0:03:52.10,0:03:53.46,Live,,0,0,0,{\k38}needing {\k22}to {\k46}retrain {\k30}or
+Dialogue: 0,0:03:53.46,0:03:54.48,Live,,0,0,0,{\k24}fine {\k24}tune {\k16}the {\k28}model
+Dialogue: 0,0:03:54.72,0:03:55.50,Live,,0,0,0,{\k22}which {\k10}is {\k10}a {\k36}complex
+Dialogue: 0,0:03:55.50,0:03:57.48,Live,,0,0,0,{\k50}process {\k48}{\k32}It’s {\k8}a {\k60}practical
+Dialogue: 0,0:03:57.48,0:03:58.96,Live,,0,0,0,{\k62}demonstration {\k34}of {\k16}how {\k36}prompt
+Dialogue: 0,0:03:58.96,0:04:00.72,Live,,0,0,0,{\k54}engineering {\k46}yields {\k36}real {\k40}world
+Dialogue: 0,0:04:00.72,0:04:02.28,Live,,0,0,0,{\k28}gains {\k50}{\k32}This {\k30}really {\k16}gets
+Dialogue: 0,0:04:02.28,0:04:03.52,Live,,0,0,0,{\k24}into {\k22}the {\k30}whole {\k48}issue
+Dialogue: 0,0:04:03.52,0:04:05.98,Live,,0,0,0,{\k34}with {\k64}multilingual {\k40}AI {\k70}{\k38}Models
+Dialogue: 0,0:04:05.98,0:04:07.08,Live,,0,0,0,{\k12}are {\k22}getting {\k38}way {\k38}better
+Dialogue: 0,0:04:07.08,0:04:08.40,Live,,0,0,0,{\k20}at {\k30}handling {\k34}different {\k38}languages
+Dialogue: 0,0:04:08.60,0:04:09.58,Live,,0,0,0,{\k12}but {\k20}we’re {\k28}still {\k38}figuring
+Dialogue: 0,0:04:09.58,0:04:11.08,Live,,0,0,0,{\k32}out {\k20}how {\k44}linguistic {\k54}context
+Dialogue: 0,0:04:11.08,0:04:13.70,Live,,0,0,0,{\k60}actually {\k48}changes {\k62}performance {\k58}{\k34}The
+Dialogue: 0,0:04:13.70,0:04:15.10,Live,,0,0,0,{\k30}Arabic {\k60}ASR {\k24}case {\k26}with
+Dialogue: 0,0:04:15.10,0:04:16.50,Live,,0,0,0,{\k40}Neematron {\k22}3 {\k44}5 {\k34}shows
+Dialogue: 0,0:04:16.50,0:04:17.90,Live,,0,0,0,{\k34}that {\k38}for {\k34}languages {\k34}with
+Dialogue: 0,0:04:17.90,0:04:19.52,Live,,0,0,0,{\k36}complex {\k50}scripts {\k38}and {\k38}tons
+Dialogue: 0,0:04:19.52,0:04:21.18,Live,,0,0,0,{\k32}of {\k62}dialects {\k36}{\k8}the {\k28}prompt
+Dialogue: 0,0:04:21.18,0:04:22.38,Live,,0,0,0,{\k38}language {\k42}isn't {\k24}just {\k16}a
+Dialogue: 0,0:04:22.38,0:04:23.88,Live,,0,0,0,{\k34}command {\k50}{\k22}it's {\k16}a {\k28}key
+Dialogue: 0,0:04:23.88,0:04:25.26,Live,,0,0,0,{\k42}piece {\k12}of {\k50}context {\k34}the
+Dialogue: 0,0:04:25.26,0:04:26.34,Live,,0,0,0,{\k22}model {\k34}uses {\k24}to {\k28}refine
+Dialogue: 0,0:04:26.34,0:04:28.18,Live,,0,0,0,{\k20}its {\k30}output {\k46}{\k34}That's {\k54}super
+Dialogue: 0,0:04:28.18,0:04:29.50,Live,,0,0,0,{\k38}relevant {\k22}for {\k28}Arabic {\k8}{\k36}which
+Dialogue: 0,0:04:29.50,0:04:30.70,Live,,0,0,0,{\k26}has {\k34}everything {\k22}from {\k38}formal
+Dialogue: 0,0:04:30.70,0:04:32.38,Live,,0,0,0,{\k32}speech {\k32}to {\k42}informal {\k62}regional
+Dialogue: 0,0:04:32.38,0:04:32.92,Live,,0,0,0,{\k44}variations
+Dialogue: 0,0:04:33.60,0:04:35.14,Live,,0,0,0,{\k68}So {\k42}next {\k26}time {\k18}you're
+Dialogue: 0,0:04:35.14,0:04:36.00,Live,,0,0,0,{\k26}using {\k14}an {\k26}AI {\k20}for
+Dialogue: 0,0:04:36.00,0:04:37.64,Live,,0,0,0,{\k14}a {\k30}language {\k40}task {\k48}{\k32}think
+Dialogue: 0,0:04:37.64,0:04:38.58,Live,,0,0,0,{\k20}about {\k20}if {\k14}your {\k40}prompt
+Dialogue: 0,0:04:38.58,0:04:39.98,Live,,0,0,0,{\k38}language {\k24}could {\k12}be {\k56}optimized
+Dialogue: 0,0:04:40.31,0:04:41.74,Live,,0,0,0,{\k33}The {\k56}accuracy {\k34}gains {\k20}we
+Dialogue: 0,0:04:41.74,0:04:42.98,Live,,0,0,0,{\k18}saw {\k26}within {\k32}video {\k48}Neematron
+Dialogue: 0,0:04:42.98,0:04:44.40,Live,,0,0,0,{\k26}3 {\k52}5 {\k30}on {\k34}Arabic
+Dialogue: 0,0:04:44.40,0:04:46.42,Live,,0,0,0,{\k78}are {\k22}a {\k48}clear {\k54}indicator
+Dialogue: 0,0:04:46.42,0:04:47.34,Live,,0,0,0,{\k20}that {\k26}language {\k36}matters
