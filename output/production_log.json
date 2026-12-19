@@ -7234,5 +7234,56 @@
     ],
     "format": "news",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-19T08:28:54.142133",
+    "title": "AI Code Whisperers: Your Apps' Hidden Intelligence",
+    "description": "How do apps use AI without you knowing? Dive into the unseen world of artificial intelligence powering your favorite applications. From personalized recommendations that feel like magic to search engines that predict your thoughts, AI is the silent architect. We'll uncover the subtle yet pervasive ways AI is integrated into everyday tools, demystifying its 'invisible' presence. Understand how your digital life is shaped by algorithms working tirelessly behind the scenes to enhance your experience. Discover the core principles and examples that reveal the true extent of AI's influence in your daily digital interactions. This exploration will equip you with a deeper understanding of the smart technology you use every day.\n#AI #ArtificialIntelligence #TechExplained #AppDevelopment #MachineLearning #Innovation\n\nChapters:\n0:00 AI Knows You\n1:16 AI Evolves Constantly\n2:08 AI Image Recognition\n3:15 AI Tech Details\n4:01 AI For Health\n\n▶ Watch next: https://youtube.com/watch?v=yE8wlDuhWTs",
+    "tags": [
+      "AI in apps",
+      "how apps use AI",
+      "invisible AI",
+      "personalized recommendations",
+      "smart search",
+      "machine learning in apps",
+      "app intelligence",
+      "AI behind the scenes",
+      "tech explained",
+      "AI user experience",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/AI_Code_Whisperers_Your_Apps_Hidden_Intelligence_20261219_081218_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261219_081748.mp4",
+      "output/shorts/short_2_20261219_081854.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261219_081617.jpg",
+    "youtube_url": "https://youtube.com/watch?v=l50LyOCMVyM",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=6brnx8XS_Wg",
+      "https://youtube.com/watch?v=kb7TwRAzR0o"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Code generation with CodeWhisperer #Shorts",
+        "description": "Amazon CodeWhisperer generates code suggestions based on user input.",
+        "instagram_caption": "💡 See how Amazon CodeWhisperer creates code suggestions. It helps developers write code faster by predicting and offering relevant snippets. Follow @tooldojo! #AI #Coding #DeveloperTools #CodeWhisperer #AmazonAI #Programming #SoftwareDevelopment #Tech #Innovation #FutureOfCode #AIinAction #CodeAssist #DeveloperLife #TechTrends #ProgrammingTips #ArtificialIntelligence #DevTools #CodingLife #Productivity #TechSavvy"
+      },
+      {
+        "title": "CodeWhisperer suggests Python code #Shorts",
+        "description": "This clip demonstrates Amazon CodeWhisperer suggesting Python code.",
+        "instagram_caption": "🐍 Watch Amazon CodeWhisperer suggest Python code in real-time. This AI tool can streamline your coding workflow by providing intelligent recommendations. Follow @tooldojo! #Python #PythonCoding #AIProgramming #CodeGeneration #AmazonWebServices #DeveloperTools #SoftwareEngineer #TechDemo #ProgrammingCommunity #AIforDevelopers #CodingAutomation #TechInnovation #DailyCoding #LearnToCode #CodingInspiration #MachineLearning #DevOps #WebDevelopment #AppDevelopment #TechNews"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]

@@ -1,0 +1,210 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.84,Live,,0,0,0,{\k36}Ever {\k18}feel {\k16}like {\k14}your
+Dialogue: 0,0:00:00.84,0:00:01.64,Live,,0,0,0,{\k24}apps {\k26}know {\k18}what {\k12}you
+Dialogue: 0,0:00:01.64,0:00:02.70,Live,,0,0,0,{\k18}want {\k34}before {\k26}you {\k18}do
+Dialogue: 0,0:00:03.16,0:00:04.56,Live,,0,0,0,{\k22}Like {\k40}that {\k36}perfect {\k42}song
+Dialogue: 0,0:00:04.56,0:00:05.78,Live,,0,0,0,{\k44}or {\k24}a {\k24}search {\k30}result
+Dialogue: 0,0:00:05.78,0:00:08.42,Live,,0,0,0,{\k36}that’s {\k72}uncannily {\k52}accurate {\k60}{\k44}It’s
+Dialogue: 0,0:00:08.42,0:00:09.62,Live,,0,0,0,{\k12}not {\k36}magic {\k38}{\k22}It’s {\k12}just
+Dialogue: 0,0:00:09.62,0:00:11.10,Live,,0,0,0,{\k22}the {\k40}unseen {\k58}intelligence {\k28}of
+Dialogue: 0,0:00:11.10,0:00:12.30,Live,,0,0,0,{\k20}AI {\k60}working {\k24}its {\k16}way
+Dialogue: 0,0:00:12.30,0:00:13.52,Live,,0,0,0,{\k30}into {\k14}your {\k32}digital {\k36}life
+Dialogue: 0,0:00:14.14,0:00:14.78,Live,,0,0,0,{\k22}You're {\k16}about {\k12}to {\k14}see
+Dialogue: 0,0:00:14.78,0:00:15.60,Live,,0,0,0,{\k16}how {\k12}your {\k26}apps {\k28}use
+Dialogue: 0,0:00:15.60,0:00:16.80,Live,,0,0,0,{\k38}AI {\k52}even {\k16}when {\k14}you
+Dialogue: 0,0:00:16.80,0:00:17.38,Live,,0,0,0,{\k20}aren't {\k28}looking
+Dialogue: 0,0:00:18.56,0:00:19.48,Live,,0,0,0,{\k20}Think {\k20}of {\k24}AI {\k28}in
+Dialogue: 0,0:00:19.48,0:00:20.58,Live,,0,0,0,{\k28}apps {\k16}as {\k10}a {\k56}brilliant
+Dialogue: 0,0:00:20.58,0:00:22.68,Live,,0,0,0,{\k50}invisible {\k48}assistant {\k60}{\k32}It’s {\k20}not
+Dialogue: 0,0:00:22.68,0:00:23.66,Live,,0,0,0,{\k12}a {\k28}robot {\k28}with {\k30}flashing
+Dialogue: 0,0:00:23.66,0:00:24.76,Live,,0,0,0,{\k22}lights {\k30}but {\k16}a {\k42}complex
+Dialogue: 0,0:00:24.76,0:00:26.38,Live,,0,0,0,{\k42}system {\k20}of {\k44}algorithms {\k56}learning
+Dialogue: 0,0:00:26.38,0:00:28.08,Live,,0,0,0,{\k28}from {\k16}your {\k48}actions {\k78}Every
+Dialogue: 0,0:00:28.08,0:00:29.66,Live,,0,0,0,{\k36}tap {\k46}{\k12}scroll {\k34}and {\k30}preference
+Dialogue: 0,0:00:29.66,0:00:31.48,Live,,0,0,0,{\k40}is {\k28}data {\k54}{\k28}This {\k32}data
+Dialogue: 0,0:00:31.48,0:00:32.46,Live,,0,0,0,{\k30}is {\k14}the {\k30}fuel {\k24}for
+Dialogue: 0,0:00:32.46,0:00:33.74,Live,,0,0,0,{\k22}these {\k18}AI {\k44}models {\k30}{\k14}making
+Dialogue: 0,0:00:33.74,0:00:34.86,Live,,0,0,0,{\k16}them {\k34}smarter {\k40}and {\k22}more
+Dialogue: 0,0:00:34.86,0:00:35.78,Live,,0,0,0,{\k32}attuned {\k14}to {\k10}your {\k26}needs
+Dialogue: 0,0:00:36.98,0:00:37.98,Live,,0,0,0,{\k32}One {\k28}common {\k22}place {\k18}you
+Dialogue: 0,0:00:37.98,0:00:38.58,Live,,0,0,0,{\k16}see {\k14}this {\k20}is {\k10}in
+Dialogue: 0,0:00:38.58,0:00:40.42,Live,,0,0,0,{\k46}recommendation {\k42}engines {\k44}{\k28}Whether {\k24}it's
+Dialogue: 0,0:00:40.42,0:00:41.74,Live,,0,0,0,{\k52}suggesting {\k24}your {\k14}next {\k42}show
+Dialogue: 0,0:00:41.74,0:00:43.08,Live,,0,0,0,{\k42}or {\k46}a {\k28}product {\k18}you
+Dialogue: 0,0:00:43.08,0:00:44.80,Live,,0,0,0,{\k14}might {\k32}like {\k44}{\k16}AI {\k66}analyzes
+Dialogue: 0,0:00:44.80,0:00:46.40,Live,,0,0,0,{\k40}tons {\k38}of {\k22}user {\k50}behavior
+Dialogue: 0,0:00:46.84,0:00:48.54,Live,,0,0,0,{\k10}It {\k40}identifies {\k64}patterns {\k34}{\k22}preferences
+Dialogue: 0,0:00:48.54,0:00:49.94,Live,,0,0,0,{\k46}and {\k38}connections {\k38}you {\k18}might
+Dialogue: 0,0:00:49.94,0:00:51.30,Live,,0,0,0,{\k20}not {\k20}even {\k32}realize {\k54}exist
+Dialogue: 0,0:00:51.70,0:00:53.38,Live,,0,0,0,{\k24}creating {\k26}a {\k60}personalized {\k58}experience
+Dialogue: 0,0:00:53.38,0:00:54.24,Live,,0,0,0,{\k40}just {\k22}for {\k14}you
+Dialogue: 0,0:00:55.14,0:00:56.64,Live,,0,0,0,{\k72}Consider {\k28}how {\k16}search {\k34}engines
+Dialogue: 0,0:00:56.64,0:00:58.00,Live,,0,0,0,{\k22}have {\k32}evolved {\k58}{\k10}They {\k14}don’t
+Dialogue: 0,0:00:58.00,0:00:59.34,Live,,0,0,0,{\k18}just {\k18}match {\k44}keywords {\k44}anymore
+Dialogue: 0,0:00:59.92,0:01:01.12,Live,,0,0,0,{\k16}Modern {\k28}search {\k42}uses {\k34}AI
+Dialogue: 0,0:01:01.12,0:01:02.28,Live,,0,0,0,{\k22}to {\k46}understand {\k18}the {\k30}intent
+Dialogue: 0,0:01:02.28,0:01:03.84,Live,,0,0,0,{\k36}behind {\k22}your {\k28}query {\k52}{\k18}It
+Dialogue: 0,0:01:03.84,0:01:05.90,Live,,0,0,0,{\k18}learns {\k60}context {\k44}{\k36}corrects {\k40}typos
+Dialogue: 0,0:01:05.90,0:01:07.52,Live,,0,0,0,{\k48}and {\k68}anticipates {\k34}follow {\k12}up
+Dialogue: 0,0:01:07.52,0:01:09.66,Live,,0,0,0,{\k40}questions {\k56}{\k26}This {\k44}predictive {\k48}power
+Dialogue: 0,0:01:09.66,0:01:11.82,Live,,0,0,0,{\k58}makes {\k36}finding {\k54}information {\k68}incredibly
+Dialogue: 0,0:01:11.82,0:01:12.80,Live,,0,0,0,{\k40}fast {\k18}and {\k30}efficient
+Dialogue: 0,0:01:13.84,0:01:15.12,Live,,0,0,0,{\k28}But {\k54}here's {\k8}the {\k28}problem
+Dialogue: 0,0:01:15.52,0:01:16.86,Live,,0,0,0,{\k12}this {\k50}constant {\k40}learning {\k32}means
+Dialogue: 0,0:01:16.86,0:01:18.48,Live,,0,0,0,{\k30}AI {\k40}is {\k36}always {\k46}evolving
+Dialogue: 0,0:01:19.00,0:01:19.68,Live,,0,0,0,{\k16}Apps {\k22}that {\k14}were {\k16}once
+Dialogue: 0,0:01:19.68,0:01:20.90,Live,,0,0,0,{\k34}simple {\k40}tools {\k26}are {\k22}now
+Dialogue: 0,0:01:20.90,0:01:22.62,Live,,0,0,0,{\k48}dynamic {\k60}environments {\k44}shaped {\k20}by
+Dialogue: 0,0:01:22.62,0:01:24.82,Live,,0,0,0,{\k46}intelligent {\k54}systems {\k70}This {\k50}evolution
+Dialogue: 0,0:01:24.82,0:01:26.34,Live,,0,0,0,{\k20}is {\k28}so {\k56}gradual {\k38}{\k10}so
+Dialogue: 0,0:01:26.34,0:01:28.02,Live,,0,0,0,{\k48}seamless {\k26}{\k38}that {\k32}we {\k24}often
+Dialogue: 0,0:01:28.02,0:01:29.26,Live,,0,0,0,{\k26}don't {\k36}notice {\k20}the {\k42}underlying
+Dialogue: 0,0:01:29.26,0:01:31.02,Live,,0,0,0,{\k56}intelligence {\k42}driving {\k30}these {\k38}changes
+Dialogue: 0,0:01:32.10,0:01:33.32,Live,,0,0,0,{\k40}Social {\k32}media {\k20}feeds {\k30}are
+Dialogue: 0,0:01:33.32,0:01:34.40,Live,,0,0,0,{\k22}a {\k30}prime {\k46}example
+Dialogue: 0,0:01:35.00,0:01:36.00,Live,,0,0,0,{\k16}AI {\k52}curates {\k18}what {\k14}you
+Dialogue: 0,0:01:36.00,0:01:37.40,Live,,0,0,0,{\k28}see {\k42}{\k16}aiming {\k18}to {\k36}maximize
+Dialogue: 0,0:01:37.40,0:01:39.22,Live,,0,0,0,{\k68}engagement {\k50}{\k20}It {\k18}learns {\k26}which
+Dialogue: 0,0:01:39.22,0:01:40.34,Live,,0,0,0,{\k22}posts {\k22}you {\k24}linger {\k34}on
+Dialogue: 0,0:01:40.54,0:01:41.58,Live,,0,0,0,{\k14}share {\k26}and {\k30}react {\k24}to
+Dialogue: 0,0:01:42.00,0:01:43.38,Live,,0,0,0,{\k18}This {\k44}constant {\k34}feedback {\k42}loop
+Dialogue: 0,0:01:43.38,0:01:45.38,Live,,0,0,0,{\k48}refines {\k22}the {\k46}algorithm {\k48}{\k36}tailoring
+Dialogue: 0,0:01:45.38,0:01:46.26,Live,,0,0,0,{\k18}your {\k20}feed {\k22}to {\k28}keep
+Dialogue: 0,0:01:46.26,0:01:47.00,Live,,0,0,0,{\k26}you {\k38}scrolling
+Dialogue: 0,0:01:47.90,0:01:50.18,Live,,0,0,0,{\k54}Even {\k70}seemingly {\k66}basic {\k38}apps
+Dialogue: 0,0:01:50.18,0:01:51.54,Live,,0,0,0,{\k40}employ {\k36}AI {\k36}{\k8}Think {\k16}about
+Dialogue: 0,0:01:51.54,0:01:53.18,Live,,0,0,0,{\k12}your {\k32}email {\k40}client {\k80}Spam
+Dialogue: 0,0:01:53.18,0:01:54.26,Live,,0,0,0,{\k30}filters {\k34}use {\k24}AI {\k20}to
+Dialogue: 0,0:01:54.26,0:01:55.84,Live,,0,0,0,{\k52}identify {\k28}and {\k22}block {\k56}unwanted
+Dialogue: 0,0:01:55.84,0:01:57.56,Live,,0,0,0,{\k44}messages {\k22}with {\k50}incredible {\k46}accuracy
+Dialogue: 0,0:01:57.78,0:01:59.42,Live,,0,0,0,{\k26}Honestly {\k26}{\k68}it {\k20}learns {\k24}from
+Dialogue: 0,0:01:59.42,0:02:01.12,Live,,0,0,0,{\k50}millions {\k26}of {\k32}emails {\k26}{\k36}recognizing
+Dialogue: 0,0:02:01.12,0:02:03.02,Live,,0,0,0,{\k56}patterns {\k28}that {\k42}indicate {\k64}malicious
+Dialogue: 0,0:02:03.02,0:02:05.96,Live,,0,0,0,{\k54}or {\k68}unsolicited {\k48}content {\k60}{\k64}Many
+Dialogue: 0,0:02:05.96,0:02:07.42,Live,,0,0,0,{\k32}apps {\k46}leverage {\k38}AI {\k30}for
+Dialogue: 0,0:02:07.42,0:02:09.04,Live,,0,0,0,{\k30}image {\k52}recognition {\k36}{\k18}This {\k26}powers
+Dialogue: 0,0:02:09.04,0:02:11.06,Live,,0,0,0,{\k32}features {\k30}like {\k86}automatically {\k54}tagging
+Dialogue: 0,0:02:11.06,0:02:12.92,Live,,0,0,0,{\k32}friends {\k56}{\k32}organizing {\k20}your {\k46}library
+Dialogue: 0,0:02:12.92,0:02:14.38,Live,,0,0,0,{\k24}by {\k36}recognizing {\k60}objects {\k26}or
+Dialogue: 0,0:02:14.38,0:02:16.48,Live,,0,0,0,{\k32}faces {\k62}{\k24}or {\k28}even {\k64}translating
+Dialogue: 0,0:02:16.48,0:02:17.70,Live,,0,0,0,{\k36}text {\k32}within {\k18}an {\k26}image
+Dialogue: 0,0:02:17.88,0:02:18.90,Live,,0,0,0,{\k24}It's {\k10}like {\k52}having {\k16}a
+Dialogue: 0,0:02:18.90,0:02:20.08,Live,,0,0,0,{\k40}visual {\k18}and {\k28}interpreter {\k32}built
+Dialogue: 0,0:02:20.08,0:02:21.48,Live,,0,0,0,{\k28}into {\k12}your {\k22}device {\k48}{\k30}And
+Dialogue: 0,0:02:21.48,0:02:22.82,Live,,0,0,0,{\k12}the {\k38}strangest {\k26}part {\k42}{\k16}AI
+Dialogue: 0,0:02:22.82,0:02:23.86,Live,,0,0,0,{\k24}is {\k28}also {\k30}working {\k22}to
+Dialogue: 0,0:02:23.86,0:02:25.68,Live,,0,0,0,{\k44}optimize {\k34}app {\k52}performance {\k42}{\k10}It
+Dialogue: 0,0:02:25.68,0:02:26.60,Live,,0,0,0,{\k12}can {\k30}predict {\k30}when {\k20}you'll
+Dialogue: 0,0:02:26.60,0:02:27.60,Live,,0,0,0,{\k14}need {\k12}a {\k24}certain {\k40}feature
+Dialogue: 0,0:02:27.86,0:02:28.92,Live,,0,0,0,{\k4}pre {\k36}loading {\k32}resources {\k34}to
+Dialogue: 0,0:02:28.92,0:02:30.22,Live,,0,0,0,{\k12}make {\k16}your {\k50}experience {\k42}smoother
+Dialogue: 0,0:02:30.70,0:02:31.76,Live,,0,0,0,{\k14}It {\k26}learns {\k28}your {\k38}usage
+Dialogue: 0,0:02:31.76,0:02:33.16,Live,,0,0,0,{\k38}patterns {\k34}to {\k30}manage {\k38}battery
+Dialogue: 0,0:02:33.16,0:02:34.48,Live,,0,0,0,{\k30}life {\k16}and {\k28}network {\k58}resources
+Dialogue: 0,0:02:34.48,0:02:35.86,Live,,0,0,0,{\k20}more {\k44}effectively {\k36}{\k12}all {\k26}without
+Dialogue: 0,0:02:35.86,0:02:36.74,Live,,0,0,0,{\k20}you {\k22}lifting {\k14}a {\k22}finger
+Dialogue: 0,0:02:37.62,0:02:38.90,Live,,0,0,0,{\k58}Many {\k28}apps {\k16}that {\k26}handle
+Dialogue: 0,0:02:38.90,0:02:40.74,Live,,0,0,0,{\k38}customer {\k50}service {\k32}{\k26}utilize {\k38}AI
+Dialogue: 0,0:02:40.74,0:02:42.52,Live,,0,0,0,{\k40}powered {\k62}chatbots {\k34}{\k18}These {\k24}bots
+Dialogue: 0,0:02:42.52,0:02:43.98,Live,,0,0,0,{\k28}can {\k34}answer {\k28}common {\k46}questions
+Dialogue: 0,0:02:44.28,0:02:45.22,Live,,0,0,0,{\k10}guide {\k20}you {\k18}through {\k46}troubleshooting
+Dialogue: 0,0:02:45.22,0:02:47.10,Live,,0,0,0,{\k44}steps {\k26}{\k36}and {\k34}even {\k48}escalate
+Dialogue: 0,0:02:47.10,0:02:48.18,Live,,0,0,0,{\k28}issues {\k24}to {\k24}human {\k32}agents
+Dialogue: 0,0:02:48.18,0:02:49.96,Live,,0,0,0,{\k24}when {\k48}necessary {\k46}{\k34}They {\k26}provide
+Dialogue: 0,0:02:49.96,0:02:51.78,Live,,0,0,0,{\k38}instant {\k36}support {\k48}available {\k60}24
+Dialogue: 0,0:02:51.78,0:02:53.20,Live,,0,0,0,{\k42}7 {\k34}{\k22}learning {\k18}from {\k26}each
+Dialogue: 0,0:02:53.20,0:02:54.32,Live,,0,0,0,{\k46}interaction {\k20}to {\k32}improve {\k14}their
+Dialogue: 0,0:02:54.32,0:02:54.96,Live,,0,0,0,{\k54}responses
+Dialogue: 0,0:02:55.98,0:02:57.68,Live,,0,0,0,{\k64}Consider {\k20}the {\k32}language {\k54}translation
+Dialogue: 0,0:02:57.68,0:02:59.38,Live,,0,0,0,{\k46}features {\k28}in {\k28}many {\k58}applications
+Dialogue: 0,0:02:59.78,0:03:01.12,Live,,0,0,0,{\k42}Advanced {\k26}AI {\k42}models {\k24}can
+Dialogue: 0,0:03:01.12,0:03:02.40,Live,,0,0,0,{\k46}translate {\k24}not {\k20}just {\k28}words
+Dialogue: 0,0:03:02.52,0:03:03.82,Live,,0,0,0,{\k8}but {\k46}entire {\k54}sentences {\k22}and
+Dialogue: 0,0:03:03.82,0:03:05.94,Live,,0,0,0,{\k46}paragraphs {\k52}{\k46}preserving {\k40}nuance {\k28}and
+Dialogue: 0,0:03:05.94,0:03:07.90,Live,,0,0,0,{\k42}context {\k58}{\k18}This {\k44}technology {\k34}breaks
+Dialogue: 0,0:03:07.90,0:03:09.70,Live,,0,0,0,{\k20}down {\k58}communication {\k40}barriers {\k36}{\k26}making
+Dialogue: 0,0:03:09.70,0:03:10.76,Live,,0,0,0,{\k24}the {\k20}world {\k42}feel {\k20}a
+Dialogue: 0,0:03:10.76,0:03:11.40,Live,,0,0,0,{\k14}little {\k40}smaller
+Dialogue: 0,0:03:12.68,0:03:14.56,Live,,0,0,0,{\k66}FILTER {\k30}{\k26}What {\k44}doesn't {\k22}matter
+Dialogue: 0,0:03:14.56,0:03:15.84,Live,,0,0,0,{\k28}is {\k16}the {\k42}specific {\k42}brand
+Dialogue: 0,0:03:15.84,0:03:16.70,Live,,0,0,0,{\k18}of {\k20}AI {\k32}or {\k16}the
+Dialogue: 0,0:03:16.70,0:03:18.24,Live,,0,0,0,{\k24}exact {\k56}programming {\k34}language {\k40}used
+Dialogue: 0,0:03:18.24,0:03:19.92,Live,,0,0,0,{\k62}While {\k34}crucial {\k18}for {\k44}developers
+Dialogue: 0,0:03:20.10,0:03:21.36,Live,,0,0,0,{\k8}these {\k38}technical {\k36}details {\k44}don't
+Dialogue: 0,0:03:21.36,0:03:22.24,Live,,0,0,0,{\k20}change {\k18}the {\k18}core {\k32}function
+Dialogue: 0,0:03:22.24,0:03:23.56,Live,,0,0,0,{\k20}for {\k10}the {\k30}user {\k54}{\k18}The
+Dialogue: 0,0:03:23.56,0:03:24.40,Live,,0,0,0,{\k22}impact {\k30}is {\k18}about {\k14}the
+Dialogue: 0,0:03:24.40,0:03:25.96,Live,,0,0,0,{\k40}outcome {\k46}{\k8}a {\k36}smarter {\k18}{\k8}more
+Dialogue: 0,0:03:25.96,0:03:27.92,Live,,0,0,0,{\k52}personalized {\k28}{\k6}and {\k32}efficient {\k68}experience
+Dialogue: 0,0:03:28.88,0:03:30.42,Live,,0,0,0,{\k32}Even {\k12}in {\k38}productivity {\k62}tools
+Dialogue: 0,0:03:30.50,0:03:31.34,Live,,0,0,0,{\k16}AI {\k26}is {\k24}making {\k18}its
+Dialogue: 0,0:03:31.34,0:03:32.84,Live,,0,0,0,{\k20}mark {\k56}{\k24}Think {\k20}about {\k30}grammar
+Dialogue: 0,0:03:32.84,0:03:34.04,Live,,0,0,0,{\k44}checkers {\k26}that {\k22}go {\k28}beyond
+Dialogue: 0,0:03:34.04,0:03:35.36,Live,,0,0,0,{\k34}simple {\k38}spelling {\k28}errors {\k32}to
+Dialogue: 0,0:03:35.36,0:03:37.02,Live,,0,0,0,{\k30}suggest {\k58}stylistic {\k50}improvements {\k28}and
+Dialogue: 0,0:03:37.02,0:03:39.00,Live,,0,0,0,{\k58}rephrasing {\k32}{\k40}Or {\k40}no {\k28}taking
+Dialogue: 0,0:03:39.00,0:03:40.10,Live,,0,0,0,{\k28}apps {\k20}that {\k16}can {\k46}transcribe
+Dialogue: 0,0:03:40.10,0:03:41.48,Live,,0,0,0,{\k36}audio {\k34}and {\k26}even {\k42}summarize
+Dialogue: 0,0:03:41.48,0:03:43.08,Live,,0,0,0,{\k28}long {\k50}documents {\k42}{\k20}saving {\k20}you
+Dialogue: 0,0:03:43.08,0:03:45.70,Live,,0,0,0,{\k32}valuable {\k32}time {\k56}{\k44}The {\k98}gaming
+Dialogue: 0,0:03:45.70,0:03:47.52,Live,,0,0,0,{\k52}industry {\k62}extensively {\k40}uses {\k28}AI
+Dialogue: 0,0:03:47.52,0:03:48.72,Live,,0,0,0,{\k28}to {\k26}create {\k18}more {\k48}realistic
+Dialogue: 0,0:03:48.72,0:03:50.68,Live,,0,0,0,{\k32}and {\k38}challenging {\k46}opponents {\k56}{\k24}These
+Dialogue: 0,0:03:50.68,0:03:52.08,Live,,0,0,0,{\k26}AI {\k44}characters {\k38}learn {\k32}player
+Dialogue: 0,0:03:52.08,0:03:53.86,Live,,0,0,0,{\k54}strategies {\k38}{\k20}adapt {\k16}their {\k40}tactics
+Dialogue: 0,0:03:54.10,0:03:55.08,Live,,0,0,0,{\k6}and {\k30}provide {\k18}a {\k44}dynamic
+Dialogue: 0,0:03:55.08,0:03:56.56,Live,,0,0,0,{\k20}and {\k34}engaging {\k38}gameplay {\k56}experience
+Dialogue: 0,0:03:56.56,0:03:57.56,Live,,0,0,0,{\k26}that {\k36}keeps {\k18}you {\k20}coming
+Dialogue: 0,0:03:57.56,0:03:58.20,Live,,0,0,0,{\k20}back {\k16}for {\k18}more
+Dialogue: 0,0:03:59.00,0:03:59.98,Live,,0,0,0,{\k34}Many {\k24}apps {\k12}that {\k28}offer
+Dialogue: 0,0:03:59.98,0:04:01.88,Live,,0,0,0,{\k88}personalized {\k46}fitness {\k32}or {\k24}health
+Dialogue: 0,0:04:01.88,0:04:03.28,Live,,0,0,0,{\k34}tracking {\k38}use {\k36}AI {\k32}to
+Dialogue: 0,0:04:03.28,0:04:04.62,Live,,0,0,0,{\k34}analyze {\k18}your {\k20}data {\k42}{\k20}They
+Dialogue: 0,0:04:04.62,0:04:06.32,Live,,0,0,0,{\k12}can {\k40}identify {\k50}trends {\k46}{\k22}suggest
+Dialogue: 0,0:04:06.32,0:04:08.40,Live,,0,0,0,{\k60}workout {\k48}adjustments {\k32}{\k44}or {\k24}provide
+Dialogue: 0,0:04:08.40,0:04:09.34,Live,,0,0,0,{\k34}insights {\k28}into {\k16}your {\k16}sleep
+Dialogue: 0,0:04:09.34,0:04:10.54,Live,,0,0,0,{\k34}patterns {\k38}{\k20}helping {\k18}you {\k10}make
+Dialogue: 0,0:04:10.54,0:04:12.00,Live,,0,0,0,{\k38}informed {\k56}decisions {\k38}about {\k14}your
+Dialogue: 0,0:04:12.00,0:04:12.40,Live,,0,0,0,{\k14}well {\k16}being
+Dialogue: 0,0:04:13.10,0:04:15.30,Live,,0,0,0,{\k42}This {\k78}pervasive {\k36}AI {\k64}integration
+Dialogue: 0,0:04:15.30,0:04:16.66,Live,,0,0,0,{\k58}isn't {\k22}about {\k22}giving {\k34}apps
+Dialogue: 0,0:04:16.66,0:04:18.78,Live,,0,0,0,{\k72}sentience {\k50}{\k24}it's {\k18}about {\k48}enhancing
+Dialogue: 0,0:04:18.78,0:04:21.02,Live,,0,0,0,{\k54}utility {\k48}{\k14}It {\k54}transforms {\k54}passive
+Dialogue: 0,0:04:21.02,0:04:23.02,Live,,0,0,0,{\k48}software {\k52}into {\k48}active {\k42}partners
+Dialogue: 0,0:04:23.50,0:04:25.32,Live,,0,0,0,{\k38}anticipating {\k52}needs {\k32}{\k6}and {\k54}simplifying
+Dialogue: 0,0:04:25.32,0:04:27.26,Live,,0,0,0,{\k42}complex {\k42}tasks {\k54}{\k14}The {\k42}intelligence
+Dialogue: 0,0:04:27.26,0:04:29.04,Live,,0,0,0,{\k46}is {\k44}embedded {\k32}{\k28}working {\k28}in
+Dialogue: 0,0:04:29.04,0:04:30.02,Live,,0,0,0,{\k38}concert {\k20}with {\k14}your {\k26}usage
+Dialogue: 0,0:04:30.02,0:04:31.34,Live,,0,0,0,{\k34}to {\k34}deliver {\k22}a {\k42}superior
+Dialogue: 0,0:04:31.34,0:04:33.82,Live,,0,0,0,{\k64}experience {\k60}{\k54}Ultimately {\k28}{\k8}your {\k34}favorite
+Dialogue: 0,0:04:33.82,0:04:35.24,Live,,0,0,0,{\k32}apps {\k44}use {\k42}AI {\k24}by
+Dialogue: 0,0:04:35.24,0:04:37.40,Live,,0,0,0,{\k70}continuously {\k76}analyzing {\k24}your {\k46}interactions
+Dialogue: 0,0:04:37.40,0:04:39.76,Live,,0,0,0,{\k66}to {\k32}predict {\k38}{\k58}personalize {\k42}{\k1}and
+Dialogue: 0,0:04:39.76,0:04:41.86,Live,,0,0,0,{\k56}optimize {\k60}This {\k58}intelligent {\k36}layer
+Dialogue: 0,0:04:41.86,0:04:43.12,Live,,0,0,0,{\k48}operates {\k32}behind {\k14}the {\k22}scenes
+Dialogue: 0,0:04:43.28,0:04:44.48,Live,,0,0,0,{\k18}making {\k24}your {\k32}digital {\k46}journey
+Dialogue: 0,0:04:44.48,0:04:46.62,Live,,0,0,0,{\k58}smoother {\k28}{\k10}more {\k40}intuitive {\k38}{\k40}and
+Dialogue: 0,0:04:46.62,0:04:47.54,Live,,0,0,0,{\k18}more {\k30}engaging {\k22}than {\k22}ever
+Dialogue: 0,0:04:47.54,0:04:47.94,Live,,0,0,0,{\k30}before
+Dialogue: 0,0:04:48.82,0:04:51.10,Live,,0,0,0,{\k58}Understanding {\k42}this {\k88}invisible {\k40}AI
+Dialogue: 0,0:04:51.10,0:04:52.22,Live,,0,0,0,{\k42}is {\k20}key {\k10}to {\k40}navigating
+Dialogue: 0,0:04:52.22,0:04:53.18,Live,,0,0,0,{\k26}your {\k26}digital {\k26}world {\k18}more
+Dialogue: 0,0:04:53.18,0:04:54.70,Live,,0,0,0,{\k40}effectively {\k60}{\k16}You {\k18}now {\k18}know
+Dialogue: 0,0:04:54.70,0:04:55.54,Live,,0,0,0,{\k14}that {\k14}the {\k24}smart {\k32}features
+Dialogue: 0,0:04:55.54,0:04:56.64,Live,,0,0,0,{\k22}you {\k30}enjoy {\k26}are {\k32}powered
+Dialogue: 0,0:04:56.64,0:04:58.62,Live,,0,0,0,{\k20}by {\k58}sophisticated {\k56}learning {\k54}systems
+Dialogue: 0,0:04:58.96,0:05:00.26,Live,,0,0,0,{\k40}Subscribe {\k26}to {\k26}Tool {\k38}Dojo
+Dialogue: 0,0:05:00.26,0:05:01.42,Live,,0,0,0,{\k34}for {\k20}more {\k30}insights {\k32}into
+Dialogue: 0,0:05:01.42,0:05:02.58,Live,,0,0,0,{\k12}the {\k42}technology {\k44}shaping {\k18}your
+Dialogue: 0,0:05:02.58,0:05:02.86,Live,,0,0,0,{\k18}life
