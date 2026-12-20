@@ -2500,18 +2500,25 @@ def _pilot_arm(script: dict) -> str | None:
 
 # A lint issue the encoded gate cannot catch later (content, not timing) blocks.
 _LINT_HARD = ("scene_count", "first_sentence_long", "first_sentence_content", "limitation_missing")
+# 2026-12-20 (docs/STATUS-1220.md): all 3 tool-day OPENING_BLOCKED rows since 1 Dec were stage
+# "script" (2x limitation_missing, 1x scene_count) after the single writer fix pass. A second pass
+# is one notch; every later gate (encoded opening gate, fact check) is unchanged.
+LINT_FIX_PASSES = 2
 
 
 def _pilot_lint(script: dict, arm: str) -> tuple[dict, list[str]]:
     """(script, hard issues left). One writer fix pass when the pre-render lint
     finds anything; only content issues block here — timing is the gate's job."""
     issues = opening.lint(script, arm)
-    if issues:
-        print(f"  ✍️  Pilot script lint: {issues} — one fix pass")
+    for n in range(1, LINT_FIX_PASSES + 1):
+        if not issues:
+            break
+        print(f"  ✍️  Pilot script lint: {issues} — fix pass {n}/{LINT_FIX_PASSES}")
         fixed = _pilot_fix(script, issues, arm)
-        if fixed:
-            script = fixed
-            issues = opening.lint(script, arm)
+        if not fixed:
+            break
+        script = fixed
+        issues = opening.lint(script, arm)
     return script, [i for i in issues if i in _LINT_HARD]
 
 
