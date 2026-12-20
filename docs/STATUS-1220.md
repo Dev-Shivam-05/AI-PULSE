@@ -52,3 +52,11 @@ ToolDojo AI Pulse longs (RSS): 2, 4(Short), 6 views - evergreen/news longs 2-6 v
 - GitHub UI me branch `organic-1220` ka PR merge karo (push guard mere liye band hai; ek line: `git -C E:\House\E\YOUTUBE\AI-PULSE-1220 push origin organic-1220`).
 - Merge ke baad: `py -3 scripts/indexnow.py --submit` (PC par) - ya mujhe bolo, main chala dunga.
 - search.google.com/search-console me `https://dev-shivam-05.github.io/AI-PULSE/sitemap.xml` submit karo aur 28-din ka Performance export `docs/growth/` me rakho - tab site traffic ke numbers ban sakte hain.
+
+## 7. Schedule change (follow-up, 20 Dec)
+
+- **Config me schedule pehle se tool-heavy hai** (`lane_mix_v2` + `tool_format` ON, `config.json`): Mon/Tue/Thu/Fri tool, Wed debate ya tool, Sat evergreen, Sun roundup = 4-5 tool din, 1 evergreen. Isliye share badhane ke liye config ka kuch nahi badla - nakli change hota.
+- **Asli gap supply me hai**: ledger 30 Nov-20 Dec ke 20 PUBLISHED me sirf 2 tool (Mon/Tue ko bhi evergreen/news bana), debate 0. Tool signal gate/opening block hone par fallback evergreen/news ban jata hai (`runs.jsonl`: 3 OPENING_BLOCKED, VISUALS_BLOCKED).
+- Maine `tests/test_lane_share_1220.py` add kiya: tool signal ho to hafte me tool >= 4, evergreen <= 1 (pass, 32 tests b5 ke saath).
+- **Next edit (owner approval chahiye, maine nahi kiya)**: tool gates (`gates.tool_unsuitable`, opening gate) ko 1 hafte ke real candidates par naap kar dheela karna - CLAUDE.md rule: pehle pass-rate likho. Expected effect (estimate): 2 -> 4-5 tool videos / 20 din, jo evergreen (2-6 views) ki jagah ~500-7,000 views/video le sakte hain.
+- **Clone Shorts over longs**: clone scheduler tasks (`AI-PULSE Clone cl-*`) is repo branch me nahi, `AI-PULSE-clones` worktree + Windows Task Scheduler me hain; `cl-space`/`cl-world` Disabled (5 Dec se), `cl-history` weekly. Is branch par badalna possible nahi. Owner edit: clone worktree me `cl-*` config ke long-form cadence ko weekly rakho aur Shorts slots (`shorts_per_day`) 2 se 3 karo, phir `cl-space`/`cl-world` tasks Enable karo. Effect (estimate): Shorts 120-700 views each vs longs 0-31.
