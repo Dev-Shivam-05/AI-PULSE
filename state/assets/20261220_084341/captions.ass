@@ -1,0 +1,189 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.12,Live,,0,0,0,{\k24}So {\k28}a {\k34}big {\k26}AI
+Dialogue: 0,0:00:01.12,0:00:02.16,Live,,0,0,0,{\k32}lab {\k30}just {\k20}kicked {\k22}up
+Dialogue: 0,0:00:02.16,0:00:03.68,Live,,0,0,0,{\k18}a {\k58}massive {\k44}storm {\k32}with
+Dialogue: 0,0:00:03.68,0:00:04.96,Live,,0,0,0,{\k26}some {\k20}new {\k32}research {\k40}rules
+Dialogue: 0,0:00:05.30,0:00:06.32,Live,,0,0,0,{\k36}They’re {\k24}saying {\k30}it’s {\k12}all
+Dialogue: 0,0:00:06.32,0:00:08.18,Live,,0,0,0,{\k20}about {\k54}safety {\k36}{\k18}but {\k58}critics
+Dialogue: 0,0:00:08.18,0:00:09.26,Live,,0,0,0,{\k38}think {\k30}they’re {\k16}just {\k24}trying
+Dialogue: 0,0:00:09.26,0:00:10.26,Live,,0,0,0,{\k16}to {\k28}outplay {\k18}their {\k28}rivals
+Dialogue: 0,0:00:10.86,0:00:11.64,Live,,0,0,0,{\k28}Let’s {\k16}break {\k20}down {\k14}the
+Dialogue: 0,0:00:11.64,0:00:12.86,Live,,0,0,0,{\k32}claims {\k48}and {\k26}how {\k16}they’re
+Dialogue: 0,0:00:12.86,0:00:13.58,Live,,0,0,0,{\k26}defending {\k36}themselves
+Dialogue: 0,0:00:14.42,0:00:15.62,Live,,0,0,0,{\k44}Anthropic {\k26}just {\k24}dropped {\k26}some
+Dialogue: 0,0:00:15.62,0:00:16.88,Live,,0,0,0,{\k20}new {\k44}restrictions {\k28}on {\k34}using
+Dialogue: 0,0:00:16.88,0:00:18.00,Live,,0,0,0,{\k20}their {\k26}models {\k20}for {\k36}research
+Dialogue: 0,0:00:18.42,0:00:19.54,Live,,0,0,0,{\k20}Their {\k18}co {\k34}founder {\k24}{\k16}Sam
+Dialogue: 0,0:00:19.54,0:00:21.40,Live,,0,0,0,{\k48}McCandlish {\k36}{\k26}actually {\k34}admitted {\k42}people
+Dialogue: 0,0:00:21.40,0:00:22.94,Live,,0,0,0,{\k34}wouldn't {\k22}like {\k22}it {\k52}{\k24}and
+Dialogue: 0,0:00:22.94,0:00:24.52,Live,,0,0,0,{\k32}yeah {\k22}{\k34}social {\k34}media {\k36}proved
+Dialogue: 0,0:00:24.52,0:00:25.34,Live,,0,0,0,{\k18}him {\k20}right {\k24}with {\k20}a
+Dialogue: 0,0:00:25.34,0:00:26.66,Live,,0,0,0,{\k50}huge {\k20}wave {\k20}of {\k32}backlash
+Dialogue: 0,0:00:27.46,0:00:29.22,Live,,0,0,0,{\k30}AI {\k58}engineer {\k18}{\k24}Tejas {\k36}Kumar
+Dialogue: 0,0:00:29.58,0:00:30.78,Live,,0,0,0,{\k26}counted {\k50}hundreds {\k22}of {\k22}posts
+Dialogue: 0,0:00:30.78,0:00:32.46,Live,,0,0,0,{\k42}on {\k38}X {\k28}{\k22}Hacker {\k28}News
+Dialogue: 0,0:00:32.60,0:00:33.92,Live,,0,0,0,{\k6}and {\k26}Reddit {\k42}{\k34}The {\k24}vibe
+Dialogue: 0,0:00:33.92,0:00:35.74,Live,,0,0,0,{\k24}was {\k62}overwhelmingly {\k58}negative {\k38}with
+Dialogue: 0,0:00:35.74,0:00:37.28,Live,,0,0,0,{\k50}most {\k26}people {\k48}really {\k30}going
+Dialogue: 0,0:00:37.28,0:00:38.78,Live,,0,0,0,{\k38}after {\k50}Anthropic’s {\k14}new {\k38}policy
+Dialogue: 0,0:00:39.74,0:00:41.30,Live,,0,0,0,{\k26}The {\k16}whole {\k52}controversy {\k62}basically
+Dialogue: 0,0:00:41.30,0:00:42.38,Live,,0,0,0,{\k24}boils {\k32}down {\k20}to {\k32}whether
+Dialogue: 0,0:00:42.38,0:00:43.66,Live,,0,0,0,{\k26}these {\k18}limits {\k24}are {\k60}actually
+Dialogue: 0,0:00:43.66,0:00:45.54,Live,,0,0,0,{\k20}for {\k46}safety {\k44}{\k30}or {\k48}just
+Dialogue: 0,0:00:45.54,0:00:46.30,Live,,0,0,0,{\k16}a {\k10}way {\k12}to {\k38}kneecap
+Dialogue: 0,0:00:46.30,0:00:47.72,Live,,0,0,0,{\k56}competitors {\k34}by {\k30}cutting {\k22}off
+Dialogue: 0,0:00:47.72,0:00:48.96,Live,,0,0,0,{\k32}access {\k30}to {\k36}top {\k26}tier
+Dialogue: 0,0:00:48.96,0:00:49.78,Live,,0,0,0,{\k32}research {\k40}tools
+Dialogue: 0,0:00:50.54,0:00:51.62,Live,,0,0,0,{\k36}This {\k26}debate {\k28}is {\k18}part
+Dialogue: 0,0:00:51.62,0:00:52.42,Live,,0,0,0,{\k18}of {\k14}a {\k20}bigger {\k28}trend
+Dialogue: 0,0:00:52.42,0:00:54.70,Live,,0,0,0,{\k28}in {\k68}2026 {\k68}{\k24}AI {\k40}is
+Dialogue: 0,0:00:54.70,0:00:55.98,Live,,0,0,0,{\k22}getting {\k36}way {\k24}more {\k36}capable
+Dialogue: 0,0:00:56.20,0:00:57.96,Live,,0,0,0,{\k34}but {\k56}public {\k50}anxiety {\k36}and
+Dialogue: 0,0:00:57.96,0:00:59.62,Live,,0,0,0,{\k44}industry {\k42}friction {\k40}are {\k40}also
+Dialogue: 0,0:00:59.62,0:01:01.38,Live,,0,0,0,{\k36}spiking {\k36}{\k64}It’s {\k22}been {\k18}a
+Dialogue: 0,0:01:01.38,0:01:02.74,Live,,0,0,0,{\k18}year {\k20}of {\k44}huge {\k54}progress
+Dialogue: 0,0:01:02.74,0:01:04.22,Live,,0,0,0,{\k62}mixed {\k28}with {\k24}a {\k34}lot
+Dialogue: 0,0:01:04.22,0:01:05.00,Live,,0,0,0,{\k24}of {\k44}unease
+Dialogue: 0,0:01:05.94,0:01:06.98,Live,,0,0,0,{\k30}The {\k28}Verges {\k28}year {\k18}end
+Dialogue: 0,0:01:06.98,0:01:07.94,Live,,0,0,0,{\k24}review {\k34}points {\k20}out {\k18}this
+Dialogue: 0,0:01:07.94,0:01:09.86,Live,,0,0,0,{\k48}duality {\k58}{\k20}AI {\k22}got {\k34}better
+Dialogue: 0,0:01:10.14,0:01:11.82,Live,,0,0,0,{\k40}companies {\k26}got {\k30}richer {\k66}{\k6}and
+Dialogue: 0,0:01:11.82,0:01:12.98,Live,,0,0,0,{\k12}the {\k30}public {\k50}got {\k24}more
+Dialogue: 0,0:01:12.98,0:01:14.90,Live,,0,0,0,{\k38}critical {\k50}{\k30}This {\k40}backlash {\k34}is
+Dialogue: 0,0:01:14.90,0:01:16.22,Live,,0,0,0,{\k46}turning {\k32}into {\k18}a {\k36}major
+Dialogue: 0,0:01:16.22,0:01:17.36,Live,,0,0,0,{\k40}factor {\k26}for {\k24}how {\k24}AI
+Dialogue: 0,0:01:17.36,0:01:18.86,Live,,0,0,0,{\k34}is {\k24}viewed {\k30}and {\k52}regulated
+Dialogue: 0,0:01:19.82,0:01:21.66,Live,,0,0,0,{\k60}Meanwhile {\k32}{\k20}open {\k22}AI {\k50}is
+Dialogue: 0,0:01:21.66,0:01:22.90,Live,,0,0,0,{\k28}pushing {\k22}things {\k36}forward {\k38}with
+Dialogue: 0,0:01:22.90,0:01:23.84,Live,,0,0,0,{\k28}new {\k28}features {\k26}to {\k12}make
+Dialogue: 0,0:01:23.84,0:01:25.82,Live,,0,0,0,{\k26}AI {\k38}more {\k60}interactive {\k46}{\k28}They
+Dialogue: 0,0:01:25.82,0:01:26.98,Live,,0,0,0,{\k22}added {\k28}live {\k34}video {\k32}chat
+Dialogue: 0,0:01:26.98,0:01:28.68,Live,,0,0,0,{\k32}to {\k22}chat {\k52}GPT {\k46}{\k18}so
+Dialogue: 0,0:01:28.68,0:01:29.88,Live,,0,0,0,{\k30}you {\k18}can {\k32}actually {\k40}interact
+Dialogue: 0,0:01:29.88,0:01:30.82,Live,,0,0,0,{\k22}with {\k14}the {\k18}AI {\k40}using
+Dialogue: 0,0:01:30.82,0:01:32.82,Live,,0,0,0,{\k42}visual {\k36}input {\k52}{\k52}This {\k18}new
+Dialogue: 0,0:01:32.82,0:01:34.44,Live,,0,0,0,{\k24}tech {\k54}powered {\k26}by {\k58}GPT
+Dialogue: 0,0:01:34.44,0:01:36.14,Live,,0,0,0,{\k24}Live {\k32}1 {\k48}2 {\k42}{\k24}lets
+Dialogue: 0,0:01:36.14,0:01:37.94,Live,,0,0,0,{\k34}chat {\k50}GPT {\k60}understand {\k36}what
+Dialogue: 0,0:01:37.94,0:01:38.84,Live,,0,0,0,{\k18}you’re {\k28}looking {\k22}at {\k22}through
+Dialogue: 0,0:01:38.84,0:01:40.30,Live,,0,0,0,{\k14}your {\k22}phone {\k34}camera {\k48}{\k28}It’s
+Dialogue: 0,0:01:40.30,0:01:41.46,Live,,0,0,0,{\k24}actually {\k28}pretty {\k40}useful {\k24}for
+Dialogue: 0,0:01:41.46,0:01:42.98,Live,,0,0,0,{\k26}things {\k24}like {\k56}translating {\k46}menus
+Dialogue: 0,0:01:42.98,0:01:44.54,Live,,0,0,0,{\k46}or {\k48}following {\k44}assembly {\k18}guides
+Dialogue: 0,0:01:44.54,0:01:46.26,Live,,0,0,0,{\k26}in {\k18}real {\k34}time {\k60}{\k34}You
+Dialogue: 0,0:01:46.26,0:01:47.10,Live,,0,0,0,{\k16}can {\k28}share {\k18}your {\k22}phone
+Dialogue: 0,0:01:47.10,0:01:48.34,Live,,0,0,0,{\k30}screen {\k22}with {\k20}chat {\k52}GPT
+Dialogue: 0,0:01:48.34,0:01:49.70,Live,,0,0,0,{\k22}now {\k24}for {\k48}instant {\k42}answers
+Dialogue: 0,0:01:49.70,0:01:50.54,Live,,0,0,0,{\k42}based {\k10}on {\k18}what {\k14}it
+Dialogue: 0,0:01:50.54,0:01:52.08,Live,,0,0,0,{\k28}sees {\k52}{\k24}The {\k24}company {\k26}says
+Dialogue: 0,0:01:52.08,0:01:53.12,Live,,0,0,0,{\k22}these {\k24}new {\k30}models {\k28}have
+Dialogue: 0,0:01:53.12,0:01:54.70,Live,,0,0,0,{\k30}better {\k52}intelligence {\k36}and {\k40}audio
+Dialogue: 0,0:01:54.70,0:01:55.26,Live,,0,0,0,{\k46}perception
+Dialogue: 0,0:01:56.00,0:01:57.40,Live,,0,0,0,{\k26}Beyond {\k16}the {\k38}features {\k36}{\k24}there’s
+Dialogue: 0,0:01:57.40,0:01:58.58,Live,,0,0,0,{\k16}a {\k42}major {\k34}focus {\k26}on
+Dialogue: 0,0:01:58.58,0:02:00.54,Live,,0,0,0,{\k50}responsible {\k54}development {\k42}{\k30}Open {\k20}AI
+Dialogue: 0,0:02:00.54,0:02:01.80,Live,,0,0,0,{\k42}is {\k46}stressing {\k24}the {\k14}need
+Dialogue: 0,0:02:01.80,0:02:03.46,Live,,0,0,0,{\k20}for {\k30}human {\k54}oversight {\k20}{\k42}especially
+Dialogue: 0,0:02:03.46,0:02:05.22,Live,,0,0,0,{\k28}for {\k58}agent {\k54}mediated {\k36}research
+Dialogue: 0,0:02:05.22,0:02:06.26,Live,,0,0,0,{\k52}to {\k14}make {\k16}sure {\k22}people
+Dialogue: 0,0:02:06.26,0:02:07.66,Live,,0,0,0,{\k28}stay {\k8}in {\k28}control {\k54}{\k22}They
+Dialogue: 0,0:02:07.66,0:02:08.72,Live,,0,0,0,{\k20}even {\k28}published {\k38}research {\k20}on
+Dialogue: 0,0:02:08.72,0:02:09.80,Live,,0,0,0,{\k16}how {\k34}fast {\k20}AI {\k38}agents
+Dialogue: 0,0:02:09.80,0:02:10.66,Live,,0,0,0,{\k16}are {\k16}being {\k34}used {\k20}for
+Dialogue: 0,0:02:10.66,0:02:11.74,Live,,0,0,0,{\k36}research {\k32}and {\k22}why {\k18}we
+Dialogue: 0,0:02:11.74,0:02:12.48,Live,,0,0,0,{\k14}need {\k10}to {\k18}keep {\k32}humans
+Dialogue: 0,0:02:12.48,0:02:13.28,Live,,0,0,0,{\k22}in {\k14}the {\k20}loop {\k24}for
+Dialogue: 0,0:02:13.28,0:02:15.20,Live,,0,0,0,{\k38}decisions {\k46}{\k34}It’s {\k42}super {\k32}important
+Dialogue: 0,0:02:15.20,0:02:15.98,Live,,0,0,0,{\k14}for {\k20}making {\k26}sure {\k18}we
+Dialogue: 0,0:02:15.98,0:02:17.42,Live,,0,0,0,{\k12}don't {\k18}lose {\k32}control {\k64}{\k18}So
+Dialogue: 0,0:02:17.42,0:02:18.62,Live,,0,0,0,{\k52}checking {\k22}how {\k16}much {\k30}humans
+Dialogue: 0,0:02:18.62,0:02:20.88,Live,,0,0,0,{\k54}actually {\k64}oversee {\k52}agent {\k56}mediated
+Dialogue: 0,0:02:20.88,0:02:22.64,Live,,0,0,0,{\k32}AI {\k50}research {\k54}is {\k40}super
+Dialogue: 0,0:02:22.64,0:02:24.40,Live,,0,0,0,{\k46}important {\k64}{\k24}Open {\k20}AI {\k22}is
+Dialogue: 0,0:02:24.40,0:02:25.60,Live,,0,0,0,{\k18}looking {\k22}into {\k22}making {\k58}evidence
+Dialogue: 0,0:02:25.60,0:02:26.98,Live,,0,0,0,{\k38}based {\k30}moves {\k26}for {\k44}safety
+Dialogue: 0,0:02:26.98,0:02:28.56,Live,,0,0,0,{\k22}and {\k34}alignment {\k48}{\k30}basically {\k24}just
+Dialogue: 0,0:02:28.56,0:02:29.10,Live,,0,0,0,{\k8}to {\k10}make {\k16}sure {\k20}AI
+Dialogue: 0,0:02:29.10,0:02:30.74,Live,,0,0,0,{\k62}actually {\k36}serves {\k20}our {\k36}interests
+Dialogue: 0,0:02:31.50,0:02:32.40,Live,,0,0,0,{\k20}The {\k18}whole {\k22}debate {\k30}over
+Dialogue: 0,0:02:32.40,0:02:33.96,Live,,0,0,0,{\k62}Anthropic's {\k42}restrictions {\k36}isn't {\k16}just
+Dialogue: 0,0:02:33.96,0:02:35.86,Live,,0,0,0,{\k42}academic {\k60}{\k32}it’s {\k36}really {\k20}about
+Dialogue: 0,0:02:35.86,0:02:37.10,Live,,0,0,0,{\k14}the {\k46}economics {\k26}of {\k28}AI
+Dialogue: 0,0:02:37.56,0:02:38.36,Live,,0,0,0,{\k26}If {\k12}they {\k18}can {\k24}limit
+Dialogue: 0,0:02:38.36,0:02:39.24,Live,,0,0,0,{\k40}access {\k20}to {\k12}their {\k16}top
+Dialogue: 0,0:02:39.24,0:02:40.44,Live,,0,0,0,{\k40}models {\k22}{\k4}it {\k30}creates {\k24}a
+Dialogue: 0,0:02:40.44,0:02:41.78,Live,,0,0,0,{\k50}huge {\k34}barrier {\k16}for {\k34}smaller
+Dialogue: 0,0:02:41.78,0:02:42.68,Live,,0,0,0,{\k36}labs {\k20}and {\k24}schools
+Dialogue: 0,0:02:43.46,0:02:45.12,Live,,0,0,0,{\k48}This {\k16}could {\k78}centralize {\k24}cutting
+Dialogue: 0,0:02:45.12,0:02:45.92,Live,,0,0,0,{\k16}edge {\k32}research {\k24}in {\k8}a
+Dialogue: 0,0:02:45.92,0:02:47.62,Live,,0,0,0,{\k16}few {\k26}rich {\k68}organizations {\k60}which
+Dialogue: 0,0:02:47.62,0:02:48.54,Live,,0,0,0,{\k22}might {\k22}kill {\k26}off {\k22}diverse
+Dialogue: 0,0:02:48.54,0:02:49.56,Live,,0,0,0,{\k44}ideas {\k20}and {\k20}lead {\k18}to
+Dialogue: 0,0:02:49.56,0:02:50.26,Live,,0,0,0,{\k12}a {\k18}winner {\k22}take {\k18}all
+Dialogue: 0,0:02:50.26,0:02:52.26,Live,,0,0,0,{\k46}situation {\k64}{\k52}It {\k22}makes {\k16}you
+Dialogue: 0,0:02:52.26,0:02:53.08,Live,,0,0,0,{\k22}wonder {\k18}if {\k14}AI {\k28}should
+Dialogue: 0,0:02:53.08,0:02:53.78,Live,,0,0,0,{\k12}be {\k8}a {\k20}public {\k30}good
+Dialogue: 0,0:02:53.78,0:02:54.68,Live,,0,0,0,{\k22}or {\k18}just {\k20}a {\k30}private
+Dialogue: 0,0:02:54.68,0:02:55.24,Live,,0,0,0,{\k46}advantage
+Dialogue: 0,0:02:56.26,0:02:57.18,Live,,0,0,0,{\k52}Think {\k14}about {\k14}what {\k12}this
+Dialogue: 0,0:02:57.18,0:02:58.52,Live,,0,0,0,{\k18}means {\k26}for {\k64}reproducing {\k26}AI
+Dialogue: 0,0:02:58.52,0:03:00.06,Live,,0,0,0,{\k42}research {\k56}{\k24}If {\k4}a {\k28}company
+Dialogue: 0,0:03:00.06,0:03:01.46,Live,,0,0,0,{\k60}restricts {\k10}the {\k38}versions {\k32}or
+Dialogue: 0,0:03:01.46,0:03:02.92,Live,,0,0,0,{\k74}configs {\k10}used {\k18}for {\k34}studies
+Dialogue: 0,0:03:03.24,0:03:04.10,Live,,0,0,0,{\k12}it {\k14}gets {\k30}way {\k30}harder
+Dialogue: 0,0:03:04.10,0:03:04.96,Live,,0,0,0,{\k16}for {\k20}others {\k16}to {\k34}replicate
+Dialogue: 0,0:03:04.96,0:03:06.72,Live,,0,0,0,{\k38}findings {\k64}{\k28}This {\k28}slows {\k18}down
+Dialogue: 0,0:03:06.72,0:03:07.64,Live,,0,0,0,{\k42}science {\k20}and {\k14}makes {\k16}it
+Dialogue: 0,0:03:07.64,0:03:08.26,Live,,0,0,0,{\k18}tough {\k14}to {\k16}build {\k14}on
+Dialogue: 0,0:03:08.26,0:03:10.04,Live,,0,0,0,{\k32}existing {\k40}work {\k36}{\k52}especially {\k18}when
+Dialogue: 0,0:03:10.04,0:03:11.18,Live,,0,0,0,{\k18}those {\k22}limits {\k20}hit {\k54}foundational
+Dialogue: 0,0:03:11.18,0:03:12.36,Live,,0,0,0,{\k36}models {\k20}that {\k38}everything {\k24}else
+Dialogue: 0,0:03:12.36,0:03:12.90,Live,,0,0,0,{\k18}depends {\k26}on
+Dialogue: 0,0:03:14.22,0:03:15.66,Live,,0,0,0,{\k26}The {\k38}Anthropic {\k44}situation {\k36}also
+Dialogue: 0,0:03:15.66,0:03:16.56,Live,,0,0,0,{\k24}shows {\k16}the {\k14}tension {\k36}between
+Dialogue: 0,0:03:16.56,0:03:17.76,Live,,0,0,0,{\k28}open {\k24}source {\k32}and {\k36}proprietary
+Dialogue: 0,0:03:17.76,0:03:19.74,Live,,0,0,0,{\k54}models {\k64}{\k34}Open {\k26}source {\k20}has
+Dialogue: 0,0:03:19.74,0:03:21.64,Live,,0,0,0,{\k34}pushed {\k52}innovation {\k28}{\k26}but {\k50}companies
+Dialogue: 0,0:03:21.64,0:03:22.70,Live,,0,0,0,{\k28}like {\k46}Anthropic {\k12}are {\k20}building
+Dialogue: 0,0:03:22.70,0:03:25.40,Live,,0,0,0,{\k64}powerful {\k64}closed {\k50}systems {\k50}{\k42}Their
+Dialogue: 0,0:03:25.40,0:03:26.98,Live,,0,0,0,{\k34}access {\k52}decisions {\k46}really {\k26}shape
+Dialogue: 0,0:03:26.98,0:03:28.48,Live,,0,0,0,{\k18}the {\k10}whole {\k48}field {\k42}{\k32}influencing
+Dialogue: 0,0:03:28.48,0:03:29.64,Live,,0,0,0,{\k42}whether {\k22}we {\k22}lean {\k30}toward
+Dialogue: 0,0:03:29.64,0:03:31.54,Live,,0,0,0,{\k60}collaborative {\k42}open {\k56}development {\k32}or
+Dialogue: 0,0:03:31.54,0:03:33.56,Live,,0,0,0,{\k48}a {\k34}competitive {\k56}closed {\k54}ecosystem
+Dialogue: 0,0:03:34.98,0:03:36.28,Live,,0,0,0,{\k34}On {\k12}the {\k32}development {\k42}side
+Dialogue: 0,0:03:36.42,0:03:37.34,Live,,0,0,0,{\k20}Hugging {\k26}Face {\k22}showed {\k24}off
+Dialogue: 0,0:03:37.34,0:03:39.22,Live,,0,0,0,{\k38}efficient {\k26}coding {\k46}using {\k78}Qwen4
+Dialogue: 0,0:03:39.22,0:03:41.16,Live,,0,0,0,{\k38}harness {\k52}adapters {\k48}{\k30}They’re {\k26}focusing
+Dialogue: 0,0:03:41.16,0:03:42.20,Live,,0,0,0,{\k22}on {\k12}a {\k30}single {\k40}LoRA
+Dialogue: 0,0:03:42.20,0:03:43.74,Live,,0,0,0,{\k36}adapter {\k34}for {\k62}agentic {\k22}coding
+Dialogue: 0,0:03:43.74,0:03:45.18,Live,,0,0,0,{\k32}across {\k32}different {\k36}reasoning {\k34}levels
+Dialogue: 0,0:03:45.34,0:03:46.00,Live,,0,0,0,{\k20}just {\k14}to {\k10}get {\k22}more
+Dialogue: 0,0:03:46.00,0:03:46.50,Live,,0,0,0,{\k40}efficiency
+Dialogue: 0,0:03:47.28,0:03:48.36,Live,,0,0,0,{\k60}This {\k22}tech {\k12}is {\k14}meant
+Dialogue: 0,0:03:48.36,0:03:49.38,Live,,0,0,0,{\k14}to {\k36}streamline {\k36}how {\k16}we
+Dialogue: 0,0:03:49.38,0:03:50.86,Live,,0,0,0,{\k26}train {\k28}and {\k38}customize {\k46}models
+Dialogue: 0,0:03:51.18,0:03:52.04,Live,,0,0,0,{\k30}It’s {\k14}all {\k18}about {\k24}making
+Dialogue: 0,0:03:52.04,0:03:53.30,Live,,0,0,0,{\k38}advanced {\k18}AI {\k34}more {\k36}accessible
+Dialogue: 0,0:03:53.30,0:03:54.68,Live,,0,0,0,{\k28}for {\k42}developers {\k26}and {\k42}researchers
+Dialogue: 0,0:03:54.68,0:03:55.70,Live,,0,0,0,{\k50}who {\k8}are {\k26}working {\k18}on
+Dialogue: 0,0:03:55.70,0:03:56.84,Live,,0,0,0,{\k42}complex {\k32}coding {\k30}tasks
+Dialogue: 0,0:03:57.70,0:03:58.86,Live,,0,0,0,{\k60}This {\k16}week {\k22}shows {\k18}a
+Dialogue: 0,0:03:58.86,0:04:00.76,Live,,0,0,0,{\k40}really {\k74}multifaceted {\k26}AI {\k50}landscape
+Dialogue: 0,0:04:00.76,0:04:02.98,Live,,0,0,0,{\k46}with {\k48}rapid {\k54}innovation {\k54}{\k20}growing
+Dialogue: 0,0:04:02.98,0:04:05.04,Live,,0,0,0,{\k38}public {\k40}concern {\k28}{\k48}and {\k52}intense
+Dialogue: 0,0:04:05.04,0:04:06.92,Live,,0,0,0,{\k50}debate {\k24}over {\k40}research {\k52}{\k22}These
+Dialogue: 0,0:04:06.92,0:04:07.82,Live,,0,0,0,{\k22}stories {\k34}really {\k22}paint {\k12}a
+Dialogue: 0,0:04:07.82,0:04:08.68,Live,,0,0,0,{\k24}picture {\k16}of {\k10}an {\k36}industry
+Dialogue: 0,0:04:08.68,0:04:10.02,Live,,0,0,0,{\k22}at {\k14}a {\k50}critical {\k38}juncture

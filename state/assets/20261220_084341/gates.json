@@ -1,0 +1,45 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "Hugging Face highlighted efficient coding with Qwen4 harness adapters.",
+        "type": "attribution",
+        "critical": false,
+        "verdict": "unsupported"
+      },
+      {
+        "text": "The focus is on a single LoRA adapter for agentic coding across different reasoning levels, aiming for greater efficiency.",
+        "type": "number",
+        "critical": false,
+        "verdict": "unsupported"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The debate around Anthropic's research restrictions highlights a growing tension between the rapid advancement of AI capabilities and the industry's ability to responsibly manage their development and deployment."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline mentions \"This week, a major AI lab sparked a firestorm with new rules for AI research.\" and \"Anthropic announced new restrictions on how its models can be used for AI resear\". The source "
+  },
+  "confidence": {
+    "score": 0.84,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 0.6,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

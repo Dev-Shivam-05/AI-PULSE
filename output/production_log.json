@@ -7285,5 +7285,54 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-20T08:43:41.065957",
+    "title": "Anthropic Restricts AI Research: Safety or Strategy?",
+    "description": "Anthropic's new restrictions on AI research are causing a stir. Are these measures truly for safety, or a tactic to gain a competitive edge? This week's AI Roundup dives into the controversy surrounding Anthropic's decision, the growing backlash from the AI community, and the broader implications for AI development. We'll also explore OpenAI's latest advancements, including live video chat in ChatGPT, and the crucial need for human oversight in agent-mediated AI research. Plus, a look at efficient coding with Qwen4 harness adapters.\n\n#AI #ArtificialIntelligence #AIRoundup #TechNews #OpenAI #Anthropic #AIResearch\n\nSource: https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/\n\n🔗 Sources:\n1. Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors? — https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/\n2. The year AI got better, and the backlash got worse — https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n3. Staying in the loop: Measuring human oversight of agent-mediated AI research — https://openai.com/index/human-oversight-of-ai-research\n4. The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at e — https://huggingface.co/blog/qwen4-harness-adapters\n5. OpenAI adds live video chat to ChatGPT — https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/\n\nChapters:\n0:00 AI Lab Rules\n0:53 AI Capability Surge\n1:35 GPT Live Explained\n2:18 Agent Oversight\n3:14 Open Source Tension\n\n▶ Watch next: https://youtube.com/watch?v=l50LyOCMVyM",
+    "tags": [
+      "AI",
+      "Artificial Intelligence",
+      "AIRoundup",
+      "TechNews",
+      "OpenAI",
+      "Anthropic",
+      "AIResearch",
+      "MachineLearning",
+      "DeepLearning",
+      "TechPolicy",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Anthropic_Restricts_AI_Research_Safety_or_Strategy_20261220_083015_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261220_083548.mp4",
+      "output/shorts/short_1_20261220_083453.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261220_083319.jpg",
+    "youtube_url": "https://youtube.com/watch?v=xcDc1IcGCdY",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=ZSIzgytSSfk",
+      "https://youtube.com/watch?v=7UDiWZTf3LA"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Anthropic restricts AI research: Safety or strategy? #Shorts",
+        "description": "Anthropic is limiting access to its advanced AI models. This video explores the reasons behind this decision, considering both safety concerns and potential strategic advantages for the company.",
+        "instagram_caption": "🤔 Anthropic is tightening controls on its AI research. Is it for safety or a smart business move? Watch to find out. Follow @tooldojo!\n\n#Anthropic #AIresearch #ArtificialIntelligence #AISafety #TechNews #Innovation #MachineLearning #DeepLearning #AIethics #FutureofAI #TechStrategy #OpenAI #LLM #GenerativeAI #AIDevelopment #ResearchLimits #TechDebate #AICommunity #DigitalTransformation #AIInsights"
+      },
+      {
+        "title": "Anthropic's AI research limits: Safety vs. business. #Shorts",
+        "description": "Dive into Anthropic's decision to restrict access to its latest AI models. We analyze whether this is a proactive safety measure or a calculated business strategy.",
+        "instagram_caption": "💡 Anthropic's AI development comes with new restrictions. Discover if it's about keeping AI safe or a strategic play. Follow @tooldojo!\n\n#AnthropicAI #AIRestrictions #TechPolicy #AIgovernance #ResponsibleAI #AIStrategy #TechBusiness #ArtificialIntelligenceNews #MachineLearningModels #LLMDevelopment #AIUpdates #FutureTech #TechInsights #DigitalWorld #AIadvances #ResearchEthics #TechDisruption #AIforGood #InnovationNews #Tooldojo"
+      }
+    ],
+    "format": "roundup",
+    "status": "PUBLISHED"
   }
 ]
