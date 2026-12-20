@@ -29,7 +29,7 @@ ToolDojo AI Pulse longs (RSS): 2, 4(Short), 6 views - evergreen/news longs 2-6 v
 
 ## 3. Site traffic (docs/ pages, github.io)
 
-- Live site: 14 URLs sitemap me (`/AI-PULSE/sitemap.xml`, HTTP 200). Sab tool pages hain; naya page 2 Nov ke baad nahi bana (pichle 2 tool videos ke page sitemap me nahi - unknown kyun, check nahi kiya).
+- Live site: 14 URLs sitemap me (`/AI-PULSE/sitemap.xml`, HTTP 200). Sab tool pages hain; naye pages sirf tool videos par bante hain (latest lastmod 30 Nov aur 15 Dec = wahi 2 tool videos), isliye tool lane band to site bhi frozen.
 - **Traffic numbers: unknown.** Disk par koi Search Console export ya site analytics nahi hai; GitHub Pages khud analytics nahi deta. Search Console me site ka token config me hai (`google_site_verification`) lekin data owner ke login ke baad hi milega.
 - `robots.txt` 404 - project-path site par crawler use hi nahi karte (sirf host root), isliye fix nahi kiya.
 - YouTube search: ToolDojo ke 28 din me YT_SEARCH sabse bada organic source (`search28` in analytics).
