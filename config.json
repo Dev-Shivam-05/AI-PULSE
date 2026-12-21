@@ -33,6 +33,8 @@
     "deliverable_base_url": "https://dev-shivam-05.github.io/AI-PULSE",
     "promo_block": "",
     "tool_format": true,
+    "opening_repair": true,
+    "repo_screen": true,
     "tool_supply_wide": true,
     "winner_followups": true,
     "demand_rank": false,

@@ -591,9 +591,14 @@ def test_p1_probe_gate_skips_before_the_three_slots(monkeypatch):
     monkeypatch.setattr(ap, "pick_evergreen_topic", lambda r: None)
     monkeypatch.setattr(ap, "script_news", lambda *a, **k: None)
     ap.build_script("tool", [{"title": u.rsplit("/", 1)[-1], "kind": "tool", "url": u} for u in probes])
-    assert [u for u, _ in tried] == ["https://github.com/a/unknown", "https://github.com/a/author",
-                                     "https://github.com/a/hosted"]
-    assert tried[1][1] == {"source": "author"}                         # handed to gather
+    # order 1223-YTGATE: not checked is not a pass, so it no longer goes ahead of a checked one
+    assert [u for u, _ in tried] == ["https://github.com/a/author", "https://github.com/a/hosted",
+                                     "https://github.com/a/fourth"]
+    assert tried[0][1] == {"source": "author"}                         # handed to gather
+    tried.clear()
+    del probes["https://github.com/a/fourth"]
+    ap.build_script("tool", [{"title": u.rsplit("/", 1)[-1], "kind": "tool", "url": u} for u in probes])
+    assert [u for u, _ in tried][-1] == "https://github.com/a/unknown" and len(tried) == 3
 
 
 # ================================================================ description attribution

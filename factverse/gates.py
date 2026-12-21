@@ -121,6 +121,52 @@ def tool_unsuitable(title: str, text: str = "") -> tuple[bool, str]:
     return False, ""
 
 
+# order 1223-YTGATE: repos this channel must not teach because of the DEAL they offer: paid models
+# resold or given away through a relay, cracked software, licence bypass, account sharing. Terms
+# were read off real repos on 21 Dec 2026 (tests/test_repo_screen_1223.py) and, like the lists
+# above, are split by surface: a gateway's README may name a relay as its sponsor, so only what
+# the title or description says about the repo itself counts for the first list.
+DOUBTFUL_NAME = re.compile(
+    r"gpt4free|\bgpt api free\b|\bfree vip\b|\bunlimited free\b|\bfree unlimited\b|"
+    r"\bfree (?:chatgpt|claude|gemini|gpt|cursor|copilot)(?: (?:code|pro|plus|max))? "
+    r"(?:api|access|accounts?|unlimited|premium|subscriptions?)\b|"
+    r"\b(?:chatgpt|claude|gemini|cursor|copilot)(?: (?:code|pro|plus|max))? (?:for free|free (?:api|access|pro|plus|unlimited))\b|"
+    r"免费(?:使用|调用)\s?(?:chatgpt|gpt|claude|gemini|kimi|deepseek|grok)|免费不限量|中转|"
+    r"\bactivators?\b|\b(?:windows|office|microsoft) activation\b|"
+    r"\bcracked\b|\bwarez\b|\bpre activated\b|\bpatched apk\b|\bmod apk\b|破解|激活工具", re.I)
+DOUBTFUL_ANYWHERE = re.compile(
+    r"拼车|账号共享|共享账号|"
+    r"\bshar(?:e|ed|ing) (?:one|a|your|paid|premium) (?:\w+ )?(?:subscription|account) with\b|"
+    r"\b(?:reset|resets|resetting|extend) (?:the |your )?(?:free )?trial\b|\btrial reset(?:ter)?\b|"
+    r"\b(?:licen[cs]e|activation|paywall|subscription) (?:check )?bypass\b|"
+    r"\bbypass(?:es|ing)? (?:the )?(?:licen[cs]e|activation|paywall|subscription)\b|"
+    r"\b(?:hwid|kms|ohook) activation\b|\bcracked version\b", re.I)
+# Prose that forbids the thing ("account sharing is not allowed") must not trip the README list.
+_FORBIDS = re.compile(r"\b(?:not|never|no|cannot|can't|don't|prohibit\w*|forbid\w*|against|violat\w*|detect\w*|prevent\w*)\b|禁止|请勿")
+
+
+def doubtful_repo(title: str, text: str = "") -> tuple[bool, str]:
+    """(refused, matched term) for a repo whose offer is resold paid models, cracked software, a
+    licence bypass or a shared account."""
+    t_title = _norm_terms(title)
+    m = DOUBTFUL_NAME.search(t_title)
+    if m:
+        return True, m.group(0).strip()
+    t_all = _norm_terms(f"{title} {text}")
+    for m in DOUBTFUL_ANYWHERE.finditer(t_all):
+        if not _FORBIDS.search(t_all[max(0, m.start() - 40): m.end() + 40].replace(m.group(0), " ")):
+            return True, m.group(0).strip()
+    return False, ""
+
+
+def tool_refused(title: str, text: str = "") -> tuple[bool, str]:
+    """The tool lane's screen: tool_unsuitable, then the doubtful-repo screen (`repo_screen`)."""
+    blocked, term = tool_unsuitable(title, text)
+    if blocked or not fv.flag("repo_screen", False):
+        return blocked, term
+    return doubtful_repo(title, text)
+
+
 _ADVICE_PATTERNS = re.compile(
     r"\b(you should (buy|sell|invest|take|sue|vote)|"
     r"(buy|sell) (the stock|shares|now)|"

@@ -845,12 +845,23 @@ def script_tool(item: dict) -> dict | None:
         if extra:
             grounding = f"{grounding}\n\nREADME SECTIONS ON THE VIEWER'S QUESTION:\n{extra}"
             print(f"     📎 README sections on the viewer's question appended ({len(extra)} chars).")
+    # order 1223-YTGATE: requirements often sit past the 5,000-char window. When the window states
+    # none, the README's own lines are appended HERE, so the writer, the repair and the fact check
+    # all read the same source.
+    limits = []
+    if fv.flag("opening_repair", False) and not cohort_on():
+        limits = opening.source_limits(grounding)
+        if not limits and full:
+            limits = opening.source_limits(full)
+            if limits:
+                grounding = f"{grounding}\n\nREADME LINES ON REQUIREMENTS AND LIMITS:\n" + "\n".join(limits)
+                print(f"     📎 {len(limits)} requirement line(s) past the excerpt appended.")
     # Built AFTER the append: the screen must read at least what the writer reads.
     screen = grounding if page is None else f"{grounding} {page}"
     # The README is where intent actually shows: a repo titled innocuously can
     # still be a provenance stripper. A tool video TEACHES the tool, so this
     # rejects where sensitive_topic_risk only penalises.
-    unsuitable, term = gates.tool_unsuitable(title, screen or grounding)
+    unsuitable, term = gates.tool_refused(title, screen or grounding)
     if unsuitable:
         print(f"     ↻ tool is not something this channel teaches ({term!r}) — skipped.")
         return None
@@ -927,7 +938,9 @@ def script_tool(item: dict) -> dict | None:
         # spec v3-P.2: the Pilot A architecture replaces the lane's structure — the
         # renderer and the opening gate rely on these scene roles being in order.
         structure = (opening.writer_block(pilot_slot["arm"], ev, pilot_slot.get("intent", ""))
-                     + (f"- The limitation scene: {lim_rule[2:]}\n" if issues else ""))
+                     + (f"- The limitation scene: {lim_rule[2:]}\n" if issues else "")
+                     + (f"- Scene {1 if pilot_slot['arm'] == 'context' else 2} must state one requirement or limit "
+                        f"from these source lines: {' / '.join(limits)}\n" if limits else ""))
         scene_range, per_scene = opening.scene_count_rule()
         if pilot_slot["arm"] == "context":
             # the evidence brief puts the result in scene 1; context-first moves it to 2
@@ -2169,7 +2182,7 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         for c in head + near + rest:
             if c.get("kind") != "tool":
                 continue
-            blocked, term = gates.tool_unsuitable(c["title"])
+            blocked, term = gates.tool_refused(f'{c["title"]} {c.get("about", "")}')
             if blocked:
                 print(f"  ⛔ Skipping tool candidate ({term!r}): {c['title'][:60]}")
                 continue
@@ -2190,22 +2203,28 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         # spec v3-P.1: with evidence required, a candidate whose cheap probe finds no
         # possible evidence source is skipped HERE, before it takes one of the three
         # slots — the probe is seconds, a gather + writer call is minutes. A probe that
-        # could not look (None) keeps the candidate: gather decides.
+        # could not look (None) is NOT CHECKED: it waits behind every checked candidate
+        # (order 1223-YTGATE; it used to take a slot as if it had passed).
         # spec v3-R D4: in the cohort a candidate with no evidence source is NOT
         # skipped — script_tool gives it the documentation route instead.
         probe_gate = (fv.flag("evidence_engine", False) and fv.flag("evidence_required", True)
                       and not cohort)
-        picked = []
+        picked, unchecked = [], []
         for c in tools:
             if len(picked) >= 3:
                 break
             if probe_gate:
                 pr = evidence.probe(c)
-                if pr is not None and pr.get("source") == "none":
+                if pr is None:
+                    print(f"  ❔ Not checked (README could not be read), tried last: {c['title'][:60]}")
+                    unchecked.append(dict(c, _evidence_probe=None))
+                    continue
+                if pr.get("source") == "none":
                     print(f"  ⏭️ Skipping tool candidate (no evidence source): {c['title'][:60]}")
                     continue
                 c = dict(c, _evidence_probe=pr)
             picked.append(c)
+        picked = (picked + unchecked)[:3]
         for cand in picked:
             print(f"  🧰 Trying tool: {cand['title'][:70]}  (fit={cand.get('fit_score')})")
             s = script_tool(cand)
@@ -2547,17 +2566,47 @@ def _pilot_lint(script: dict, arm: str) -> tuple[dict, list[str]]:
         print(f"  ✍️  Pilot script lint: {issues} — fix pass {n}/{LINT_FIX_PASSES}")
         fixed = _pilot_fix(script, issues, arm)
         if not fixed:
+            if fv.flag("opening_repair", False):
+                continue            # an answer that was refused uses up its pass, not the video
             break
         script = fixed
         issues = opening.lint(script, arm)
     return script, [i for i in issues if i in _LINT_HARD]
 
 
+# Faults that live in scenes 1-2 only (opening.lint's codes).
+_OPENING_ONLY = {"limitation_missing", "first_sentence_long", "first_sentence_content", "context_length",
+                 "opening_long"}
+
+
+def _stopped_opening(script: dict, hard: list[str]) -> dict:
+    """The ledger's `opening` for a script stopped before render. With the repair on it also
+    keeps what the check read: until 1223 a stop left only its code behind."""
+    out = {"passed": False, "failures": hard, "stage": "script"}
+    if fv.flag("opening_repair", False):
+        sc = script.get("scenes") or []
+        out["scenes"] = len(sc)
+        out["scene_1"] = str(sc[0].get("narration", ""))[:400] if sc else ""
+        out["source_limits"] = opening.source_limits(script.get("grounding", ""), 3)
+    return out
+
+
 def _pilot_fix(script: dict, failures: list[str], arm: str) -> dict | None:
     """One writer repair of the narration (and task). Only `scenes` and `task` are
     adopted: title, packaging and every run()-computed key stay as they were."""
     try:
-        raw = llm.generate_json(opening.fix_prompt(script, failures, arm), max_tokens=8192,
+        # order 1223-YTGATE: the repair works from the project's own words. It can only make the
+        # script pass opening.lint, which is unchanged; what it adds is checked against the source.
+        repair, limits = fv.flag("opening_repair", False), None
+        if repair:
+            failures = opening.repair_issues(script, arm, failures)
+            limits = opening.source_limits(script.get("grounding", ""))
+            if "limitation_missing" in failures and not limits:
+                print("   🛑 the source states no requirement or limit — nothing honest to add.")
+                failures = [f for f in failures if f != "limitation_missing"]
+                if not failures:
+                    return None
+        raw = llm.generate_json(opening.fix_prompt(script, failures, arm, limits), max_tokens=8192,
                                 temperature=0.3)
         task = raw.get("task") if isinstance(raw, dict) else None
         fixed = _validate_script(raw, script["title"], script.get("source_url", ""))
@@ -2567,6 +2616,14 @@ def _pilot_fix(script: dict, failures: list[str], arm: str) -> dict | None:
         out["scenes"] = fixed["scenes"]
         if task:
             out["task"] = str(task)[:60]
+        if repair:
+            if set(failures) <= _OPENING_ONLY and len(fixed["scenes"]) == len(script["scenes"]):
+                # a fault of scenes 1-2 is no licence to rewrite the rest of the video
+                out["scenes"] = fixed["scenes"][:2] + script["scenes"][2:]
+            bad = opening.unsourced_limit(script, out, arm, limits)
+            if bad:
+                print(f"   🛑 the repair named a limit the source does not state — refused: {bad[:100]!r}")
+                return None
         return out
     except Exception as e:  # noqa: BLE001
         print(f"   ⚠️ pilot fix pass failed: {e}")
@@ -2885,7 +2942,7 @@ def run(publish: bool = False, force_format: str | None = None,
         if hard:
             print(f"  🛑 OPENING CONTRACT: the script breaks it before render: {hard}")
             record_run(status="OPENING_BLOCKED", format=fmt, title=script["title"],
-                       opening={"passed": False, "failures": hard, "stage": "script"},
+                       opening=_stopped_opening(script, hard),
                        **pilot.ledger_fields(script))
             mark_failed(script.get("signal_title", script["title"]))
             return _fall_back(publish, fmt, force_format, fallback, attempt)

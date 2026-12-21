@@ -38,6 +38,14 @@ def _p1_evidence_switches_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _ytgate_1223_off(monkeypatch):
+    """Order 1223-YTGATE: older tests pin the lint's fix pass, the ledger row and the tool lane
+    without these; tests/test_opening_repair_1223.py and test_repo_screen_1223.py turn them on."""
+    for name in ("OPENING_REPAIR", "REPO_SCREEN"):
+        monkeypatch.setenv(name, "0")
+
+
+@pytest.fixture(autouse=True)
 def _m1_network_switches_off(monkeypatch):
     """Integration (v3-M.1 + v3-P.1): `followup_candidates` and `shadow_queue` read
     the REAL state files and, now that evidence.py exists, call `evidence.probe`

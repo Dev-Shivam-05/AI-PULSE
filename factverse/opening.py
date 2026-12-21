@@ -194,8 +194,101 @@ def lint(script, arm: str) -> list[str]:
     return issues
 
 
-def fix_prompt(script: dict, issues: list[str], arm: str) -> str:
-    """One repair instruction for the writer (the pre-render lint or the gate)."""
+# ============================================================ limits the source states
+# order 1223-YTGATE. All 3 limitation_missing stops since 1 Dec had a requirement in the README
+# (Node 24.14, macOS 14, Python 3.10); the repair prompt showed the writer none of it and said
+# "never add a claim". These lines are what a repair may use, and the only thing it may use.
+_SOURCE_LIMIT = re.compile(
+    r"\b(?:requires?|required|needs(?=\s+(?!and\b|or\b|first\b)\w)|you(?:'ll|\s+will)?\s+need|prerequisites?|must\s+have|"
+    r"(?:is|are)\s+unsupported|no\s+support|limited\s+to|limitations?|"
+    r"not\s+(?:yet\s+)?(?:supported|available|included|possible)|only\s+(?:works?|runs?|supports?|available|on|for)|"
+    r"(?:windows|mac\s?os|linux|android|ios)[\s-]only|in\s+(?:preview|beta|alpha))\b|"
+    r"\b(?:python|node(?:\.js)?|mac\s?os|java|rust|cuda|ubuntu|windows|android|ios|ram|vram)\s+v?\d[\d.]*"
+    r"(?:\s*\+|\s+(?:or|and)\s+(?:later|newer|higher|above))", re.I)
+# "needs no key", "Xcode is not needed", "no account required": the opposite of a limitation
+_NO_NEED = re.compile(
+    r"\b(?:no|not|without|never|don't|doesn't|does\s+not|do\s+not|isn't|aren't)\b[^.;:]{0,40}\b(?:needed|need|"
+    r"needs|requires?|required|requiring|needing|necessary)\b|\b(?:needs?|requires?)\s+(?:no|nothing)\b", re.I)
+# What a viewer can check before installing. A source line must name one of these, and a repair
+# may not name one its source line does not have.
+_HARD_TERM = re.compile(
+    r"\b(?:windows|mac\s?os|macs?|linux|android|ios|ubuntu|debian|intel|apple\s+silicon|arm64|x64|x86|amd|nvidia|"
+    r"gpus?|cpus?|vram|ram|cuda|rocm|docker|node(?:\.js)?|npm|python|rust|cargo|java|go|git|xcode|homebrew|"
+    r"chrome|chromium|api\s+keys?|keys?|accounts?|subscriptions?|paid|sign(?:ed)?[\s-]in|log(?:ged)?[\s-]in|"
+    r"internet|offline|network|licen[cs]es?|commercial|beta|alpha|preview|experimental)\b", re.I)
+_NUMBER = re.compile(r"\d+(?:\.\d+)*")
+_PLAIN = frozenset("the a an and or of to in on for with it its is are you your this that before from as at by "
+                   "needs need requires require required only does not cannot must have has will can so than "
+                   "then also newer later higher above".split())
+
+
+def _plain_line(line: str) -> str:
+    """Markdown off: links and badges keep their text, emphasis and bullets go."""
+    s = re.sub(r"!?\[([^\[\]]*)\]\([^()\s]*(?:\s+\"[^\"]*\")?\)", r"\1", line)
+    s = re.sub(r"!?\[([^\[\]]*)\]\([^()\s]*\)", r"\1", s)
+    s = re.sub(r"\[([^\[\]]*)\](?:\[[^\[\]]*\])?", r"\1", s)
+    return re.sub(r"\s+", " ", re.sub(r"[*`|#>]+", " ", s)).strip(" -\u2022")
+
+
+def source_limits(text: str, n: int = 6) -> list[str]:
+    """Up to `n` lines of the source that state a requirement or a limit, in source order.
+    Verbatim apart from Markdown. PURE; [] when the source states none."""
+    out = []
+    for line in re.sub(r"(?s)```.*?(?:```|$)", "\n", str(text or "")).splitlines():
+        for s in sentences(_plain_line(line)):
+            if (3 <= len(s.split()) <= 45 and _SOURCE_LIMIT.search(s) and _HARD_TERM.search(s)
+                    and not _NO_NEED.search(s) and not _NOT_TESTED.search(s) and s not in out):
+                out.append(s)
+                if len(out) >= n:
+                    return out
+    return out
+
+
+def _hard_terms(text: str) -> set[str]:
+    """One spelling per thing: macOS = Mac, Node.js = node, API key = key."""
+    same = {"macos": "mac", "node.js": "node", "apikey": "key"}
+    found = (re.sub(r"[\s-]+", "", m.group(0).lower()) for m in _HARD_TERM.finditer(text))
+    return {same.get(t, same.get(t.rstrip("s"), t.rstrip("s"))) for t in found}
+
+
+def limit_is_sourced(sentence: str, limits: list[str]) -> bool:
+    """True when ONE source line carries what the sentence claims: every number and every
+    platform / hardware / account word of it, and at least one word besides."""
+    nums, hard = set(_NUMBER.findall(sentence)), _hard_terms(sentence)
+    words = {w for w in re.findall(r"[a-z0-9.]+", sentence.lower()) if len(w) > 2 and w not in _PLAIN}
+    for line in limits:
+        low = {w for w in re.findall(r"[a-z0-9.]+", line.lower())}
+        if (nums | hard) and nums <= set(_NUMBER.findall(line)) and hard <= _hard_terms(line) and words & low:
+            return True
+    return False
+
+
+def unsourced_limit(before: dict, after: dict, arm: str, limits: list[str]) -> str:
+    """The first sentence a repair may not keep, or "": when `before` had no limitation, every NEW
+    limitation sentence that names something checkable must be in the source, and one must be."""
+    if limitation(before, arm) is not None or limitation(after, arm) is None:
+        return ""
+    old = {s for sc in before["scenes"] for s in sentences(sc.get("narration", ""))}
+    new = [s for i in LIMIT_SCENES[arm] for s in sentences(after["scenes"][i].get("narration", ""))
+           if s not in old and LIMIT_RX.search(_NOT_TESTED.sub("", s))]
+    unsourced = [s for s in new if not limit_is_sourced(s, limits)]
+    for s in unsourced:
+        if len(unsourced) == len(new) or _HARD_TERM.search(s) or _NUMBER.search(s):
+            return s
+    return ""
+
+
+def repair_issues(script, arm: str, issues: list[str]) -> list[str]:
+    """`issues` for the writer. lint() stops at a wrong scene count, so a limitation that is
+    missing as well only showed on the next pass; name both at once. Never used to judge."""
+    if "scene_count" in issues and "limitation_missing" not in issues and limitation(script, arm) is None:
+        return list(issues) + ["limitation_missing"]
+    return list(issues)
+
+
+def fix_prompt(script: dict, issues: list[str], arm: str, limits: list[str] | None = None) -> str:
+    """One repair instruction for the writer (the pre-render lint or the gate). `limits` (the
+    opening repair is on) = the source lines a missing limitation must be taken from."""
     want = {
         "first_sentence_long": f"scene 1's FIRST sentence must be at most {WRITER_FIRST_SENTENCE} words",
         "first_sentence_end": f"scene 1's FIRST sentence must be at most {WRITER_FIRST_SENTENCE - 2} words",
@@ -214,12 +307,28 @@ def fix_prompt(script: dict, issues: list[str], arm: str) -> str:
         "duration": f"bring the total to {PILOT_MIN_WORDS}-{PILOT_MAX_WORDS} words by editing scenes 5+",
         "pair_duration": "adjust scenes 5+ so the length matches its pair partner",
     }
+    source = ""
+    if limits is not None:
+        n = len((script or {}).get("scenes") or [])
+        want["scene_count"] = (f"the script has {n} scenes and must have 7-9: "
+                               + ("merge neighbouring scenes from scene 5 on" if n > 9
+                                  else "split the longest scenes from scene 4 on")
+                               + ", keeping every fact and the roles of scenes 1-4")
+        if limits:
+            where = "scene 1" if arm == "context" else "scene 2"
+            room = f", keeping scene 1 at {CONTEXT_S1_WORDS[0]}-{CONTEXT_S1_WORDS[1]} words" if arm == "context" else ""
+            want["limitation_missing"] = (
+                f"in {where}, add ONE short sentence with a requirement or limit taken from the SOURCE LINES "
+                f"below, using the word requires, needs, only or \"does not\"{room}")
+            source = ("\n\nSOURCE LINES (the project's own words; the limitation may use ONE of them and "
+                      "nothing else - no other platform, number, hardware or account):\n- " + "\n- ".join(limits))
     asks = [want[i] for i in issues if i in want] or ["tighten scenes 1-3"]
     keys = ("title", "titles", "thumb_text", "description", "tags", "task", "scenes")
     return ("Repair this video script JSON. Keep the same scene ORDER and roles, every fact, every "
             "command and every quote; change only what these rules require:\n- "
             + "\n- ".join(asks)
-            + "\nNever add a claim. Return ONLY the full JSON (same schema).\n\nSCRIPT:\n"
+            + ("\nApart from that one sentence, never add a claim." if source else "\nNever add a claim.")
+            + " Return ONLY the full JSON (same schema)." + source + "\n\nSCRIPT:\n"
             + json.dumps({k: script[k] for k in keys if k in script}, ensure_ascii=False))
 
 

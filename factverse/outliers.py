@@ -255,7 +255,7 @@ def candidates(outliers: list[dict]) -> list[dict]:
             info = sources.github_repo(ident)
             if not info:
                 continue                # gone, private or not readable: nothing to teach
-            item.update(url=info["url"], published=info["published"],
+            item.update(url=info["url"], published=info["published"], about=info["description"][:400],
                         title=f"{info['name']}: {info['description'][:90]}" if info["description"] else info["name"])
         items.append(item)
     kept = signal_engine.score(items)

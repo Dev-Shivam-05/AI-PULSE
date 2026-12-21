@@ -17,7 +17,7 @@ from factverse.intelligence import signal_engine  # noqa: E402
 def usable(ranked: list) -> list:
     """The candidates the tool lane could try: its own screens, without the network probe."""
     return [c for c in ranked if c.get("kind") == "tool"
-            and not gates.tool_unsuitable(c["title"])[0]
+            and not gates.tool_refused(c["title"])[0]
             and ap.tool_source_eligible(c.get("url", ""))]
 
 

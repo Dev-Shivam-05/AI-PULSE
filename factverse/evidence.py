@@ -186,8 +186,22 @@ _ALT_ATTR = re.compile(r"""\balt\s*=\s*["']([^"']*)["']""", re.I)
 _HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$", re.M)
 
 
+def _url(ref: str):
+    """urlparse, or None for a link that is no URL. A README is free text: one stray "[" in a
+    link raised "Invalid IPv6 URL" and cost the whole candidate its check (21 Dec 2026)."""
+    try:
+        return urlparse(ref)
+    except ValueError:
+        return None
+
+
 def _ext(path: str) -> str:
-    p = urlparse(path).path if "://" in path else path
+    if "://" in path:
+        u = _url(path)
+        if u is None:
+            return ""
+        path = u.path
+    p = path
     p = p.split("?")[0].split("#")[0].lower()
     m = re.search(r"\.[a-z0-9]{2,5}$", p)
     return m.group(0) if m else ""
@@ -217,7 +231,9 @@ def resolve_asset(ref: str, kind: str, ident: str) -> tuple[str, str]:
         while path.startswith("./"):
             path = path[2:]
     else:
-        u = urlparse(r)
+        u = _url(r)
+        if u is None:
+            return "", "malformed link"
         host, parts = u.netloc.lower(), [p for p in u.path.split("/") if p]
         if kind == "github" and host == "raw.githubusercontent.com" and len(parts) >= 4 \
                 and f"{parts[0]}/{parts[1]}".lower() == own:
