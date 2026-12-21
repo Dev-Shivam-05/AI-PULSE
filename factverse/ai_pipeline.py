@@ -1191,10 +1191,16 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
     used_norm = {signal_engine._norm(t) for t in used}
     ready: dict = {}
     if supply:
-        def taken(t) -> bool:           # the screens of the loop below, before a request is spent
+        def taken(t) -> str:            # the screens of the loop below, before a request is spent
             idea = str(t.get("title_idea") or "").strip()
-            return bool(not idea or too_many_failures(idea) or subject_clash(idea, recent)
-                        or signal_engine._is_used(idea, used_norm, threshold=EVERGREEN_DUP_OVERLAP))
+            clash = subject_clash(idea, recent)
+            why = ("no title" if not idea else "failed twice" if too_many_failures(idea)
+                   else f"recent subject {clash[0]!r}" if clash
+                   else "title already used" if signal_engine._is_used(
+                       idea, used_norm, threshold=EVERGREEN_DUP_OVERLAP) else "")
+            if why:
+                print(f"  ⏭️ Not measured ({why}): {idea[:70]}")
+            return why
         ideas = d["topics"] if isinstance(d["topics"], list) else []
         ideas = [t for t in ideas if isinstance(t, dict) and not taken(t)]
         covered = _read_json(USED_URLS, [])

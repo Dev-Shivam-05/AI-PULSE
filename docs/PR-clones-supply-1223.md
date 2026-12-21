@@ -5,7 +5,7 @@ Branch `feat/clones-supply-1223`, from `feat/shorts-pace-098-clones` (`c1f5884`)
 ## What changes for a channel with the switch on
 
 1. The model proposes 10 topics instead of 5. It is told about the videos made outside this pipeline.
-2. Today's screens run first (title used before, failed twice, recent subject).
+2. Today's screens run first (title used before, failed twice, recent subject); each refusal is logged.
 3. The article of the first proposal left is fetched. That is today's choice, kept ready.
 4. The proposals are scored: `log10(1 + median readers a day of the English Wikipedia article, last 30
    counted days)`. The highest one whose article the channel has not covered is chosen.
