@@ -53,7 +53,7 @@ def prewriter_gate(item: dict, ap) -> dict:
     chk = {"title": title[:120], "url": url[:300], "title_screen": True, "eligible": False,
            "grounding_chars": 0, "grounding_ok": False, "suitable": False, "term": "",
            "evidence": "", "passed": False, "qualified": False}
-    blocked, term = ap.gates.tool_refused(title)
+    blocked, term = ap.gates.item_refused(item)
     if blocked:
         chk.update(title_screen=False, term=str(term))
         return chk
@@ -111,7 +111,7 @@ def check(ranked: list, primary_url: str, ap, budget_s: float = BUDGET_S,
     # measured live 2026-11-04, three Product Hunt pages ranked ahead of a GitHub
     # repo that passes, and a cut first spent all 3 slots on them.
     others = second_candidates(ranked, primary_url)
-    able = [c for c in others if not ap.gates.tool_refused(str(c.get("title") or ""))[0]
+    able = [c for c in others if not ap.gates.item_refused(c)[0]
             and ap.tool_source_eligible(str(c.get("url") or ""))]
     cands = able[:max_candidates]
     done: list[dict] = []

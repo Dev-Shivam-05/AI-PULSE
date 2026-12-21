@@ -37,7 +37,7 @@
     "opening_repair": true,
     "repo_screen": true,
     "tool_supply_wide": true,
-    "winner_followups": true,
+    "winner_followups": false,
     "demand_rank": false,
     "demand_autocomplete": false,
     "outlier_scout": true,

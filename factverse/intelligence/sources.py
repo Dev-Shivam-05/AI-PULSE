@@ -217,7 +217,7 @@ def github_trending(days: int = 14, min_stars: int = 120, max_items: int = 15) -
             return []
         for it in r.json().get("items", []):
             name = (it.get("full_name") or "").strip()
-            if not name:
+            if not name or it.get("fork"):      # a fork is a copy of somebody's project
                 continue
             desc = (it.get("description") or "").strip()
             out.append(
@@ -302,7 +302,7 @@ def github_search(q: str, source: str, max_items: int = 50) -> list[dict]:
             return []
         for it in r.json().get("items", []):
             name = (it.get("full_name") or "").strip()
-            if not name:
+            if not name or it.get("fork"):      # a fork is a copy of somebody's project
                 continue
             desc = (it.get("description") or "").strip()
             out.append({"title": f"{name}: {desc[:90]}" if desc else name,
@@ -325,6 +325,8 @@ def github_repo(name: str) -> dict | None:
         if r.status_code != 200:
             return None
         d = r.json()
+        if d.get("fork"):
+            return None                         # a copy of somebody's project
         return {"name": str(d["full_name"]), "url": str(d["html_url"]),
                 "description": str(d.get("description") or "").strip(),
                 "published": str(d.get("created_at") or "")}

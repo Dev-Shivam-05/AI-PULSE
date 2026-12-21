@@ -12,7 +12,7 @@ import pytest
 from factverse import notify, site, state_merge as sm, tasks
 
 ROOT = Path(__file__).resolve().parents[1]
-TODAY = _dt.date.today()
+TODAY = _dt.datetime.now(_dt.timezone.utc).date()     # as the code: UTC, or 00:00-05:30 IST fails
 INP = "fixture-01.wav: 12 s of English speech"
 
 

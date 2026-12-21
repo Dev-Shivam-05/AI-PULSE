@@ -152,7 +152,7 @@ def test_fetch_tells_a_refusal_from_a_missing_channel(monkeypatch, status, url, 
 
 
 def test_the_time_box_stops_the_loop(monkeypatch):
-    clock = iter([0.0, 1.0, 91.0, 92.0])
+    clock = iter([0.0, 1.0, 1.0, 91.0, 92.0])
     monkeypatch.setattr(o.time, "monotonic", lambda: next(clock))
     res = o.scan([CH, CH2], NOW, fetch=lambda c, d: _feed(), sleep=lambda s: None)
     assert res["read"] == 1 and "time box" in res["stopped"]
@@ -220,7 +220,7 @@ def test_one_scan_per_process_and_a_failure_is_swallowed(monkeypatch):
     monkeypatch.setenv("OUTLIER_SCOUT", "1")
     monkeypatch.setattr(o, "configured_channels", lambda: [CH])
     calls = []
-    monkeypatch.setattr(o, "scan", lambda ids: calls.append(ids) or 1 / 0)
+    monkeypatch.setattr(o, "scan", lambda ids, deadline: calls.append(ids) or 1 / 0)
     assert o.tool_items() == [] and o.tool_items() == [] and len(calls) == 1
 
 

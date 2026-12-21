@@ -18,9 +18,11 @@ import time
 import xml.etree.ElementTree as ET
 
 from factverse import config as fv
+from factverse.wallclock import OutOfTime, within
 
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id="
-TIME_BOX_S = 90.0
+TIME_BOX_S = 90.0               # for the scan and the repository lookups after it, together
+MAX_LINKS = 15                  # per video: a list of 100 repos is no recommendation of any
 FEED_GAP_S = 1.0
 FEED_MAX_BYTES = 1_000_000
 BASE_MIN_AGE_DAYS = 3           # an upload counts towards the usual after 3 days
@@ -181,11 +183,11 @@ def search_channels(queries: list[str], service=None) -> list[str]:
 
 
 def scan(channel_ids: list[str], now: dt.datetime | None = None, fetch=fetch_feed,
-         sleep=time.sleep) -> dict:
+         sleep=time.sleep, deadline: float | None = None) -> dict:
     """Read every channel once inside the time box. {"read", "failed", "outliers", "stopped"}
     with the outliers best first and the probably boosted ones last."""
     now = now or dt.datetime.now(dt.timezone.utc)
-    deadline = time.monotonic() + TIME_BOX_S
+    deadline = time.monotonic() + TIME_BOX_S if deadline is None else deadline
     out = {"read": 0, "failed": 0, "outliers": [], "stopped": ""}
     ids = [c for c in dict.fromkeys(channel_ids) if c not in OWN_CHANNELS]
     for n, cid in enumerate(ids):
@@ -195,9 +197,12 @@ def scan(channel_ids: list[str], now: dt.datetime | None = None, fetch=fetch_fee
             out["stopped"] = f"time box of {TIME_BOX_S:.0f} s"
             break
         try:
-            feed = parse_feed(fetch(cid, deadline))
+            feed = parse_feed(within(deadline - time.monotonic(), fetch, cid, deadline))
             out["outliers"] += find_outliers(feed, now)
             out["read"] += 1
+        except OutOfTime:
+            out["stopped"] = f"time box of {TIME_BOX_S:.0f} s"
+            break
         except Blocked as e:
             out["stopped"] = f"YouTube refused the feed ({e})"
             break
@@ -236,15 +241,16 @@ def step_summary(text: str) -> None:
             f.write(text + "\n\n")
 
 
-def candidates(outliers: list[dict]) -> list[dict]:
+def candidates(outliers: list[dict], deadline: float | None = None) -> list[dict]:
     """Tool items for the links of the outliers that do not look boosted, best outlier first,
     through the ranker's own filters. The repository's own description supplies the title:
     nothing of the other creator's text is used."""
     from factverse.intelligence import signal_engine, sources
+    deadline = time.monotonic() + TIME_BOX_S if deadline is None else deadline
     links: dict[str, dict] = {}
     for o in outliers:
         if not o["boosted"]:
-            for url in o["links"]:
+            for url in o["links"][:MAX_LINKS]:
                 links.setdefault(signal_engine.url_key(url), {"url": url, "multiple": o["multiple"]})
     items = []
     for row in links.values():
@@ -252,7 +258,11 @@ def candidates(outliers: list[dict]) -> list[dict]:
         item = {"title": ident, "url": url, "source": SOURCE, "score": row["multiple"],
                 "published": "", "kind": "tool", "niche": "huggingface.co" in url}
         if "github.com" in url:
-            info = sources.github_repo(ident)
+            try:
+                info = within(deadline - time.monotonic(), sources.github_repo, ident)
+            except OutOfTime:
+                print(f"  ⏱️ scout: time box of {TIME_BOX_S:.0f} s used up, the remaining links are left out")
+                break
             if not info:
                 continue                # gone, private or not readable: nothing to teach
             item.update(url=info["url"], published=info["published"], about=info["description"][:400],
@@ -281,11 +291,12 @@ def tool_items() -> list[dict]:
                     print(f"  ⚠️ outlier search skipped: {type(e).__name__}")
             if not ids:
                 return []
-            res = scan(ids)
+            deadline = time.monotonic() + TIME_BOX_S
+            res = scan(ids, deadline=deadline)
             text = report(res)
             print("  🔭 " + text.replace("\n", "\n  "))
             step_summary(text)
-            _DONE["items"] = candidates(res["outliers"])
+            _DONE["items"] = candidates(res["outliers"], deadline)
         return list(_DONE["items"])
     except Exception as e:  # noqa: BLE001 - a scout must never cost the day
         print(f"  ⚠️ outlier scout skipped: {type(e).__name__}: {e}")

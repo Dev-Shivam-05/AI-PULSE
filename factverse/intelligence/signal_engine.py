@@ -37,9 +37,19 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]", " ", (s or "").lower())
 
 
+# order 1223-YTFIX S4: a search that is not AI-only (`niche` False) is gated by whole words. As
+# substrings, "ai" passed "pain" and "mail". An ending or a version number may follow ("agents",
+# "qwen4"); the names a substring used to catch inside a longer one are listed.
+_WHOLE = re.compile(r"\b(?:" + "|".join(re.escape(" ".join(_norm(k).split())) for k in KEYWORDS)
+                    + r"|chatgpt|ollama|agentic|robotics?|finetuning|fine tuning|llamacpp)(?:s|\d\w*)?\b")
+
+
 def _relevance(item: dict) -> float:
     t = " " + _norm(item.get("title", "")) + " "
-    hits = sum(1 for k in KEYWORDS if k in t)
+    if item.get("kind") == "tool" and item.get("niche") is False:
+        hits = len({m.group(0) for m in _WHOLE.finditer(re.sub(r" +", " ", t))})
+    else:
+        hits = sum(1 for k in KEYWORDS if k in t)
     rel = min(hits, 5) / 5.0
     if item.get("niche"):           # AI-native source: never gate it out
         rel = max(rel, 0.6)
@@ -70,14 +80,18 @@ def _recency_boost(published: str) -> float:
     return max(0.05, math.exp(-age_h / 72.0))  # ~3-day decay
 
 
-def _used_topics() -> set[str]:
+def _used_titles() -> list[str]:
     f = fv.BASE / "used_topics.json"
     if f.exists():
         try:
-            return {_norm(x) for x in json.loads(f.read_text(encoding="utf-8"))}
+            return [str(x) for x in json.loads(f.read_text(encoding="utf-8"))]
         except Exception:
-            return set()
-    return set()
+            return []
+    return []
+
+
+def _used_topics() -> set[str]:
+    return {_norm(x) for x in _used_titles()}
 
 
 def _used_urls() -> set[str]:
@@ -144,6 +158,61 @@ def url_key(url) -> str:
     return u[:-4] if u.endswith(".git") else u
 
 
+# order 1223-YTFIX B1: one project, however it is listed again. Endings a port, a copy or a converted
+# upload adds to the name:
+_ENDINGS = re.compile(r"(?:[-_. ]+(?:for[-_. ]+)?(?:windows|win(?:32|64)?|mac|macos|osx|linux|ubuntu|wsl|android|ios|"
+                      r"iphone|desktop|x64|x86|arm64|fork|forked|mirror|copy|clone|port|unofficial|gguf|gptq|awq|"
+                      r"mlx|onnx|exe|installer|portable))+$")
+_SITE_PAGES = {"blog", "papers", "docs", "spaces", "datasets", "collections", "topics", "orgs", "sponsors",
+               "features", "marketplace", "about", "learn", "posts"}
+_PROJECT_URL = re.compile(r"(?:github\.com|huggingface\.co)/([\w.-]+)/([\w.-]+)")
+_TITLE_REPO = re.compile(r"^\s*[\w.-]+/([\w.-]+?)(?=\s*(?::|$|\u2014|\s-\s))")
+_DERIVED = (r"(?:based on|fork(?:ed)? (?:of|from)|port(?:ed)? (?:of|from)|clone[d]? (?:of|from)|copy of|copied from|"
+            r"mirror of|rewrite of|build of|version of|wrapper (?:for|around)|gui for)\s+(?:the\s+)?(?:[\w.-]+/)?")
+
+
+def _project_name(name) -> str:
+    n = str(name or "").strip().lower()
+    n = n[:-4] if n.endswith(".git") else n
+    bare = _ENDINGS.sub("", n)
+    return re.sub(r"[-_. ]+", "", bare or n)
+
+
+def project_key(url) -> str:
+    """The project behind a GitHub or Hugging Face address: the repository name in lower case, without
+    its owner, separators and platform endings. "" for every other page."""
+    m = _PROJECT_URL.match(url_key(url))
+    return _project_name(m.group(2)) if m and m.group(1) not in _SITE_PAGES else ""
+
+
+def made_projects(titles, urls) -> set[str]:
+    """The projects of the used lists: from their addresses, and from titles that start "owner/name"."""
+    out = {project_key(u) for u in urls}
+    for t in titles:
+        m = _TITLE_REPO.match(str(t or ""))
+        if m:
+            out.add(_project_name(m.group(1)))
+    return {k for k in out if len(k) >= 3}
+
+
+def already_made(item: dict, made: set[str]) -> str:
+    """The made project this item is again (same name, a port, a copy, another site, or a description
+    that says so), or ""."""
+    key = project_key(item.get("url"))
+    if not key:
+        return ""
+    if key in made:
+        return key
+    if item.get("kind") == "tool":
+        text = f"{item.get('title') or ''} {item.get('about') or ''}".lower()
+        for m in re.finditer(_DERIVED + r"([\w.-]+(?: [\w.-]+)?)", text):
+            words = m.group(1).split()
+            for name in (" ".join(words), words[0]):
+                if _project_name(name.strip(".")) in made:
+                    return _project_name(name.strip("."))
+    return ""
+
+
 def rank(limit: int = 10) -> list[dict]:
     """Return the top `limit` content candidates, each with a 0..100 fit_score."""
     candidates = sources.gather_all()
@@ -174,6 +243,7 @@ def score(candidates: list[dict]) -> list[dict]:
     """Drop off-niche and already covered items; the rest with a 0..100 fit_score, best first."""
     used = _used_topics()
     used_urls = _used_urls()
+    made = made_projects(_used_titles(), used_urls)
 
     # Normalize source strength WITHIN each feed so a 300-point HN story doesn't
     # bury every arXiv paper and blog post (different scales per source).
@@ -201,6 +271,10 @@ def score(candidates: list[dict]) -> list[dict]:
             continue                       # already covered (title match)
         if (c.get("url") or "").strip().rstrip("/") in used_urls:
             continue                       # already covered (same article, new headline)
+        again = already_made(c, made)
+        if again:
+            print(f"  ⏭️ Already made as {again!r}: {title[:80]}")
+            continue                       # the same project under another address
         seen.add(key)
 
         src = c.get("source", "?")
