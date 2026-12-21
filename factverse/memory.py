@@ -35,7 +35,7 @@ TOOLS_INDEX = fv.STATE / "tools_index.json"
 # --- locked by the 2026-11-04 review (round 3 §5, round 4 Rank 2) -----------------
 FOLLOWUP_MIN_VIEWS = 50          # attributed search views of one query family ...
 FOLLOWUP_WINDOW_DAYS = 28        # ... in the last 28 days, never lifetime
-FOLLOWUP_COOLDOWN_DAYS = 14      # per family
+FOLLOWUP_COOLDOWN_DAYS = 14      # per parent video and per project (1223-YTFIX B3)
 COOLDOWN_EXEMPT = ("correction", "material_change")
 AGE_BANDS = ((1, 7), (8, 14), (15, 28), (29, 56))       # search-longevity cohorts
 PERF_SPANS = (("72h", 3), ("7d", 7), ("28d", 28))       # performance snapshots
@@ -327,17 +327,34 @@ def _published_rows(rows) -> dict[str, dict]:
     return out
 
 
-def last_followup(rows, family: str) -> dt.date | None:
-    """Newest PUBLISHED follow-up of this family (the cooldown clock). Read from
-    the ledger, so the cooldown needs no state file of its own."""
+def last_followup(rows, family: str, parent: str = "", source_url: str = "",
+                  index: dict | None = None) -> dt.date | None:
+    """Newest PUBLISHED video of this subject (the cooldown clock): the parent video itself, any
+    follow-up of it, any video on the same project, or a follow-up of this search family. Per family
+    alone, one repo got four videos on four days (1223-RVYT B3). Read from the ledger, so the
+    cooldown needs no state file of its own."""
+    from factverse.intelligence.signal_engine import project_key
+    index, project = index or {}, project_key(source_url)
     last = None
     for r in rows:
-        if (isinstance(r, dict) and r.get("status") == "PUBLISHED"
-                and norm_query(r.get("followup_family")) == family and family):
+        if not isinstance(r, dict) or r.get("status") != "PUBLISHED":
+            continue
+        vid = learn.video_id(r.get("youtube_url")) or ""
+        src = r.get("source_url") or (index.get(vid) or {}).get("source_url")
+        if ((family and norm_query(r.get("followup_family")) == family)
+                or (parent and parent in (vid, r.get("followup_parent")))
+                or (project and project_key(src) == project)):
             d = learn._date(r.get("publish_at")) or learn._date(r.get("timestamp"))
             if d and (last is None or d > last):
                 last = d
     return last
+
+
+def asked_questions(rows, parent: str) -> set[str]:
+    """Questions a published follow-up of this parent has already answered."""
+    return {norm_query(q) for r in rows if isinstance(r, dict) and r.get("status") == "PUBLISHED"
+            and parent and r.get("followup_parent") == parent
+            for q in (r.get("followup_question"), r.get("question_answered")) if q}
 
 
 def evidence_probe(item) -> tuple[str, dict | None]:
@@ -386,7 +403,8 @@ def evaluate_followups(rows, terms_snap, today: dt.date, probe=evidence_probe,
             ev["status"] = "stale_window"      # never lifetime, never an old 28 days
             continue
         row = pub.get(f["parent"]) or {}
-        qs = coerce_questions(row.get("questions_open"))
+        done = asked_questions(rows, f["parent"])
+        qs = [q for q in coerce_questions(row.get("questions_open")) if norm_query(q) not in done]
         if not qs:
             ev["status"] = "no_open_question"
             continue
@@ -397,7 +415,7 @@ def evaluate_followups(rows, terms_snap, today: dt.date, probe=evidence_probe,
             continue
         ev["source_url"] = src
         ev["tool"] = str((index.get(f["parent"]) or {}).get("tool") or entity_of(src) or f["name"])
-        last = last_followup(rows, fam)
+        last = last_followup(rows, fam, f["parent"], src, index)
         reason = exempt.get(fam)
         if (last and (today - last).days < FOLLOWUP_COOLDOWN_DAYS
                 and reason not in COOLDOWN_EXEMPT):

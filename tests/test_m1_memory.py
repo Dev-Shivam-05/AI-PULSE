@@ -630,7 +630,8 @@ def _m1_ap(pages=None, unsuitable=(), hang=None):
         hit = next((t for t in unsuitable if t in title.lower() or t in text.lower()), None)
         return (bool(hit), hit or "")
     return types.SimpleNamespace(
-        gates=types.SimpleNamespace(tool_unsuitable=tool_unsuitable, tool_refused=tool_unsuitable),
+        gates=types.SimpleNamespace(tool_unsuitable=tool_unsuitable, tool_refused=tool_unsuitable,
+                                    item_refused=lambda c: tool_unsuitable(c["title"])),
         tool_source_eligible=ap.tool_source_eligible, _hf_readme_url=ap._hf_readme_url,
         _gh_readme_url=ap._gh_readme_url, fetch_text=fetch,
         TOOL_README_FETCH=ap.TOOL_README_FETCH, TOOL_GROUNDING_MIN=ap.TOOL_GROUNDING_MIN)

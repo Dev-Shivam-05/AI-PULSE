@@ -33,11 +33,13 @@ def on(monkeypatch, tmp_path):
     runs.write_text(json.dumps(_row(VID, "2026-12-15")) + "\n", encoding="utf-8")
     stats.write_text(json.dumps({"ledger_headers": ["video", "views", "averageViewDuration"],
                                  "ledger_videos": [[VID, 2525, 60]]}) + "\n", encoding="utf-8")
-    monkeypatch.setattr(w.signal_engine, "_used_topics", lambda: set())
-    monkeypatch.setattr(w.signal_engine, "_used_urls", lambda: {"https://github.com/acme/covered"})
+    monkeypatch.setattr(w.signal_engine, "_used_titles", lambda: [])
+    monkeypatch.setattr(w.signal_engine, "_used_urls", lambda: {"https://github.com/acme/covered",
+                                                                "https://github.com/acme/gpu-unlock"})
     calls = []
     results = [_found("acme/gpu-unlock", 9000), _found("bo/gpu-unlock-win", 60),
-               _found("acme/covered", 800), _found("cy/gpu-unlock-mac", 700)]
+               _found("acme/covered", 800), _found("cy/gpu-unlock-mac", 700),
+               _found("di/gpu-toolbox", 70), _found("ed/unlock-panel", 900)]
     monkeypatch.setattr(w.sources, "github_search",
                         lambda q, source, n=50: calls.append(q) or list(results))
     return {"runs": runs, "stats": stats, "calls": calls, "results": results}
@@ -62,10 +64,10 @@ def test_a_winner_without_a_repo_is_skipped():
     assert w.newest_winner([row], _views(**{VID: 900}), DAY) is None
 
 
-def test_winner_and_covered_repos_are_excluded_most_stars_first(on, capsys):
+def test_the_winner_its_ports_and_covered_repos_are_excluded_most_stars_first(on, capsys):
     got = w.items(DAY, on["runs"], on["stats"])
     assert on["calls"] == ["gpu unlock in:name,description stars:>50"]
-    assert [c["url"].split("/")[-1] for c in got] == ["gpu-unlock-mac", "gpu-unlock-win"]
+    assert [c["url"].split("/")[-1] for c in got] == ["unlock-panel", "gpu-toolbox"]
     assert all(c["kind"] == "tool" and c["source"] == "winner/related" for c in got)
     assert VID in capsys.readouterr().out
 
