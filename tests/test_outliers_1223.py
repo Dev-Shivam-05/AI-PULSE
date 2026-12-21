@@ -129,6 +129,28 @@ def test_a_refusal_stops_the_loop():
     assert calls == [CH] and "refused" in res["stopped"]
 
 
+@pytest.mark.parametrize("status,url,blocked", [
+    (403, o.FEED, True), (429, o.FEED, True), (200, "https://accounts.google.com/signin", True), (404, o.FEED, False)])
+def test_fetch_tells_a_refusal_from_a_missing_channel(monkeypatch, status, url, blocked):
+    import requests
+
+    class R:
+        status_code = status
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    R.url = url
+    monkeypatch.setattr(requests, "get", lambda *a, **k: R())
+    if blocked:
+        with pytest.raises(o.Blocked):
+            o.fetch_feed(CH, 1e18)
+    else:
+        assert o.fetch_feed(CH, 1e18) == ""
+
+
 def test_the_time_box_stops_the_loop(monkeypatch):
     clock = iter([0.0, 1.0, 91.0, 92.0])
     monkeypatch.setattr(o.time, "monotonic", lambda: next(clock))

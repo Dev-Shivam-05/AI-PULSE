@@ -52,7 +52,7 @@ _NOT_OWNER = {
 
 
 class Blocked(Exception):
-    """YouTube refused automated reading (429 or a sign-in page): stop, do not try the next one."""
+    """YouTube refused automated reading (403, 429 or a sign-in page): stop, do not try the next one."""
 
 
 # --------------------------------------------------------------- reading a feed
@@ -61,7 +61,7 @@ def fetch_feed(channel_id: str, deadline: float) -> str:
     import requests
     with requests.get(FEED + channel_id, stream=True, timeout=10,
                       headers={"User-Agent": "Mozilla/5.0 (compatible; feed reader)"}) as r:
-        if r.status_code == 429 or "accounts.google.com" in r.url:
+        if r.status_code in (403, 429) or "accounts.google.com" in r.url:
             raise Blocked(f"HTTP {r.status_code}")
         if r.status_code != 200:
             return ""
