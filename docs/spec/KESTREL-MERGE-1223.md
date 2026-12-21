@@ -162,12 +162,13 @@ Claude Code. Licence / stars / last commit from the GitHub pages and API.
 | [stable-ts](https://github.com/jianfch/stable-ts) | MIT | local | 30 May 2026, archived / 2,293 | no | aligns a known script to audio | not needed: `captions.correct_words` already does this |
 | [whisperX](https://github.com/m-bain/whisperX) | BSD-2 | local | 21 Nov 2026 / 27,025 | no | forced-alignment word timings | not needed |
 | [shrike](https://github.com/evogr1/shrike) | MIT | Linux VM, Workspace account | 27 Nov 2026 / 0 | no | Search Console archive; measures a fix against untouched control pages | not YouTube |
-| [videotool](https://github.com/evogr1/videotool) | none | - | empty repository | - | nothing | - |
-| [willrun](https://github.com/evogr1/willrun) | none | - | 15 Jun 2025 / 0 | - | recruitment landing page, unrelated | - |
+| [videotool](https://github.com/evogr1/videotool) | none | - | empty repository | no (nothing to run) | nothing | - |
+| [willrun](https://github.com/evogr1/willrun) | none | - | 15 Jun 2025 / 0 | no | recruitment landing page, unrelated | - |
 | [Katran](https://solodac.com/katran) | not stated, no source | "free", uses your Claude Code plan | unverified | **yes** | word-synced captions, approve-then-autopilot | fails the constraint: ideas only |
 
 Paid, comparison only: [1of10](https://1of10.com/pricing) from $15/month, [vidIQ](https://vidiq.com/pricing)
 Boost $199/year, [ViewStats](https://www.viewstats.com/plans) Business from $249/month.
+All three are hosted web products: Claude Code **no**, but paid, so excluded.
 
 **Policy risk (checked in the [Developer Policies](https://developers.google.com/youtube/terms/developer-policies)):**
 statistics fetched without the channel owner's authorisation must not be stored over 30 days (III.E.4);
