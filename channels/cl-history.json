@@ -2,6 +2,15 @@
   "explainers": true,
   "_about": "Clone 2: history documentary explainers. AI = Groq (free tier, OpenAI-compatible).",
   "clone_lane": "explainer",
+  "topic_supply": true,
+  "made_topics": [
+    {"title": "Silk Road History: How a 6,400 km Relay of Traders Really Worked", "articles": ["Silk Road"], "video": "2E0BX0pejzQ", "date": "2026-12-05"},
+    {"title": "How Was the Great Pyramid Built? What the Evidence Shows", "articles": ["Great Pyramid of Giza", "Egyptian pyramids", "Egyptian pyramid construction techniques", "Giza pyramid complex"], "video": "b1df8Y-PWo8", "date": "2026-12-06"},
+    {"title": "Why Did the Western Roman Empire Fall? The Chain of Causes to 476", "articles": ["Fall of the Western Roman Empire", "Western Roman Empire"], "video": "bSrdP90mT8U", "date": "2026-12-09"},
+    {"title": "How Does the Antikythera Mechanism Work?", "articles": ["Antikythera mechanism"], "video": "ZEE_CaDWdLc", "date": "2026-12-11"},
+    {"title": "How Did Roman Aqueducts Work? Gravity, Arches and Siphons", "articles": ["Roman aqueduct"], "video": "VO8M36594MA", "date": "2026-12-13"},
+    {"title": "How Was the Great Wall of China Built? Earth, Reeds, Brick", "articles": ["Great Wall of China", "History of the Great Wall of China"], "video": "k8a78ptxdCw", "date": "2026-12-16"}
+  ],
   "tts_provider": "edge",
   "voice_rate": "+0%",
   "shorts_per_day": 2,

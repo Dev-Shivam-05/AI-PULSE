@@ -2,6 +2,15 @@
   "explainers": true,
   "_about": "Clone 3: how-the-world-works explainers (geography, trade, infrastructure, energy). AI = the self-hosted Qwen on Ollama (AAZIKO_OLLAMA_URL); OpenRouter free as fallback because that server may go offline.",
   "clone_lane": "explainer",
+  "topic_supply": false,
+  "made_topics": [
+    {"title": "Aswan High Dam Explained: How It Traps the Nile's Sediment", "articles": ["Aswan Dam", "Aswan High Dam"], "video": "jycT3q_2-B4", "date": "2026-12-05"},
+    {"title": "How Does a Dam Make Electricity? Hoover Dam Explained", "articles": ["Hoover Dam", "Hydroelectricity"], "video": "5Barqlu-o4w", "date": "2026-12-06"},
+    {"title": "How Does the Panama Canal Work? The Water Staircase Explained", "articles": ["Panama Canal", "Panama Canal locks"], "video": "DRDnhHX08-U", "date": "2026-12-09"},
+    {"title": "How Do Ocean Ships Reach the Great Lakes? The St. Lawrence Seaway", "articles": ["St. Lawrence Seaway", "Great Lakes Waterway"], "video": "VQaV96IYzVc", "date": "2026-12-11"},
+    {"title": "Why Can't Big Ships Use the Corinth Canal?", "articles": ["Corinth Canal"], "video": "OIP1TSkP8gQ", "date": "2026-12-13"},
+    {"title": "How Does Water Get to Your House? From River to Tap", "articles": ["Water supply network", "Water supply", "Water tower"], "video": "5V_6gpdxahw", "date": "2026-12-16"}
+  ],
   "tts_provider": "edge",
   "voice_rate": "+0%",
   "shorts_per_day": 2,

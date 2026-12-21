@@ -194,6 +194,15 @@ def release_after(gate_dir: Path, url) -> None:
         print(f"  ⚠️ release step failed ({type(e).__name__}: {str(e)[:200]}) — private")
 
 
+def remember() -> None:
+    """Rewrite this channel's memory from its own records (switch `topic_supply`). Never raises."""
+    try:
+        from factverse import clone_memory
+        clone_memory.main()
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ channel memory not updated ({type(e).__name__})")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="render + upload one clone video")
     ap.add_argument("channel", choices=CLONES)
@@ -252,12 +261,14 @@ def main(argv=None) -> int:
             lambda: pipeline.run(publish=True, force_format="evergreen"),
             lambda: (pipeline.learn.read_runs(pipeline.RUNS_LOG) or [{}])[-1].get("status"))
         if not res:
+            remember()
             return 1
         print("  RESULT " + json.dumps(
             {"channel": cid, "mode": mode, "status": res.get("status"),
              "youtube_url": res.get("youtube_url"), "shorts": res.get("youtube_shorts")},
             ensure_ascii=False, default=str))
         release_after(fv.OUTPUT / "gate", res.get("youtube_url"))
+        remember()
         return 0
     finally:
         LOCK.unlink(missing_ok=True)

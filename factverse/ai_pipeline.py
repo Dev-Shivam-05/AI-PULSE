@@ -44,7 +44,9 @@ import requests
 from factverse import config as fv
 from factverse import llm
 from factverse import sources
+from factverse import clone_memory
 from factverse import clone_ops
+from factverse import clone_topics
 from factverse import clone_gate
 from factverse import clone_short
 from factverse import watch_next
@@ -1160,12 +1162,19 @@ def pick_evergreen_topic(signals: list[dict]) -> dict | None:
     wiki_field = (',"wikipedia_title":"the exact English Wikipedia article that covers it"'
                   if CLONE_LANE else "")
     brief = str(fv.setting("topic_brief", "") or "")
+    # order 1223-YTCLONES, per channel (`topic_supply`): more proposals, the videos made outside this
+    # pipeline named as covered, and the channel's own lessons; then what people read most goes first
+    supply = bool(CLONE_LANE) and clone_topics.enabled()
+    n_ideas, lessons = 5, ""
+    if supply:
+        n_ideas, lessons = clone_topics.PROPOSALS, clone_memory.prompt_block()
+        used = [str(r.get("title") or "") for r in clone_topics.made_rows()] + used
     prompt = f"""You are the strategist for {fv.CHANNEL_NAME}, an {NICHE} education YouTube channel.
 
 Current {'AI news themes' if not CLONE_LANE else 'subject areas'} (for relevance only): {themes}
 ALREADY COVERED (never repeat or near-repeat): {"; ".join(t[:60] for t in used)}{avoid}
-{brief}
-Propose 5 EVERGREEN video topics {NICHE_AUDIENCE} actively SEARCHES for — "how does X
+{brief}{lessons}
+Propose {n_ideas} EVERGREEN video topics {NICHE_AUDIENCE} actively SEARCHES for — "how does X
 actually work", "why is X such a big deal", "what happens when X", "X vs Y, honestly". They must
 stay accurate and interesting for at least a year (no ephemeral version-number news). Favor
 topics with a built-in curiosity gap and real search volume.
@@ -1180,6 +1189,17 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
     # engine already applies to headlines — a re-worded topic is the same video,
     # which is how two near-identical uploads happened once before.
     used_norm = {signal_engine._norm(t) for t in used}
+    ready: dict = {}
+    if supply:
+        def taken(t) -> bool:           # the screens of the loop below, before a request is spent
+            idea = str(t.get("title_idea") or "").strip()
+            return bool(not idea or too_many_failures(idea) or subject_clash(idea, recent)
+                        or signal_engine._is_used(idea, used_norm, threshold=EVERGREEN_DUP_OVERLAP))
+        ideas = d["topics"] if isinstance(d["topics"], list) else []
+        ideas = [t for t in ideas if isinstance(t, dict) and not taken(t)]
+        covered = _read_json(USED_URLS, [])
+        ready = clone_topics.ground_first(ideas, covered, sources.wiki_extract)
+        d["topics"] = clone_memory.failed_last(clone_topics.order(ideas, covered), subject_terms)
     for t in d["topics"]:
         if not isinstance(t, dict):
             continue
@@ -1195,7 +1215,7 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
             if CLONE_LANE:
                 # v3-CL: a clone states only what a source states. The article text
                 # becomes the grounding, so the fact-check gate runs on every video.
-                text, url = sources.wiki_extract(str(t.get("wikipedia_title") or idea))
+                text, url = ready.get(idea) or sources.wiki_extract(str(t.get("wikipedia_title") or idea))
                 if not text:
                     print(f"  ⏭️ Evergreen {idea[:60]!r}: no Wikipedia article to ground it — skipped.")
                     continue
@@ -1222,7 +1242,7 @@ YouTube channel. Write a TIMELESS, search-optimized explainer.{(' ' + voice) if 
 TOPIC: {topic['title_idea']}
 SEARCH QUESTION IT MUST FULLY ANSWER: {topic.get('search_question', topic['title_idea'])}
 ANGLE: {topic.get('angle', '')}
-
+{clone_memory.prompt_block() if CLONE_LANE else ''}
 TIMELESSNESS RULES:
 - This video must still be accurate and satisfying in one year. NEVER use these words:
   {", ".join(_BANNED_DATED)}. No "recently", no specific product versions unless essential.

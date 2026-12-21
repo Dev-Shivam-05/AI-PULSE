@@ -2,6 +2,15 @@
   "explainers": true,
   "_about": "Clone 1: space & astronomy explainers. AI = Gemini (its own Google project key).",
   "clone_lane": "explainer",
+  "topic_supply": false,
+  "made_topics": [
+    {"title": "What If Earth Passed Through a Nebula? What Physics Actually Predicts", "articles": ["Nebula"], "video": "-X_LM1gFEm4", "date": "2026-12-05"},
+    {"title": "How Do Black Holes Form? From Dying Star to Event Horizon", "articles": ["Black hole", "Stellar black hole", "Event horizon"], "video": "KOJcu3nFLnE", "date": "2026-12-06"},
+    {"title": "Why Pluto Is Not a Planet Anymore: The 2006 Vote Explained", "articles": ["Pluto", "IAU definition of planet", "Dwarf planet"], "video": "3bmqfrEhDfg", "date": "2026-12-09"},
+    {"title": "Why Is Venus So Hot? The Runaway Greenhouse Explained", "articles": ["Venus", "Atmosphere of Venus", "Runaway greenhouse effect"], "video": "BHpzvGAJnkM", "date": "2026-12-11"},
+    {"title": "What Happens If You Fall Into Jupiter? The Descent, Layer by Layer", "articles": ["Jupiter", "Atmosphere of Jupiter"], "video": "6Er0lvaYiuQ", "date": "2026-12-13"},
+    {"title": "How Did the Moon Form? The Giant Impact and Its Open Questions", "articles": ["Giant-impact hypothesis", "Origin of the Moon", "Theia (hypothetical planet)"], "video": "4SVQNtHknDE", "date": "2026-12-16"}
+  ],
   "tts_provider": "edge",
   "voice_rate": "+0%",
   "shorts_per_day": 2,
