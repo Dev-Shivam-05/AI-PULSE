@@ -7334,5 +7334,51 @@
     ],
     "format": "roundup",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-21T09:37:39.858380",
+    "title": "AI Image Understanding: Pixels to Perception",
+    "description": "How does AI see images? Dive into the fascinating world of computer vision and understand how machines interpret pixels to recognize objects and grasp visual information. We break down the complex process, demystifying AI's ability to 'see' beyond simple detection. Learn how algorithms analyze patterns, identify features, and build a contextual understanding of the visual world, transforming raw data into meaningful insights. This isn't just about identifying cats in photos; it's about enabling machines to truly comprehend what they're looking at, powering everything from autonomous vehicles to medical diagnostics. Prepare to see images through a new, artificial lens.\n#AI #ComputerVision #MachineLearning\nSubscribe to ToolDojo.\n\nChapters:\n0:00 Image Data Explained\n0:47 Feature Combination\n1:39 AI Training Process\n2:39 Pixel Labeling\n3:42 Real World AI\n\n▶ Watch next: https://youtube.com/watch?v=xcDc1IcGCdY",
+    "tags": [
+      "AI",
+      "Computer Vision",
+      "Machine Learning",
+      "Artificial Intelligence",
+      "Deep Learning",
+      "Image Recognition",
+      "Object Detection",
+      "AI Explained",
+      "Tech Tutorial",
+      "Data Science",
+      "ai news",
+      "tech news",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/AI_Image_Understanding_Pixels_to_Perception_20261221_091720_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261221_092358.mp4",
+      "output/shorts/short_2_20261221_092525.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261221_092221.jpg",
+    "youtube_url": "https://youtube.com/watch?v=b2dVWMRZvd0",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=l6F4ooweXPc",
+      "https://youtube.com/watch?v=16rNuXkd76Q"
+    ],
+    "shorts_meta": [
+      {
+        "title": "How AI sees images: Pixels to understanding #Shorts",
+        "description": "This short clip demonstrates the process of AI image understanding, starting from raw pixel data to generating meaningful perceptions. It illustrates the fundamental steps involved in how artificial intelligence interprets visual information.",
+        "instagram_caption": "🧠 Ever wondered how AI 'sees'? This short explains the journey from pixels to perception. Discover the foundational steps of AI image understanding. Follow @tooldojo!\n#AI #ImageRecognition #ComputerVision #MachineLearning #DeepLearning #ArtificialIntelligence #Tech #Innovation #AIexplained #VisualAI #DataScience #NeuralNetworks #AItechnology #HowItWorks #FutureTech #AICore #Perception #AIdevelopment #TechExplained #DigitalArt"
+      },
+      {
+        "title": "AI image processing: Pixels to perception #Shorts",
+        "description": "This clip visualizes the transformation of raw pixel data into an AI's perceived understanding of an image. It highlights the essential stages of processing that enable AI to make sense of visual input.",
+        "instagram_caption": "🖼️ See how AI turns basic pixels into complex understanding. This short breaks down the AI image processing pipeline. Get a glimpse into the world of visual AI. Follow @tooldojo!\n#AI #ImageProcessing #ComputerVision #MachineLearning #DeepLearning #ArtificialIntelligence #Tech #Innovation #AIexplained #VisualAI #DataScience #NeuralNetworks #AItechnology #HowItWorks #FutureTech #AICore #Processing #AIdevelopment #TechExplained #DigitalWorld"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]

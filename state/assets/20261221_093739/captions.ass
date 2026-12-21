@@ -1,0 +1,214 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.30,Live,,0,0,0,{\k18}One {\k48}photo {\k32}holds {\k32}over
+Dialogue: 0,0:00:01.30,0:00:02.68,Live,,0,0,0,{\k46}10 {\k32}million {\k38}pieces {\k22}of
+Dialogue: 0,0:00:02.68,0:00:04.14,Live,,0,0,0,{\k28}info {\k38}{\k20}but {\k40}we {\k20}get
+Dialogue: 0,0:00:04.14,0:00:04.74,Live,,0,0,0,{\k16}what {\k16}it {\k16}is {\k12}in
+Dialogue: 0,0:00:04.74,0:00:06.14,Live,,0,0,0,{\k10}a {\k18}split {\k40}second {\k56}{\k16}How
+Dialogue: 0,0:00:06.14,0:00:07.16,Live,,0,0,0,{\k8}do {\k30}machines {\k34}that {\k30}only
+Dialogue: 0,0:00:07.16,0:00:08.28,Live,,0,0,0,{\k20}see {\k38}numbers {\k32}get {\k22}that
+Dialogue: 0,0:00:08.28,0:00:09.74,Live,,0,0,0,{\k40}same {\k36}or {\k34}even {\k36}better
+Dialogue: 0,0:00:09.74,0:00:11.24,Live,,0,0,0,{\k38}level {\k14}of {\k28}visual {\k60}understanding
+Dialogue: 0,0:00:11.66,0:00:12.86,Live,,0,0,0,{\k42}It {\k14}all {\k28}starts {\k36}with
+Dialogue: 0,0:00:12.86,0:00:13.28,Live,,0,0,0,{\k32}pixels
+Dialogue: 0,0:00:13.90,0:00:15.06,Live,,0,0,0,{\k32}Every {\k36}image {\k24}is {\k24}just
+Dialogue: 0,0:00:15.06,0:00:16.02,Live,,0,0,0,{\k18}a {\k30}grid {\k24}of {\k24}tiny
+Dialogue: 0,0:00:16.02,0:00:17.08,Live,,0,0,0,{\k24}dots {\k30}with {\k14}a {\k38}specific
+Dialogue: 0,0:00:17.08,0:00:18.36,Live,,0,0,0,{\k34}color {\k36}value {\k30}{\k16}For {\k12}a
+Dialogue: 0,0:00:18.36,0:00:19.70,Live,,0,0,0,{\k36}computer {\k38}{\k16}this {\k18}is {\k26}raw
+Dialogue: 0,0:00:19.70,0:00:21.34,Live,,0,0,0,{\k36}data {\k28}{\k8}a {\k48}huge {\k44}spreadsheet
+Dialogue: 0,0:00:21.34,0:00:22.96,Live,,0,0,0,{\k20}of {\k26}numbers {\k56}{\k36}To {\k24}handle
+Dialogue: 0,0:00:22.96,0:00:24.76,Live,,0,0,0,{\k24}this {\k46}numerical {\k42}chaos {\k56}{\k12}AI
+Dialogue: 0,0:00:24.76,0:00:26.54,Live,,0,0,0,{\k46}uses {\k26}a {\k84}Convolutional {\k22}Neural
+Dialogue: 0,0:00:26.54,0:00:28.58,Live,,0,0,0,{\k44}Network {\k32}or {\k42}CNN {\k58}{\k28}Think
+Dialogue: 0,0:00:28.58,0:00:29.18,Live,,0,0,0,{\k12}of {\k10}it {\k24}as {\k14}a
+Dialogue: 0,0:00:29.18,0:00:30.66,Live,,0,0,0,{\k38}multi {\k36}layered {\k28}filter {\k46}system
+Dialogue: 0,0:00:30.66,0:00:31.52,Live,,0,0,0,{\k32}meant {\k18}to {\k14}pull {\k22}out
+Dialogue: 0,0:00:31.52,0:00:32.78,Live,,0,0,0,{\k30}meaning {\k40}step {\k18}by {\k28}step
+Dialogue: 0,0:00:33.14,0:00:34.32,Live,,0,0,0,{\k46}The {\k24}first {\k30}layers {\k18}of
+Dialogue: 0,0:00:34.32,0:00:35.26,Live,,0,0,0,{\k8}a {\k28}CNN {\k44}act {\k14}like
+Dialogue: 0,0:00:35.26,0:00:37.10,Live,,0,0,0,{\k34}simple {\k36}edge {\k40}detectors {\k34}{\k40}They
+Dialogue: 0,0:00:37.10,0:00:37.96,Live,,0,0,0,{\k26}scan {\k18}the {\k24}image {\k18}for
+Dialogue: 0,0:00:37.96,0:00:39.68,Live,,0,0,0,{\k32}basic {\k40}lines {\k44}{\k28}curves {\k22}{\k6}and
+Dialogue: 0,0:00:39.68,0:00:41.38,Live,,0,0,0,{\k34}color {\k54}gradients {\k40}{\k30}It's {\k12}like
+Dialogue: 0,0:00:41.38,0:00:42.40,Live,,0,0,0,{\k16}a {\k26}kid {\k36}learning {\k24}to
+Dialogue: 0,0:00:42.40,0:00:43.54,Live,,0,0,0,{\k28}draw {\k24}by {\k36}starting {\k26}with
+Dialogue: 0,0:00:43.54,0:00:44.12,Live,,0,0,0,{\k16}just {\k32}lines
+Dialogue: 0,0:00:44.92,0:00:45.70,Live,,0,0,0,{\k16}As {\k18}the {\k20}data {\k24}moves
+Dialogue: 0,0:00:45.70,0:00:47.20,Live,,0,0,0,{\k32}deeper {\k42}{\k12}these {\k34}simple {\k30}features
+Dialogue: 0,0:00:47.20,0:00:49.24,Live,,0,0,0,{\k44}combine {\k58}{\k38}Edges {\k14}form {\k40}shapes
+Dialogue: 0,0:00:49.44,0:00:51.00,Live,,0,0,0,{\k28}shapes {\k32}form {\k40}textures {\k30}{\k26}and
+Dialogue: 0,0:00:51.00,0:00:52.08,Live,,0,0,0,{\k40}textures {\k36}start {\k18}to {\k14}look
+Dialogue: 0,0:00:52.08,0:00:53.20,Live,,0,0,0,{\k18}like {\k32}parts {\k18}of {\k34}objects
+Dialogue: 0,0:00:53.42,0:00:54.50,Live,,0,0,0,{\k16}like {\k14}a {\k18}wheel {\k48}{\k12}an
+Dialogue: 0,0:00:54.50,0:00:55.50,Live,,0,0,0,{\k20}eye {\k32}{\k10}or {\k14}a {\k14}leaf
+Dialogue: 0,0:00:56.10,0:00:57.50,Live,,0,0,0,{\k50}This {\k16}is {\k26}called {\k48}feature
+Dialogue: 0,0:00:57.50,0:00:59.24,Live,,0,0,0,{\k48}extraction {\k42}{\k20}The {\k24}AI {\k40}isn't
+Dialogue: 0,0:00:59.24,0:01:00.50,Live,,0,0,0,{\k16}just {\k24}seeing {\k32}pixels {\k44}anymore
+Dialogue: 0,0:01:00.84,0:01:01.76,Live,,0,0,0,{\k20}It's {\k28}learning {\k20}to {\k24}spot
+Dialogue: 0,0:01:01.76,0:01:03.66,Live,,0,0,0,{\k72}hierarchical {\k36}features {\k38}{\k24}going {\k20}from
+Dialogue: 0,0:01:03.66,0:01:04.76,Live,,0,0,0,{\k14}the {\k18}most {\k40}basic {\k38}to
+Dialogue: 0,0:01:04.76,0:01:05.50,Live,,0,0,0,{\k10}the {\k20}most {\k34}complex
+Dialogue: 0,0:01:06.24,0:01:07.26,Live,,0,0,0,{\k28}But {\k42}here {\k20}is {\k12}the
+Dialogue: 0,0:01:07.26,0:01:08.86,Live,,0,0,0,{\k24}issue {\k50}{\k22}raw {\k28}pixel {\k36}data
+Dialogue: 0,0:01:08.86,0:01:10.24,Live,,0,0,0,{\k34}isn't {\k22}enough {\k50}{\k10}The {\k22}same
+Dialogue: 0,0:01:10.24,0:01:11.50,Live,,0,0,0,{\k38}object {\k28}can {\k16}look {\k44}totally
+Dialogue: 0,0:01:11.50,0:01:12.72,Live,,0,0,0,{\k36}different {\k36}based {\k12}on {\k28}lighting
+Dialogue: 0,0:01:13.00,0:01:14.62,Live,,0,0,0,{\k22}angle {\k18}{\k6}and {\k40}occlusion {\k52}{\k24}So
+Dialogue: 0,0:01:14.62,0:01:15.74,Live,,0,0,0,{\k36}how {\k18}does {\k20}AI {\k38}learn
+Dialogue: 0,0:01:15.74,0:01:16.64,Live,,0,0,0,{\k18}to {\k22}spot {\k18}a {\k22}cat
+Dialogue: 0,0:01:16.84,0:01:17.70,Live,,0,0,0,{\k18}whether {\k20}it's {\k26}sleeping {\k22}in
+Dialogue: 0,0:01:17.70,0:01:19.04,Live,,0,0,0,{\k12}the {\k22}sun {\k56}or {\k44}peeking
+Dialogue: 0,0:01:19.04,0:01:19.82,Live,,0,0,0,{\k12}from {\k22}behind {\k12}a {\k22}chair
+Dialogue: 0,0:01:20.48,0:01:21.42,Live,,0,0,0,{\k24}This {\k18}is {\k18}where {\k34}training
+Dialogue: 0,0:01:21.42,0:01:23.44,Live,,0,0,0,{\k36}data {\k30}is {\k54}critical {\k82}AI
+Dialogue: 0,0:01:23.44,0:01:24.68,Live,,0,0,0,{\k40}models {\k22}are {\k20}fed {\k42}millions
+Dialogue: 0,0:01:24.68,0:01:26.26,Live,,0,0,0,{\k30}of {\k30}labeled {\k42}images {\k46}{\k10}A
+Dialogue: 0,0:01:26.26,0:01:26.92,Live,,0,0,0,{\k22}picture {\k16}of {\k10}a {\k18}cat
+Dialogue: 0,0:01:26.92,0:01:27.92,Live,,0,0,0,{\k22}is {\k28}tagged {\k20}as {\k20}cat
+Dialogue: 0,0:01:28.24,0:01:29.18,Live,,0,0,0,{\k12}a {\k26}dog {\k20}as {\k26}dog
+Dialogue: 0,0:01:29.38,0:01:30.02,Live,,0,0,0,{\k12}and {\k10}a {\k16}car {\k26}as
+Dialogue: 0,0:01:30.02,0:01:31.68,Live,,0,0,0,{\k16}car {\k34}{\k34}This {\k56}huge {\k26}data
+Dialogue: 0,0:01:31.68,0:01:32.84,Live,,0,0,0,{\k24}set {\k48}lets {\k18}the {\k26}AI
+Dialogue: 0,0:01:32.84,0:01:34.16,Live,,0,0,0,{\k38}learn {\k14}the {\k44}variations {\k36}and
+Dialogue: 0,0:01:34.16,0:01:35.52,Live,,0,0,0,{\k70}commonalities {\k18}of {\k38}objects
+Dialogue: 0,0:01:36.16,0:01:37.54,Live,,0,0,0,{\k28}During {\k40}training {\k32}{\k6}the {\k32}AI
+Dialogue: 0,0:01:37.54,0:01:39.38,Live,,0,0,0,{\k62}adjusts {\k16}its {\k42}internal {\k54}parameters
+Dialogue: 0,0:01:39.68,0:01:40.96,Live,,0,0,0,{\k14}its {\k28}weights {\k48}{\k10}to {\k28}minimize
+Dialogue: 0,0:01:40.96,0:01:42.30,Live,,0,0,0,{\k46}errors {\k42}{\k26}If {\k6}it {\k14}gets
+Dialogue: 0,0:01:42.30,0:01:43.30,Live,,0,0,0,{\k14}an {\k16}image {\k34}wrong {\k28}{\k8}it
+Dialogue: 0,0:01:43.30,0:01:44.32,Live,,0,0,0,{\k26}learns {\k26}from {\k16}that {\k34}mistake
+Dialogue: 0,0:01:44.32,0:01:45.72,Live,,0,0,0,{\k24}and {\k40}refines {\k24}its {\k42}detectors
+Dialogue: 0,0:01:46.20,0:01:46.80,Live,,0,0,0,{\k18}This {\k14}is {\k16}like {\k12}a
+Dialogue: 0,0:01:46.80,0:01:48.46,Live,,0,0,0,{\k32}student {\k40}practicing {\k52}problems {\k42}over
+Dialogue: 0,0:01:48.46,0:01:49.42,Live,,0,0,0,{\k24}and {\k32}over {\k14}to {\k26}master
+Dialogue: 0,0:01:49.42,0:01:51.38,Live,,0,0,0,{\k16}a {\k30}subject {\k66}{\k60}Think {\k24}about
+Dialogue: 0,0:01:51.38,0:01:52.82,Live,,0,0,0,{\k16}the {\k34}challenge {\k30}of {\k64}identifying
+Dialogue: 0,0:01:52.82,0:01:54.02,Live,,0,0,0,{\k24}a {\k36}specific {\k32}type {\k28}of
+Dialogue: 0,0:01:54.02,0:01:55.92,Live,,0,0,0,{\k20}bird {\k58}{\k20}A {\k32}CNN {\k60}doesn't
+Dialogue: 0,0:01:55.92,0:01:56.66,Live,,0,0,0,{\k20}just {\k20}look {\k20}for {\k14}a
+Dialogue: 0,0:01:56.66,0:01:58.50,Live,,0,0,0,{\k32}generic {\k44}bird {\k54}shape {\k38}{\k16}It
+Dialogue: 0,0:01:58.50,0:01:59.36,Live,,0,0,0,{\k26}learns {\k30}to {\k16}tell {\k14}the
+Dialogue: 0,0:01:59.36,0:02:00.86,Live,,0,0,0,{\k20}difference {\k48}between {\k28}beak {\k44}shapes
+Dialogue: 0,0:02:01.12,0:02:02.66,Live,,0,0,0,{\k18}feather {\k44}patterns {\k24}{\k46}and {\k22}wing
+Dialogue: 0,0:02:02.66,0:02:04.30,Live,,0,0,0,{\k48}structures {\k54}to {\k36}define {\k26}a
+Dialogue: 0,0:02:04.30,0:02:05.60,Live,,0,0,0,{\k30}robin {\k38}versus {\k26}a {\k26}sparrow
+Dialogue: 0,0:02:06.28,0:02:07.38,Live,,0,0,0,{\k40}Some {\k20}might {\k32}think {\k18}AI
+Dialogue: 0,0:02:07.38,0:02:09.04,Live,,0,0,0,{\k54}sees {\k40}by {\k24}just {\k48}matching
+Dialogue: 0,0:02:09.04,0:02:10.36,Live,,0,0,0,{\k40}patterns {\k32}to {\k12}a {\k38}database
+Dialogue: 0,0:02:10.86,0:02:11.64,Live,,0,0,0,{\k26}That's {\k12}like {\k26}saying {\k14}a
+Dialogue: 0,0:02:11.64,0:02:12.46,Live,,0,0,0,{\k16}chef {\k32}cooks {\k20}by {\k14}just
+Dialogue: 0,0:02:12.46,0:02:14.34,Live,,0,0,0,{\k30}looking {\k16}up {\k46}recipes {\k56}{\k32}Honestly
+Dialogue: 0,0:02:14.34,0:02:15.02,Live,,0,0,0,{\k10}it {\k24}misses {\k20}the {\k14}whole
+Dialogue: 0,0:02:15.02,0:02:17.52,Live,,0,0,0,{\k50}process {\k28}of {\k68}understanding {\k56}{\k38}adapting
+Dialogue: 0,0:02:17.82,0:02:18.46,Live,,0,0,0,{\k6}and {\k48}creating
+Dialogue: 0,0:02:19.10,0:02:20.52,Live,,0,0,0,{\k52}AI {\k48}models {\k18}are {\k24}doing
+Dialogue: 0,0:02:20.52,0:02:21.48,Live,,0,0,0,{\k24}more {\k14}than {\k14}just {\k44}spotting
+Dialogue: 0,0:02:21.48,0:02:23.16,Live,,0,0,0,{\k34}objects {\k36}now {\k52}{\k8}they’re {\k38}actually
+Dialogue: 0,0:02:23.16,0:02:25.24,Live,,0,0,0,{\k36}getting {\k30}the {\k52}context {\k56}{\k24}Like
+Dialogue: 0,0:02:25.36,0:02:26.30,Live,,0,0,0,{\k36}they {\k18}know {\k12}a {\k28}person
+Dialogue: 0,0:02:26.30,0:02:27.02,Live,,0,0,0,{\k16}with {\k12}an {\k20}umbrella {\k24}is
+Dialogue: 0,0:02:27.02,0:02:27.94,Live,,0,0,0,{\k40}probably {\k14}in {\k8}the {\k20}rain
+Dialogue: 0,0:02:28.28,0:02:29.02,Live,,0,0,0,{\k26}or {\k22}that {\k10}a {\k16}red
+Dialogue: 0,0:02:29.02,0:02:30.18,Live,,0,0,0,{\k44}octagon {\k40}is {\k12}a {\k20}stop
+Dialogue: 0,0:02:30.18,0:02:31.68,Live,,0,0,0,{\k30}sign {\k60}{\k22}It’s {\k14}not {\k24}just
+Dialogue: 0,0:02:31.68,0:02:33.22,Live,,0,0,0,{\k38}naming {\k34}stuff {\k42}anymore {\k20}{\k20}it’s
+Dialogue: 0,0:02:33.22,0:02:34.90,Live,,0,0,0,{\k48}interpreting {\k30}the {\k26}whole {\k54}environment
+Dialogue: 0,0:02:35.86,0:02:38.20,Live,,0,0,0,{\k52}This {\k34}uses {\k58}semantic {\k80}segmentation
+Dialogue: 0,0:02:38.34,0:02:39.34,Live,,0,0,0,{\k24}where {\k14}the {\k22}AI {\k40}labels
+Dialogue: 0,0:02:39.34,0:02:40.78,Live,,0,0,0,{\k54}every {\k34}single {\k28}pixel {\k28}with
+Dialogue: 0,0:02:40.78,0:02:41.64,Live,,0,0,0,{\k12}a {\k38}category {\k22}to {\k14}map
+Dialogue: 0,0:02:41.64,0:02:42.94,Live,,0,0,0,{\k20}the {\k18}scene {\k58}{\k16}It {\k18}knows
+Dialogue: 0,0:02:42.94,0:02:43.88,Live,,0,0,0,{\k32}what’s {\k16}there {\k26}and {\k20}how
+Dialogue: 0,0:02:43.88,0:02:45.70,Live,,0,0,0,{\k32}everything {\k24}fits {\k38}together {\k66}{\k22}It
+Dialogue: 0,0:02:45.70,0:02:46.38,Live,,0,0,0,{\k12}can {\k16}tell {\k16}the {\k24}difference
+Dialogue: 0,0:02:46.38,0:02:47.74,Live,,0,0,0,{\k38}between {\k28}the {\k34}road {\k36}the
+Dialogue: 0,0:02:47.74,0:02:49.18,Live,,0,0,0,{\k46}sidewalk {\k30}{\k10}other {\k34}cars {\k20}{\k4}and
+Dialogue: 0,0:02:49.18,0:02:51.32,Live,,0,0,0,{\k40}pedestrians {\k32}{\k36}which {\k22}is {\k84}essential
+Dialogue: 0,0:02:51.32,0:02:52.40,Live,,0,0,0,{\k24}for {\k20}self {\k20}driving {\k34}cars
+Dialogue: 0,0:02:53.94,0:02:55.68,Live,,0,0,0,{\k48}New {\k22}stuff {\k24}like {\k80}Transformers
+Dialogue: 0,0:02:55.68,0:02:56.86,Live,,0,0,0,{\k20}lets {\k24}AI {\k44}process {\k30}images
+Dialogue: 0,0:02:56.86,0:02:58.54,Live,,0,0,0,{\k42}like {\k32}text {\k62}{\k18}It {\k14}looks
+Dialogue: 0,0:02:58.54,0:02:59.26,Live,,0,0,0,{\k14}at {\k12}the {\k18}whole {\k28}picture
+Dialogue: 0,0:02:59.26,0:03:00.24,Live,,0,0,0,{\k20}at {\k18}once {\k20}to {\k40}understand
+Dialogue: 0,0:03:00.24,0:03:01.22,Live,,0,0,0,{\k22}how {\k30}parts {\k28}relate {\k18}to
+Dialogue: 0,0:03:01.22,0:03:01.90,Live,,0,0,0,{\k14}each {\k16}other {\k28}instead {\k10}of
+Dialogue: 0,0:03:01.90,0:03:03.34,Live,,0,0,0,{\k14}just {\k54}checking {\k26}local {\k40}patterns
+Dialogue: 0,0:03:03.78,0:03:05.30,Live,,0,0,0,{\k48}It’s {\k38}basically {\k42}reading {\k24}an
+Dialogue: 0,0:03:05.30,0:03:06.24,Live,,0,0,0,{\k24}image {\k28}like {\k14}a {\k28}sentence
+Dialogue: 0,0:03:06.24,0:03:06.90,Live,,0,0,0,{\k28}to {\k10}get {\k12}the {\k16}full
+Dialogue: 0,0:03:06.90,0:03:07.30,Live,,0,0,0,{\k30}meaning
+Dialogue: 0,0:03:08.50,0:03:09.42,Live,,0,0,0,{\k48}Because {\k18}of {\k10}this {\k10}{\k6}we
+Dialogue: 0,0:03:09.42,0:03:10.28,Live,,0,0,0,{\k12}get {\k20}things {\k26}like {\k28}image
+Dialogue: 0,0:03:10.28,0:03:11.42,Live,,0,0,0,{\k64}captioning {\k6}{\k16}where {\k14}it {\k14}writes
+Dialogue: 0,0:03:11.42,0:03:13.08,Live,,0,0,0,{\k10}a {\k38}description {\k46}{\k32}or {\k40}even
+Dialogue: 0,0:03:13.08,0:03:15.18,Live,,0,0,0,{\k58}visual {\k44}question {\k40}answering {\k50}{\k18}You
+Dialogue: 0,0:03:15.18,0:03:15.94,Live,,0,0,0,{\k12}could {\k26}ask {\k14}the {\k24}AI
+Dialogue: 0,0:03:15.94,0:03:16.64,Live,,0,0,0,{\k22}what {\k8}a {\k20}dog {\k20}is
+Dialogue: 0,0:03:16.64,0:03:17.64,Live,,0,0,0,{\k26}doing {\k36}and {\k24}it’ll {\k14}give
+Dialogue: 0,0:03:17.64,0:03:18.62,Live,,0,0,0,{\k14}you {\k10}a {\k28}precise {\k46}answer
+Dialogue: 0,0:03:18.62,0:03:19.30,Live,,0,0,0,{\k30}based {\k14}on {\k14}what {\k10}it
+Dialogue: 0,0:03:19.30,0:03:20.14,Live,,0,0,0,{\k32}actually {\k42}sees
+Dialogue: 0,0:03:21.34,0:03:22.50,Live,,0,0,0,{\k52}The {\k24}weirdest {\k24}thing {\k16}is
+Dialogue: 0,0:03:22.50,0:03:23.80,Live,,0,0,0,{\k14}that {\k24}this {\k16}whole {\k76}understanding
+Dialogue: 0,0:03:23.80,0:03:24.60,Live,,0,0,0,{\k22}is {\k18}just {\k20}built {\k20}on
+Dialogue: 0,0:03:24.60,0:03:26.12,Live,,0,0,0,{\k34}numbers {\k20}and {\k22}math {\k60}{\k16}It
+Dialogue: 0,0:03:26.12,0:03:27.88,Live,,0,0,0,{\k28}doesn't {\k102}understand {\k36}like {\k10}a
+Dialogue: 0,0:03:27.88,0:03:29.22,Live,,0,0,0,{\k26}person {\k24}does {\k40}{\k18}but {\k26}it
+Dialogue: 0,0:03:29.22,0:03:30.70,Live,,0,0,0,{\k16}has {\k28}this {\k58}emergent {\k46}ability
+Dialogue: 0,0:03:30.70,0:03:31.72,Live,,0,0,0,{\k22}to {\k26}react {\k20}to {\k34}visuals
+Dialogue: 0,0:03:31.72,0:03:32.78,Live,,0,0,0,{\k46}really {\k50}accurately
+Dialogue: 0,0:03:33.42,0:03:34.40,Live,,0,0,0,{\k32}It’s {\k12}just {\k16}a {\k38}super
+Dialogue: 0,0:03:34.40,0:03:35.32,Live,,0,0,0,{\k34}advanced {\k26}way {\k14}of {\k18}doing
+Dialogue: 0,0:03:35.32,0:03:36.86,Live,,0,0,0,{\k30}pattern {\k50}recognition {\k30}and {\k34}prediction
+Dialogue: 0,0:03:38.56,0:03:39.72,Live,,0,0,0,{\k52}Whether {\k24}it's {\k18}self {\k22}driving
+Dialogue: 0,0:03:39.72,0:03:40.96,Live,,0,0,0,{\k38}cars {\k28}on {\k14}busy {\k44}streets
+Dialogue: 0,0:03:40.96,0:03:42.70,Live,,0,0,0,{\k24}or {\k58}medical {\k38}AI {\k36}{\k18}finding
+Dialogue: 0,0:03:42.70,0:03:43.70,Live,,0,0,0,{\k28}weird {\k30}spots {\k24}on {\k18}X
+Dialogue: 0,0:03:43.70,0:03:44.88,Live,,0,0,0,{\k16}rays {\k48}{\k16}this {\k20}tech {\k18}is
+Dialogue: 0,0:03:44.88,0:03:47.08,Live,,0,0,0,{\k42}changing {\k74}everything {\k54}{\k32}It’s {\k18}really
+Dialogue: 0,0:03:47.08,0:03:48.16,Live,,0,0,0,{\k14}the {\k44}foundation {\k22}for {\k28}machines
+Dialogue: 0,0:03:48.16,0:03:48.98,Live,,0,0,0,{\k26}to {\k26}interact {\k22}with {\k8}our
+Dialogue: 0,0:03:48.98,0:03:49.98,Live,,0,0,0,{\k36}physical {\k36}world {\k18}in {\k10}a
+Dialogue: 0,0:03:49.98,0:03:50.72,Live,,0,0,0,{\k28}smarter {\k36}way
+Dialogue: 0,0:03:51.88,0:03:54.10,Live,,0,0,0,{\k64}So {\k50}{\k28}AI {\k44}sees {\k36}by
+Dialogue: 0,0:03:54.10,0:03:55.46,Live,,0,0,0,{\k44}breaking {\k32}images {\k32}down {\k28}into
+Dialogue: 0,0:03:55.46,0:03:56.90,Live,,0,0,0,{\k32}data {\k44}and {\k14}then {\k54}building
+Dialogue: 0,0:03:56.90,0:03:57.94,Live,,0,0,0,{\k24}up {\k10}an {\k40}understanding {\k30}through
+Dialogue: 0,0:03:57.94,0:03:59.22,Live,,0,0,0,{\k34}layers {\k20}of {\k46}processing {\k28}and
+Dialogue: 0,0:03:59.22,0:04:00.22,Live,,0,0,0,{\k28}tons {\k20}of {\k42}examples
+Dialogue: 0,0:04:00.84,0:04:02.08,Live,,0,0,0,{\k26}It’s {\k14}like {\k46}a {\k38}digital
+Dialogue: 0,0:04:02.08,0:04:03.70,Live,,0,0,0,{\k52}detective {\k54}piecing {\k30}together {\k26}clues
+Dialogue: 0,0:04:03.70,0:04:04.38,Live,,0,0,0,{\k28}from {\k30}pixels
+Dialogue: 0,0:04:05.86,0:04:07.64,Live,,0,0,0,{\k64}This {\k28}deep {\k60}understanding {\k26}lets
+Dialogue: 0,0:04:07.64,0:04:08.78,Live,,0,0,0,{\k30}AI {\k26}do {\k24}things {\k34}like
+Dialogue: 0,0:04:08.78,0:04:10.66,Live,,0,0,0,{\k78}find {\k30}subtle {\k30}medical {\k40}issues
+Dialogue: 0,0:04:10.96,0:04:12.72,Live,,0,0,0,{\k32}spot {\k44}manufacturing {\k70}defects {\k30}with
+Dialogue: 0,0:04:12.72,0:04:14.86,Live,,0,0,0,{\k60}crazy {\k60}precision {\k40}{\k30}and {\k24}help
+Dialogue: 0,0:04:14.86,0:04:16.40,Live,,0,0,0,{\k16}with {\k38}scientific {\k66}discoveries {\k34}by
+Dialogue: 0,0:04:16.40,0:04:18.34,Live,,0,0,0,{\k60}analyzing {\k50}complex {\k40}visual {\k34}data
+Dialogue: 0,0:04:18.72,0:04:19.90,Live,,0,0,0,{\k34}It’s {\k10}not {\k20}just {\k54}seeing
+Dialogue: 0,0:04:19.90,0:04:21.88,Live,,0,0,0,{\k56}it’s {\k74}comprehending {\k38}at {\k30}scale
+Dialogue: 0,0:04:21.88,0:04:23.54,Live,,0,0,0,{\k54}and {\k44}making {\k60}breakthroughs {\k8}that
+Dialogue: 0,0:04:23.54,0:04:24.44,Live,,0,0,0,{\k18}used {\k14}to {\k8}be {\k40}impossible
+Dialogue: 0,0:04:25.00,0:04:26.22,Live,,0,0,0,{\k16}AI {\k36}doesn't {\k28}really {\k42}see
+Dialogue: 0,0:04:26.22,0:04:27.38,Live,,0,0,0,{\k38}things {\k28}like {\k20}we {\k20}do
+Dialogue: 0,0:04:27.44,0:04:28.12,Live,,0,0,0,{\k8}but {\k30}it's {\k12}got {\k18}this
+Dialogue: 0,0:04:28.12,0:04:30.44,Live,,0,0,0,{\k50}super {\k68}powerful {\k80}data {\k34}driven
+Dialogue: 0,0:04:30.44,0:04:31.50,Live,,0,0,0,{\k26}way {\k12}to {\k32}read {\k36}and
+Dialogue: 0,0:04:31.50,0:04:32.92,Live,,0,0,0,{\k42}react {\k28}to {\k26}visual {\k36}info
+Dialogue: 0,0:04:33.32,0:04:34.14,Live,,0,0,0,{\k12}So {\k30}check {\k20}out {\k20}Toul
+Dialogue: 0,0:04:34.14,0:04:34.98,Live,,0,0,0,{\k34}Dojo {\k26}if {\k8}you {\k16}want
+Dialogue: 0,0:04:34.98,0:04:35.86,Live,,0,0,0,{\k18}more {\k16}deep {\k30}dives {\k24}into
+Dialogue: 0,0:04:35.86,0:04:36.92,Live,,0,0,0,{\k18}what {\k22}AI {\k28}can {\k38}actually
+Dialogue: 0,0:04:36.92,0:04:37.26,Live,,0,0,0,{\k24}do
