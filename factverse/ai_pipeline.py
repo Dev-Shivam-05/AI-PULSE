@@ -630,6 +630,18 @@ def news_candidates(ranked: list[dict]) -> list[dict]:
     return [c for c in ranked if c.get("kind") != "tool"]
 
 
+def _is_project(item: dict) -> bool:
+    """A tool signal, or a story that links straight to a repository or model (Hacker News lists those as news)."""
+    return item.get("kind") == "tool" or bool(signal_engine.project_key(item.get("url")))
+
+
+def _plain_stories(items: list[dict]) -> list[dict]:
+    """news_candidates for the formats that ask no safety question about a story: with `topic_safety` on, no
+    project gets into one of them (1223-YTSAFE2)."""
+    stories = news_candidates(items)
+    return [c for c in stories if not _is_project(c)] if fv.flag("topic_safety", False) else stories
+
+
 def add_tools(ranked: list[dict], extra: list[dict]) -> list[dict]:
     """`ranked` plus the `extra` tool items that could ground a video, are not on the list yet
     and have not failed twice. `ranked` keeps its order: news and today's tools stay first."""
@@ -1246,8 +1258,10 @@ TIMELESSNESS RULES:
 def script_roundup(items: list[dict]) -> dict | None:
     # "the stories that actually mattered this week" is not a countdown of model
     # cards — but a thin week still beats no week, so top up if stories are scarce.
-    pool = news_candidates(items)
-    if len(pool) < 3:
+    # 1223-YTSAFE2: with the safety question on nothing is topped up, because nobody asks about these projects;
+    # a week with fewer than 3 stories gets the evergreen instead (build_script)
+    pool = _plain_stories(items)
+    if len(pool) < 3 and not fv.flag("topic_safety", False):
         # 1223-RVYT S10: the top-up passes the tool lane's screen like every other tool item
         pool = pool + [c for c in items if c.get("kind") == "tool" and not gates.item_refused(c)[0]]
     # Curation is this format's added value and its policy defence, so take one
@@ -2162,7 +2176,9 @@ def _is_safe(cand: dict) -> bool:
         return True
     try:
         probe = cand.get("_evidence_probe") or {}
-        url = cand.get("url", "")
+        # a story may link to a file or an issue of the repository; its README is the project's page
+        m = re.match(r"https?://(?:www\.)?((?:github\.com|huggingface\.co)/[\w.-]+/[\w.-]+)", str(cand.get("url") or ""))
+        url = f"https://{m.group(1)}" if m else ""
         readme = probe.get("readme") or fetch_text(_hf_readme_url(url) or _gh_readme_url(url), limit=TOOL_README_FETCH)
         got = safety.ask(cand, readme)
     except Exception as e:  # noqa: BLE001 - skips this project, never the day
@@ -2178,7 +2194,7 @@ def _is_safe(cand: dict) -> bool:
 
 def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
     if fmt == "debate":
-        q = debate.pick_question(news_candidates(ranked), fetch_text)
+        q = debate.pick_question(_plain_stories(ranked), fetch_text)
         t = debate.run_debate(q) if q else None
         s = script_debate(q, t) if t else None
         if s:
@@ -2208,7 +2224,17 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         if viral_hint and viral_hint[0] in order:
             order.remove(viral_hint[0])
             order.insert(0, viral_hint[0])
-        for i, cand in enumerate(order[:3]):
+        tried = skipped = 0
+        for cand in order:
+            if tried == 3:
+                break
+            if _is_project(cand):       # 1223-YTSAFE2: a story about a repository is a project too
+                if skipped == 3:
+                    continue
+                if not _is_safe(cand):
+                    skipped += 1
+                    continue
+            tried += 1
             hint = viral_hint if (viral_hint and cand is viral_hint[0]) else None
             print(f"  📰 Trying: {cand['title'][:70]}  (fit={cand.get('fit_score')}, hook={pattern})")
             s = script_news(cand, viral_hint=hint, hook_pattern=pattern)
@@ -2218,6 +2244,10 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
                 return s
             mark_failed(cand["title"])
             print("     ↻ script failed, trying next story...")
+        if skipped:
+            # the safety question never costs the day. No project is left in the list, so this ends.
+            print(f"   ↪️ {skipped} project(s) skipped by the safety question — evergreen instead.")
+            return build_script("evergreen", [c for c in ranked if not _is_project(c)], None)
         return None
     if fmt == "tool":
         tools = []
