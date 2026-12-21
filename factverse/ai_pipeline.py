@@ -66,6 +66,7 @@ from factverse import opening
 from factverse import pilot
 from factverse import querymap
 from factverse import shorts as shorts_mod
+from factverse import winners
 from factverse import native_short
 from factverse import pilot_b
 from factverse.intelligence import signal_engine
@@ -2152,7 +2153,12 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         queue = ([q for q in cohort_queue_items() if not too_many_failures(q["title"])]
                  if cohort else [])
         # v3-M.1 row 9: a follow-up candidate goes first and passes every gate below
-        for c in queue + [f for f in memory.followup_items() if not too_many_failures(f["title"])] + ranked:
+        head = queue + [f for f in memory.followup_items() if not too_many_failures(f["title"])]
+        # spec KESTREL-MERGE-1223 F4: then the repos closest to our newest winning tool video
+        near = [n for n in winners.items() if not too_many_failures(n["title"])]
+        near_urls = {signal_engine.url_key(n["url"]) for n in near}
+        rest = [c for c in ranked if signal_engine.url_key(c.get("url")) not in near_urls] if near else ranked
+        for c in head + near + rest:
             if c.get("kind") != "tool":
                 continue
             blocked, term = gates.tool_unsuitable(c["title"])
