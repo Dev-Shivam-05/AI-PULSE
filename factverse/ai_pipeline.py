@@ -1190,7 +1190,9 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
     # which is how two near-identical uploads happened once before.
     used_norm = {signal_engine._norm(t) for t in used}
     ready: dict = {}
+    read = sources.wiki_extract
     if supply:
+        read = clone_topics.Reader(sources.wiki_extract)
         def taken(t) -> str:            # the screens of the loop below, before a request is spent
             idea = str(t.get("title_idea") or "").strip()
             clash = subject_clash(idea, recent)
@@ -1204,7 +1206,7 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
         ideas = d["topics"] if isinstance(d["topics"], list) else []
         ideas = [t for t in ideas if isinstance(t, dict) and not taken(t)]
         covered = _read_json(USED_URLS, [])
-        ready = clone_topics.ground_first(ideas, covered, sources.wiki_extract)
+        ready = clone_topics.ground_first(ideas, covered, read)
         d["topics"] = clone_memory.failed_last(clone_topics.order(ideas, covered), subject_terms)
     for t in d["topics"]:
         if not isinstance(t, dict):
@@ -1221,7 +1223,7 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
             if CLONE_LANE:
                 # v3-CL: a clone states only what a source states. The article text
                 # becomes the grounding, so the fact-check gate runs on every video.
-                text, url = ready.get(idea) or sources.wiki_extract(str(t.get("wikipedia_title") or idea))
+                text, url = ready.get(idea) or read(str(t.get("wikipedia_title") or idea))
                 if not text:
                     print(f"  ⏭️ Evergreen {idea[:60]!r}: no Wikipedia article to ground it — skipped.")
                     continue

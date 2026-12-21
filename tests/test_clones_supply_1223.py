@@ -369,7 +369,9 @@ def test_missing_memory_changes_nothing(clone):
 
 @pytest.mark.parametrize("raw", [b"", b"{broken", b"\xff\xfe\x00bad", b"[1,2]\nnull\n3\n", b'{"kind":"failed"}\n',
                                  b'{"kind":"failed","key":"subject:petra","text":"x","n":"many"}\n',
-                                 b'{"kind":"failed","key":"petra","text":"x","n":9}\n'])
+                                 b'{"kind":"failed","key":"petra","text":"x","n":9}\n',
+                                 b'{"kind":"failed","key":5,"text":"x","n":9,"number":1,"against":9,"date":"2026-12-01"}\n',
+                                 b'{"kind":"failed","key":"subject:petra","text":"x","n":9,"number":"a","against":9,"date":"2026-12-01"}\n'])
 def test_broken_memory_changes_nothing(clone, monkeypatch, raw):
     (clone / "memory.jsonl").write_bytes(raw)
     assert cm.prompt_block() == ""
@@ -464,3 +466,58 @@ def test_a_run_updates_the_memory_and_survives_it_failing(monkeypatch, capsys):
     monkeypatch.setattr(cm, "main", lambda: (_ for _ in ()).throw(RuntimeError("x")))
     cr.remember()
     assert "not updated" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------ order 1223-YTFIX, the review's faults here
+@pytest.mark.parametrize("damage", [b"\xff\xfe junk\n", b'{"key": 5, "kind": "worked", "date": "2026-12-01"}\n',
+                                    b'{"key": "x", "kind": "worked", "n": 9, "number": "a", "against": 1, "text": "t", "date": "2026-12-01"}\n',
+                                    b"<<<<<<< ours\n", b'{"key": "cut off'])
+def test_a_damaged_line_costs_only_itself_and_the_next_run_heals_the_file(clone, damage):
+    _lesson(clone)
+    p = clone / "memory.jsonl"
+    p.write_bytes(p.read_bytes() + damage)
+    assert "the subject 'petra'" in cm.prompt_block()
+    _runs(clone, [_run("AAAAAAAAAAA", "Petra")])
+    cm.update(today=TODAY)
+    assert damage not in p.read_bytes() and len(cm.load()) == len(p.read_text(encoding="utf-8").splitlines()) == 1
+
+
+@pytest.mark.parametrize("name,again", [
+    ("Panama Canal", True), ("Panama Canal expansion project", True), ("panama_canal", True),
+    ("https://en.wikipedia.org/wiki/Panama_Canal#History", True), ("History of the Panama Canal", True),
+    ("Suez Canal", False), ("Canal", False), ("Panama", False),
+    ("Nebula", True), ("Crab Nebula", False), ("Mercury (element)", False), ("Mercury (planet)", True)])
+def test_a_covered_subject_is_known_under_a_longer_name(name, again):
+    assert bool(ct.covered(name, {"panama canal", "nebula", "mercury (planet)"})) is again
+
+
+def test_a_part_of_a_covered_subject_is_left_out(clone, monkeypatch):
+    monkeypatch.setitem(fv.CONFIG, "made_topics", [{"title": "P", "articles": ["Panama Canal"], "video": "x"}])
+    _wiki(monkeypatch, {"Panama Canal expansion project": 9999, "Petra": 5})
+    out = ct.order([_t("Bigger locks", "Panama Canal expansion project"), _t("Petra")], [])
+    assert [t["title_idea"] for t in out] == ["Petra"]
+
+
+def test_unreadable_articles_stop_the_asking_after_six(clone, monkeypatch, capsys):
+    ap, _ = _picker(monkeypatch, True, {f"City {i}": 9 for i in range(10)})
+    monkeypatch.setattr(ap.llm, "generate_json", lambda *a, **k: {"topics": [_t(f"The story of city number {i} x{i}", f"City {i}") for i in range(10)]})
+    monkeypatch.setattr(ap.signal_engine, "_is_used", lambda *a, **k: False)
+    asked = []
+    monkeypatch.setattr(ap.sources, "wiki_extract", lambda t: asked.append(t) or ("", ""))
+    assert ap.pick_evergreen_topic([]) is None
+    assert len(asked) == ct.MAX_UNREAD == 6 and capsys.readouterr().out.count("not coming through") == 1
+
+
+def test_slow_articles_stop_after_the_total_time(monkeypatch):
+    assert ct.READ_TOTAL_S == 180.0
+    monkeypatch.setattr(ct, "READ_TOTAL_S", 0.3)
+    read = ct.Reader(lambda t: time.sleep(2) or ("x", "u"))
+    t0 = time.monotonic()
+    assert [read("a"), read("b")] == [("", ""), ("", "")] and time.monotonic() - t0 < 1.5
+
+
+def test_a_search_that_is_not_ai_only_is_gated_by_whole_words():
+    from factverse.intelligence import signal_engine as se
+    pain = {"title": "o/cancel-without-pain: direct cancellation links", "kind": "tool", "niche": False}
+    assert se._relevance(pain) == 0 and se._relevance(dict(pain, title="o/x: Qwen4 agents")) > 0
+    assert se._relevance({"title": "Pain relief chairs", "kind": "news", "niche": False}) > 0     # news: as before

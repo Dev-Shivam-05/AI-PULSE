@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -36,19 +37,30 @@ def path() -> Path:
     return fv.STATE / "memory.jsonl"
 
 
+def _sound(d) -> bool:
+    """A line every reader can use; one with a wrong type counts as absent (1223-YTFIX S8)."""
+    def num(k):
+        v = d.get(k)
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    return (isinstance(d, dict) and isinstance(d.get("kind"), str) and d["kind"] in KINDS
+            and all(isinstance(d.get(k), str) and d[k] for k in ("key", "text", "date")) and num("n")
+            and (num("number") or (d["kind"] == "video" and d.get("number") is None))
+            and (num("against") if d["kind"] != "video" else True))
+
+
 def load() -> list[dict]:
-    """The channel's lines; [] when the file is missing, locked or damaged. A bad line is skipped."""
+    """The channel's lines; [] when the file is missing or locked. A bad line costs only itself."""
     try:
-        text = path().read_text(encoding="utf-8")
-    except (OSError, ValueError, RuntimeError):
+        raw = path().read_bytes()
+    except (OSError, RuntimeError):
         return []
     out = []
-    for line in text.splitlines():
+    for line in raw.split(b"\n"):
         try:
-            d = json.loads(line)
-        except json.JSONDecodeError:
+            d = json.loads(line.decode("utf-8"))
+        except ValueError:              # not UTF-8 or not JSON
             continue
-        if isinstance(d, dict) and d.get("kind") in KINDS and d.get("key") and isinstance(d.get("text"), str):
+        if _sound(d):
             out.append(d)
     return out
 

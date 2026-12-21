@@ -25,12 +25,15 @@ import time
 from urllib.parse import quote, unquote
 
 from factverse import config as fv
+from factverse.wallclock import OutOfTime, within
 
 PAGEVIEWS = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 LIMIT_S = 5.0                   # for the whole check, not per request
 DAYS = 30
 LAG_DAYS = 2                    # the newest days are not counted yet
+MAX_UNREAD = 6                  # articles that could not be read before the asking stops (1223-YTFIX S2)
+READ_TOTAL_S = 180.0            # for the article texts of one day's choice together
 PROPOSALS = 10                  # asked of the model with the switch on (off: 5, as before)
 UA = {"User-Agent": "ExplainerTopicCheck/1.0 (automated educational video pipeline)"}
 
@@ -66,7 +69,42 @@ def made_articles(used_urls) -> set[str]:
     return out - {""}
 
 
+def covered(name, made: set[str]) -> str:
+    """The made article this one is again, or "": the same article, or one that holds the other's full
+    name ("Panama Canal expansion" after "Panama Canal"). A one-word name ("Nebula") only equals itself."""
+    key = re.sub(r"\s*\([^)]*\)$", "", article_key(name))
+    for m in sorted(made):
+        bare = re.sub(r"\s*\([^)]*\)$", "", m)
+        if article_key(name) == m or (key and key == bare and "(" not in m + article_key(name)):
+            return m
+        small, big = sorted((key, bare), key=len)
+        if " " in small and re.search(rf"(?<!\w){re.escape(small)}(?!\w)", big):
+            return m
+    return ""
+
+
 # ============================================================ Wikipedia
+class Reader:
+    """`extract` (sources.wiki_extract) with a limit for the whole day's choice: after MAX_UNREAD
+    articles that could not be read, or READ_TOTAL_S, every further one is ("", "") at once."""
+
+    def __init__(self, extract):
+        self.extract, self.unread, self.end, self.said = extract, 0, time.monotonic() + READ_TOTAL_S, False
+
+    def __call__(self, name: str) -> tuple[str, str]:
+        if self.unread < MAX_UNREAD:
+            try:
+                text, url = within(self.end - time.monotonic(), self.extract, name)
+                self.unread += not text
+                return text, url
+            except OutOfTime:
+                self.unread = MAX_UNREAD
+        if not self.said:
+            print("  ⏹️ Wikipedia articles are not coming through - no further one is asked for.")
+            self.said = True
+        return "", ""
+
+
 def _get(url: str, params: dict | None, end: float):
     """The JSON answer, None for "no such page", SourceDown for everything else."""
     import requests
@@ -148,7 +186,7 @@ def _measure(topics: list[dict], made: set[str]) -> tuple[dict, dict, str]:
         found.update(a)
         counts.update(b)
         for article in dict.fromkeys(a.values()):
-            if article not in counts and article_key(article) not in made:
+            if article not in counts and not covered(article, made):
                 counts[article] = readers(article, end)
 
     # its own thread, because requests' timeout only bounds the gap between two reads
@@ -173,10 +211,10 @@ def ground_first(topics: list, used_urls, extract) -> dict[str, tuple[str, str]]
     made = made_articles(used_urls)
     for t in topics:
         idea = str(t.get("title_idea") or "").strip()
-        if not idea or article_key(_name(t)) in made:
+        if not idea or covered(_name(t), made):
             continue
         text, url = extract(str(t.get("wikipedia_title") or idea))
-        if text and article_key(url) not in made:
+        if text and not covered(url, made):
             return {idea: (text, url)}
     return {}
 
@@ -190,8 +228,9 @@ def order(topics: list, used_urls=None) -> list[dict]:
     out = []
     for t in topics:
         article = found.get(_name(t))
-        if article_key(article or _name(t)) in made:
-            print(f"  ⏭️ Already covered on this channel ({article or _name(t)}): {str(t.get('title_idea'))[:60]}")
+        again = covered(article or _name(t), made)
+        if again:
+            print(f"  ⏭️ Already covered on this channel ({again}): {str(t.get('title_idea'))[:60]}")
             continue
         n = counts.get(article)
         out.append(dict(t, _demand=None if n is None else

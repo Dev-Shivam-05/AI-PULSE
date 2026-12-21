@@ -37,9 +37,19 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]", " ", (s or "").lower())
 
 
+# order 1223-YTFIX S4: a search that is not AI-only (`niche` False) is gated by whole words. As
+# substrings, "ai" passed "pain" and "mail". An ending or a version number may follow ("agents",
+# "qwen4"); the names a substring used to catch inside a longer one are listed.
+_WHOLE = re.compile(r"\b(?:" + "|".join(re.escape(" ".join(_norm(k).split())) for k in KEYWORDS)
+                    + r"|chatgpt|ollama|agentic|robotics?|finetuning|fine tuning|llamacpp)(?:s|\d\w*)?\b")
+
+
 def _relevance(item: dict) -> float:
     t = " " + _norm(item.get("title", "")) + " "
-    hits = sum(1 for k in KEYWORDS if k in t)
+    if item.get("kind") == "tool" and item.get("niche") is False:
+        hits = len({m.group(0) for m in _WHOLE.finditer(re.sub(r" +", " ", t))})
+    else:
+        hits = sum(1 for k in KEYWORDS if k in t)
     rel = min(hits, 5) / 5.0
     if item.get("niche"):           # AI-native source: never gate it out
         rel = max(rel, 0.6)

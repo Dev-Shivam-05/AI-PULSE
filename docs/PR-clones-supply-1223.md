@@ -10,7 +10,11 @@ Branch `feat/clones-supply-1223`, from `feat/shorts-pace-098-clones` (`c1f5884`)
 4. The proposals are scored: `log10(1 + median readers a day of the English Wikipedia article, last 30
    counted days)`. The highest one whose article the channel has not covered is chosen.
 5. Wikimedia down, refusing or slower than 5 s in all: today's choice, and one log line.
-6. After each run `state/<id>/memory.jsonl` is rewritten from the channel's own records.
+6. After each run `state/<id>/memory.jsonl` is rewritten from the channel's own records. A damaged line in it
+   counts as absent.
+7. A topic also counts as covered when its article holds the full name of a covered one ("Panama Canal expansion
+   project" after "Panama Canal"). One-word names ("Nebula") only match themselves.
+8. After 6 articles that cannot be read, or 3 minutes, no further article is asked for.
 
 With the switch off the prompts and the choice are the same as before, and no request is sent.
 
@@ -38,6 +42,9 @@ pipeline's own lists did not know most of them, so it could have made them a sec
 - **New modules instead of copies.** `demand.py` and `channel_memory.py` of the ToolDojo branches are not
   on this branch. Taking them with `git checkout <branch> -- <file>` was refused by the PC's guard. The two
   modules here are written for the clones and hold only what these channels use.
+- **Review 1223-RVYT.** S2, S8 and the repeat check are here in the form these channels need (points 6-8). S4 (whole
+  words) is the same change as on the topic branch; these channels do not use that ranking today. S1 has nothing to fix
+  here, because the opening repair is not on this branch.
 - **No opening repair.** The check it repairs (`pilot_a`) is off for all three channels, so it never runs.
   What stops their videos is the fact check.
 - **No lessons in the memory yet.** `state/cl-*/` holds no view numbers. The memory is a list of videos,
