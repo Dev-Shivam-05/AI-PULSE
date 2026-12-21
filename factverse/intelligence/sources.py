@@ -13,6 +13,8 @@ ranker doesn't keyword-gate them.
 """
 from __future__ import annotations
 
+import os
+import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -268,6 +270,88 @@ def product_hunt() -> list[dict]:
     niche=False on purpose: the ranker's keyword gate keeps only the AI ones."""
     return rss("https://www.producthunt.com/feed", "producthunt",
                max_items=20, niche=False, kind="tool")
+
+
+# spec KESTREL-MERGE-1223 F1: (created within N days, extra qualifier, stars above)
+GITHUB_RISING_QUERIES = ((45, "", 300), (90, "topic:llm ", 200))
+_REPO_URL = re.compile(r"https?://(?:www\.)?github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$")
+
+
+def _github_headers() -> dict:
+    """The CI job's GH_TOKEN when present: anonymous search is limited to 10 calls a minute."""
+    h = {"Accept": "application/vnd.github+json"}
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if tok:
+        h["Authorization"] = f"Bearer {tok}"
+    return h
+
+
+def github_search(q: str, source: str, max_items: int = 50) -> list[dict]:
+    """One GitHub repository search as tool items, most stars first. [] on any failure.
+
+    niche=False on purpose: these searches are not AI-only, so the ranker's keyword gate
+    decides what belongs on the channel."""
+    out: list[dict] = []
+    try:
+        r = _get("https://api.github.com/search/repositories",
+                 params={"q": q, "sort": "stars", "order": "desc", "per_page": max_items},
+                 headers=_github_headers())
+        if r.status_code != 200:
+            print(f"  ⚠️ GitHub search answered HTTP {r.status_code} ({source})")
+            return []
+        for it in r.json().get("items", []):
+            name = (it.get("full_name") or "").strip()
+            if not name:
+                continue
+            desc = (it.get("description") or "").strip()
+            out.append({"title": f"{name}: {desc[:90]}" if desc else name,
+                        "url": it.get("html_url") or f"https://github.com/{name}",
+                        "source": source,
+                        "score": float(it.get("stargazers_count", 0)),
+                        "published": it.get("created_at", ""),
+                        "kind": "tool",
+                        "niche": False})
+    except Exception as e:  # noqa: BLE001 - a dead source contributes nothing
+        print(f"  ⚠️ GitHub search skipped ({source}): {type(e).__name__}")
+    return out
+
+
+def github_rising(max_items: int = 50) -> list[dict]:
+    """F1 (a) + (b): new repos that gathered stars fast, and new repos tagged `llm`."""
+    out: list[dict] = []
+    for days, qualifier, stars in GITHUB_RISING_QUERIES:
+        since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+        out += github_search(f"{qualifier}created:>{since} stars:>{stars}", "github/rising", max_items)
+    return out
+
+
+def show_hn_repos(min_points: int = 20, days: int = 14, max_items: int = 100) -> list[dict]:
+    """F1 (c): Show HN posts that link straight to a GitHub repository."""
+    out: list[dict] = []
+    try:
+        cutoff = int(time.time()) - days * 86400
+        r = _get("https://hn.algolia.com/api/v1/search_by_date",
+                 params={"tags": "show_hn",
+                         "numericFilters": f"points>{min_points},created_at_i>{cutoff}",
+                         "hitsPerPage": max_items})
+        if r.status_code != 200:
+            return []
+        for h in r.json().get("hits", []):
+            m = _REPO_URL.match(str(h.get("url") or "").strip())
+            if not m:
+                continue
+            what = re.sub(r"^\s*show hn:\s*", "", str(h.get("title") or ""), flags=re.I).strip()
+            name = f"{m.group(1)}/{m.group(2)}"
+            out.append({"title": f"{name}: {what[:90]}" if what else name,
+                        "url": f"https://github.com/{name}",
+                        "source": "hackernews/show",
+                        "score": float(h.get("points") or 0),
+                        "published": h.get("created_at", ""),
+                        "kind": "tool",
+                        "niche": False})
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ Show HN skipped: {type(e).__name__}")
+    return out
 
 
 def gather_all() -> list[dict]:

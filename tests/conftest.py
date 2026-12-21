@@ -63,3 +63,12 @@ def _c6_upload_languages_off(monkeypatch):
     """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
     LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
     monkeypatch.setenv("UPLOAD_LANGUAGES", "")
+
+
+@pytest.fixture(autouse=True)
+def _kestrel_1223_off(monkeypatch):
+    """docs/spec/KESTREL-MERGE-1223.md: every switch here adds network calls to run() or
+    build_script. Off suite-wide; each feature's own test file turns its switch on."""
+    for name in ("TOOL_SUPPLY_WIDE", "DEMAND_RANK", "DEMAND_AUTOCOMPLETE", "OUTLIER_SCOUT",
+                 "OUTLIER_API_SEARCH", "WINNER_FOLLOWUPS"):
+        monkeypatch.setenv(name, "0")

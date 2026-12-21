@@ -615,6 +615,21 @@ def news_candidates(ranked: list[dict]) -> list[dict]:
     return [c for c in ranked if c.get("kind") != "tool"]
 
 
+def add_tools(ranked: list[dict], extra: list[dict]) -> list[dict]:
+    """`ranked` plus the `extra` tool items that could ground a video, are not on the list yet
+    and have not failed twice. `ranked` keeps its order: news and today's tools stay first."""
+    out = list(ranked)
+    have = {signal_engine.url_key(c.get("url")) for c in ranked}
+    for c in extra or []:
+        key = signal_engine.url_key(c.get("url"))
+        if (c.get("kind") != "tool" or key in have or not tool_source_eligible(c.get("url", ""))
+                or too_many_failures(c.get("title", ""))):
+            continue
+        have.add(key)
+        out.append(c)
+    return out
+
+
 # --------------------------------------------------------------- virality judge
 # v3-B.1: 8.0 never gated anything. viral_pick returns the MAX of up to 8 LLM
 # scores, and that maximum cleared 8 on every weekday from 09-01 to 09-25 (22/22
@@ -2807,6 +2822,10 @@ def run(publish: bool = False, force_format: str | None = None,
         record_run(status="SKIPPED_DUPLICATE_DAY", format="-")
         return {"status": "SKIPPED_DUPLICATE_DAY"}
     ranked = [i for i in signal_engine.rank(limit=20) if not too_many_failures(i["title"])]
+    if fv.flag("tool_supply_wide", False):          # spec KESTREL-MERGE-1223 F1
+        before = len(ranked)
+        ranked = add_tools(ranked, signal_engine.tool_pool())
+        print(f"  🧰 Wider tool supply: {len(ranked) - before} extra tool candidate(s)")
     if attempt == 1:
         LAST_RANKED[:] = ranked      # v3-M.1 row 16: read by the shadow queue in __main__
     if fv.flag("query_map", False):

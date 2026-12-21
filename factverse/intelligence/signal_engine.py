@@ -133,9 +133,45 @@ def _is_used(title: str, used: set[str], threshold: float = 0.5) -> bool:
 _KIND_WEIGHT = {"news": 1.0, "discussion": 0.9, "research": 0.75, "tool": 1.0}
 
 
+# What the last rank() gathered, before its cut. tool_pool() reads the tool items that lost
+# their slot to news from here, so they cost no second request.
+_GATHERED: list = []
+
+
+def url_key(url) -> str:
+    """One key per page: no scheme, www, trailing slash, .git or letter case."""
+    u = re.sub(r"^https?://(?:www\.)?", "", str(url or "").strip().lower()).rstrip("/")
+    return u[:-4] if u.endswith(".git") else u
+
+
 def rank(limit: int = 10) -> list[dict]:
     """Return the top `limit` content candidates, each with a 0..100 fit_score."""
     candidates = sources.gather_all()
+    _GATHERED[:] = candidates
+    return score(candidates)[:limit]
+
+
+def tool_pool(limit: int = 30) -> list[dict]:
+    """spec KESTREL-MERGE-1223 F1: tool candidates that do not compete with news for a slot.
+    The wider feeds plus the tool items rank() gathered and cut; same filters and score as
+    rank(), one entry per URL. Never raises."""
+    try:
+        items = [c for c in _GATHERED if c.get("kind") == "tool"]
+        items += sources.github_rising() + sources.show_hn_repos()
+        out, seen = [], set()
+        for c in score(items):
+            key = url_key(c.get("url"))
+            if key and key not in seen:
+                seen.add(key)
+                out.append(c)
+        return out[:limit]
+    except Exception as e:  # noqa: BLE001 - extra supply must never cost the day
+        print(f"  ⚠️ wider tool supply skipped: {type(e).__name__}: {e}")
+        return []
+
+
+def score(candidates: list[dict]) -> list[dict]:
+    """Drop off-niche and already covered items; the rest with a 0..100 fit_score, best first."""
     used = _used_topics()
     used_urls = _used_urls()
 
@@ -189,7 +225,7 @@ def rank(limit: int = 10) -> list[dict]:
         scored.append(item)
 
     scored.sort(key=lambda x: x["fit_score"], reverse=True)
-    return scored[:limit]
+    return scored
 
 
 def brief(item: dict) -> dict:
