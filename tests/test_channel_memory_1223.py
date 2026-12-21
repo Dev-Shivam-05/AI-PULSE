@@ -268,3 +268,37 @@ def test_analytics_updates_the_memory_after_the_snapshot(monkeypatch, tmp_path):
     monkeypatch.setattr(analytics.learn, "main", lambda: 0)
     monkeypatch.setattr(cm, "main", lambda: order.append("memory") or 0)
     assert analytics.main() == 0 and order == ["snapshot", "memory"]
+
+
+# ------------------------------------------------------------------ order 1223-YTFIX S8: a damaged file heals
+@pytest.mark.parametrize("damage", [
+    b"\xff\xfe junk\n", b'{"key": "x\xff", "kind": "worked", "text": "t"}\n', b"<<<<<<< ours\n", b'{"key": "cut off',
+    b'{"key": 5, "kind": "worked", "date": "2026-12-01"}\n',
+    b'{"key": "x", "kind": "worked", "n": 9, "number": "a", "against": 1, "text": "t", "date": "2026-12-01"}\n',
+    b'{"key": "x", "kind": "worked", "n": 9, "number": NaN, "against": 1, "text": "t", "date": "2026-12-01"}\n',
+    b'{"key": "x", "kind": ["worked"], "n": 9, "number": 1, "against": 1, "text": "t", "date": "2026-12-01"}\n',
+    b'{"key": "x", "kind": "worked", "n": 9, "number": 1, "against": 1, "text": "t", "date": 7}\n',
+    b'{"key": "x", "kind": "worked", "n": 9, "number": 1, "against": 1, "text": "t", "date": "2026-12-01", "scope": 3}\n',
+    b'{"key": "x", "kind": "verdict", "n": 1, "number": 1, "text": "t", "date": "2026-12-01", "unit": "views"}\n'])
+@pytest.mark.parametrize("rel", cm.FILES)
+def test_a_damaged_line_counts_as_absent_and_the_next_run_heals_the_file(on, damage, rel, capsys):
+    rows, m = _data()
+    (on / "state" / "runs.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    (on / "an.jsonl").write_text(json.dumps({"ledger_headers": ["video", "views", "averageViewDuration"],
+                                             "ledger_videos": [[k, v["views"], 9] for k, v in m.items()]}), encoding="utf-8")
+    good = _lesson("subject:kept")
+    (on / rel).write_bytes(cm.dump([good]).encode() + damage)
+    assert [x["key"] for x in cm.load(rel)] == ["subject:kept"]
+    assert cm.prompt_block("evergreen") and cm.avoid_last([{"title_idea": "a"}], "evergreen", lambda t: set())
+    cm.update(DAY, on / "state" / "runs.jsonl", on / "an.jsonl")
+    healed = (on / rel).read_bytes()
+    assert damage not in healed and b"subject:kept" in healed
+    assert len(cm.load(rel)) == len(healed.decode("utf-8").splitlines()) and "not updated" not in capsys.readouterr().out
+
+
+def test_the_cap_keeps_the_newest_verdicts_only(on):
+    """S9: the file holds 40 lines, so an old video's verdict is not there."""
+    lines = [dict(_lesson(f"verdict:{i:03d}", "verdict", weak=True), why="w", date=f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}")
+             for i in range(132)]
+    kept = cm.prune([_lesson("subject:a")] + lines)
+    assert len(kept) == 40 and {x["key"] for x in kept if x["kind"] == "verdict"} == {f"verdict:{i:03d}" for i in range(93, 132)}

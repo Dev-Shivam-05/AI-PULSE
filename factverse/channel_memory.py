@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 import statistics
 import sys
@@ -43,6 +44,22 @@ def channel_file(handle: str | None = None) -> str:
 
 
 # ============================================================ files
+def _sound(d) -> bool:
+    """A line every reader and the nightly rebuild can use. One wrong type in a hand-edited or merged
+    file used to stop every later rebuild (1223-RVYT S8); such a line counts as absent."""
+    def num(k):
+        v = d.get(k)
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    if not isinstance(d, dict) or not isinstance(d.get("kind"), str) or d["kind"] not in _ORDER:
+        return False
+    text = ["key", "text", "date"] + {"rule": ["unit"], "verdict": ["unit", "why", "video"]}.get(d["kind"], [])
+    scope = d.get("scope", [])
+    return (all(isinstance(d.get(k), str) and d[k] for k in text) and num("number") and num("n")
+            and (d["kind"] in ("rule", "verdict") or num("against"))
+            and isinstance(scope, list) and all(isinstance(s, str) for s in scope)
+            and all(isinstance(d.get(k, ""), str) for k in ("video", "updated")))
+
+
 def parse(text: str | None) -> list[dict]:
     out = []
     for line in (text or "").splitlines():
@@ -50,16 +67,28 @@ def parse(text: str | None) -> list[dict]:
             d = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if isinstance(d, dict) and d.get("key") and d.get("kind") in _ORDER:
+        if _sound(d):
             out.append(d)
     return out
 
 
 def load(rel: str) -> list[dict]:
     try:
-        return parse((fv.BASE / rel).read_text(encoding="utf-8"))
+        raw = (fv.BASE / rel).read_bytes()
     except OSError:
         return []
+    return parse(_text(raw))
+
+
+def _text(raw: bytes) -> str:
+    """The lines that are UTF-8: a bad byte costs its own line, not the file."""
+    good = []
+    for line in raw.split(b"\n"):
+        try:
+            good.append(line.decode("utf-8"))
+        except UnicodeDecodeError:
+            continue
+    return "\n".join(good)
 
 
 def dump(lines: list[dict]) -> str:
