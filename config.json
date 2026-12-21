@@ -35,6 +35,8 @@
     "tool_format": true,
     "tool_supply_wide": true,
     "winner_followups": true,
+    "demand_rank": false,
+    "demand_autocomplete": false,
     "outlier_scout": true,
     "outlier_api_search": false,
     "outlier_queries": ["new open source ai tool", "github ai project demo", "run ai locally free", "new ai model hugging face"],

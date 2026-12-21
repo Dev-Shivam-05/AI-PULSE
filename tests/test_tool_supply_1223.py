@@ -152,3 +152,27 @@ def test_flag_on_appends_the_pool(feeds, monkeypatch):
     monkeypatch.setattr(ap.signal_engine, "tool_pool", lambda: [_tool("https://github.com/acme/two")])
     got = _run_seen(monkeypatch)
     assert got[:2] == _RANKED and [c["url"] for c in got[2:]] == ["https://github.com/acme/two"]
+
+
+def test_every_new_flag_off_gives_todays_topics(feeds, monkeypatch):
+    """The whole of KESTREL-MERGE-1223 off: run() ranks, and the tool lane tries, exactly what they
+    did before, and not one of the new modules looks anything up."""
+    boom = lambda *a, **k: pytest.fail("a new feature ran with its flag off")  # noqa: E731
+    monkeypatch.setattr(ap.signal_engine, "tool_pool", boom)
+    monkeypatch.setattr(ap.outliers, "scan", boom)
+    monkeypatch.setattr(ap.winners, "newest_winner", boom)
+    monkeypatch.setattr(ap.demand, "measure", boom)
+    assert _run_seen(monkeypatch) == _RANKED
+    monkeypatch.undo()
+    for name in ("TOOL_SUPPLY_WIDE", "DEMAND_RANK", "OUTLIER_SCOUT", "WINNER_FOLLOWUPS",
+                 "FOLLOWUP_CANDIDATES", "EVIDENCE_ENGINE", "RECOVERY_COHORT"):
+        monkeypatch.setenv(name, "0")
+    tried = []
+    monkeypatch.setattr(ap, "too_many_failures", lambda t: False)
+    monkeypatch.setattr(ap, "mark_failed", lambda t: None)
+    monkeypatch.setattr(ap, "script_tool", lambda c: tried.append(c["url"]) or None)
+    monkeypatch.setattr(ap, "pick_evergreen_topic", lambda r: None)
+    monkeypatch.setattr(ap, "script_news", lambda *a, **k: None)
+    tools = [_tool(f"https://github.com/acme/r{i}", f"acme/r{i}") for i in range(5)]
+    ap.build_script("tool", tools)
+    assert tried == [t["url"] for t in tools[:3]]

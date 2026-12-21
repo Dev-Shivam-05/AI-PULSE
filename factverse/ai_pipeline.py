@@ -66,6 +66,7 @@ from factverse import opening
 from factverse import pilot
 from factverse import querymap
 from factverse import shorts as shorts_mod
+from factverse import demand
 from factverse import outliers
 from factverse import winners
 from factverse import native_short
@@ -1130,6 +1131,10 @@ def pick_evergreen_topic(signals: list[dict]) -> dict | None:
         recent = recent_evergreen_titles(learn.read_runs(RUNS_LOG), _dt.date.today())
     except Exception:
         recent = []
+    # spec KESTREL-MERGE-1223 F2: with the switch on, each proposal also names what to search for
+    by_demand = fv.flag("demand_rank", False)
+    phrase_field = ',"search_phrase":"the 2-4 words people type into search"' if by_demand else ""
+    passed = []
     # spec v3-B.5 #3: name the recent SUBJECTS so the 5 proposals are not all re-titles
     # of them — the screen below rejects those, and 5 rejections is no topic at all
     # (build_script then falls through to news).
@@ -1146,7 +1151,7 @@ stay accurate and interesting for at least a year (no ephemeral version-number n
 topics with a built-in curiosity gap and real search volume.
 
 Return ONLY JSON: {{"topics":[{{"title_idea":"...","search_question":"the exact question people
-type","angle":"1-2 sentences on the unique take"}}]}}"""
+type","angle":"1-2 sentences on the unique take"{phrase_field}}}]}}"""
     d = llm.generate_json(prompt)
     if not d or not d.get("topics"):
         return None
@@ -1167,8 +1172,10 @@ type","angle":"1-2 sentences on the unique take"}}]}}"""
                 print(f"  ⏭️ Evergreen {idea[:60]!r} repeats a recent subject "
                       f"({clash[0]!r}: {clash[1][:50]!r}) — skipped.")
                 continue
-            return t
-    return None
+            if not by_demand:
+                return t
+            passed.append(t)
+    return demand.best_topic(passed) if passed else None
 
 
 def script_evergreen(topic: dict) -> dict | None:
@@ -2178,6 +2185,8 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
                       f"{c['title'][:60]}")
                 continue
             tools.append(c)
+        # spec KESTREL-MERGE-1223 F2: the queue and follow-ups stay first, the rest by demand
+        tools = demand.sort_tools(tools, {c.get("url") for c in head})
         # spec v3-P.1: with evidence required, a candidate whose cheap probe finds no
         # possible evidence source is skipped HERE, before it takes one of the three
         # slots — the probe is seconds, a gather + writer call is minutes. A probe that
