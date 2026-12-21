@@ -13,7 +13,9 @@ Branch `feat/clones-supply-1223`, from `feat/shorts-pace-098-clones` (`c1f5884`)
 6. After each run `state/<id>/memory.jsonl` is rewritten from the channel's own records. A damaged line in it
    counts as absent.
 7. A topic also counts as covered when its article holds the full name of a covered one ("Panama Canal expansion
-   project" after "Panama Canal"). One-word names ("Nebula") only match themselves.
+   project" after "Panama Canal"). One-word names ("Nebula") only match themselves. The address of the article that
+   was really fetched is compared as well, so another spelling ("Aqueducts of Ancient Rome") does not bring a filmed
+   topic back when Wikimedia refuses the reader check.
 8. After 6 articles that cannot be read, or 3 minutes, no further article is asked for.
 
 With the switch off the prompts and the choice are the same as before, and no request is sent.
@@ -56,13 +58,13 @@ On 21 December Wikimedia answered HTTP 429 (too many requests) in the first run,
 that night. The check was then changed to ask for all counts in one request and to fill gaps one article
 at a time. That new request has only been tested against a stand-in, not against Wikimedia. If it is
 refused too, the channel makes today's choice. To see the scored lists (about 10 requests a channel; stop
-if a line says HTTP 403 or 429), in PowerShell:
+if a line says HTTP 403 or 429), run this after applying, in PowerShell:
 
 ```powershell
-Set-Location C:\work\AI-PULSE-c4main
-py -3 -X utf8 scripts/clone_topics_check.py cl-history --records E:\House\E\YOUTUBE\AI-PULSE-clones
-py -3 -X utf8 scripts/clone_topics_check.py cl-space --records E:\House\E\YOUTUBE\AI-PULSE-clones
-py -3 -X utf8 scripts/clone_topics_check.py cl-world --records E:\House\E\YOUTUBE\AI-PULSE-clones
+Set-Location E:\House\E\YOUTUBE\AI-PULSE-clones
+py -3 -X utf8 scripts/clone_topics_check.py cl-history
+py -3 -X utf8 scripts/clone_topics_check.py cl-space
+py -3 -X utf8 scripts/clone_topics_check.py cl-world
 ```
 
 ## Apply (not run)
@@ -94,7 +96,7 @@ No Windows task has to change.
 Fastest, without git: set `"topic_supply": false` in `channels/cl-history.json`. The next run chooses as
 before.
 
-To take the code out again, keeping the history:
+To take the code out again, keeping the history (first undo an edit made as above, or git refuses):
 
 ```powershell
 Set-Location E:\House\E\YOUTUBE\AI-PULSE-clones

@@ -1227,6 +1227,11 @@ type","angle":"1-2 sentences on the unique take"{wiki_field}}}]}}"""
                 if not text:
                     print(f"  ⏭️ Evergreen {idea[:60]!r}: no Wikipedia article to ground it — skipped.")
                     continue
+                # the reader check may have been refused (HTTP 429), and then only the model's spelling was
+                # compared; the address says which article it really is (1223-RVYT, second review)
+                if supply and clone_topics.covered(url, clone_topics.made_articles(covered)):
+                    print(f"  ⏭️ Evergreen {idea[:60]!r}: its article is already covered ({url}) — skipped.")
+                    continue
                 t = dict(t, grounding=text, source_url=url)
             return t
     return None

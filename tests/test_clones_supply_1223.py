@@ -233,7 +233,7 @@ def test_article_key_joins_url_and_title():
 PROPOSED = [_t("Why Petra was carved into rock", "Petra"), _t("How the Colosseum was built", "Colosseum")]
 
 
-def _picker(monkeypatch, on, views=None):
+def _picker(monkeypatch, on, views=None, pages=None):
     from factverse import ai_pipeline as ap
     monkeypatch.setattr(ap, "CLONE_LANE", "explainer")
     monkeypatch.setattr(ap.learn, "read_runs", lambda p: [])
@@ -245,8 +245,8 @@ def _picker(monkeypatch, on, views=None):
     monkeypatch.setattr(ap.llm, "generate_json",
                         lambda prompt, **k: prompts.append(prompt) or {"topics": [dict(t) for t in PROPOSED]})
     monkeypatch.setenv("TOPIC_SUPPLY", "1" if on else "0")
-    if views:
-        _wiki(monkeypatch, views)
+    if views or pages:
+        _wiki(monkeypatch, views or {}, pages=pages)
     else:
         import requests
         monkeypatch.setattr(requests, "get", lambda *a, **k: pytest.fail("network used"))
@@ -521,3 +521,25 @@ def test_a_search_that_is_not_ai_only_is_gated_by_whole_words():
     pain = {"title": "o/cancel-without-pain: direct cancellation links", "kind": "tool", "niche": False}
     assert se._relevance(pain) == 0 and se._relevance(dict(pain, title="o/x: Qwen4 agents")) > 0
     assert se._relevance({"title": "Pain relief chairs", "kind": "news", "niche": False}) > 0     # news: as before
+
+
+@pytest.mark.parametrize("spelling", ["Aqueducts of Ancient Rome", "Roman aqueducts", "Ancient Roman aqueduct system"])
+def test_a_filmed_article_is_refused_by_its_address_when_wikimedia_answers_429(clone, monkeypatch, capsys, spelling):
+    """1223-RVYT, second review: the reader check gets 429, article texts still come, and the model's spelling
+    of the filmed article (13 Dec, cl-history) is new."""
+    monkeypatch.setitem(fv.CONFIG, "made_topics", _channel("cl-history")["made_topics"])
+    ap, _ = _picker(monkeypatch, True, pages=_Reply(status=429))
+    monkeypatch.setattr(ap.llm, "generate_json", lambda *a, **k: {"topics": [
+        _t("How Rome Carried Water Across Whole Valleys", spelling), _t("How Vikings Found Their Way", "Viking")]})
+    monkeypatch.setattr(ap.sources, "wiki_extract", lambda n: ("An article. " * 300, "https://en.wikipedia.org/wiki/"
+                                                               + ("Roman_aqueduct" if "queduct" in n else n.replace(" ", "_"))))
+    t = ap.pick_evergreen_topic([])
+    assert t["title_idea"] == "How Vikings Found Their Way" and "HTTP 429" in capsys.readouterr().out
+
+
+def test_only_filmed_articles_left_means_no_topic(clone, monkeypatch):
+    monkeypatch.setitem(fv.CONFIG, "made_topics", _channel("cl-history")["made_topics"])
+    ap, _ = _picker(monkeypatch, True, pages=_Reply(status=429))
+    monkeypatch.setattr(ap.llm, "generate_json", lambda *a, **k: {"topics": [_t("Water over valleys", "Aqueducts of Rome")]})
+    monkeypatch.setattr(ap.sources, "wiki_extract", lambda n: ("An article. " * 300, "https://en.wikipedia.org/wiki/Roman_aqueduct"))
+    assert ap.pick_evergreen_topic([]) is None
