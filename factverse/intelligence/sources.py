@@ -316,6 +316,20 @@ def github_search(q: str, source: str, max_items: int = 50) -> list[dict]:
     return out
 
 
+def github_repo(name: str) -> dict | None:
+    """{"name", "url", "description", "published"} of one repository, or None."""
+    try:
+        r = _get(f"https://api.github.com/repos/{name}", headers=_github_headers())
+        if r.status_code != 200:
+            return None
+        d = r.json()
+        return {"name": str(d["full_name"]), "url": str(d["html_url"]),
+                "description": str(d.get("description") or "").strip(),
+                "published": str(d.get("created_at") or "")}
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def github_rising(max_items: int = 50) -> list[dict]:
     """F1 (a) + (b): new repos that gathered stars fast, and new repos tagged `llm`."""
     out: list[dict] = []

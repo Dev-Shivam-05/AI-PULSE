@@ -66,6 +66,7 @@ from factverse import opening
 from factverse import pilot
 from factverse import querymap
 from factverse import shorts as shorts_mod
+from factverse import outliers
 from factverse import winners
 from factverse import native_short
 from factverse import pilot_b
@@ -2828,6 +2829,10 @@ def run(publish: bool = False, force_format: str | None = None,
         record_run(status="SKIPPED_DUPLICATE_DAY", format="-")
         return {"status": "SKIPPED_DUPLICATE_DAY"}
     ranked = [i for i in signal_engine.rank(limit=20) if not too_many_failures(i["title"])]
+    if fv.flag("outlier_scout", False):             # spec KESTREL-MERGE-1223 F3
+        before = len(ranked)
+        ranked = add_tools(ranked, outliers.tool_items())
+        print(f"  🔭 Outlier scout: {len(ranked) - before} extra tool candidate(s)")
     if fv.flag("tool_supply_wide", False):          # spec KESTREL-MERGE-1223 F1
         before = len(ranked)
         ranked = add_tools(ranked, signal_engine.tool_pool())
