@@ -1,0 +1,98 @@
+# Clones: a demand check, a memory per channel and one switch (order 1223-YTCLONES)
+
+Branch `feat/clones-supply-1223`, from `feat/shorts-pace-098-clones` (`c1f5884`). Not merged, not applied.
+
+## What changes for a channel with the switch on
+
+1. The model proposes 10 topics instead of 5. It is told about the videos made outside this pipeline.
+2. Today's screens run first (title used before, failed twice, recent subject).
+3. The article of the first proposal left is fetched. That is today's choice, kept ready.
+4. The proposals are scored: `log10(1 + median readers a day of the English Wikipedia article, last 30
+   counted days)`. The highest one whose article the channel has not covered is chosen.
+5. Wikimedia down, refusing or slower than 5 s in all: today's choice, and one log line.
+6. After each run `state/<id>/memory.jsonl` is rewritten from the channel's own records.
+
+With the switch off the prompts and the choice are the same as before, and no request is sent.
+
+| Channel | `topic_supply` in `channels/<id>.json` |
+|---|---|
+| cl-history | `true` |
+| cl-space | `false` |
+| cl-world | `false` |
+
+`made_topics` in the same files lists 6 long videos per channel with their Wikipedia articles. The
+pipeline's own lists did not know most of them, so it could have made them a second time.
+
+## Files
+
+- `factverse/clone_topics.py` - the check. `factverse/clone_memory.py` - the memory.
+- `factverse/ai_pipeline.py` - `pick_evergreen_topic` and one line in `script_evergreen`.
+- `scripts/clone_run.py` - `remember()` after a run.
+- `scripts/clone_topics_check.py` - shows the choice of a channel; makes and uploads nothing.
+- `channels/cl-*.json` - the switch and `made_topics`. Edited by hand: `scripts/make_clone_channels.py`
+  was behind these files before this change and would drop newer keys, so do not re-run it.
+- `tests/test_clones_supply_1223.py`
+
+## What differs from the order
+
+- **New modules instead of copies.** `demand.py` and `channel_memory.py` of the ToolDojo branches are not
+  on this branch. Taking them with `git checkout <branch> -- <file>` was refused by the PC's guard. The two
+  modules here are written for the clones and hold only what these channels use.
+- **No opening repair.** The check it repairs (`pilot_a`) is off for all three channels, so it never runs.
+  What stops their videos is the fact check.
+- **No lessons in the memory yet.** `state/cl-*/` holds no view numbers. The memory is a list of videos,
+  and "views not measured" is written where a number would stand.
+
+## Open: the live scores
+
+On 21 December Wikimedia answered HTTP 429 (too many requests) in the first run, and was not asked again
+that night. The check was then changed to ask for all counts in one request and to fill gaps one article
+at a time. That new request has only been tested against a stand-in, not against Wikimedia. If it is
+refused too, the channel makes today's choice. To see the scored lists (about 10 requests a channel; stop
+if a line says HTTP 403 or 429), in PowerShell:
+
+```powershell
+Set-Location C:\work\AI-PULSE-c4main
+py -3 -X utf8 scripts/clone_topics_check.py cl-history --records E:\House\E\YOUTUBE\AI-PULSE-clones
+py -3 -X utf8 scripts/clone_topics_check.py cl-space --records E:\House\E\YOUTUBE\AI-PULSE-clones
+py -3 -X utf8 scripts/clone_topics_check.py cl-world --records E:\House\E\YOUTUBE\AI-PULSE-clones
+```
+
+## Apply (not run)
+
+In PowerShell, while no clone render is running. The clones folder stays on its branch; the change is a
+fast-forward. If the last command refuses, nothing has changed: stop there.
+
+```powershell
+Set-Location E:\House\E\YOUTUBE\AI-PULSE-clones
+git status --short --untracked-files=no
+git rev-parse --short HEAD
+git fetch origin feat/clones-supply-1223
+git merge --ff-only origin/feat/clones-supply-1223
+```
+
+The second command must print nothing, the third `c1f5884`. Then write the first memory (optional: the next
+run does it too):
+
+```powershell
+$env:FV_CHANNEL = "cl-history"
+py -3 -X utf8 -m factverse.clone_memory
+Remove-Item Env:FV_CHANNEL
+```
+
+No Windows task has to change.
+
+## Back
+
+Fastest, without git: set `"topic_supply": false` in `channels/cl-history.json`. The next run chooses as
+before.
+
+To take the code out again, keeping the history:
+
+```powershell
+Set-Location E:\House\E\YOUTUBE\AI-PULSE-clones
+git revert --no-edit c1f5884..origin/feat/clones-supply-1223
+```
+
+This holds as long as nothing was committed on top. `state/<id>/memory.jsonl` may stay; the old code never
+reads it.
