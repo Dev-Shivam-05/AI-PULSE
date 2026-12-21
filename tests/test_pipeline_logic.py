@@ -1705,17 +1705,17 @@ def test_a_command_the_readme_never_shows_cannot_ship(monkeypatch):
 
     # script_tool: an ungrounded deliverable is REPLACED by the readme's first fenced block
     monkeypatch.setattr(ap, "fetch_text",
-                        lambda u, limit=4000: ("intro prose. ```\ncurl -fsSL https://x.sh | sh\n``` "
+                        lambda u, limit=4000: ("intro prose. ```\nnpm install -g x-tool\n``` "
                                                "more prose. " * 30))
     monkeypatch.setattr(ap, "_verified_facts", lambda u: {})
     monkeypatch.setattr(ap, "_top_issues", lambda u: [])
     monkeypatch.setattr(ap.llm, "generate_json", lambda p, **k: {"x": 1})
     monkeypatch.setattr(ap, "_validate_script", lambda *a, **k: {
         "title": "T", "deliverable": {"kind": "command",
-                                      "text": "curl -fsSL https://x.sh | sh --invented",
+                                      "text": "npm install -g x-tool --invented",
                                       "url": "https://github.com/o/r"}})
     s = ap.script_tool({"title": "o/r", "source": "gh", "url": "https://github.com/o/r"})
-    assert s["deliverable"]["text"] == "curl -fsSL https://x.sh | sh"
+    assert s["deliverable"]["text"] == "npm install -g x-tool"
 
     # ...and a readme with NO fenced command rejects the candidate like no-deliverable
     monkeypatch.setattr(ap, "fetch_text", lambda u, limit=4000: "prose only, no fences. " * 60)
@@ -1976,11 +1976,11 @@ def test_review_fixes_stay_fixed(monkeypatch, tmp_path):
     class _R:
         status_code = 200
         headers = {"content-type": "text/plain"}
-        text = ("Intro   prose here.\n\n```shell\ncurl -fsSL https://x.sh | sh\n```\n"
+        text = ("Intro   prose here.\n\n```shell\nnpm install -g x-tool\n```\n"
                 + "More prose follows. " * 30)
     monkeypatch.setattr(ap.requests, "get", lambda *a, **k: _R())
     g = ap.fetch_text("https://raw.example/readme.md")
-    assert ap._first_fenced(g) == "curl -fsSL https://x.sh | sh"
+    assert ap._first_fenced(g) == "npm install -g x-tool"
     assert "  " not in g, "runs of spaces must still collapse"
 
     # 4. build_pdf DRAWS the receipts line (the a25ae56 wiring bug): spy on the
