@@ -414,6 +414,9 @@ def main() -> int:
             pilot.main([])          # the Pilot A readout in the CI log; never raises
         except Exception as e:  # noqa: BLE001
             print(f"  ⚠️ pilot readout skipped: {e}")
+    # order 1223-YTGATE: the channel's memory is rebuilt from the snapshot just saved; never raises
+    from factverse import channel_memory
+    channel_memory.main()
     return 0
 
 

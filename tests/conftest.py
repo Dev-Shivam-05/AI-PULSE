@@ -40,8 +40,9 @@ def _p1_evidence_switches_off(monkeypatch):
 @pytest.fixture(autouse=True)
 def _ytgate_1223_off(monkeypatch):
     """Order 1223-YTGATE: older tests pin the lint's fix pass, the ledger row and the tool lane
-    without these; tests/test_opening_repair_1223.py and test_repo_screen_1223.py turn them on."""
-    for name in ("OPENING_REPAIR", "REPO_SCREEN"):
+    without these; tests/test_opening_repair_1223.py, test_repo_screen_1223.py and
+    test_channel_memory_1223.py turn them on. `channel_memory` also writes state files."""
+    for name in ("OPENING_REPAIR", "REPO_SCREEN", "CHANNEL_MEMORY"):
         monkeypatch.setenv(name, "0")
 
 

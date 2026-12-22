@@ -19,6 +19,7 @@ This module knows the merge semantics of every state file:
   * state/pilot_b.json                 -> dict: origin/main's draw wins, days unioned
   * state/pilot_a.json                 -> frozen design from main; members union, first wins
   * state/first_seen.json              -> per url, earliest signal / evidence time
+  * state/memory_*.jsonl               -> derived: the side measured later wins whole
 
 Usage (from the repo root, typically in CI after `git checkout -B main origin/main`):
     python -m factverse.state_merge <incoming_dir>
@@ -83,6 +84,11 @@ FILES = (
     # DICT keyed by comment id — the generic list union would wipe it to [] — and
     # losing it would answer the same comment again on every run.
     "state/replied.json",
+    # order 1223-YTGATE: the channel memory. DERIVED each night, one line per lesson: a line union
+    # would bring back lessons the data no longer supports, so channel_memory.merge keeps the
+    # side measured later.
+    "state/memory_tooldojo.jsonl",
+    "state/memory_shared.jsonl",
 )
 
 
@@ -235,6 +241,9 @@ def merge_file(rel: str, ours_text: str | None, theirs_text: str | None) -> str 
     """Return merged file content (text), or None if neither side has it."""
     if ours_text is None and theirs_text is None:
         return None
+    if rel.startswith("state/memory_"):
+        from factverse import channel_memory  # noqa: PLC0415
+        return channel_memory.merge(theirs_text, ours_text)
     if rel.endswith(".jsonl"):
         return _merge_jsonl(theirs_text, ours_text)
     try:
