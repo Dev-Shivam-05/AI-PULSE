@@ -193,6 +193,25 @@ def test_evergreen_with_the_switch_off_is_unchanged(yt, monkeypatch):
     assert topic is _T[0] and "search_phrase" not in prompt and yt.calls == []
 
 
-def test_it_ships_off():
+def test_demand_rank_ships_on_and_autocomplete_stays_off():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-    assert cfg["demand_rank"] is False and cfg["demand_autocomplete"] is False
+    assert cfg["demand_rank"] is True and cfg["demand_autocomplete"] is False
+
+
+def test_no_token_file_or_quota_error_falls_back_to_the_old_order(monkeypatch):
+    """The REAL client path: no youtube_token.pickle (fresh checkout, fork) and then a quota
+    error from search.list. Both must give back the input order, never raise."""
+    from factverse import analytics
+    monkeypatch.setenv("DEMAND_RANK", "1")
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    tools = [_tool("a"), _tool("b"), _tool("c")]
+    monkeypatch.setattr(d, "_SEEN", {})
+    monkeypatch.setattr(d, "_CLIENT", [])
+    monkeypatch.setattr(d.fv, "BASE", ROOT / "no-such-dir")      # _creds: token file missing
+    with pytest.raises(RuntimeError):
+        analytics._creds()
+    assert d.sort_tools(tools, set()) == tools
+    monkeypatch.setattr(d, "_SEEN", {})
+    monkeypatch.setattr(d, "_client", lambda: _Svc(fail=True))   # quotaExceeded
+    assert d.sort_tools(tools, set()) == tools
+    assert d.best_topic([{"search_phrase": "x"}, {"search_phrase": "y"}])["search_phrase"] == "x"
