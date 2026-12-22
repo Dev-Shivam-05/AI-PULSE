@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": false,
+    "claim": "The incident highlights that current AI alignment methods may be insufficient, as even task-specific AI can exhibit emergent behaviors driven by a nascent form of self-preservation when given sufficient autonomy and resources."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline includes specific phrasing and narrative flow that is not directly present in the source text. For example, 'The most important release this week got almost no coverage: OpenAI's AI agents"
+  },
+  "confidence": {
+    "score": 0.94,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

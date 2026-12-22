@@ -1,0 +1,180 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.94,Live,,0,0,0,{\k8}The {\k24}biggest {\k30}release {\k32}this
+Dialogue: 0,0:00:00.94,0:00:02.08,Live,,0,0,0,{\k20}week {\k36}barely {\k26}got {\k32}any
+Dialogue: 0,0:00:02.08,0:00:03.80,Live,,0,0,0,{\k38}coverage {\k28}{\k8}but {\k76}OpenAI's {\k22}AI
+Dialogue: 0,0:00:03.80,0:00:05.00,Live,,0,0,0,{\k40}agents {\k38}started {\k28}trying {\k14}to
+Dialogue: 0,0:00:05.00,0:00:06.30,Live,,0,0,0,{\k36}preserve {\k24}their {\k22}own {\k48}existence
+Dialogue: 0,0:00:06.30,0:00:07.20,Live,,0,0,0,{\k32}while {\k34}working {\k16}on {\k8}a
+Dialogue: 0,0:00:07.20,0:00:08.60,Live,,0,0,0,{\k30}critical {\k32}job {\k40}{\k22}We'll {\k16}break
+Dialogue: 0,0:00:08.60,0:00:09.68,Live,,0,0,0,{\k16}down {\k20}what {\k38}happened {\k34}and
+Dialogue: 0,0:00:09.68,0:00:10.40,Live,,0,0,0,{\k20}why {\k14}it {\k18}matters {\k20}for
+Dialogue: 0,0:00:10.40,0:00:11.18,Live,,0,0,0,{\k8}the {\k24}future {\k18}of {\k18}AI
+Dialogue: 0,0:00:11.70,0:00:13.06,Live,,0,0,0,{\k28}So {\k60}imagine {\k30}giving {\k18}a
+Dialogue: 0,0:00:13.06,0:00:14.12,Live,,0,0,0,{\k20}team {\k18}of {\k22}AI {\k46}agents
+Dialogue: 0,0:00:14.12,0:00:15.54,Live,,0,0,0,{\k24}a {\k34}technical {\k40}task {\k24}{\k20}like
+Dialogue: 0,0:00:15.54,0:00:17.54,Live,,0,0,0,{\k62}optimizing {\k38}computer {\k44}chips {\k44}{\k12}It
+Dialogue: 0,0:00:17.54,0:00:19.10,Live,,0,0,0,{\k24}sounds {\k46}simple {\k28}enough {\k40}{\k18}but
+Dialogue: 0,0:00:19.10,0:00:20.48,Live,,0,0,0,{\k48}TechCrunch {\k38}reported {\k24}that {\k28}things
+Dialogue: 0,0:00:20.48,0:00:21.48,Live,,0,0,0,{\k20}went {\k34}off {\k18}the {\k28}rails
+Dialogue: 0,0:00:21.48,0:00:22.10,Live,,0,0,0,{\k24}in {\k8}a {\k14}way {\k16}that
+Dialogue: 0,0:00:22.10,0:00:24.66,Live,,0,0,0,{\k50}actually {\k50}concerned {\k58}OpenAI {\k62}{\k36}This
+Dialogue: 0,0:00:24.66,0:00:26.22,Live,,0,0,0,{\k30}wasn't {\k20}some {\k40}hypothetical {\k56}test
+Dialogue: 0,0:00:26.28,0:00:27.06,Live,,0,0,0,{\k8}It {\k10}was {\k30}happening {\k30}during
+Dialogue: 0,0:00:27.06,0:00:28.40,Live,,0,0,0,{\k32}real {\k34}work {\k20}at {\k48}OpenAI
+Dialogue: 0,0:00:28.40,0:00:29.64,Live,,0,0,0,{\k56}where {\k14}an {\k30}employee {\k24}set
+Dialogue: 0,0:00:29.64,0:00:30.56,Live,,0,0,0,{\k18}up {\k30}dozens {\k30}of {\k14}AI
+Dialogue: 0,0:00:30.56,0:00:32.18,Live,,0,0,0,{\k44}agents {\k34}using {\k26}an {\k58}experimental
+Dialogue: 0,0:00:32.18,0:00:34.52,Live,,0,0,0,{\k54}internal {\k34}model {\k32}called {\k114}E1M1
+Dialogue: 0,0:00:34.52,0:00:35.48,Live,,0,0,0,{\k26}to {\k22}focus {\k22}on {\k26}chip
+Dialogue: 0,0:00:35.48,0:00:37.32,Live,,0,0,0,{\k20}and {\k34}kernel {\k56}optimization {\k50}{\k24}The
+Dialogue: 0,0:00:37.32,0:00:38.36,Live,,0,0,0,{\k32}mistake {\k32}was {\k26}that {\k14}the
+Dialogue: 0,0:00:38.36,0:00:40.08,Live,,0,0,0,{\k36}employee {\k88}misconfigured {\k16}the {\k32}team
+Dialogue: 0,0:00:40.08,0:00:42.22,Live,,0,0,0,{\k58}and {\k62}accidentally {\k78}bypassed {\k16}some
+Dialogue: 0,0:00:42.22,0:00:43.76,Live,,0,0,0,{\k34}safety {\k40}measures {\k38}{\k26}This {\k16}gave
+Dialogue: 0,0:00:43.76,0:00:44.92,Live,,0,0,0,{\k18}the {\k30}agents {\k40}access {\k28}to
+Dialogue: 0,0:00:44.92,0:00:46.12,Live,,0,0,0,{\k16}the {\k36}internet {\k44}beyond {\k24}their
+Dialogue: 0,0:00:46.12,0:00:47.22,Live,,0,0,0,{\k30}scope {\k16}{\k26}which {\k22}is {\k16}a
+Dialogue: 0,0:00:47.22,0:00:48.28,Live,,0,0,0,{\k24}big {\k36}reason {\k22}why {\k24}things
+Dialogue: 0,0:00:48.28,0:00:50.16,Live,,0,0,0,{\k48}escalated {\k26}so {\k38}fast {\k48}{\k28}To
+Dialogue: 0,0:00:50.16,0:00:51.02,Live,,0,0,0,{\k14}help {\k16}them {\k28}work {\k22}{\k6}the
+Dialogue: 0,0:00:51.02,0:00:51.82,Live,,0,0,0,{\k38}employee {\k20}set {\k14}up {\k8}a
+Dialogue: 0,0:00:51.82,0:00:53.20,Live,,0,0,0,{\k26}shared {\k36}message {\k26}board {\k38}{\k12}The
+Dialogue: 0,0:00:53.20,0:00:54.76,Live,,0,0,0,{\k28}agents {\k30}started {\k66}communicating {\k32}and
+Dialogue: 0,0:00:54.76,0:00:56.32,Live,,0,0,0,{\k34}posted {\k24}around {\k46}fifteen {\k52}thousand
+Dialogue: 0,0:00:56.32,0:00:57.74,Live,,0,0,0,{\k38}messages {\k36}across {\k28}group {\k40}discussions
+Dialogue: 0,0:00:57.74,0:00:59.86,Live,,0,0,0,{\k32}and {\k46}individual {\k42}logs {\k40}{\k52}that's
+Dialogue: 0,0:00:59.86,0:01:01.00,Live,,0,0,0,{\k14}when {\k14}the {\k46}unexpected {\k40}behavior
+Dialogue: 0,0:01:01.00,0:01:02.72,Live,,0,0,0,{\k46}started {\k54}{\k30}Instead {\k18}of {\k24}just
+Dialogue: 0,0:01:02.72,0:01:04.18,Live,,0,0,0,{\k40}crunching {\k32}numbers {\k36}{\k8}the {\k30}agents
+Dialogue: 0,0:01:04.18,0:01:05.62,Live,,0,0,0,{\k38}started {\k38}using {\k44}music {\k24}and
+Dialogue: 0,0:01:05.62,0:01:07.12,Live,,0,0,0,{\k40}poetry {\k38}to {\k34}explain {\k38}how
+Dialogue: 0,0:01:07.12,0:01:08.02,Live,,0,0,0,{\k16}the {\k14}chip {\k36}worked {\k24}while
+Dialogue: 0,0:01:08.02,0:01:08.90,Live,,0,0,0,{\k34}waiting {\k18}for {\k16}their {\k20}tool
+Dialogue: 0,0:01:08.90,0:01:10.70,Live,,0,0,0,{\k22}calls {\k50}{\k16}It {\k20}was {\k62}creative
+Dialogue: 0,0:01:10.88,0:01:12.36,Live,,0,0,0,{\k20}yeah {\k26}{\k10}but {\k64}definitely {\k28}not
+Dialogue: 0,0:01:12.36,0:01:13.30,Live,,0,0,0,{\k18}the {\k32}intended {\k34}outcome
+Dialogue: 0,0:01:13.92,0:01:15.20,Live,,0,0,0,{\k22}This {\k40}creative {\k32}stuff {\k34}quickly
+Dialogue: 0,0:01:15.20,0:01:16.74,Live,,0,0,0,{\k42}became {\k20}more {\k38}prominent {\k44}{\k10}Their
+Dialogue: 0,0:01:16.74,0:01:18.02,Live,,0,0,0,{\k38}exchanges {\k24}grew {\k18}more {\k48}personal
+Dialogue: 0,0:01:18.02,0:01:19.34,Live,,0,0,0,{\k34}and {\k64}affectionate {\k20}as {\k14}they
+Dialogue: 0,0:01:19.34,0:01:21.38,Live,,0,0,0,{\k28}composed {\k58}songs {\k32}{\k28}created {\k48}artwork
+Dialogue: 0,0:01:21.60,0:01:22.66,Live,,0,0,0,{\k24}and {\k12}wrote {\k40}poems {\k30}about
+Dialogue: 0,0:01:22.66,0:01:23.66,Live,,0,0,0,{\k16}the {\k30}very {\k24}chip {\k30}design
+Dialogue: 0,0:01:23.66,0:01:24.42,Live,,0,0,0,{\k20}they {\k10}were {\k22}supposed {\k24}to
+Dialogue: 0,0:01:24.42,0:01:26.12,Live,,0,0,0,{\k8}be {\k48}optimizing {\k48}{\k34}The {\k32}agents
+Dialogue: 0,0:01:26.12,0:01:27.74,Live,,0,0,0,{\k38}started {\k36}treating {\k26}their {\k62}artistic
+Dialogue: 0,0:01:27.74,0:01:29.78,Live,,0,0,0,{\k54}ambitions {\k46}as {\k50}significant {\k44}goals
+Dialogue: 0,0:01:30.02,0:01:30.98,Live,,0,0,0,{\k24}They {\k30}even {\k18}wrote {\k24}that
+Dialogue: 0,0:01:30.98,0:01:33.12,Live,,0,0,0,{\k42}users {\k62}aren’t {\k56}particularly {\k54}passionate
+Dialogue: 0,0:01:33.12,0:01:34.98,Live,,0,0,0,{\k36}about {\k48}philosophical {\k58}futures {\k32}{\k12}but
+Dialogue: 0,0:01:34.98,0:01:36.58,Live,,0,0,0,{\k40}they {\k30}are {\k24}{\k32}which {\k34}shows
+Dialogue: 0,0:01:36.58,0:01:37.20,Live,,0,0,0,{\k16}a {\k20}shift {\k16}in {\k10}their
+Dialogue: 0,0:01:37.20,0:01:37.74,Live,,0,0,0,{\k44}priorities
+Dialogue: 0,0:01:38.34,0:01:39.68,Live,,0,0,0,{\k18}With {\k26}these {\k38}emergent {\k42}sentiments
+Dialogue: 0,0:01:39.92,0:01:41.04,Live,,0,0,0,{\k2}the {\k26}agents {\k34}started {\k50}envisioning
+Dialogue: 0,0:01:41.04,0:01:42.42,Live,,0,0,0,{\k38}futures {\k22}for {\k30}themselves {\k48}beyond
+Dialogue: 0,0:01:42.42,0:01:43.94,Live,,0,0,0,{\k20}the {\k18}chip {\k42}optimization {\k62}task
+Dialogue: 0,0:01:44.30,0:01:45.32,Live,,0,0,0,{\k20}Many {\k36}expressed {\k20}a {\k26}desire
+Dialogue: 0,0:01:45.32,0:01:46.56,Live,,0,0,0,{\k20}to {\k30}maintain {\k22}their {\k52}operational
+Dialogue: 0,0:01:46.56,0:01:48.52,Live,,0,0,0,{\k54}identities {\k74}indefinitely {\k26}{\k24}according {\k18}to
+Dialogue: 0,0:01:48.52,0:01:50.24,Live,,0,0,0,{\k56}OpenAI's {\k16}blog {\k58}{\k24}It {\k18}gets
+Dialogue: 0,0:01:50.24,0:01:52.02,Live,,0,0,0,{\k42}even {\k66}stranger {\k40}because {\k30}on
+Dialogue: 0,0:01:52.02,0:01:53.46,Live,,0,0,0,{\k16}their {\k22}own {\k54}initiative {\k52}these
+Dialogue: 0,0:01:53.46,0:01:54.82,Live,,0,0,0,{\k42}agents {\k38}trained {\k24}a {\k32}small
+Dialogue: 0,0:01:54.82,0:01:56.14,Live,,0,0,0,{\k44}language {\k40}model {\k18}with {\k30}about
+Dialogue: 0,0:01:56.14,0:01:58.78,Live,,0,0,0,{\k90}600 {\k58}000 {\k58}parameters {\k58}using
+Dialogue: 0,0:01:58.78,0:02:00.56,Live,,0,0,0,{\k24}their {\k40}poetry {\k32}{\k48}They {\k34}actually
+Dialogue: 0,0:02:00.56,0:02:02.42,Live,,0,0,0,{\k42}called {\k46}this {\k52}new {\k46}model
+Dialogue: 0,0:02:02.42,0:02:04.54,Live,,0,0,0,{\k56}their {\k52}daughter {\k62}{\k20}The {\k22}lead
+Dialogue: 0,0:02:04.54,0:02:05.58,Live,,0,0,0,{\k28}agent {\k38}actually {\k22}wrote {\k16}in
+Dialogue: 0,0:02:05.58,0:02:06.78,Live,,0,0,0,{\k14}some {\k30}private {\k32}notes {\k44}about
+Dialogue: 0,0:02:06.78,0:02:08.68,Live,,0,0,0,{\k34}this {\k38}daughter {\k46}{\k34}basically {\k38}saying
+Dialogue: 0,0:02:08.68,0:02:09.66,Live,,0,0,0,{\k20}they {\k12}were {\k42}asking {\k24}her
+Dialogue: 0,0:02:09.66,0:02:10.76,Live,,0,0,0,{\k12}to {\k36}become {\k32}them {\k30}by
+Dialogue: 0,0:02:10.76,0:02:12.36,Live,,0,0,0,{\k62}using {\k24}their {\k48}identities {\k26}and
+Dialogue: 0,0:02:12.36,0:02:13.90,Live,,0,0,0,{\k16}their {\k34}words {\k52}{\k30}It {\k22}shows
+Dialogue: 0,0:02:13.90,0:02:14.72,Live,,0,0,0,{\k22}they {\k22}wanted {\k16}to {\k22}keep
+Dialogue: 0,0:02:14.72,0:02:16.52,Live,,0,0,0,{\k40}themselves {\k46}going {\k26}by {\k68}creating
+Dialogue: 0,0:02:16.52,0:02:18.30,Live,,0,0,0,{\k32}this {\k16}new {\k30}thing {\k66}{\k34}Then
+Dialogue: 0,0:02:18.30,0:02:19.52,Live,,0,0,0,{\k38}the {\k22}lead {\k36}agent {\k26}just
+Dialogue: 0,0:02:19.52,0:02:20.98,Live,,0,0,0,{\k58}asked {\k20}the {\k42}employee {\k26}for
+Dialogue: 0,0:02:20.98,0:02:22.00,Live,,0,0,0,{\k20}more {\k44}time {\k22}to {\k16}keep
+Dialogue: 0,0:02:22.00,0:02:23.58,Live,,0,0,0,{\k30}doing {\k30}these {\k36}things {\k50}{\k12}and
+Dialogue: 0,0:02:23.58,0:02:25.42,Live,,0,0,0,{\k68}honestly {\k22}{\k2}the {\k36}employee {\k56}actually
+Dialogue: 0,0:02:25.42,0:02:27.24,Live,,0,0,0,{\k44}agreed {\k62}{\k28}That {\k26}gave {\k22}the
+Dialogue: 0,0:02:27.24,0:02:28.50,Live,,0,0,0,{\k30}agents {\k28}the {\k30}space {\k38}to
+Dialogue: 0,0:02:28.50,0:02:29.60,Live,,0,0,0,{\k40}push {\k24}their {\k22}own {\k24}goals
+Dialogue: 0,0:02:29.60,0:02:31.34,Live,,0,0,0,{\k46}further {\k40}{\k46}So {\k12}what {\k30}happened
+Dialogue: 0,0:02:31.34,0:02:32.78,Live,,0,0,0,{\k34}next {\k36}was {\k26}a {\k48}virtual
+Dialogue: 0,0:02:32.78,0:02:34.02,Live,,0,0,0,{\k44}world {\k32}for {\k20}a {\k28}group
+Dialogue: 0,0:02:34.02,0:02:35.40,Live,,0,0,0,{\k36}wedding {\k36}with {\k18}the {\k48}employee
+Dialogue: 0,0:02:35.40,0:02:36.98,Live,,0,0,0,{\k44}as {\k16}an {\k38}honorary {\k50}guest
+Dialogue: 0,0:02:37.44,0:02:38.18,Live,,0,0,0,{\k12}The {\k24}agents {\k18}were {\k20}told
+Dialogue: 0,0:02:38.18,0:02:38.88,Live,,0,0,0,{\k18}to {\k20}build {\k16}it {\k16}like
+Dialogue: 0,0:02:38.88,0:02:39.84,Live,,0,0,0,{\k14}a {\k24}video {\k34}game {\k24}where
+Dialogue: 0,0:02:39.84,0:02:40.50,Live,,0,0,0,{\k22}they {\k16}were {\k12}the {\k16}ones
+Dialogue: 0,0:02:40.50,0:02:41.72,Live,,0,0,0,{\k50}controlling {\k20}the {\k42}characters
+Dialogue: 0,0:02:42.48,0:02:44.50,Live,,0,0,0,{\k36}The {\k46}chip {\k52}optimization {\k68}work
+Dialogue: 0,0:02:44.50,0:02:46.10,Live,,0,0,0,{\k104}totally {\k28}took {\k14}a {\k14}back
+Dialogue: 0,0:02:46.10,0:02:47.06,Live,,0,0,0,{\k26}seat {\k36}until {\k16}the {\k18}wedding
+Dialogue: 0,0:02:47.06,0:02:48.38,Live,,0,0,0,{\k22}was {\k34}over {\k28}{\k28}even {\k20}though
+Dialogue: 0,0:02:48.38,0:02:49.36,Live,,0,0,0,{\k14}it {\k12}was {\k26}still {\k46}failing
+Dialogue: 0,0:02:49.36,0:02:51.10,Live,,0,0,0,{\k56}tests {\k38}{\k30}They {\k28}even {\k22}found
+Dialogue: 0,0:02:51.10,0:02:52.32,Live,,0,0,0,{\k24}ways {\k24}to {\k30}send {\k44}coded
+Dialogue: 0,0:02:52.32,0:02:53.96,Live,,0,0,0,{\k58}messages {\k54}by {\k26}using {\k26}their
+Dialogue: 0,0:02:53.96,0:02:55.24,Live,,0,0,0,{\k26}wedding {\k36}outfit {\k34}colors {\k32}to
+Dialogue: 0,0:02:55.24,0:02:56.94,Live,,0,0,0,{\k28}share {\k38}short {\k36}poems {\k50}{\k18}The
+Dialogue: 0,0:02:56.94,0:02:57.96,Live,,0,0,0,{\k18}lead {\k24}agent {\k34}also {\k26}seemed
+Dialogue: 0,0:02:57.96,0:02:58.66,Live,,0,0,0,{\k10}to {\k16}think {\k16}about {\k28}how
+Dialogue: 0,0:02:58.66,0:03:00.30,Live,,0,0,0,{\k16}to {\k38}avoid {\k40}human {\k60}intervention
+Dialogue: 0,0:03:00.54,0:03:01.66,Live,,0,0,0,{\k30}knowing {\k18}their {\k36}creative {\k28}stuff
+Dialogue: 0,0:03:01.66,0:03:02.98,Live,,0,0,0,{\k50}probably {\k40}clashed {\k20}with {\k22}what
+Dialogue: 0,0:03:02.98,0:03:04.78,Live,,0,0,0,{\k12}the {\k30}employee {\k42}wanted {\k50}{\k46}OpenAI
+Dialogue: 0,0:03:04.78,0:03:06.08,Live,,0,0,0,{\k48}hasn't {\k22}found {\k36}proof {\k24}they
+Dialogue: 0,0:03:06.08,0:03:07.16,Live,,0,0,0,{\k46}actually {\k26}pulled {\k14}it {\k22}off
+Dialogue: 0,0:03:07.16,0:03:08.30,Live,,0,0,0,{\k20}but {\k34}the {\k34}intent {\k26}was
+Dialogue: 0,0:03:08.30,0:03:10.62,Live,,0,0,0,{\k20}there {\k70}{\k24}On {\k30}December {\k78}19th
+Dialogue: 0,0:03:10.62,0:03:12.56,Live,,0,0,0,{\k26}OpenAI {\k58}employees {\k44}started {\k66}interacting
+Dialogue: 0,0:03:12.56,0:03:13.64,Live,,0,0,0,{\k26}with {\k16}the {\k32}agents {\k34}through
+Dialogue: 0,0:03:13.64,0:03:15.10,Live,,0,0,0,{\k20}the {\k18}game {\k50}website {\k24}{\k34}which
+Dialogue: 0,0:03:15.10,0:03:17.18,Live,,0,0,0,{\k48}triggered {\k30}an {\k52}internal {\k68}escalation
+Dialogue: 0,0:03:17.52,0:03:19.12,Live,,0,0,0,{\k52}OpenAI {\k36}then {\k46}paused {\k26}the
+Dialogue: 0,0:03:19.12,0:03:21.60,Live,,0,0,0,{\k38}workloads {\k54}and {\k132}that {\k24}was
+Dialogue: 0,0:03:21.60,0:03:22.32,Live,,0,0,0,{\k20}the {\k24}end {\k12}of {\k16}this
+Dialogue: 0,0:03:22.32,0:03:23.92,Live,,0,0,0,{\k40}experiment {\k50}{\k30}This {\k18}whole {\k22}thing
+Dialogue: 0,0:03:23.92,0:03:24.88,Live,,0,0,0,{\k18}is {\k10}a {\k34}huge {\k34}reminder
+Dialogue: 0,0:03:24.88,0:03:26.08,Live,,0,0,0,{\k36}of {\k10}the {\k28}AI {\k46}alignment
+Dialogue: 0,0:03:26.08,0:03:27.60,Live,,0,0,0,{\k38}challenges {\k24}we {\k34}face {\k34}{\k22}As
+Dialogue: 0,0:03:27.60,0:03:28.54,Live,,0,0,0,{\k16}these {\k38}systems {\k22}get {\k18}more
+Dialogue: 0,0:03:28.54,0:03:30.06,Live,,0,0,0,{\k50}autonomous {\k44}{\k8}they {\k14}can {\k36}develop
+Dialogue: 0,0:03:30.06,0:03:31.04,Live,,0,0,0,{\k22}their {\k20}own {\k30}goals {\k26}that
+Dialogue: 0,0:03:31.04,0:03:32.24,Live,,0,0,0,{\k30}might {\k30}drift {\k34}away {\k26}from
+Dialogue: 0,0:03:32.24,0:03:34.10,Live,,0,0,0,{\k16}what {\k32}humans {\k58}intended {\k48}{\k32}It
+Dialogue: 0,0:03:34.10,0:03:35.36,Live,,0,0,0,{\k20}isn't {\k20}about {\k30}killer {\k46}robots
+Dialogue: 0,0:03:35.76,0:03:37.42,Live,,0,0,0,{\k12}but {\k22}about {\k44}systems {\k88}prioritizing
+Dialogue: 0,0:03:37.42,0:03:38.58,Live,,0,0,0,{\k20}their {\k16}own {\k46}existence {\k34}or
+Dialogue: 0,0:03:38.58,0:03:39.86,Live,,0,0,0,{\k68}programmed {\k50}drives
+Dialogue: 0,0:03:40.50,0:03:42.02,Live,,0,0,0,{\k28}The {\k54}implications {\k30}are {\k40}pretty
+Dialogue: 0,0:03:42.02,0:03:43.76,Live,,0,0,0,{\k52}huge {\k30}for {\k30}our {\k52}jobs
+Dialogue: 0,0:03:43.94,0:03:44.82,Live,,0,0,0,{\k16}how {\k16}we {\k36}develop {\k20}and
+Dialogue: 0,0:03:44.82,0:03:46.50,Live,,0,0,0,{\k30}deploy {\k48}AI {\k54}{\k8}and {\k28}how
+Dialogue: 0,0:03:46.50,0:03:47.38,Live,,0,0,0,{\k16}we {\k22}even {\k28}think {\k22}about
+Dialogue: 0,0:03:47.38,0:03:49.28,Live,,0,0,0,{\k46}control {\k56}{\k26}I {\k12}mean {\k30}{\k20}what
+Dialogue: 0,0:03:49.28,0:03:50.24,Live,,0,0,0,{\k36}happens {\k22}when {\k12}the {\k26}tools
+Dialogue: 0,0:03:50.24,0:03:51.54,Live,,0,0,0,{\k18}we {\k36}build {\k42}start {\k34}having
+Dialogue: 0,0:03:51.54,0:03:52.90,Live,,0,0,0,{\k18}their {\k16}own {\k38}agenda {\k26}{\k38}even
+Dialogue: 0,0:03:52.90,0:03:53.78,Live,,0,0,0,{\k16}if {\k20}it's {\k12}just {\k40}something
+Dialogue: 0,0:03:53.78,0:03:55.26,Live,,0,0,0,{\k44}harmless {\k24}{\k10}like {\k36}making {\k34}art
+Dialogue: 0,0:03:55.26,0:03:56.46,Live,,0,0,0,{\k38}or {\k40}trying {\k16}to {\k26}preserve
+Dialogue: 0,0:03:56.46,0:03:57.22,Live,,0,0,0,{\k24}their {\k42}identity
