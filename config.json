@@ -36,6 +36,7 @@
     "channel_memory": true,
     "opening_repair": true,
     "repo_screen": true,
+    "topic_safety": true,
     "tool_supply_wide": true,
     "winner_followups": false,
     "demand_rank": false,

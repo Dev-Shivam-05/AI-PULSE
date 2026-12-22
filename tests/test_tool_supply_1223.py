@@ -165,7 +165,7 @@ def test_every_new_flag_off_gives_todays_topics(feeds, monkeypatch):
     assert _run_seen(monkeypatch) == _RANKED
     monkeypatch.undo()
     for name in ("TOOL_SUPPLY_WIDE", "DEMAND_RANK", "OUTLIER_SCOUT", "WINNER_FOLLOWUPS",
-                 "FOLLOWUP_CANDIDATES", "EVIDENCE_ENGINE", "RECOVERY_COHORT"):
+                 "FOLLOWUP_CANDIDATES", "EVIDENCE_ENGINE", "RECOVERY_COHORT", "TOPIC_SAFETY"):
         monkeypatch.setenv(name, "0")
     tried = []
     monkeypatch.setattr(ap, "too_many_failures", lambda t: False)
