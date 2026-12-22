@@ -39,7 +39,7 @@
     "topic_safety": true,
     "tool_supply_wide": true,
     "winner_followups": false,
-    "demand_rank": false,
+    "demand_rank": true,
     "demand_autocomplete": false,
     "outlier_scout": true,
     "outlier_api_search": false,
