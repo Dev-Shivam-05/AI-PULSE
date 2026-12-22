@@ -38,6 +38,14 @@ def _p1_evidence_switches_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _ytgate_1223_off(monkeypatch):
+    """Order 1223-YTGATE: older tests pin the lint's fix pass, the ledger row and the tool lane
+    without these; tests/test_opening_repair_1223.py and test_repo_screen_1223.py turn them on."""
+    for name in ("OPENING_REPAIR", "REPO_SCREEN"):
+        monkeypatch.setenv(name, "0")
+
+
+@pytest.fixture(autouse=True)
 def _m1_network_switches_off(monkeypatch):
     """Integration (v3-M.1 + v3-P.1): `followup_candidates` and `shadow_queue` read
     the REAL state files and, now that evidence.py exists, call `evidence.probe`
@@ -63,3 +71,12 @@ def _c6_upload_languages_off(monkeypatch):
     """growth C6: `upload_languages` is set in config.json, and yt_upload would then ask the
     LLM for translations. Off suite-wide; tests/test_c6_localize.py turns it on per test."""
     monkeypatch.setenv("UPLOAD_LANGUAGES", "")
+
+
+@pytest.fixture(autouse=True)
+def _kestrel_1223_off(monkeypatch):
+    """docs/spec/KESTREL-MERGE-1223.md: every switch here adds network calls to run() or
+    build_script. Off suite-wide; each feature's own test file turns its switch on."""
+    for name in ("TOOL_SUPPLY_WIDE", "DEMAND_RANK", "DEMAND_AUTOCOMPLETE", "OUTLIER_SCOUT",
+                 "OUTLIER_API_SEARCH", "WINNER_FOLLOWUPS"):
+        monkeypatch.setenv(name, "0")

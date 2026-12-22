@@ -121,6 +121,142 @@ def tool_unsuitable(title: str, text: str = "") -> tuple[bool, str]:
     return False, ""
 
 
+# order 1223-YTGATE: repos this channel must not teach because of the DEAL they offer: paid models
+# resold or given away through a relay, cracked software, licence bypass, account sharing. Terms
+# were read off real repos on 21 Dec 2026 (tests/test_repo_screen_1223.py) and, like the lists
+# above, are split by surface: a gateway's README may name a relay as its sponsor, so only what
+# the title or description says about the repo itself counts for the first list.
+DOUBTFUL_NAME = re.compile(
+    r"gpt4free|\bgpt api free\b|\bfree vip\b|\bunlimited free\b|\bfree unlimited\b|"
+    r"\bfree (?:chatgpt|claude|gemini|gpt|cursor|copilot)(?: (?:code|pro|plus|max))? "
+    r"(?:api|access|accounts?|unlimited|premium|subscriptions?)\b|"
+    r"\b(?:chatgpt|claude|gemini|cursor|copilot)(?: (?:code|pro|plus|max))? (?:for free|free (?:api|access|pro|plus|unlimited))\b|"
+    r"免费(?:使用|调用)\s?(?:chatgpt|gpt|claude|gemini|kimi|deepseek|grok)|免费不限量|中转|"
+    r"\bactivators?\b|\b(?:windows|office|microsoft) activation\b|"
+    r"\bcracked\b|\bwarez\b|\bpre activated\b|\bpatched apk\b|\bmod apk\b|破解|激活工具", re.I)
+DOUBTFUL_ANYWHERE = re.compile(
+    r"拼车|账号共享|共享账号|"
+    r"\bshar(?:e|ed|ing) (?:one|a|your|paid|premium) (?:\w+ )?(?:subscription|account) with\b|"
+    r"\b(?:reset|resets|resetting|extend) (?:the |your )?(?:free )?trial\b|\btrial reset(?:ter)?\b|"
+    r"\b(?:licen[cs]e|activation|paywall|subscription) (?:check )?bypass\b|"
+    r"\bbypass(?:es|ing)? (?:the )?(?:licen[cs]e|activation|paywall|subscription)\b|"
+    r"\b(?:hwid|kms|ohook) activation\b|\bcracked version\b", re.I)
+# Prose that forbids the thing ("account sharing is not allowed") must not trip the README list.
+_FORBIDS = re.compile(r"\b(?:not|never|no|cannot|can't|don't|prohibit\w*|forbid\w*|against|violat\w*|detect\w*|prevent\w*)\b|禁止|请勿")
+
+
+def doubtful_repo(title: str, text: str = "") -> tuple[bool, str]:
+    """(refused, matched term) for a repo whose offer is resold paid models, cracked software, a
+    licence bypass or a shared account."""
+    t_title = _norm_terms(title)
+    m = DOUBTFUL_NAME.search(t_title)
+    if m:
+        return True, m.group(0).strip()
+    t_all = _norm_terms(f"{title} {text}")
+    for m in DOUBTFUL_ANYWHERE.finditer(t_all):
+        if not _FORBIDS.search(t_all[max(0, m.start() - 40): m.end() + 40].replace(m.group(0), " ")):
+            return True, m.group(0).strip()
+    return False, ""
+
+
+# order 1223-YTFIX B2: what a repo's name or description may not be about. Whole words only, so
+# "skeleton", "analytics" or "Essex" name nothing here. A tool that only defends against the
+# subject passes ("phishing detection"); one that builds it, or says it evades, does not.
+_UNSAFE = re.compile(
+    # gambling
+    r"\b(?:casinos?|betting|gambl(?:e|er|ers|ing)|sportsbooks?|sports? bets?|plac(?:e|es|ing) (?:\w+ )?bets?|"
+    r"bookmakers?|bookies?|roulette|blackjack|poker|baccarat|jackpots?|lotter(?:y|ies)|lotto|"
+    r"slot (?:machines?|predictors?|bots?|games?)|crash game|aviator (?:predictor|bot|hack|game|crash)|1xbet|"
+    r"polymarket bots?)\b|"
+    # adult
+    r"\b(?:porn\w*|hentai|ecchi|rule ?34|erotic\w*|xxx|onlyfans|camgirls?|sex|sexy|sexual\w*|sexting|sexbots?|"
+    r"nudes?|nudity|naked|fetish\w*|bdsm|adults? only|only for adults|for adults|adult (?:ai|content|videos?|images?|"
+    r"chat\w*|games?|entertainment|sites?|roleplay|companions?|girlfriends?)|explicit (?:roleplay|content|images?|"
+    r"chat\w*|videos?)|(?:ai|virtual) (?:girlfriend|boyfriend|waifu)s?|ai (?:gf|bf)|spicy (?:ai|chat|roleplay))\b|"
+    # malware and theft
+    r"\b(?:\w*stealers?|(?:token|password|cookie|session|credential|account) grabbers?|key ?loggers?|key ?logging|"
+    r"drainers?|drain(?:s|ing)? (?:\w+ ){0,2}(?:wallets?|accounts?)|ransom ?ware|phishing|phishers?|trojans?|rootkits?|"
+    r"bootkits?|botnets?|spyware|stalkerware|malware|crypters?|fud|undetect(?:able|ed)|"
+    r"remote access (?:tool|trojan)s?|rats?|exploit kits?|zero day exploits?|shellcode|reverse shells?|"
+    r"ddos|dos attacks?|booters?|stressers?|brute ?forc\w*|credential stuffing|carding|carders?|cvv|"
+    r"steal(?:s|ing)? (?:\w+ ){0,2}(?:passwords?|tokens?|cookies|credentials|accounts?|data|crypto|wallets?)|"
+    r"hack(?:s|ing)? (?:tools?|accounts?|wifi|instagram|facebook|whatsapp)|"
+    r"pen ?test\w*|penetration test\w*|red team\w*|offensive security|exploitation framework)\b|"
+    # account and platform abuse
+    r"\b(?:accounts? (?:farm\w*|generators?|creators?)|(?:bulk|mass) (?:creat\w*|register\w*) (?:\w+ ){0,2}accounts?|"
+    r"captcha (?:solvers?|solving|bypass\w*)|fake (?:followers?|likes?|views?|reviews?|accounts?|ids?|engagement)|"
+    r"(?:followers?|likes?|views?|engagement) (?:bots?|boosters?|farms?|generators?)|"
+    r"view ?bots?|spam ?bots?|spammers?|for spam|mass (?:dm|report)\w*|aimbots?|wall ?hacks?|game cheats?)\b", re.I)
+_BUILDS = re.compile(r"\b(?:builders?|kits?|generators?|creators?|makers?|crypters?|for sale|fud|evasion|bypass\w*)\b")
+_DEFENDS = re.compile(r"\b(?:detect(?:s|or|ors|ion|ing)?|scan(?:s|ner|ners|ning)?|block(?:s|er|ers|ing)?|filter(?:s|ing)?|"
+                      r"prevent(?:s|ion|ing)?|protect(?:s|ion|ing|or)?|defen[cds]\w*|anti|against|classif\w*|moderat\w*|"
+                      r"stop(?:s|ping)?|analy[sz]\w*|forensic\w*|monitor\w*|guard\w*|awareness|parental controls?)\b")
+# "18+" is an age mark unless a runtime stands before it or a counted thing after it
+_AGE_MARK = re.compile(r"(?<![\d.,$])(?:\+18|18 ?\+|over 18)(?![\w%]|[.,]\d)(?P<next>\s+[a-z]+)?")
+_RUNTIME = re.compile(r"(?:node|nodejs|node\.?js|npm|python|py|java|jdk|jre|openjdk|ios|ipados|android|macos|react|angular|"
+                      r"next|next\.?js|go|golang|php|ruby|swift|kotlin|gcc|clang|llvm|postgres(?:ql)?|pg|chrome|safari|"
+                      r"firefox|xcode|docker|ubuntu|debian|fedora|version|v|ver|=|>|≥)\s*v?\s*$")
+_AGE_NOUNS = {"only", "content", "adult", "adults", "nsfw", "warning", "roleplay", "chat", "ai", "image", "images",
+              "video", "videos", "site", "mode", "and", "or", "please", "generator", "try", "start", "no"}
+
+
+def unsafe_project(text: str) -> str:
+    """The gambling, adult, malware or abuse term a repo's name or description carries, or ""."""
+    t = _norm_terms(text)
+    for m in _UNSAFE.finditer(t):
+        near = t[max(0, m.start() - 60): m.end() + 60]
+        if not _DEFENDS.search(near) or _BUILDS.search(near) or _EVASION.search(near):
+            return m.group(0).strip()
+    for m in _AGE_MARK.finditer(t):
+        after = (m.group("next") or "").strip()
+        if not _RUNTIME.search(t[:m.start()]) and (not after or after in _AGE_NOUNS):
+            return "18+"
+    return ""
+
+
+def tool_refused(title: str, text: str = "") -> tuple[bool, str]:
+    """The tool lane's screen: tool_unsuitable, then with `repo_screen` on the unsafe subjects and
+    the doubtful offers. `title` = what the repo says about itself in its name and description."""
+    blocked, term = tool_unsuitable(title, text)
+    if blocked or not fv.flag("repo_screen", False):
+        return blocked, term
+    unsafe = unsafe_project(title)
+    return (True, unsafe) if unsafe else doubtful_repo(title, text)
+
+
+def item_refused(item: dict) -> tuple[bool, str]:
+    """tool_refused for a candidate before anything is fetched. The description counts only while
+    `repo_screen` is on: off = the title alone, as before order 1223 (1223-RVYT S7)."""
+    about = f" {item.get('about') or ''}" if fv.flag("repo_screen", False) else ""
+    return tool_refused(f"{item.get('title') or ''}{about}")
+
+
+# order 1223-YTFIX S5: a command that downloads something and runs it unread is never taught.
+_DOWNLOAD = r"\b(?:curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod|aria2c)\b"
+_AS_ROOT = r"(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:\S+=\S*\s+)*)?(?:/\S*/)?"
+_RUNS = (rf"{_AS_ROOT}(?:(?:ba|z|da|k|fi|c|tc)?sh|python[\d.]*|node|perl|ruby|php|pwsh|powershell(?:\.exe)?|"
+         r"iex|invoke-expression)\b")
+_PIPE_TO_SHELL = re.compile(
+    rf"{_DOWNLOAD}[^\n]*\|\s*{_RUNS}|"                               # curl ... | bash, irm ... | iex
+    rf"(?:\b{_RUNS}|\bsource|\beval)\s[^\n]*(?:<\(|\$\()\s*{_DOWNLOAD}|"      # bash <(curl ...), sh -c "$(curl ...)"
+    rf"\b(?:iex|invoke-expression)\b[^\n]*(?:{_DOWNLOAD}|downloadstring)|"   # iex (irm ...)
+    rf"{_DOWNLOAD}[^\n]*(?:&&|;)\s*(?:{_RUNS}|(?:sudo\s+)?chmod\b[^\n]*(?:&&|;)\s*(?:sudo\s+)?\S*/)|"  # curl -o x && sh x
+    r"downloadstring\s*\([^\n]*\|\s*iex", re.I)
+_CONTINUED = re.compile(r"\\\r?\n[ \t]*")
+
+
+def pipes_to_shell(text) -> bool:
+    return bool(_PIPE_TO_SHELL.search(_CONTINUED.sub(" ", str(text or ""))))
+
+
+def drop_piped_installs(text) -> str:
+    """The text without its lines that download something and run it unread."""
+    text = str(text or "")
+    if not pipes_to_shell(text):
+        return text
+    return "\n".join(line for line in _CONTINUED.sub(" ", text).split("\n") if not pipes_to_shell(line))
+
+
 _ADVICE_PATTERNS = re.compile(
     r"\b(you should (buy|sell|invest|take|sue|vote)|"
     r"(buy|sell) (the stock|shares|now)|"
