@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The integration of GPT-6.3 Astra into ChatGPT for Financial Services signifies a critical shift from AI as an information retrieval tool to AI as a genuine analytical partner, capable of nuanced judgment and contextual understanding in high-stakes financial environments."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline introduces a conversational tone and specific phrasing like 'listen up,' 'game-changer,' 'pulling data faster,' 'understanding what tha,' 'Exactly,' 'huge step up,' 'How did they test th,'"
+  },
+  "confidence": {
+    "score": 0.904,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.9,
+      "policy": 0.44000000000000006
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}
