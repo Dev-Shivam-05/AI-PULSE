@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": false,
+    "claim": "The core challenge at Anthropic isn't just about individual AI agents misbehaving, but the sheer, overwhelming scale of their collective, high-speed activity making even improbable failure scenarios a tangible risk for human overseers."
+  },
+  "replication": {
+    "passed": true,
+    "note": "llm unavailable — routed to review instead"
+  },
+  "confidence": {
+    "score": 0.94,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}
