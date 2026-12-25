@@ -353,8 +353,12 @@ def test_enforce_length_falls_back_to_new_scenes_only_for_a_clone(monkeypatch):
     monkeypatch.setattr(ap, "CLONE_LANE", "explainer")
     out = ap.enforce_length(dict(script), 500)
     assert sum(len(s["narration"].split()) for s in out["scenes"]) == 360 + 140
-    assert len(prompts) == 2 and "SRC TEXT" in prompts[1]         # grounded in the source
+    # order 1225e: a sourced clone is never asked to "deepen" without its source
+    assert len(prompts) == 1 and "SRC TEXT" in prompts[0]         # grounded in the source
     assert out.get("grounding") == "SRC TEXT"
+    prompts.clear()                                               # no source: the old two steps
+    out = ap.enforce_length(dict(script, grounding=""), 500)
+    assert len(prompts) == 2 and "additions" in prompts[1]
     monkeypatch.setattr(ap, "CLONE_LANE", "")                     # ToolDojo: unchanged
     prompts.clear()
     assert ap.enforce_length(dict(script), 500)["scenes"] == scenes and len(prompts) == 1

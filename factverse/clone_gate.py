@@ -232,6 +232,115 @@ def check_packaging(script: dict, source: str, asker=None) -> list[str]:
     return [h for h in head if got[h] not in GOOD]
 
 
+# ------------------------------------------------------------------ repair before the gates
+REPAIR_ROUNDS = 2
+REPAIR_BATCH = 10             # sentences per writer call: the answer must stay short
+
+
+def _rewrites(batch: list[tuple], source: str, writer) -> dict:
+    """{sentence: replacement} for [(sentence, verdict)]; "" = drop it. A missing or malformed
+    answer leaves the sentence out, so the gates still see the original."""
+    numbered = "\n".join(f"{i + 1}. [{v}] {s}" for i, (s, v) in enumerate(batch))
+    d = writer(
+        "A fact-checker refused these sentences of a documentary script: the SOURCE does not state "
+        "them, or they carry a date that will age. Rewrite each one so that EVERY fact in it (name, "
+        "number, date, cause, comparison) is stated in the SOURCE. Say less rather than guess. Keep "
+        "it one spoken sentence, in your own words, never copied from the source. If the source has "
+        "nothing for it, return an empty string.\n"
+        "An item that starts with TITLE: is the video's title: return a new title of at most 70 "
+        "characters. One that starts with THUMB: is the thumbnail text: return 2-4 words. Every "
+        "number in those two must be in the source, and neither may be empty.\n"
+        'Return ONLY JSON {"rewrites":[{"n":1,"text":"..."}]}\n\n'
+        f"SENTENCES:\n{numbered}\n\nSOURCE:\n{excerpts(source, ' '.join(s for s, _ in batch), 9000)}",
+        max_tokens=4096, temperature=0.2)
+    out = {}
+    rows = d.get("rewrites") if isinstance(d, dict) else None
+    for r in rows if isinstance(rows, list) else []:
+        try:
+            i = int(r["n"]) - 1
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 0 <= i < len(batch) and isinstance(r.get("text"), str):
+            text = re.sub(r"^(?:TITLE|THUMB):\s*", "", " ".join(r["text"].split()))
+            out[batch[i][0]] = re.sub(r"^\[\w+\]\s*", "", text)
+    return out
+
+
+def _states(sentence: str, claims) -> bool:
+    """The sentence is where one of these refused claims was spoken. PURE."""
+    have = _words(sentence)
+    return any(w and len(w & have) >= 0.6 * len(w) for w in map(_words, claims))
+
+
+def repair_script(script: dict, writer, asker=None, rounds: int = REPAIR_ROUNDS,
+                  refused=()) -> tuple:
+    """Order 1225e: ask the writer to correct what the source does not support, BEFORE the gates.
+    It decides nothing: the fact check, prune_script and check_packaging judge the result as
+    before. `refused` = claims the fact gate just refused: the sentences that state them are
+    corrected whatever the sentence check says. Any failure returns the script as it was.
+    Returns (script, counts); counts["open"] = refused claims whose sentence was not found or is
+    still there word for word (anything but 0 = the refusal stands)."""
+    counts = {"flagged": 0, "rewritten": 0, "dropped": 0, "left": 0, "open": len(refused)}
+    source = str(script.get("grounding") or "")
+    if not source.strip():
+        return script, counts
+    try:
+        from factverse import gates
+        cache: dict = {}
+        out = dict(script, scenes=[dict(sc) for sc in script.get("scenes") or []])
+        spoken: dict = {}                    # refused claim -> the sentences that state it
+        for n in range(rounds + 1):
+            title, thumb = str(out.get("title") or "").strip(), str(out.get("thumb_text") or "").strip()
+            flat = [s for sc in out["scenes"] for s in sentences(sc.get("narration", ""))]
+            got, answered = check_sentences([x for x in (title, thumb) if x] + flat, source, asker, cache)
+            if not answered:
+                break
+            if n == 0 and refused:
+                spoken = {c: [s for s in got if _states(s, [c])] for c in refused}
+                got.update({s: "unsupported" for group in spoken.values() for s in group})
+            bad = [s for s in dict.fromkeys(flat) if got[s] not in GOOD]
+            heads = [(f"{k}: {x}", got[x]) for k, x in (("TITLE", title), ("THUMB", thumb))
+                     if x and got[x] not in GOOD]
+            counts["left"] = len(bad) + len(heads)
+            if n == 0:
+                counts["flagged"] = counts["left"]
+            if n == rounds or not counts["left"]:
+                break
+            todo = heads + [(s, got[s]) for s in bad]
+            new: dict = {}
+            for i in range(0, len(todo), REPAIR_BATCH):
+                new.update(_rewrites(todo[i:i + REPAIR_BATCH], source, writer))
+            t, h = new.pop(f"TITLE: {title}", ""), new.pop(f"THUMB: {thumb}", "")
+            if t and len(t) <= 95:
+                out["title"] = t
+                counts["rewritten"] += 1
+            if h and gates.thumb_fits(h):
+                out["thumb_text"] = h
+                counts["rewritten"] += 1
+            if not new and not t and not h:
+                break
+            scenes = []
+            for sc in out["scenes"]:
+                kept = [new.get(s, s) for s in sentences(sc.get("narration", ""))]
+                kept = [s for s in kept if s]
+                if kept:
+                    scenes.append(dict(sc, narration=" ".join(kept)))
+            if len(scenes) < 3:
+                break
+            counts["rewritten"] += sum(1 for v in new.values() if v)
+            counts["dropped"] += sum(1 for v in new.values() if not v)
+            for i, sc in enumerate(scenes, 1):
+                sc["scene_num"] = i
+            out["scenes"] = scenes
+        now = {str(out.get("title") or "").strip(), str(out.get("thumb_text") or "").strip()}
+        now |= {s for sc in out["scenes"] for s in sentences(sc.get("narration", ""))}
+        counts["open"] = sum(1 for c in refused if not spoken.get(c) or now & set(spoken[c]))
+        return out, counts
+    except Exception as e:  # noqa: BLE001 - a failed repair leaves the gates their original
+        print(f"  ⚠️ source repair skipped ({type(e).__name__})")
+        return script, {"flagged": 0, "rewritten": 0, "dropped": 0, "left": 0, "open": len(refused)}
+
+
 def _word_count(script: dict) -> int:
     return sum(len(str(sc.get("narration", "")).split()) for sc in script.get("scenes") or [])
 

@@ -1592,6 +1592,15 @@ def enforce_length(script: dict, min_words: int) -> dict:
     words = sum(len(sc["narration"].split()) for sc in script["scenes"])
     if words >= min_words:
         return script
+    if CLONE_LANE and str(script.get("grounding") or "").strip():
+        # order 1225e: the prompt below asks for "real examples, mechanisms, implications" and never
+        # shows the source, so a sourced clone script was padded with invented facts (7, 14 and 21
+        # Dec: 44-73% of the sentences unsupported, or blocked). A sourced clone only gets new
+        # scenes written FROM its source.
+        grown = top_up(script, min_words)
+        if grown is script:
+            print(f"  ⚠️ length pass: no sourced scene added ({words} < {min_words} words).")
+        return grown
     try:
         prompt = f"""This YouTube script is too short ({words} words; it needs {min_words}+ to hit the
 target watch time). Expand it by DEEPENING scenes (real examples, mechanisms, implications) — not
@@ -1678,6 +1687,15 @@ def merge_added_scenes(scenes: list, additions) -> list:
     return merged
 
 
+def _unread_source(grounding: str, budget: int = 9000) -> str:
+    """The END of the article: the writer saw its first 9,000 characters, so new scenes asked for
+    from the same text can only repeat it or invent. The first paragraph stays for context. PURE."""
+    if len(grounding) <= budget:
+        return grounding
+    lead = grounding.split("\n", 1)[0][:1000]
+    return lead + "\n...\n" + grounding[-(budget - len(lead) - 5):]
+
+
 def add_scenes(script: dict, missing_words: int) -> dict | None:
     """v3-CL.2: ask for NEW scenes only (grounded in the script's source), merge them
     in, validate. None when the model's answer adds nothing."""
@@ -1689,7 +1707,7 @@ def add_scenes(script: dict, missing_words: int) -> dict | None:
     need = max(2, -(-int(missing_words) // max(per, 1)))
     grounding = str(script.get("grounding") or "")
     src = (f"\nSOURCE (every fact, name, date and number in a new scene MUST come from it):\n"
-           f"---\n{grounding[:9000]}\n---\n" if grounding else "")
+           f"---\n{_unread_source(grounding)}\n---\n" if grounding else "")
     numbered = "\n".join(f"{sc['scene_num']}. {sc['narration']}" for sc in script["scenes"])
     prompt = f"""This documentary script is {missing_words} words too short. Write {need} NEW
 scenes of {wps} words each that deepen it (a mechanism, an example, a consequence the script
@@ -3056,6 +3074,14 @@ def run(publish: bool = False, force_format: str | None = None,
         if querymap.apply(script):
             print(f"  🔎 Query-map title: {script['title']!r}")
 
+    # order 1225e: a clone's writer corrects its own unsupported sentences from the source. This runs
+    # before every gate below (copy, advice, fact, sentence check), so all of them judge the corrected
+    # text, unchanged; nothing here can pass a script.
+    if CLONE_LANE and fv.flag("source_repair", True):
+        script, _rep = clone_gate.repair_script(script, llm.generate_json)
+        print(f"  🩹 Source repair: {_rep['flagged']} flagged, {_rep['rewritten']} rewritten, "
+              f"{_rep['dropped']} dropped, {_rep['left']} left to the gates")
+
     # v3: the deliverable is the whole point of a tool video
     place_description_blocks(script)
 
@@ -3124,6 +3150,24 @@ def run(publish: bool = False, force_format: str | None = None,
     # thumbnail claim that cannot be traced to a source is a hard fail.
     fc = gates.fact_check(script, [script.get("title", ""), script.get("thumb_text", "")],
                           gates.fact_sources(script))
+    if CLONE_LANE and not fc.get("passed", True) and fv.flag("source_repair", True):
+        # order 1225e: one correction of the refused claims from the source, then the SAME checks on
+        # the corrected script (as the advice gate above does). Still refused = blocked as before.
+        fixed, _rep = clone_gate.repair_script(
+            script, llm.generate_json,
+            refused=[c["text"] for c in fc["critical_failures"]])
+        text = " . . . ".join(sc["narration"] for sc in fixed["scenes"])
+        # every refused claim must have been found and changed: the check is a model, so asking it
+        # twice about the same words could pass them by luck
+        if (_rep["open"] == 0
+                and verbatim_overlap(text, fixed.get("grounding", "")) <= MAX_OVERLAP
+                and not gates.advice_framing(text).get("advice")):
+            again = gates.fact_check(fixed, [fixed.get("title", ""), fixed.get("thumb_text", "")],
+                                     gates.fact_sources(fixed))
+            print(f"  🩹 Refused claims corrected from the source — fact gate again: "
+                  f"{'passed' if again.get('passed') and again.get('checked') else 'refused'}")
+            if again.get("passed") and again.get("checked"):   # 0 checked = no answer, not a pass
+                script, fc, narration = fixed, again, text
     if not fc.get("passed", True):
         print(f"  🛑 FACT-CHECK GATE: critical claim unsupported: "
               f"{[c['text'][:80] for c in fc['critical_failures']]}")

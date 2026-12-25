@@ -56,3 +56,10 @@ def _shorts_pace_off(monkeypatch):
     """config.json sets `shorts_pace` 0.98; older tests pin the Shorts commands without it.
     tests/test_shorts_pace.py turns it on per test."""
     monkeypatch.setenv("SHORTS_PACE", "1")
+
+
+@pytest.fixture(autouse=True)
+def _source_repair_off(monkeypatch):
+    """Order 1225e: `source_repair` is on by default for the clones and asks the verifier and the
+    writer over the network. tests/test_clone_repair.py calls the function with stubs."""
+    monkeypatch.setenv("SOURCE_REPAIR", "0")
