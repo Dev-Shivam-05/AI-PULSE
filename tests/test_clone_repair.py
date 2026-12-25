@@ -86,3 +86,11 @@ def test_a_refused_claim_that_was_not_changed_or_not_found_stays_refused():
                                     refused=["Champollion read it in 1822"])[1]["open"] == 1
     assert clone_gate.repair_script(_script(), same, _asker(()),
                                     refused=["Ptolemy paid nine golden talents"])[1]["open"] == 1
+
+
+def test_a_mostly_unsupported_script_is_not_repaired_past_the_40_percent_limit():
+    ask, s = _asker(("wept", "silence", "scripts")), _script()          # 3 of 5 sentences
+    out, n = clone_gate.repair_script(s, _writer({"wept": "", "silence": "", "scripts": ""}), ask)
+    assert out is s and n["flagged"] == 3 and n["rewritten"] == n["dropped"] == 0
+    _, rep = clone_gate.prune_script(out, SOURCE, ask)
+    assert rep["verified"] is False and "too much" in rep["why"]

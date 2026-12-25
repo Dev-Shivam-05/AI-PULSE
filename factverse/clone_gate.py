@@ -304,6 +304,11 @@ def repair_script(script: dict, writer, asker=None, rounds: int = REPAIR_ROUNDS,
             counts["left"] = len(bad) + len(heads)
             if n == 0:
                 counts["flagged"] = counts["left"]
+                if len(bad) > MAX_REMOVED_SHARE * len(flat):
+                    # prune_script's own limit, on the script as it was WRITTEN: correcting a script
+                    # that is mostly invented would walk it past that limit (cl-world proof, 25 Dec:
+                    # 62 sentences refused, then "verified"). It goes to the gates as it is.
+                    return script, counts
             if n == rounds or not counts["left"]:
                 break
             todo = heads + [(s, got[s]) for s in bad]
