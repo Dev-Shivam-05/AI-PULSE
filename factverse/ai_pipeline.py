@@ -1689,11 +1689,26 @@ def merge_added_scenes(scenes: list, additions) -> list:
 
 def _unread_source(grounding: str, budget: int = 9000) -> str:
     """The END of the article: the writer saw its first 9,000 characters, so new scenes asked for
-    from the same text can only repeat it or invent. The first paragraph stays for context. PURE."""
+    from the same text can only repeat it or invent. The first paragraph stays for context. Nothing
+    past the fact gate's own reading limit is shown: a fact it cannot see is refused. PURE."""
+    grounding = grounding[:gates.FACTCHECK_SOURCE_CHARS]
     if len(grounding) <= budget:
         return grounding
     lead = grounding.split("\n", 1)[0][:1000]
     return lead + "\n...\n" + grounding[-(budget - len(lead) - 5):]
+
+
+def clone_too_short(script: dict, min_words: int) -> str:
+    """Why a clone script may not be rendered for its size, "" when it may. Both numbers are the
+    pipeline's own: _validate_script's 5 scenes, and the 85% of the channel's minimum words below
+    which spec v3-CL.6 row 6 asks for more scenes. PURE."""
+    scenes = script.get("scenes") or []
+    words = sum(len(str(sc.get("narration") or "").split()) for sc in scenes)
+    floor = clone_gate.MIN_LENGTH_SHARE * min_words
+    if len(scenes) < clone_gate.MIN_SCENES or words < floor:
+        return (f"{len(scenes)} scenes, {words} words (needs {clone_gate.MIN_SCENES} scenes and "
+                f"{floor:.0f} words)")
+    return ""
 
 
 def add_scenes(script: dict, missing_words: int) -> dict | None:
@@ -3081,6 +3096,15 @@ def run(publish: bool = False, force_format: str | None = None,
         script, _rep = clone_gate.repair_script(script, llm.generate_json)
         print(f"  🩹 Source repair: {_rep['flagged']} flagged, {_rep['rewritten']} rewritten, "
               f"{_rep['dropped']} dropped, {_rep['left']} left to the gates")
+        _floor = MIN_WORDS.get(script.get("format", fmt), 620)
+        if clone_too_short(script, _floor):
+            script = top_up(script, _floor)     # sourced scenes; every gate below still judges them
+        _short = clone_too_short(script, _floor)
+        if _short:
+            print(f"  🛑 LENGTH: too little of the script is left after the repair: {_short}")
+            record_run(status="NO_SCRIPT", format=fmt, title=script["title"], reason=_short)
+            mark_failed(script.get("signal_title", script["title"]))
+            return _fall_back(publish, fmt, force_format, fallback, attempt)
 
     # v3: the deliverable is the whole point of a tool video
     place_description_blocks(script)
@@ -3150,24 +3174,6 @@ def run(publish: bool = False, force_format: str | None = None,
     # thumbnail claim that cannot be traced to a source is a hard fail.
     fc = gates.fact_check(script, [script.get("title", ""), script.get("thumb_text", "")],
                           gates.fact_sources(script))
-    if CLONE_LANE and not fc.get("passed", True) and fv.flag("source_repair", True):
-        # order 1225e: one correction of the refused claims from the source, then the SAME checks on
-        # the corrected script (as the advice gate above does). Still refused = blocked as before.
-        fixed, _rep = clone_gate.repair_script(
-            script, llm.generate_json,
-            refused=[c["text"] for c in fc["critical_failures"]])
-        text = " . . . ".join(sc["narration"] for sc in fixed["scenes"])
-        # every refused claim must have been found and changed: the check is a model, so asking it
-        # twice about the same words could pass them by luck
-        if (_rep["open"] == 0
-                and verbatim_overlap(text, fixed.get("grounding", "")) <= MAX_OVERLAP
-                and not gates.advice_framing(text).get("advice")):
-            again = gates.fact_check(fixed, [fixed.get("title", ""), fixed.get("thumb_text", "")],
-                                     gates.fact_sources(fixed))
-            print(f"  🩹 Refused claims corrected from the source — fact gate again: "
-                  f"{'passed' if again.get('passed') and again.get('checked') else 'refused'}")
-            if again.get("passed") and again.get("checked"):   # 0 checked = no answer, not a pass
-                script, fc, narration = fixed, again, text
     if not fc.get("passed", True):
         print(f"  🛑 FACT-CHECK GATE: critical claim unsupported: "
               f"{[c['text'][:80] for c in fc['critical_failures']]}")
@@ -3194,6 +3200,13 @@ def run(publish: bool = False, force_format: str | None = None,
             print(f"  ✂️ Dropped {len(_dups)} scene(s) that repeat an earlier one: {_dups}")
         narration = " . . . ".join(sc["narration"] for sc in script["scenes"])
         words_total = sum(len(sc["narration"].split()) for sc in script["scenes"])
+        # the sentence check and the duplicate check cut too: the same floor, last thing before render
+        _short = clone_too_short(script, MIN_WORDS.get(script.get("format", fmt), 620))
+        if _short:
+            print(f"  🛑 LENGTH: too little of the script is left after the checks: {_short}")
+            record_run(status="NO_SCRIPT", format=fmt, title=script["title"], reason=_short)
+            mark_failed(script.get("signal_title", script["title"]))
+            return _fall_back(publish, fmt, force_format, fallback, attempt)
 
     # Originality gates (the monetization-policy clause, machine-checkable)
     syn = gates.verify_synthesis(script, script.get("grounding", ""))

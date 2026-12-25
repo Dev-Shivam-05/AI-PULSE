@@ -4306,7 +4306,8 @@ def test_every_gate_uses_the_fallback_helper():
     # policy, advice, fact-check (v3-B.1) + the debate quote gate (v3-H #9)
     # + the evidence overclaim gate (v3-P.1)
     # + the opening contract (v3-P.2): pre-render lint, gate after the repair, refused repair
-    assert src.count("return _fall_back(publish, fmt, force_format, fallback, attempt)") == 8
+    # + the clone length floor (order 1225e): after the source repair, after the sentence check
+    assert src.count("return _fall_back(publish, fmt, force_format, fallback, attempt)") == 10
     assert 'force_format="evergreen")' not in src
 
 

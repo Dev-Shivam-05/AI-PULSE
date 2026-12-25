@@ -26,6 +26,8 @@ MAX_REMOVED_SHARE = 0.40      # more than this removed: what is left no longer h
 LONG_FRAMES, SHORT_FRAMES = 24, 8
 LONG_MAX_OFF, SHORT_MAX_OFF = 4, 1      # v3-CL.2's bar, "at least 10 of 12 frames on topic"
 GOOD = ("supported", "no_claim")
+MIN_LENGTH_SHARE = 0.85       # spec row 6: under this share of the minimum words, more scenes
+MIN_SCENES = 5                # ai_pipeline._validate_script's own minimum
 
 _ABBREV = ("St.", "Mt.", "Mr.", "Mrs.", "Dr.", "vs.", "ca.", "c.", "e.g.", "i.e.", "U.S.", "No.")
 
@@ -234,6 +236,7 @@ def check_packaging(script: dict, source: str, asker=None) -> list[str]:
 
 # ------------------------------------------------------------------ repair before the gates
 REPAIR_ROUNDS = 2
+TITLE_MAX = 70                # what the prompt below asks for
 REPAIR_BATCH = 10             # sentences per writer call: the answer must stay short
 
 
@@ -266,45 +269,32 @@ def _rewrites(batch: list[tuple], source: str, writer) -> dict:
     return out
 
 
-def _states(sentence: str, claims) -> bool:
-    """The sentence is where one of these refused claims was spoken. PURE."""
-    have = _words(sentence)
-    return any(w and len(w & have) >= 0.6 * len(w) for w in map(_words, claims))
-
-
-def repair_script(script: dict, writer, asker=None, rounds: int = REPAIR_ROUNDS,
-                  refused=()) -> tuple:
+def repair_script(script: dict, writer, asker=None, rounds: int = REPAIR_ROUNDS) -> tuple:
     """Order 1225e: ask the writer to correct what the source does not support, BEFORE the gates.
     It decides nothing: the fact check, prune_script and check_packaging judge the result as
-    before. `refused` = claims the fact gate just refused: the sentences that state them are
-    corrected whatever the sentence check says. Any failure returns the script as it was.
-    Returns (script, counts); counts["open"] = refused claims whose sentence was not found or is
-    still there word for word (anything but 0 = the refusal stands)."""
-    counts = {"flagged": 0, "rewritten": 0, "dropped": 0, "left": 0, "open": len(refused)}
-    source = str(script.get("grounding") or "")
+    before. Any failure returns the script as it was. Returns (script, counts)."""
+    counts = {"flagged": 0, "rewritten": 0, "dropped": 0, "left": 0}
+    from factverse import gates
+    # only what the fact gate can read: a rewrite from a later paragraph would be refused there
+    source = str(script.get("grounding") or "")[:gates.FACTCHECK_SOURCE_CHARS]
     if not source.strip():
         return script, counts
     try:
-        from factverse import gates
         cache: dict = {}
         out = dict(script, scenes=[dict(sc) for sc in script.get("scenes") or []])
-        spoken: dict = {}                    # refused claim -> the sentences that state it
         for n in range(rounds + 1):
             title, thumb = str(out.get("title") or "").strip(), str(out.get("thumb_text") or "").strip()
             flat = [s for sc in out["scenes"] for s in sentences(sc.get("narration", ""))]
             got, answered = check_sentences([x for x in (title, thumb) if x] + flat, source, asker, cache)
             if not answered:
                 break
-            if n == 0 and refused:
-                spoken = {c: [s for s in got if _states(s, [c])] for c in refused}
-                got.update({s: "unsupported" for group in spoken.values() for s in group})
             bad = [s for s in dict.fromkeys(flat) if got[s] not in GOOD]
             heads = [(f"{k}: {x}", got[x]) for k, x in (("TITLE", title), ("THUMB", thumb))
                      if x and got[x] not in GOOD]
             counts["left"] = len(bad) + len(heads)
             if n == 0:
                 counts["flagged"] = counts["left"]
-                if len(bad) > MAX_REMOVED_SHARE * len(flat):
+                if sum(got[s] not in GOOD for s in flat) > MAX_REMOVED_SHARE * len(flat):
                     # prune_script's own limit, on the script as it was WRITTEN: correcting a script
                     # that is mostly invented would walk it past that limit (cl-world proof, 25 Dec:
                     # 62 sentences refused, then "verified"). It goes to the gates as it is.
@@ -316,8 +306,10 @@ def repair_script(script: dict, writer, asker=None, rounds: int = REPAIR_ROUNDS,
             for i in range(0, len(todo), REPAIR_BATCH):
                 new.update(_rewrites(todo[i:i + REPAIR_BATCH], source, writer))
             t, h = new.pop(f"TITLE: {title}", ""), new.pop(f"THUMB: {thumb}", "")
-            if t and len(t) <= 95:
-                out["title"] = t
+            t, h = (re.sub(r"[<>*`]", "", x).strip() for x in (t, h))   # _validate_script's cleaning
+            if t and len(t) <= TITLE_MAX:
+                # the alternates go: a later title pass may promote one, and they were not checked
+                out["title"], out["titles"] = t, [t]
                 counts["rewritten"] += 1
             if h and gates.thumb_fits(h):
                 out["thumb_text"] = h
@@ -330,20 +322,17 @@ def repair_script(script: dict, writer, asker=None, rounds: int = REPAIR_ROUNDS,
                 kept = [s for s in kept if s]
                 if kept:
                     scenes.append(dict(sc, narration=" ".join(kept)))
-            if len(scenes) < 3:
+            if len(scenes) < MIN_SCENES:
                 break
             counts["rewritten"] += sum(1 for v in new.values() if v)
             counts["dropped"] += sum(1 for v in new.values() if not v)
             for i, sc in enumerate(scenes, 1):
                 sc["scene_num"] = i
             out["scenes"] = scenes
-        now = {str(out.get("title") or "").strip(), str(out.get("thumb_text") or "").strip()}
-        now |= {s for sc in out["scenes"] for s in sentences(sc.get("narration", ""))}
-        counts["open"] = sum(1 for c in refused if not spoken.get(c) or now & set(spoken[c]))
         return out, counts
     except Exception as e:  # noqa: BLE001 - a failed repair leaves the gates their original
         print(f"  ⚠️ source repair skipped ({type(e).__name__})")
-        return script, {"flagged": 0, "rewritten": 0, "dropped": 0, "left": 0, "open": len(refused)}
+        return script, {"flagged": 0, "rewritten": 0, "dropped": 0, "left": 0}
 
 
 def _word_count(script: dict) -> int:
@@ -357,7 +346,7 @@ def prepare_script(script: dict, min_words: int, grow, asker=None) -> tuple:
     try:
         cache: dict = {}
         out, report = prune_script(script, source, asker, cache)
-        if report["verified"] and _word_count(out) < 0.85 * min_words:
+        if report["verified"] and _word_count(out) < MIN_LENGTH_SHARE * min_words:
             grown = grow(out, min_words)
             if grown is not out:
                 again, second = prune_script(grown, source, asker, cache)

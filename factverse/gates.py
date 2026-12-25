@@ -296,6 +296,8 @@ def extract_claims(script: dict, hook_texts: list[str]) -> list[dict]:
 # useful, so it skips. The story lanes reuse it as their grounding floor: if this
 # gate cannot run, there is nothing to write a sourced video from (spec v3-C.2 #2).
 FACTCHECK_MIN_CHARS = 200
+# how much of the source fact_check reads; the clone writer is shown no more than this
+FACTCHECK_SOURCE_CHARS = 12000
 
 
 def facts_lines(facts) -> str:
@@ -346,7 +348,7 @@ def fact_check(script: dict, hook_texts: list[str], sources_text: str) -> dict:
         "contain it; 'contradicted' means the source says otherwise.\n"
         'Return ONLY JSON {"results":[{"claim":"...","verdict":"supported|unsupported|contradicted"}]}\n\n'
         f"CLAIMS: {json.dumps([c['text'] for c in claims], ensure_ascii=False)}\n\n"
-        f"SOURCE TEXT:\n{sources_text[:12000]}", temperature=0.0)
+        f"SOURCE TEXT:\n{sources_text[:FACTCHECK_SOURCE_CHARS]}", temperature=0.0)
     verdicts = {str(r.get("claim", "")): str(r.get("verdict", "unsupported"))
                 for r in (d or {}).get("results", [])}
     critical, soft = [], []
