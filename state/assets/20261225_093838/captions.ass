@@ -1,0 +1,207 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.92,Live,,0,0,0,{\k34}Imagine {\k18}a {\k18}world {\k22}where
+Dialogue: 0,0:00:00.92,0:00:02.12,Live,,0,0,0,{\k12}your {\k44}computer {\k48}doesn't {\k16}just
+Dialogue: 0,0:00:02.12,0:00:03.26,Live,,0,0,0,{\k30}show {\k24}you {\k34}info {\k26}{\k1}but
+Dialogue: 0,0:00:03.26,0:00:04.86,Live,,0,0,0,{\k36}actually {\k52}speaks {\k34}to {\k28}you
+Dialogue: 0,0:00:04.94,0:00:06.22,Live,,0,0,0,{\k30}not {\k22}in {\k8}a {\k58}monotone
+Dialogue: 0,0:00:06.22,0:00:07.08,Live,,0,0,0,{\k12}but {\k46}with {\k6}a {\k22}voice
+Dialogue: 0,0:00:07.08,0:00:08.18,Live,,0,0,0,{\k20}that {\k32}feels {\k48}alive
+Dialogue: 0,0:00:08.90,0:00:09.98,Live,,0,0,0,{\k22}AI {\k42}isn't {\k20}just {\k24}about
+Dialogue: 0,0:00:09.98,0:00:11.86,Live,,0,0,0,{\k40}seeing {\k32}or {\k54}processing {\k52}anymore
+Dialogue: 0,0:00:11.88,0:00:13.08,Live,,0,0,0,{\k8}It's {\k18}about {\k42}hearing {\k52}and
+Dialogue: 0,0:00:13.08,0:00:13.60,Live,,0,0,0,{\k42}speaking
+Dialogue: 0,0:00:14.36,0:00:14.92,Live,,0,0,0,{\k24}By {\k12}the {\k12}end {\k8}of
+Dialogue: 0,0:00:14.92,0:00:15.66,Live,,0,0,0,{\k12}this {\k16}{\k16}you’ll {\k14}get {\k16}the
+Dialogue: 0,0:00:15.66,0:00:17.00,Live,,0,0,0,{\k30}core {\k38}mechanics {\k38}behind {\k28}how
+Dialogue: 0,0:00:17.00,0:00:18.80,Live,,0,0,0,{\k28}AI {\k38}models {\k28}like {\k86}ChatGPT
+Dialogue: 0,0:00:18.80,0:00:20.56,Live,,0,0,0,{\k26}and {\k44}Codex {\k54}are {\k52}achieving
+Dialogue: 0,0:00:20.56,0:00:22.18,Live,,0,0,0,{\k30}this {\k68}auditory {\k54}awakening
+Dialogue: 0,0:00:23.36,0:00:24.84,Live,,0,0,0,{\k56}For {\k28}years {\k26}{\k12}AI {\k26}was
+Dialogue: 0,0:00:24.84,0:00:25.82,Live,,0,0,0,{\k18}great {\k16}at {\k40}text {\k24}and
+Dialogue: 0,0:00:25.82,0:00:27.60,Live,,0,0,0,{\k36}images {\k60}like {\k52}models {\k30}that
+Dialogue: 0,0:00:27.60,0:00:28.74,Live,,0,0,0,{\k22}could {\k22}write {\k44}articles {\k26}or
+Dialogue: 0,0:00:28.74,0:00:29.96,Live,,0,0,0,{\k22}spot {\k36}objects {\k20}in {\k34}photos
+Dialogue: 0,0:00:30.30,0:00:31.90,Live,,0,0,0,{\k22}But {\k28}making {\k56}real {\k20}{\k34}natural
+Dialogue: 0,0:00:31.90,0:00:33.00,Live,,0,0,0,{\k36}sounding {\k40}audio {\k24}was {\k10}a
+Dialogue: 0,0:00:33.00,0:00:34.70,Live,,0,0,0,{\k40}different {\k40}beast {\k54}{\k22}It {\k14}meant
+Dialogue: 0,0:00:34.70,0:00:36.20,Live,,0,0,0,{\k26}jumping {\k30}from {\k48}abstract {\k46}data
+Dialogue: 0,0:00:36.20,0:00:37.70,Live,,0,0,0,{\k32}to {\k16}the {\k42}physical {\k60}vibrations
+Dialogue: 0,0:00:37.70,0:00:38.42,Live,,0,0,0,{\k30}that {\k16}make {\k16}up {\k10}our
+Dialogue: 0,0:00:38.42,0:00:38.82,Live,,0,0,0,{\k30}world
+Dialogue: 0,0:00:40.20,0:00:42.08,Live,,0,0,0,{\k36}Think {\k18}about {\k68}ChatGPT {\k46}{\k20}It's
+Dialogue: 0,0:00:42.08,0:00:43.20,Live,,0,0,0,{\k42}basically {\k16}a {\k24}language {\k30}model
+Dialogue: 0,0:00:43.20,0:00:44.20,Live,,0,0,0,{\k30}trained {\k22}to {\k24}predict {\k24}the
+Dialogue: 0,0:00:44.20,0:00:44.88,Live,,0,0,0,{\k22}next {\k24}word {\k16}in {\k6}a
+Dialogue: 0,0:00:44.88,0:00:46.30,Live,,0,0,0,{\k32}sequence {\k42}{\k40}When {\k10}it {\k18}needs
+Dialogue: 0,0:00:46.30,0:00:47.28,Live,,0,0,0,{\k16}to {\k26}talk {\k22}{\k16}it's {\k18}just
+Dialogue: 0,0:00:47.28,0:00:48.60,Live,,0,0,0,{\k42}predicting {\k32}a {\k26}sequence {\k32}of
+Dialogue: 0,0:00:48.60,0:00:49.88,Live,,0,0,0,{\k36}phonetic {\k36}units {\k26}or {\k30}raw
+Dialogue: 0,0:00:49.88,0:00:51.08,Live,,0,0,0,{\k32}audio {\k40}samples {\k22}that {\k26}match
+Dialogue: 0,0:00:51.08,0:00:52.06,Live,,0,0,0,{\k26}the {\k40}text {\k16}it {\k16}just
+Dialogue: 0,0:00:52.06,0:00:54.42,Live,,0,0,0,{\k42}generated {\k64}{\k48}This {\k48}prediction {\k34}stuff
+Dialogue: 0,0:00:54.42,0:00:55.42,Live,,0,0,0,{\k36}isn't {\k14}just {\k26}about {\k24}saying
+Dialogue: 0,0:00:55.42,0:00:57.14,Live,,0,0,0,{\k32}words {\k44}{\k8}It {\k28}involves {\k60}understanding
+Dialogue: 0,0:00:57.14,0:00:58.26,Live,,0,0,0,{\k22}the {\k32}nuances {\k38}of {\k20}human
+Dialogue: 0,0:00:58.26,0:01:00.48,Live,,0,0,0,{\k44}speech {\k18}{\k12}like {\k94}intonation {\k32}{\k12}rhythm
+Dialogue: 0,0:01:00.74,0:01:01.56,Live,,0,0,0,{\k20}pauses {\k16}{\k6}and {\k30}emphasis
+Dialogue: 0,0:01:02.20,0:01:03.20,Live,,0,0,0,{\k20}The {\k26}model {\k32}learns {\k22}these
+Dialogue: 0,0:01:03.20,0:01:04.02,Live,,0,0,0,{\k22}subtle {\k22}cues {\k24}from {\k14}the
+Dialogue: 0,0:01:04.02,0:01:05.60,Live,,0,0,0,{\k48}massive {\k34}audio {\k50}libraries {\k26}it
+Dialogue: 0,0:01:05.60,0:01:06.28,Live,,0,0,0,{\k18}has {\k40}processed
+Dialogue: 0,0:01:07.52,0:01:08.90,Live,,0,0,0,{\k48}So {\k46}it’s {\k12}like {\k32}learning
+Dialogue: 0,0:01:08.90,0:01:09.94,Live,,0,0,0,{\k18}to {\k20}sing {\k40}{\k12}You {\k14}don't
+Dialogue: 0,0:01:09.94,0:01:10.70,Live,,0,0,0,{\k18}just {\k16}learn {\k14}the {\k18}notes
+Dialogue: 0,0:01:10.82,0:01:11.36,Live,,0,0,0,{\k8}you {\k22}learn {\k14}how {\k10}to
+Dialogue: 0,0:01:11.36,0:01:12.60,Live,,0,0,0,{\k30}convey {\k50}emotion {\k26}through {\k18}how
+Dialogue: 0,0:01:12.60,0:01:13.44,Live,,0,0,0,{\k16}you {\k24}hold {\k14}a {\k20}note
+Dialogue: 0,0:01:13.68,0:01:14.72,Live,,0,0,0,{\k18}the {\k20}breath {\k22}you {\k34}take
+Dialogue: 0,0:01:14.76,0:01:15.66,Live,,0,0,0,{\k12}and {\k20}the {\k48}vibrato
+Dialogue: 0,0:01:16.28,0:01:17.42,Live,,0,0,0,{\k16}AI {\k36}models {\k18}are {\k44}developing
+Dialogue: 0,0:01:17.42,0:01:19.14,Live,,0,0,0,{\k24}a {\k40}similar {\k64}digital {\k44}form
+Dialogue: 0,0:01:19.14,0:01:20.36,Live,,0,0,0,{\k18}of {\k34}vocal {\k60}artistry
+Dialogue: 0,0:01:21.48,0:01:22.90,Live,,0,0,0,{\k68}Now {\k12}{\k32}let's {\k14}look {\k16}at
+Dialogue: 0,0:01:22.90,0:01:24.20,Live,,0,0,0,{\k38}Codex {\k36}{\k12}While {\k22}it's {\k22}also
+Dialogue: 0,0:01:24.20,0:01:25.08,Live,,0,0,0,{\k8}a {\k22}language {\k34}model {\k4}{\k20}it
+Dialogue: 0,0:01:25.08,0:01:26.76,Live,,0,0,0,{\k30}focuses {\k26}on {\k32}code {\k52}{\k28}When
+Dialogue: 0,0:01:26.76,0:01:27.76,Live,,0,0,0,{\k10}we {\k14}talk {\k22}about {\k54}Codex
+Dialogue: 0,0:01:27.76,0:01:29.50,Live,,0,0,0,{\k32}generating {\k46}sound {\k52}{\k20}it's {\k24}often
+Dialogue: 0,0:01:29.50,0:01:31.44,Live,,0,0,0,{\k18}about {\k64}translating {\k70}auditory {\k42}instructions
+Dialogue: 0,0:01:31.44,0:01:33.10,Live,,0,0,0,{\k38}into {\k42}actions {\k44}or {\k42}code
+Dialogue: 0,0:01:33.10,0:01:34.76,Live,,0,0,0,{\k16}that {\k44}produces {\k42}sound {\k44}{\k20}or
+Dialogue: 0,0:01:34.76,0:01:36.02,Live,,0,0,0,{\k36}maybe {\k42}generating {\k30}code {\k18}that
+Dialogue: 0,0:01:36.02,0:01:37.28,Live,,0,0,0,{\k28}creates {\k48}music {\k22}or {\k28}sound
+Dialogue: 0,0:01:37.28,0:01:37.68,Live,,0,0,0,{\k30}effects
+Dialogue: 0,0:01:38.64,0:01:40.42,Live,,0,0,0,{\k68}The {\k40}mechanism {\k28}for {\k42}generating
+Dialogue: 0,0:01:40.42,0:01:42.04,Live,,0,0,0,{\k40}output {\k52}often {\k34}involves {\k36}deep
+Dialogue: 0,0:01:42.04,0:01:43.88,Live,,0,0,0,{\k28}neural {\k40}networks {\k46}{\k22}These {\k38}networks
+Dialogue: 0,0:01:43.94,0:01:45.56,Live,,0,0,0,{\k28}with {\k48}billions {\k32}of {\k44}parameters
+Dialogue: 0,0:01:45.86,0:01:47.22,Live,,0,0,0,{\k26}can {\k18}learn {\k56}complex {\k36}mappings
+Dialogue: 0,0:01:47.22,0:01:49.04,Live,,0,0,0,{\k34}between {\k36}data {\k72}For {\k30}audio
+Dialogue: 0,0:01:49.34,0:01:50.44,Live,,0,0,0,{\k22}that {\k18}means {\k34}mapping {\k36}text
+Dialogue: 0,0:01:50.44,0:01:52.00,Live,,0,0,0,{\k32}to {\k10}a {\k36}phonetic {\k78}representation
+Dialogue: 0,0:01:52.00,0:01:53.22,Live,,0,0,0,{\k66}and {\k22}then {\k24}to {\k10}a
+Dialogue: 0,0:01:53.22,0:01:54.40,Live,,0,0,0,{\k28}digital {\k36}audio {\k44}signal
+Dialogue: 0,0:01:55.46,0:01:57.18,Live,,0,0,0,{\k26}One {\k74}common {\k46}technique {\k26}is
+Dialogue: 0,0:01:57.18,0:01:58.52,Live,,0,0,0,{\k26}called {\k50}WaveNet {\k22}{\k14}or {\k22}its
+Dialogue: 0,0:01:58.52,0:02:00.66,Live,,0,0,0,{\k50}successors {\k44}{\k18}These {\k40}models {\k62}directly
+Dialogue: 0,0:02:00.66,0:02:03.02,Live,,0,0,0,{\k68}generate {\k30}raw {\k48}audio {\k82}waveforms
+Dialogue: 0,0:02:03.02,0:02:04.48,Live,,0,0,0,{\k28}sample {\k28}by {\k30}sample {\k38}{\k22}This
+Dialogue: 0,0:02:04.48,0:02:05.98,Live,,0,0,0,{\k32}allows {\k20}for {\k58}incredibly {\k40}detailed
+Dialogue: 0,0:02:05.98,0:02:07.48,Live,,0,0,0,{\k36}and {\k42}natural {\k32}sounding {\k30}speech
+Dialogue: 0,0:02:07.64,0:02:08.36,Live,,0,0,0,{\k8}as {\k10}it {\k32}captures {\k22}the
+Dialogue: 0,0:02:08.36,0:02:09.88,Live,,0,0,0,{\k22}full {\k62}complexity {\k36}of {\k32}human
+Dialogue: 0,0:02:09.88,0:02:10.58,Live,,0,0,0,{\k60}vocalizations
+Dialogue: 0,0:02:11.26,0:02:12.76,Live,,0,0,0,{\k64}So {\k50}here’s {\k8}the {\k28}interesting
+Dialogue: 0,0:02:12.76,0:02:14.30,Live,,0,0,0,{\k30}part {\k42}{\k14}the {\k20}AI {\k48}doesn't
+Dialogue: 0,0:02:14.30,0:02:15.84,Live,,0,0,0,{\k42}actually {\k54}hear {\k32}like {\k26}we
+Dialogue: 0,0:02:15.84,0:02:17.28,Live,,0,0,0,{\k24}do {\k34}with {\k26}ears {\k60}It
+Dialogue: 0,0:02:17.28,0:02:18.78,Live,,0,0,0,{\k12}just {\k56}processes {\k48}audio {\k34}as
+Dialogue: 0,0:02:18.78,0:02:20.52,Live,,0,0,0,{\k28}raw {\k38}numerical {\k58}data {\k28}{\k22}It
+Dialogue: 0,0:02:20.52,0:02:21.50,Live,,0,0,0,{\k26}breaks {\k30}sound {\k20}waves {\k22}down
+Dialogue: 0,0:02:21.50,0:02:22.76,Live,,0,0,0,{\k26}into {\k42}digital {\k26}bits {\k20}{\k12}its
+Dialogue: 0,0:02:22.76,0:02:24.24,Live,,0,0,0,{\k42}algorithms {\k30}can {\k40}analyze {\k18}{\k18}It’s
+Dialogue: 0,0:02:24.24,0:02:25.44,Live,,0,0,0,{\k48}basically {\k22}just {\k12}a {\k38}mathematical
+Dialogue: 0,0:02:25.44,0:02:26.48,Live,,0,0,0,{\k46}take {\k18}on {\k30}physics
+Dialogue: 0,0:02:27.24,0:02:28.10,Live,,0,0,0,{\k22}This {\k32}data {\k16}is {\k16}used
+Dialogue: 0,0:02:28.10,0:02:29.04,Live,,0,0,0,{\k16}to {\k26}train {\k14}the {\k28}model
+Dialogue: 0,0:02:29.34,0:02:30.16,Live,,0,0,0,{\k10}It {\k24}learns {\k30}to {\k18}link
+Dialogue: 0,0:02:30.16,0:02:31.94,Live,,0,0,0,{\k56}specific {\k56}number {\k38}patterns {\k28}to
+Dialogue: 0,0:02:31.94,0:02:33.28,Live,,0,0,0,{\k26}sounds {\k30}like {\k34}the {\k44}phoneme
+Dialogue: 0,0:02:33.28,0:02:34.74,Live,,0,0,0,{\k44}a {\k42}{\k28}or {\k16}a {\k16}door
+Dialogue: 0,0:02:34.74,0:02:36.22,Live,,0,0,0,{\k44}closing {\k50}{\k16}It’s {\k18}building {\k20}a
+Dialogue: 0,0:02:36.22,0:02:37.38,Live,,0,0,0,{\k28}huge {\k48}library {\k24}of {\k16}these
+Dialogue: 0,0:02:37.38,0:02:38.14,Live,,0,0,0,{\k66}associations
+Dialogue: 0,0:02:38.92,0:02:40.26,Live,,0,0,0,{\k28}See {\k10}{\k1}the {\k50}physical {\k46}mechanism
+Dialogue: 0,0:02:40.26,0:02:41.44,Live,,0,0,0,{\k32}of {\k28}human {\k30}vocal {\k28}cords
+Dialogue: 0,0:02:41.44,0:02:42.82,Live,,0,0,0,{\k54}doesn't {\k24}matter {\k24}here {\k24}{\k12}The
+Dialogue: 0,0:02:42.82,0:02:43.88,Live,,0,0,0,{\k22}AI {\k34}doesn't {\k20}need {\k30}lungs
+Dialogue: 0,0:02:43.88,0:02:45.32,Live,,0,0,0,{\k34}or {\k38}aleric {\k56}It {\k16}just
+Dialogue: 0,0:02:45.32,0:02:46.92,Live,,0,0,0,{\k66}simulates {\k26}that {\k40}output {\k28}through
+Dialogue: 0,0:02:46.92,0:02:48.50,Live,,0,0,0,{\k32}math {\k64}{\k16}The {\k18}goal {\k28}is
+Dialogue: 0,0:02:48.50,0:02:50.64,Live,,0,0,0,{\k40}faithful {\k50}sonic {\k76}replication {\k24}{\k24}not
+Dialogue: 0,0:02:50.64,0:02:52.92,Live,,0,0,0,{\k70}biological {\k50}imitation {\k64}{\k32}When {\k12}you
+Dialogue: 0,0:02:52.92,0:02:53.56,Live,,0,0,0,{\k18}ask {\k16}an {\k14}AI {\k16}to
+Dialogue: 0,0:02:53.56,0:02:54.88,Live,,0,0,0,{\k24}speak {\k50}{\k10}it {\k32}takes {\k16}your
+Dialogue: 0,0:02:54.88,0:02:56.16,Live,,0,0,0,{\k38}text {\k30}{\k24}turns {\k14}it {\k22}into
+Dialogue: 0,0:02:56.16,0:02:57.98,Live,,0,0,0,{\k14}an {\k36}internal {\k70}representation {\k50}{\k12}and
+Dialogue: 0,0:02:57.98,0:02:59.38,Live,,0,0,0,{\k32}uses {\k24}its {\k38}generation {\k46}model
+Dialogue: 0,0:02:59.38,0:03:00.38,Live,,0,0,0,{\k24}to {\k28}spit {\k22}out {\k26}audio
+Dialogue: 0,0:03:00.38,0:03:02.54,Live,,0,0,0,{\k40}samples {\k56}{\k26}That {\k48}sequence {\k46}when
+Dialogue: 0,0:03:02.54,0:03:03.92,Live,,0,0,0,{\k26}played {\k38}back {\k16}{\k34}creates {\k24}the
+Dialogue: 0,0:03:03.92,0:03:04.56,Live,,0,0,0,{\k22}speech {\k16}you {\k16}hear
+Dialogue: 0,0:03:05.20,0:03:06.22,Live,,0,0,0,{\k24}For {\k28}models {\k26}like {\k24}chat
+Dialogue: 0,0:03:06.22,0:03:07.36,Live,,0,0,0,{\k46}GPT {\k18}{\k10}this {\k20}means {\k20}it
+Dialogue: 0,0:03:07.36,0:03:08.42,Live,,0,0,0,{\k12}can {\k26}answer {\k46}questions {\k22}in
+Dialogue: 0,0:03:08.42,0:03:09.90,Live,,0,0,0,{\k36}text {\k46}and {\k28}also {\k38}speak
+Dialogue: 0,0:03:09.90,0:03:11.16,Live,,0,0,0,{\k24}the {\k38}answers {\k22}{\k18}making {\k24}for
+Dialogue: 0,0:03:11.16,0:03:12.02,Live,,0,0,0,{\k12}a {\k24}way {\k22}more {\k28}immersive
+Dialogue: 0,0:03:12.02,0:03:13.86,Live,,0,0,0,{\k54}experience {\k76}It {\k24}opens {\k30}doors
+Dialogue: 0,0:03:13.86,0:03:15.52,Live,,0,0,0,{\k26}for {\k48}accessible {\k60}interfaces {\k32}and
+Dialogue: 0,0:03:15.52,0:03:16.84,Live,,0,0,0,{\k26}better {\k38}digital {\k58}assistants
+Dialogue: 0,0:03:17.86,0:03:19.08,Live,,0,0,0,{\k60}Codex {\k4}{\k20}when {\k22}it’s {\k16}doing
+Dialogue: 0,0:03:19.08,0:03:20.38,Live,,0,0,0,{\k28}sound {\k22}{\k16}might {\k36}generate {\k28}code
+Dialogue: 0,0:03:20.38,0:03:21.54,Live,,0,0,0,{\k18}that {\k22}tells {\k16}a {\k60}synthesizer
+Dialogue: 0,0:03:21.54,0:03:22.32,Live,,0,0,0,{\k12}to {\k20}play {\k10}a {\k36}melody
+Dialogue: 0,0:03:22.32,0:03:23.72,Live,,0,0,0,{\k36}or {\k38}even {\k28}create {\k38}sound
+Dialogue: 0,0:03:23.72,0:03:24.62,Live,,0,0,0,{\k20}effects {\k26}for {\k12}a {\k22}game
+Dialogue: 0,0:03:25.08,0:03:25.94,Live,,0,0,0,{\k30}It’s {\k28}bridging {\k12}the {\k16}gap
+Dialogue: 0,0:03:25.94,0:03:27.64,Live,,0,0,0,{\k32}between {\k58}programming {\k38}logic {\k42}and
+Dialogue: 0,0:03:27.64,0:03:28.56,Live,,0,0,0,{\k32}sonic {\k50}reality
+Dialogue: 0,0:03:29.34,0:03:31.06,Live,,0,0,0,{\k60}The {\k56}accuracy {\k34}of {\k22}AI
+Dialogue: 0,0:03:31.06,0:03:32.54,Live,,0,0,0,{\k50}generated {\k34}sound {\k18}has {\k46}honestly
+Dialogue: 0,0:03:32.54,0:03:34.44,Live,,0,0,0,{\k30}improved {\k42}dramatically {\k68}{\k22}Early {\k28}text
+Dialogue: 0,0:03:34.44,0:03:35.56,Live,,0,0,0,{\k22}to {\k22}speech {\k36}systems {\k32}sounded
+Dialogue: 0,0:03:35.56,0:03:37.82,Live,,0,0,0,{\k48}super {\k44}artificial {\k50}{\k22}Modern {\k52}systems
+Dialogue: 0,0:03:37.98,0:03:38.94,Live,,0,0,0,{\k20}powered {\k18}by {\k20}these {\k38}advanced
+Dialogue: 0,0:03:38.94,0:03:40.44,Live,,0,0,0,{\k44}models {\k44}can {\k26}produce {\k36}voices
+Dialogue: 0,0:03:40.44,0:03:42.08,Live,,0,0,0,{\k18}that {\k12}are {\k30}often {\k104}indistinguishable
+Dialogue: 0,0:03:42.08,0:03:43.20,Live,,0,0,0,{\k20}from {\k20}human {\k36}speech {\k36}to
+Dialogue: 0,0:03:43.20,0:03:44.08,Live,,0,0,0,{\k10}the {\k28}casual {\k40}listener
+Dialogue: 0,0:03:45.48,0:03:47.60,Live,,0,0,0,{\k68}This {\k68}auditory {\k44}awakening {\k32}for
+Dialogue: 0,0:03:47.60,0:03:48.78,Live,,0,0,0,{\k26}AI {\k46}isn't {\k20}just {\k26}about
+Dialogue: 0,0:03:48.78,0:03:50.56,Live,,0,0,0,{\k44}mimicking {\k36}human {\k42}voices {\k48}{\k8}It
+Dialogue: 0,0:03:50.56,0:03:51.96,Live,,0,0,0,{\k32}extends {\k28}to {\k46}generating {\k34}new
+Dialogue: 0,0:03:51.96,0:03:53.66,Live,,0,0,0,{\k56}sounds {\k24}{\k30}composing {\k38}music {\k14}{\k8}and
+Dialogue: 0,0:03:53.66,0:03:56.14,Live,,0,0,0,{\k60}creating {\k54}immersive {\k80}soundscapes {\k44}{\k10}The
+Dialogue: 0,0:03:56.14,0:03:57.98,Live,,0,0,0,{\k40}potential {\k54}applications {\k28}are {\k52}vast
+Dialogue: 0,0:03:58.08,0:03:59.44,Live,,0,0,0,{\k18}from {\k50}creative {\k30}arts {\k38}to
+Dialogue: 0,0:03:59.44,0:04:00.96,Live,,0,0,0,{\k54}industrial {\k40}design {\k20}and {\k28}beyond
+Dialogue: 0,0:04:01.54,0:04:02.94,Live,,0,0,0,{\k8}The {\k34}magic {\k60}isn't {\k38}actually
+Dialogue: 0,0:04:02.94,0:04:04.14,Live,,0,0,0,{\k30}magic {\k18}at {\k18}all {\k54}It's
+Dialogue: 0,0:04:04.14,0:04:05.64,Live,,0,0,0,{\k10}a {\k60}sophisticated {\k40}mix {\k40}of
+Dialogue: 0,0:04:05.64,0:04:07.68,Live,,0,0,0,{\k48}massive {\k38}data {\k46}{\k48}advanced {\k24}neural
+Dialogue: 0,0:04:07.68,0:04:10.12,Live,,0,0,0,{\k48}networks {\k28}{\k46}and {\k72}ingenious {\k50}algorithms
+Dialogue: 0,0:04:10.12,0:04:11.64,Live,,0,0,0,{\k42}that {\k24}turn {\k42}digital {\k44}info
+Dialogue: 0,0:04:11.64,0:04:13.64,Live,,0,0,0,{\k54}into {\k32}the {\k82}vibrations {\k32}that
+Dialogue: 0,0:04:13.64,0:04:14.36,Live,,0,0,0,{\k18}fill {\k16}our {\k28}world
+Dialogue: 0,0:04:14.98,0:04:15.98,Live,,0,0,0,{\k22}AI {\k38}has {\k22}found {\k18}its
+Dialogue: 0,0:04:15.98,0:04:17.26,Live,,0,0,0,{\k18}voice {\k58}and {\k22}it's {\k30}speaking
+Dialogue: 0,0:04:17.26,0:04:19.48,Live,,0,0,0,{\k36}volumes {\k60}{\k26}So {\k42}AI {\k58}generating
+Dialogue: 0,0:04:19.48,0:04:20.98,Live,,0,0,0,{\k32}sound {\k40}basically {\k34}means {\k44}we're
+Dialogue: 0,0:04:20.98,0:04:22.30,Live,,0,0,0,{\k18}headed {\k22}for {\k20}these {\k72}truly
+Dialogue: 0,0:04:22.30,0:04:25.16,Live,,0,0,0,{\k78}interactive {\k38}{\k80}multi {\k52}sensory {\k38}digital
+Dialogue: 0,0:04:25.16,0:04:26.86,Live,,0,0,0,{\k54}experiences {\k62}{\k22}The {\k16}next {\k16}big
+Dialogue: 0,0:04:26.86,0:04:27.82,Live,,0,0,0,{\k20}thing {\k32}isn't {\k26}just {\k18}about
+Dialogue: 0,0:04:27.82,0:04:29.24,Live,,0,0,0,{\k16}it {\k62}understanding {\k24}our {\k30}words
+Dialogue: 0,0:04:29.34,0:04:30.54,Live,,0,0,0,{\k12}but {\k66}how {\k24}we {\k18}say
+Dialogue: 0,0:04:30.54,0:04:31.98,Live,,0,0,0,{\k24}them {\k66}and {\k40}what {\k14}we
+Dialogue: 0,0:04:31.98,0:04:32.82,Live,,0,0,0,{\k14}might {\k38}actually {\k22}want {\k10}to
+Dialogue: 0,0:04:32.82,0:04:33.26,Live,,0,0,0,{\k10}hear {\k24}back
+Dialogue: 0,0:04:34.00,0:04:35.20,Live,,0,0,0,{\k38}AI {\k26}can {\k26}speak {\k30}now
+Dialogue: 0,0:04:35.20,0:04:37.04,Live,,0,0,0,{\k38}and {\k22}even {\k40}compose {\k84}symphonies
+Dialogue: 0,0:04:37.04,0:04:38.88,Live,,0,0,0,{\k28}just {\k28}from {\k36}data {\k40}{\k52}I
+Dialogue: 0,0:04:38.88,0:04:39.86,Live,,0,0,0,{\k16}wonder {\k22}what {\k26}other {\k34}senses
+Dialogue: 0,0:04:39.86,0:04:40.74,Live,,0,0,0,{\k32}AI {\k24}will {\k20}wake {\k12}up
+Dialogue: 0,0:04:40.74,0:04:42.50,Live,,0,0,0,{\k30}next {\k70}{\k28}honestly {\k24}{\k14}you {\k10}should
+Dialogue: 0,0:04:42.50,0:04:43.36,Live,,0,0,0,{\k16}check {\k18}out {\k42}ToolDojo
