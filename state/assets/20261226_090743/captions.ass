@@ -1,0 +1,191 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.86,Live,,0,0,0,{\k64}Imagine {\k30}a {\k46}digital {\k46}guardian
+Dialogue: 0,0:00:01.86,0:00:03.98,Live,,0,0,0,{\k58}that {\k36}learns {\k44}{\k48}adapts {\k18}{\k8}and
+Dialogue: 0,0:00:03.98,0:00:05.40,Live,,0,0,0,{\k58}anticipates {\k36}threats {\k22}at {\k26}speeds
+Dialogue: 0,0:00:05.40,0:00:06.62,Live,,0,0,0,{\k46}no {\k28}human {\k28}team {\k20}can
+Dialogue: 0,0:00:06.62,0:00:07.02,Live,,0,0,0,{\k30}match
+Dialogue: 0,0:00:07.74,0:00:08.72,Live,,0,0,0,{\k40}This {\k14}is {\k12}the {\k32}promise
+Dialogue: 0,0:00:08.72,0:00:10.50,Live,,0,0,0,{\k32}of {\k26}AI {\k44}in {\k66}cybersecurity
+Dialogue: 0,0:00:10.76,0:00:11.90,Live,,0,0,0,{\k18}and {\k24}advanced {\k44}models {\k28}are
+Dialogue: 0,0:00:11.90,0:00:13.02,Live,,0,0,0,{\k24}no {\k28}longer {\k24}just {\k26}code
+Dialogue: 0,0:00:13.60,0:00:14.72,Live,,0,0,0,{\k10}they're {\k32}becoming {\k46}fluent {\k24}in
+Dialogue: 0,0:00:14.72,0:00:15.72,Live,,0,0,0,{\k12}the {\k34}language {\k22}of {\k32}digital
+Dialogue: 0,0:00:15.72,0:00:16.18,Live,,0,0,0,{\k36}defense
+Dialogue: 0,0:00:16.90,0:00:18.78,Live,,0,0,0,{\k34}The {\k74}cyber {\k44}in {\k36}models
+Dialogue: 0,0:00:18.78,0:00:20.56,Live,,0,0,0,{\k30}like {\k66}GPT {\k32}6 {\k50}2
+Dialogue: 0,0:00:20.56,0:00:22.34,Live,,0,0,0,{\k94}signifies {\k36}more {\k20}than {\k28}just
+Dialogue: 0,0:00:22.34,0:00:24.30,Live,,0,0,0,{\k52}processing {\k48}text {\k52}{\k22}It {\k22}points
+Dialogue: 0,0:00:24.30,0:00:25.80,Live,,0,0,0,{\k26}to {\k50}AI's {\k20}growing {\k54}capacity
+Dialogue: 0,0:00:25.80,0:00:27.74,Live,,0,0,0,{\k42}to {\k48}comprehend {\k54}complex {\k50}security
+Dialogue: 0,0:00:27.74,0:00:29.90,Live,,0,0,0,{\k52}protocols {\k60}{\k26}analyze {\k48}intricate {\k30}attack
+Dialogue: 0,0:00:29.90,0:00:31.76,Live,,0,0,0,{\k42}patterns {\k60}{\k8}and {\k32}even {\k44}generate
+Dialogue: 0,0:00:31.76,0:00:32.80,Live,,0,0,0,{\k38}defensive {\k56}strategies
+Dialogue: 0,0:00:33.86,0:00:35.88,Live,,0,0,0,{\k32}For {\k38}decades {\k52}{\k52}cybersecurity {\k28}has
+Dialogue: 0,0:00:35.88,0:00:36.82,Live,,0,0,0,{\k20}been {\k22}a {\k28}human {\k24}driven
+Dialogue: 0,0:00:36.82,0:00:38.98,Live,,0,0,0,{\k36}battle {\k58}{\k34}Now {\k30}{\k16}AI {\k42}systems
+Dialogue: 0,0:00:38.98,0:00:40.04,Live,,0,0,0,{\k20}are {\k18}being {\k36}trained {\k32}not
+Dialogue: 0,0:00:40.04,0:00:41.60,Live,,0,0,0,{\k28}just {\k18}to {\k48}identify {\k52}malware
+Dialogue: 0,0:00:41.92,0:00:43.06,Live,,0,0,0,{\k24}but {\k16}to {\k48}understand {\k26}its
+Dialogue: 0,0:00:43.06,0:00:44.86,Live,,0,0,0,{\k54}intent {\k62}{\k20}predict {\k26}its {\k18}next
+Dialogue: 0,0:00:44.86,0:00:46.16,Live,,0,0,0,{\k32}move {\k44}{\k6}and {\k24}even {\k24}write
+Dialogue: 0,0:00:46.16,0:00:47.60,Live,,0,0,0,{\k32}code {\k20}to {\k58}neutralize {\k24}it
+Dialogue: 0,0:00:48.38,0:00:49.68,Live,,0,0,0,{\k42}Consider {\k18}the {\k20}sheer {\k50}volume
+Dialogue: 0,0:00:49.68,0:00:51.50,Live,,0,0,0,{\k32}of {\k24}data {\k50}involved {\k52}{\k24}A
+Dialogue: 0,0:00:51.50,0:00:53.08,Live,,0,0,0,{\k22}single {\k60}organization {\k34}can {\k42}generate
+Dialogue: 0,0:00:53.08,0:00:54.78,Live,,0,0,0,{\k44}petabytes {\k26}of {\k22}logs {\k68}daily
+Dialogue: 0,0:00:55.32,0:00:56.46,Live,,0,0,0,{\k36}AI {\k26}can {\k32}sift {\k20}through
+Dialogue: 0,0:00:56.46,0:00:58.06,Live,,0,0,0,{\k20}this {\k38}digital {\k38}ocean {\k42}{\k22}finding
+Dialogue: 0,0:00:58.06,0:00:59.64,Live,,0,0,0,{\k26}the {\k56}microscopic {\k48}needle {\k28}of
+Dialogue: 0,0:00:59.64,0:01:01.04,Live,,0,0,0,{\k8}a {\k38}sophisticated {\k56}attack {\k38}that
+Dialogue: 0,0:01:01.04,0:01:01.90,Live,,0,0,0,{\k16}a {\k26}human {\k24}might {\k20}miss
+Dialogue: 0,0:01:01.90,0:01:02.64,Live,,0,0,0,{\k26}for {\k38}days
+Dialogue: 0,0:01:03.46,0:01:04.88,Live,,0,0,0,{\k38}This {\k44}evolution {\k36}isn't {\k24}about
+Dialogue: 0,0:01:04.88,0:01:07.06,Live,,0,0,0,{\k60}replacing {\k50}security {\k52}professionals {\k36}{\k20}but
+Dialogue: 0,0:01:07.06,0:01:08.84,Live,,0,0,0,{\k58}empowering {\k26}them {\k64}{\k18}Think {\k12}of
+Dialogue: 0,0:01:08.84,0:01:10.46,Live,,0,0,0,{\k24}AI {\k50}as {\k12}an {\k76}unparalleled
+Dialogue: 0,0:01:10.46,0:01:12.34,Live,,0,0,0,{\k52}analyst {\k46}{\k22}capable {\k24}of {\k44}processing
+Dialogue: 0,0:01:12.34,0:01:13.80,Live,,0,0,0,{\k56}millions {\k22}of {\k22}threat {\k46}intelligence
+Dialogue: 0,0:01:13.80,0:01:15.14,Live,,0,0,0,{\k36}feeds {\k88}simultaneously
+Dialogue: 0,0:01:15.80,0:01:17.18,Live,,0,0,0,{\k36}flagging {\k52}anomalies {\k28}before {\k22}they
+Dialogue: 0,0:01:17.18,0:01:18.66,Live,,0,0,0,{\k40}escalate {\k66}{\k24}One {\k10}of {\k8}the
+Dialogue: 0,0:01:18.66,0:01:20.28,Live,,0,0,0,{\k16}most {\k56}significant {\k60}advancements {\k30}is
+Dialogue: 0,0:01:20.28,0:01:21.52,Live,,0,0,0,{\k44}AI's {\k30}ability {\k18}to {\k32}perform
+Dialogue: 0,0:01:21.52,0:01:23.74,Live,,0,0,0,{\k44}red {\k52}teaming {\k38}{\k48}simulating {\k40}attacks
+Dialogue: 0,0:01:23.74,0:01:25.44,Live,,0,0,0,{\k36}to {\k26}test {\k34}defenses {\k56}{\k18}It
+Dialogue: 0,0:01:25.44,0:01:26.26,Live,,0,0,0,{\k14}can {\k30}think {\k22}like {\k16}an
+Dialogue: 0,0:01:26.26,0:01:28.34,Live,,0,0,0,{\k38}attacker {\k46}{\k40}exploiting {\k50}vulnerabilities {\k34}with
+Dialogue: 0,0:01:28.34,0:01:29.26,Live,,0,0,0,{\k14}a {\k26}speed {\k22}and {\k30}scale
+Dialogue: 0,0:01:29.26,0:01:30.90,Live,,0,0,0,{\k62}previously {\k92}unimaginable
+Dialogue: 0,0:01:31.72,0:01:33.20,Live,,0,0,0,{\k42}This {\k34}proactive {\k36}approach {\k36}means
+Dialogue: 0,0:01:33.20,0:01:34.58,Live,,0,0,0,{\k26}AI {\k28}can {\k36}identify {\k48}weaknesses
+Dialogue: 0,0:01:34.58,0:01:36.76,Live,,0,0,0,{\k28}in {\k40}software {\k54}{\k24}network {\k62}configurations
+Dialogue: 0,0:01:37.02,0:01:38.28,Live,,0,0,0,{\k12}and {\k26}even {\k36}human {\k52}procedural
+Dialogue: 0,0:01:38.28,0:01:39.82,Live,,0,0,0,{\k24}gaps {\k62}before {\k30}malicious {\k38}actors
+Dialogue: 0,0:01:39.82,0:01:40.14,Live,,0,0,0,{\k22}do
+Dialogue: 0,0:01:41.22,0:01:42.98,Live,,0,0,0,{\k48}However {\k52}{\k22}this {\k28}power {\k26}is
+Dialogue: 0,0:01:42.98,0:01:43.90,Live,,0,0,0,{\k12}a {\k24}double {\k24}edged {\k22}sword
+Dialogue: 0,0:01:44.60,0:01:45.78,Live,,0,0,0,{\k16}The {\k16}same {\k30}AI {\k56}capabilities
+Dialogue: 0,0:01:45.78,0:01:47.48,Live,,0,0,0,{\k32}that {\k30}bolster {\k40}defenses {\k68}can
+Dialogue: 0,0:01:47.48,0:01:49.28,Live,,0,0,0,{\k30}also {\k14}be {\k56}weaponized {\k80}Advanced
+Dialogue: 0,0:01:49.28,0:01:50.22,Live,,0,0,0,{\k42}models {\k18}can {\k10}be {\k24}trained
+Dialogue: 0,0:01:50.22,0:01:51.48,Live,,0,0,0,{\k16}to {\k32}develop {\k28}novel {\k50}exploit
+Dialogue: 0,0:01:51.48,0:01:53.34,Live,,0,0,0,{\k48}techniques {\k44}{\k12}craft {\k38}highly {\k44}convincing
+Dialogue: 0,0:01:53.34,0:01:55.16,Live,,0,0,0,{\k32}phishing {\k54}campaigns {\k52}{\k6}and {\k38}automate
+Dialogue: 0,0:01:55.16,0:01:56.64,Live,,0,0,0,{\k60}sophisticated {\k38}denial {\k26}of {\k24}service
+Dialogue: 0,0:01:56.64,0:01:59.10,Live,,0,0,0,{\k40}attacks {\k59}{\k35}The {\k96}sophistication {\k16}of
+Dialogue: 0,0:01:59.10,0:02:00.68,Live,,0,0,0,{\k22}AI {\k58}generated {\k30}malware {\k48}could
+Dialogue: 0,0:02:00.68,0:02:02.96,Live,,0,0,0,{\k64}bypass {\k74}traditional {\k60}signature {\k30}based
+Dialogue: 0,0:02:02.96,0:02:04.74,Live,,0,0,0,{\k42}detection {\k48}{\k40}These {\k24}threats {\k24}would
+Dialogue: 0,0:02:04.74,0:02:06.72,Live,,0,0,0,{\k24}be {\k88}dynamic {\k32}{\k32}evolving {\k22}in
+Dialogue: 0,0:02:06.72,0:02:07.62,Live,,0,0,0,{\k18}real {\k34}time {\k16}to {\k22}evade
+Dialogue: 0,0:02:07.62,0:02:10.20,Live,,0,0,0,{\k64}countermeasures {\k46}{\k34}For {\k34}instance {\k44}{\k36}imagine
+Dialogue: 0,0:02:10.20,0:02:11.60,Live,,0,0,0,{\k20}an {\k34}AI {\k48}powered {\k38}worm
+Dialogue: 0,0:02:11.60,0:02:13.16,Live,,0,0,0,{\k58}that {\k30}doesn't {\k16}just {\k42}spread
+Dialogue: 0,0:02:13.38,0:02:14.84,Live,,0,0,0,{\k20}but {\k60}actively {\k42}learns {\k24}from
+Dialogue: 0,0:02:14.84,0:02:16.06,Live,,0,0,0,{\k14}the {\k32}defenses {\k22}it {\k44}encounters
+Dialogue: 0,0:02:16.52,0:02:17.62,Live,,0,0,0,{\k34}rewriting {\k22}its {\k20}own {\k34}code
+Dialogue: 0,0:02:17.62,0:02:18.26,Live,,0,0,0,{\k16}on {\k8}the {\k24}fly {\k16}to
+Dialogue: 0,0:02:18.26,0:02:19.80,Live,,0,0,0,{\k40}exploit {\k26}new {\k52}pathways {\k36}or
+Dialogue: 0,0:02:19.80,0:02:22.50,Live,,0,0,0,{\k58}bypass {\k62}behavioral {\k52}analysis {\k68}{\k30}And
+Dialogue: 0,0:02:22.50,0:02:23.86,Live,,0,0,0,{\k12}the {\k34}strangest {\k22}part {\k60}{\k8}The
+Dialogue: 0,0:02:23.86,0:02:25.26,Live,,0,0,0,{\k28}AI {\k56}defending {\k20}your {\k36}network
+Dialogue: 0,0:02:25.26,0:02:26.78,Live,,0,0,0,{\k50}could {\k56}theoretically {\k32}be {\k14}the
+Dialogue: 0,0:02:26.78,0:02:27.70,Live,,0,0,0,{\k26}same {\k26}class {\k22}of {\k18}AI
+Dialogue: 0,0:02:27.70,0:02:29.12,Live,,0,0,0,{\k30}that {\k28}an {\k52}adversary {\k32}is
+Dialogue: 0,0:02:29.12,0:02:30.06,Live,,0,0,0,{\k20}using {\k14}to {\k28}attack {\k22}it
+Dialogue: 0,0:02:30.38,0:02:31.60,Live,,0,0,0,{\k20}leading {\k24}to {\k16}an {\k62}escalating
+Dialogue: 0,0:02:31.60,0:02:33.72,Live,,0,0,0,{\k112}intelligence {\k32}driven {\k34}arms {\k24}race
+Dialogue: 0,0:02:34.20,0:02:35.46,Live,,0,0,0,{\k34}What {\k42}doesn't {\k32}matter {\k18}in
+Dialogue: 0,0:02:35.46,0:02:36.98,Live,,0,0,0,{\k14}this {\k42}evolving {\k60}landscape {\k36}are
+Dialogue: 0,0:02:36.98,0:02:39.32,Live,,0,0,0,{\k68}simplistic {\k80}firewall {\k56}on {\k30}or
+Dialogue: 0,0:02:39.32,0:02:42.14,Live,,0,0,0,{\k86}antivirus {\k58}updated {\k62}assurances {\k44}{\k32}These
+Dialogue: 0,0:02:42.14,0:02:43.56,Live,,0,0,0,{\k16}are {\k52}foundational {\k22}{\k8}but {\k44}AI
+Dialogue: 0,0:02:43.56,0:02:45.04,Live,,0,0,0,{\k32}driven {\k38}threats {\k50}operate {\k28}on
+Dialogue: 0,0:02:45.04,0:02:46.32,Live,,0,0,0,{\k12}a {\k28}different {\k38}plane {\k20}{\k30}requiring
+Dialogue: 0,0:02:46.32,0:02:49.00,Live,,0,0,0,{\k68}adaptive {\k36}{\k62}intelligent {\k48}defense {\k44}mechanisms
+Dialogue: 0,0:02:49.94,0:02:51.30,Live,,0,0,0,{\k40}AI's {\k42}understanding {\k18}of {\k36}context
+Dialogue: 0,0:02:51.30,0:02:52.56,Live,,0,0,0,{\k38}is {\k52}crucial {\k20}{\k2}It {\k14}can
+Dialogue: 0,0:02:52.56,0:02:54.14,Live,,0,0,0,{\k46}differentiate {\k48}between {\k32}a {\k32}legitimate
+Dialogue: 0,0:02:54.14,0:02:55.68,Live,,0,0,0,{\k46}system {\k30}query {\k64}and {\k14}a
+Dialogue: 0,0:02:55.68,0:02:57.24,Live,,0,0,0,{\k32}probing {\k28}attack {\k38}{\k22}reducing {\k36}false
+Dialogue: 0,0:02:57.24,0:02:58.52,Live,,0,0,0,{\k44}positives {\k20}and {\k24}allowing {\k40}security
+Dialogue: 0,0:02:58.52,0:02:59.54,Live,,0,0,0,{\k42}teams {\k10}to {\k26}focus {\k24}on
+Dialogue: 0,0:02:59.54,0:03:00.38,Live,,0,0,0,{\k32}genuine {\k42}threats
+Dialogue: 0,0:03:01.00,0:03:02.52,Live,,0,0,0,{\k26}For {\k32}example {\k52}{\k10}an {\k32}AI
+Dialogue: 0,0:03:02.52,0:03:04.16,Live,,0,0,0,{\k30}could {\k42}analyze {\k40}network {\k42}traffic
+Dialogue: 0,0:03:04.28,0:03:05.10,Live,,0,0,0,{\k14}not {\k24}just {\k20}for {\k24}known
+Dialogue: 0,0:03:05.10,0:03:07.00,Live,,0,0,0,{\k38}malicious {\k60}signatures {\k66}but {\k26}for
+Dialogue: 0,0:03:07.00,0:03:08.98,Live,,0,0,0,{\k50}unusual {\k52}patterns {\k26}of {\k60}communication
+Dialogue: 0,0:03:09.14,0:03:10.32,Live,,0,0,0,{\k30}such {\k22}as {\k20}a {\k46}server
+Dialogue: 0,0:03:10.32,0:03:11.76,Live,,0,0,0,{\k28}that {\k36}suddenly {\k26}starts {\k54}communicating
+Dialogue: 0,0:03:11.76,0:03:13.16,Live,,0,0,0,{\k32}with {\k10}an {\k40}unknown {\k58}external
+Dialogue: 0,0:03:13.16,0:03:14.46,Live,,0,0,0,{\k38}IP {\k32}address {\k46}at {\k14}an
+Dialogue: 0,0:03:14.46,0:03:16.02,Live,,0,0,0,{\k20}odd {\k36}hour {\k28}{\k40}or {\k32}a
+Dialogue: 0,0:03:16.02,0:03:17.20,Live,,0,0,0,{\k24}user {\k34}account {\k40}attempting {\k20}to
+Dialogue: 0,0:03:17.20,0:03:18.66,Live,,0,0,0,{\k28}access {\k48}sensitive {\k34}files {\k36}it
+Dialogue: 0,0:03:18.66,0:03:19.90,Live,,0,0,0,{\k18}has {\k24}never {\k28}touched {\k44}before
+Dialogue: 0,0:03:20.76,0:03:22.14,Live,,0,0,0,{\k36}The {\k44}implications {\k30}for {\k28}national
+Dialogue: 0,0:03:22.14,0:03:24.98,Live,,0,0,0,{\k56}security {\k42}are {\k82}profound {\k66}{\k38}Imagine
+Dialogue: 0,0:03:24.98,0:03:26.78,Live,,0,0,0,{\k36}AI {\k58}systems {\k40}defending {\k46}critical
+Dialogue: 0,0:03:26.78,0:03:28.60,Live,,0,0,0,{\k66}infrastructure {\k28}{\k14}from {\k38}power {\k36}grids
+Dialogue: 0,0:03:28.60,0:03:30.34,Live,,0,0,0,{\k22}to {\k34}financial {\k50}networks {\k42}{\k26}against
+Dialogue: 0,0:03:30.34,0:03:32.08,Live,,0,0,0,{\k38}state {\k50}sponsored {\k32}cyber {\k44}warfare
+Dialogue: 0,0:03:32.48,0:03:33.36,Live,,0,0,0,{\k40}But {\k14}the {\k20}risk {\k14}of
+Dialogue: 0,0:03:33.36,0:03:34.62,Live,,0,0,0,{\k20}AI {\k42}falling {\k42}into {\k22}the
+Dialogue: 0,0:03:34.62,0:03:36.12,Live,,0,0,0,{\k16}wrong {\k46}hands {\k50}is {\k38}equally
+Dialogue: 0,0:03:36.12,0:03:38.06,Live,,0,0,0,{\k58}significant {\k48}{\k16}A {\k22}well {\k50}resourced
+Dialogue: 0,0:03:38.06,0:03:39.50,Live,,0,0,0,{\k52}adversary {\k26}could {\k30}deploy {\k36}AI
+Dialogue: 0,0:03:39.50,0:03:41.36,Live,,0,0,0,{\k22}to {\k34}conduct {\k70}espionage {\k46}{\k14}disrupt
+Dialogue: 0,0:03:41.36,0:03:43.36,Live,,0,0,0,{\k66}economies {\k30}{\k8}or {\k36}even {\k60}influence
+Dialogue: 0,0:03:43.36,0:03:45.24,Live,,0,0,0,{\k74}geopolitical {\k22}events {\k28}through {\k64}sophisticated
+Dialogue: 0,0:03:45.24,0:03:46.30,Live,,0,0,0,{\k48}cyber {\k48}operations
+Dialogue: 0,0:03:47.60,0:03:48.80,Live,,0,0,0,{\k40}This {\k14}means {\k22}the {\k44}development
+Dialogue: 0,0:03:48.80,0:03:50.32,Live,,0,0,0,{\k24}of {\k20}AI {\k70}cybersecurity {\k38}must
+Dialogue: 0,0:03:50.32,0:03:52.32,Live,,0,0,0,{\k36}proceed {\k32}with {\k76}extreme {\k46}caution
+Dialogue: 0,0:03:52.80,0:03:54.68,Live,,0,0,0,{\k64}prioritizing {\k34}ethical {\k48}guidelines {\k42}and
+Dialogue: 0,0:03:54.68,0:03:55.94,Live,,0,0,0,{\k26}robust {\k58}oversight {\k20}to {\k22}prevent
+Dialogue: 0,0:03:55.94,0:03:57.92,Live,,0,0,0,{\k54}unintended {\k68}consequences {\k40}or {\k36}malicious
+Dialogue: 0,0:03:57.92,0:03:58.56,Live,,0,0,0,{\k54}misuse
+Dialogue: 0,0:03:59.90,0:04:01.34,Live,,0,0,0,{\k72}The {\k28}future {\k22}of {\k22}digital
+Dialogue: 0,0:04:01.34,0:04:03.06,Live,,0,0,0,{\k60}security {\k34}will {\k38}likely {\k40}involve
+Dialogue: 0,0:04:03.06,0:04:04.76,Live,,0,0,0,{\k20}a {\k58}symbiotic {\k56}relationship {\k36}between
+Dialogue: 0,0:04:04.76,0:04:06.54,Live,,0,0,0,{\k36}human {\k48}expertise {\k58}and {\k36}AI
+Dialogue: 0,0:04:06.54,0:04:08.56,Live,,0,0,0,{\k64}intelligence {\k22}{\k44}where {\k28}each {\k44}complements
+Dialogue: 0,0:04:08.56,0:04:09.46,Live,,0,0,0,{\k26}the {\k22}other's {\k32}strengths
+Dialogue: 0,0:04:10.74,0:04:12.26,Live,,0,0,0,{\k26}As {\k22}AI's {\k48}cyber {\k56}capabilities
+Dialogue: 0,0:04:12.26,0:04:13.50,Live,,0,0,0,{\k32}grow {\k30}{\k20}so {\k22}too {\k20}must
+Dialogue: 0,0:04:13.50,0:04:14.86,Live,,0,0,0,{\k34}our {\k56}understanding {\k22}and {\k24}our
+Dialogue: 0,0:04:14.86,0:04:16.74,Live,,0,0,0,{\k42}defenses {\k66}{\k14}The {\k36}evolution {\k30}is
+Dialogue: 0,0:04:16.74,0:04:18.42,Live,,0,0,0,{\k52}continuous {\k42}{\k12}a {\k34}digital {\k28}dance
+Dialogue: 0,0:04:18.42,0:04:20.68,Live,,0,0,0,{\k42}between {\k66}creation {\k54}and {\k54}protection
+Dialogue: 0,0:04:21.26,0:04:22.50,Live,,0,0,0,{\k14}The {\k50}cyber {\k36}in {\k24}AI
+Dialogue: 0,0:04:22.50,0:04:23.94,Live,,0,0,0,{\k40}models {\k54}represents {\k26}a {\k24}new
+Dialogue: 0,0:04:23.94,0:04:25.52,Live,,0,0,0,{\k32}era {\k36}where {\k48}intelligent {\k42}agents
+Dialogue: 0,0:04:25.52,0:04:27.04,Live,,0,0,0,{\k26}are {\k36}active {\k58}participants {\k32}in
+Dialogue: 0,0:04:27.04,0:04:29.30,Live,,0,0,0,{\k34}digital {\k56}security {\k70}{\k38}Understanding {\k28}this
+Dialogue: 0,0:04:29.30,0:04:30.86,Live,,0,0,0,{\k50}evolution {\k60}empowers {\k24}us {\k22}to
+Dialogue: 0,0:04:30.86,0:04:32.88,Live,,0,0,0,{\k52}navigate {\k30}the {\k68}opportunities {\k52}and
+Dialogue: 0,0:04:32.88,0:04:34.08,Live,,0,0,0,{\k66}mitigate {\k20}the {\k24}risks
+Dialogue: 0,0:04:35.04,0:04:36.44,Live,,0,0,0,{\k18}The {\k50}advancements {\k20}in {\k52}AI's
+Dialogue: 0,0:04:36.44,0:04:38.42,Live,,0,0,0,{\k52}cybersecurity {\k54}prowess {\k16}are {\k66}undeniable
+Dialogue: 0,0:04:38.86,0:04:41.04,Live,,0,0,0,{\k26}offering {\k80}unprecedented {\k46}defense {\k66}capabilities
+Dialogue: 0,0:04:41.04,0:04:43.42,Live,,0,0,0,{\k40}while {\k82}simultaneously {\k86}presenting {\k30}new
+Dialogue: 0,0:04:43.42,0:04:45.34,Live,,0,0,0,{\k34}avenues {\k28}for {\k50}sophisticated {\k70}attacks
+Dialogue: 0,0:04:46.08,0:04:47.62,Live,,0,0,0,{\k36}What {\k42}crucial {\k32}ethical {\k44}safeguard
+Dialogue: 0,0:04:47.62,0:04:48.56,Live,,0,0,0,{\k34}do {\k12}you {\k26}believe {\k22}is
+Dialogue: 0,0:04:48.56,0:04:49.98,Live,,0,0,0,{\k20}most {\k34}vital {\k32}as {\k56}AI's
+Dialogue: 0,0:04:49.98,0:04:50.84,Live,,0,0,0,{\k22}cyber {\k16}role {\k38}expands
+Dialogue: 0,0:04:51.86,0:04:52.96,Live,,0,0,0,{\k38}Subscribe {\k26}to {\k16}Tool {\k30}Dojo
+Dialogue: 0,0:04:52.96,0:04:53.92,Live,,0,0,0,{\k18}for {\k16}more {\k28}insights {\k34}into
+Dialogue: 0,0:04:53.92,0:04:54.74,Live,,0,0,0,{\k16}the {\k24}AI {\k32}frontier
