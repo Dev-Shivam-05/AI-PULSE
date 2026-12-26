@@ -15,6 +15,7 @@ private and the run logs why. This replaces v3-CL.5 rows 2 and 3 (private vs sch
 | 4 | Sentence check | Before the render, every narration sentence is judged against the source article: `supported`, `no_claim`, `unsupported`, `contradicted`. Only the first two stay. Batches of 12, 12,000 characters of the most related paragraphs. |
 | 5 | Too much cut | More than 40% of sentences removed, or fewer than 3 scenes left: script unchanged, run unverified (stays private). |
 | 6 | Length after the cut | Below 85% of the channel's minimum words: ask the writer for new scenes, check those too. |
+| 6a | Length stop (owner, 2026-12-26) | Fewer than 5 scenes, or still below 85% of the channel's minimum words (1,062.5 of 1,250) after rule 6: the run stops before the render, nothing is uploaded, and the ledger gets `NO_SCRIPT` with the counts. Checked after the source repair and again after the sentence and repeat checks (`clone_too_short`). |
 | 7 | Packaging | Unsupported title or thumbnail words keep the video private. Unsupported sentences of the description's first paragraph are removed. |
 | 8 | Stills | Each still is looked at before use; not about the subject, or a diagram/map/document that must be read, is skipped. No answer keeps the still (rule 9 still applies). |
 | 9 | Frame check, long | 24 evenly spaced frames, all judged, at most 4 off topic, none with cut-off text. |
