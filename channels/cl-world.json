@@ -2,7 +2,7 @@
   "explainers": true,
   "_about": "Clone 3: how-the-world-works explainers (geography, trade, infrastructure, energy). AI = the self-hosted Qwen on Ollama (AAZIKO_OLLAMA_URL); OpenRouter free as fallback because that server may go offline.",
   "clone_lane": "explainer",
-  "topic_supply": false,
+  "topic_supply": true,
   "made_topics": [
     {"title": "Aswan High Dam Explained: How It Traps the Nile's Sediment", "articles": ["Aswan Dam", "Aswan High Dam"], "video": "jycT3q_2-B4", "date": "2026-12-05"},
     {"title": "How Does a Dam Make Electricity? Hoover Dam Explained", "articles": ["Hoover Dam", "Hydroelectricity"], "video": "5Barqlu-o4w", "date": "2026-12-06"},

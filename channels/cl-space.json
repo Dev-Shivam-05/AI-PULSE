@@ -2,7 +2,7 @@
   "explainers": true,
   "_about": "Clone 1: space & astronomy explainers. AI = Gemini (its own Google project key).",
   "clone_lane": "explainer",
-  "topic_supply": false,
+  "topic_supply": true,
   "made_topics": [
     {"title": "What If Earth Passed Through a Nebula? What Physics Actually Predicts", "articles": ["Nebula"], "video": "-X_LM1gFEm4", "date": "2026-12-05"},
     {"title": "How Do Black Holes Form? From Dying Star to Event Horizon", "articles": ["Black hole", "Stellar black hole", "Event horizon"], "video": "KOJcu3nFLnE", "date": "2026-12-06"},

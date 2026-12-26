@@ -332,9 +332,9 @@ def test_tooldojo_never_uses_it(monkeypatch):
 
 
 # ------------------------------------------------------------------ the switch in the channel files
-def test_the_switch_is_on_for_history_only():
+def test_the_switch_is_on_for_every_channel_that_uploads():
     assert {c: _channel(c).get("topic_supply") for c in CLONES} == {
-        "cl-history": True, "cl-space": False, "cl-world": False}
+        "cl-history": True, "cl-space": True, "cl-world": True}
 
 
 def test_made_topics_are_complete_and_never_shared():
@@ -453,7 +453,7 @@ def test_each_channel_opens_only_its_own_memory():
         so, se = j.communicate(timeout=110)
         assert j.returncode == 0, se
         out[c] = so.split()[-3:]
-    assert out == {c: [f"state/{c}/memory.jsonl", str(c == "cl-history"), "6"] for c in CLONES}
+    assert out == {c: [f"state/{c}/memory.jsonl", "True", "6"] for c in CLONES}
 
 
 # ------------------------------------------------------------------ the run
