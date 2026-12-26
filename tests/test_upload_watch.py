@@ -282,6 +282,19 @@ def test_tooldojo_scheduled_long_is_believed_until_its_publish_time(world):
     assert "ToolDojo (long video)" in world.sent[-1]
 
 
+def test_a_closed_console_does_not_stop_the_alert(world, monkeypatch):
+    class Closed:
+        def write(self, *a):
+            raise OSError(22, "Invalid argument")
+
+        def flush(self):
+            raise OSError(22, "Invalid argument")
+    world.only("cl-world", _video("oldLong-w", 9.5), _video("freshShort-w", 0.5, "short"))
+    monkeypatch.setattr(sys, "stdout", Closed())
+    assert world.run() == 0
+    assert len(world.sent) == 1 and world.sent[0].startswith("Upload missed: World Mechanisms")
+
+
 def test_a_crash_of_the_check_is_reported(world, monkeypatch):
     def boom(*a, **k):
         raise RuntimeError("boom")

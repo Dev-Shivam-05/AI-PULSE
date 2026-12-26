@@ -608,7 +608,10 @@ def main(argv=None, root: Path = ROOT, now=None) -> int:
 
     def say(line: str) -> None:
         if sys.stdout:                              # pythonw has none
-            print(line.encode("ascii", "replace").decode(), flush=True)
+            try:
+                print(line.encode("ascii", "replace").decode(), flush=True)
+            except OSError:                         # a closed pipe must not stop the alert
+                pass
         if log:
             try:
                 log.parent.mkdir(parents=True, exist_ok=True)
