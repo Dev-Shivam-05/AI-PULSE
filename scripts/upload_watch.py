@@ -7,9 +7,12 @@
 Registered twice a day by scripts/upload_watch.ps1.
 
 A channel is late, long videos and Shorts separately, when its last public or scheduled video is
-older than its cadence plus one day of grace. The YouTube Data API is the source of truth;
-state/<channel>/release.jsonl (clones) and ToolDojo's run ledger only add refusal reasons and are
-reported when they disagree. Live streams are not uploads. Private and deleted videos do not count.
+older than its cadence plus one day of grace. A scheduled video counts only when it publishes
+within that same window from now, so one far-ahead video cannot hide a gap.
+
+The YouTube Data API is the source of truth; state/<channel>/release.jsonl (clones) and
+ToolDojo's run ledger only add refusal reasons and are reported when they disagree. Live
+streams are not uploads. Private and deleted videos do not count.
 
 Plain code, read calls only: no model, nothing on YouTube or in the repo is changed. The clones'
 own tokens are used (refreshed in memory, never written back). ToolDojo's token lives only in
@@ -24,6 +27,7 @@ import pickle
 import re
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -58,6 +62,13 @@ ACTIONS_URL = ("https://api.github.com/repos/Dev-Shivam-05/AI-PULSE/actions/work
 PIS_ENV = Path("F:/BACKUP-SHIVAM-WORKS/App/.env")
 BRIDGE_NOTIFY = Path("E:/House/E/Temp/SHIVAM-BRIDGE/notify.json")
 TELEGRAM_LIMIT = 4000
+
+# Time: the task is ended at 10 min. All reading together gets CHECK_BUDGET_S, then whatever was
+# not read is reported as a failed check; Telegram adds at most 2 messages x 2 senders x 20 s.
+CHECK_BUDGET_S = 200
+CHANNEL_CAP_S = 50              # one hanging channel leaves time for the others
+DETAIL_CAP_S = 40               # the "Last run" text of one late channel
+TELEGRAM_TIMEOUT_S = 20
 
 REASON = re.compile(
     r"FACT-CHECK GATE|[A-Z]+ GATE:|_BLOCKED|NO_SCRIPT|No script produced|not rendering|"
@@ -110,7 +121,14 @@ def counted_time(item: dict, now):
     return at if status.get("privacyStatus") == "private" and at and at > now else None
 
 
-def latest_uploads(items: list, now, kinds: dict) -> dict:
+def horizon(now, every: int):
+    """The latest publish time that still counts as keeping to the cadence."""
+    return now + dt.timedelta(days=every + GRACE_DAYS)
+
+
+def latest_uploads(items: list, now, kinds: dict, cadence: dict = None) -> dict:
+    """The newest counted upload per kind. With a cadence, a video scheduled beyond its
+    horizon does not count."""
     out = {"long": None, "short": None}
     for item in items:
         at = counted_time(item, now)
@@ -120,6 +138,8 @@ def latest_uploads(items: list, now, kinds: dict) -> dict:
         if kind not in out:
             length = duration_s((item.get("contentDetails") or {}).get("duration"))
             kind = "short" if length <= SHORT_MAX_S else "long"
+        if cadence and at > horizon(now, cadence.get(kind, 0)):
+            continue
         if out[kind] is None or at > out[kind]:
             out[kind] = at
     return out
@@ -224,6 +244,7 @@ def decode(data: bytes) -> str:
 def clean(text, limit: int = 140) -> str:
     """One plain ASCII line: no emoji, no mojibake from the PowerShell redirect."""
     s = re.sub(r"\\[ux][0-9a-fA-F]{2,4}", " ", str(text or ""))     # a logged repr() escape
+    s = re.sub(r"(?i)(key|token)=[^&\s'\"]+|/bot\d+:[\w-]+", "[redacted]", s)
     s = re.sub(r"\s+", " ", s.encode("ascii", "ignore").decode()).strip(" ?-|:.")
     return s if len(s) <= limit else s[:limit - 3].rstrip() + "..."
 
@@ -242,6 +263,29 @@ def log_reason(text: str) -> str:
 
 # ---------------------------------------------------------------- the world outside
 
+def bounded(fn, seconds: float):
+    """fn()'s answer within `seconds`, else CheckError. A requests timeout only bounds the gap
+    between reads and retries add up, so the wait is on a thread that dies with the process."""
+    if seconds <= 0:
+        raise CheckError("not read, the time budget of the run is used up")
+    box = {}
+
+    def work():
+        try:
+            box["ok"] = fn()
+        except BaseException as e:  # noqa: BLE001 - handed to the caller below
+            box["error"] = e
+
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if "error" in box:
+        raise box["error"]
+    if "ok" not in box:
+        raise CheckError(f"no answer within {seconds:.0f} s (time budget)")
+    return box["ok"]
+
+
 def read_bytes(path: Path):
     try:
         return path.read_bytes()
@@ -256,6 +300,7 @@ def newest_log(root: Path, cid: str) -> str:
         logs = []
     if not logs:
         return "no run log"
+    logs = [p for p in logs[-2:] if log_reason(decode(read_bytes(p) or b""))] or logs
     data = read_bytes(logs[-1])
     if data is None:
         return f"{logs[-1].name} not readable"
@@ -355,7 +400,7 @@ def fetch_uploads(token: str, who: dict, name: str, kinds: dict, need, now) -> l
                 "part": "snippet,status,contentDetails,liveStreamingDetails",
                 "id": ",".join(ids)}).get("items", [])
         page = listed.get("nextPageToken")
-        latest = latest_uploads(items, now, kinds)
+        latest = latest_uploads(items, now, kinds, need)
         if not page or all(latest[k] for k in need):
             break
     return items
@@ -375,9 +420,14 @@ def channel_config(root: Path, cid: str, name: str, cadence: dict):
     return name, cadence
 
 
-def check_channel(cid: str, name: str, cadence: dict, root: Path, now) -> dict:
-    records = {"latest": {"long": None, "short": None}, "kinds": {}, "refused": {}}
-    note = ""
+def blank_result(cid: str, name: str) -> dict:
+    return {"cid": cid, "name": name, "error": "", "kinds": {}, "note": "",
+            "records": {"latest": {"long": None, "short": None}, "kinds": {}, "refused": {}}}
+
+
+def check_channel(out: dict, cadence: dict, root: Path, now) -> dict:
+    """Fills `out` as it learns, so a run out of time still knows the name and the records."""
+    cid, name, records, note = out["cid"], out["name"], out["records"], ""
     if cid in CLONES:
         name, cadence = channel_config(root, cid, name, cadence)
         data = read_bytes(root / "state" / cid / "release.jsonl")
@@ -390,7 +440,7 @@ def check_channel(cid: str, name: str, cadence: dict, root: Path, now) -> dict:
             records = ledger_records(http_text(LEDGER_URL))
         except Exception as e:  # noqa: BLE001
             note = f"ledger not readable ({type(e).__name__})"
-    out = {"cid": cid, "name": name, "error": "", "kinds": {}, "note": note, "records": records}
+    out.update(name=name, note=note, records=records)
     try:
         if cid in CLONES:
             items = fetch_uploads(access_token(root, cid), {"mine": "true"}, name,
@@ -407,18 +457,21 @@ def check_channel(cid: str, name: str, cadence: dict, root: Path, now) -> dict:
                     failures.append(str(e))
             if items is None:
                 raise CheckError(failures[-1])
-        truth = latest_uploads(items, now, records["kinds"])
+        truth = latest_uploads(items, now, records["kinds"], cadence)
+        furthest = latest_uploads(items, now, records["kinds"])
         ours = records["latest"]
         for kind, every in cadence.items():
-            last = truth[kind]
+            last, limit = truth[kind], horizon(now, every)
+            ahead = furthest[kind] if furthest[kind] and furthest[kind] > limit else None
             # ToolDojo's scheduled long is private: another account cannot see it, so the
             # ledger is believed until its publish time, then YouTube is.
-            if cid == "tooldojo" and kind == "long" and ours[kind] and ours[kind] > now:
+            if cid == "tooldojo" and kind == "long" and ours[kind] and now < ours[kind] <= limit:
                 last = max(last or ours[kind], ours[kind])
             late, behind = judge(last, now, every)
-            differ = bool(ours[kind]) and day(ours[kind]) != day(last)
+            differ = (bool(ours[kind]) and ours[kind] <= limit
+                      and day(ours[kind]) != day(last))
             out["kinds"][kind] = {"last": last, "every": every, "late": late, "behind": behind,
-                                  "records": ours[kind] if differ else None}
+                                  "records": ours[kind] if differ else None, "ahead": ahead}
     except CheckError as e:
         out["error"] = str(e)
     except Exception as e:  # noqa: BLE001 - an unreadable answer is a broken check, not "fine"
@@ -443,17 +496,23 @@ def last_run(result: dict, root: Path) -> str:
 
 # ---------------------------------------------------------------- messages
 
-def late_lines(result: dict, root: Path, detail: bool = True) -> list:
+def late_lines(result: dict, root: Path, detail: bool = True,
+               seconds: float = DETAIL_CAP_S) -> list:
     late = {k: v for k, v in result["kinds"].items() if v["late"]}
     if not late:
         return []
-    run = last_run(result, root) if detail else ""
+    try:
+        run = bounded(lambda: last_run(result, root), seconds) if detail else ""
+    except CheckError as e:
+        run = str(e)
     lines = []
     for kind, v in late.items():
         behind = "never uploaded" if v["behind"] is None else f"{days(v['behind'])} late"
         line = (f"Upload missed: {result['name']} ({LABEL[kind]}) - last public or scheduled "
                 f"video {day(v['last'])}, expected every {days(v['every'])}, {behind}. "
                 f"Last run: {run.rstrip('.')}.")
+        if v["ahead"]:
+            line += f" A video scheduled for {day(v['ahead'])} is too far ahead to count."
         refused = result["records"]["refused"].get(kind)
         if refused and refused[0] and (v["last"] is None or refused[0] > v["last"]):
             line += (f" Newest {kind} kept private on {day(refused[0])}: "
@@ -483,6 +542,8 @@ def truth_line(result: dict) -> str:
         late = "no" if not v["late"] else (
             "YES (never uploaded)" if v["behind"] is None else f"YES ({days(v['behind'])} late)")
         extra = f", records say {day(v['records'])}" if v["records"] else ""
+        if v["ahead"]:
+            extra += f", scheduled {day(v['ahead'])} is too far ahead to count"
         parts.append(f"{LABEL[kind]}: last {when}, every {days(v['every'])}, late {late}{extra}")
     return f"{head} | " + " | ".join(parts)
 
@@ -516,7 +577,8 @@ def send(text: str, say) -> bool:
         say("telegram: no sender is set up")
     for label, token, chat in targets:
         try:
-            r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=30,
+            r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                              timeout=TELEGRAM_TIMEOUT_S,
                               data={"chat_id": chat, "text": text[:TELEGRAM_LIMIT],
                                     "disable_web_page_preview": "true"})
             body = r.json()
@@ -550,7 +612,19 @@ def save_state(path: Path, state: dict) -> None:
 
 
 def run(root: Path, now, say, dry: bool = False, test: bool = False) -> int:
-    results = [check_channel(cid, name, cadence, root, now) for cid, name, cadence in CHANNELS]
+    end = time.monotonic() + CHECK_BUDGET_S
+
+    def left(cap):
+        return min(cap, end - time.monotonic())
+
+    results = []
+    for cid, name, cadence in CHANNELS:
+        out = blank_result(cid, name)
+        try:
+            bounded(lambda: check_channel(out, cadence, root, now), left(CHANNEL_CAP_S))
+        except CheckError as e:
+            out = dict(out, error=str(e), kinds={})     # a copy: the thread may still write
+        results.append(out)
     for r in results:
         say(truth_line(r))
     today = now.astimezone(IST).strftime("%Y-%m-%d")
@@ -566,7 +640,8 @@ def run(root: Path, now, say, dry: bool = False, test: bool = False) -> int:
 
     messages = []                                   # (text, state update on success)
     if new_late:
-        text = "\n".join(line for r in new_late for line in late_lines(r, root))
+        text = "\n".join(line for r in new_late
+                         for line in late_lines(r, root, seconds=left(DETAIL_CAP_S)))
         if len(text) > TELEGRAM_LIMIT:
             text = "\n".join(line for r in new_late for line in late_lines(r, root, detail=False))
         messages.append((text, lambda: state["alerted"].update({r["cid"]: today for r in new_late})))
@@ -575,8 +650,11 @@ def run(root: Path, now, say, dry: bool = False, test: bool = False) -> int:
                          lambda: state["failed"].update({r["cid"]: today for r in new_broken})))
     monday = now.astimezone(IST).weekday() == 0
     if monday and not late and not broken and state["all_clear"] != today:
+        off = ", ".join(f"{r['name']} {LABEL[k]}" for r in results for k in LABEL
+                        if k not in r["kinds"])
         messages.append((f"Upload watch: all channels on schedule ({len(results)} checked, "
-                         f"{now.astimezone(IST).strftime('%d %b')}).",
+                         f"{now.astimezone(IST).strftime('%d %b')})."
+                         + (f" Not watched: {off}." if off else ""),
                          lambda: state.update(all_clear=today)))
 
     if test:

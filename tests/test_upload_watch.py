@@ -1,7 +1,10 @@
 """Upload watch (scripts/upload_watch.py). Made-up data only: no network, no token, no task."""
 import datetime as dt
 import json
+import os
 import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -144,6 +147,75 @@ def test_scheduled_counts_but_a_past_publish_time_does_not():
     assert uw.counted_time(_video("ccccccccccc", 1, privacy="unlisted"), NOW) is None
 
 
+def test_a_far_ahead_schedule_does_not_hide_a_gap(world):
+    """Review F1: a scheduled video counts only within cadence + 1 day from now."""
+    world.only("cl-world", _video("oldLong-w", 10), _video("oldShort-w", 10, "short"),
+               _video("farLong-w", 0, privacy="private", publish_in=11),
+               _video("farShort-w", 0, "short", privacy="private", publish_in=11))
+    _release(world.root, "cl-world", {"video_id": "farLong-w", "kind": "long",
+                                      "action": "scheduled",
+                                      "publish_at": _z(NOW + dt.timedelta(days=11))})
+    world.run()
+    assert len(world.sent) == 1
+    text = world.sent[0]
+    assert ("World Mechanisms (long video) - last public or scheduled video 16 Dec 2026, "
+            "expected every 2 days, 8 days late.") in text
+    assert "World Mechanisms (Shorts)" in text
+    assert "A video scheduled for 06 Jan 2027 is too far ahead to count." in text
+    assert "Records say" not in text                    # the records and YouTube agree
+
+
+def test_a_schedule_inside_the_window_still_counts(world):
+    world.only("cl-world", _video("oldLong-w", 10), _video("oldShort-w", 10, "short"),
+               _video("nearLong-w", 0, privacy="private", publish_in=3),
+               _video("nearShort-w", 0, "short", privacy="private", publish_in=3))
+    world.run()
+    assert world.sent == []
+
+
+def test_a_slow_youtube_ends_in_check_failed_within_the_time_budget(world, monkeypatch):
+    """Review F2: the task is ended at 600 s, so the message must not wait for every retry."""
+    monkeypatch.setattr(uw, "CHECK_BUDGET_S", 0.8, raising=False)
+    monkeypatch.setattr(uw, "CHANNEL_CAP_S", 0.2, raising=False)
+    answer, release = uw.api_get, threading.Event()
+
+    def slow(token, resource, params):
+        release.wait(1.0)                               # longer than a channel's share
+        return answer(token, resource, params)
+    monkeypatch.setattr(uw, "api_get", slow)
+    started = time.monotonic()
+    try:
+        code = world.run()
+    finally:
+        release.set()
+    assert time.monotonic() - started < 3
+    assert code == 1 and len(world.sent) == 1
+    assert world.sent[0].startswith("Upload check FAILED (not an all-clear): ToolDojo - ")
+    for name in ("Starward Explained", "World Mechanisms", "Chronicle Lane"):
+        assert name in world.sent[0]
+
+
+def test_the_worst_case_of_a_run_stays_under_300_seconds():
+    senders, messages = 2, 2
+    assert uw.CHECK_BUDGET_S + senders * messages * uw.TELEGRAM_TIMEOUT_S <= 300
+
+
+def test_a_key_in_a_logged_url_never_reaches_the_message():
+    got = uw.clean("HTTPError: https://x.test/a?key=AbC123&access_token=Zz9 /bot12:AAxx/send")
+    assert not any(secret in got for secret in ("AbC123", "Zz9", "AAxx"))
+
+
+def test_the_monday_line_names_what_is_not_watched(world):
+    for cid in TITLES:
+        world.videos[cid] = [dict(v, id=f"{v['id']}-{cid}") for v in _fresh(now=MONDAY)]
+    (world.root / "channels").mkdir()
+    (world.root / "channels" / "cl-world.json").write_text('{"shorts_per_day": 0}',
+                                                           encoding="utf-8")
+    world.run(MONDAY)
+    assert world.sent == ["Upload watch: all channels on schedule (4 checked, 28 Dec). "
+                          "Not watched: World Mechanisms Shorts."]
+
+
 def test_live_replays_do_not_hide_a_stop(world):
     world.only("cl-space", _video("replay-s", 0.1, live=True),
                _video("oldLong-s", 9), _video("oldShort-s", 9, "short"))
@@ -198,6 +270,16 @@ def test_utf16_log_from_powershell_is_read(tmp_path):
     got = uw.newest_log(tmp_path, "cl-world")
     assert got.endswith("FACT-CHECK GATE: critical claim unsupported: ['48 BC']")
     assert got.isascii()
+
+
+def test_a_running_task_keeps_the_last_reason(tmp_path):
+    """Review F8: the newest log of a run that is still going has no reason yet."""
+    d = tmp_path / "logs" / "cl-world"
+    d.mkdir(parents=True)
+    (d / "run_20261225.log").write_text("FACT-CHECK GATE: refused", encoding="utf-8")
+    (d / "run_20261226.log").write_text("Format today: EVERGREEN", encoding="utf-8")
+    os.utime(d / "run_20261225.log", (1, 1))
+    assert uw.newest_log(tmp_path, "cl-world").endswith("FACT-CHECK GATE: refused")
 
 
 def test_api_error_sends_a_separate_check_failed_message(world):
