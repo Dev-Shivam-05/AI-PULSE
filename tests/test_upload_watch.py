@@ -161,16 +161,67 @@ def test_a_far_ahead_schedule_does_not_hide_a_gap(world):
     assert ("World Mechanisms (long video) - last public or scheduled video 16 Dec 2026, "
             "expected every 2 days, 8 days late.") in text
     assert "World Mechanisms (Shorts)" in text
-    assert "A video scheduled for 06 Jan 2027 is too far ahead to count." in text
+    assert "A video scheduled for 06 Jan 2027 does not count until it is public" in text
     assert "Records say" not in text                    # the records and YouTube agree
 
 
-def test_a_schedule_inside_the_window_still_counts(world):
-    world.only("cl-world", _video("oldLong-w", 10), _video("oldShort-w", 10, "short"),
-               _video("nearLong-w", 0, privacy="private", publish_in=3),
-               _video("nearShort-w", 0, "short", privacy="private", publish_in=3))
+def test_a_queued_video_after_a_gap_does_not_cover_it(world):
+    """Review R1: 5 days since the last public one; the next, in 2 days, leaves a 7 day gap."""
+    world.only("cl-world", _video("oldLong-w", 5), _video("oldShort-w", 5, "short"),
+               _video("nextLong-w", 0, privacy="private", publish_in=2),
+               _video("nextShort-w", 0, "short", privacy="private", publish_in=2))
+    world.run()
+    text = world.sent[0]
+    assert "World Mechanisms (long video) - last public or scheduled video 21 Dec 2026" in text
+    assert "World Mechanisms (Shorts)" in text
+    assert ("A video scheduled for 28 Dec 2026 does not count until it is public "
+            "(gap before it over 3 days).") in text
+
+
+def test_a_schedule_within_cadence_of_the_last_public_one_counts(world):
+    items = [_video("oldLong-w", 2), _video("nextLong-w", 0, privacy="private", publish_in=1)]
+    got = uw.latest_uploads(items, NOW, {}, {"long": 2})
+    assert got["long"] == NOW + dt.timedelta(days=1)            # 3 days apart: counted
+    world.only("cl-world", *items, _video("freshShort-w", 0.5, "short"))
     world.run()
     assert world.sent == []
+
+
+def test_the_tooldojo_ledger_is_not_believed_across_a_gap(world):
+    world.only("tooldojo", _video("oldLong-t", 4), _video("freshShort-t", 0.2, "short"))
+    world.ledger = json.dumps({
+        "status": "PUBLISHED", "timestamp": "2026-12-26T01:00:00",
+        "publish_at": _z(NOW + dt.timedelta(days=10)),
+        "youtube_url": "https://youtube.com/watch?v=schedLong01", "shorts": []})
+    world.run()
+    assert "ToolDojo (long video) - last public or scheduled video 22 Dec 2026" in world.sent[0]
+
+
+def test_a_hanging_last_run_read_does_not_hold_the_alert(world, monkeypatch):
+    world.only("cl-world", _video("oldLong-w", 9.5), _video("freshShort-w", 0.5, "short"))
+    monkeypatch.setattr(uw, "DETAIL_CAP_S", 0.2)
+    release = threading.Event()
+    monkeypatch.setattr(uw, "task_info", lambda name: release.wait(3) and "late answer")
+    started = time.monotonic()
+    try:
+        assert world.run() == 0
+    finally:
+        release.set()
+    assert time.monotonic() - started < 2
+    assert "Upload missed: World Mechanisms" in world.sent[0]
+    assert "Last run: no answer within" in world.sent[0]
+
+
+def test_a_failed_check_names_the_last_public_date_not_a_queued_one(world):
+    world.broken["cl-history"] = "YouTube API channels HTTP 403 quotaExceeded"
+    _release(world.root, "cl-history",
+             {"video_id": "oldLong-hhh", "kind": "long", "action": "scheduled",
+              "publish_at": "2026-12-16T15:00:00Z"},
+             {"video_id": "queuedLongh", "kind": "long", "action": "scheduled",
+              "publish_at": "2027-01-10T15:00:00Z"})
+    world.run()
+    assert "Records alone say last public upload 16 Dec 2026." in world.sent[-1]
+    assert "2027" not in world.sent[-1]
 
 
 def test_a_slow_youtube_ends_in_check_failed_within_the_time_budget(world, monkeypatch):
@@ -353,7 +404,7 @@ def test_test_message_is_marked_and_does_not_use_up_the_days_alert(world):
 
 
 def test_tooldojo_scheduled_long_is_believed_until_its_publish_time(world):
-    world.only("tooldojo", _video("oldLong-t", 4), _video("freshShort-t", 0.2, "short"))
+    world.only("tooldojo", _video("oldLong-t", 1.5), _video("freshShort-t", 0.2, "short"))
     row = {"status": "PUBLISHED", "timestamp": "2026-12-25T09:00:00",
            "publish_at": "2026-12-26T16:45:00Z",
            "youtube_url": "https://youtube.com/watch?v=schedLong01", "shorts": []}

@@ -8,7 +8,8 @@ Registered twice a day by scripts/upload_watch.ps1.
 
 A channel is late, long videos and Shorts separately, when its last public or scheduled video is
 older than its cadence plus one day of grace. A scheduled video counts only when it publishes
-within that same window from now, so one far-ahead video cannot hide a gap.
+within that same time after the last public one, so a video queued far ahead cannot hide a gap:
+after a stop the channel stays late until the next video is public.
 
 The YouTube Data API is the source of truth; state/<channel>/release.jsonl (clones) and
 ToolDojo's run ledger only add refusal reasons and are reported when they disagree. Live
@@ -121,24 +122,30 @@ def counted_time(item: dict, now):
     return at if status.get("privacyStatus") == "private" and at and at > now else None
 
 
-def horizon(now, every: int):
-    """The latest publish time that still counts as keeping to the cadence."""
-    return now + dt.timedelta(days=every + GRACE_DAYS)
+def covers(at, public, every: int) -> bool:
+    """A scheduled video counts only if it follows the last public one closely enough."""
+    return public is not None and at - public <= dt.timedelta(days=every + GRACE_DAYS)
 
 
 def latest_uploads(items: list, now, kinds: dict, cadence: dict = None) -> dict:
-    """The newest counted upload per kind. With a cadence, a video scheduled beyond its
-    horizon does not count."""
-    out = {"long": None, "short": None}
+    """The newest counted upload per kind. With a cadence, a scheduled video counts only when
+    it covers the gap since the last public one."""
+    public, planned = {"long": None, "short": None}, []
     for item in items:
         at = counted_time(item, now)
         if not at:
             continue
         kind = kinds.get(item.get("id"))
-        if kind not in out:
+        if kind not in public:
             length = duration_s((item.get("contentDetails") or {}).get("duration"))
             kind = "short" if length <= SHORT_MAX_S else "long"
-        if cadence and at > horizon(now, cadence.get(kind, 0)):
+        if item["status"].get("privacyStatus") != "public":
+            planned.append((kind, at))
+        elif public[kind] is None or at > public[kind]:
+            public[kind] = at
+    out = dict(public)
+    for kind, at in planned:
+        if cadence and not covers(at, public[kind], cadence.get(kind, 0)):
             continue
         if out[kind] is None or at > out[kind]:
             out[kind] = at
@@ -192,12 +199,13 @@ def release_records(text: str) -> dict:
         kind = kinds[vid]
         if at and (latest[kind] is None or at > latest[kind]):
             latest[kind] = at
-    return {"latest": latest, "kinds": kinds, "refused": refused}
+    return {"latest": latest, "kinds": kinds, "refused": refused,
+            "times": [at for at in state.values() if at]}
 
 
 def ledger_records(text: str) -> dict:
     """The same from ToolDojo's run ledger. A Short's time is its slot after the long's."""
-    kinds, latest, last_run = {}, {"long": None, "short": None}, None
+    kinds, latest, last_run, times = {}, {"long": None, "short": None}, None, []
     for row in jsonl(text):
         status = str(row.get("status") or "")
         if status and not status.startswith("SKIPPED"):
@@ -210,6 +218,7 @@ def ledger_records(text: str) -> dict:
         if row.get("youtube_url"):
             kinds[video_id(row["youtube_url"])] = "long"
             latest["long"] = max(latest["long"] or at, at)
+            times.append(at)
         for short in row.get("shorts") if isinstance(row.get("shorts"), list) else []:
             if not isinstance(short, dict) or not short.get("url"):
                 continue
@@ -221,6 +230,7 @@ def ledger_records(text: str) -> dict:
                 if slot < at:
                     slot += dt.timedelta(days=1)
             latest["short"] = max(latest["short"] or slot, slot)
+            times.append(slot)
     reason = ""
     if last_run:
         when = parse_time(last_run.get("timestamp"))
@@ -229,7 +239,7 @@ def ledger_records(text: str) -> dict:
         if isinstance(check, dict) and check.get("critical_failures"):
             first = check["critical_failures"][0]
             reason += f" ({clean(first.get('text') if isinstance(first, dict) else first, 90)})"
-    return {"latest": latest, "kinds": kinds, "refused": {}, "last_run": reason}
+    return {"latest": latest, "kinds": kinds, "refused": {}, "last_run": reason, "times": times}
 
 
 def decode(data: bytes) -> str:
@@ -459,17 +469,20 @@ def check_channel(out: dict, cadence: dict, root: Path, now) -> dict:
                 raise CheckError(failures[-1])
         truth = latest_uploads(items, now, records["kinds"], cadence)
         furthest = latest_uploads(items, now, records["kinds"])
+        public = latest_uploads([i for i in items
+                                 if (i.get("status") or {}).get("privacyStatus") == "public"],
+                                now, records["kinds"])
         ours = records["latest"]
         for kind, every in cadence.items():
-            last, limit = truth[kind], horizon(now, every)
-            ahead = furthest[kind] if furthest[kind] and furthest[kind] > limit else None
+            last = truth[kind]
+            ahead = furthest[kind] if furthest[kind] != last else None   # queued, not counted
             # ToolDojo's scheduled long is private: another account cannot see it, so the
             # ledger is believed until its publish time, then YouTube is.
-            if cid == "tooldojo" and kind == "long" and ours[kind] and now < ours[kind] <= limit:
-                last = max(last or ours[kind], ours[kind])
+            if (cid == "tooldojo" and kind == "long" and ours[kind] and ours[kind] > now
+                    and covers(ours[kind], public[kind], every)):
+                last = max(last, ours[kind])
             late, behind = judge(last, now, every)
-            differ = (bool(ours[kind]) and ours[kind] <= limit
-                      and day(ours[kind]) != day(last))
+            differ = bool(ours[kind]) and day(ours[kind]) not in (day(last), day(furthest[kind]))
             out["kinds"][kind] = {"last": last, "every": every, "late": late, "behind": behind,
                                   "records": ours[kind] if differ else None, "ahead": ahead}
     except CheckError as e:
@@ -512,7 +525,8 @@ def late_lines(result: dict, root: Path, detail: bool = True,
                 f"video {day(v['last'])}, expected every {days(v['every'])}, {behind}. "
                 f"Last run: {run.rstrip('.')}.")
         if v["ahead"]:
-            line += f" A video scheduled for {day(v['ahead'])} is too far ahead to count."
+            line += (f" A video scheduled for {day(v['ahead'])} does not count until it is "
+                     f"public (gap before it over {days(v['every'] + GRACE_DAYS)}).")
         refused = result["records"]["refused"].get(kind)
         if refused and refused[0] and (v["last"] is None or refused[0] > v["last"]):
             line += (f" Newest {kind} kept private on {day(refused[0])}: "
@@ -526,9 +540,9 @@ def late_lines(result: dict, root: Path, detail: bool = True,
     return lines
 
 
-def failed_line(result: dict) -> str:
-    known = [t for t in result["records"]["latest"].values() if t]
-    said = f" Records alone say last upload {day(max(known))}." if known else ""
+def failed_line(result: dict, now) -> str:
+    known = [t for t in result["records"].get("times", []) if t <= now]
+    said = f" Records alone say last public upload {day(max(known))}." if known else ""
     return f"Upload check FAILED (not an all-clear): {result['name']} - {result['error']}.{said}"
 
 
@@ -543,7 +557,7 @@ def truth_line(result: dict) -> str:
             "YES (never uploaded)" if v["behind"] is None else f"YES ({days(v['behind'])} late)")
         extra = f", records say {day(v['records'])}" if v["records"] else ""
         if v["ahead"]:
-            extra += f", scheduled {day(v['ahead'])} is too far ahead to count"
+            extra += f", scheduled {day(v['ahead'])} does not count until public"
         parts.append(f"{LABEL[kind]}: last {when}, every {days(v['every'])}, late {late}{extra}")
     return f"{head} | " + " | ".join(parts)
 
@@ -646,7 +660,7 @@ def run(root: Path, now, say, dry: bool = False, test: bool = False) -> int:
             text = "\n".join(line for r in new_late for line in late_lines(r, root, detail=False))
         messages.append((text, lambda: state["alerted"].update({r["cid"]: today for r in new_late})))
     if new_broken:
-        messages.append(("\n".join(failed_line(r) for r in new_broken),
+        messages.append(("\n".join(failed_line(r, now) for r in new_broken),
                          lambda: state["failed"].update({r["cid"]: today for r in new_broken})))
     monday = now.astimezone(IST).weekday() == 0
     if monday and not late and not broken and state["all_clear"] != today:
