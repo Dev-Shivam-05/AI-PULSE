@@ -1,0 +1,39 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 11,
+    "critical_failures": [],
+    "soft_failures": [
+      {
+        "text": "Hugging Face. They've released DFlash2 drafters",
+        "type": "attribution",
+        "critical": false,
+        "verdict": "unsupported"
+      }
+    ]
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The dual nature of AI's advancement is starkly revealed this week, simultaneously enabling sophisticated criminal enterprises and empowering human creativity and scientific exploration."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline presents a narrative structure (number five, number four, number three story) and thematic framing (shadows of the digital world, underworld, creative innovation, dual nature of AI) that a"
+  },
+  "confidence": {
+    "score": 0.89,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 0.8,
+      "packaging": 0.9,
+      "policy": 0.8
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

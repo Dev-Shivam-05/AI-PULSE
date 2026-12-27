@@ -7624,5 +7624,54 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-27T09:21:03.459877",
+    "title": "North Korean AI Hackers Steal $400M in Crypto",
+    "description": "AI-powered cybercrime is a growing threat, as North Korean hackers leverage sophisticated social engineering and AI tools to pilfer billions in cryptocurrency. This week, we dive into the latest reports detailing how these operations, like the FBI-dubbed 'FaceStealer,' are becoming increasingly effective, impacting major exchanges and individuals alike. We also explore how AI is pushing the boundaries of creative expression, with new models capable of generating stunning animations. Plus, discover how AI is being hardened for extreme environments like space, and how you can achieve lightning-fast AI performance on your personal devices. Get ready for a deep dive into the AI stories that truly matter.\n\n#AI #Cybersecurity #Cryptocurrency #AIArt #TechNews\n\nSource: https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/\n\n🔗 Sources:\n1. North Korean crypto hacks are reportedly powered by AI and social engineering — https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/\n2. OpenAI resumes testing model that wrote poetry and held a wedding — https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident\n3. Animating worlds — https://openai.com/index/animating-worlds\n4. Hardening Neural Networks for Space — https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/\n5. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters — https://huggingface.co/blog/LiquidAI/lfm3-dflash2\n\nChapters:\n0:00 AI's Dark Reality\n1:24 OpenAI Creative Innovation\n2:39 AI Creativity Preview\n3:45 Critical AI Domain\n4:55 Harness AI Power\n\n▶ Watch next: https://youtube.com/watch?v=zT-ES40vDhw",
+    "tags": [
+      "AI",
+      "Cybersecurity",
+      "Cryptocurrency",
+      "North Korea",
+      "Hacking",
+      "Social Engineering",
+      "AI Art",
+      "Machine Learning",
+      "Space Tech",
+      "Edge AI",
+      "artificial intelligence",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/North_Korean_AI_Hackers_Steal_400M_in_Crypto_20261227_090622_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261227_091123.mp4",
+      "output/shorts/short_2_20261227_091202.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261227_090959.jpg",
+    "youtube_url": "https://youtube.com/watch?v=Ywx0txCMYJ8",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=mPSg27GaM5s",
+      "https://youtube.com/watch?v=MqgGk7MSq_o"
+    ],
+    "shorts_meta": [
+      {
+        "title": "North Korea AI Hackers Steal $400M Crypto #Shorts",
+        "description": "North Korean hackers used AI to steal $400 million in cryptocurrency from various platforms. The report details the methods employed and the scale of the theft.",
+        "instagram_caption": "🚨 North Korean hackers have reportedly used AI to steal $400 million in cryptocurrency. This massive cybercrime highlights the growing threat of AI in illicit activities. Follow @tooldojo!\n#NorthKorea #AI #Cybersecurity #Cryptocurrency #Hacking #CryptoTheft #TechNews #DigitalCrime #AIHacking #Blockchain #Security #News #GlobalSecurity #CyberAttack #DataBreach #ScamAlert #Finance #Technology #AIinCrime #Tooldojo"
+      },
+      {
+        "title": "AI Used to Steal $400M Crypto #Shorts",
+        "description": "Analysis reveals North Korean state-sponsored hackers leveraged AI tools to facilitate the theft of $400 million in digital assets. The report details specific attack vectors and target types.",
+        "instagram_caption": "🤖 Artificial intelligence is now a tool for massive crypto theft. North Korean hackers reportedly deployed AI to steal $400 million, impacting multiple crypto exchanges and platforms. Follow @tooldojo!\n#AI #Crypto #Hacking #NorthKorea #Cybercrime #BlockchainSecurity #DigitalAssets #Tech #CyberThreat #AItechnology #CryptocurrencyNews #SecurityBreach #GlobalNews #AIdevelopment #Malware #OnlineSecurity #Fraud #ITsecurity #RiskManagement #Tooldojo"
+      }
+    ],
+    "format": "roundup",
+    "status": "PUBLISHED"
   }
 ]

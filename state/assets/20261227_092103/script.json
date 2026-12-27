@@ -1,0 +1,154 @@
+{
+  "title": "North Korean AI Hackers Steal $400M in Crypto",
+  "thumb_text": "$400M STOLEN",
+  "description": "AI-powered cybercrime is a growing threat, as North Korean hackers leverage sophisticated social engineering and AI tools to pilfer billions in cryptocurrency. This week, we dive into the latest reports detailing how these operations, like the FBI-dubbed 'FaceStealer,' are becoming increasingly effective, impacting major exchanges and individuals alike. We also explore how AI is pushing the boundaries of creative expression, with new models capable of generating stunning animations. Plus, discover how AI is being hardened for extreme environments like space, and how you can achieve lightning-fast AI performance on your personal devices. Get ready for a deep dive into the AI stories that truly matter.\n\n#AI #Cybersecurity #Cryptocurrency #AIArt #TechNews\n\nSource: https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/\n\n🔗 Sources:\n1. North Korean crypto hacks are reportedly powered by AI and social engineering — https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/\n2. OpenAI resumes testing model that wrote poetry and held a wedding — https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident\n3. Animating worlds — https://openai.com/index/animating-worlds\n4. Hardening Neural Networks for Space — https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/\n5. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters — https://huggingface.co/blog/LiquidAI/lfm3-dflash2\n\nChapters:\n0:00 AI's Dark Reality\n1:24 OpenAI Creative Innovation\n2:39 AI Creativity Preview\n3:45 Critical AI Domain\n4:55 Harness AI Power\n\n▶ Watch next: https://youtube.com/watch?v=zT-ES40vDhw",
+  "tags": [
+    "AI",
+    "Cybersecurity",
+    "Cryptocurrency",
+    "North Korea",
+    "Hacking",
+    "Social Engineering",
+    "AI Art",
+    "Machine Learning",
+    "Space Tech",
+    "Edge AI",
+    "artificial intelligence",
+    "ai news",
+    "tech news",
+    "ai explained",
+    "technology",
+    "deep learning",
+    "tooldojo"
+  ],
+  "scenes": [
+    {
+      "scene_num": 1,
+      "narration": "This week, the shadows of the digital world revealed a chilling new reality: AI isn't just for creating art and streamlining workflows. It's also becoming a powerful weapon in the hands of sophisticated cybercriminals, orchestrating heists on a scale we've never seen before. We're about to unpack the stories that highlight this stark dichotomy.",
+      "visual_query": "dark computer screen code",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 2,
+      "narration": "Our number five story involves North Korean hackers reportedly using AI and social engineering to target cryptocurrency exchanges. The FBI has identified an operation called 'FaceStealer' that has compromised at least five workers at a major crypto exchange, leading to over $400 million in stolen digital assets.",
+      "visual_query": "hacker typing keyboard",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 3,
+      "narration": "This sophisticated approach goes beyond simple phishing. By leveraging AI, these actors can craft highly personalized and convincing social engineering attacks, making it incredibly difficult for individuals and organizations to detect and defend against them. For instance, AI can analyze an individual's online presence, including their social media activity and professional networks, to create incredibly believable phishing emails or messages. These messages might mimic the tone and style of colleagues or superiors, even referencing specific projects or internal jargon, making them far more effective than generic scams. The sheer volume of stolen funds underscores the growing threat of AI-powered cybercrime.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 4,
+      "narration": "Moving from the underworld to the world of creative innovation, our fourth story comes from OpenAI, which has resumed testing a model that previously demonstrated remarkable creative capabilities, including writing poetry and even participating in a simulated wedding ceremony.",
+      "visual_query": "robot writing poetry",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 5,
+      "narration": "This model, reportedly paused due to an internal security incident where an employee modified the testing environment, showcases AI's potential to generate human-like creative output. The resumption of testing suggests a commitment to exploring and refining these advanced generative capabilities. Imagine an AI not just writing a poem, but crafting a sonnet with perfect meter and rhyme, or composing a short story with a compelling narrative arc and believable characters. The ability to generate such nuanced and contextually relevant content is a significant leap forward.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 6,
+      "narration": "This advancement highlights the rapid progress in AI's ability to understand and produce complex, nuanced content. It also raises questions about the future of creative industries and the role of AI in artistic expression. Will AI become a collaborator, an assistant, or even a replacement for human artists? The implications are profound for writers, poets, and storytellers.",
+      "visual_query": "person drawing tablet",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 7,
+      "narration": "Our third story delves even deeper into AI-driven creativity, with OpenAI showcasing a preview of how artists can utilize their advanced models to create and refine fully editable animations. This technology allows for precise control over every aspect of animation, from lighting to character expressions.",
+      "visual_query": "3d animation software",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 8,
+      "narration": "By enabling models to build and animate entire worlds, OpenAI is democratizing complex animation processes. This means more individuals can bring their visual stories to life with unprecedented detail and control, transforming the landscape of digital content creation. Think about a solo animator being able to generate complex character rigs, intricate environmental details, and fluid motion sequences that previously required a large studio team and months of work.",
+      "visual_query": "animated character scene",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 9,
+      "narration": "The implications are vast for filmmakers, game developers, and artists alike, potentially leading to a surge in visually rich and interactive experiences. This could mean more independent films with Hollywood-level visual effects, indie games with breathtaking cinematic sequences, and personalized animated content tailored to individual preferences.",
+      "visual_query": "movie editing software",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 10,
+      "narration": "Now, let's shift our focus from creative applications to a more critical, yet equally exciting, domain: the resilience of AI in extreme environments. Our second story explores how neural networks are being hardened for space exploration.",
+      "visual_query": "satellite in orbit",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 11,
+      "narration": "Researchers at UC Berkeley have introduced 'Projection Healing,' a runtime defense mechanism designed to protect AI models from data degradation caused by high-energy particles in space. This innovation is crucial for deploying AI in harsh environments like spacecraft. Imagine an AI system on a Mars rover encountering a burst of cosmic radiation. Without such defenses, this radiation could corrupt the AI's memory or processing units, leading to critical errors or complete system failure. Projection Healing acts like a self-repairing system for the AI's 'brain.'",
+      "visual_query": "computer chip macro",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 12,
+      "narration": "This development is vital for the future of space missions, where AI will play an increasingly important role in navigation, data analysis, and autonomous operations. Ensuring the reliability of these AI systems in such demanding conditions is paramount. This allows for more complex tasks to be performed autonomously, reducing reliance on constant communication with Earth and enabling deeper exploration of distant celestial bodies.",
+      "visual_query": "astronaut working space",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 13,
+      "narration": "Our first story, the one that truly matters for anyone looking to harness the power of AI on their personal devices, comes from Hugging Face. They've released DFlash2 drafters, which significantly accelerate LFM3 models by up to 4.5 times on laptops and phones.",
+      "visual_query": "smartphone screen app",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 14,
+      "narration": "These new drafter models are optimized for 4-bit versions of LFM3, making them ideal for edge devices. The result is dramatically faster AI inference without compromising output quality, opening up new possibilities for on-device AI applications. This means that complex AI tasks, like generating detailed images or sophisticated text responses, can now be performed locally on your smartphone or laptop, without needing to send data to the cloud. This not only improves speed but also enhances privacy and reduces latency.",
+      "visual_query": "laptop and phone screen",
+      "speaker": "a"
+    },
+    {
+      "scene_num": 15,
+      "narration": "This breakthrough means more powerful AI experiences can be delivered directly to users, whether they're generating text, analyzing images, or interacting with AI assistants, all from their everyday devices.",
+      "visual_query": "person using laptop",
+      "speaker": "a"
+    }
+  ],
+  "titles": [
+    "North Korean AI Hackers Steal $400M in Crypto",
+    "AI Powers $400M North Korean Crypto Heist",
+    "FaceStealer AI: $400M Crypto Heist Exposed"
+  ],
+  "synthesis_claim": "The dual nature of AI's advancement is starkly revealed this week, simultaneously enabling sophisticated criminal enterprises and empowering human creativity and scientific exploration.",
+  "question_answered": "What were the most significant AI developments and threats this week?",
+  "questions_open": [
+    "How will regulatory bodies respond to AI-enabled cybercrime?",
+    "What are the long-term implications of AI-generated art for human artists?",
+    "Can 'Projection Healing' effectively protect AI models in all extreme environments?"
+  ],
+  "deliverable": null,
+  "filter_segment": false,
+  "source_url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+  "format": "roundup",
+  "roundup_items": [
+    {
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+    },
+    {
+      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+    },
+    {
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds"
+    },
+    {
+      "title": "Hardening Neural Networks for Space",
+      "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/"
+    },
+    {
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+    }
+  ]
+}
