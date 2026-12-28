@@ -7673,5 +7673,51 @@
     ],
     "format": "roundup",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-28T10:19:11.001085",
+    "title": "Generative AI vs. Traditional AI: The Core Differences",
+    "description": "Generative AI vs. Traditional AI: understand the fundamental distinctions. This video cuts through the hype to provide a clear, no-nonsense comparison, highlighting their distinct approaches and applications.  We’ll break down how each type of AI learns, what they can achieve, and where their strengths lie. Discover the real differences that matter, not just the buzzwords.  Learn to identify which AI is best suited for specific tasks and understand the future trajectory of artificial intelligence development.  Gain clarity on the capabilities and limitations of both approaches, empowering you to better grasp the evolving AI landscape.\n\n#AI #GenerativeAI #TraditionalAI #TechExplained #ArtificialIntelligence #MachineLearning\n\nChapters:\n0:00 AI Types Explained\n1:08 Generative AI Basics\n1:51 Output Differences\n2:54 Traditional AI Uses\n3:39 AI Best For You\n\n▶ Watch next: https://youtube.com/watch?v=Ywx0txCMYJ8",
+    "tags": [
+      "Generative AI",
+      "Traditional AI",
+      "AI Explained",
+      "Machine Learning",
+      "Artificial Intelligence",
+      "AI Differences",
+      "Tech Comparison",
+      "AI Basics",
+      "ai",
+      "ai news",
+      "tech news",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Generative_AI_vs_Traditional_AI_The_Core_Differenc_20261228_100404_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261228_100953.mp4",
+      "output/shorts/short_1_20261228_100907.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261228_100746.jpg",
+    "youtube_url": "https://youtube.com/watch?v=J0XWYfIYz2s",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=gsi_l1IKiPc",
+      "https://youtube.com/watch?v=7Dh9k2IgrCw"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Generative AI vs. Traditional AI: Key Distinctions #Shorts",
+        "description": "This clip illustrates the fundamental differences between generative AI and traditional AI models, focusing on their core functionalities and outputs.",
+        "instagram_caption": "🤔 Ever wondered about the real difference between Generative AI and Traditional AI? This short breaks down the core concepts clearly. Learn what sets them apart and how they function differently. Follow @tooldojo! #GenerativeAI #TraditionalAI #AIDifferences #MachineLearning #ArtificialIntelligence #TechExplained #AIModels #DataScience #FutureOfAI #AIUnderstanding #TechTrends #AIvsAI #KnowYourAI #DigitalTransformation #Innovation #LearningAI #AIConcepts #TechEducation #AICore #AIInsights"
+      },
+      {
+        "title": "Generative AI: Creating vs. Classifying #Shorts",
+        "description": "This short visualizes how generative AI creates new content, contrasting it with the classification tasks of traditional AI.",
+        "instagram_caption": "✨ See how Generative AI actually creates new things, unlike Traditional AI's focus on classification. Understand the output differences in this quick explanation. Follow @tooldojo! #GenerativeAI #TraditionalAI #AICreation #AIClassification #AIDevelopment #TechComparison #AIExplained #SmartTech #AIApplications #DigitalWorld #FutureTech #AI101 #TechFacts #LearnAI #AIUpdates #InnovationTech #AICommunity #DataAnalysis #AIRevolution #TechSavvy"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]

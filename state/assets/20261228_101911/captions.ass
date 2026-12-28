@@ -1,0 +1,201 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.08,Live,,0,0,0,{\k34}You’ve {\k20}heard {\k24}about {\k30}AI
+Dialogue: 0,0:00:01.08,0:00:03.00,Live,,0,0,0,{\k44}making {\k42}art {\k42}{\k14}writing {\k40}code
+Dialogue: 0,0:00:03.22,0:00:04.72,Live,,0,0,0,{\k6}and {\k42}even {\k50}composing {\k42}music
+Dialogue: 0,0:00:05.04,0:00:06.34,Live,,0,0,0,{\k26}But {\k36}is {\k36}all {\k32}AI
+Dialogue: 0,0:00:06.34,0:00:08.00,Live,,0,0,0,{\k32}the {\k22}same {\k68}{\k18}The {\k26}truth
+Dialogue: 0,0:00:08.00,0:00:09.20,Live,,0,0,0,{\k28}is {\k12}{\k18}there’s {\k12}a {\k50}fundamental
+Dialogue: 0,0:00:09.20,0:00:11.08,Live,,0,0,0,{\k52}split {\k40}between {\k60}traditional {\k36}AI
+Dialogue: 0,0:00:11.08,0:00:13.28,Live,,0,0,0,{\k38}and {\k52}generative {\k32}AI {\k54}{\k44}Understanding
+Dialogue: 0,0:00:13.28,0:00:14.24,Live,,0,0,0,{\k24}this {\k28}isn’t {\k18}just {\k26}about
+Dialogue: 0,0:00:14.24,0:00:15.94,Live,,0,0,0,{\k54}buzzwords {\k36}{\k14}It’s {\k18}about {\k48}grasping
+Dialogue: 0,0:00:15.94,0:00:17.14,Live,,0,0,0,{\k20}the {\k36}real {\k40}power {\k24}and
+Dialogue: 0,0:00:17.14,0:00:18.02,Live,,0,0,0,{\k30}limits {\k28}of {\k14}the {\k16}tech
+Dialogue: 0,0:00:18.02,0:00:19.58,Live,,0,0,0,{\k30}shaping {\k20}our {\k32}world {\k56}{\k18}By
+Dialogue: 0,0:00:19.58,0:00:20.48,Live,,0,0,0,{\k14}the {\k24}end {\k24}{\k16}you’ll {\k12}know
+Dialogue: 0,0:00:20.48,0:00:21.22,Live,,0,0,0,{\k16}what {\k18}sets {\k14}them {\k26}apart
+Dialogue: 0,0:00:21.22,0:00:22.20,Live,,0,0,0,{\k28}and {\k22}why {\k14}it {\k24}matters
+Dialogue: 0,0:00:23.14,0:00:24.48,Live,,0,0,0,{\k24}Think {\k20}of {\k52}traditional {\k38}AI
+Dialogue: 0,0:00:24.48,0:00:25.70,Live,,0,0,0,{\k32}as {\k8}a {\k30}highly {\k52}specialized
+Dialogue: 0,0:00:25.70,0:00:27.32,Live,,0,0,0,{\k52}expert {\k26}{\k38}It’s {\k22}trained {\k24}on
+Dialogue: 0,0:00:27.32,0:00:28.60,Live,,0,0,0,{\k38}loads {\k20}of {\k36}specific {\k34}data
+Dialogue: 0,0:00:28.60,0:00:29.62,Live,,0,0,0,{\k20}to {\k12}do {\k34}one {\k36}or
+Dialogue: 0,0:00:29.62,0:00:30.88,Live,,0,0,0,{\k18}a {\k22}few {\k32}tasks {\k54}really
+Dialogue: 0,0:00:30.88,0:00:32.08,Live,,0,0,0,{\k32}well {\k50}{\k14}If {\k8}you {\k16}want
+Dialogue: 0,0:00:32.08,0:00:32.86,Live,,0,0,0,{\k14}an {\k18}AI {\k20}to {\k26}find
+Dialogue: 0,0:00:32.86,0:00:34.22,Live,,0,0,0,{\k26}cats {\k26}in {\k36}photos {\k32}{\k16}you
+Dialogue: 0,0:00:34.22,0:00:35.30,Live,,0,0,0,{\k24}feed {\k14}it {\k42}thousands {\k28}of
+Dialogue: 0,0:00:35.30,0:00:36.78,Live,,0,0,0,{\k24}cat {\k34}images {\k40}labeled {\k40}cat
+Dialogue: 0,0:00:37.12,0:00:38.20,Live,,0,0,0,{\k32}It {\k24}learns {\k20}the {\k32}patterns
+Dialogue: 0,0:00:38.20,0:00:39.46,Live,,0,0,0,{\k40}tied {\k36}to {\k40}cat
+Dialogue: 0,0:00:40.18,0:00:41.48,Live,,0,0,0,{\k64}This {\k20}leads {\k24}to {\k22}stuff
+Dialogue: 0,0:00:41.48,0:00:43.10,Live,,0,0,0,{\k22}like {\k26}spam {\k38}filters {\k38}{\k38}recommendation
+Dialogue: 0,0:00:43.10,0:00:45.08,Live,,0,0,0,{\k54}engines {\k36}{\k32}and {\k26}fraud {\k40}detection
+Dialogue: 0,0:00:45.64,0:00:46.72,Live,,0,0,0,{\k24}These {\k30}systems {\k28}are {\k26}about
+Dialogue: 0,0:00:46.72,0:00:49.18,Live,,0,0,0,{\k62}classification {\k60}{\k26}prediction {\k36}{\k10}and {\k52}optimization
+Dialogue: 0,0:00:49.18,0:00:50.60,Live,,0,0,0,{\k48}based {\k12}on {\k34}existing {\k38}data
+Dialogue: 0,0:00:50.90,0:00:51.98,Live,,0,0,0,{\k16}They {\k32}follow {\k32}rules {\k28}and
+Dialogue: 0,0:00:51.98,0:00:53.22,Live,,0,0,0,{\k34}patterns {\k30}they’ve {\k14}been {\k46}explicitly
+Dialogue: 0,0:00:53.22,0:00:53.74,Live,,0,0,0,{\k42}taught
+Dialogue: 0,0:00:54.36,0:00:56.26,Live,,0,0,0,{\k52}However {\k34}{\k26}traditional {\k28}AI {\k50}can’t
+Dialogue: 0,0:00:56.26,0:00:57.56,Live,,0,0,0,{\k22}usually {\k36}invent {\k36}something {\k36}new
+Dialogue: 0,0:00:57.56,0:00:58.52,Live,,0,0,0,{\k60}Show {\k14}it {\k4}a {\k18}picture
+Dialogue: 0,0:00:58.52,0:00:59.26,Live,,0,0,0,{\k18}of {\k6}a {\k20}dog {\k30}and
+Dialogue: 0,0:00:59.26,0:00:59.90,Live,,0,0,0,{\k14}it {\k12}can {\k18}tell {\k20}you
+Dialogue: 0,0:00:59.90,0:01:01.22,Live,,0,0,0,{\k22}it’s {\k2}a {\k30}dog {\k44}{\k34}Ask
+Dialogue: 0,0:01:01.22,0:01:02.20,Live,,0,0,0,{\k20}it {\k16}to {\k36}draw {\k26}a
+Dialogue: 0,0:01:02.20,0:01:02.98,Live,,0,0,0,{\k20}dog {\k20}it’s {\k16}never {\k22}seen
+Dialogue: 0,0:01:02.98,0:01:04.14,Live,,0,0,0,{\k28}before {\k42}and {\k22}it {\k24}won't
+Dialogue: 0,0:01:04.14,0:01:04.54,Live,,0,0,0,{\k12}know {\k18}how
+Dialogue: 0,0:01:05.48,0:01:06.80,Live,,0,0,0,{\k12}Now {\k26}{\k26}generative {\k24}AI {\k44}is
+Dialogue: 0,0:01:06.80,0:01:08.24,Live,,0,0,0,{\k38}different {\k50}{\k28}Instead {\k14}of {\k14}just
+Dialogue: 0,0:01:08.24,0:01:09.68,Live,,0,0,0,{\k44}spotting {\k38}patterns {\k34}{\k2}it {\k26}learns
+Dialogue: 0,0:01:09.68,0:01:11.06,Live,,0,0,0,{\k22}the {\k44}underlying {\k38}structure {\k34}of
+Dialogue: 0,0:01:11.06,0:01:11.80,Live,,0,0,0,{\k20}data {\k30}so {\k12}it {\k12}can
+Dialogue: 0,0:01:11.80,0:01:12.94,Live,,0,0,0,{\k30}create {\k24}new {\k38}stuff {\k22}that
+Dialogue: 0,0:01:12.94,0:01:14.26,Live,,0,0,0,{\k24}looks {\k22}like {\k16}it {\k48}{\k22}It’s
+Dialogue: 0,0:01:14.26,0:01:15.02,Live,,0,0,0,{\k10}like {\k30}learning {\k20}the {\k16}rules
+Dialogue: 0,0:01:15.02,0:01:16.66,Live,,0,0,0,{\k22}of {\k26}grammar {\k30}{\k38}vocabulary {\k40}{\k8}and
+Dialogue: 0,0:01:16.66,0:01:18.34,Live,,0,0,0,{\k30}sentence {\k48}structure {\k28}{\k26}then {\k36}writing
+Dialogue: 0,0:01:18.34,0:01:19.76,Live,,0,0,0,{\k24}a {\k32}completely {\k34}new {\k42}story
+Dialogue: 0,0:01:20.34,0:01:21.56,Live,,0,0,0,{\k44}When {\k12}a {\k40}generative {\k26}AI
+Dialogue: 0,0:01:21.56,0:01:22.52,Live,,0,0,0,{\k40}model {\k18}is {\k18}trained {\k20}on
+Dialogue: 0,0:01:22.52,0:01:23.94,Live,,0,0,0,{\k36}images {\k50}{\k12}it {\k22}learns {\k22}the
+Dialogue: 0,0:01:23.94,0:01:25.94,Live,,0,0,0,{\k34}features {\k42}{\k30}textures {\k4}{\k34}and {\k56}compositions
+Dialogue: 0,0:01:25.94,0:01:26.80,Live,,0,0,0,{\k32}that {\k18}make {\k24}up {\k12}an
+Dialogue: 0,0:01:26.80,0:01:28.02,Live,,0,0,0,{\k26}image {\k36}{\k24}It {\k20}doesn’t {\k16}just
+Dialogue: 0,0:01:28.02,0:01:29.78,Live,,0,0,0,{\k32}memorize {\k58}examples {\k50}{\k14}It {\k22}learns
+Dialogue: 0,0:01:29.78,0:01:30.90,Live,,0,0,0,{\k24}the {\k42}essence {\k32}of {\k14}what
+Dialogue: 0,0:01:30.90,0:01:31.84,Live,,0,0,0,{\k16}an {\k22}image {\k46}is
+Dialogue: 0,0:01:32.56,0:01:33.52,Live,,0,0,0,{\k24}This {\k20}lets {\k18}it {\k34}generate
+Dialogue: 0,0:01:33.52,0:01:35.38,Live,,0,0,0,{\k52}totally {\k30}novel {\k38}images {\k44}{\k12}text
+Dialogue: 0,0:01:35.64,0:01:37.10,Live,,0,0,0,{\k30}music {\k18}{\k34}or {\k36}even {\k28}code
+Dialogue: 0,0:01:37.10,0:01:38.18,Live,,0,0,0,{\k24}from {\k12}a {\k22}simple {\k40}prompt
+Dialogue: 0,0:01:38.48,0:01:39.20,Live,,0,0,0,{\k18}You {\k14}can {\k26}ask {\k14}it
+Dialogue: 0,0:01:39.20,0:01:40.46,Live,,0,0,0,{\k16}to {\k64}draw {\k26}a {\k20}cat
+Dialogue: 0,0:01:40.46,0:01:41.56,Live,,0,0,0,{\k30}wearing {\k20}a {\k26}party {\k24}hat
+Dialogue: 0,0:01:41.84,0:01:42.48,Live,,0,0,0,{\k16}and {\k10}it {\k12}can {\k26}create
+Dialogue: 0,0:01:42.48,0:01:43.70,Live,,0,0,0,{\k20}a {\k34}unique {\k34}image {\k34}that’s
+Dialogue: 0,0:01:43.70,0:01:45.28,Live,,0,0,0,{\k22}never {\k48}existed {\k50}{\k14}blending {\k24}the
+Dialogue: 0,0:01:45.28,0:01:46.72,Live,,0,0,0,{\k32}concept {\k28}of {\k32}cat {\k52}with
+Dialogue: 0,0:01:46.72,0:01:47.52,Live,,0,0,0,{\k40}party {\k30}hat
+Dialogue: 0,0:01:48.20,0:01:49.64,Live,,0,0,0,{\k40}The {\k30}core {\k44}difference {\k30}lies
+Dialogue: 0,0:01:49.64,0:01:51.22,Live,,0,0,0,{\k18}in {\k8}the {\k38}output {\k50}{\k44}Traditional
+Dialogue: 0,0:01:51.22,0:01:52.68,Live,,0,0,0,{\k36}AI {\k46}outputs {\k22}a {\k42}decision
+Dialogue: 0,0:01:52.68,0:01:54.70,Live,,0,0,0,{\k38}or {\k22}a {\k30}prediction {\k60}{\k52}Generative
+Dialogue: 0,0:01:54.70,0:01:56.66,Live,,0,0,0,{\k34}AI {\k52}outputs {\k42}new {\k58}content
+Dialogue: 0,0:01:57.04,0:01:57.88,Live,,0,0,0,{\k14}This {\k14}is {\k10}a {\k46}monumental
+Dialogue: 0,0:01:57.88,0:01:59.04,Live,,0,0,0,{\k52}shifting {\k54}capability
+Dialogue: 0,0:01:59.72,0:02:00.94,Live,,0,0,0,{\k38}Consider {\k18}the {\k22}training {\k34}process
+Dialogue: 0,0:02:01.36,0:02:02.94,Live,,0,0,0,{\k50}Traditional {\k28}AI {\k52}often {\k28}uses
+Dialogue: 0,0:02:02.94,0:02:04.78,Live,,0,0,0,{\k48}supervised {\k42}learning {\k20}{\k26}meaning {\k48}data
+Dialogue: 0,0:02:04.78,0:02:06.72,Live,,0,0,0,{\k20}is {\k66}meticulously {\k36}labeled {\k60}{\k12}For
+Dialogue: 0,0:02:06.72,0:02:08.32,Live,,0,0,0,{\k32}example {\k46}{\k40}millions {\k22}of {\k20}images
+Dialogue: 0,0:02:08.32,0:02:10.00,Live,,0,0,0,{\k20}of {\k20}cars {\k60}labeled {\k58}car
+Dialogue: 0,0:02:10.40,0:02:11.80,Live,,0,0,0,{\k16}This {\k30}requires {\k54}immense {\k40}human
+Dialogue: 0,0:02:11.80,0:02:13.78,Live,,0,0,0,{\k30}effort {\k56}{\k36}Generative {\k28}AI {\k48}usually
+Dialogue: 0,0:02:13.78,0:02:15.06,Live,,0,0,0,{\k50}leans {\k14}on {\k26}stuff {\k38}like
+Dialogue: 0,0:02:15.06,0:02:17.74,Live,,0,0,0,{\k122}unsupervised {\k48}or {\k52}self {\k46}supervised
+Dialogue: 0,0:02:17.74,0:02:19.32,Live,,0,0,0,{\k40}learning {\k42}{\k36}It {\k12}just {\k28}learns
+Dialogue: 0,0:02:19.32,0:02:20.94,Live,,0,0,0,{\k28}from {\k34}raw {\k22}{\k54}unlabeled {\k24}data
+Dialogue: 0,0:02:20.94,0:02:22.78,Live,,0,0,0,{\k56}finding {\k46}patterns {\k26}and {\k56}relationships
+Dialogue: 0,0:02:22.78,0:02:23.74,Live,,0,0,0,{\k34}all {\k18}on {\k14}its {\k20}own
+Dialogue: 0,0:02:24.06,0:02:25.14,Live,,0,0,0,{\k28}without {\k30}needing {\k18}a {\k32}human
+Dialogue: 0,0:02:25.14,0:02:26.16,Live,,0,0,0,{\k22}to {\k24}guide {\k34}every {\k22}single
+Dialogue: 0,0:02:26.16,0:02:27.72,Live,,0,0,0,{\k32}point {\k64}{\k38}That’s {\k8}how {\k14}it
+Dialogue: 0,0:02:27.72,0:02:28.76,Live,,0,0,0,{\k28}scales {\k28}up {\k20}to {\k28}way
+Dialogue: 0,0:02:28.76,0:02:30.22,Live,,0,0,0,{\k60}larger {\k26}and {\k16}more {\k44}diverse
+Dialogue: 0,0:02:30.22,0:02:31.94,Live,,0,0,0,{\k22}data {\k28}sets {\k70}{\k18}But {\k34}here’s
+Dialogue: 0,0:02:31.94,0:02:32.96,Live,,0,0,0,{\k10}the {\k24}issue {\k44}{\k16}how {\k8}do
+Dialogue: 0,0:02:32.96,0:02:33.86,Live,,0,0,0,{\k10}we {\k22}even {\k30}know {\k28}if
+Dialogue: 0,0:02:33.86,0:02:35.10,Live,,0,0,0,{\k40}generative {\k24}AI {\k30}is {\k20}good
+Dialogue: 0,0:02:35.76,0:02:37.12,Live,,0,0,0,{\k26}With {\k40}traditional {\k36}AI {\k8}{\k26}you
+Dialogue: 0,0:02:37.12,0:02:38.88,Live,,0,0,0,{\k24}just {\k42}measure {\k58}accuracy {\k36}{\k16}like
+Dialogue: 0,0:02:38.88,0:02:40.08,Live,,0,0,0,{\k38}did {\k10}it {\k30}classify {\k42}things
+Dialogue: 0,0:02:40.08,0:02:41.76,Live,,0,0,0,{\k22}right {\k58}{\k22}but {\k24}with {\k42}generative
+Dialogue: 0,0:02:41.76,0:02:43.56,Live,,0,0,0,{\k42}AI {\k50}{\k24}evaluation {\k40}is {\k24}way
+Dialogue: 0,0:02:43.56,0:02:45.30,Live,,0,0,0,{\k22}more {\k38}complex {\k68}{\k20}You’re {\k26}asking
+Dialogue: 0,0:02:45.30,0:02:46.24,Live,,0,0,0,{\k22}if {\k12}the {\k32}output {\k28}is
+Dialogue: 0,0:02:46.24,0:02:48.72,Live,,0,0,0,{\k64}creative {\k38}{\k46}coherent {\k48}or {\k52}even
+Dialogue: 0,0:02:48.72,0:02:50.20,Live,,0,0,0,{\k56}factually {\k44}accurate {\k28}if {\k20}it’s
+Dialogue: 0,0:02:50.20,0:02:50.60,Live,,0,0,0,{\k30}text
+Dialogue: 0,0:02:51.62,0:02:52.72,Live,,0,0,0,{\k10}The {\k28}uses {\k28}for {\k44}traditional
+Dialogue: 0,0:02:52.72,0:02:54.10,Live,,0,0,0,{\k24}AI {\k34}are {\k40}already {\k40}huge
+Dialogue: 0,0:02:54.10,0:02:55.98,Live,,0,0,0,{\k44}and {\k16}well {\k58}established {\k34}{\k36}like
+Dialogue: 0,0:02:55.98,0:02:57.04,Live,,0,0,0,{\k16}the {\k34}systems {\k24}that {\k32}manage
+Dialogue: 0,0:02:57.04,0:02:59.24,Live,,0,0,0,{\k64}traffic {\k40}{\k40}personalize {\k16}your {\k50}newsfeed
+Dialogue: 0,0:02:59.54,0:03:00.90,Live,,0,0,0,{\k10}or {\k58}spot {\k52}anomalies {\k16}in
+Dialogue: 0,0:03:00.90,0:03:03.02,Live,,0,0,0,{\k60}manufacturing {\k52}{\k36}They’re {\k46}basically {\k18}the
+Dialogue: 0,0:03:03.02,0:03:04.40,Live,,0,0,0,{\k62}workhorses {\k22}of {\k44}automation
+Dialogue: 0,0:03:05.28,0:03:06.80,Live,,0,0,0,{\k56}Generative {\k32}AI {\k26}though {\k18}{\k20}opens
+Dialogue: 0,0:03:06.80,0:03:07.78,Live,,0,0,0,{\k20}up {\k22}new {\k26}doors {\k30}in
+Dialogue: 0,0:03:07.78,0:03:10.42,Live,,0,0,0,{\k48}content {\k58}creation {\k30}{\k34}design {\k84}prototyping
+Dialogue: 0,0:03:10.62,0:03:12.50,Live,,0,0,0,{\k44}scientific {\k66}discovery {\k34}{\k6}and {\k38}even
+Dialogue: 0,0:03:12.50,0:03:14.72,Live,,0,0,0,{\k54}personalized {\k62}education {\k32}{\k60}It’s {\k14}all
+Dialogue: 0,0:03:14.72,0:03:16.54,Live,,0,0,0,{\k28}about {\k60}augmentation {\k48}and {\k36}innovation
+Dialogue: 0,0:03:17.36,0:03:19.08,Live,,0,0,0,{\k32}The {\k26}weirdest {\k34}part {\k70}{\k10}While
+Dialogue: 0,0:03:19.08,0:03:20.60,Live,,0,0,0,{\k50}traditional {\k28}AI {\k38}is {\k36}great
+Dialogue: 0,0:03:20.60,0:03:22.60,Live,,0,0,0,{\k28}at {\k26}one {\k62}complex {\k74}calculation
+Dialogue: 0,0:03:23.14,0:03:24.40,Live,,0,0,0,{\k32}generative {\k32}AI {\k22}can {\k40}actually
+Dialogue: 0,0:03:24.40,0:03:26.50,Live,,0,0,0,{\k54}struggle {\k26}with {\k48}simple {\k82}deterministic
+Dialogue: 0,0:03:26.50,0:03:27.80,Live,,0,0,0,{\k44}tasks {\k54}that {\k16}the {\k16}older
+Dialogue: 0,0:03:27.80,0:03:29.64,Live,,0,0,0,{\k28}stuff {\k24}handles {\k52}perfectly {\k56}{\k24}Like
+Dialogue: 0,0:03:29.64,0:03:31.02,Live,,0,0,0,{\k34}a {\k40}generative {\k36}model {\k28}might
+Dialogue: 0,0:03:31.02,0:03:32.06,Live,,0,0,0,{\k18}make {\k14}a {\k40}factual {\k32}error
+Dialogue: 0,0:03:32.06,0:03:33.24,Live,,0,0,0,{\k24}in {\k10}a {\k26}sentence {\k58}that
+Dialogue: 0,0:03:33.24,0:03:34.60,Live,,0,0,0,{\k14}a {\k22}well {\k46}trained {\k54}traditional
+Dialogue: 0,0:03:34.60,0:03:35.78,Live,,0,0,0,{\k38}model {\k24}would {\k32}never {\k24}trip
+Dialogue: 0,0:03:35.78,0:03:36.24,Live,,0,0,0,{\k22}up {\k14}on
+Dialogue: 0,0:03:37.00,0:03:38.24,Live,,0,0,0,{\k30}So {\k30}is {\k22}one {\k32}better
+Dialogue: 0,0:03:38.78,0:03:39.84,Live,,0,0,0,{\k24}Not {\k32}really {\k24}{\k8}they {\k18}just
+Dialogue: 0,0:03:39.84,0:03:41.84,Live,,0,0,0,{\k28}serve {\k26}different {\k36}goals {\k64}{\k46}Traditional
+Dialogue: 0,0:03:41.84,0:03:43.26,Live,,0,0,0,{\k40}AI {\k28}is {\k18}about {\k56}precision
+Dialogue: 0,0:03:43.26,0:03:45.14,Live,,0,0,0,{\k34}and {\k28}known {\k52}outcomes {\k40}{\k34}while
+Dialogue: 0,0:03:45.14,0:03:46.48,Live,,0,0,0,{\k54}generative {\k24}AI {\k36}is {\k20}all
+Dialogue: 0,0:03:46.48,0:03:48.20,Live,,0,0,0,{\k22}about {\k90}exploration {\k30}and {\k30}novel
+Dialogue: 0,0:03:48.20,0:03:50.10,Live,,0,0,0,{\k58}creation {\k54}{\k34}They’re {\k22}really {\k22}just
+Dialogue: 0,0:03:50.10,0:03:51.14,Live,,0,0,0,{\k40}complementary {\k54}tools
+Dialogue: 0,0:03:51.96,0:03:53.18,Live,,0,0,0,{\k36}The {\k28}rise {\k20}of {\k38}generative
+Dialogue: 0,0:03:53.18,0:03:54.58,Live,,0,0,0,{\k34}AI {\k44}doesn’t {\k14}make {\k48}traditional
+Dialogue: 0,0:03:54.58,0:03:56.58,Live,,0,0,0,{\k28}AI {\k46}worthless {\k62}{\k32}Actually {\k28}{\k4}a
+Dialogue: 0,0:03:56.58,0:03:57.46,Live,,0,0,0,{\k18}lot {\k16}of {\k26}future {\k28}apps
+Dialogue: 0,0:03:57.46,0:03:58.96,Live,,0,0,0,{\k22}will {\k50}probably {\k26}combine {\k42}both
+Dialogue: 0,0:03:59.54,0:04:00.16,Live,,0,0,0,{\k18}Think {\k12}of {\k10}a {\k22}self
+Dialogue: 0,0:04:00.16,0:04:01.66,Live,,0,0,0,{\k24}driving {\k34}car {\k38}using {\k54}traditional
+Dialogue: 0,0:04:01.66,0:04:03.00,Live,,0,0,0,{\k34}AI {\k22}for {\k32}navigation {\k46}and
+Dialogue: 0,0:04:03.00,0:04:04.46,Live,,0,0,0,{\k42}control {\k42}{\k20}but {\k16}then {\k26}it
+Dialogue: 0,0:04:04.46,0:04:06.52,Live,,0,0,0,{\k50}generates {\k66}personalized {\k40}routes {\k50}or
+Dialogue: 0,0:04:06.52,0:04:08.04,Live,,0,0,0,{\k44}suggests {\k60}creative {\k38}detours
+Dialogue: 0,0:04:08.68,0:04:09.94,Live,,0,0,0,{\k40}Honestly {\k30}{\k14}knowing {\k18}the {\k24}difference
+Dialogue: 0,0:04:09.94,0:04:11.68,Live,,0,0,0,{\k36}between {\k64}generative {\k34}and {\k40}traditional
+Dialogue: 0,0:04:11.68,0:04:12.90,Live,,0,0,0,{\k40}AI {\k46}helps {\k16}you {\k20}better
+Dialogue: 0,0:04:12.90,0:04:14.10,Live,,0,0,0,{\k36}judge {\k20}what {\k26}different {\k38}systems
+Dialogue: 0,0:04:14.10,0:04:15.22,Live,,0,0,0,{\k20}can {\k20}do {\k46}{\k18}It’s {\k8}not
+Dialogue: 0,0:04:15.22,0:04:16.48,Live,,0,0,0,{\k22}about {\k24}one {\k58}replacing {\k22}the
+Dialogue: 0,0:04:16.48,0:04:17.90,Live,,0,0,0,{\k18}other {\k18}{\k6}but {\k64}recognizing {\k36}the
+Dialogue: 0,0:04:17.90,0:04:19.12,Live,,0,0,0,{\k24}unique {\k34}strengths {\k44}each {\k20}one
+Dialogue: 0,0:04:19.12,0:04:19.88,Live,,0,0,0,{\k20}brings {\k16}to {\k10}the {\k20}table
+Dialogue: 0,0:04:20.46,0:04:21.42,Live,,0,0,0,{\k26}The {\k26}future {\k28}isn't {\k16}just
+Dialogue: 0,0:04:21.42,0:04:23.32,Live,,0,0,0,{\k24}about {\k66}smarter {\k42}machines {\k46}{\k12}it's
+Dialogue: 0,0:04:23.32,0:04:24.22,Live,,0,0,0,{\k16}about {\k30}machines {\k28}that {\k16}can
+Dialogue: 0,0:04:24.22,0:04:26.02,Live,,0,0,0,{\k42}analyze {\k36}and {\k36}create {\k48}{\k18}This
+Dialogue: 0,0:04:26.02,0:04:27.64,Live,,0,0,0,{\k38}difference {\k42}between {\k52}analyzing {\k30}what
+Dialogue: 0,0:04:27.64,0:04:29.10,Live,,0,0,0,{\k28}exists {\k46}and {\k48}generating {\k24}what
+Dialogue: 0,0:04:29.10,0:04:30.52,Live,,0,0,0,{\k42}doesn't {\k52}is {\k18}the {\k30}core
+Dialogue: 0,0:04:30.52,0:04:31.78,Live,,0,0,0,{\k28}of {\k40}AI’s {\k18}next {\k40}evolutionary
+Dialogue: 0,0:04:31.78,0:04:32.30,Live,,0,0,0,{\k42}leap
+Dialogue: 0,0:04:33.04,0:04:33.48,Live,,0,0,0,{\k18}What {\k6}do {\k6}you {\k14}think
+Dialogue: 0,0:04:33.48,0:04:34.42,Live,,0,0,0,{\k16}is {\k12}the {\k14}most {\k52}exciting
+Dialogue: 0,0:04:34.42,0:04:35.98,Live,,0,0,0,{\k52}application {\k28}for {\k36}generative {\k30}AI
+Dialogue: 0,0:04:36.58,0:04:37.58,Live,,0,0,0,{\k30}Subscribe {\k20}to {\k40}ToolDojo
