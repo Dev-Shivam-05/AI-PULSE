@@ -7719,5 +7719,55 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-29T20:45:08.029960",
+    "title": "Why AI makes things up: The math of hallucinations",
+    "description": "Understand why does ai make things up hallucination by looking at the core mathematics behind neural networks and text prediction. Large language models do not check databases or consult verified facts; instead, they calculate probabilities to predict the most likely next word in a sequence. This probabilistic engine explains why artificial intelligence can invent false information with absolute mathematical confidence. Discover how token prediction works under the hood and why these systems sound completely certain even when they are entirely wrong. #AI #MachineLearning #ArtificialIntelligence #TechExplained #DataScience #LLM #TechEducation. Subscribe to ToolDojo\n\nChapters:\n0:00 Why AI Confidently Lies\n0:36 Part 2\n1:09 Part 3\n1:54 Part 4\n2:28 Part 5\n\n▶ Watch next: https://youtube.com/watch?v=J0XWYfIYz2s",
+    "tags": [
+      "AI hallucination",
+      "why does ai make things up",
+      "machine learning math",
+      "LLM token prediction",
+      "how AI works",
+      "neural networks",
+      "artificial intelligence facts",
+      "tech explainer",
+      "probabilistic models",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Why_AI_makes_things_up_The_math_of_hallucinations_20261229_203035_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20261229_203549.mp4",
+      "output/shorts/short_1_20261229_203446.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261229_203259.jpg",
+    "youtube_url": "https://youtube.com/watch?v=X9EMbHjsAU8",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=NiVfOWI-PfI",
+      "https://youtube.com/watch?v=RtQmIO2zC9c"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Why language models predict incorrect tokens #Shorts",
+        "description": "Explaining the mathematical probability behind AI hallucinations and incorrect word predictions.",
+        "instagram_caption": "🤖 Why do language models occasionally state incorrect facts? This clip explains the probability math behind token prediction errors. Follow @tooldojo!\n\n#AI #ArtificialIntelligence #MachineLearning #TechExplanations #DataScience #LLM #TechEducation #AIModels #Math #DeepLearning #NeuralNetworks #Technology #Coding #Programming #TechTrends #SoftwareEngineering #FutureTech #Algorithm #Data #Learning"
+      },
+      {
+        "title": "How probability causes AI hallucinations #Shorts",
+        "description": "A look at the mathematical formula that causes AI systems to generate false information.",
+        "instagram_caption": "📊 A breakdown of the math that leads to AI hallucinations. This is how probability formulas affect text generation outputs. Follow @tooldojo!\n\n#AI #ArtificialIntelligence #MachineLearning #DataScience #Tech #LLM #DeepLearning #NeuralNetworks #Math #Technology #Coding #Programming #Algorithm #Data #TechNews #Software #FutureTech #ArtificialIntelligenceAI #TechCommunity #Education"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]

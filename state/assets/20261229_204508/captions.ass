@@ -1,0 +1,144 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.60,Live,,0,0,0,{\k58}LLMs {\k24}sound {\k54}totally {\k24}sure
+Dialogue: 0,0:00:01.60,0:00:02.60,Live,,0,0,0,{\k14}of {\k26}themselves {\k24}{\k20}even {\k16}when
+Dialogue: 0,0:00:02.60,0:00:03.48,Live,,0,0,0,{\k14}they're {\k20}making {\k30}stuff {\k24}up
+Dialogue: 0,0:00:03.48,0:00:05.06,Live,,0,0,0,{\k24}out {\k14}of {\k42}nowhere {\k60}{\k18}By
+Dialogue: 0,0:00:05.06,0:00:05.66,Live,,0,0,0,{\k14}the {\k12}end {\k6}of {\k18}this
+Dialogue: 0,0:00:05.70,0:00:06.34,Live,,0,0,0,{\k12}you'll {\k10}get {\k16}the {\k26}exact
+Dialogue: 0,0:00:06.34,0:00:07.44,Live,,0,0,0,{\k34}math {\k26}that {\k22}makes {\k28}AI
+Dialogue: 0,0:00:07.44,0:00:09.16,Live,,0,0,0,{\k68}hallucinate {\k20}with {\k38}such {\k46}total
+Dialogue: 0,0:00:09.16,0:00:09.74,Live,,0,0,0,{\k48}confidence
+Dialogue: 0,0:00:10.34,0:00:11.40,Live,,0,0,0,{\k50}When {\k12}you {\k24}prompt {\k20}an
+Dialogue: 0,0:00:11.40,0:00:12.50,Live,,0,0,0,{\k24}AI {\k34}{\k4}it {\k20}isn't {\k28}checking
+Dialogue: 0,0:00:12.50,0:00:13.92,Live,,0,0,0,{\k12}a {\k38}database {\k50}{\k18}a {\k24}filing
+Dialogue: 0,0:00:13.92,0:00:15.38,Live,,0,0,0,{\k38}cabinet {\k26}or {\k14}an {\k58}encyclopedia
+Dialogue: 0,0:00:15.72,0:00:16.64,Live,,0,0,0,{\k20}It {\k20}has {\k30}no {\k22}map
+Dialogue: 0,0:00:16.64,0:00:17.80,Live,,0,0,0,{\k20}of {\k24}facts {\k30}{\k8}no {\k34}memory
+Dialogue: 0,0:00:17.80,0:00:19.38,Live,,0,0,0,{\k16}of {\k42}reality {\k32}{\k42}and {\k26}no
+Dialogue: 0,0:00:19.38,0:00:20.42,Live,,0,0,0,{\k32}idea {\k30}what's {\k22}true {\k20}or
+Dialogue: 0,0:00:20.42,0:00:20.74,Live,,0,0,0,{\k22}false
+Dialogue: 0,0:00:21.56,0:00:23.16,Live,,0,0,0,{\k50}Instead {\k34}{\k20}every {\k26}text {\k30}model
+Dialogue: 0,0:00:23.16,0:00:24.08,Live,,0,0,0,{\k22}is {\k14}just {\k18}a {\k38}massive
+Dialogue: 0,0:00:24.08,0:00:26.02,Live,,0,0,0,{\k70}statistical {\k36}engine {\k50}solving {\k38}one
+Dialogue: 0,0:00:26.02,0:00:27.76,Live,,0,0,0,{\k44}single {\k38}question {\k66}It's {\k26}asking
+Dialogue: 0,0:00:27.76,0:00:29.14,Live,,0,0,0,{\k56}what's {\k10}the {\k24}most {\k48}mathematically
+Dialogue: 0,0:00:29.14,0:00:30.82,Live,,0,0,0,{\k76}probable {\k28}next {\k36}word {\k28}or
+Dialogue: 0,0:00:30.82,0:00:32.18,Live,,0,0,0,{\k32}token {\k50}to {\k30}follow {\k24}what
+Dialogue: 0,0:00:32.18,0:00:32.72,Live,,0,0,0,{\k10}you {\k34}typed
+Dialogue: 0,0:00:33.58,0:00:34.34,Live,,0,0,0,{\k28}To {\k18}see {\k18}how {\k12}this
+Dialogue: 0,0:00:34.34,0:00:36.00,Live,,0,0,0,{\k32}creates {\k56}confident {\k34}lies {\k36}{\k8}we
+Dialogue: 0,0:00:36.00,0:00:36.48,Live,,0,0,0,{\k12}need {\k12}to {\k12}look {\k12}at
+Dialogue: 0,0:00:36.48,0:00:38.24,Live,,0,0,0,{\k28}tokens {\k62}{\k38}Models {\k26}don't {\k22}see
+Dialogue: 0,0:00:38.24,0:00:40.14,Live,,0,0,0,{\k48}sentences {\k42}or {\k42}letters {\k42}{\k16}they
+Dialogue: 0,0:00:40.14,0:00:41.16,Live,,0,0,0,{\k18}just {\k24}chop {\k32}all {\k28}writing
+Dialogue: 0,0:00:41.16,0:00:42.66,Live,,0,0,0,{\k26}into {\k18}these {\k44}numerical {\k52}fragments
+Dialogue: 0,0:00:43.58,0:00:44.40,Live,,0,0,0,{\k22}A {\k26}token {\k22}can {\k12}be
+Dialogue: 0,0:00:44.40,0:00:45.48,Live,,0,0,0,{\k14}a {\k16}whole {\k26}word {\k28}{\k24}part
+Dialogue: 0,0:00:45.48,0:00:46.38,Live,,0,0,0,{\k18}of {\k8}a {\k20}word {\k18}{\k26}or
+Dialogue: 0,0:00:46.38,0:00:48.08,Live,,0,0,0,{\k24}even {\k64}punctuation {\k34}like {\k48}commas
+Dialogue: 0,0:00:48.08,0:00:48.60,Live,,0,0,0,{\k12}and {\k30}periods
+Dialogue: 0,0:00:49.36,0:00:50.32,Live,,0,0,0,{\k34}Billions {\k18}of {\k20}pages {\k24}of
+Dialogue: 0,0:00:50.32,0:00:51.24,Live,,0,0,0,{\k16}text {\k26}get {\k22}turned {\k28}into
+Dialogue: 0,0:00:51.24,0:00:52.54,Live,,0,0,0,{\k20}these {\k28}numbers {\k42}{\k20}building {\k20}a
+Dialogue: 0,0:00:52.54,0:00:54.06,Live,,0,0,0,{\k42}huge {\k16}{\k24}multi {\k44}dimensional {\k26}map
+Dialogue: 0,0:00:54.06,0:00:55.34,Live,,0,0,0,{\k26}of {\k26}how {\k34}words {\k32}relate
+Dialogue: 0,0:00:55.94,0:00:57.74,Live,,0,0,0,{\k58}During {\k46}training {\k46}{\k8}the {\k22}model
+Dialogue: 0,0:00:57.74,0:00:58.84,Live,,0,0,0,{\k32}studies {\k22}how {\k26}words {\k30}cluster
+Dialogue: 0,0:00:58.84,0:01:00.26,Live,,0,0,0,{\k44}together {\k34}across {\k22}the {\k32}internet
+Dialogue: 0,0:01:00.50,0:01:01.56,Live,,0,0,0,{\k26}It {\k20}learns {\k32}that {\k28}peanut
+Dialogue: 0,0:01:01.56,0:01:02.80,Live,,0,0,0,{\k42}is {\k32}usually {\k32}followed {\k18}by
+Dialogue: 0,0:01:02.80,0:01:04.32,Live,,0,0,0,{\k32}butter {\k44}{\k24}and {\k26}once {\k26}upon
+Dialogue: 0,0:01:04.32,0:01:05.28,Live,,0,0,0,{\k10}a {\k34}time {\k38}starts {\k14}a
+Dialogue: 0,0:01:05.28,0:01:05.70,Live,,0,0,0,{\k32}story
+Dialogue: 0,0:01:06.70,0:01:07.82,Live,,0,0,0,{\k24}This {\k30}mapping {\k38}creates {\k20}a
+Dialogue: 0,0:01:07.82,0:01:09.82,Live,,0,0,0,{\k40}probability {\k78}distribution {\k34}across {\k48}tens
+Dialogue: 0,0:01:09.82,0:01:11.22,Live,,0,0,0,{\k32}of {\k40}thousands {\k22}of {\k46}possible
+Dialogue: 0,0:01:11.22,0:01:13.42,Live,,0,0,0,{\k42}next {\k46}tokens {\k58}{\k42}Every {\k32}option
+Dialogue: 0,0:01:13.42,0:01:14.30,Live,,0,0,0,{\k18}gets {\k16}a {\k30}score {\k24}for
+Dialogue: 0,0:01:14.30,0:01:15.60,Live,,0,0,0,{\k14}its {\k50}likelihood {\k54}based {\k12}on
+Dialogue: 0,0:01:15.60,0:01:16.56,Live,,0,0,0,{\k34}everything {\k20}the {\k22}model {\k20}has
+Dialogue: 0,0:01:16.56,0:01:17.06,Live,,0,0,0,{\k18}ever {\k22}read
+Dialogue: 0,0:01:17.82,0:01:19.00,Live,,0,0,0,{\k28}The {\k26}weirdest {\k24}part {\k40}happens
+Dialogue: 0,0:01:19.00,0:01:20.00,Live,,0,0,0,{\k30}later {\k18}{\k14}when {\k12}the {\k26}model
+Dialogue: 0,0:01:20.00,0:01:20.96,Live,,0,0,0,{\k26}picks {\k14}a {\k28}token {\k28}and
+Dialogue: 0,0:01:20.96,0:01:22.30,Live,,0,0,0,{\k28}feeds {\k26}that {\k38}output {\k42}back
+Dialogue: 0,0:01:22.30,0:01:23.38,Live,,0,0,0,{\k42}into {\k30}itself {\k24}to {\k12}make
+Dialogue: 0,0:01:23.38,0:01:24.66,Live,,0,0,0,{\k12}the {\k20}next {\k20}word {\k44}{\k32}It
+Dialogue: 0,0:01:24.66,0:01:26.74,Live,,0,0,0,{\k36}compounds {\k52}every {\k58}probability {\k62}calculation
+Dialogue: 0,0:01:26.74,0:01:27.80,Live,,0,0,0,{\k40}step {\k22}by {\k34}step
+Dialogue: 0,0:01:28.90,0:01:29.94,Live,,0,0,0,{\k30}Let's {\k8}just {\k32}ignore {\k34}brand
+Dialogue: 0,0:01:29.94,0:01:31.50,Live,,0,0,0,{\k36}names {\k28}{\k18}model {\k34}versions {\k40}and
+Dialogue: 0,0:01:31.50,0:01:32.52,Live,,0,0,0,{\k12}the {\k30}marketing {\k30}hype {\k30}about
+Dialogue: 0,0:01:32.52,0:01:34.08,Live,,0,0,0,{\k50}AGI {\k60}{\k16}None {\k12}of {\k18}those
+Dialogue: 0,0:01:34.08,0:01:35.22,Live,,0,0,0,{\k26}labels {\k32}change {\k22}the {\k34}actual
+Dialogue: 0,0:01:35.22,0:01:36.68,Live,,0,0,0,{\k52}calculus {\k38}happening {\k38}inside {\k18}the
+Dialogue: 0,0:01:36.68,0:01:37.44,Live,,0,0,0,{\k16}weights {\k18}and {\k32}biases
+Dialogue: 0,0:01:38.94,0:01:40.48,Live,,0,0,0,{\k64}Because {\k18}the {\k30}model {\k42}always
+Dialogue: 0,0:01:40.48,0:01:41.62,Live,,0,0,0,{\k24}picks {\k40}tokens {\k28}that {\k22}fit
+Dialogue: 0,0:01:41.62,0:01:43.20,Live,,0,0,0,{\k32}the {\k64}statistical {\k46}pattern {\k16}of
+Dialogue: 0,0:01:43.20,0:01:45.16,Live,,0,0,0,{\k22}human {\k32}writing {\k42}{\k20}it {\k80}prioritizes
+Dialogue: 0,0:01:45.16,0:01:46.80,Live,,0,0,0,{\k38}sounding {\k48}fluent {\k54}over {\k24}being
+Dialogue: 0,0:01:46.80,0:01:48.24,Live,,0,0,0,{\k20}right {\k58}{\k16}A {\k14}well {\k36}structured
+Dialogue: 0,0:01:48.24,0:01:49.62,Live,,0,0,0,{\k34}lie {\k38}just {\k32}scores {\k34}higher
+Dialogue: 0,0:01:49.62,0:01:51.06,Live,,0,0,0,{\k48}mathematically {\k48}than {\k22}a {\k26}clunky
+Dialogue: 0,0:01:51.06,0:01:52.38,Live,,0,0,0,{\k32}truth {\k45}{\k31}If {\k12}a {\k12}rare
+Dialogue: 0,0:01:52.38,0:01:54.04,Live,,0,0,0,{\k50}question {\k34}has {\k38}few {\k44}valid
+Dialogue: 0,0:01:54.04,0:01:55.34,Live,,0,0,0,{\k62}statistical {\k36}matches {\k24}in {\k8}the
+Dialogue: 0,0:01:55.34,0:01:56.56,Live,,0,0,0,{\k22}training {\k30}data {\k32}{\k18}the {\k20}model
+Dialogue: 0,0:01:56.56,0:01:57.44,Live,,0,0,0,{\k28}doesn't {\k12}just {\k28}stop {\k20}and
+Dialogue: 0,0:01:57.44,0:01:58.24,Live,,0,0,0,{\k16}say {\k14}it {\k20}doesn't {\k20}know
+Dialogue: 0,0:01:58.56,0:01:59.60,Live,,0,0,0,{\k10}It {\k14}just {\k42}samples {\k38}from
+Dialogue: 0,0:01:59.60,0:02:01.16,Live,,0,0,0,{\k54}adjacent {\k40}clusters {\k30}of {\k32}similar
+Dialogue: 0,0:02:01.16,0:02:01.82,Live,,0,0,0,{\k36}sounding {\k20}words
+Dialogue: 0,0:02:02.52,0:02:03.92,Live,,0,0,0,{\k28}So {\k32}the {\k48}output {\k32}sounds
+Dialogue: 0,0:02:03.92,0:02:05.78,Live,,0,0,0,{\k54}super {\k34}pro {\k40}and {\k58}authoritative
+Dialogue: 0,0:02:05.78,0:02:06.88,Live,,0,0,0,{\k56}since {\k14}it {\k20}uses {\k20}the
+Dialogue: 0,0:02:06.88,0:02:08.46,Live,,0,0,0,{\k28}same {\k40}grammar {\k40}and {\k50}vocab
+Dialogue: 0,0:02:08.46,0:02:09.34,Live,,0,0,0,{\k28}you’d {\k12}find {\k16}in {\k32}textbooks
+Dialogue: 0,0:02:09.34,0:02:11.40,Live,,0,0,0,{\k36}or {\k28}journals {\k28}{\k46}which {\k68}basically
+Dialogue: 0,0:02:11.40,0:02:12.42,Live,,0,0,0,{\k30}masks {\k38}all {\k16}the {\k18}fake
+Dialogue: 0,0:02:12.42,0:02:13.12,Live,,0,0,0,{\k20}math {\k40}underneath
+Dialogue: 0,0:02:13.74,0:02:14.94,Live,,0,0,0,{\k26}The {\k34}model {\k38}doesn't {\k22}have
+Dialogue: 0,0:02:14.94,0:02:16.14,Live,,0,0,0,{\k20}an {\k42}internal {\k36}alarm {\k22}that
+Dialogue: 0,0:02:16.14,0:02:17.10,Live,,0,0,0,{\k16}goes {\k24}off {\k16}when {\k40}it
+Dialogue: 0,0:02:17.10,0:02:18.54,Live,,0,0,0,{\k24}shifts {\k34}from {\k40}reciting {\k46}verified
+Dialogue: 0,0:02:18.54,0:02:20.12,Live,,0,0,0,{\k40}training {\k38}data {\k34}into {\k46}making
+Dialogue: 0,0:02:20.12,0:02:22.24,Live,,0,0,0,{\k22}up {\k46}statistical {\k46}fiction {\k60}{\k38}Every
+Dialogue: 0,0:02:22.24,0:02:23.54,Live,,0,0,0,{\k32}single {\k30}word {\k30}just {\k38}follows
+Dialogue: 0,0:02:23.54,0:02:25.18,Live,,0,0,0,{\k26}that {\k32}same {\k54}probability {\k42}formula
+Dialogue: 0,0:02:26.04,0:02:27.76,Live,,0,0,0,{\k20}This {\k32}means {\k92}hallucinations {\k28}are
+Dialogue: 0,0:02:27.76,0:02:29.18,Live,,0,0,0,{\k20}a {\k42}fundamental {\k58}feature {\k22}of
+Dialogue: 0,0:02:29.18,0:02:30.86,Live,,0,0,0,{\k48}probability {\k38}based {\k42}prediction {\k30}{\k10}not
+Dialogue: 0,0:02:30.86,0:02:32.30,Live,,0,0,0,{\k24}just {\k24}some {\k52}temporary {\k34}glitch
+Dialogue: 0,0:02:33.08,0:02:33.90,Live,,0,0,0,{\k16}As {\k20}long {\k18}as {\k28}models
+Dialogue: 0,0:02:33.90,0:02:35.12,Live,,0,0,0,{\k36}predict {\k40}tokens {\k30}based {\k16}on
+Dialogue: 0,0:02:35.12,0:02:36.76,Live,,0,0,0,{\k52}statistical {\k50}likelihood {\k44}instead {\k18}of
+Dialogue: 0,0:02:36.76,0:02:38.80,Live,,0,0,0,{\k44}factual {\k56}retrieval {\k52}{\k16}false {\k36}inventions
+Dialogue: 0,0:02:38.80,0:02:39.92,Live,,0,0,0,{\k34}are {\k24}going {\k14}to {\k30}happen
+Dialogue: 0,0:02:40.64,0:02:42.10,Live,,0,0,0,{\k32}Language {\k34}models {\k26}are {\k54}basically
+Dialogue: 0,0:02:42.10,0:02:43.40,Live,,0,0,0,{\k42}mirrors {\k32}of {\k28}human {\k28}text
+Dialogue: 0,0:02:43.40,0:02:45.02,Live,,0,0,0,{\k36}patterns {\k44}{\k32}reflecting {\k20}our {\k30}grammar
+Dialogue: 0,0:02:45.02,0:02:46.90,Live,,0,0,0,{\k62}style {\k44}{\k2}and {\k38}structure {\k42}without
+Dialogue: 0,0:02:46.90,0:02:48.18,Live,,0,0,0,{\k28}having {\k34}any {\k46}anchoring {\k20}in
+Dialogue: 0,0:02:48.18,0:02:49.84,Live,,0,0,0,{\k30}physical {\k56}reality {\k32}{\k34}They’re {\k14}just
+Dialogue: 0,0:02:49.84,0:02:51.86,Live,,0,0,0,{\k68}optimizing {\k30}for {\k46}plausible {\k48}phrasing
+Dialogue: 0,0:02:52.00,0:02:53.22,Live,,0,0,0,{\k16}not {\k62}objective {\k34}fact
+Dialogue: 0,0:02:54.10,0:02:55.70,Live,,0,0,0,{\k18}Okay {\k32}{\k20}AI {\k62}hallucinates {\k28}because
+Dialogue: 0,0:02:55.70,0:02:57.62,Live,,0,0,0,{\k44}it {\k60}calculates {\k54}statistical {\k34}word
+Dialogue: 0,0:02:57.62,0:02:59.28,Live,,0,0,0,{\k64}probabilities {\k54}instead {\k16}of {\k32}checking
+Dialogue: 0,0:02:59.28,0:03:01.62,Live,,0,0,0,{\k46}factual {\k48}databases {\k70}{\k44}How {\k26}has
+Dialogue: 0,0:03:01.62,0:03:03.02,Live,,0,0,0,{\k12}an {\k26}AI {\k72}hallucination {\k30}ever
+Dialogue: 0,0:03:03.02,0:03:05.02,Live,,0,0,0,{\k42}misled {\k24}your {\k46}workflow {\k50}{\k38}and
+Dialogue: 0,0:03:05.02,0:03:06.30,Live,,0,0,0,{\k44}subscribe {\k20}to {\k44}ToolDojo {\k20}for
+Dialogue: 0,0:03:06.30,0:03:07.76,Live,,0,0,0,{\k24}more {\k24}deep {\k26}tech {\k62}breakdowns
