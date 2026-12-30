@@ -1,0 +1,218 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.20,Live,,0,0,0,{\k24}You’ve {\k20}seen {\k38}AI {\k38}spot
+Dialogue: 0,0:00:01.20,0:00:01.94,Live,,0,0,0,{\k18}a {\k24}cat {\k24}in {\k8}a
+Dialogue: 0,0:00:01.94,0:00:03.26,Live,,0,0,0,{\k34}photo {\k44}or {\k30}a {\k24}car
+Dialogue: 0,0:00:03.26,0:00:04.20,Live,,0,0,0,{\k22}on {\k10}the {\k26}street {\k14}{\k12}right
+Dialogue: 0,0:00:04.64,0:00:05.38,Live,,0,0,0,{\k12}But {\k24}since {\k16}it {\k22}doesn't
+Dialogue: 0,0:00:05.38,0:00:06.68,Live,,0,0,0,{\k22}have {\k44}eyes {\k38}{\k14}how {\k12}does
+Dialogue: 0,0:00:06.68,0:00:08.50,Live,,0,0,0,{\k10}it {\k38}actually {\k40}see {\k66}{\k28}It’s
+Dialogue: 0,0:00:08.50,0:00:09.48,Live,,0,0,0,{\k14}not {\k34}magic {\k14}{\k20}it’s {\k16}just
+Dialogue: 0,0:00:09.48,0:00:11.36,Live,,0,0,0,{\k24}a {\k44}really {\k72}complex {\k8}{\k40}multi
+Dialogue: 0,0:00:11.36,0:00:12.70,Live,,0,0,0,{\k36}layered {\k42}process {\k24}of {\k32}breaking
+Dialogue: 0,0:00:12.70,0:00:13.86,Live,,0,0,0,{\k32}things {\k30}down {\k32}and {\k22}putting
+Dialogue: 0,0:00:13.86,0:00:14.80,Live,,0,0,0,{\k20}them {\k18}back {\k46}together
+Dialogue: 0,0:00:15.50,0:00:16.22,Live,,0,0,0,{\k24}Think {\k14}of {\k10}it {\k24}like
+Dialogue: 0,0:00:16.22,0:00:17.28,Live,,0,0,0,{\k26}a {\k50}detective {\k22}at {\k8}a
+Dialogue: 0,0:00:17.28,0:00:18.42,Live,,0,0,0,{\k22}crime {\k34}scene {\k34}{\k12}They {\k12}don't
+Dialogue: 0,0:00:18.42,0:00:19.00,Live,,0,0,0,{\k18}just {\k20}look {\k12}at {\k8}a
+Dialogue: 0,0:00:19.00,0:00:20.38,Live,,0,0,0,{\k32}room {\k18}{\k8}they {\k16}see {\k64}individual
+Dialogue: 0,0:00:20.38,0:00:21.96,Live,,0,0,0,{\k44}clues {\k44}like {\k42}a {\k28}scuff
+Dialogue: 0,0:00:21.96,0:00:23.38,Live,,0,0,0,{\k30}mark {\k26}{\k8}a {\k30}moved {\k48}object
+Dialogue: 0,0:00:23.38,0:00:24.32,Live,,0,0,0,{\k32}or {\k30}a {\k22}smell
+Dialogue: 0,0:00:25.02,0:00:25.96,Live,,0,0,0,{\k20}AI {\k26}does {\k20}that {\k28}same
+Dialogue: 0,0:00:25.96,0:00:27.14,Live,,0,0,0,{\k24}thing {\k38}just {\k20}with {\k26}data
+Dialogue: 0,0:00:27.70,0:00:29.12,Live,,0,0,0,{\k64}The {\k26}first {\k22}step {\k30}is
+Dialogue: 0,0:00:29.12,0:00:31.20,Live,,0,0,0,{\k40}feature {\k50}extraction {\k54}{\k36}Imagine {\k28}an
+Dialogue: 0,0:00:31.20,0:00:31.96,Live,,0,0,0,{\k24}image {\k22}is {\k16}just {\k14}a
+Dialogue: 0,0:00:31.96,0:00:33.24,Live,,0,0,0,{\k44}massive {\k30}grid {\k22}of {\k32}tiny
+Dialogue: 0,0:00:33.24,0:00:34.90,Live,,0,0,0,{\k40}colored {\k34}dots {\k44}called {\k38}pixels
+Dialogue: 0,0:00:35.46,0:00:36.66,Live,,0,0,0,{\k14}The {\k44}AI’s {\k28}early {\k34}layers
+Dialogue: 0,0:00:36.66,0:00:37.56,Live,,0,0,0,{\k24}are {\k28}trained {\k18}to {\k20}find
+Dialogue: 0,0:00:37.56,0:00:38.78,Live,,0,0,0,{\k36}basic {\k42}visual {\k30}stuff {\k14}in
+Dialogue: 0,0:00:38.78,0:00:40.40,Live,,0,0,0,{\k14}those {\k36}pixels {\k16}{\k22}like {\k64}edges
+Dialogue: 0,0:00:40.66,0:00:42.12,Live,,0,0,0,{\k30}corners {\k34}and {\k44}simple {\k38}color
+Dialogue: 0,0:00:42.12,0:00:43.98,Live,,0,0,0,{\k54}gradients {\k44}{\k54}These {\k22}are {\k12}the
+Dialogue: 0,0:00:43.98,0:00:45.38,Live,,0,0,0,{\k36}building {\k30}blocks {\k36}{\k8}A {\k30}vertical
+Dialogue: 0,0:00:45.38,0:00:46.82,Live,,0,0,0,{\k30}line {\k40}here {\k32}{\k6}a {\k36}horizontal
+Dialogue: 0,0:00:46.82,0:00:48.24,Live,,0,0,0,{\k32}one {\k34}there {\k28}{\k32}or {\k16}a
+Dialogue: 0,0:00:48.24,0:00:49.18,Live,,0,0,0,{\k30}curve {\k26}that {\k20}bends {\k18}a
+Dialogue: 0,0:00:49.18,0:00:51.08,Live,,0,0,0,{\k32}specific {\k38}way {\k54}{\k32}These {\k34}shapes
+Dialogue: 0,0:00:51.08,0:00:52.44,Live,,0,0,0,{\k32}are {\k16}the {\k54}AI's {\k34}alphabet
+Dialogue: 0,0:00:52.44,0:00:53.92,Live,,0,0,0,{\k38}for {\k24}seeing {\k44}{\k22}Nothing {\k20}else
+Dialogue: 0,0:00:53.92,0:00:54.78,Live,,0,0,0,{\k24}works {\k32}without {\k20}them
+Dialogue: 0,0:00:55.43,0:00:56.60,Live,,0,0,0,{\k31}The {\k32}weirdest {\k32}part {\k22}is
+Dialogue: 0,0:00:56.60,0:00:57.70,Live,,0,0,0,{\k16}that {\k20}these {\k36}early {\k38}layers
+Dialogue: 0,0:00:57.70,0:00:58.74,Live,,0,0,0,{\k42}aren't {\k24}told {\k26}what {\k12}to
+Dialogue: 0,0:00:58.74,0:01:00.02,Live,,0,0,0,{\k14}look {\k26}for {\k38}{\k18}They {\k32}learn
+Dialogue: 0,0:01:00.02,0:01:01.18,Live,,0,0,0,{\k26}by {\k22}seeing {\k44}millions {\k24}of
+Dialogue: 0,0:01:01.18,0:01:02.48,Live,,0,0,0,{\k32}images {\k34}and {\k40}figuring {\k24}out
+Dialogue: 0,0:01:02.48,0:01:03.96,Live,,0,0,0,{\k30}which {\k44}features {\k42}matter {\k32}to
+Dialogue: 0,0:01:03.96,0:01:05.76,Live,,0,0,0,{\k24}tell {\k32}objects {\k38}apart {\k60}{\k26}Like
+Dialogue: 0,0:01:05.76,0:01:06.78,Live,,0,0,0,{\k26}a {\k28}layer {\k22}might {\k26}learn
+Dialogue: 0,0:01:06.78,0:01:07.92,Live,,0,0,0,{\k28}that {\k20}a {\k26}sharp {\k40}change
+Dialogue: 0,0:01:07.92,0:01:09.18,Live,,0,0,0,{\k26}in {\k28}pixel {\k44}values {\k28}is
+Dialogue: 0,0:01:09.18,0:01:10.26,Live,,0,0,0,{\k20}an {\k32}edge {\k32}{\k12}which {\k12}is
+Dialogue: 0,0:01:10.26,0:01:11.42,Live,,0,0,0,{\k36}vital {\k24}for {\k38}defining {\k18}an
+Dialogue: 0,0:01:11.42,0:01:12.30,Live,,0,0,0,{\k46}object's {\k32}boundary
+Dialogue: 0,0:01:13.24,0:01:14.80,Live,,0,0,0,{\k40}Next {\k32}is {\k38}pattern {\k36}matching
+Dialogue: 0,0:01:15.26,0:01:16.42,Live,,0,0,0,{\k12}The {\k20}AI {\k38}starts {\k46}combining
+Dialogue: 0,0:01:16.42,0:01:17.76,Live,,0,0,0,{\k28}those {\k36}basic {\k40}features {\k30}into
+Dialogue: 0,0:01:17.76,0:01:19.58,Live,,0,0,0,{\k26}more {\k42}complex {\k44}shapes {\k50}{\k20}It
+Dialogue: 0,0:01:19.58,0:01:20.80,Live,,0,0,0,{\k44}realizes {\k44}that {\k16}a {\k18}bunch
+Dialogue: 0,0:01:20.80,0:01:22.02,Live,,0,0,0,{\k20}of {\k28}curved {\k42}lines {\k32}and
+Dialogue: 0,0:01:22.02,0:01:23.14,Live,,0,0,0,{\k12}a {\k20}sharp {\k50}angle {\k30}might
+Dialogue: 0,0:01:23.14,0:01:24.24,Live,,0,0,0,{\k40}actually {\k22}be {\k16}an {\k32}ear
+Dialogue: 0,0:01:24.24,0:01:25.62,Live,,0,0,0,{\k52}while {\k24}a {\k36}circle {\k26}and
+Dialogue: 0,0:01:25.62,0:01:26.54,Live,,0,0,0,{\k22}two {\k34}dots {\k20}could {\k16}be
+Dialogue: 0,0:01:26.54,0:01:27.92,Live,,0,0,0,{\k10}an {\k22}eye {\k62}{\k30}This {\k14}is
+Dialogue: 0,0:01:27.92,0:01:28.74,Live,,0,0,0,{\k18}where {\k12}it {\k16}starts {\k36}building
+Dialogue: 0,0:01:28.74,0:01:30.22,Live,,0,0,0,{\k16}a {\k60}vocabulary {\k34}of {\k38}visual
+Dialogue: 0,0:01:30.22,0:01:31.90,Live,,0,0,0,{\k40}parts {\k50}{\k20}It {\k18}learns {\k40}common
+Dialogue: 0,0:01:31.90,0:01:33.92,Live,,0,0,0,{\k46}patterns {\k36}like {\k44}textures {\k46}{\k30}curves
+Dialogue: 0,0:01:33.92,0:01:35.36,Live,,0,0,0,{\k30}and {\k44}complex {\k42}shapes {\k28}that
+Dialogue: 0,0:01:35.36,0:01:37.32,Live,,0,0,0,{\k36}define {\k32}different {\k44}objects {\k52}{\k32}It’s
+Dialogue: 0,0:01:37.32,0:01:38.32,Live,,0,0,0,{\k12}like {\k38}moving {\k30}from {\k20}letters
+Dialogue: 0,0:01:38.32,0:01:39.76,Live,,0,0,0,{\k32}to {\k30}words {\k42}where {\k40}lines
+Dialogue: 0,0:01:39.76,0:01:41.48,Live,,0,0,0,{\k28}and {\k44}curves {\k42}might {\k58}consistently
+Dialogue: 0,0:01:41.48,0:01:42.26,Live,,0,0,0,{\k30}show {\k22}up {\k12}as {\k14}a
+Dialogue: 0,0:01:42.26,0:01:43.44,Live,,0,0,0,{\k26}wheel {\k46}or {\k12}a {\k24}petal
+Dialogue: 0,0:01:44.06,0:01:45.08,Live,,0,0,0,{\k60}Think {\k14}about {\k10}a {\k18}human
+Dialogue: 0,0:01:45.08,0:01:46.82,Live,,0,0,0,{\k28}face {\k52}{\k26}Early {\k36}layers {\k32}find
+Dialogue: 0,0:01:46.82,0:01:47.56,Live,,0,0,0,{\k24}the {\k20}edges {\k20}of {\k10}a
+Dialogue: 0,0:01:47.56,0:01:48.90,Live,,0,0,0,{\k26}nose {\k50}or {\k32}the {\k26}curve
+Dialogue: 0,0:01:48.90,0:01:50.12,Live,,0,0,0,{\k22}of {\k10}a {\k14}lip {\k64}{\k12}Mid
+Dialogue: 0,0:01:50.12,0:01:51.46,Live,,0,0,0,{\k34}layers {\k40}combine {\k38}those {\k22}to
+Dialogue: 0,0:01:51.46,0:01:52.32,Live,,0,0,0,{\k26}form {\k16}an {\k12}eye {\k32}socket
+Dialogue: 0,0:01:52.32,0:01:53.92,Live,,0,0,0,{\k50}a {\k18}nose {\k30}bridge {\k62}or
+Dialogue: 0,0:01:53.92,0:01:55.46,Live,,0,0,0,{\k30}a {\k18}lip {\k40}outline {\k42}{\k24}It’s
+Dialogue: 0,0:01:55.46,0:01:57.18,Live,,0,0,0,{\k12}a {\k66}hierarchical {\k38}assembly {\k28}{\k28}building
+Dialogue: 0,0:01:57.18,0:01:59.26,Live,,0,0,0,{\k76}complexity {\k60}layer {\k30}by {\k32}layer
+Dialogue: 0,0:01:59.76,0:02:01.02,Live,,0,0,0,{\k40}Honestly {\k12}{\k6}it {\k48}doesn't {\k20}care
+Dialogue: 0,0:02:01.02,0:02:02.18,Live,,0,0,0,{\k24}about {\k18}the {\k24}exact {\k50}color
+Dialogue: 0,0:02:02.18,0:02:03.38,Live,,0,0,0,{\k28}of {\k24}every {\k32}pixel {\k36}or
+Dialogue: 0,0:02:03.38,0:02:04.40,Live,,0,0,0,{\k60}if {\k6}a {\k14}dot {\k22}is
+Dialogue: 0,0:02:04.40,0:02:06.30,Live,,0,0,0,{\k54}perfectly {\k44}aligned {\k52}{\k12}The {\k28}AI
+Dialogue: 0,0:02:06.30,0:02:07.42,Live,,0,0,0,{\k44}focuses {\k28}on {\k10}the {\k30}patterns
+Dialogue: 0,0:02:07.42,0:02:08.26,Live,,0,0,0,{\k16}that {\k26}stay {\k14}the {\k28}same
+Dialogue: 0,0:02:08.26,0:02:10.04,Live,,0,0,0,{\k42}regardless {\k40}of {\k32}changes {\k42}{\k22}ignoring
+Dialogue: 0,0:02:10.04,0:02:10.60,Live,,0,0,0,{\k26}the {\k20}noise
+Dialogue: 0,0:02:11.40,0:02:12.44,Live,,0,0,0,{\k30}This {\k22}lets {\k14}it {\k38}recognize
+Dialogue: 0,0:02:12.44,0:02:13.36,Live,,0,0,0,{\k24}a {\k22}cat {\k24}if {\k22}it’s
+Dialogue: 0,0:02:13.36,0:02:14.70,Live,,0,0,0,{\k30}black {\k28}{\k18}white {\k20}or {\k28}ginger
+Dialogue: 0,0:02:14.86,0:02:15.88,Live,,0,0,0,{\k30}even {\k34}if {\k16}the {\k22}lighting
+Dialogue: 0,0:02:15.88,0:02:16.48,Live,,0,0,0,{\k18}is {\k6}a {\k8}bit {\k18}off
+Dialogue: 0,0:02:17.22,0:02:18.22,Live,,0,0,0,{\k22}So {\k26}we {\k32}finally {\k20}get
+Dialogue: 0,0:02:18.22,0:02:20.30,Live,,0,0,0,{\k20}to {\k48}contextual {\k66}understanding {\k46}{\k28}The
+Dialogue: 0,0:02:20.30,0:02:21.30,Live,,0,0,0,{\k24}AI {\k34}isn't {\k18}just {\k24}seeing
+Dialogue: 0,0:02:21.30,0:02:22.28,Live,,0,0,0,{\k18}a {\k14}bunch {\k26}of {\k40}random
+Dialogue: 0,0:02:22.28,0:02:24.20,Live,,0,0,0,{\k32}shapes {\k50}anymore {\k50}{\k18}It {\k42}uses
+Dialogue: 0,0:02:24.20,0:02:25.68,Live,,0,0,0,{\k48}how {\k30}these {\k34}patterns {\k36}relate
+Dialogue: 0,0:02:25.68,0:02:26.52,Live,,0,0,0,{\k20}to {\k18}each {\k26}other {\k20}to
+Dialogue: 0,0:02:26.52,0:02:27.50,Live,,0,0,0,{\k30}figure {\k16}out {\k14}the {\k28}meaning
+Dialogue: 0,0:02:28.10,0:02:29.44,Live,,0,0,0,{\k46}like {\k48}how {\k16}a {\k24}wheel
+Dialogue: 0,0:02:29.44,0:02:30.50,Live,,0,0,0,{\k32}next {\k22}to {\k10}a {\k42}rectangular
+Dialogue: 0,0:02:30.50,0:02:31.74,Live,,0,0,0,{\k54}body {\k22}tells {\k20}it {\k28}that's
+Dialogue: 0,0:02:31.74,0:02:33.30,Live,,0,0,0,{\k4}a {\k22}car {\k58}{\k56}especially {\k16}if
+Dialogue: 0,0:02:33.30,0:02:33.92,Live,,0,0,0,{\k12}it's {\k10}on {\k10}a {\k20}road
+Dialogue: 0,0:02:34.76,0:02:35.60,Live,,0,0,0,{\k30}This {\k18}part {\k18}is {\k18}all
+Dialogue: 0,0:02:35.60,0:02:37.12,Live,,0,0,0,{\k22}about {\k44}higher {\k36}level {\k40}reasoning
+Dialogue: 0,0:02:37.60,0:02:38.34,Live,,0,0,0,{\k8}The {\k22}AI {\k24}was {\k20}trained
+Dialogue: 0,0:02:38.34,0:02:39.80,Live,,0,0,0,{\k24}on {\k52}massive {\k32}data {\k38}sets
+Dialogue: 0,0:02:39.80,0:02:41.04,Live,,0,0,0,{\k44}that {\k20}link {\k28}these {\k32}patterns
+Dialogue: 0,0:02:41.04,0:02:42.96,Live,,0,0,0,{\k26}to {\k34}specific {\k44}labels {\k66}{\k22}It
+Dialogue: 0,0:02:42.96,0:02:44.10,Live,,0,0,0,{\k24}knows {\k20}that {\k32}certain {\k38}features
+Dialogue: 0,0:02:44.10,0:02:45.46,Live,,0,0,0,{\k32}in {\k10}a {\k38}specific {\k56}arrangement
+Dialogue: 0,0:02:45.46,0:02:47.32,Live,,0,0,0,{\k70}basically {\k46}mean {\k42}it's {\k28}looking
+Dialogue: 0,0:02:47.32,0:02:48.32,Live,,0,0,0,{\k18}at {\k8}a {\k26}dog {\k48}or
+Dialogue: 0,0:02:48.32,0:02:48.78,Live,,0,0,0,{\k18}a {\k18}tree
+Dialogue: 0,0:02:49.56,0:02:50.42,Live,,0,0,0,{\k18}like {\k32}how {\k14}a {\k22}furry
+Dialogue: 0,0:02:50.42,0:02:51.58,Live,,0,0,0,{\k42}texture {\k24}with {\k22}four {\k28}legs
+Dialogue: 0,0:02:51.58,0:02:52.88,Live,,0,0,0,{\k18}and {\k12}a {\k24}tail {\k76}pretty
+Dialogue: 0,0:02:52.88,0:02:53.86,Live,,0,0,0,{\k28}much {\k18}means {\k16}a {\k26}dog
+Dialogue: 0,0:02:54.06,0:02:55.02,Live,,0,0,0,{\k58}especially {\k16}if {\k14}it's {\k8}in
+Dialogue: 0,0:02:55.02,0:02:55.38,Live,,0,0,0,{\k8}a {\k18}park
+Dialogue: 0,0:02:56.34,0:02:57.60,Live,,0,0,0,{\k42}It’s {\k14}just {\k20}like {\k50}learning
+Dialogue: 0,0:02:57.60,0:02:58.80,Live,,0,0,0,{\k36}grammar {\k30}and {\k16}how {\k38}sentences
+Dialogue: 0,0:02:58.80,0:03:00.68,Live,,0,0,0,{\k40}work {\k48}{\k34}Words {\k36}matter {\k22}{\k8}but
+Dialogue: 0,0:03:00.68,0:03:01.90,Live,,0,0,0,{\k58}it's {\k10}the {\k30}order {\k24}that
+Dialogue: 0,0:03:01.90,0:03:02.78,Live,,0,0,0,{\k34}creates {\k22}the {\k22}meaning
+Dialogue: 0,0:03:03.42,0:03:04.48,Live,,0,0,0,{\k12}The {\k22}AI {\k50}understands {\k22}that
+Dialogue: 0,0:03:04.48,0:03:05.96,Live,,0,0,0,{\k8}a {\k30}furry {\k46}texture {\k50}{\k14}four
+Dialogue: 0,0:03:05.96,0:03:07.02,Live,,0,0,0,{\k30}legs {\k32}and {\k14}a {\k30}tail
+Dialogue: 0,0:03:07.02,0:03:08.74,Live,,0,0,0,{\k60}usually {\k42}means {\k32}dog {\k38}in
+Dialogue: 0,0:03:08.74,0:03:10.66,Live,,0,0,0,{\k12}a {\k14}park {\k46}context {\k64}{\k56}This
+Dialogue: 0,0:03:10.66,0:03:11.74,Live,,0,0,0,{\k40}context {\k28}is {\k26}how {\k14}it
+Dialogue: 0,0:03:11.74,0:03:12.58,Live,,0,0,0,{\k14}tells {\k16}the {\k22}difference {\k32}between
+Dialogue: 0,0:03:12.58,0:03:13.62,Live,,0,0,0,{\k14}a {\k30}dog {\k40}and {\k20}a
+Dialogue: 0,0:03:13.62,0:03:15.14,Live,,0,0,0,{\k28}furry {\k30}rug {\k44}{\k32}even {\k18}if
+Dialogue: 0,0:03:15.14,0:03:15.94,Live,,0,0,0,{\k12}they {\k28}share {\k28}some {\k12}of
+Dialogue: 0,0:03:15.94,0:03:16.90,Live,,0,0,0,{\k10}the {\k18}same {\k28}basic {\k30}features
+Dialogue: 0,0:03:17.62,0:03:19.24,Live,,0,0,0,{\k68}This {\k24}whole {\k46}process {\k24}runs
+Dialogue: 0,0:03:19.24,0:03:20.84,Live,,0,0,0,{\k20}on {\k28}deep {\k52}neural {\k50}networks
+Dialogue: 0,0:03:21.34,0:03:23.20,Live,,0,0,0,{\k36}usually {\k34}called {\k94}Convolutional {\k22}Neural
+Dialogue: 0,0:03:23.20,0:03:25.52,Live,,0,0,0,{\k52}Networks {\k26}or {\k72}CNNs {\k56}{\k26}These
+Dialogue: 0,0:03:25.52,0:03:26.48,Live,,0,0,0,{\k20}have {\k30}tons {\k28}of {\k18}layers
+Dialogue: 0,0:03:26.48,0:03:27.26,Live,,0,0,0,{\k26}that {\k24}build {\k14}on {\k14}what
+Dialogue: 0,0:03:27.26,0:03:28.58,Live,,0,0,0,{\k12}the {\k30}previous {\k22}one {\k58}outputted
+Dialogue: 0,0:03:28.80,0:03:30.74,Live,,0,0,0,{\k42}creating {\k32}this {\k66}complex {\k54}hierarchy
+Dialogue: 0,0:03:30.74,0:03:32.98,Live,,0,0,0,{\k32}of {\k52}understanding {\k48}{\k68}Each {\k24}layer
+Dialogue: 0,0:03:32.98,0:03:34.32,Live,,0,0,0,{\k20}just {\k32}keeps {\k60}refining {\k22}the
+Dialogue: 0,0:03:34.32,0:03:35.54,Live,,0,0,0,{\k52}interpretation {\k40}as {\k12}it {\k18}moves
+Dialogue: 0,0:03:35.54,0:03:37.34,Live,,0,0,0,{\k38}from {\k38}abstract {\k48}lines {\k56}to
+Dialogue: 0,0:03:37.34,0:03:38.26,Live,,0,0,0,{\k38}actual {\k44}objects
+Dialogue: 0,0:03:39.14,0:03:40.50,Live,,0,0,0,{\k68}The {\k36}scale {\k16}of {\k16}these
+Dialogue: 0,0:03:40.50,0:03:42.18,Live,,0,0,0,{\k30}networks {\k30}is {\k46}honestly {\k52}wild
+Dialogue: 0,0:03:42.62,0:03:43.90,Live,,0,0,0,{\k30}Some {\k20}have {\k46}millions {\k32}or
+Dialogue: 0,0:03:43.90,0:03:45.44,Live,,0,0,0,{\k36}even {\k40}billions {\k22}of {\k46}parameters
+Dialogue: 0,0:03:45.76,0:03:46.90,Live,,0,0,0,{\k32}which {\k10}are {\k54}basically {\k18}the
+Dialogue: 0,0:03:46.90,0:03:47.86,Live,,0,0,0,{\k22}knobs {\k28}and {\k34}dials {\k12}the
+Dialogue: 0,0:03:47.86,0:03:49.20,Live,,0,0,0,{\k24}AI {\k34}tunes {\k36}while {\k40}training
+Dialogue: 0,0:03:49.20,0:03:50.56,Live,,0,0,0,{\k18}to {\k20}spot {\k32}features {\k56}correctly
+Dialogue: 0,0:03:50.98,0:03:52.52,Live,,0,0,0,{\k44}Having {\k30}that {\k32}many {\k48}parameters
+Dialogue: 0,0:03:52.52,0:03:53.36,Live,,0,0,0,{\k28}lets {\k16}it {\k18}learn {\k22}some
+Dialogue: 0,0:03:53.36,0:03:55.46,Live,,0,0,0,{\k66}incredibly {\k44}nuanced {\k46}visual {\k44}differences
+Dialogue: 0,0:03:56.44,0:03:57.62,Live,,0,0,0,{\k32}So {\k50}when {\k10}an {\k26}AI
+Dialogue: 0,0:03:57.62,0:03:59.56,Live,,0,0,0,{\k74}identifies {\k26}an {\k36}object {\k42}{\k16}it
+Dialogue: 0,0:03:59.56,0:04:00.74,Live,,0,0,0,{\k28}isn't {\k36}seeing {\k32}like {\k22}we
+Dialogue: 0,0:04:00.74,0:04:01.96,Live,,0,0,0,{\k20}do {\k36}with {\k44}eyes {\k22}and
+Dialogue: 0,0:04:01.96,0:04:03.34,Live,,0,0,0,{\k8}a {\k24}brain {\k48}{\k24}It’s {\k34}actually
+Dialogue: 0,0:04:03.34,0:04:04.78,Live,,0,0,0,{\k24}running {\k22}a {\k42}complex {\k56}mathematical
+Dialogue: 0,0:04:04.78,0:04:05.72,Live,,0,0,0,{\k84}computation
+Dialogue: 0,0:04:06.38,0:04:07.88,Live,,0,0,0,{\k20}It {\k44}detects {\k32}abstract {\k44}features
+Dialogue: 0,0:04:08.32,0:04:09.04,Live,,0,0,0,{\k24}matches {\k22}them {\k14}to {\k12}what
+Dialogue: 0,0:04:09.04,0:04:10.42,Live,,0,0,0,{\k10}it {\k28}learned {\k54}and {\k46}infers
+Dialogue: 0,0:04:10.42,0:04:11.62,Live,,0,0,0,{\k26}meaning {\k30}based {\k14}on {\k50}huge
+Dialogue: 0,0:04:11.62,0:04:14.50,Live,,0,0,0,{\k62}statistical {\k66}associations {\k68}{\k64}This {\k28}lets
+Dialogue: 0,0:04:14.50,0:04:16.54,Live,,0,0,0,{\k32}AI {\k72}crush {\k58}tasks {\k42}where
+Dialogue: 0,0:04:16.54,0:04:18.00,Live,,0,0,0,{\k34}pattern {\k48}recognition {\k32}is {\k22}key
+Dialogue: 0,0:04:18.22,0:04:19.76,Live,,0,0,0,{\k10}like {\k36}medical {\k54}imaging {\k54}or
+Dialogue: 0,0:04:19.76,0:04:22.40,Live,,0,0,0,{\k80}autonomous {\k64}navigation {\k54}{\k32}For {\k24}example
+Dialogue: 0,0:04:22.46,0:04:23.62,Live,,0,0,0,{\k8}in {\k30}medical {\k44}scans {\k28}{\k6}it
+Dialogue: 0,0:04:23.62,0:04:25.40,Live,,0,0,0,{\k18}can {\k38}spot {\k46}tiny {\k76}anomalies
+Dialogue: 0,0:04:25.40,0:04:26.48,Live,,0,0,0,{\k26}a {\k24}human {\k22}might {\k26}miss
+Dialogue: 0,0:04:26.90,0:04:27.60,Live,,0,0,0,{\k12}or {\k20}in {\k22}self {\k16}driving
+Dialogue: 0,0:04:27.60,0:04:28.78,Live,,0,0,0,{\k34}cars {\k38}{\k10}it {\k16}can {\k20}tell
+Dialogue: 0,0:04:28.78,0:04:29.84,Live,,0,0,0,{\k18}a {\k46}pedestrian {\k28}from {\k14}a
+Dialogue: 0,0:04:29.84,0:04:31.26,Live,,0,0,0,{\k50}cyclist {\k18}or {\k44}a {\k30}static
+Dialogue: 0,0:04:31.26,0:04:32.90,Live,,0,0,0,{\k38}object {\k40}with {\k46}really {\k40}impressive
+Dialogue: 0,0:04:32.90,0:04:34.78,Live,,0,0,0,{\k46}accuracy {\k66}{\k16}The {\k34}AI {\k26}has
+Dialogue: 0,0:04:34.78,0:04:36.70,Live,,0,0,0,{\k36}processed {\k58}edges {\k32}{\k18}then {\k38}shapes
+Dialogue: 0,0:04:36.92,0:04:38.18,Live,,0,0,0,{\k16}then {\k52}contextual {\k30}clues {\k28}to
+Dialogue: 0,0:04:38.18,0:04:39.88,Live,,0,0,0,{\k44}recognize {\k22}the {\k24}scene {\k60}{\k20}By
+Dialogue: 0,0:04:39.88,0:04:41.20,Live,,0,0,0,{\k50}understanding {\k32}these {\k26}three {\k24}core
+Dialogue: 0,0:04:41.20,0:04:43.38,Live,,0,0,0,{\k34}stages {\k60}feature {\k52}extraction {\k48}{\k24}pattern
+Dialogue: 0,0:04:43.38,0:04:45.60,Live,,0,0,0,{\k34}matching {\k24}{\k42}and {\k50}contextual {\k62}understanding
+Dialogue: 0,0:04:45.80,0:04:47.72,Live,,0,0,0,{\k56}you {\k62}demystify {\k46}AI's {\k28}visual
+Dialogue: 0,0:04:47.72,0:04:49.64,Live,,0,0,0,{\k52}capabilities {\k60}{\k42}Subscribe {\k22}to {\k16}Tool
+Dialogue: 0,0:04:49.64,0:04:50.04,Live,,0,0,0,{\k30}Dojo

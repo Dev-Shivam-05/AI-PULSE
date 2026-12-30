@@ -7769,5 +7769,51 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-30T20:11:27.976771",
+    "title": "See Like AI: Feature Extraction Explained",
+    "description": "How does AI see images? It's not magic, it's a complex system of layers that break down visual information. We demystify AI's ability to interpret what it 'sees,' going beyond simple object recognition to explore feature extraction, pattern matching, and contextual understanding.\n\nThis video dives deep into the computational processes that enable machines to process and interpret visual data. Discover the fundamental steps AI takes, from identifying edges and textures to recognizing complex scenes. Understand the 'why' and 'how' behind AI's visual intelligence, equipping you with a clearer grasp of this transformative technology.\n\n#AI #ComputerVision #MachineLearning\n\nChapters:\n0:00 AI Vision Explained\n0:45 Basic Shapes Detected\n1:47 Facial Feature Recognition\n2:37 Higher Level Reasoning\n3:59 How AI 'Sees'\n\n▶ Watch next: https://youtube.com/watch?v=X9EMbHjsAU8",
+    "tags": [
+      "AI",
+      "Artificial Intelligence",
+      "Computer Vision",
+      "Machine Learning",
+      "Deep Learning",
+      "Object Recognition",
+      "Image Recognition",
+      "Feature Extraction",
+      "Pattern Matching",
+      "ai news",
+      "tech news",
+      "ai explained",
+      "technology",
+      "tooldojo"
+    ],
+    "video": "output/videos/See_Like_AI_Feature_Extraction_Explained_20261230_195358_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261230_195926.mp4",
+      "output/shorts/short_2_20261230_200039.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261230_195807.jpg",
+    "youtube_url": "https://youtube.com/watch?v=fW89Ll-DDHo",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=RhbgyttEwjM",
+      "https://youtube.com/watch?v=YR81Ktos5dw"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI Feature Extraction: Visualizing Edges #Shorts",
+        "description": "Demonstration of edge detection in AI feature extraction. Shows how an AI model identifies and highlights linear features in an image.  Uses a sample image to illustrate the process.",
+        "instagram_caption": "🔍 See how AI finds the edges! This short shows the fundamental step of feature extraction, highlighting how AI identifies key visual components in an image. Follow @tooldojo!\n#AI #FeatureExtraction #ComputerVision #MachineLearning #EdgeDetection #AIDemo #Tech #DeepLearning #AIexplained #DigitalArt #ImageProcessing #VisualAI #AItools #DataScience #ArtificialIntelligence #AICourse #LearningAI #AItechnology #TechEducation #AIinAction"
+      },
+      {
+        "title": "AI Feature Extraction: Texture Analysis #Shorts",
+        "description": "Illustrates AI feature extraction focusing on texture identification.  Demonstrates how AI models can discern patterns and textures within visual data.  Uses a visual example.",
+        "instagram_caption": "🖼️ AI spotting textures! This short dives into how AI identifies and analyzes patterns, a key part of feature extraction for understanding images. Follow @tooldojo!\n#AI #FeatureExtraction #ComputerVision #MachineLearning #TextureAnalysis #AIDemo #Tech #DeepLearning #AIexplained #VisualAI #ImageProcessing #AItools #DataScience #ArtificialIntelligence #AICourse #LearningAI #AItechnology #TechEducation #AIinAction #PatternRecognition"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
