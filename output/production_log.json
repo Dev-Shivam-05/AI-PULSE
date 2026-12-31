@@ -7815,5 +7815,53 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2026-12-31T20:25:31.599576",
+    "title": "The AI Graveyard: Top Startup Killers",
+    "description": "Why do AI startups fail? The promise of artificial intelligence has sparked countless ventures, yet a staggering number vanish. This deep dive into the AI graveyard uncovers the common pitfalls that sink even the most promising AI companies. We explore the critical factors – from unrealistic expectations and flawed business models to data challenges and ethical considerations – that lead to their demise. Understand the silent killers of AI innovation and learn what truly separates success from spectacular failure. Get the insights you need to navigate the complex AI landscape.\n\n#AI #StartupFailure #Tech\n\nChapters:\n0:00 AI Startup Failure Rate\n1:02 Data Challenges Exist\n2:44 Computational Power Needed\n3:43 Business Model Matters\n4:54 Plan Better Now\n\n▶ Watch next: https://youtube.com/watch?v=fW89Ll-DDHo",
+    "tags": [
+      "AI startups",
+      "startup failure",
+      "artificial intelligence",
+      "tech industry",
+      "business strategy",
+      "venture capital",
+      "AI challenges",
+      "AI graveyard",
+      "ai",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/The_AI_Graveyard_Top_Startup_Killers_20261231_200657_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20261231_201310.mp4",
+      "output/shorts/short_2_20261231_201419.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20261231_201141.jpg",
+    "youtube_url": "https://youtube.com/watch?v=6bCqllPJkYM",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=PnUCK2AU_Go",
+      "https://youtube.com/watch?v=JG3qm7T_dzQ"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI Startup Failure: Funding Gaps #Shorts",
+        "description": "This clip discusses the common reasons AI startups fail, focusing on funding challenges and the lack of sustainable business models.",
+        "instagram_caption": "💰 Many promising AI startups face an early end. We break down the financial pitfalls that lead to their closure. Follow @tooldojo! #AI #Startups #VentureCapital #Funding #BusinessFailures #TechIndustry #Entrepreneurship #StartupLife #ArtificialIntelligence #Innovation #BusinessStrategy #VentureBacked #Failure #AIStartups #StartupTips #BusinessGrowth #Investment #TechNews #Disruption #FutureOfTech"
+      },
+      {
+        "title": "AI Startup Failure: Product-Market Fit #Shorts",
+        "description": "This clip explores why AI startups often struggle to find product-market fit, a key factor in their eventual closure.",
+        "instagram_caption": "🎯 Is your AI product actually solving a problem? Many startups fail by missing the mark on product-market fit. Follow @tooldojo! #AI #Startups #ProductMarketFit #Tech #Business #Innovation #Entrepreneur #StartupTips #ArtificialIntelligence #MarketResearch #BusinessStrategy #ProductDevelopment #TechStartup #Growth #Failure #AIProduct #MarketNeed #StartupJourney #BusinessLesson #TechTrends"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]
