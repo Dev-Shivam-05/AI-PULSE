@@ -101,3 +101,242 @@ def test_no_untried_story_means_the_evergreen_as_before(monkeypatch, ns_state):
 def test_the_owner_forced_run_still_never_falls_back():
     assert ap._fallback_format("news", "news", False, True, True) is None
     assert ap._fallback_format("evergreen", None, False, True, True) is None
+
+
+# =============================================================== 3. who said what, when, with which number
+PAGE = """<html><head><meta property="og:site_name" content="The Daily Circuit"/>
+<meta property="article:published_time" content="2026-12-23T18:51:10+00:00"/></head><body><article>
+<p>Inside Norvane Labs, software agents do most of the work, according to a new report.</p>
+<p>Halvard Institute, a safety group, simulated 861 attempts by agents to slip past Norvane's monitoring, and 85% were
+not blocked. The group spent the equivalent of $100 million in tokens on the study.</p>
+<p>Halvard found that 3% of the directions given to agents in October came from people, while 45% came from other agents.</p>
+<p>"We learned a great deal from this report," said Mira Castellan, a co-founder of Norvane Labs, in a statement.</p>
+<p>Teodor Brandt, who left the company in October and now works at Encode Watch, said tens of thousands of agents are
+too many for people to follow. He wants independent testers to be able to stop dangerous work.</p>
+<p>Norvane Labs and its accounting firm did not answer questions about financial controls.</p>
+</article></body></html>"""
+ITEM = {"title": "Inside Norvane Labs, agents do the work", "url": "https://dailycircuit.test/2026/norvane",
+        "source": "news/dailycircuit", "published": "Wed, 23 Dec 2026 18:51:10 +0000", "kind": "news"}
+GOOD = [
+    "On December 23, The Daily Circuit reported that Halvard Institute simulated 861 escape attempts by agents at Norvane "
+    "Labs, and 85% were not blocked. The reviewers worked inside the company. So who is really in control of these agents? "
+    "Here are three points that answer it.",
+    "Point number one is the scale. Teodor Brandt, who left Norvane Labs in October, said tens of thousands of agents are "
+    "too many for people to follow. Our reading is that nobody can read along any more at that speed. Brandt now works at Encode Watch.",
+    "If nobody can follow them, who tests them? That brings us to point number two: the test. Halvard Institute spent the "
+    "equivalent of $100 million in tokens on its study, The Daily Circuit reported. That is the price of looking closely.",
+    "Who gave the orders, then? That brings us to point number three: the chain of command. Halvard found that 3% of the "
+    "directions in October came from people. Halvard also found that 45% came from other agents.",
+    "Mira Castellan, a co-founder of Norvane Labs, said in a statement that the company learned a great deal from Halvard. "
+    "Teodor Brandt wants independent testers to be able to stop dangerous work. Our reading is that this fight has begun.",
+    "So who is really in control of these agents? By the numbers of Halvard Institute, mostly other agents. Would you accept "
+    "that at your own company? Subscribe to the channel for the next report.",
+]
+FILLER = ("What does that change for the people who work there? Their day moves from writing to checking, and checking is slow "
+          "work that few people enjoy. It also changes what a mistake looks like, because a small slip can travel a long way "
+          "before someone reads it, and then it is hard to say where it started or who should have seen it first. That is not a small thing for anyone who signs their name under the work.")
+
+
+def _ns_script(texts=GOOD, **kw):
+    texts = texts[:5] + [FILLER] * 4 + texts[5:]
+    return {"titles": ["Norvane's agents slip past 85% of checks"], "title": "Norvane's agents slip past 85% of checks",
+            "thumb_text": "85% NOT BLOCKED", "description": "d", "tags": [], "synthesis_claim": "c",
+            "scenes": [{"scene_num": i, "narration": t, "visual_query": "server room"} for i, t in enumerate(texts, 1)], **kw}
+
+
+@pytest.fixture
+def ns_page(monkeypatch):
+    class Page:
+        status_code, headers, text = 200, {"content-type": "text/html"}, PAGE
+    monkeypatch.setattr(ap.requests, "get", lambda *a, **k: Page)
+    return monkeypatch
+
+
+def _ns_write(monkeypatch, *answers):
+    """script_news with the model answering `answers` in turn (the last one again and again)."""
+    left, prompts = list(answers), []
+
+    def model(prompt, **k):
+        prompts.append(prompt)
+        a = left.pop(0) if len(left) > 1 else left[0]
+        return json.loads(json.dumps(a))
+    monkeypatch.setattr(ap.llm, "generate_json", model)
+    return ap.script_news(ITEM), prompts
+
+
+def _ns_text(s):
+    return " ".join(sc["narration"] for sc in s["scenes"])
+
+
+def _ns_mat():
+    from factverse import named_sources as ns
+    return ns, ns.Material(ap.fetch_text(ITEM["url"]), ns.record(ITEM, ap.PAGE_META[ITEM["url"]]))
+
+
+def test_every_news_scene_carries_the_source_of_the_fetched_page(ns_page):
+    planted = _ns_script()
+    planted["story_source"] = {"name": "Forged Times", "url": "javascript:x", "date": "2020-01-01"}
+    planted["scenes"][0].update(source_name="Forged Times", source_url="javascript:x", source_date="2020-01-01")
+    s, _ = _ns_write(ns_page, planted)
+    want = ("The Daily Circuit", ITEM["url"], "2026-12-23")
+    assert [(c["source_name"], c["source_url"], c["source_date"]) for c in s["scenes"]] == [want] * len(s["scenes"])
+
+
+def test_the_source_survives_every_editor_pass(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script())
+    ns_page.setattr(ap.llm, "generate_json", lambda *a, **k: _ns_script())       # an answer without the fields
+    for after in (ap.critique_pass(s), ap._carry_over(s, ap._validate_script(_ns_script(), "T", ITEM["url"]))):
+        assert after is not s
+        assert all(c["source_name"] == "The Daily Circuit" and c["source_date"] == "2026-12-23" for c in after["scenes"])
+
+
+@pytest.mark.parametrize("lie", [
+    "Sam Altman called the result a disaster.",                       # a name
+    "Google saw the same thing in its own labs.",                     # a known name as the first word
+    "Mira Brandt agreed with the group.",                             # two real people made into one
+    "On December 24, Halvard Institute repeated the test.",           # a date
+    "Halvard Institute repeated the test last week.",                 # a relative date
+    "Halvard Institute found that 92% of the agents lied.",           # a number
+    "Halvard Institute spent ninety million dollars.",                # a number in words
+    "Halvard Institute counted 85 agents and 861% growth.",           # a real figure with another unit
+    'Mira Castellan said "we will shut all of it down tomorrow".',    # a quote
+])
+def test_a_name_date_number_or_quote_the_page_does_not_hold_is_refused(ns_page, lie):
+    s, _ = _ns_write(ns_page, _ns_script([GOOD[0], GOOD[1] + " " + lie] + GOOD[2:]))
+    assert lie.split(" ", 1)[1] not in _ns_text(s)
+    assert GOOD[1] in _ns_text(s), "only the false sentence goes"
+
+
+@pytest.mark.parametrize("true", [
+    "Halvard Institute simulated eight hundred and sixty-one attempts.",
+    "Zero answers came from Norvane Labs.",
+    "The study cost the equivalent of one hundred million dollars.",
+    "Eighty-five percent of the attempts were not blocked.",
+    "The Daily Circuit published this on December 23rd, 2026.",
+    "Wednesday's report names two sides and one open question.",
+    "Dr. Castellan spoke for Norvane Labs.",
+    'Castellan said "we learned a great deal from this report".',
+])
+def test_a_true_sentence_in_spoken_form_is_not_refused(ns_page, true):
+    ns, mat = _ns_mat()
+    assert ns.refused(true, mat) == []
+
+
+def test_the_page_passes_its_own_check(ns_page):
+    ns, mat = _ns_mat()
+    assert [s for s in ns.sentences(mat.text) if ns.refused(s, mat)] == []
+
+
+def test_packaging_is_held_to_the_page_too(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script(titles=["OpenAI loses 99% control", "Norvane: 85% not blocked"],
+                                         title="OpenAI loses 99% control", thumb_text="97% RUN BY AI"))
+    assert s["title"] == "Norvane: 85% not blocked" and s["thumb_text"] == ""
+
+
+def test_the_feed_label_is_never_spoken(ns_page):
+    s, prompts = _ns_write(ns_page, _ns_script([GOOD[0].replace("The Daily Circuit", "news/dailycircuit")] + GOOD[1:]))
+    assert "news/dailycircuit" not in _ns_text(s) and "The Daily Circuit reported" in _ns_text(s)
+    assert "news/dailycircuit" not in prompts[0]
+
+
+def test_a_removed_point_keeps_its_number_so_the_preview_stays_true(ns_page):
+    bad = GOOD[2].replace("point number two: the test", "point number two: the test Google ran")
+    s, _ = _ns_write(ns_page, _ns_script(GOOD[:2] + [bad] + GOOD[3:]))
+    assert "Google" not in _ns_text(s)
+    assert [w for w in ("one", "two", "three") if f"point number {w}" in _ns_text(s).lower()] == ["one", "two", "three"]
+
+
+def test_a_hacker_news_date_is_not_the_articles_date():
+    from factverse import named_sources as ns
+    hn = {"title": "T", "url": "https://www.example.test/a", "source": "hackernews", "published": "2026-12-30T10:00:00Z"}
+    assert ns.record(hn, {}) ["date"] == "" and ns.record(hn, {})["name"] == "example.test"
+    assert ns.record(ITEM, {})["date"] == "2026-12-23"                      # the publisher's own feed
+
+
+def test_the_fact_check_reads_the_day_the_writer_was_told_to_say(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script())
+    assert "December 23, 2026" in ap.gates.fact_sources(s) and "The Daily Circuit" in ap.gates.fact_sources(s)
+
+
+def test_a_script_of_inventions_is_no_script_and_the_next_story_follows(ns_page, ns_state):
+    lies = [f"Sam Altman said scene {i} is {i + 20} percent Google. Elon Musk agreed on May {i + 1}." for i in range(8)]
+    s, _ = _ns_write(ns_page, _ns_script(lies))
+    assert s is None
+    tried = []
+    ns_page.setattr(ap, "script_news", lambda c, **k: tried.append(c["title"]))
+    ap.build_script("news", [_ns_story("A"), _ns_story("B")])
+    assert tried == ["A", "B"]
+
+
+# =============================================================== 4. the opening
+GENERIC = ("You've seen AI everywhere this year. It writes, it draws, and it answers your mail while you sleep. "
+           "The machines are here, and they are not going away any time soon, whatever people may say about them.")
+
+
+def test_the_writer_is_ordered_to_open_on_a_dated_fact(ns_page):
+    _, prompts = _ns_write(ns_page, _ns_script())
+    p = " ".join(prompts[0].split())
+    for order in ("December 23", "sentence one is the most surprising of the numbers", "ONE open question",
+                  "previews the points", "Never open with", "WHO SAID IT", "point number one", "LAST SCENE"):
+        assert order in p, order
+    assert "simulated 861 attempts" in p.split("NEWS ORDERS")[1], "the numbers come with their owners"
+
+
+def test_a_generic_opening_is_repaired(ns_page):
+    s, prompts = _ns_write(ns_page, _ns_script([GENERIC] + GOOD[1:]), _ns_script())
+    assert len(prompts) == 2 and "Cut the generic opening" in prompts[1]
+    assert _ns_text(s).startswith("On December 23, The Daily Circuit reported")
+    s, prompts = _ns_write(ns_page, _ns_script())
+    assert len(prompts) == 1, "a script that has everything costs no second call"
+
+
+def test_a_repair_that_makes_it_worse_is_not_kept_and_the_passes_end(ns_page):
+    s, prompts = _ns_write(ns_page, _ns_script([GENERIC] + GOOD[1:]), _ns_script([GENERIC] * 5 + [FILLER]))
+    assert len(prompts) == 1 + ap.LINT_FIX_PASSES
+    assert "point number two" in _ns_text(s), "the better script stays, and form never costs the day"
+
+
+def test_an_editor_pass_may_not_undo_the_news_opening(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script())
+    ns_page.setattr(ap.llm, "generate_json", lambda *a, **k: _ns_script([GENERIC] + GOOD[1:]))
+    assert ap.critique_pass(s) is s
+    assert _ns_text(ap.enforce_max_length(s, 501)).startswith("On December 23")
+
+
+def test_lint_names_what_an_opening_lacks(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script())
+    from factverse import named_sources as ns
+    assert ns.lint(s) == []
+    s["scenes"][0]["narration"] = GENERIC
+    assert {"opening_name", "opening_date", "opening_number", "opening_generic", "open_question",
+            "preview"} <= set(ns.lint(s))
+
+
+# =============================================================== 5. points, bridges, callback
+def test_points_bridges_and_the_callback_are_checked_and_repaired(ns_page):
+    from factverse import named_sources as ns
+    flat = [t.replace("Point number one is the scale. ", "").replace("That brings us to point number two: the test. ", "")
+            .replace("That brings us to point number three: the chain of command. ", "") for t in GOOD]
+    flat[-1] = "That was the report of the day. Would you work there? Subscribe to the channel for the next report."
+    s, prompts = _ns_write(ns_page, _ns_script(flat), _ns_script())
+    assert "Number the main points aloud" in prompts[1] and "repeat the opening question" in prompts[1]
+    assert ns.lint(s) == []
+    s["scenes"][2]["narration"] = s["scenes"][2]["narration"].replace("If nobody can follow them, who tests them? ", "")
+    assert ns.lint(s) == ["bridge"], "the stock phrase alone links nothing"
+
+
+def test_the_expand_pass_deepens_from_the_source_only(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script())
+    seen = []
+    ns_page.setattr(ap.llm, "generate_json", lambda p, **k: seen.append(p))
+    ap.enforce_length(s, 5000)
+    assert "Deepen ONLY with statements of the SOURCE" in seen[0] and "Halvard Institute, a safety group" in seen[0]
+    other = {k: v for k, v in s.items() if k != "story_source"}
+    ap.enforce_length(other, 5000)
+    assert "SOURCE" not in seen[1], "other formats keep their prompt"
+
+
+def test_the_other_formats_are_untouched():
+    from factverse import named_sources as ns
+    s = {"title": "T", "scenes": [{"scene_num": 1, "narration": "Sam Altman said 99 percent."}]}
+    assert ns.enforce(s) == [] and ns.stamp(dict(s)) == s and ap._news_floor(s) and ap._keeps_shape(s, {})
