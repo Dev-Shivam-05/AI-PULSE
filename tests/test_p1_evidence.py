@@ -797,13 +797,18 @@ def _p1_tool_script(tmp_path, title, thumb, narr="the tool sorts files", evd=Non
     return s
 
 
-def test_p1_run_fixes_the_title_before_the_ledger_and_leads_scene_one(monkeypatch, tmp_path):
+@pytest.mark.parametrize("page, title", [
+    ("demo-tool gives 2x AI speed on RTX cards.", "Claimed 2× AI Speed: demo-tool for RTX"),
+    # 0101-YTNEWS: no page text holds the 2x, so not even the attributed claim stands, nor does "Double Your ..." return
+    ("", "This tool: What It Is and How to Set It Up")])
+def test_p1_run_fixes_the_title_before_the_ledger_and_leads_scene_one(monkeypatch, tmp_path, page, title):
     _p1_on(monkeypatch)
     a = _p1_author_ev(tmp_path)
     s = _p1_tool_script(tmp_path, "Double Your AI Speed: demo-tool for RTX", "FREE", evd=a)
+    s["grounding"] = page
     rows, built = _p1_run(monkeypatch, tmp_path, s)
     row = rows[-1]
-    assert row["title"] == "Claimed 2× AI Speed: demo-tool for RTX"
+    assert row["title"] == title
     assert row["evidence_source"] == "author" and row["evidence_status"] == "NOT_RUN"
     assert row["claims_fixed"] == ["title"]
     assert built["clips"][0][0].endswith("evidence_slot.mp4") and len(built["clips"][0]) == 1

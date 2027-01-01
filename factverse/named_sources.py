@@ -875,7 +875,12 @@ def _tool_material(script: dict) -> tuple[Material, str]:
 def _tool_packaging(script: dict) -> list[str]:
     (mat, name), out = _tool_material(script), []
     points = 0                      # a tool video has no numbered points
-    script["titles"] = [t for t in script.get("titles") or [] if not unbacked(t, mat, points)]
+    from factverse import gates     # here, because gates reads this module too
+    # a gain in words ("Double Your AI Speed") has no number to check. gates.substantiate_claims attributes it in the
+    # title; as an alternate it came back unattributed
+    script["titles"] = [t for t in script.get("titles") or [] if not unbacked(t, mat, points) and not [
+        c for c in gates.outcome_claims(t)
+        if not re.search(r"\d", c["text"]) and not gates.claim_observed(c["text"], script.get("evidence"))]]
     title = str(script.get("title") or "")
     bad = unbacked(title, mat, points)
     if bad:

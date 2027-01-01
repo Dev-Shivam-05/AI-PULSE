@@ -303,10 +303,11 @@ def _g3_script(title, titles, thumb="FREE. OFFLINE."):
 def test_g3_ledger_row_carries_the_packaging_fields(monkeypatch, tmp_path, capsys):
     _g3_flag(monkeypatch, honest_titles=True)
     rows = _g3_run_harness(monkeypatch, tmp_path, _g3_script(
-        "Ollama: The Secret Local AI Nightmare", ["Ollama: Run Llama on Your Laptop"]))
+        "Ollama: The Secret Local AI Nightmare", ["How to Run AI Models on Your Laptop"]))
     row = rows[-1]
     assert row["status"] == "RENDER_ONLY"
-    assert row["title"] == "Ollama: Run Llama on Your Laptop"
+    # 0101-YTNEWS: an evergreen has no source text, so no title of it may name a product ("Run Llama on ...")
+    assert row["title"] == "How to Run AI Models on Your Laptop"
     assert row["thumb_text"] == "FREE. OFFLINE." and row["title_alt"] is True
     assert row["title_terms"] == []               # the alternate is clean
     assert "using alternate" in capsys.readouterr().out
