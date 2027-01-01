@@ -138,17 +138,24 @@ def page_meta(page: str) -> dict:
     page = str(page or "")
     day = meta("article:published_time", "datePublished", "og:published_time", "publish-date", "date")
     if not _iso_day(day):
-        m = (re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
-             or re.search(r"""(?i)<time\b[^>]*\bdatetime\s*=\s*["']([^"']+)["']""", page))
-        day = m.group(1) if m else ""
+        # JSON-LD counts only when the whole page agrees on one day: a related article carries its own, and a
+        # <time> tag may belong to a sidebar (review YTNEWSREV B6). A wrong day spoken is worse than none.
+        found = {d[:10] for d in re.findall(r'"datePublished"\s*:\s*"([^"]+)"', page)}
+        day = found.pop() if len(found) == 1 else ""
     return {"site": re.sub(r"\s+", " ", meta("og:site_name", "application-name"))[:60],
             "title": re.sub(r"\s+", " ", meta("og:title"))[:200], "date": _iso_day(day)}
 
 
+def _today() -> _dt.date:
+    return _dt.datetime.now(_dt.timezone.utc).date()
+
+
 def _iso_day(value) -> str:
+    """The day of an ISO stamp, "" when it is none or lies after today."""
     m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(value or ""))
     try:
-        return _dt.date(*map(int, m.groups())).isoformat() if m else ""
+        day = _dt.date(*map(int, m.groups())) if m else None
+        return day.isoformat() if day and day <= _today() else ""
     except ValueError:
         return ""
 
@@ -165,7 +172,7 @@ def record(item: dict, meta: dict | None = None) -> dict:
     if not day and own_feed:
         from factverse.intelligence import signal_engine
         when = signal_engine._parse_dt(str(item.get("published") or ""))
-        day = when.date().isoformat() if when else ""
+        day = _iso_day(when.date().isoformat()) if when else ""
     return {"name": publisher(url, meta.get("site") or ""), "url": url, "date": day,
             "headline": str((item if own_feed else meta).get("title") or "")[:200], "feed": str(item.get("source") or "")[:60]}
 

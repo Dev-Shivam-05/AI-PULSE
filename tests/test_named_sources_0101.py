@@ -500,3 +500,24 @@ def test_b5_a_platform_reported_nothing(ns_page):
     seen = []
     ap.script_news({**ITEM, "url": "https://github.com/org/repo/blob/main/x.md", "source": "hackernews"})
     assert 'say "a post on github.com says"' in seen[0] and 'never "github.com reported"' in " ".join(seen[0].split())
+
+
+_LD = '<script type="application/ld+json">{"datePublished": "%s"}</script>'
+
+
+@pytest.mark.parametrize("page, day", [
+    ('<aside><time datetime="2024-03-01">1 March</time></aside>', ""),
+    (_LD % "2023-01-05T08:00:00Z" + _LD % "2026-12-23T08:00:00Z", ""),
+    (_LD % "2026-12-23T08:00:00Z" + _LD % "2026-12-23T08:00:00Z", "2026-12-23"),
+    ('<meta property="article:published_time" content="2099-01-01">', ""),
+    ('<meta property="article:published_time" content="2099-01-01">' + _LD % "2026-12-23", "2026-12-23"),
+    ('<meta property="article:published_time" content="2026-12-23T18:51:10+00:00">' + _LD % "2023-01-05", "2026-12-23"),
+])
+def test_b6_only_a_sure_day_is_a_publish_day(page, day):
+    from factverse import named_sources as ns
+    assert ns.page_meta(page)["date"] == day
+
+
+def test_b6_a_feed_day_after_today_is_no_day(monkeypatch):
+    from factverse import named_sources as ns
+    assert ns.record({**ITEM, "published": "Wed, 01 Jan 2098 10:00:00 +0000"}, {})["date"] == ""
