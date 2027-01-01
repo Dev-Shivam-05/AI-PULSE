@@ -1,4 +1,4 @@
-name: AI Pulse — Auto Publish
+name: Tool Dojo — Auto Publish
 
 # Free, always-on posting. Runs on GitHub's servers on a schedule (not your laptop).
 #
@@ -179,7 +179,7 @@ jobs:
       - name: Save state back to repo
         if: always()
         run: |
-          git config user.name "ai-pulse-bot"
+          git config user.name "tool-dojo-bot"
           git config user.email "actions@users.noreply.github.com"
           ok=0
           for i in 1 2 3; do
@@ -245,7 +245,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create \
-            --title "🔴 AI Pulse publish failed — $(date -u +%Y-%m-%d)" \
+            --title "🔴 Tool Dojo publish failed — $(date -u +%Y-%m-%d)" \
             --body "The scheduled run failed. Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
           Most common causes:

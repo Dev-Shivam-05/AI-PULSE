@@ -1,4 +1,4 @@
-# AI Pulse — phase board
+# Tool Dojo — phase board
 
 One phase per session. A phase that isn't pushed doesn't exist.
 
@@ -143,7 +143,7 @@ One phase per session. A phase that isn't pushed doesn't exist.
    either dispatch, or let the cron try the tool lane: it reached it on 4 of 4 days after #33.*
    **Supervised first tool run.** Never done: the last 100
    Actions runs are all `schedule`, none `workflow_dispatch` (checked 2026-09-26). On a
-   **weekday** (a Sunday dispatch would cost that week's roundup): Actions tab → "AI Pulse — Auto Publish" → Run workflow →
+   **weekday** (a Sunday dispatch would cost that week's roundup): Actions tab → "Tool Dojo — Auto Publish" → Run workflow →
    format = `tool`, BEFORE 12:23 UTC (5:53 PM IST) so the day's cron no-ops afterwards. Watch the
    log for "Screen-recorded visuals", "Tool thumbnail", "Cheat sheet:"; then check the YouTube
    description (🔧 and 📄 blocks under paragraph 1) and `curl -I` the PDF link.

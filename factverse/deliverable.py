@@ -278,7 +278,7 @@ def build_pdf(script: dict, sheet: dict, out: str, video_url: str = "") -> str |
     if video_url:
         c.drawString(M, fy, _clean(f"Video: {video_url}", uni)[:110])
         fy -= 12
-    handle = str(fv.setting("channel_handle", "aipulse") or "aipulse")
+    handle = str(fv.setting("channel_handle", "tooldojo") or "tooldojo")
     c.drawString(M, fy, _clean(f"youtube.com/@{handle}  ·  {fv.CHANNEL_NAME}", uni))
     c.showPage()
     c.save()

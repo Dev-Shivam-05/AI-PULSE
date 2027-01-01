@@ -1,4 +1,4 @@
-# AI Pulse — Production Process (originality dossier)
+# Tool Dojo — Production Process (originality dossier)
 
 *This document describes how every video on the channel is made. It exists as
 evidence of human editorial control and original insight — the qualifying

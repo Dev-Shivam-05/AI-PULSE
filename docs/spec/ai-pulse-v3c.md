@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-C: income + packaging
+# SPEC LOCK — Tool Dojo v3-C: income + packaging
 
 *Locked 2026-08-22. Owner approved with `go`. Builds on docs/spec/ai-pulse-v3.md (decision 9:
 "one free 1-page PDF per tool video on GitHub Pages, ₹0, + affiliate-ready description slot").

@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-C.4: tool suitability screen precision
+# SPEC LOCK — Tool Dojo v3-C.4: tool suitability screen precision
 
 Status: built 2026-08-24 on `v3-phase-c`. 117/117 tests.
 

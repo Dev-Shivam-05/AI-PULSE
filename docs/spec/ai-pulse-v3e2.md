@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-E.2: receipts.py (safe check-execution + beat + terminal footage)
+# SPEC LOCK — Tool Dojo v3-E.2: receipts.py (safe check-execution + beat + terminal footage)
 
 Status: locked 2026-08-24 ("go"), built on `v3-phase-c`. Split from v3-E per the gap audit's
 own scoping (rank 5). The channel's claim is "we checked this" — this phase makes the claim

@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-C.2: story-lane hardening (news / evergreen / roundup)
+# SPEC LOCK — Tool Dojo v3-C.2: story-lane hardening (news / evergreen / roundup)
 
 Status: built 2026-08-23 on `v3-phase-c`. 93/93 tests.
 

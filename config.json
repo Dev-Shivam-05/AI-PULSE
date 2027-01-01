@@ -97,7 +97,7 @@
     "evidence_engine": true,
     "evidence_required": true,
     "claim_substantiation": true,
-    "pilot_a": true,
+    "pilot_a": false,
     "query_map": true,
     "pilot_retention": true,
     "transitions": true,

@@ -1,4 +1,4 @@
-# AI Pulse — project rules
+# Tool Dojo — project rules
 
 Read `docs/HANDOFF.md` → `docs/PHASES.md` → the spec for the phase you are starting.
 The specs in `docs/spec/` are contracts: never introduce a number, colour, threshold, or field

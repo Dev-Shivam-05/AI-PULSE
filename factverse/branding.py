@@ -1,5 +1,5 @@
 """
-Animated channel intro + outro (the AI Pulse brand bumpers).
+Animated channel intro + outro (the Tool Dojo brand bumpers).
 
 - Renders frames with Pillow (pulse line draws in, logo fades up, subscribe pulse).
 - Synthesizes a minimal music sting with ffmpeg lavfi (or uses a real track if you
@@ -32,7 +32,7 @@ SUBT = (150, 170, 205)
 RED = (224, 32, 42)
 
 # v3-G.4b: the outro promise matches the channel (ToolDojo teaches tools), not
-# the AI Pulse news format. Shared by the 16:9 outro and the 9:16 voutro.
+# the old news format. Shared by the 16:9 outro and the 9:16 voutro.
 OUTRO_LINE = "for AI you can use"
 
 
@@ -153,7 +153,7 @@ def _wordmark_parts() -> tuple[str, str]:
     hardcoded "AI" + "PULSE", so the ToolDojo rename left the sting selling the old
     channel. Space splits first; camelCase splits at the second capital ("ToolDojo"
     -> TOOL + DOJO); a plain word renders whole in white."""
-    name = str(fv.CHANNEL_NAME).strip() or "AI Pulse"
+    name = str(fv.CHANNEL_NAME).strip() or "Tool Dojo"
     if " " in name:
         a, b = name.split(" ", 1)
         return a.upper(), b.upper()
@@ -168,7 +168,7 @@ def _logo(target_w, tagline=True):
     img = Image.new("RGBA", (1760, 540), (0, 0, 0, 0))
     img.alpha_composite(_emblem(iw), (10, 540 // 2 - iw // 2))
     part_a, part_b = _wordmark_parts()
-    # measured, never assumed: "TOOL DOJO" is wider than "AI PULSE" and the canvas
+    # measured, never assumed: the name comes from config and the canvas
     # is fixed at 1760 — shrink from the original 190 until the mark fits.
     size, f = fit_font(_font, [part_a + ("  " + part_b if part_b else "")],
                        190, 1760 - 470 - 24)

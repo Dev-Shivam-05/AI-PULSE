@@ -1,4 +1,4 @@
-# KESTREL-MERGE-1223 - what AI Pulse and its sister channels take from Kestrel, Katran and the alternatives
+# KESTREL-MERGE-1223 - what Tool Dojo and its sister channels take from Kestrel, Katran and the alternatives
 
 Written 21 Dec 2026 (order YTRES). This file is the contract for the build.
 **Base the build on `origin/main`** (commit `26d4d73` or later), not on `growth-c6-1205`: main is ahead

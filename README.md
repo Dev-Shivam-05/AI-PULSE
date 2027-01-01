@@ -1,4 +1,4 @@
-# AI Pulse — autonomous "AI you can use today" video engine
+# Tool Dojo — autonomous "AI you can use today" video engine
 
 Turns trending AI tools and real AI-news signals into retention-engineered YouTube videos
 (long-form + Shorts) and publishes them daily, unattended, for **₹0** — GitHub Actions is
@@ -57,7 +57,7 @@ py -3 -m factverse.ai_pipeline publish tool    # force a lane: news | evergreen 
 py -3 -m pytest tests/ -q
 
 # always-on: .github/workflows/publish.yml (daily cron, see docs/GO_LIVE.md).
-# Supervised run: Actions tab → "AI Pulse — Auto Publish" → Run workflow → format = tool
+# Supervised run: Actions tab → "Tool Dojo — Auto Publish" → Run workflow → format = tool
 ```
 
 Exit code is honest: `0` only when a video was actually produced (and published, in

@@ -139,6 +139,6 @@ if __name__ == "__main__":
     if not available():
         print("  kokoro-onnx not installed or model download failed")
     else:
-        out = synth("This is the new AI Pulse voice. Clear, natural, and completely free.",
+        out = synth("This is the new Tool Dojo voice. Clear, natural, and completely free.",
                     str(fv.TEMP / "kokoro_test.wav"))
         print("  OK →", out if out else "FAILED")

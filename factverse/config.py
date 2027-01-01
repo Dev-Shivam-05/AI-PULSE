@@ -122,8 +122,8 @@ def flag(name: str, default: bool = False) -> bool:
 
 # --------------------------------------------------------------- brand ------
 # One place to rebrand the channel. Change channel_name in config.json anytime.
-CHANNEL_NAME = setting("channel_name", "AI Pulse")
-CHANNEL_HANDLE = setting("channel_handle", "aipulse")
+CHANNEL_NAME = setting("channel_name", "Tool Dojo")
+CHANNEL_HANDLE = setting("channel_handle", "tooldojo")
 TAGLINE = setting("tagline", "AI YOU CAN USE")   # v3-E #10
 CHANNEL_TAGLINE = setting("channel_tagline", "AI news, decoded")
 

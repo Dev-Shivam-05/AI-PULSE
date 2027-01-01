@@ -1,4 +1,4 @@
-# AI Pulse — Recovery Runbook
+# Tool Dojo — Recovery Runbook
 
 *For future-you at 2am. Each procedure is self-contained.*
 
@@ -20,7 +20,7 @@
    `output/thumbnails/` → paste description (includes chapters + sources).
 
 ## 4. Cron stopped firing
-- Actions tab → "AI Pulse — Auto Publish" → if disabled, click Enable.
+- Actions tab → "Tool Dojo — Auto Publish" → if disabled, click Enable.
 - The workflow also re-enables itself on every run; check the last run's logs.
 
 ## 5. State files corrupted / diverged
