@@ -98,6 +98,30 @@ def sentences(text: str) -> list[str]:
 PUBLISHERS = {"huggingface.co": "Hugging Face", "openai.com": "OpenAI", "anthropic.com": "Anthropic",
               "blog.google": "Google", "bair.berkeley.edu": "Berkeley AI Research", "theverge.com": "The Verge",
               "venturebeat.com": "VentureBeat", "techcrunch.com": "TechCrunch", "arxiv.org": "arXiv"}
+# Anybody publishes here, so the platform itself reported nothing.
+PLATFORMS = ("github.com", "github.io", "medium.com", "substack.com", "youtube.com", "youtu.be", "x.com", "twitter.com",
+             "reddit.com", "news.ycombinator.com", "linkedin.com", "facebook.com", "wordpress.com", "blogspot.com")
+_POST = "a post on "
+
+
+def publisher(url: str, site: str = "") -> str:
+    """Who published `url`, as the narrator says it. A page writes its own og:site_name, so "Reuters" on a random
+    blog and orders to the writer both came through it (review YTNEWSREV B5). It counts only when all its letters
+    stand in the registered domain ("The Verge", theverge.com); else the host is the name."""
+    host = re.sub(r"[^a-z0-9.-]", "", (urlparse(str(url)).hostname or "").lower()).removeprefix("www.")
+    if host in PUBLISHERS:
+        return PUBLISHERS[host]
+    platform = next((p for p in PLATFORMS if host == p or host.endswith("." + p)), "")
+    if platform:
+        return _POST + platform
+    labels = host.split(".")[:-1]                       # without the top level domain, "co.uk" included
+    if len(labels) > 1 and labels[-1] in ("co", "com", "org", "net", "ac", "gov", "edu"):
+        labels.pop()
+    letters = "".join(re.findall(r"\w", str(site).lower()))
+    for own in (letters, letters.removeprefix("the")):
+        if len(own) >= 3 and labels and own in labels[-1].replace("-", ""):
+            return re.sub(r"[^\w .&'-]", "", str(site)).strip()[:60]
+    return host[:60]
 
 
 def page_meta(page: str) -> dict:
@@ -136,14 +160,13 @@ def record(item: dict, meta: dict | None = None) -> dict:
     (review YTNEWSREV B3: a typed "buys it for $9 billion" had become a source). Unknown stays ""."""
     meta = meta or {}
     url = str(item.get("url") or "")
-    host = (urlparse(url).netloc or "").lower().removeprefix("www.")
     day = str(meta.get("date") or "")
     own_feed = str(item.get("source") or "").startswith(("blog/", "news/", "arxiv"))
     if not day and own_feed:
         from factverse.intelligence import signal_engine
         when = signal_engine._parse_dt(str(item.get("published") or ""))
         day = when.date().isoformat() if when else ""
-    return {"name": str(meta.get("site") or PUBLISHERS.get(host) or host)[:60], "url": url, "date": day,
+    return {"name": publisher(url, meta.get("site") or ""), "url": url, "date": day,
             "headline": str((item if own_feed else meta).get("title") or "")[:200], "feed": str(item.get("source") or "")[:60]}
 
 
@@ -283,7 +306,9 @@ class Material:
         small = set(re.findall(r"(?<![\w'-])[a-z][\w-]*", self.text))
         self.names = {t for s in sentences(self.text) for t, first in _caps(s)
                       if t.lower() not in _GENERIC | _OPENERS | set(MONTHS) and not (first and t.lower() in small)}
-        self.names = (self.names | {w for w in rec.get("name", "").split() if w.lower() not in _OPENERS}) - {""}
+        if not rec.get("name", "").startswith(_POST):
+            self.names |= {w for w in rec.get("name", "").split() if w.lower() not in _OPENERS}
+        self.names -= {""}
 
     def has_word(self, tok: str) -> bool:
         low = tok.lower()
@@ -619,6 +644,9 @@ def writer_block(mat: Material, rec: dict) -> str:
     when = (f'The source is {rec["name"]}, published {day}. Say that day ("{day.split(",")[0]}"), never "today", '
             f'"yesterday" or "this week".' if day else
             f'The source is {rec["name"]}. Its date is not known: give no date unless the excerpt states one.')
+    if rec["name"].startswith(_POST):
+        when += (f' Anybody can publish there, so say "{rec["name"]} says" or name its author from the excerpt; never '
+                 f'"{rec["name"].removeprefix(_POST)} reported".')
     return f"""
 NEWS ORDERS (they override every rule above where the two differ):
 - {when}
