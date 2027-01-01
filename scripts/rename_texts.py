@@ -10,6 +10,10 @@ and sent back (videos.update clears what is left out); status, schedule, thumbna
 never sent or never changed. The first item is a trial: it must read back with only the name
 different, or nothing else is touched. Every later item is checked the same way.
 
+Tags alone may come back late or in other upper / lower case. They are read again for about a
+minute; if only the name is still missing, the item is TAGS LATE and the run goes on. It is read
+once more at the end. A lost tag, or five items that stay TAGS LATE, stops the run.
+
 Left alone on purpose: every web address (the site and the repo still live at /AI-PULSE) and
 "AI pulse" / "ai pulse" in running text, which is ordinary language.
 
@@ -43,6 +47,12 @@ UPDATE_UNITS = 50
 MAX_UNITS = 4900
 TRIES, WAIT_S = 4, 3          # a fresh update can read back stale for a moment
 MAX_FAILED = 3
+TAG_WAITS = (2, 4, 8, 16, 30)  # seconds between reads while only the tags differ: 60 together
+LATE = "TAGS LATE"
+LATE_STOP = 5                 # so many still late: the cause is not a delay
+# most reads one more item can cost: one before the update, the read-backs of `settle`, and
+# reading the late items again twice (at LATE_STOP of them, and at the end)
+ITEM_READS = 1 + (TRIES - 2) + (len(TAG_WAITS) + 1) + 2 * LATE_STOP
 
 URL = re.compile(r"(?:https?://|www\.)\S+|\b[\w.-]+\.(?:io|com|org|net|dev)/\S*", re.I)
 ANY_OLD = re.compile(r"ai[\s\-_]*pulse", re.I)
@@ -128,19 +138,34 @@ def body_for(item: dict, new: dict) -> tuple[dict, str] | None:
     return body, "snippet"
 
 
-def view(item: dict) -> dict:
-    """What a read-back is compared on. Tag order is not ours to keep."""
+def tag_key(tag: str) -> str:
+    return " ".join(tag.split()).casefold()
+
+
+def tags_gap(before: dict, new: dict, got: dict) -> tuple[list, list, list]:
+    """(missing, extra, lost): tags that should be there, tags that should not, and those of the
+    missing ones that were there before the change and are not the name."""
+    old, want, have = ({tag_key(t): t for t in x["snippet"].get("tags") or []}
+                       for x in (before, new, got))
+    missing = [t for k, t in want.items() if k not in have]
+    extra = [t for k, t in have.items() if k not in want]
+    return missing, extra, [t for t in missing if tag_key(t) in old]
+
+
+def view(item: dict, exact_tags: bool = False) -> dict:
+    """What a read-back is compared on. Tag order, case and spacing are not ours to keep."""
     sn, st = item.get("snippet") or {}, item.get("status") or {}
     out = {k: sn.get(k) for k in KEEP if k != "tags"}
-    out["tags"] = sorted(sn.get("tags") or [])
+    tags = sn.get("tags") or []
+    out["tags"] = sorted(tags) if exact_tags else sorted({tag_key(t) for t in tags})
     out["thumbnails"] = sorted(sn.get("thumbnails") or {})
     out["localizations"] = item.get("localizations") or {}
     out.update({"status." + k: st.get(k) for k in STATUS_KEEP})
     return out
 
 
-def differences(want: dict, got: dict) -> list:
-    a, b = view(want), view(got)
+def differences(want: dict, got: dict, exact_tags: bool = False) -> list:
+    a, b = view(want, exact_tags), view(got, exact_tags)
     return [k for k in a if a[k] != b[k]]
 
 
@@ -244,13 +269,72 @@ def label(row: dict) -> str:
     return f"{row['kind']} {row['id']}" if row["public"] else "an item that is not public"
 
 
+def read_back(client: Client, kind: str, new: dict, row: dict) -> None:
+    row["after"] = client.read(kind, row["id"])
+    row["public"] = row["public"] and is_public(row["after"])
+    row["differs"] = differences(new, row["after"])
+
+
+def settle(client: Client, kind: str, new: dict, row: dict, sleep) -> None:
+    """Read back until it is right. Only tags differ: TAG_WAITS. Anything else: TRIES - 1 reads."""
+    waits, other = iter(TAG_WAITS), 0
+    while True:
+        read_back(client, kind, new, row)
+        if not row["differs"]:
+            return
+        if row["differs"] == ["tags"]:
+            wait = next(waits, None)
+        else:
+            other += 1
+            wait = WAIT_S if other < TRIES - 1 else None
+        if wait is None:
+            return
+        sleep(wait)
+
+
+def judge(row: dict, new: dict) -> bool:
+    """Set the state from the last read-back. False = real damage, the run must stop."""
+    row["state"] = "FAILED"
+    if row["differs"] and row["differs"] != ["tags"]:
+        print(f"  {label(row)} READS BACK DIFFERENT in {row['differs']}\nSTOP")
+        return False
+    row["missing"], row["extra"], lost = tags_gap(row["before"], new, row["after"])
+    if lost:
+        print(f"  {label(row)} LOST TAGS {lost if row['public'] else len(lost)}\nSTOP")
+        return False
+    row["state"] = LATE if row["differs"] else "CHANGED"
+    return True
+
+
+def recheck(client: Client, late: list, result: dict) -> bool:
+    """Read the TAGS LATE items once more; the ones that are right now leave `late`."""
+    for entry in list(late):
+        kind, row, new = entry
+        try:
+            read_back(client, kind, new, row)
+        except Exception as e:  # noqa: BLE001: not read means still late
+            row["error"] = f"{type(e).__name__} {http_status(e)}"
+            print(f"  {label(row)} still {LATE}, reading it FAILED {row['error']}")
+            if http_status(e) in (401, 403, 429):
+                print("STOP: nothing else is touched")
+                return False
+            continue
+        if not judge(row, new):
+            return False
+        if row["state"] == "CHANGED":
+            late.remove(entry)
+            result["changed"] += 1
+            print(f"  {label(row)} tags are right now")
+    return True
+
+
 def apply(client: Client, todo: list, result: dict, max_units: int, limit: int = 0,
           sleep=time.sleep, save=lambda: None) -> bool:
     """Change `todo` in order. True = every item tried is right. Stops at the unit limit.
     `save` runs before each update too, so the old text is on disk before it is replaced."""
-    failed = 0
+    failed, late = 0, []
     for n, (kind, item, new, body, parts) in enumerate(todo):
-        if (limit and n >= limit) or client.units + UPDATE_UNITS + TRIES > max_units:
+        if (limit and n >= limit) or client.units + UPDATE_UNITS + ITEM_READS > max_units:
             break
         row = {"kind": kind, "id": item["id"], "public": is_public(item), "before": item,
                "state": "FAILED"}
@@ -259,19 +343,13 @@ def apply(client: Client, todo: list, result: dict, max_units: int, limit: int =
             # the text may have been edited since the list was read: never send an old copy back
             fresh = client.read(kind, item["id"])
             row["public"] = row["public"] and is_public(fresh)
-            if differences(item, fresh):
+            if differences(item, fresh, exact_tags=True):
                 row["state"] = "SKIPPED: changed since it was read"
                 print(f"  {label(row)} {row['state']}")
                 continue
             save()
             client.update(kind, body, parts)
-            for _ in range(TRIES - 1):
-                row["after"] = client.read(kind, item["id"])
-                row["public"] = row["public"] and is_public(row["after"])
-                row["differs"] = differences(new, row["after"])
-                if not row["differs"]:
-                    break
-                sleep(WAIT_S)
+            settle(client, kind, new, row, sleep)
         except Exception as e:  # noqa: BLE001: reported, and the run decides below
             row["error"] = f"{type(e).__name__} {http_status(e)}"
             print(f"  {label(row)} FAILED {row['error']}")
@@ -280,14 +358,24 @@ def apply(client: Client, todo: list, result: dict, max_units: int, limit: int =
                 print("STOP: nothing else is touched")
                 return False
             continue
-        if row["differs"]:
-            print(f"  {label(row)} READS BACK DIFFERENT in {row['differs']}\nSTOP")
+        if not judge(row, new):
             return False
-        row["state"] = "CHANGED"
+        if row["state"] == LATE:
+            late.append((kind, row, new))
+            save()
+            tags = f": missing {row['missing']}, extra {row['extra']}" if row["public"] else ""
+            print(f"  {label(row)} {LATE}{tags}")
+            if len(late) >= LATE_STOP:
+                if not recheck(client, late, result):
+                    return False
+                if len(late) >= LATE_STOP:
+                    print(f"STOP: {len(late)} items are still {LATE}, so the cause is not a delay")
+                    return False
+            continue
         result["changed"] += 1
         save()
         print(f"  {label(row)} changed, read back: only the name differs")
-    return not failed
+    return recheck(client, late, result) and not failed
 
 
 def main(argv=None, client=None) -> int:
@@ -339,6 +427,9 @@ def main(argv=None, client=None) -> int:
         ok = apply(client, todo, result, a.max_units, a.limit, save=save)
         print(f"changed {result['changed']} of {len(todo)}, left {len(todo) - result['changed']}, "
               f"{client.units} units used")
+        late = sum(row["state"] == LATE for row in result["items"])
+        if late:
+            print(f"{late} items are still {LATE}")
         if ok and result["changed"] < len(todo):
             print("Run it again tomorrow for the rest (the daily quota is new at midnight Pacific).")
     else:
