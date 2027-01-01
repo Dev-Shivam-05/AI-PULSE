@@ -57,7 +57,8 @@ class _RenameClient:
             raise _RenameHttpError(self.error)
         self.sent.append((kind, body, parts))
         it = self.store[body["id"]]
-        it["snippet"] = {"thumbnails": it["snippet"].get("thumbnails"), **body["snippet"]}
+        it["snippet"] = {"thumbnails": it["snippet"].get("thumbnails"),
+                         **copy.deepcopy(body["snippet"])}
         if "en" in (it.get("localizations") or {}):
             it["localizations"]["en"] = {k: body["snippet"][k] for k in ("title", "description")}
         if self.spoil:
@@ -125,8 +126,10 @@ def test_a_wrong_read_back_stops_before_the_second_item(tmp_path):
     c = _RenameClient([_rename_video("v1"), _rename_video("v2")], spoil=spoil)
     todo = rt.plan([], c.videos)
     res = {"items": [], "changed": 0}
-    assert rt.apply(c, todo, res, 4900, sleep=lambda s: None) is False
+    waits = []
+    assert rt.apply(c, todo, res, 4900, sleep=waits.append) is False
     assert len(c.sent) == 1 and res["items"][0]["differs"] == ["status.privacyStatus"]
+    assert sum(waits) <= 9                     # the long wait is for tags only
 
 
 @pytest.mark.parametrize("status", [401, 403, 429])
@@ -150,6 +153,10 @@ def test_a_text_edited_meanwhile_is_not_overwritten():
     res = {"items": [], "changed": 0}
     rt.apply(c, todo, res, 4900, sleep=lambda s: None)
     assert not c.sent and res["items"][0]["state"].startswith("SKIPPED")
+    c.store["v1"] = copy.deepcopy(c.videos[0])              # a tag's case edited by hand counts too
+    c.store["v1"]["snippet"]["tags"][0] = "AI News"
+    rt.apply(c, todo, res, 4900, sleep=lambda s: None)
+    assert not c.sent and res["items"][1]["state"].startswith("SKIPPED")
 
 
 def test_a_translation_is_sent_only_when_it_changes():
@@ -200,3 +207,103 @@ def test_a_failed_listing_prints_no_ids(tmp_path, capsys):
     c.everything = boom
     assert rt.main(["--out", str(tmp_path / "r.json")], client=c) == 1
     assert "SECRET" not in capsys.readouterr().out
+
+
+class _RenameLateClient(_RenameClient):
+    """Tags of an updated video read back as they were for the next `late[id]` reads."""
+
+    def __init__(self, videos, late, **kw):
+        super().__init__(videos, **kw)
+        self.late, self.old = dict(late), {}
+
+    def update(self, kind, body, parts):
+        self.old[body["id"]] = list(self.store[body["id"]]["snippet"]["tags"])
+        super().update(kind, body, parts)
+
+    def read(self, kind, item_id):
+        it = super().read(kind, item_id)
+        if item_id in self.old and self.late.get(item_id, 0) > 0:
+            self.late[item_id] -= 1
+            it["snippet"]["tags"] = self.old[item_id]
+        return it
+
+
+def _rename_apply(c, max_units=4900):
+    res, waits = {"items": [], "changed": 0}, []
+    ok = rt.apply(c, rt.plan([], copy.deepcopy(c.videos)), res, max_units, sleep=waits.append)
+    return ok, res, [i["state"] for i in res["items"]], waits
+
+
+ALWAYS = 10 ** 6
+
+
+def test_stale_tags_that_become_right_are_waited_for():
+    c = _RenameLateClient([_rename_video("v1"), _rename_video("v2")], {"v1": 5})
+    ok, res, states, waits = _rename_apply(c)
+    assert ok and states == ["CHANGED", "CHANGED"] and res["changed"] == 2
+    assert waits == sorted(waits) and len(set(waits)) == 5 and 50 <= sum(waits) <= 70
+    assert c.units == 2 * (50 + 1 + 1) + 5
+
+
+def test_tags_in_another_spelling_are_right():
+    def spoil(it):
+        it["snippet"]["tags"] = ["Tool  Dojo ", "AI News"]
+    ok, res, states, waits = _rename_apply(_RenameClient([_rename_video("v1")], spoil=spoil))
+    assert ok and states == ["CHANGED"] and not waits
+
+
+def test_tags_late_to_the_end_do_not_stop_the_run(capsys, tmp_path, monkeypatch):
+    c = _RenameLateClient([_rename_video("v1"), _rename_video("v2")], {"v1": ALWAYS})
+    monkeypatch.setattr(rt.time, "sleep", lambda s: None)
+    monkeypatch.setattr(rt.apply, "__defaults__", (0, lambda s: None, lambda: None))
+    code, r = _rename_run(c, tmp_path, "--apply")
+    out = capsys.readouterr().out
+    assert code == 0 and [i["state"] for i in r["items"]] == ["TAGS LATE", "CHANGED"]
+    assert "video v1 TAGS LATE: missing ['tool dojo'], extra ['ai pulse']" in out
+    assert r["changed"] == 1 and "1 items are still TAGS LATE" in out
+
+
+def test_late_tags_that_are_right_at_the_end_are_changed():
+    c = _RenameLateClient([_rename_video("v1"), _rename_video("v2")], {"v1": 6})
+    ok, res, states, _ = _rename_apply(c)
+    assert ok and states == ["CHANGED", "CHANGED"] and res["changed"] == 2
+
+
+def test_late_tags_of_an_item_that_is_not_public_are_not_printed(capsys):
+    c = _RenameLateClient([_rename_video("SECRET", tags=["SECRET", "ai pulse"],
+                                         privacyStatus="unlisted")], {"SECRET": ALWAYS})
+    _rename_apply(c)
+    out = capsys.readouterr().out
+    assert "an item that is not public TAGS LATE" in out
+    assert not any(t in out for t in ("SECRET", "missing", "ai pulse"))
+
+
+@pytest.mark.parametrize("public", [True, False])
+def test_a_lost_tag_stops_the_run_and_is_named(capsys, public):
+    def spoil(it):
+        it["snippet"]["tags"].remove("ai news")
+    kw = {} if public else {"privacyStatus": "private"}
+    c = _RenameClient([_rename_video("v1", **kw), _rename_video("v2")], spoil=spoil)
+    ok, res, states, _ = _rename_apply(c)
+    assert not ok and len(c.sent) == 1 and states == ["FAILED"]
+    assert ("v1 LOST TAGS ['ai news']" if public else "not public LOST TAGS 1") in capsys.readouterr().out
+
+
+def test_five_items_that_stay_late_stop_the_run(capsys):
+    videos = [_rename_video(f"v{i}") for i in range(7)]
+    ok, res, states, _ = _rename_apply(_RenameLateClient(videos, {v["id"]: ALWAYS for v in videos}))
+    assert not ok and states == ["TAGS LATE"] * 5
+    assert "STOP: 5 items are still TAGS LATE" in capsys.readouterr().out
+    # one of the five is right on the re-read: four are late, so the run goes on
+    late = {f"v{i}": ALWAYS for i in range(1, 5)} | {"v0": 6}
+    ok, res, states, _ = _rename_apply(_RenameLateClient(videos, late))
+    assert ok and len(states) == 7 and states.count("TAGS LATE") == 4 and res["changed"] == 3
+
+
+def test_the_unit_limit_holds_with_the_extra_reads():
+    videos = [_rename_video(f"v{i}") for i in range(7)]
+    for limit in range(150, 480):
+        late = {f"v{i}": ALWAYS for i in range(1, 5)} | {"v0": 6}
+        c = _RenameLateClient(videos, late)
+        ok, res, states, _ = _rename_apply(c, limit)
+        assert ok and c.units <= limit and "TAGS LATE" in states and 1 < len(states) <= 7
