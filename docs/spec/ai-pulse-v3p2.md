@@ -258,6 +258,11 @@ interval. Not run live (no token locally) — the args are tested.
 - **Source-pinning tests move with code.** `inspect.getsource(ap.run)` and the `_fall_back`
   count broke when the render block moved to `_render_longform`; update them with the move.
 
+- **1 Jan 2027: Pilot A is switched off (`pilot_a: false`).** From 14 to 31 Dec its opening contract stopped 11 tool videos
+  (`OPENING_BLOCKED` in `state/runs.jsonl`) and let 1 through. The 10 stopped days were filled by 6 evergreen and 4 news videos;
+  all-time long-form median views: tool about 117, evergreen about 5. At least two of the 11 had passed every other gate; some
+  of the rest may still be stopped by the fact check. The frozen design in `state/pilot_a.json` stays. Check on 8 and 15 Jan.
+
 ## Owner steps
 
 - None required to ship: all three switches are on in `config.json`. To pause the pilot, set
