@@ -93,6 +93,12 @@ def sentences(text: str) -> list[str]:
 
 
 # --------------------------------------------------------------- the fetched page's own record
+# Publishers of our own feeds (intelligence/sources.py AI_FEEDS) whose pages may not name themselves.
+PUBLISHERS = {"huggingface.co": "Hugging Face", "openai.com": "OpenAI", "anthropic.com": "Anthropic",
+              "blog.google": "Google", "bair.berkeley.edu": "Berkeley AI Research", "theverge.com": "The Verge",
+              "venturebeat.com": "VentureBeat", "techcrunch.com": "TechCrunch", "arxiv.org": "arXiv"}
+
+
 def page_meta(page: str) -> dict:
     """{"site", "date"} of an HTML page: who publishes it and on which day, "" when it does not say."""
     def meta(*names) -> str:
@@ -132,7 +138,7 @@ def record(item: dict, meta: dict | None = None) -> dict:
         from factverse.intelligence import signal_engine
         when = signal_engine._parse_dt(str(item.get("published") or ""))
         day = when.date().isoformat() if when else ""
-    return {"name": str(meta.get("site") or host)[:60], "url": url, "date": day,
+    return {"name": str(meta.get("site") or PUBLISHERS.get(host) or host)[:60], "url": url, "date": day,
             "headline": str(item.get("title") or "")[:200], "feed": str(item.get("source") or "")[:60]}
 
 
@@ -208,7 +214,7 @@ def dates(text: str) -> list[tuple]:
 _NW = "|".join([*_UNITS, *_TENS, "hundred", "thousand", "million", "billion", "trillion"])
 _NUMBERS = re.compile(
     r"(?<![\w.-])(?P<cur>[$€£] ?)?(?P<dig>\d+(?:\.\d+)?)(?:\s?(?P<suf>[KMB])\b|[- ](?P<sc>hundred|thousand|million|billion|trillion)\b)?"
-    rf"|\b(?P<words>(?:an? (?=hundred|thousand|million|billion|trillion))?(?:{_NW})(?:(?:[- ]| and )(?:{_NW}))*)\b", re.I)
+    rf"|\b(?P<words>(?:half a (?=million|billion|trillion)|an? (?=hundred|thousand|million|billion|trillion))?(?:{_NW})(?:(?:[- ]| and )(?:{_NW}))*)\b", re.I)
 _TAIL = re.compile(r"\s?(?:(?P<pct>%)|(?P<usd>dollars?|euros?|pounds?)\b)", re.I)
 
 
@@ -216,7 +222,9 @@ def _word_value(raw: str) -> float:
     total = cur = 0.0
     for w in re.split(r"[\s-]+", raw.lower()):
         if w in ("a", "an"):
-            cur = 1
+            cur = cur or 1
+        elif w == "half":
+            cur = 0.5
         elif w in _UNITS:
             cur += _UNITS[w]
         elif w in _TENS:
@@ -286,7 +294,7 @@ def _caps(sentence: str) -> list[tuple]:
     """[(token, is_first)] for the capitalised tokens; the first word after a colon, dash or opening quote
     is a first word too."""
     out = []
-    for m in re.finditer(r"[A-Za-z][\w'+./&-]*", sentence):
+    for m in re.finditer(r"(?<!\w)[A-Za-z][\w'+./&-]*", sentence):       # not the D of "3D"
         tok = re.sub(r"(?:'s|'|[./&-]+)$", "", m.group(0))
         if re.search(r"[A-Z]", tok):
             out.append((tok, not re.search(r"\w", re.split(r"[:;\"(]|\s[-–—]\s|—|\.\.\.|…", sentence[:m.start()])[-1])))

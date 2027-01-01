@@ -214,6 +214,7 @@ def test_a_name_date_number_or_quote_the_page_does_not_hold_is_refused(ns_page, 
     "Eighty-five percent of the attempts were not blocked.",
     "The Daily Circuit published this on December 23rd, 2026.",
     "Wednesday's report names two sides and one open question.",
+    "The 3D view came from Halvard Institute.",
     "Dr. Castellan spoke for Norvane Labs.",
     'Castellan said "we learned a great deal from this report".',
 ])
@@ -251,6 +252,13 @@ def test_a_hacker_news_date_is_not_the_articles_date():
     hn = {"title": "T", "url": "https://www.example.test/a", "source": "hackernews", "published": "2026-12-30T10:00:00Z"}
     assert ns.record(hn, {}) ["date"] == "" and ns.record(hn, {})["name"] == "example.test"
     assert ns.record(ITEM, {})["date"] == "2026-12-23"                      # the publisher's own feed
+    hf = {"title": "T", "url": "https://huggingface.co/blog/x", "source": "blog/huggingface", "published": ""}
+    assert ns.record(hf, {"site": "", "date": ""})["name"] == "Hugging Face"   # its pages carry no site name
+
+
+def test_half_a_million_is_a_number():
+    from factverse import named_sources as ns
+    assert [n[0] for n in ns.numbers("half a million users, a million more, 1.5 million")] == [5e5, 1e6, 1.5e6]
 
 
 def test_the_fact_check_reads_the_day_the_writer_was_told_to_say(ns_page):
