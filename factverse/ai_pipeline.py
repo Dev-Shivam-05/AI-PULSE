@@ -123,8 +123,12 @@ def mark_failed(title: str) -> None:
     _write_json(FAILED_TOPICS, fails)
 
 
+def _fail_count(title: str) -> int:
+    return _read_json(FAILED_TOPICS, {}).get(_fail_key(title), 0)
+
+
 def too_many_failures(title: str) -> bool:
-    return _read_json(FAILED_TOPICS, {}).get(_fail_key(title), 0) >= 2
+    return _fail_count(title) >= 2
 
 
 # The safety answers of this run that no ledger row has yet (order 1223-YTSAFE).
@@ -2224,6 +2228,10 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         if viral_hint and viral_hint[0] in order:
             order.remove(viral_hint[0])
             order.insert(0, viral_hint[0])
+        # order 0101-YTNEWS: a story that already failed goes behind the untried ones. A gate blocks
+        # AFTER this function returned its script, and one failure does not take a story off the
+        # list: on 2026-12-29 the same story was written and blocked twice (ledger rows 394, 395).
+        order.sort(key=lambda c: _fail_count(c["title"]))
         tried = skipped = 0
         for cand in order:
             if tried == 3:
@@ -2586,7 +2594,7 @@ def already_published_today() -> bool:
 
 
 def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
-                     tool_on: bool) -> str | None:
+                     tool_on: bool, story_left: bool = False) -> str | None:
     """What a gate-blocked run re-runs as (v3-B.1 decision 2), or None to stop.
 
     An owner-forced run (a dispatch or CLI format) never falls back — that is
@@ -2594,6 +2602,9 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
     fallback itself may drop to evergreen once. `fmt` is the script's own format
     (re-bound after build_script), so a tool request that already became an
     evergreen script is not tried as evergreen a second time.
+
+    order 0101-YTNEWS: while an untried story of the day is left (`story_left`), a blocked story or
+    tool video is followed by that story, before any evergreen topic.
     """
     if force_format and not fallback:
         return None
@@ -2605,6 +2616,8 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
         return "tool"
     if fmt == "evergreen":
         return None
+    if story_left and fmt in ("news", "tool"):
+        return "news"
     if fallback or fmt == "tool" or not tool_on:
         return "evergreen"
     return "tool"
@@ -2614,22 +2627,33 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
 # look like news to _fallback_format, which re-runs it as evergreen again. On 09-29
 # and 09-30 that chain published on attempt 3; nothing but the 90-minute CI kill
 # bounded it, and a kill in the post-upload zone is the double-publish window.
-MAX_DAY_ATTEMPTS = 3
+# order 0101-YTNEWS: 3 -> 4, so tool -> story -> next story still leaves one attempt for the
+# evergreen. A story is blocked before its render (31 s between rows 394 and 395), so the
+# extra attempt costs seconds, not a render.
+MAX_DAY_ATTEMPTS = 4
 
 # v3-M.1 row 16: the first attempt's ranked signals, for shadow.after_run. A list
 # mutated in place, because under `python -m` this module runs as __main__.
 LAST_RANKED: list = []
 
 
+def _untried_story() -> bool:
+    """True when today's list still holds a news story that has never failed."""
+    return any(not _is_project(c) and _fail_count(c.get("title", "")) == 0
+               for c in news_candidates(LAST_RANKED))
+
+
 def _fall_back(publish: bool, fmt: str, force_format: str | None, fallback: bool,
                attempt: int = 1):
-    nxt = _fallback_format(fmt, force_format, fallback, fv.flag("tool_format", False))
+    # the last attempt of the day is the evergreen's, so two blocked stories never cost the day
+    story_left = attempt < MAX_DAY_ATTEMPTS - 1 and _untried_story()
+    nxt = _fallback_format(fmt, force_format, fallback, fv.flag("tool_format", False), story_left)
     if not nxt:
         return None
     if attempt >= MAX_DAY_ATTEMPTS:
         print(f"  🛑 {MAX_DAY_ATTEMPTS} attempts today — publishing nothing.")
         return None
-    what = "a tool video" if nxt == "tool" else "an evergreen explainer"
+    what = {"tool": "a tool video", "news": "the next story of the day"}.get(nxt, "an evergreen explainer")
     print(f"  ↪️  Falling back to {what} — a blocked story must not cost the day.")
     return run(publish=publish, force_format=nxt, fallback=True, attempt=attempt + 1)
 
