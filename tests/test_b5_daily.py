@@ -338,7 +338,7 @@ def test_b5_kill_switch_is_in_both_configs():
     for name in ("config.json", "config.example.json"):
         cfg = json.loads((ROOT / name).read_text(encoding="utf-8"))
         assert cfg.get("lane_mix_v2") is True, name
-    assert ap.MAX_DAY_ATTEMPTS == 3                      # the fallback chain is untouched
+    assert ap.MAX_DAY_ATTEMPTS == 4                      # 0101-YTNEWS: one more, for the next story
 
 
 # =============================================================== 3. evergreen subjects

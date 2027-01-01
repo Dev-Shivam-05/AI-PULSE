@@ -62,6 +62,7 @@ from factverse import gates
 from factverse import evidence
 from factverse import learn
 from factverse import memory
+from factverse import named_sources
 from factverse import l2
 from factverse import opening
 from factverse import pilot
@@ -123,8 +124,12 @@ def mark_failed(title: str) -> None:
     _write_json(FAILED_TOPICS, fails)
 
 
+def _fail_count(title: str) -> int:
+    return _read_json(FAILED_TOPICS, {}).get(_fail_key(title), 0)
+
+
 def too_many_failures(title: str) -> bool:
-    return _read_json(FAILED_TOPICS, {}).get(_fail_key(title), 0) >= 2
+    return _fail_count(title) >= 2
 
 
 # The safety answers of this run that no ledger row has yet (order 1223-YTSAFE).
@@ -150,6 +155,11 @@ def record_run(**fields) -> None:
 
 
 # --------------------------------------------------------------- grounding
+# order 0101-YTNEWS: publisher and publish day of each page fetch_text read, {url: {"site", "date"}}.
+# fetch_text strips the markup they live in; a second request for them could answer differently.
+PAGE_META: dict = {}
+
+
 def fetch_text(url: str, limit: int = 4000) -> str:
     """Best-effort fetch of a page as readable plain text (grounds the script)."""
     if not url:
@@ -160,6 +170,7 @@ def fetch_text(url: str, limit: int = 4000) -> str:
         if r.status_code != 200 or ("html" not in ctype and "text" not in ctype):
             return ""
         t = r.text
+        PAGE_META[url] = named_sources.page_meta(t)
         t = re.sub(r"(?is)<(script|style|nav|footer|header|noscript|form|aside).*?</\1>", " ", t)
         t = re.sub(r"(?s)<[^>]+>", " ", t)
         t = html.unescape(t)
@@ -466,8 +477,11 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     # follow-up rule — a planted one would forge search demand into the ledger.
     # v3-P.2: "pilot" (the Pilot A slot) and "query_map" are run()'s too — a planted
     # slot would put a video into an experiment arm nobody drew for it.
+    # 0101-YTNEWS: "story_source" (publisher, URL, day of the fetched page) is script_news' — a planted
+    # one would let the model license its own names and dates. The same values on a scene are only
+    # ever written by named_sources.stamp, so the rebuild below drops what the model put there.
     for planted in ("receipts", "cheat_sheet", "debate", "verified_facts", "evidence",
-                    "followup", "pilot", "query_map"):
+                    "followup", "pilot", "query_map", "story_source", "topic_question"):
         s.pop(planted, None)
     # read the per-scene "filter" marker BEFORE the rebuild below strips it
     had_filter = any(sc.get("filter") for sc in s["scenes"])
@@ -704,10 +718,15 @@ Return ONLY JSON, every story included, best first:
 
 
 # --------------------------------------------------------------- format: news
+# 0101-YTNEWS: 4000 cut the sample article of this order before its last third, where its 3% and 45%
+# figures stand. gates.fact_check reads 12,000, so the checker still sees all of it.
+NEWS_FETCH = 6000
+
+
 def script_news(item: dict, viral_hint: tuple | None = None,
                 hook_pattern: str | None = None) -> dict | None:
     title, source, url = item["title"], item["source"], item.get("url", "")
-    grounding = fetch_text(url)
+    grounding = fetch_text(url, limit=NEWS_FETCH)
     # A news video CLAIMS a source. With grounding this thin every accuracy gate
     # passes for free — verbatim_overlap scores 0.0, gates.fact_check skips below
     # its own floor, verify_synthesis has nothing to compare — and the confidence
@@ -717,6 +736,8 @@ def script_news(item: dict, viral_hint: tuple | None = None,
     if len(grounding) < gates.FACTCHECK_MIN_CHARS:
         print(f"     ↻ grounding too thin ({len(grounding)} chars) — trying the next story.")
         return None
+    rec = named_sources.record(item, PAGE_META.get(url))
+    mat = named_sources.Material(grounding, rec)
     hook_block = ""
     if hook_pattern in gates.HOOK_PATTERN_PROMPTS:
         hook_block = (f"\nHOOK STRUCTURE (rotates daily so openings never repeat): "
@@ -753,22 +774,81 @@ FORMAT — TWO-VOICE NARRATION:
 YouTube channel. Write an ENGAGING but strictly ACCURATE explainer on this real development.
 
 HEADLINE: {title}
-SOURCE: {source}  ({url})
+SOURCE: {rec["name"] or source}  ({url})
 {ground_block}{angle_block}{dialogue_block}{hook_block}{channel_memory.prompt_block('news')}
 ACCURACY RULES:
-- Attribute uncertain claims ("according to {source}"). Never invent numbers or quotes.
+- Attribute uncertain claims ("according to {rec["name"] or source}"). Never invent numbers or quotes.
 - Spend at least a third of the video on WHY THIS MATTERS to a curious general-tech viewer:
   what changes for their job, money, phone, or daily life. That analysis is YOUR added value.
 {_RETENTION_RULES}
 {_VISUAL_RULES}
 
-{_output_contract("14-18", "55-80")}"""
+{_output_contract("14-18", "55-80")}
+{named_sources.writer_block(mat, rec)}"""
     s = llm.generate_json(prompt, max_tokens=8192)
     s = _validate_script(s, title, url)
     if s:
-        s["grounding"] = grounding
-        s["format"] = "news"
+        s.update(grounding=grounding, format="news", story_source=rec)
+        s = _news_repair(named_sources.stamp(s))
     return s
+
+
+def _news_faults(script: dict) -> list[str]:
+    """What the news orders ask and the script lacks, and "copied" when the copy gate of run() would block it."""
+    over = verbatim_overlap(" . . . ".join(sc["narration"] for sc in script["scenes"]),
+                            script.get("grounding", "")) > MAX_OVERLAP
+    return (["copied"] if over else []) + named_sources.lint(script)
+
+
+def _news_repair(script: dict) -> dict | None:
+    """0101-YTNEWS: up to LINT_FIX_PASSES repairs (the tool lane's number) for what the news orders ask and
+    the script lacks, each kept only when it leaves fewer faults; then the floor.
+    Only the floor can refuse a script (None): form never costs the day, an invented fact does."""
+    try:
+        mat = named_sources.material(script)
+
+        def faults(s):
+            return _news_faults(s), [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
+                                           for b in named_sources.refused(t, mat)]
+        for n in range(1, LINT_FIX_PASSES + 1):
+            codes, bad = faults(script)
+            if not (codes or bad):
+                break
+            print(f"  ✍️  News script: missing {codes}, not in the source {bad[:6]} — repair {n}/{LINT_FIX_PASSES}")
+            fixed = _validate_script(llm.generate_json(named_sources.fix_prompt(script, codes, bad),
+                                                       max_tokens=8192, temperature=0.3),
+                                     script["title"], script.get("source_url", ""))
+            if fixed:
+                _carry_over(script, fixed)
+                left = faults(fixed)
+                # a copied script is blocked later whatever else is right in it, so that fault weighs first
+                if ("copied" in left[0], len(left[0]) + len(left[1])) < ("copied" in codes, len(codes) + len(bad)):
+                    script = fixed
+    except Exception as e:  # noqa: BLE001
+        print(f"   ⚠️ news repair skipped: {type(e).__name__}: {e}")
+    return script if _news_floor(script) else None
+
+
+def _news_floor(script: dict) -> bool:
+    """Take out every sentence with a name, date, number or quote the fetched page does not hold. False
+    when too little is left to be a video. True and untouched for a script without a story source."""
+    if not isinstance(script.get("story_source"), dict):
+        return True
+    try:
+        gone = named_sources.enforce(script)
+    except Exception as e:  # noqa: BLE001 - unchecked is not checked: the next story, never this one
+        print(f"  🛑 SOURCE GATE could not read the script: {type(e).__name__}: {e}")
+        return False
+    if gone:
+        print(f"  ✂️ Not in the source, sentence removed: {gone[:8]}")
+    words = sum(len(sc["narration"].split()) for sc in script["scenes"])
+    if len(script["scenes"]) >= 5 and words >= NEWS_FLOOR_WORDS:
+        return True
+    print(f"  🛑 SOURCE GATE: {len(script['scenes'])} scenes and {words} words are left.")
+    return False
+
+
+NEWS_FLOOR_WORDS = 500          # the floor the critique and tighten passes already use for a gutted script
 
 
 # --------------------------------------------------------------- format: tool
@@ -1200,7 +1280,7 @@ stay accurate and interesting for at least a year (no ephemeral version-number n
 topics with a built-in curiosity gap and real search volume.
 
 Return ONLY JSON: {{"topics":[{{"title_idea":"...","search_question":"the exact question people
-type","angle":"1-2 sentences on the unique take"{phrase_field}}}]}}"""
+type, as one plain question: no number, no year, no company or product name, no best / top / better / vs","angle":"1-2 sentences on the unique take"{phrase_field}}}]}}"""
     d = llm.generate_json(prompt)
     if not d or not d.get("topics"):
         return None
@@ -1251,6 +1331,7 @@ TIMELESSNESS RULES:
     if s:
         s["grounding"] = ""
         s["format"] = "evergreen"
+        s["topic_question"] = str(topic.get("search_question") or "")[:200]
     return s
 
 
@@ -1391,14 +1472,42 @@ _CARRY = ("format", "grounding", "roundup_items", "signal_title", "synthesis_cla
           # reset them to empty; "followup" is run()'s and is popped in _validate_script
           "question_answered", "questions_open", "followup",
           # v3-R D11: the one-line answer — description line 1 and the channel comment
-          "answer_line")
+          "answer_line",
+          "story_source",    # 0101-YTNEWS: the fetched page's record (popped by _validate_script)
+          "topic_question")  # 0101-YTNEWS: what an evergreen was chosen to answer (popped too)
 
 
 def _carry_over(src: dict, dst: dict) -> dict:
     for k in _CARRY:
         if k in src:
             dst[k] = src[k]
-    return dst
+    return named_sources.stamp(dst)     # every pass rebuilt the scenes; each gets its source back
+
+
+def _true_packaging(script: dict) -> None:
+    """0101-YTNEWS: named_sources.packaging, and a title that claims nothing when it cannot be read. Never raises."""
+    try:
+        gone = named_sources.packaging(script)
+    except Exception as e:  # noqa: BLE001 - unchecked is not checked
+        print(f"  ⚠️ packaging not checked: {type(e).__name__}: {e}")
+        gone, script["title"], script["titles"], script["thumb_text"] = ["unreadable"], "AI, Explained", [], ""
+    if gone:
+        print(f"  ✂️ Title or thumbnail without a source: {gone[:6]} -> {script['title']!r} | {script.get('thumb_text')!r}")
+
+
+def _keeps_shape(before: dict, after: dict) -> bool:
+    """0101-YTNEWS: an editor pass on a news script may not lose its dated opening, its question, its
+    numbered points or its callback. True for every other format."""
+    if not isinstance(before.get("story_source"), dict):
+        return True
+    try:
+        lost = set(_news_faults(after)) - set(_news_faults(before))
+    except Exception as e:  # noqa: BLE001 - a check of form never costs the day
+        print(f"   ⚠️ news shape not checked: {type(e).__name__}")
+        return True
+    if lost:
+        print(f"  ↻ Editor pass refused, new fault(s): {sorted(lost)}")
+    return not lost
 
 
 _MAX_DESC = 4000        # spec v3-C #11: YouTube caps at 5000 bytes; our blocks add ~250
@@ -1530,6 +1639,24 @@ def place_description_blocks(script: dict) -> None:
     script["description"] = desc
 
 
+# 0101-YTNEWS: question (1) of the critique and both length passes would undo the news opening.
+_NEWS_EDIT = """THIS IS A NEWS SCRIPT, so question (1) does not apply. Keep: the dated, named fact with its number in
+sentence one, the open question and the preview after it, every "point number ..." with its bridge sentence, the
+return to the opening question in the last scene, and who said what and when. Add no name, date, number or quote.
+Retell in your own words: never more than 6 words in a row from the source outside quotation marks.
+"""
+
+
+def _news_deepen(script: dict) -> str:
+    """The expand pass never saw the source, so "deepen" meant general talk: a sample of this order grew two
+    scenes of it. A news script is deepened with what its page still holds, or stays short."""
+    if not isinstance(script.get("story_source"), dict):
+        return ""
+    return (_NEWS_EDIT + "Deepen ONLY with statements of the SOURCE below that the script has not used yet, each with the "
+            "person or report that made it. No general remarks. If nothing is left, return the script unchanged.\n"
+            f"SOURCE ({script['story_source']['name']}):\n{script.get('grounding', '')}\n")
+
+
 def critique_pass(script: dict) -> dict:
     """One ruthless retention-editor pass. Falls back to the original on any failure."""
     try:
@@ -1544,7 +1671,7 @@ can do or what changes, no hype words)? (5) is thumb_text declarative, 2-4 words
 mark, and does it contain one number from the source/verified facts or the word FREE?
 (6) does ANY scene restate a point an earlier scene already made? DELETE it — repetition is the
 #1 retention killer on this channel.
-
+{_NEWS_EDIT if isinstance(script.get("story_source"), dict) else ""}
 Rewrite EVERY weak part. Keep the same JSON schema. CUTTING is welcome (delete repetition and
 filler); never pad. {_KEEP_QUOTES} Keep every visual_query unless the narration changed meaning. Never add facts
 that were not present.
@@ -1560,8 +1687,8 @@ Return ONLY the full corrected JSON (same schema)."""
         # v3: cutting repetition is a WIN (retention is the product); only guard
         # against the editor gutting the script entirely
         if (improved and len(improved["scenes"]) >= max(5, len(script["scenes"]) - 6)
-                and new_words >= max(500, old_words * 0.5)):
-            _carry_over(script, improved)
+                and new_words >= max(500, old_words * 0.5)
+                and _keeps_shape(script, _carry_over(script, improved))):
             print("  ✍️  Critique pass applied.")
             return improved
     except Exception as e:
@@ -1623,7 +1750,7 @@ target watch time). Expand it by DEEPENING scenes (real examples, mechanisms, im
 padding. {_KEEP_QUOTES} Keep the same JSON schema, hooks, and visual_query values; add 2-4 new scenes with fresh
 visual_query values where depth is missing. New scenes go BEFORE the final scene: the final scene
 (takeaway, question, subscribe) stays last and unchanged. Never invent numbers.
-
+{_news_deepen(script)}
 SCRIPT:
 {json.dumps({k: script[k] for k in ('title', 'thumb_text', 'description', 'tags', 'scenes')}, ensure_ascii=False)}
 
@@ -1632,8 +1759,7 @@ Return ONLY the full expanded JSON (same schema)."""
         bigger = _validate_script(bigger, script["title"], script.get("source_url", ""))
         if bigger:
             new_words = sum(len(sc["narration"].split()) for sc in bigger["scenes"])
-            if new_words > words:
-                _carry_over(script, bigger)
+            if new_words > words and _keeps_shape(script, _carry_over(script, bigger)):
                 print(f"  ✍️  Expanded {words} -> {new_words} words.")
                 return closing_last(bigger)
     except Exception as e:
@@ -1655,7 +1781,7 @@ down by deleting scenes that restate an earlier point, merging thin scenes, and 
 sentence. NEVER cut: the scene-1 hook, the deliverable/CTA in the final scene, or any concrete
 number or command. Keep the same JSON schema and the visual_query values of the scenes you keep.
 {_KEEP_QUOTES} Do not add anything new.
-
+{_NEWS_EDIT if isinstance(script.get("story_source"), dict) else ""}
 SCRIPT:
 {json.dumps({k: script[k] for k in ('title', 'thumb_text', 'description', 'tags', 'scenes')}, ensure_ascii=False)}
 
@@ -1664,8 +1790,7 @@ Return ONLY the full tightened JSON (same schema)."""
         smaller = _validate_script(smaller, script["title"], script.get("source_url", ""))
         if smaller:
             new_words = sum(len(sc["narration"].split()) for sc in smaller["scenes"])
-            if 500 <= new_words < words:
-                _carry_over(script, smaller)
+            if 500 <= new_words < words and _keeps_shape(script, _carry_over(script, smaller)):
                 print(f"  ✂️  Tightened {words} -> {new_words} words.")
                 return smaller
     except Exception as e:
@@ -2224,6 +2349,11 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         if viral_hint and viral_hint[0] in order:
             order.remove(viral_hint[0])
             order.insert(0, viral_hint[0])
+        # order 0101-YTNEWS: while an untried story is left, one that already failed is not written again
+        # (only put behind them it came back as the third try: review YTNEWSREV R1). A gate blocks
+        # AFTER this function returned its script, and one failure does not take a story off the
+        # list: on 2026-12-29 the same story was written and blocked twice (ledger rows 394, 395).
+        order = [c for c in order if _fail_count(c["title"]) == 0] or order
         tried = skipped = 0
         for cand in order:
             if tried == 3:
@@ -2586,7 +2716,7 @@ def already_published_today() -> bool:
 
 
 def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
-                     tool_on: bool) -> str | None:
+                     tool_on: bool, story_left: bool = False) -> str | None:
     """What a gate-blocked run re-runs as (v3-B.1 decision 2), or None to stop.
 
     An owner-forced run (a dispatch or CLI format) never falls back — that is
@@ -2594,6 +2724,9 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
     fallback itself may drop to evergreen once. `fmt` is the script's own format
     (re-bound after build_script), so a tool request that already became an
     evergreen script is not tried as evergreen a second time.
+
+    order 0101-YTNEWS: while an untried story of the day is left (`story_left`), a blocked story or
+    tool video is followed by that story, before any evergreen topic.
     """
     if force_format and not fallback:
         return None
@@ -2605,6 +2738,8 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
         return "tool"
     if fmt == "evergreen":
         return None
+    if story_left and fmt in ("news", "tool"):
+        return "news"
     if fallback or fmt == "tool" or not tool_on:
         return "evergreen"
     return "tool"
@@ -2614,22 +2749,33 @@ def _fallback_format(fmt: str, force_format: str | None, fallback: bool,
 # look like news to _fallback_format, which re-runs it as evergreen again. On 09-29
 # and 09-30 that chain published on attempt 3; nothing but the 90-minute CI kill
 # bounded it, and a kill in the post-upload zone is the double-publish window.
-MAX_DAY_ATTEMPTS = 3
+# order 0101-YTNEWS: 3 -> 4, so tool -> story -> next story still leaves one attempt for the
+# evergreen. A story is blocked before its render (31 s between rows 394 and 395), so the
+# extra attempt costs seconds, not a render.
+MAX_DAY_ATTEMPTS = 4
 
 # v3-M.1 row 16: the first attempt's ranked signals, for shadow.after_run. A list
 # mutated in place, because under `python -m` this module runs as __main__.
 LAST_RANKED: list = []
 
 
+def _untried_story() -> bool:
+    """True when today's list still holds a news story that has never failed."""
+    return any(not _is_project(c) and _fail_count(c.get("title", "")) == 0
+               for c in news_candidates(LAST_RANKED))
+
+
 def _fall_back(publish: bool, fmt: str, force_format: str | None, fallback: bool,
                attempt: int = 1):
-    nxt = _fallback_format(fmt, force_format, fallback, fv.flag("tool_format", False))
+    # the last attempt of the day is the evergreen's, so two blocked stories never cost the day
+    story_left = attempt < MAX_DAY_ATTEMPTS - 1 and _untried_story()
+    nxt = _fallback_format(fmt, force_format, fallback, fv.flag("tool_format", False), story_left)
     if not nxt:
         return None
     if attempt >= MAX_DAY_ATTEMPTS:
         print(f"  🛑 {MAX_DAY_ATTEMPTS} attempts today — publishing nothing.")
         return None
-    what = "a tool video" if nxt == "tool" else "an evergreen explainer"
+    what = {"tool": "a tool video", "news": "the next story of the day"}.get(nxt, "an evergreen explainer")
     print(f"  ↪️  Falling back to {what} — a blocked story must not cost the day.")
     return run(publish=publish, force_format=nxt, fallback=True, attempt=attempt + 1)
 
@@ -3012,6 +3158,12 @@ def run(publish: bool = False, force_format: str | None = None,
     if not script:
         print("  ❌ No script produced (LLM/signals down). Failing loudly.")
         record_run(status="NO_SCRIPT", format=fmt)
+        # review YTNEWSREV B2: three stories without a script are no reason for a day without a video.
+        # Not inside build_script (evergreen -> news -> evergreen would loop): here `attempt` bounds it,
+        # and a failing evergreen stops because its fmt is "evergreen".
+        if fmt == "news" and (fallback or not force_format) and attempt < MAX_DAY_ATTEMPTS:
+            print("  ↪️  No story gave a script — falling back to an evergreen explainer.")
+            return run(publish=publish, force_format="evergreen", fallback=True, attempt=attempt + 1)
         return None
     # build_script falls back (tool -> evergreen -> news), so fmt was only the
     # REQUEST; the script it returned is the truth. Re-bind, or every record_run
@@ -3065,11 +3217,19 @@ def run(publish: bool = False, force_format: str | None = None,
             script = enforce_length(script, lo)
             script = enforce_max_length(script, hi)
 
+    # 0101-YTNEWS: after every editor pass, a news script still says only what its page says
+    if not _news_floor(script):
+        record_run(status="SOURCE_BLOCKED", format=fmt, title=script["title"])
+        mark_failed(script.get("signal_title", script["title"]))
+        return _fall_back(publish, fmt, force_format, fallback, attempt)
+
     # spec v3-P.2 row 13: query-map packaging for a tool video with admissible evidence
     if (fv.flag("query_map", False) and script.get("format") == "tool"
             and evidence.admissible(script.get("evidence")) and not cohort_on()):
         if querymap.apply(script):
             print(f"  🔎 Query-map title: {script['title']!r}")
+
+    _true_packaging(script)         # before the fact check, which reads title and thumbnail
 
     # v3: the deliverable is the whole point of a tool video
     place_description_blocks(script)
@@ -3103,8 +3263,8 @@ def run(publish: bool = False, force_format: str | None = None,
                                                  "synthesis_claim", "scenes") if k in script},
                          ensure_ascii=False), max_tokens=8192, temperature=0.3)
         fixed = _validate_script(fixed, script["title"], script.get("source_url", ""))
-        if fixed:
-            script = _carry_over(script, fixed)
+        if fixed and _news_floor(_carry_over(script, fixed)):   # a rewrite is no way around the source
+            script = fixed
             narration = " . . . ".join(sc["narration"] for sc in script["scenes"])
         if gates.advice_framing(narration).get("advice"):
             print("  🛑 Advice framing persists — publishing nothing is better. Aborting.")
@@ -3195,6 +3355,8 @@ def run(publish: bool = False, force_format: str | None = None,
     _sb = gates.substantiate_claims(script)
     if _sb["fixed"]:
         print(f"  ✂️ Unobserved outcome claim(s) {_sb['claims']} — {'; '.join(_sb['evidence'])}")
+    # 0101-YTNEWS: the three steps above may promote an alternate or cut a number out of a true title
+    _true_packaging(script)
     # spec v3-G.3 #9: the ledger's packaging fields, computed and coerced HERE — the
     # title is final from this line on, and nothing new may raise past the upload.
     _ledger_thumb = str(script.get("thumb_text") or "")

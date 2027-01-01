@@ -457,7 +457,9 @@ def fact_sources(script: dict) -> str:
     # use"). Imported here to keep the module graph one-way.
     from factverse import evidence as _ev
     ev_lines = _ev.fact_lines(script.get("evidence"))
-    head = ""
+    from factverse import named_sources as _ns      # 0101-YTNEWS: publisher and day, said on order
+    src_lines = _ns.source_lines(script.get("story_source"))
+    head = f"STORY SOURCE (the fetched page):\n{src_lines}\n\n" if src_lines else ""
     if lines:
         head += "VERIFIED FACTS (official API):\n" + lines + "\n\n"
     if ev_lines:
