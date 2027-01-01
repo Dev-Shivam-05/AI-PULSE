@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-E: receipts + packaging precision (part 1)
+# SPEC LOCK — Tool Dojo v3-E: receipts + packaging precision (part 1)
 
 Status: built 2026-08-24 on `v3-phase-c`. 129/129 tests. Source: the 12-rank adversarial gap audit vs
 Hyperautomation Labs (workflow wf_708a427c, evidence in the session scratchpad) — ranks

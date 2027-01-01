@@ -1,5 +1,5 @@
 """
-AI Pulse content pipeline v2.
+Tool Dojo content pipeline v2.
 
 Turns real AI-news signals into three video formats engineered for watch time
 and monetization safety, then renders/publishes through the proven engine steps.

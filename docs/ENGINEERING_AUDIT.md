@@ -1,4 +1,4 @@
-# FactVerse / AI Pulse — Engineering Audit (2026-07-17)
+# FactVerse / Tool Dojo — Engineering Audit (2026-07-17)
 
 A full engineering audit of the repository across seven review dimensions
 (correctness, reliability, security, CI/deploy, architecture, platform-policy,

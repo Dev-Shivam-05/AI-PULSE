@@ -1,4 +1,4 @@
-# AI Pulse — Project Status Report
+# Tool Dojo — Project Status Report
 
 *Updated: 2026-08-22 · v3-A merged (PR #22) · v3-B in PR #23 · v3-C on `v3-phase-c`*
 

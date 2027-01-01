@@ -431,7 +431,7 @@ def _steps(v) -> list[str]:
 
 
 def _footer() -> str:
-    handle = str(fv.setting("channel_handle", "aipulse") or "aipulse")
+    handle = str(fv.setting("channel_handle", "tooldojo") or "tooldojo")
     return (f'<footer>{_esc(fv.CHANNEL_NAME)} · '
             f'<a href="https://youtube.com/@{_esc(handle)}">youtube.com/@{_esc(handle)}</a>'
             "</footer>")
@@ -547,7 +547,7 @@ def render_index(entries: list[dict], hubs: list[dict] | None = None) -> str:
                   key=lambda e: (str(e.get("date", "")), str(e.get("page", ""))), reverse=True)
     name = str(fv.CHANNEL_NAME or "ToolDojo")
     pitch = "One free AI tool a day, actually run and checked before it ships."
-    handle = str(fv.setting("channel_handle", "aipulse") or "aipulse")
+    handle = str(fv.setting("channel_handle", "tooldojo") or "tooldojo")
     out = [f"<!doctype html><html lang=\"en\"><head>"
            f"{_head(name, pitch, site_url(), '', verify=True)}</head><body><div class=\"wrap\">",
            f"<h1>{_esc(_wordmark(name)[0])}<span>{_esc(_wordmark(name)[1])}</span></h1>"

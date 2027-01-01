@@ -1,4 +1,4 @@
-# AI Pulse — Platform Policy Rules (binding)
+# Tool Dojo — Platform Policy Rules (binding)
 
 *Governing policy: YouTube Channel Monetisation Policies, three-bucket
 inauthentic-content clarification (16 July 2026). Review quarterly and any time

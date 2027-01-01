@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-C.1: tool-lane pre-flight hardening
+# SPEC LOCK — Tool Dojo v3-C.1: tool-lane pre-flight hardening
 
 Status: built 2026-08-23 on `v3-phase-c`. 75/75 tests.
 

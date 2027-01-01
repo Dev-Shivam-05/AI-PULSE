@@ -1,4 +1,4 @@
-# AI Pulse — Content & Posting Playbook (v3)
+# Tool Dojo — Content & Posting Playbook (v3)
 
 All times in **IST**. The numbers here are the locked spec values
 (`docs/spec/ai-pulse-v3.md`, `docs/spec/ai-pulse-v3c.md`); the learning loop (Phase D) will
@@ -100,7 +100,7 @@ Tool: "Convert Any File to Markdown in One Command (Free, by Microsoft)".
 News: "The AI Chip That Breaks Nvidia's Grip".
 
 **Tag set (15–25, auto-generated):** exact-match tool/model names + broad (`ai tools`, `ai news`)
-+ branded (`ai pulse`) + trending (`ai 2026`). The brand tags are appended automatically.
++ branded (`tooldojo`) + trending (`ai 2026`). The brand tags are appended automatically.
 
 **Engagement boosters (automated):** an automatic question comment (posted, not pinned — the
 Data API cannot pin), the watch-next chain link in

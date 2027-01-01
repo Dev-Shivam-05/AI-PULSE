@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3-C.3: render-surface hardening
+# SPEC LOCK — Tool Dojo v3-C.3: render-surface hardening
 
 Status: built 2026-08-24 on `v3-phase-c`. 112/112 tests (was 93).
 

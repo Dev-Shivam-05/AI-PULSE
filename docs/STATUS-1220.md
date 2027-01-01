@@ -1,4 +1,4 @@
-# AI Pulse + clone channels - status 20 Dec 2026 (order 1220h-PULSE)
+# Tool Dojo + clone channels - status 20 Dec 2026 (order 1220h-PULSE)
 
 Sab numbers 20 Dec 2026 ko pade gaye. Source har row me. Analytics sirf read-only, koi login nahi, koi upload nahi.
 

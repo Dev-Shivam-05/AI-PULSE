@@ -1940,8 +1940,8 @@ def test_the_wordmark_follows_the_configured_name(monkeypatch):
     from factverse import branding, config as fv2
     monkeypatch.setattr(fv2, "CHANNEL_NAME", "ToolDojo")
     assert branding._wordmark_parts() == ("TOOL", "DOJO")
-    monkeypatch.setattr(fv2, "CHANNEL_NAME", "AI Pulse")
-    assert branding._wordmark_parts() == ("AI", "PULSE")
+    monkeypatch.setattr(fv2, "CHANNEL_NAME", "Tool Dojo")
+    assert branding._wordmark_parts() == ("TOOL", "DOJO")
     monkeypatch.setattr(fv2, "CHANNEL_NAME", "Zenith")
     assert branding._wordmark_parts() == ("ZENITH", "")
 

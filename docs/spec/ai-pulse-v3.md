@@ -1,4 +1,4 @@
-# SPEC LOCK — AI Pulse v3: the utility pivot
+# SPEC LOCK — Tool Dojo v3: the utility pivot
 
 *Locked 2026-08-22. Owner approved with `go`. This file is the contract; a session with no
 memory of that conversation must be able to build the identical thing from this file.*

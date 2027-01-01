@@ -1,5 +1,5 @@
 ========================================================================
- AI PULSE — VOICE SAMPLE SCRIPT  (read this aloud to clone your voice)
+ TOOL DOJO — VOICE SAMPLE SCRIPT  (read this aloud to clone your voice)
 ========================================================================
 
 HOW TO RECORD (free voice clone):
@@ -14,7 +14,7 @@ HOW TO RECORD (free voice clone):
 ------------------------------------------------------------------------
 SCRIPT (read everything below this line):
 
-Hey, and welcome to AI Pulse — your daily decode of the fast-moving world
+Hey, and welcome to Tool Dojo — your daily decode of the fast-moving world
 of artificial intelligence.
 
 Every single day, something changes. A new model launches. A benchmark gets
@@ -51,4 +51,4 @@ So take a breath, get comfortable, and let's decode today's AI together.
 Because the future isn't coming. It's already here — and it is moving faster
 than ever before.
 
-This is AI Pulse. Let's get into it.
+This is Tool Dojo. Let's get into it.

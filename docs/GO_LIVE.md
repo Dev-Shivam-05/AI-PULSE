@@ -1,4 +1,4 @@
-# AI Pulse — Go-Live Guide (complete, step by step)
+# Tool Dojo — Go-Live Guide (complete, step by step)
 
 This walks through every account, click, and command needed to take the pipeline
 from this repository to a channel that publishes by itself every day. Total
@@ -10,15 +10,15 @@ hands-on time: about 45 minutes, one time.
 
 ### 1.1 Sign in
 1. Open **youtube.com** in a browser and sign in with the Google account that will
-   own the channel (the dedicated AI Pulse account — keep the channel separate
+   own the channel (the dedicated Tool Dojo account — keep the channel separate
    from personal accounts).
 
 ### 1.2 Create the channel
 1. Click your avatar (top-right) → **"Create a channel"** (if you already created
    one earlier, skip to 1.3).
-2. When asked for a name, use the channel's brand name (e.g. **AI Pulse**), not
+2. When asked for a name, use the channel's brand name (e.g. **Tool Dojo**), not
    your personal name. This creates the channel identity viewers see.
-3. Pick the handle (e.g. **@aipulse** or the closest available). The handle goes
+3. Pick the handle (e.g. **@tooldojo** or the closest available). The handle goes
    into `config.json` → `channel_handle`.
 
 ### 1.3 Phone-verify the channel (required)
@@ -158,7 +158,7 @@ that is the "something needs a human" signal.
 ### 4.4 First supervised run
 1. Repo → **Actions** tab → if prompted, click **"I understand my workflows,
    go ahead and enable them"**.
-2. Click **"AI Pulse — Auto Publish"** (left list) → **"Run workflow"** →
+2. Click **"Tool Dojo — Auto Publish"** (left list) → **"Run workflow"** →
    green **Run workflow** button.
 3. Watch the run (~40–60 min). Green = a video, thumbnail, and 3 Shorts are
    live on the channel. Red = read the log; a blocked policy/QA gate is the
