@@ -481,7 +481,7 @@ def _validate_script(s: dict, fallback_title: str, source_url: str = "") -> dict
     # one would let the model license its own names and dates. The same values on a scene are only
     # ever written by named_sources.stamp, so the rebuild below drops what the model put there.
     for planted in ("receipts", "cheat_sheet", "debate", "verified_facts", "evidence",
-                    "followup", "pilot", "query_map", "story_source"):
+                    "followup", "pilot", "query_map", "story_source", "topic_question"):
         s.pop(planted, None)
     # read the per-scene "filter" marker BEFORE the rebuild below strips it
     had_filter = any(sc.get("filter") for sc in s["scenes"])
@@ -808,8 +808,7 @@ def _news_repair(script: dict) -> dict | None:
         mat = named_sources.material(script)
 
         def faults(s):
-            packaging = ["packaging"] if named_sources.packaging_faults(s, mat) else []
-            return _news_faults(s) + packaging, [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
+            return _news_faults(s), [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
                                            for b in named_sources.refused(t, mat)]
         for n in range(1, LINT_FIX_PASSES + 1):
             codes, bad = faults(script)
@@ -820,9 +819,7 @@ def _news_repair(script: dict) -> dict | None:
                                                        max_tokens=8192, temperature=0.3),
                                      script["title"], script.get("source_url", ""))
             if fixed:
-                titles = fixed.get("titles")
                 _carry_over(script, fixed)
-                fixed["titles"] = titles or fixed.get("titles")
                 left = faults(fixed)
                 # a copied script is blocked later whatever else is right in it, so that fault weighs first
                 if ("copied" in left[0], len(left[0]) + len(left[1])) < ("copied" in codes, len(codes) + len(bad)):
@@ -1283,7 +1280,7 @@ stay accurate and interesting for at least a year (no ephemeral version-number n
 topics with a built-in curiosity gap and real search volume.
 
 Return ONLY JSON: {{"topics":[{{"title_idea":"...","search_question":"the exact question people
-type","angle":"1-2 sentences on the unique take"{phrase_field}}}]}}"""
+type, as one plain question: no number, no year, no company or product name, no best / top / better / vs","angle":"1-2 sentences on the unique take"{phrase_field}}}]}}"""
     d = llm.generate_json(prompt)
     if not d or not d.get("topics"):
         return None
@@ -1334,6 +1331,7 @@ TIMELESSNESS RULES:
     if s:
         s["grounding"] = ""
         s["format"] = "evergreen"
+        s["topic_question"] = str(topic.get("search_question") or "")[:200]
     return s
 
 
@@ -1475,7 +1473,8 @@ _CARRY = ("format", "grounding", "roundup_items", "signal_title", "synthesis_cla
           "question_answered", "questions_open", "followup",
           # v3-R D11: the one-line answer — description line 1 and the channel comment
           "answer_line",
-          "story_source")    # 0101-YTNEWS: the fetched page's record (popped by _validate_script)
+          "story_source",    # 0101-YTNEWS: the fetched page's record (popped by _validate_script)
+          "topic_question")  # 0101-YTNEWS: what an evergreen was chosen to answer (popped too)
 
 
 def _carry_over(src: dict, dst: dict) -> dict:
@@ -1483,6 +1482,17 @@ def _carry_over(src: dict, dst: dict) -> dict:
         if k in src:
             dst[k] = src[k]
     return named_sources.stamp(dst)     # every pass rebuilt the scenes; each gets its source back
+
+
+def _true_packaging(script: dict) -> None:
+    """0101-YTNEWS: named_sources.packaging, and a title that claims nothing when it cannot be read. Never raises."""
+    try:
+        gone = named_sources.packaging(script)
+    except Exception as e:  # noqa: BLE001 - unchecked is not checked
+        print(f"  ⚠️ packaging not checked: {type(e).__name__}: {e}")
+        gone, script["title"], script["titles"], script["thumb_text"] = ["unreadable"], "AI, Explained", [], ""
+    if gone:
+        print(f"  ✂️ Title or thumbnail without a source: {gone[:6]} -> {script['title']!r} | {script.get('thumb_text')!r}")
 
 
 def _keeps_shape(before: dict, after: dict) -> bool:
@@ -1633,7 +1643,6 @@ def place_description_blocks(script: dict) -> None:
 _NEWS_EDIT = """THIS IS A NEWS SCRIPT, so question (1) does not apply. Keep: the dated, named fact with its number in
 sentence one, the open question and the preview after it, every "point number ..." with its bridge sentence, the
 return to the opening question in the last scene, and who said what and when. Add no name, date, number or quote.
-A number in the title or thumb_text keeps its unit and the thing it counts; no number is better than a wrong one.
 Retell in your own words: never more than 6 words in a row from the source outside quotation marks.
 """
 
@@ -3220,6 +3229,8 @@ def run(publish: bool = False, force_format: str | None = None,
         if querymap.apply(script):
             print(f"  🔎 Query-map title: {script['title']!r}")
 
+    _true_packaging(script)         # before the fact check, which reads title and thumbnail
+
     # v3: the deliverable is the whole point of a tool video
     place_description_blocks(script)
 
@@ -3344,6 +3355,8 @@ def run(publish: bool = False, force_format: str | None = None,
     _sb = gates.substantiate_claims(script)
     if _sb["fixed"]:
         print(f"  ✂️ Unobserved outcome claim(s) {_sb['claims']} — {'; '.join(_sb['evidence'])}")
+    # 0101-YTNEWS: the three steps above may promote an alternate or cut a number out of a true title
+    _true_packaging(script)
     # spec v3-G.3 #9: the ledger's packaging fields, computed and coerced HERE — the
     # title is final from this line on, and nothing new may raise past the upload.
     _ledger_thumb = str(script.get("thumb_text") or "")

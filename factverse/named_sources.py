@@ -302,6 +302,7 @@ class Material:
         rec = rec if isinstance(rec, dict) else {}
         day = spoken_day(rec.get("date", ""))
         self.headline = _plain(rec.get("headline", ""))
+        self.subject: set = set()           # extra words that name what the page is about (the tool's name)
         self.text = _plain("\n".join([rec.get("name", ""), rec.get("headline", ""), day,
                                        # hard-wrapped HTML: a line that goes on in small letters is one sentence
                                        re.sub(r"(?<=[\w,;%])\n(?=[a-z])", " ", str(grounding or ""))]))
@@ -450,6 +451,51 @@ def _renumber(scenes: list) -> None:
         sc["narration"] = _POINT.sub(sub, sc["narration"])
 
 
+# An opening that leans on a sentence before it, or ends in the air.
+_LEANS = re.compile(r"(?:this|that|these|those|it|they|he|she|his|her|their|its|but|and|so|or|because|which|however|still|"
+                    r"then|also|yet|instead|meanwhile|both)\b", re.I)
+# the word before a number that ends a sentence, when the number belongs there: "blocked only 85%", "rose 40 percent"
+_BEFORE_NUMBER = set("""by to at of is was are were than hit only just about nearly almost over under from in or and below above
+around roughly some another up down as last next version number level phase scores score reaches reach grew grows rose rises fell
+falls cut cuts got gets won wins lost loses costs cost takes took uses needs equals exceeds point step top between averages
+totals hits saw sees be been per until since before after for with through""".split())
+
+
+def _number_hangs(t: str) -> bool:
+    """"... 861 escape attempts by AI agents 85%.": a number put behind a finished clause, with no verb of its own."""
+    m = re.search(r"(?<![\w'])([a-z][a-z'-]*) \$?\d[\d.,]*(?: ?%| percent)?[.!]$", t)
+    return bool(m) and not m.group(1).endswith("ed") and m.group(1) not in _BEFORE_NUMBER
+
+
+def _is_broken(s: str) -> bool:
+    """No sentence a video can open with: "... 861 escape attempts by AI agents 85%.", "Point number one:", "N things
+    happened."."""
+    t = _plain(s).strip()
+    return (len(t.split()) < 4 or not re.search(r"[.?!][\"')]*$", t) or t.count('"') % 2 == 1
+            or t.count("(") != t.count(")") or bool(re.search(r"[.,]{2}|\(\s*\)|\b[NX] (?:things|points|facts|percent|people)\b", t))
+            or (t[:1].islower() and not _shaped_like_a_name(t.split()[0])) or _number_hangs(t)
+            or bool(re.search(r"\b(?:the|a|an|of|to|by|and|with|for|that)[.?!]$", t)))
+
+
+def _real_opening(script: dict, out: list) -> None:
+    """The first complete sentence opens the video. A broken one goes, and so does one that only makes sense after it
+    ("That number ..."). A script with no opening in its first two scenes keeps no scenes: _news_floor refuses it."""
+    scenes, removed = script.get("scenes") or [], False
+    for i, sc in enumerate(scenes[:2]):
+        said = sentences(sc["narration"])
+        while said and (_is_broken(said[0]) or (removed and (_LEANS.match(said[0]) or re.search(r"\b(?:this|that)[.]$", said[0])))):
+            out.append(f"opening: {said.pop(0)[:60]}")
+            removed = True
+        if said:
+            if removed:
+                sc["narration"] = " ".join(said)
+                script["scenes"] = scenes[i:]
+                for n, rest in enumerate(script["scenes"], 1):
+                    rest["scene_num"] = n
+            return
+    script["scenes"] = []
+
+
 _COUNT = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|[2-9]|10)((?: [a-z-]+)? (?:points?|things|facts|reasons|"
                     r"answers|parts|lessons|takeaways|questions|steps|ideas|challenges|problems|issues|risks|findings|"
                     r"insights|claims|numbers|stories|topics|sections|ways|truths|surprises|warnings|signs))\b", re.I)
@@ -503,7 +549,8 @@ def enforce(script: dict) -> list[str]:
     for n, sc in enumerate(scenes, 1):
         sc["scene_num"] = n
     script["scenes"] = scenes
-    _true_packaging(script, mat, out)
+    _real_opening(script, out)
+    out += packaging(script)
     script["description"] = "\n".join(_true_count(_clean_line(l, mat, out), points, out) for l in str(script.get("description", "")).split("\n"))
     return out
 
@@ -573,7 +620,7 @@ _LIGHT = set("""a about all also an and any are as at be been by can did do does
 in inside into is it its just may not of on only or our out own same she so some such than that the their them then there
 these they this those to too up us was we were what when where which who why will with would you your ai now new says said
 say report reports reported found finds find study survey data show shows reveal reveals number numbers no none never
-cannot without nobody nothing neither nor respectively""".split())
+cannot claimed without nobody nothing neither nor respectively""".split())
 _PHRASE_END = set("about across and are as at by came come for from given had has have in is of on or per said says than that "
                   "the to was were when which while who whom will with worth".split())
 _CLAUSE = re.compile(r"[:;,|?!()\[\]]+|\s[-–—]+\s|[—…]+|\.(?=\s|$)|\b(?:while|whereas|versus|vs|but|followed by)\b"
@@ -665,13 +712,26 @@ def _part_of_a_name(clause: str, m: dict, mat: Material) -> bool:
                 and f"{before.group(1)} {m['raw']}".lower() in mat.low)
 
 
+_LISTED = re.compile(r"\b([A-Za-z][\w-]*) (\d+(?:(?:\s?[,/&|]\s?| and )\d+)+)(?![\d%]|\s?[,/]\s?\d)", re.I)
+
+
+def _without_listed_models(text: str, mat: Material) -> str:
+    """"RTX 20/30/40" names three things when the page writes the same word before each of the numbers."""
+    def known(m):
+        row = re.findall(r"\d+", m.group(2))
+        page = " ".join([mat.low] + [f"{r.group(1)} {n}" for r in _LISTED.finditer(mat.low) for n in re.findall(r"\d+", r.group(2))])
+        return all(re.search(rf"\b{re.escape(m.group(1).lower())} {n}\b", page) for n in row)
+    return _LISTED.sub(lambda m: m.group(1) if known(m) else m.group(0), text)
+
+
 def unbacked(text: str, mat: Material, points: int = 0) -> list[str]:
     """What a title or thumbnail text claims with a number, a comparison or a superlative and the page does not:
     the number with its unit and the thing it counts must stand together in ONE source sentence. [] = it stands."""
     text = re.sub(r"[\"“”]", "", _plain(text))
     _, text_undated = _bad_dates(text, mat)
+    text_undated = _without_listed_models(text_undated, mat)
     sources = [_Source(s) for s in sentences(mat.text)]
-    subject = {_stem(w) for w in re.findall(r"[a-z][a-z']*", mat.headline.lower())} & {
+    subject = mat.subject | {_stem(w) for w in re.findall(r"[a-z][a-z']*", mat.headline.lower())} & {
         _stem(n) for n in mat.names if n.isalpha()}         # whom the whole story is about
     bad = []
     for clause in _clauses(text_undated):
@@ -728,57 +788,164 @@ def _without_numbers(text: str, mat: Material) -> str:
     return "" if unbacked(plain, mat) else plain
 
 
-def _headline_claim(rec: dict) -> str:
-    """The page's own headline, without the clause that holds a number when another clause is left."""
-    head = re.sub(r"[<>*`]", "", rec.get("headline", "")).strip()
-    if _measures(_plain(head)):
-        parts = [p for p in re.split(r"(?<=[:;,?!])\s+|\s[-–—]\s", head) if not _measures(_plain(p)) and len(p.split()) >= 4]
-        head = parts[0].rstrip(":;, ") if parts else head
-    return head[:95].strip() or f"The story from {rec['name']}"[:95]
+TITLE_MAX, THUMB_MAX = 95, 26       # _validate_script's own caps
+TITLE_WORDS = 4                     # below this a title ("Anthropic") says nothing
 
 
-TITLE_WORDS, THUMB_WORDS = 4, 2     # below this a title ("Anthropic") or a thumbnail text says nothing
+def _cut(text: str, most: int) -> str:
+    """`text` cut at a word, so that it fits. The dots say that it was cut."""
+    text = re.sub(r"\s+", " ", re.sub(r"[<>*`]", "", str(text))).strip()
+    if len(text) <= most:
+        return text
+    return text[:most - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–—") + "…"
 
 
-def _title_faults(title: str, mat: Material, points: int) -> list[str]:
-    measures = _measures(_plain(title))
-    enough = TITLE_WORDS - bool(measures)           # "85% Not Blocked" is a full claim
-    names = {n.lower() for n in mat.names}
-    says = {w for w in _content(_plain(title), measures) if re.sub(r"'s?$", "", w) not in names}
-    # "AI agents at Anthropic" is a subject without a statement
-    empty = len(str(title).split()) < enough or (not measures and len(says) < 2)
-    short = [f"title says nothing: {title!r}"] if empty else []
-    return short + refused(title, mat, loose=True) + unbacked(title, mat, points)
+def _upper_first(text: str) -> str:
+    return text[:1].upper() + text[1:]
 
 
-def packaging_faults(script: dict, mat: Material | None = None) -> list[str]:
-    """Everything in the title and the thumbnail text that the page does not hold, or that says nothing."""
-    mat = mat or material(script)
-    points = len(_POINT.findall(_narration(script)))
+def packaging(script: dict) -> list[str]:
+    """Title, alternates and thumbnail text say only what can be shown, lane by lane. Called before the fact check
+    and once more after the later title steps of run(), which may promote an alternate or cut a number. Returns
+    what was refused. Roundup and debate are not touched."""
+    if isinstance(script.get("story_source"), dict):        # only the news lane has one
+        return _news_packaging(script)
+    if script.get("format") == "tool":
+        return _tool_packaging(script)
+    if script.get("format") == "evergreen":
+        return _evergreen_packaging(script)
+    return []
+
+
+# ---- news: the model writes no title. A false one without any number ("... Completely Destroyed Human Control")
+# passed every check, so the title is the page's own headline, said by its publisher.
+def news_title(rec: dict) -> str:
+    name = _upper_first(str(rec.get("name") or ""))
+    head = re.sub(rf"\s+[|–—-]\s+{re.escape(rec.get('name') or ' ')}\s*$", "", str(rec.get("headline") or "").strip(), flags=re.I)
+    if not head:
+        return _cut(f"The story from {rec.get('name')}", TITLE_MAX)
+    return _cut(head if head.lower().startswith(name.lower()) else f"{name}: {head}", TITLE_MAX)
+
+
+def _headline_name(mat: Material, rec: dict) -> str:
+    """The company or product the headline names, else the publisher. Never a claim."""
+    head = str(rec.get("headline") or "")
+    found = [t for t, _ in _caps(_plain(head)) if t.lower() not in _GENERIC and (t.lower() in _KNOWN or _shaped_like_a_name(t))]
+    if not found and len(re.findall(r"\b[a-z]{4,}\b", head)) >= 2:       # not In Title Case: a capital is a name
+        found = [n for n in re.findall(r"(?<=\w )[A-Z][\w-]+(?: [A-Z][\w-]+)*", _plain(head))
+                 if not {w.lower() for w in n.split()} & (_GENERIC | _OPENERS | set(MONTHS) | set(_DAYS))]
+    return _cut(re.sub(r"'s?$", "", found[0]) if found else _upper_first(rec["name"]), THUMB_MAX)
+
+
+def _news_packaging(script: dict) -> list[str]:
+    mat, rec, out = material(script), script["story_source"], []
+    script["title"], script["titles"] = news_title(rec), []
     thumb = str(script.get("thumb_text") or "")
-    return (_title_faults(script.get("title", ""), mat, points)
-            + ([] if _all_caps_words_only(script, mat) else [thumb]) + unbacked(thumb, mat, points))
-
-
-def _true_packaging(script: dict, mat: Material, out: list) -> None:
-    """Title, alternates and thumbnail text say only what the page says. The later title passes of run() promote
-    from `titles`, so a false alternate is dropped here as well."""
     points = len(_POINT.findall(_narration(script)))
-    script["titles"] = [t for t in script.get("titles") or [] if not _title_faults(t, mat, points)]
-    title = str(script.get("title", ""))
-    bad = _title_faults(title, mat, points)
+    # every part of it must be a number the page backs: "85% NOT BLOCKED. AI WINS" is not
+    numbered = bool(thumb) and all(_measures(c) for c in _clauses(_plain(thumb)))
+    if not numbered or unbacked(thumb, mat, points) or not _all_caps_words_only(script, mat):
+        if thumb:
+            out.append(thumb)
+        script["thumb_text"] = _headline_name(mat, rec)
+    return out
+
+
+# ---- tool: the repository page is the source. gates.packaging_payoff compares bare figures without their unit.
+def _tool_material(script: dict) -> tuple[Material, str]:
+    path = [p for p in urlparse(str(script.get("source_url") or "")).path.split("/") if p]
+    name = (re.sub(r"\.git$", "", path[-1]) if path else
+            str(script.get("signal_title") or "This tool").split(":")[0].split("/")[-1].strip())
+    facts = script.get("verified_facts") if isinstance(script.get("verified_facts"), dict) else {}
+    # the page shows them as counters: "21,587 stars"
+    lines = [f"The project has {v} {str(k).replace('_', ' ')}." for k, v in facts.items()
+             if isinstance(v, int) and not isinstance(v, bool)]
+    mat = Material("\n".join([str(script.get("grounding") or ""), *lines]), {"name": name})
+    mat.subject = {_stem(w) for w in re.findall(r"[a-z][a-z']*", name.lower())}
+    return mat, name
+
+
+def _tool_packaging(script: dict) -> list[str]:
+    (mat, name), out = _tool_material(script), []
+    points = 0                      # a tool video has no numbered points
+    script["titles"] = [t for t in script.get("titles") or [] if not unbacked(t, mat, points)]
+    title = str(script.get("title") or "")
+    bad = unbacked(title, mat, points)
     if bad:
         out += bad
-        bare = "" if refused(title, mat, loose=True) else _without_numbers(title, mat)
+        bare = _without_numbers(title, mat)
         script["title"] = ((script["titles"] or [""])[0] or (bare if len(bare.split()) >= TITLE_WORDS else "")
-                           or _headline_claim(script["story_source"]))
+                           or _cut(f"{name}: What It Is and How to Set It Up", TITLE_MAX))
     thumb = str(script.get("thumb_text") or "")
-    if thumb and (unbacked(thumb, mat, points) or not _all_caps_words_only(script, mat)):
+    # the word FREE beside a number is a claim of its own, and stands on the page's own "free" or "open source"
+    judged = re.sub(r"\bfree\b", " ", thumb, flags=re.I) if re.search(r"\bfree\b|\bopen[- ]source", mat.low) else thumb
+    if thumb and unbacked(judged, mat, points):
         out.append(thumb)
-        bare = _without_numbers(thumb, mat) if _all_caps_words_only(script, mat) else ""
-        script["thumb_text"] = bare
-    if len(str(script.get("thumb_text") or "").split()) < THUMB_WORDS:
+        script["thumb_text"] = _cut(name, THUMB_MAX)
+    return out
+
+
+# ---- evergreen: no source text at all, so nothing that would need one may stand on the packaging
+_COMPANIES = _KNOWN | set("""spacex netflix spotify adobe salesforce disney sony qualcomm tsmc uber huggingface midjourney sora
+codex siri alexa walmart nokia""".split())
+_RANKING = set(_COMPARE) | set("""only ever ultimate richest poorest deadliest hottest coolest easiest hardest weakest longest
+shortest oldest youngest deepest win wins winning winner beat beats beating superior unbeatable outperform outperforms vs versus""".split())
+
+
+def unsourced(text: str) -> list[str]:
+    """What an evergreen title or thumbnail may not say: a number, a comparison or superlative, a company or
+    product by name."""
+    plain = _plain(text)
+    bad = [raw for _, _, raw, at, _ in numbers(plain) if raw.lower() != "one"
+           and not re.match(r"[dg]\b", plain[at + len(raw):], re.I)]                 # "3D" and "5G" are words
+    bad += [m.group(0) for m in _FRACTION.finditer(plain)]
+    bad += re.findall(r"\b\w+er than\b|\b\w{3,}iest\b|\bhugging face\b", plain, re.I)
+    for w in re.findall(r"[A-Za-z][\w'.+-]*", plain):
+        bare = re.sub(r"'s?$|\.$", "", w)
+        if bare.lower() in _RANKING or any(p.lower() in _COMPANIES for p in [bare, *re.split(r"[-.]", bare)]) \
+                or re.search(r"[a-z]{2}[A-Z]|[A-Za-z]-?\d", bare):
+            bad.append(bare)
+    return bad
+
+
+def _topic_question(script: dict) -> str:
+    """The plain question the topic was chosen for. It names a company only when it asks what that is or how it works:
+    "why is X losing" already claims something. Without a usable question: what the topic is about, and nothing more."""
+    for raw in (script.get("topic_question"), script.get("signal_title")):
+        q = re.sub(r"[<>*`\"]", "", str(raw or ""))
+        q = _upper_first(re.sub(r"\s+", " ", re.sub(r"\s+in 20\d\d\b", "", q)).strip())
+        if q and q[-1] not in ".?!" and re.match(r"(?:how|what|why|who|when|where|can|do|does|is|are|will)\b", q, re.I):
+            q += "?"
+        plain_ask = re.match(r"(?:what (?:is|are)(?: [\w.+-]+){1,4}|how (?:do|does)(?: [\w.+-]+){1,4} work)\?$", q, re.I)
+        bad = [b for b in unsourced(q) if not plain_ask or b.lower() in _RANKING or b[:1].isdigit()]
+        if q.endswith("?"):                 # "X vs Y: what is the difference?" asks, it does not rank
+            bad = [b for b in bad if b.lower() not in ("vs", "versus")]
+        if not bad and "?" in q and TITLE_WORDS <= len(q.split()) and len(q) <= TITLE_MAX:
+            return q
+    for raw in (script.get("title"), script.get("signal_title")):       # the subject stands before the colon
+        part = re.split(r"[:?!]|\s[-–—]\s", re.sub(r"[<>*`\"]", "", str(raw or "")))[0].strip()
+        bad = {b.lower() for b in unsourced(part)}
+        if not 2 <= len(part.split()) <= 8 or bad - _COMPANIES - {"vs", "versus"} or re.search(r"\bexplained$", part, re.I):
+            continue
+        if not bad & _COMPANIES and bad:
+            return f"{_upper_first(part)}: What Is the Difference?"
+        return _upper_first(re.sub(r"\b(?:vs\.?|versus)(?= )", "and", part, flags=re.I)) + (
+            "?" if re.match(r"(?:how|what|why|who)\b", part, re.I) else ", Explained")
+    return "How Does AI Work, in Plain Words?"
+
+
+def _evergreen_packaging(script: dict) -> list[str]:
+    out, question = [], _topic_question(script)
+    script["titles"] = [t for t in script.get("titles") or [] if not unsourced(t)]
+    title = str(script.get("title") or "")
+    if title != question and (bad := unsourced(title)):
+        out += bad
+        script["title"] = question
+    thumb = str(script.get("thumb_text") or "")
+    if unsourced(thumb):
+        out.append(thumb)
         script["thumb_text"] = ""           # the composers then draw the title
+    return out
 
 
 # --------------------------------------------------------------- what the writer was ordered to produce
@@ -873,9 +1040,6 @@ FIXES = {
     "copied": "RETELL the scenes named below: they repeat the source word for word. New sentence order, new verbs, shorter "
               f"sentences, never more than {COPY_RUN} words in a row from the source outside quotation marks. Keep names, "
               "figures, dates, the numbered points and the questions.",
-    "packaging": "title, titles or thumb_text claims what the source does not say. Every number there keeps its unit and "
-                 "the thing it counts in the source, every comparison its own word; or write the claim "
-                 "without a number. Each title is a full claim of 5 to 10 words, never a name alone.",
     "opening_name": "The first two sentences must name the person, company or publisher, exactly as the source writes it.",
     "opening_date": "Say the day it was published or happened in the first two sentences.",
     "opening_number": "Rewrite sentence one around the most surprising number of the source: \"On <month day>, "
@@ -932,10 +1096,11 @@ NEWS ORDERS (they override every rule above where the two differ):
 - ONLY WHAT THE EXCERPT HOLDS: a name, date, number or quote that is not in the excerpt is deleted by code together with
   its sentence. No outside examples, no comparison with another company, no rounding, no "half" or "twice".
 - NUMBERS in the excerpt: {"; ".join(facts) or "none"}. Use most of them. Look each one up in the excerpt and say
-  who it belongs to and exactly what it counts, also in the title and the thumbnail text.
-- TITLES AND THUMBNAIL: a number stands there only with the unit and the thing it has in the excerpt ("$100 million
-  worth of tokens" is not "100 million tokens", "ten times larger" is not "10x faster"). "Faster", "first", "best" and the
-  like only when the excerpt says so about the same thing. No number is better than a wrong one, but a title is always a full claim of 5 to 10 words. Code checks it.
+  who it belongs to and exactly what it counts, also in the thumbnail text.
+- TITLE: write "" for title and [] for titles. The code sets the page's own headline. THUMB_TEXT: one exact number with
+  the unit and the thing it has in the excerpt, 2 to 4 words ("$100 million worth of tokens" is not "100 million
+  tokens", "ten times larger" is not "10x faster"), or "". No other claim. Code checks it.
+- SENTENCE ONE is complete: read it aloud. A number never hangs at its end without its verb ("... and 85% were not blocked").
 - RETELL, NEVER COPY: read the excerpt, look away, and tell it to a friend. Never more than {COPY_RUN} words in a row from
   the excerpt outside quotation marks: new sentence order, new verbs, shorter sentences. Names, figures and dates stay
   exact. A script that copies is not published. At most two short quotes (up to 12 words), word for word, in double
@@ -961,7 +1126,7 @@ def fix_prompt(script: dict, codes: list[str], bad: list[str]) -> str:
     if bad:
         todo.append("These are not in the source; remove them or replace them with what the source says: "
                     + "; ".join(dict.fromkeys(bad)))
-    keep = {k: script[k] for k in ("titles", "title", "thumb_text", "description", "tags", "synthesis_claim", "scenes")
+    keep = {k: script[k] for k in ("thumb_text", "description", "tags", "synthesis_claim", "scenes")
             if k in script}
     return f"""Repair this news video script. Change only what the list asks; keep every other sentence, the JSON
 schema, the order of the scenes and the visual_query values.

@@ -2,6 +2,7 @@
 
 No network, no LLM: both are stubbed where the pipeline sees them."""
 import json
+import re
 
 import pytest
 
@@ -231,7 +232,8 @@ def test_the_page_passes_its_own_check(ns_page):
 def test_packaging_is_held_to_the_page_too(ns_page):
     s, _ = _ns_write(ns_page, _ns_script(titles=["OpenAI loses 99% control", "Norvane: 85% not blocked"],
                                          title="OpenAI loses 99% control", thumb_text="97% RUN BY AI"))
-    assert s["title"] == "Norvane: 85% not blocked" and s["thumb_text"] == ""
+    assert s["title"] == "The Daily Circuit: Inside Norvane Labs, agents do the work"
+    assert s["thumb_text"] == "Norvane Labs" and s["titles"] == []
 
 
 def test_the_feed_label_is_never_spoken(ns_page):
@@ -579,7 +581,11 @@ def _ns_packaged(page, title="", thumb="", titles=()):
 
 
 def _ns_kept(page, text):
-    return (_ns_packaged(page, thumb=text)["thumb_text"] if text.isupper() else _ns_packaged(page, title=text)["title"]) == text
+    """A thumbnail as enforce() leaves it. A title by the check itself, which the tool lane uses: news writes none."""
+    from factverse import named_sources as ns
+    if text.isupper():
+        return _ns_packaged(page, thumb=text)["thumb_text"] == text
+    return ns.unbacked(text, ns.material(_ns_packaged(page)), 3) == []
 
 
 @pytest.mark.parametrize("page, text", TRUE_PACKAGING + [m[:2] for m in MORE if m[2]])
@@ -592,35 +598,182 @@ def test_a_number_that_counts_something_else_goes(page, text):
     assert not _ns_kept(page, text)
 
 
-def test_the_samples_own_title_thumbnail_and_alternates():
-    """As the sample of 1d68bab had them; the fact check had passed all three."""
-    wrong = "Inside Anthropic, AI Agents Run 10x Faster Than Humans"
-    s = _ns_packaged("AGENTS", wrong, "100 MILLION TOKENS", [wrong, "Anthropic's 45% Human Orders"])
-    assert s["title"] == "Inside Anthropic, AI Agents Run Faster Than Humans", "the page says: substantially faster than humans"
-    assert s["thumb_text"] == "" and s["titles"] == []
-    s = _ns_packaged("AGENTS", wrong, "", [wrong, "Anthropic: 85% of Escape Attempts Not Blocked"])
-    assert s["title"] == "Anthropic: 85% of Escape Attempts Not Blocked", "a true alternate goes first"
+@pytest.mark.parametrize("page, title, thumb, says, shows", [
+    # the two samples of 0fb5f88: a title that says nothing, and a false one without any number
+    ("AGENTS", "Anthropic", "", "", "Anthropic"),
+    ("AGENTS", "Why Anthropic AI Agents Completely Destroyed Human Control", "AGENTS DESTROYED HUMANS", "", "Anthropic"),
+    ("AGENTS", "Inside Anthropic, AI Agents Run 10x Faster Than Humans", "100 MILLION TOKENS", "", "Anthropic"),
+    ("AGENTS", "Anthropic: 85% of Escape Attempts Not Blocked", "85% NOT BLOCKED", "", "85% NOT BLOCKED"),
+    ("AGENTS", "T", "85% NOT BLOCKED. AI WINS", "", "Anthropic"),
+    ("WEDDING", "AI Agents Wrote Poems", "POEMS", "", "OpenAI"),
+    ("SURVEY", "Users Fear AI", "AI FEARED", "", "Claude")])
+def test_a_news_title_is_the_headline_with_its_publisher(page, title, thumb, says, shows):
+    s = _ns_packaged(page, title, thumb, [title, "Another claim nobody can show"])
+    assert s["title"] == f"TechCrunch: {PAGES[page][1]}" and s["titles"] == []
+    assert s["thumb_text"] == shows
 
 
-def test_a_wrong_share_or_sum_is_not_just_taken_out():
-    """Without its number "45% of Directions Came From People" would say something still more wrong."""
-    for title in ("45% of Directions Came From People", "Anthropic Paid $100 Million in Fines"):
-        assert _ns_packaged("AGENTS", title)["title"] == PAGES["AGENTS"][1]
-
-
-def test_a_headline_gives_its_claim_without_the_number():
+def test_a_news_title_fits_and_says_who_once():
     from factverse import named_sources as ns
-    for head, want in (("Anthropic agents escape, 85% of the time", "Anthropic agents escape, 85% of the time"),
-                       ("Agents run most of Anthropic now: 861 attempts", "Agents run most of Anthropic now"),
-                       ("", "The story from TechCrunch")):
-        assert ns._headline_claim({"headline": head, "name": "TechCrunch"}) == want
+    def title(head, name="Anthropic"):
+        return ns.news_title({"headline": head, "name": name})
+    long = "How we measured " + "the work of many agents " * 6
+    assert len(title(long)) <= 95 and title(long).endswith("…") and long.startswith(title(long)[11:-1] + " ")
+    assert title("Anthropic's economic index, January") == "Anthropic's economic index, January"
+    assert title("Our new model | Anthropic") == "Anthropic: Our new model"
+    assert title("A small agent", "a post on github.com") == "A post on github.com: A small agent"
+    assert title("") == "The story from Anthropic"
 
 
-def test_wrong_packaging_is_sent_back_to_the_writer_first(ns_page):
-    s, prompts = _ns_write(ns_page, _ns_script(title="Norvane's Agents Run 85% Faster"), _ns_script())
-    assert len(prompts) == 2 and "every comparison its own word" in prompts[1]
-    assert s["title"] == "Norvane: 85% of Attempts Not Blocked"
-    assert '"ten times larger" is not "10x faster"' in " ".join(prompts[0].split())
+def test_the_writer_is_asked_for_no_news_title(ns_page):
+    s, prompts = _ns_write(ns_page, _ns_script(title="", titles=[]))
+    assert 'write "" for title' in prompts[0] and "ten times larger" in prompts[0]
+    assert s["title"] == "The Daily Circuit: Inside Norvane Labs, agents do the work" and s["thumb_text"] == "85% NOT BLOCKED"
+
+
+# =============================================================== the opening sentence
+HALF = "On December 23, TechCrunch reported that METR simulated 861 escape attempts by AI agents 85%."
+WHOLE = "METR found that 45% of the directions came from other agents."
+
+
+@pytest.mark.parametrize("first, opens", [
+    (HALF + " " + WHOLE, WHOLE),                                    # the first sample of 0fb5f88
+    (HALF + " That number should worry everyone. " + WHOLE, WHOLE),     # "that number" is gone with it
+    ("N things happened today. " + WHOLE, WHOLE),
+    ("In the company. " + WHOLE, WHOLE), ("METR (an AI safety lab simulated attempts. " + WHOLE, WHOLE),
+    (HALF, GOOD[1].split(". ")[0] + "."),                           # a scene that was only the broken sentence
+    (WHOLE + " It is a lot.", WHOLE),
+    ("METR blocked 85% of them. " + WHOLE, "METR blocked 85% of them."),
+    ("METR says the monitors blocked only 15%. " + WHOLE, "METR says the monitors blocked only 15%.")])
+def test_the_first_complete_sentence_opens(first, opens):
+    from factverse import named_sources as ns
+    s = {"scenes": [{"scene_num": i, "narration": t} for i, t in enumerate([first] + GOOD[1:], 1)]}
+    ns._real_opening(s, [])
+    assert s["scenes"][0]["narration"].startswith(opens)
+    assert [sc["scene_num"] for sc in s["scenes"]] == list(range(1, len(s["scenes"]) + 1))
+
+
+def test_a_script_without_any_opening_is_not_published():
+    from factverse import named_sources as ns
+    s = {"scenes": [{"scene_num": i, "narration": HALF} for i in range(1, 8)]}
+    ns._real_opening(s, [])
+    assert s["scenes"] == [] and not ap._news_floor({**s, "story_source": {"name": "TechCrunch"}, "grounding": AGENTS})
+
+
+def test_enforce_opens_with_the_next_sentence():
+    assert _ns_count([HALF + " " + WHOLE] + GOOD[1:])["scenes"][0]["narration"].startswith("METR found") is False, "not on PAGE"
+    s = {**_ns_packaged("AGENTS"), "scenes": [{"scene_num": 1, "narration": HALF + " " + WHOLE}]}
+    from factverse import named_sources as ns
+    ns.enforce(s)
+    assert s["scenes"][0]["narration"] == WHOLE
+
+
+# =============================================================== the tool lane
+README = """FluxDesk turns a folder of notes into a small search engine.
+It answers 40% faster than the old index on the same laptop.
+The benchmark ran 120 queries on a 12 GB card.
+FluxDesk is free and open source. Supports FluxNet 20, 30, 40 on Linux."""
+
+
+def _ns_tool(title="FluxDesk: search your own notes", thumb="", titles=(), **kw):
+    s = {"format": "tool", "title": title, "titles": list(titles), "thumb_text": thumb, "grounding": README,
+         "source_url": "https://github.com/acme/FluxDesk", "signal_title": "acme/FluxDesk: notes search",
+         "verified_facts": {"stars": 1148, "license": "MIT", "open_issues": 7}, **kw}
+    ap._true_packaging(s)
+    return s
+
+
+@pytest.mark.parametrize("title", ["FluxDesk: 40% Faster Than the Old Index", "FluxDesk Has 1148 Stars", "120 Queries on a 12 GB Card",
+                                   "FluxDesk Demo Explained: Requirements and Limits", "FluxDesk on Linux: FluxNet 20, 30, 40", "FluxDesk on Linux: FluxNet 20/30/40"])
+def test_a_true_tool_title_stays(title):
+    assert _ns_tool(title)["title"] == title
+
+
+@pytest.mark.parametrize("title", ["FluxDesk Answers 120 Times Faster", "FluxDesk: 40 Queries a Second", "1148 People Use FluxDesk",
+                                   "The Best Search for Your Notes", "FluxDesk Runs on a 120 GB Card", "FluxDesk on Linux: FluxNet 20, 30, 120", "FluxDesk: 40x Faster Notes"])
+def test_a_tool_title_with_a_bare_figure_goes(title):
+    """Each of these figures is on the page, for another thing."""
+    s = _ns_tool(title, titles=[title, "FluxDesk: 40% Faster Than the Old Index"])
+    assert s["title"] == "FluxDesk: 40% Faster Than the Old Index" and title not in s["titles"]
+    alone = _ns_tool(title)["title"]
+    assert alone != title and not re.search(r"\d", alone) and len(alone.split()) >= 4
+
+
+@pytest.mark.parametrize("thumb, shows", [("1148 STARS", "1148 STARS"), ("1148 STARS FREE", "1148 STARS FREE"), ("FREE", "FREE"),
+                                          ("40% FASTER", "FluxDesk"),      # faster than what?
+                                          ("40X FASTER", "FluxDesk"), ("1148 USERS", "FluxDesk"),
+                                          ("FASTEST SEARCH", "FluxDesk"), ("", "")])
+def test_a_tool_thumbnail_keeps_only_a_true_number(thumb, shows):
+    assert _ns_tool(thumb=thumb)["thumb_text"] == shows
+
+
+# =============================================================== the evergreen lane
+def _ns_ever(title="How AI Learns", thumb="", titles=(), question="How do AI models learn from text?", idea="How AI Learns"):
+    s = {"format": "evergreen", "title": title, "titles": list(titles), "thumb_text": thumb, "grounding": "",
+         "topic_question": question, "signal_title": idea}
+    ap._true_packaging(s)
+    return s
+
+
+@pytest.mark.parametrize("title", ["AI's Hidden Water Cost: 400 Million Gallons Daily", "Google AI vs OpenAI: Who Wins?", "AI Writes Half of All Code",
+                                   "The AI Graveyard: Top Startup Killers", "AI's Cyber Evolution: What GPT-6.2 Means", "AI at 2X Speed",
+                                   "Why Small Models Are Smarter Than You Think", "The Creepiest AI Ever Built", "Five Ways AI Fails",
+                                   "Why OpenAI Is Losing Money", "RAG vs Fine-Tuning", "Hugging Face, Explained", "AI in 2027"])
+def test_an_evergreen_title_without_a_source_claims_nothing(title):
+    s = _ns_ever(title, "400M GALLONS DAILY", [title, "How AI Learns to Read"])
+    assert s["title"] == "How do AI models learn from text?" and s["thumb_text"] == "" and s["titles"] == ["How AI Learns to Read"]
+
+
+@pytest.mark.parametrize("title", ["AI Builds 3D Worlds: Beyond Chatbots", "Why AI Makes Things Up", "How One Model Learns a Language",
+                                   "AI Test Results, Explained"])
+def test_a_plain_evergreen_title_stays(title):
+    s = _ns_ever(title, "WHY IT LIES")
+    assert s["title"] == title and s["thumb_text"] == "WHY IT LIES"
+
+
+@pytest.mark.parametrize("question, idea, want", [
+    ("How does ChatGPT work?", "x", "How does ChatGPT work?"),
+    ("how do data centers use water in 2026", "x", "How do data centers use water?"),
+    ("RAG vs fine-tuning: what is the difference?", "x", "RAG vs fine-tuning: what is the difference?"),
+    ("Generative AI vs. traditional AI: what is the difference?", "x", "Generative AI vs. traditional AI: what is the difference?"),
+    ("Why is OpenAI losing money?", "AI's Cyber Evolution: What GPT-6.2 Means", "AI's Cyber Evolution, Explained"),
+    ("How does OpenAI steal data?", "Google AI vs OpenAI: Who Wins?", "Google AI and OpenAI, Explained"),
+    ("", "Generative AI vs. Traditional AI: The Real Differences", "Generative AI vs. Traditional AI: What Is the Difference?"),
+    ("", "Best AI of 2027", "How Does AI Work, in Plain Words?"),
+    ("", "", "How Does AI Work, in Plain Words?"), (None, None, "How Does AI Work, in Plain Words?")])
+def test_the_topic_question_claims_nothing_itself(question, idea, want):
+    assert _ns_ever("The 10 Best AIs", question=question, idea=idea)["title"] == want
+
+
+def test_the_topic_question_is_ours_and_survives_the_rewrite_passes(monkeypatch):
+    raw = lambda: {**_ns_script(), "topic_question": "planted"}
+    assert "topic_question" not in ap._validate_script(raw(), "T") and "topic_question" in ap._CARRY
+    monkeypatch.setattr(ap.llm, "generate_json", lambda *a, **k: raw())
+    s = ap.script_evergreen({"title_idea": "How AI Learns", "search_question": "How do AI models learn?"})
+    assert s["topic_question"] == "How do AI models learn?"
+    assert ap._carry_over(s, ap._validate_script(raw(), "T"))["topic_question"] == "How do AI models learn?"
+
+
+# =============================================================== run()
+def test_packaging_is_checked_before_the_fact_check_and_after_the_last_title_step():
+    import inspect
+    src = inspect.getsource(ap.run)
+    first, last = src.index("_true_packaging(script)"), src.rindex("_true_packaging(script)")
+    assert first < src.index("gates.fact_check(") < src.index("gates.substantiate_claims(script)") < last < src.index("_ledger_thumb =")
+
+
+def test_packaging_that_cannot_be_checked_claims_nothing(monkeypatch):
+    from factverse import named_sources as ns
+    monkeypatch.setattr(ns, "packaging", lambda s: 1 / 0)
+    s = _ns_tool("FluxDesk: 40x Faster", "40X", ["a"])
+    assert (s["title"], s["titles"], s["thumb_text"]) == ("AI, Explained", [], "")
+
+
+def test_the_other_lanes_are_left_alone():
+    for fmt in ("roundup", "debate"):
+        s = {"format": fmt, "title": "5 Stories, 10x Bigger", "titles": ["x 9"], "thumb_text": "99%"}
+        ap._true_packaging(s)
+        assert s == {"format": fmt, "title": "5 Stories, 10x Bigger", "titles": ["x 9"], "thumb_text": "99%"}
 
 
 # =============================================================== the announced count
@@ -651,16 +804,7 @@ def test_a_count_of_the_source_is_not_the_videos_count():
 
 def test_five_lessons_in_a_title_must_be_five_points():
     """GOOD has three numbered points."""
-    assert _ns_packaged("AGENTS", "3 Lessons From Anthropic's Agents")["title"] == "3 Lessons From Anthropic's Agents"
-    assert _ns_packaged("AGENTS", "5 Lessons From Anthropic's Agents")["title"] != "5 Lessons From Anthropic's Agents"
-
-
-def test_a_title_that_says_nothing_becomes_the_headline():
-    """Told to leave a wrong number out, the writer of the second sample answered with the title "Anthropic"."""
-    s = _ns_packaged("AGENTS", "Anthropic", "Anthropic", ["Anthropic", "Inside Anthropic", "AI agents at Anthropic"])
-    assert s["title"] == PAGES["AGENTS"][1] and s["thumb_text"] == "" and s["titles"] == []
-    assert _ns_packaged("AGENTS", "Anthropic", "", ["Agents Give Most Orders at Anthropic",
-        "Anthropic's Agents Work Faster Than Humans"])["title"] == "Anthropic's Agents Work Faster Than Humans", "45% is not most"
+    assert _ns_kept("AGENTS", "3 Lessons From Anthropic's Agents") and not _ns_kept("AGENTS", "5 Lessons From Anthropic's Agents")
 
 
 def test_an_announcement_of_challenges_is_a_count_too():
