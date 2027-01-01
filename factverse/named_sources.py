@@ -470,11 +470,14 @@ def _all_caps_words_only(script: dict, mat: Material) -> bool:
 
 
 def _clean_line(line: str, mat: Material, out: list) -> str:
-    if not line.strip() or "http" in line or line.lstrip().startswith("#") or "subscribe" in line.lower():
+    """One description line, sentence by sentence: the model writes the whole description as ONE line, so a
+    line that was skipped for its link or its "subscribe" took a false "97 percent" with it (review
+    YTNEWSREV B4). Only the link and the hashtags themselves are not judged."""
+    if not line.strip():
         return line
     keep = []
     for s in sentences(line):
-        bad = refused(re.sub(r"#\w+", "", s), mat)
+        bad = refused(re.sub(r"https?://\S+|#\w+", " ", s), mat)
         out += bad
         if not bad:
             keep.append(s)

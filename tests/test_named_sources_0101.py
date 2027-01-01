@@ -447,3 +447,14 @@ def test_b3_a_submitters_headline_is_no_source(ns_page):
     meta = ns.page_meta('<meta property="og:title" content="Norvane&#39;s agents, checked"><meta name="x" content="y">')
     assert ns.record({**ITEM, "title": typed, "source": "hackernews"}, meta)["headline"] == "Norvane's agents, checked"
     assert ns.record(ITEM, meta)["headline"] == ITEM["title"], "the publisher's own feed keeps its title"
+
+
+def test_b4_a_false_number_in_the_description_goes_whatever_else_the_line_holds(ns_page):
+    d = ("Halvard Institute tested the agents of Norvane Labs. It found that agents generated 97 percent of the directions. "
+         "Read it at https://dailycircuit.test/2026/norvane today. Subscribe to ToolDojo and see why 62% lied! "
+         "Subscribe to ToolDojo. #AI #GPT9")
+    s, _ = _ns_write(ns_page, _ns_script(description=d))
+    line = s["description"].split("\n")[0]
+    assert "97" not in line and "62%" not in line
+    for kept in ("Halvard Institute tested", "https://dailycircuit.test/2026/norvane", "Subscribe to ToolDojo.", "#AI #GPT9"):
+        assert kept in line, kept
