@@ -24,6 +24,7 @@ FIRST_35_S = 87         # words: 35 s * 2.5
 FIRST_3_MIN = 450       # words: 180 s * 2.5
 NAMED_MIN = 8           # sentences of the first 3 minutes that name a findable source (the order's figure)
 POINTS_MIN = 3          # numbered points in a 4-6 minute video
+COPY_RUN = 6            # words in a row the writer may share with the source outside quotation marks
 QUOTE_WORDS = 3         # a shorter quoted phrase is a term, not a quotation
 
 MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september",
@@ -564,6 +565,9 @@ def lint(script: dict) -> list[str]:
 
 
 FIXES = {
+    "copied": "RETELL the scenes named below: they repeat the source word for word. New sentence order, new verbs, shorter "
+              f"sentences, never more than {COPY_RUN} words in a row from the source outside quotation marks. Keep names, "
+              "figures, dates, the numbered points and the questions.",
     "opening_name": "The first two sentences must name the person, company or publisher, exactly as the source writes it.",
     "opening_date": "Say the day it was published or happened in the first two sentences.",
     "opening_number": "Rewrite sentence one around the most surprising number of the source: \"On <month day>, "
@@ -579,19 +583,31 @@ FIXES = {
 }
 
 
-def number_sentences(mat: Material, most: int = 12) -> list[str]:
-    """The source's own sentences that hold a number worth saying, so the writer sees who it belongs to."""
+def figures(mat: Material, most: int = 25) -> list[str]:
+    """The numbers of the source worth saying, as bare figures. Whole source sentences stood here once: the
+    writer read them out, and the copy gate blocked both samples (review YTNEWSREV B1)."""
+    out = [raw for s in sentences(mat.text) if len(s.split()) >= 8
+           for v, k, raw, _, w in numbers(_bad_dates(s, mat)[1]) if v > 10 or k or not w]
+    return list(dict.fromkeys(out))[:most]
+
+
+def copied_scenes(script: dict, run: int = COPY_RUN) -> list[int]:
+    """Numbers of the scenes with more than `run` words in a row from the source, quotations left out."""
+    source = f" {' '.join(re.findall(r'[a-z0-9]+', _plain(script.get('grounding', '')).lower()))} "
     out = []
-    for s in sentences(mat.text):
-        if 8 <= len(s.split()) <= 70 and any(v > 10 or k or not w for v, k, _, _, w in numbers(_bad_dates(s, mat)[1])):
-            out.append(s)
-    return out[:most]
+    for n, sc in enumerate(script.get("scenes") or [], 1):
+        for part in re.split(r'"[^"]*"', _plain(sc["narration"]).lower()):
+            w = re.findall(r"[a-z0-9]+", part)
+            if any(f" {' '.join(w[i:i + run + 1])} " in source for i in range(len(w) - run)):
+                out.append(n)
+                break
+    return out
 
 
 def writer_block(mat: Material, rec: dict) -> str:
     """The news writer's orders. They come last in the prompt and override the general rules."""
     day = spoken_day(rec.get("date", ""))
-    facts = number_sentences(mat)
+    facts = figures(mat)
     when = (f'The source is {rec["name"]}, published {day}. Say that day ("{day.split(",")[0]}"), never "today", '
             f'"yesterday" or "this week".' if day else
             f'The source is {rec["name"]}. Its date is not known: give no date unless the excerpt states one.')
@@ -604,11 +620,13 @@ NEWS ORDERS (they override every rule above where the two differ):
   A finding belongs to whoever made it, not to the journalist who wrote it down.
 - ONLY WHAT THE EXCERPT HOLDS: a name, date, number or quote that is not in the excerpt is deleted by code together with
   its sentence. No outside examples, no comparison with another company, no rounding, no "half" or "twice".
-- NUMBERS: use most of these, each with its owner and counting exactly what it counts here, also in the title and
-  the thumbnail text:
-{chr(10).join("  * " + f for f in facts) or "  * none in the excerpt"}
-- At most two short quotes (up to 12 words), word for word, in double quotation marks. Everything else in your own words.
-- OPENING: sentence one is the most surprising of the numbers above with its day and its owner, about 20 words, built
+- NUMBERS in the excerpt: {"; ".join(facts) or "none"}. Use most of them. Look each one up in the excerpt and say
+  who it belongs to and exactly what it counts, also in the title and the thumbnail text.
+- RETELL, NEVER COPY: read the excerpt, look away, and tell it to a friend. Never more than {COPY_RUN} words in a row from
+  the excerpt outside quotation marks: new sentence order, new verbs, shorter sentences. Names, figures and dates stay
+  exact. A script that copies is not published. At most two short quotes (up to 12 words), word for word, in double
+  quotation marks.
+- OPENING: sentence one is the most surprising of those numbers, as an exact figure, with its day and its owner, about 20 words, built
   like "On <month day>, <publisher> reported that <who> <did or found what> <number>". "X published a report" is not a fact.
   Then why it is strange, in one sentence. Then ONE open question, finished within the first 80 words. Then one
   sentence that previews the points. Never open with "imagine", "you've seen AI everywhere", "N things happened" or a scene.
@@ -624,7 +642,8 @@ NEWS ORDERS (they override every rule above where the two differ):
 
 def fix_prompt(script: dict, codes: list[str], bad: list[str]) -> str:
     rec = script["story_source"]
-    todo = [FIXES[c] for c in codes if c in FIXES]
+    todo = [FIXES[c] + (f" Scenes: {', '.join(map(str, copied_scenes(script)))}." if c == "copied" else "")
+            for c in codes if c in FIXES]
     if bad:
         todo.append("These are not in the source; remove them or replace them with what the source says: "
                     + "; ".join(dict.fromkeys(bad)))

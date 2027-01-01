@@ -793,6 +793,13 @@ ACCURACY RULES:
     return s
 
 
+def _news_faults(script: dict) -> list[str]:
+    """What the news orders ask and the script lacks, and "copied" when the copy gate of run() would block it."""
+    over = verbatim_overlap(" . . . ".join(sc["narration"] for sc in script["scenes"]),
+                            script.get("grounding", "")) > MAX_OVERLAP
+    return (["copied"] if over else []) + named_sources.lint(script)
+
+
 def _news_repair(script: dict) -> dict | None:
     """0101-YTNEWS: up to LINT_FIX_PASSES repairs (the tool lane's number) for what the news orders ask and
     the script lacks, each kept only when it leaves fewer faults; then the floor.
@@ -801,7 +808,7 @@ def _news_repair(script: dict) -> dict | None:
         mat = named_sources.material(script)
 
         def faults(s):
-            return named_sources.lint(s), [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
+            return _news_faults(s), [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
                                            for b in named_sources.refused(t, mat)]
         for n in range(1, LINT_FIX_PASSES + 1):
             codes, bad = faults(script)
@@ -816,7 +823,8 @@ def _news_repair(script: dict) -> dict | None:
                 _carry_over(script, fixed)
                 fixed["titles"] = titles or fixed.get("titles")
                 left = faults(fixed)
-                if len(left[0]) + len(left[1]) < len(codes) + len(bad):
+                # a copied script is blocked later whatever else is right in it, so that fault weighs first
+                if ("copied" in left[0], len(left[0]) + len(left[1])) < ("copied" in codes, len(codes) + len(bad)):
                     script = fixed
     except Exception as e:  # noqa: BLE001
         print(f"   ⚠️ news repair skipped: {type(e).__name__}: {e}")
@@ -1482,12 +1490,12 @@ def _keeps_shape(before: dict, after: dict) -> bool:
     if not isinstance(before.get("story_source"), dict):
         return True
     try:
-        lost = set(named_sources.lint(after)) - set(named_sources.lint(before))
+        lost = set(_news_faults(after)) - set(_news_faults(before))
     except Exception as e:  # noqa: BLE001 - a check of form never costs the day
         print(f"   ⚠️ news shape not checked: {type(e).__name__}")
         return True
     if lost:
-        print(f"  ↻ Editor pass refused: it lost {sorted(lost)}")
+        print(f"  ↻ Editor pass refused, new fault(s): {sorted(lost)}")
     return not lost
 
 
@@ -1624,6 +1632,7 @@ def place_description_blocks(script: dict) -> None:
 _NEWS_EDIT = """THIS IS A NEWS SCRIPT, so question (1) does not apply. Keep: the dated, named fact with its number in
 sentence one, the open question and the preview after it, every "point number ..." with its bridge sentence, the
 return to the opening question in the last scene, and who said what and when. Add no name, date, number or quote.
+Retell in your own words: never more than 6 words in a row from the source outside quotation marks.
 """
 
 

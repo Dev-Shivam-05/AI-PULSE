@@ -284,10 +284,11 @@ GENERIC = ("You've seen AI everywhere this year. It writes, it draws, and it ans
 def test_the_writer_is_ordered_to_open_on_a_dated_fact(ns_page):
     _, prompts = _ns_write(ns_page, _ns_script())
     p = " ".join(prompts[0].split())
-    for order in ("December 23", "sentence one is the most surprising of the numbers", "ONE open question",
+    for order in ("December 23", "sentence one is the most surprising of those numbers", "ONE open question",
                   "previews the points", "Never open with", "WHO SAID IT", "point number one", "LAST SCENE"):
         assert order in p, order
-    assert "simulated 861 attempts" in p.split("NEWS ORDERS")[1], "the numbers come with their owners"
+    orders = p.split("NEWS ORDERS")[1]
+    assert "861" in orders and "85%" in orders and "simulated 861 attempts" not in orders, "figures, not sentences to copy"
 
 
 def test_a_generic_opening_is_repaired(ns_page):
@@ -348,3 +349,41 @@ def test_the_other_formats_are_untouched():
     from factverse import named_sources as ns
     s = {"title": "T", "scenes": [{"scene_num": 1, "narration": "Sam Altman said 99 percent."}]}
     assert ns.enforce(s) == [] and ns.stamp(dict(s)) == s and ap._news_floor(s) and ap._keeps_shape(s, {})
+
+
+# =============================================================== review YTNEWSREV, B1-B6
+def _ns_copying():
+    """The page's own sentences with the ordered form around them: what both samples of 595347c did."""
+    copied = [
+        "Halvard Institute, a safety group, simulated 861 attempts by agents to slip past Norvane's monitoring, and 85% "
+        "were not blocked.",
+        "Halvard found that 3% of the directions given to agents in October came from people, while 45% came from other agents.",
+        "Teodor Brandt, who left the company in October and now works at Encode Watch, said tens of thousands of agents are "
+        "too many for people to follow.",
+        "Norvane Labs and its accounting firm did not answer questions about financial controls.",
+    ]
+    return [GOOD[0]] + [g + " " + c for g, c in zip(GOOD[1:5], copied)] + GOOD[5:]
+
+
+def test_b1_the_good_fixture_is_not_a_copy_and_the_copying_one_is(ns_page):
+    page = ap.fetch_text(ITEM["url"])
+    assert ap.verbatim_overlap(" ".join(GOOD), page) <= ap.MAX_OVERLAP
+    assert ap.verbatim_overlap(_ns_text(_ns_script(_ns_copying())), page) > ap.MAX_OVERLAP
+
+
+def test_b1_a_copied_script_is_sent_back_and_the_retold_one_kept(ns_page):
+    s, prompts = _ns_write(ns_page, _ns_script(_ns_copying()), _ns_script())
+    assert len(prompts) == 2 and "RETELL the scenes" in prompts[1] and "Scenes: 2, 3, 4, 5." in prompts[1]
+    assert ap.verbatim_overlap(_ns_text(s), s["grounding"]) <= ap.MAX_OVERLAP
+    assert "RETELL, NEVER COPY" in prompts[0]
+
+
+def test_b1_a_repair_that_copies_is_not_kept_even_when_it_cures_more(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script([GENERIC] + GOOD[1:]), _ns_script(_ns_copying()))
+    assert ap.verbatim_overlap(_ns_text(s), s["grounding"]) <= ap.MAX_OVERLAP
+
+
+def test_b1_an_editor_pass_may_not_turn_a_script_into_a_copy(ns_page):
+    s, _ = _ns_write(ns_page, _ns_script())
+    ns_page.setattr(ap.llm, "generate_json", lambda *a, **k: _ns_script(_ns_copying()))
+    assert ap.critique_pass(s) is s
