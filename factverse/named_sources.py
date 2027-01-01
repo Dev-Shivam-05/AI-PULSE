@@ -736,12 +736,21 @@ def _headline_claim(rec: dict) -> str:
     return head[:95].strip() or f"The story from {rec['name']}"[:95]
 
 
+TITLE_WORDS, THUMB_WORDS = 4, 2     # below this a title ("Anthropic") or a thumbnail text says nothing
+
+
+def _title_faults(title: str, mat: Material, points: int) -> list[str]:
+    enough = TITLE_WORDS - bool(_measures(_plain(title)))           # "85% Not Blocked" is a full claim
+    short = [f"title says nothing: {title!r}"] if len(str(title).split()) < enough else []
+    return short + refused(title, mat, loose=True) + unbacked(title, mat, points)
+
+
 def packaging_faults(script: dict, mat: Material | None = None) -> list[str]:
-    """Everything in the title and the thumbnail text that the page does not hold."""
+    """Everything in the title and the thumbnail text that the page does not hold, or that says nothing."""
     mat = mat or material(script)
     points = len(_POINT.findall(_narration(script)))
     thumb = str(script.get("thumb_text") or "")
-    return (refused(script.get("title", ""), mat, loose=True) + unbacked(script.get("title", ""), mat, points)
+    return (_title_faults(script.get("title", ""), mat, points)
             + ([] if _all_caps_words_only(script, mat) else [thumb]) + unbacked(thumb, mat, points))
 
 
@@ -749,22 +758,21 @@ def _true_packaging(script: dict, mat: Material, out: list) -> None:
     """Title, alternates and thumbnail text say only what the page says. The later title passes of run() promote
     from `titles`, so a false alternate is dropped here as well."""
     points = len(_POINT.findall(_narration(script)))
-
-    def faults(t):
-        return refused(t, mat, loose=True) + unbacked(t, mat, points)
-    script["titles"] = [t for t in script.get("titles") or [] if not faults(t)]
+    script["titles"] = [t for t in script.get("titles") or [] if not _title_faults(t, mat, points)]
     title = str(script.get("title", ""))
-    bad = faults(title)
+    bad = _title_faults(title, mat, points)
     if bad:
         out += bad
         bare = "" if refused(title, mat, loose=True) else _without_numbers(title, mat)
-        script["title"] = ((script["titles"] or [""])[0] or (bare if len(bare.split()) >= 4 else "")
+        script["title"] = ((script["titles"] or [""])[0] or (bare if len(bare.split()) >= TITLE_WORDS else "")
                            or _headline_claim(script["story_source"]))
     thumb = str(script.get("thumb_text") or "")
     if thumb and (unbacked(thumb, mat, points) or not _all_caps_words_only(script, mat)):
         out.append(thumb)
         bare = _without_numbers(thumb, mat) if _all_caps_words_only(script, mat) else ""
-        script["thumb_text"] = bare if len(bare.split()) >= 2 else ""
+        script["thumb_text"] = bare
+    if len(str(script.get("thumb_text") or "").split()) < THUMB_WORDS:
+        script["thumb_text"] = ""           # the composers then draw the title
 
 
 # --------------------------------------------------------------- what the writer was ordered to produce
@@ -860,7 +868,8 @@ FIXES = {
               f"sentences, never more than {COPY_RUN} words in a row from the source outside quotation marks. Keep names, "
               "figures, dates, the numbered points and the questions.",
     "packaging": "title, titles or thumb_text claims what the source does not say. Every number there keeps its unit and "
-                 "the thing it counts in the source, every comparison its own word; or leave the number out.",
+                 "the thing it counts in the source, every comparison its own word; or write the claim "
+                 "without a number. Each title is a full claim of 5 to 10 words, never a name alone.",
     "opening_name": "The first two sentences must name the person, company or publisher, exactly as the source writes it.",
     "opening_date": "Say the day it was published or happened in the first two sentences.",
     "opening_number": "Rewrite sentence one around the most surprising number of the source: \"On <month day>, "
@@ -920,7 +929,7 @@ NEWS ORDERS (they override every rule above where the two differ):
   who it belongs to and exactly what it counts, also in the title and the thumbnail text.
 - TITLES AND THUMBNAIL: a number stands there only with the unit and the thing it has in the excerpt ("$100 million
   worth of tokens" is not "100 million tokens", "ten times larger" is not "10x faster"). "Faster", "first", "best" and the
-  like only when the excerpt says so about the same thing. No number is better than a wrong one. Code checks it.
+  like only when the excerpt says so about the same thing. No number is better than a wrong one, but a title is always a full claim of 5 to 10 words. Code checks it.
 - RETELL, NEVER COPY: read the excerpt, look away, and tell it to a friend. Never more than {COPY_RUN} words in a row from
   the excerpt outside quotation marks: new sentence order, new verbs, shorter sentences. Names, figures and dates stay
   exact. A script that copies is not published. At most two short quotes (up to 12 words), word for word, in double

@@ -653,3 +653,11 @@ def test_five_lessons_in_a_title_must_be_five_points():
     """GOOD has three numbered points."""
     assert _ns_packaged("AGENTS", "3 Lessons From Anthropic's Agents")["title"] == "3 Lessons From Anthropic's Agents"
     assert _ns_packaged("AGENTS", "5 Lessons From Anthropic's Agents")["title"] != "5 Lessons From Anthropic's Agents"
+
+
+def test_a_title_that_says_nothing_becomes_the_headline():
+    """Told to leave a wrong number out, the writer of the second sample answered with the title "Anthropic"."""
+    s = _ns_packaged("AGENTS", "Anthropic", "Anthropic", ["Anthropic", "Inside Anthropic"])
+    assert s["title"] == PAGES["AGENTS"][1] and s["thumb_text"] == "" and s["titles"] == []
+    assert _ns_packaged("AGENTS", "Anthropic", "", ["Agents Give Most Orders at Anthropic",
+        "Anthropic's Agents Work Faster Than Humans"])["title"] == "Anthropic's Agents Work Faster Than Humans", "45% is not most"
