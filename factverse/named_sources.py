@@ -75,7 +75,9 @@ _CONTRACTED = {"it's", "that's", "here's", "what's", "there's", "let's", "who's"
 
 def _plain(text) -> str:
     t = str(text or "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    t = t.replace("\xa0", " ").replace("\u202f", " ")           # "$5&nbsp;billion"
     t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)
+    t = re.sub(r"(?<=\d) ?(bn|mn|tn)\b", lambda m: {"bn": " billion", "mn": " million", "tn": " trillion"}[m.group(1)], t)
     return re.sub(r"\bper ?cent\b", "%", t, flags=re.I)
 
 
@@ -305,6 +307,9 @@ class Material:
         self.words |= {w.rstrip(".'-") for w in self.words} | {w.split("'")[0] for w in self.words}
         self.words |= {p for w in self.words for p in re.split(r"[-./]", w) if p}
         self.flat = " ".join(re.findall(r"[a-z0-9]+", self.low))
+        if re.search(r"\bunited states\b|\bu\.s\b", self.low) or re.search(r"\bUS\b", self.text):
+            self.words |= {"us", "u.s", "united", "states"}
+            self.flat += " united states"
         self.dates = dates(self.text)
         self.weekday = _dt.date.fromisoformat(rec["date"]).strftime("%A").lower() if day else ""
         self.numbers = {(v, k) for v, k, *_ in numbers(self.text)}

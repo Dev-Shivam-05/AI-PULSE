@@ -521,3 +521,16 @@ def test_b6_only_a_sure_day_is_a_publish_day(page, day):
 def test_b6_a_feed_day_after_today_is_no_day(monkeypatch):
     from factverse import named_sources as ns
     assert ns.record({**ITEM, "published": "Wed, 01 Jan 2098 10:00:00 +0000"}, {})["date"] == ""
+
+
+@pytest.mark.parametrize("page, said, lie", [
+    ("Norvane raised $4bn in October.", "Norvane raised $4 billion.", "Norvane raised $5 billion."),
+    ("Norvane raised $5\u00a0billion in October.", "Norvane raised five billion dollars.", "Norvane raised $5 million."),
+    ("Norvane has 30mn users.", "Norvane has 30 million users.", "Norvane has 30 billion users."),
+    ("Norvane works in the United States.", "Norvane works in the US.", "Norvane works in the UK."),
+    ("Norvane works in the US.", "Norvane works in the United States.", "Norvane works in the United Kingdom."),
+])
+def test_r3_the_same_number_or_country_in_another_form_is_true(page, said, lie):
+    from factverse import named_sources as ns
+    mat = ns.Material(page)
+    assert ns.refused(said, mat) == [] and ns.refused(lie, mat)
