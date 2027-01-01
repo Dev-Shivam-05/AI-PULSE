@@ -1,0 +1,62 @@
+name: Tool Dojo — old name in public texts
+
+# Manual only. Replaces the channel's old name in titles, descriptions, tags and playlist texts
+# (scripts/rename_texts.py). "dry run" reads and prints; "apply" changes one item, reads it back,
+# and goes on only when nothing but the name differs. A run stays under 5,000 quota units, so
+# the whole channel needs two runs on two days; the second one finds what is left by itself.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry run = look only; apply = change the texts"
+        type: choice
+        options: ["dry run", "apply"]
+        default: "dry run"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tool-dojo-rename-texts
+  cancel-in-progress: false
+
+jobs:
+  rename:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the YouTube client
+        run: pip install "google-api-python-client>=2.100" "google-auth>=2.23" "google-auth-httplib2>=0.1" requests
+
+      - name: Write credentials from secrets
+        env:
+          YT_TOKEN_B64: ${{ secrets.YT_TOKEN_B64 }}
+        run: echo "$YT_TOKEN_B64" | base64 -d > youtube_token.pickle
+
+      - name: Dry run
+        if: inputs.mode != 'apply'
+        run: python scripts/rename_texts.py
+
+      - name: Change the texts
+        if: inputs.mode == 'apply'
+        run: python scripts/rename_texts.py --apply
+
+      - name: Remove the credentials
+        if: always()
+        run: rm -f youtube_token.pickle
+
+      # the full old texts of every changed item: the way back
+      - name: Keep the texts before and after
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rename-texts-${{ github.run_id }}
+          path: rename_result.json
+          if-no-files-found: ignore
+          retention-days: 90
