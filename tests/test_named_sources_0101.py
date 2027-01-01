@@ -431,3 +431,19 @@ def test_r1_a_failed_story_is_not_written_again_while_an_untried_one_is_left(mon
     tried.clear()
     ap.build_script("news", day[:1])
     assert tried == ["Blocked"], "the only story left still gets its second chance"
+
+
+def test_b3_a_submitters_headline_is_no_source(ns_page):
+    """Hacker News and Reddit titles are typed by whoever posts the link."""
+    from factverse import named_sources as ns
+    typed = "Google buys Norvane Labs for $9 billion"
+    for feed in ("hackernews", "reddit/OpenAI"):
+        item = {**ITEM, "title": typed, "source": feed}
+        ns_page.setattr(ap.llm, "generate_json", lambda *a, **k: _ns_script(
+            [GOOD[0], GOOD[1] + " Google is buying Norvane Labs for $9 billion."] + GOOD[2:], title=typed, titles=[typed]))
+        s = ap.script_news(item)
+        assert "9 billion" not in ap.gates.fact_sources(s) and "9 billion" not in _ns_text(s)
+        assert s["title"] and "9 billion" not in s["title"], "not the fallback title either"
+    meta = ns.page_meta('<meta property="og:title" content="Norvane&#39;s agents, checked"><meta name="x" content="y">')
+    assert ns.record({**ITEM, "title": typed, "source": "hackernews"}, meta)["headline"] == "Norvane's agents, checked"
+    assert ns.record(ITEM, meta)["headline"] == ITEM["title"], "the publisher's own feed keeps its title"

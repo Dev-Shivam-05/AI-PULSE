@@ -101,7 +101,8 @@ PUBLISHERS = {"huggingface.co": "Hugging Face", "openai.com": "OpenAI", "anthrop
 
 
 def page_meta(page: str) -> dict:
-    """{"site", "date"} of an HTML page: who publishes it and on which day, "" when it does not say."""
+    """{"site", "title", "date"} of an HTML page: who publishes it, its own headline and its day, "" when it
+    does not say."""
     def meta(*names) -> str:
         for n in names:
             for tag in re.findall(r"(?is)<meta\b[^>]*>", page):
@@ -116,7 +117,8 @@ def page_meta(page: str) -> dict:
         m = (re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
              or re.search(r"""(?i)<time\b[^>]*\bdatetime\s*=\s*["']([^"']+)["']""", page))
         day = m.group(1) if m else ""
-    return {"site": re.sub(r"\s+", " ", meta("og:site_name", "application-name"))[:60], "date": _iso_day(day)}
+    return {"site": re.sub(r"\s+", " ", meta("og:site_name", "application-name"))[:60],
+            "title": re.sub(r"\s+", " ", meta("og:title"))[:200], "date": _iso_day(day)}
 
 
 def _iso_day(value) -> str:
@@ -129,18 +131,20 @@ def _iso_day(value) -> str:
 
 def record(item: dict, meta: dict | None = None) -> dict:
     """The story's source: {"name", "url", "date", "headline"}. Every value comes from the fetched page
-    or its feed entry. A Hacker News or Reddit entry's date is the day it was SUBMITTED there, so it is
-    never used as the article's date; an unknown date stays ""."""
+    or its publisher's own feed. On Hacker News and Reddit the title is typed by whoever SUBMITTED the link
+    and the date is the day they did, so neither is used: the headline is then the page's own og:title
+    (review YTNEWSREV B3: a typed "buys it for $9 billion" had become a source). Unknown stays ""."""
     meta = meta or {}
     url = str(item.get("url") or "")
     host = (urlparse(url).netloc or "").lower().removeprefix("www.")
     day = str(meta.get("date") or "")
-    if not day and str(item.get("source") or "").startswith(("blog/", "news/", "arxiv")):
+    own_feed = str(item.get("source") or "").startswith(("blog/", "news/", "arxiv"))
+    if not day and own_feed:
         from factverse.intelligence import signal_engine
         when = signal_engine._parse_dt(str(item.get("published") or ""))
         day = when.date().isoformat() if when else ""
     return {"name": str(meta.get("site") or PUBLISHERS.get(host) or host)[:60], "url": url, "date": day,
-            "headline": str(item.get("title") or "")[:200], "feed": str(item.get("source") or "")[:60]}
+            "headline": str((item if own_feed else meta).get("title") or "")[:200], "feed": str(item.get("source") or "")[:60]}
 
 
 def spoken_day(iso: str) -> str:
@@ -158,7 +162,7 @@ def source_lines(rec) -> str:
     if not isinstance(rec, dict) or not rec.get("name"):
         return ""
     day = spoken_day(rec.get("date", ""))
-    return (f"- publisher: {rec['name']}\n- headline: {rec.get('headline', '')}"
+    return (f"- publisher: {rec['name']}" + (f"\n- headline: {rec['headline']}" if rec.get("headline") else "")
             + (f"\n- published on: {day}" if day else ""))
 
 
@@ -437,7 +441,8 @@ def enforce(script: dict) -> list[str]:
     if refused(script.get("title", ""), mat, loose=True):
         out += refused(script["title"], mat, loose=True)
         script["title"] = next((t for t in script.get("titles") or [] if not refused(t, mat, loose=True)),
-                               re.sub(r"[<>*`]", "", script["story_source"]["headline"])[:95].strip())
+                               re.sub(r"[<>*`]", "", script["story_source"]["headline"])[:95].strip()
+                               or f"The story from {script['story_source']['name']}"[:95])
     if refused(script.get("thumb_text", ""), mat, loose=True) and not _all_caps_words_only(script, mat):
         out.append(script["thumb_text"])
         script["thumb_text"] = ""
