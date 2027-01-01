@@ -642,7 +642,8 @@ WHOLE = "METR found that 45% of the directions came from other agents."
     ("N things happened today. " + WHOLE, WHOLE),
     ("In the company. " + WHOLE, WHOLE), ("METR (an AI safety lab simulated attempts. " + WHOLE, WHOLE),
     (HALF, GOOD[1].split(". ")[0] + "."),                           # a scene that was only the broken sentence
-    (WHOLE + " It is a lot.", WHOLE),
+    (WHOLE + " It is a lot.", WHOLE), ("Imagine the internet just... " + WHOLE, WHOLE),
+    ("What if your computer could act like an assistant... " + WHOLE, "What if your computer could act like an assistant..."),
     ("METR blocked 85% of them. " + WHOLE, "METR blocked 85% of them."),
     ("METR says the monitors blocked only 15%. " + WHOLE, "METR says the monitors blocked only 15%.")])
 def test_the_first_complete_sentence_opens(first, opens):

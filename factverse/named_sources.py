@@ -472,7 +472,7 @@ def _is_broken(s: str) -> bool:
     happened."."""
     t = _plain(s).strip()
     return (len(t.split()) < 4 or not re.search(r"[.?!][\"')]*$", t) or t.count('"') % 2 == 1
-            or t.count("(") != t.count(")") or bool(re.search(r"[.,]{2}|\(\s*\)|\b[NX] (?:things|points|facts|percent|people)\b", t))
+            or t.count("(") != t.count(")") or bool(re.search(r"(?<!\.)\.\.(?!\.)|,[.,]|^(?:\S+ ){,4}\S+\.\.\.$|\(\s*\)|\b[NX] (?:things|points|facts|percent|people)\b", t))
             or (t[:1].islower() and not _shaped_like_a_name(t.split()[0])) or _number_hangs(t)
             or bool(re.search(r"\b(?:the|a|an|of|to|by|and|with|for|that)[.?!]$", t)))
 
