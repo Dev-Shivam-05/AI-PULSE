@@ -108,8 +108,9 @@ _POST = "a post on "
 
 def publisher(url: str, site: str = "") -> str:
     """Who published `url`, as the narrator says it. A page writes its own og:site_name, so "Reuters" on a random
-    blog and orders to the writer both came through it (review YTNEWSREV B5). It counts only when all its letters
-    stand in the registered domain ("The Verge", theverge.com); else the host is the name."""
+    blog and orders to the writer both came through it (review YTNEWSREV B5). It counts only when its letters
+    ARE the registered domain's own label ("The Verge", theverge.com), not when they stand somewhere in it: anybody can
+    register reuters-news.example (C2). Else the host is the name."""
     host = re.sub(r"[^a-z0-9.-]", "", (urlparse(str(url)).hostname or "").lower()).removeprefix("www.")
     if host in PUBLISHERS:
         return PUBLISHERS[host]
@@ -121,7 +122,7 @@ def publisher(url: str, site: str = "") -> str:
         labels.pop()
     letters = "".join(re.findall(r"\w", str(site).lower()))
     for own in (letters, letters.removeprefix("the")):
-        if len(own) >= 3 and labels and own in labels[-1].replace("-", ""):
+        if len(own) >= 3 and labels and own == labels[-1].replace("-", ""):
             return re.sub(r"[^\w .&'-]", "", str(site)).strip()[:60]
     return host[:60]
 
@@ -499,7 +500,10 @@ def _real_opening(script: dict, out: list) -> None:
 _COUNT = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|[2-9]|10)((?: [a-z-]+)? (?:points?|things|facts|reasons|"
                     r"answers|parts|lessons|takeaways|questions|steps|ideas|challenges|problems|issues|risks|findings|"
                     r"insights|claims|numbers|stories|topics|sections|ways|truths|surprises|warnings|signs))\b", re.I)
-_ANNOUNCES = re.compile(r"\b(?:video|let us|let's|we|we'll|you'll|you|here|these|those|all|our|ahead|follow|coming|next)\b", re.I)
+# Only the video's own announcements. A single "all", "we" or "those" once stood here, and the source's own "two risks" in
+# the opening became the number of our points (review YTNEWSREV C1).
+_ANNOUNCES = re.compile(r"\b(?:this video|let us|let's|we'll|we will|you'll|you will|here are|coming up|ahead|"
+                        r"we (?:look|cover|break|walk|go|explore|unpack))\b", re.I)
 
 
 def _true_count(text: str, points: int, out: list) -> str:
@@ -772,8 +776,11 @@ def _backs(f: dict, m: dict, claims: list, compared: list, negated: bool, subjec
 
 def _without_numbers(text: str, mat: Material) -> str:
     """`text` with its unbacked numbers taken out, or "" when what is left is no claim of the page. A share or a sum
-    is never only taken out: "45% of directions came from people" would leave "directions came from people"."""
+    is never only taken out: "45% of directions came from people" would leave "directions came from people". Nor is a
+    number in a comparison: "A 3x Faster Than B" would leave "A Faster Than B" where the page may say the opposite."""
     plain = _plain(text)
+    if re.search(r"\b\w+er than\b", plain, re.I) or any(w in _RANKING for w in re.findall(r"[a-z]+", plain.lower())):
+        return ""
     if any(m["unit"] in ("%", "$") for m in _measures(plain)):
         return ""
     for m in sorted((m for m in _measures(plain)), key=lambda m: -m["span"][0]):
@@ -927,9 +934,12 @@ def _topic_question(script: dict) -> str:
         bad = {b.lower() for b in unsourced(part)}
         if not 2 <= len(part.split()) <= 8 or bad - _COMPANIES - {"vs", "versus"} or re.search(r"\bexplained$", part, re.I):
             continue
-        if not bad & _COMPANIES and bad:
+        if bad & _COMPANIES:                # the names alone: "Google Has Shut Down Gemini, Explained" keeps the claim
+            names = dict.fromkeys(w for w in re.findall(r"[\w.+-]+", part) if w.lower() in _COMPANIES)
+            return f"{' and '.join(list(names)[:2])}, Explained"
+        if bad:
             return f"{_upper_first(part)}: What Is the Difference?"
-        return _upper_first(re.sub(r"\b(?:vs\.?|versus)(?= )", "and", part, flags=re.I)) + (
+        return _upper_first(part) + (
             "?" if re.match(r"(?:how|what|why|who)\b", part, re.I) else ", Explained")
     return "How Does AI Work, in Plain Words?"
 

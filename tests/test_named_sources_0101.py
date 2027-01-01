@@ -738,7 +738,7 @@ def test_a_plain_evergreen_title_stays(title):
     ("RAG vs fine-tuning: what is the difference?", "x", "RAG vs fine-tuning: what is the difference?"),
     ("Generative AI vs. traditional AI: what is the difference?", "x", "Generative AI vs. traditional AI: what is the difference?"),
     ("Why is OpenAI losing money?", "AI's Cyber Evolution: What GPT-6.2 Means", "AI's Cyber Evolution, Explained"),
-    ("How does OpenAI steal data?", "Google AI vs OpenAI: Who Wins?", "Google AI and OpenAI, Explained"),
+    ("How does OpenAI steal data?", "Google AI vs OpenAI: Who Wins?", "Google and OpenAI, Explained"),
     ("", "Generative AI vs. Traditional AI: The Real Differences", "Generative AI vs. Traditional AI: What Is the Difference?"),
     ("", "Best AI of 2027", "How Does AI Work, in Plain Words?"),
     ("", "", "How Does AI Work, in Plain Words?"), (None, None, "How Does AI Work, in Plain Words?")])
@@ -820,3 +820,41 @@ def test_let_us_is_an_announcement_too():
     said = "Let us break this down into three core points."
     points = [f"So what comes next? That brings us to point number {n}: the agents at work." for n in ("one", "two", "three", "four")]
     assert _ns_count([said + " " + GOOD[0].split(" Here are")[0]] + points)["scenes"][0]["narration"].startswith(said.replace("three", "four"))
+
+
+# =============================================================== second review (YTNEWSREV, 7998f0d)
+@pytest.mark.parametrize("said", [
+    "On December 23, 2026, TechCrunch reported that METR found two risks in all the agents it studied.",
+    "METR found two risks, and we should take them seriously.", "Those two warnings from METR should worry you.",
+    "Here is the headline fact: METR found two risks."])
+def test_c1_a_count_of_the_source_stays_and_ours_is_corrected(said):
+    from factverse import named_sources as ns
+    for points in (0, 4):
+        assert ns._true_count(said, points, []) == said
+    for own in ("This video covers three key points.", "Let us break this down into three points.", "We look at three reasons.",
+                "By the end you'll understand three things.", "Here are three points that answer it."):
+        assert ns._true_count(own, 4, []) == own.replace("three", "four")
+
+
+@pytest.mark.parametrize("url, site, name", [
+    ("https://reuters-news.example/a", "Reuters", "reuters-news.example"), ("https://notgoogle.example/a", "Google", "notgoogle.example"),
+    ("https://openai-blog.example/a", "OpenAI", "openai-blog.example"), ("https://www.reuters.com/a", "Reuters", "Reuters"),
+    ("https://arstechnica.com/a", "Ars Technica", "Ars Technica"), ("https://verge.example/a", "The Verge", "The Verge")])
+def test_c2_a_site_name_is_the_domains_own_label(url, site, name):
+    from factverse import named_sources as ns
+    assert ns.publisher(url, site) == name
+
+
+@pytest.mark.parametrize("title, want", [
+    ("Google Has Shut Down Gemini", "Google and Gemini, Explained"), ("OpenAI Is Shutting Down", "OpenAI, Explained"),
+    ("Google's AI vs OpenAI Shut Down", "Google and OpenAI, Explained"), ("Why Google Left Google", "Google, Explained")])
+def test_r1_a_refused_evergreen_title_keeps_names_not_its_claim(title, want):
+    assert _ns_ever(title, question="", idea=title)["title"] == want
+
+
+@pytest.mark.parametrize("title, page", [
+    ("FastOCR 3x Faster Than Tesseract", "Tesseract is 5x faster than FastOCR on plain scans."),
+    ("FastOCR Beats Tesseract 3 Times", "Tesseract beats FastOCR 5 times out of ten.")])
+def test_r2_a_number_is_not_cut_out_of_a_comparison(title, page):
+    s = _ns_tool(title, grounding=page, source_url="https://github.com/acme/FastOCR")
+    assert s["title"] == "FastOCR: What It Is and How to Set It Up"
