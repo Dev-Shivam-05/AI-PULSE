@@ -25,7 +25,7 @@ def ns_state(tmp_path, monkeypatch):
 
 
 # =============================================================== 2. the next story of the day
-def _ns_day(monkeypatch, ranked, blocked, first):
+def _ns_day(monkeypatch, ranked, blocked, first, story=None):
     """Run the real run() -> gate -> _fall_back chain with the advice gate blocking `blocked`.
     Returns what was written, in order. A script that passes the gate ends the run (fact check)."""
     written = []
@@ -49,7 +49,7 @@ def _ns_day(monkeypatch, ranked, blocked, first):
     monkeypatch.setattr(ap.signal_engine, "rank", lambda limit=20: list(ranked))
     monkeypatch.setattr(ap, "decide_format",
                         lambda f, r, **k: (f, None) if f else (first, None))
-    monkeypatch.setattr(ap, "script_news", news)
+    monkeypatch.setattr(ap, "script_news", story or news)
     monkeypatch.setattr(ap, "script_evergreen", evergreen)
     monkeypatch.setattr(ap, "script_tool", lambda c: dict(news(c), format="tool"))
     monkeypatch.setattr(ap, "pick_evergreen_topic", lambda r: {"title_idea": "How chips work"})
@@ -387,3 +387,47 @@ def test_b1_an_editor_pass_may_not_turn_a_script_into_a_copy(ns_page):
     s, _ = _ns_write(ns_page, _ns_script())
     ns_page.setattr(ap.llm, "generate_json", lambda *a, **k: _ns_script(_ns_copying()))
     assert ap.critique_pass(s) is s
+
+
+def _ns_no_script(monkeypatch, ranked, first):
+    """The real run() on a day where no story gives a script. Returns (tried stories, ledger rows)."""
+    tried = []
+    written = _ns_day(monkeypatch, ranked, ["org/repo"], first, story=lambda c, **k: tried.append(c["title"]))
+    return tried, written
+
+
+@pytest.mark.parametrize("first", ["news", "tool"])
+def test_b2_no_story_gives_a_script_and_the_day_still_gets_its_evergreen(monkeypatch, ns_state, first):
+    day = [_ns_story("org/repo: a tool", "https://github.com/org/repo", kind="tool")] + [
+        _ns_story(f"Story {c}") for c in "ABCD"]
+    tried, written = _ns_no_script(monkeypatch, day, first)
+    assert tried == ["Story A", "Story B", "Story C"] and written[-1] == "EVERGREEN"
+    rows = [json.loads(x) for x in (ns_state / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert (rows[-1]["status"], rows[-1]["format"]) == ("NO_SCRIPT", "news")
+
+
+def test_b2_the_fallback_is_bounded_and_not_for_the_owners_own_run(monkeypatch, ns_state):
+    monkeypatch.setattr(ap.signal_engine, "rank", lambda limit=20: [_ns_story("A")])
+    for off in ("OUTLIER_SCOUT", "TOOL_SUPPLY_WIDE", "QUERY_MAP"):
+        monkeypatch.setenv(off, "0")
+    monkeypatch.setattr(ap, "decide_format", lambda f, r, **k: (f or "news", None))
+    asked = []
+    monkeypatch.setattr(ap, "build_script", lambda fmt, *a: asked.append(fmt))
+    ap.run()
+    assert asked == ["news", "evergreen"], "a failing evergreen ends the day"
+    asked.clear()
+    ap.run(force_format="news")
+    ap.run(force_format="news", fallback=True, attempt=ap.MAX_DAY_ATTEMPTS)
+    assert asked == ["news", "news"]
+
+
+def test_r1_a_failed_story_is_not_written_again_while_an_untried_one_is_left(monkeypatch, ns_state):
+    tried = []
+    monkeypatch.setattr(ap, "script_news", lambda c, **k: tried.append(c["title"]))
+    ap.mark_failed("Blocked")
+    day = [_ns_story("Blocked"), _ns_story("A"), _ns_story("B")]
+    ap.build_script("news", day)
+    assert tried == ["A", "B"]
+    tried.clear()
+    ap.build_script("news", day[:1])
+    assert tried == ["Blocked"], "the only story left still gets its second chance"

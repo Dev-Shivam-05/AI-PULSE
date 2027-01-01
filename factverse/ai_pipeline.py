@@ -2338,10 +2338,11 @@ def build_script(fmt: str, ranked: list[dict], viral_hint=None) -> dict | None:
         if viral_hint and viral_hint[0] in order:
             order.remove(viral_hint[0])
             order.insert(0, viral_hint[0])
-        # order 0101-YTNEWS: a story that already failed goes behind the untried ones. A gate blocks
+        # order 0101-YTNEWS: while an untried story is left, one that already failed is not written again
+        # (only put behind them it came back as the third try: review YTNEWSREV R1). A gate blocks
         # AFTER this function returned its script, and one failure does not take a story off the
         # list: on 2026-12-29 the same story was written and blocked twice (ledger rows 394, 395).
-        order.sort(key=lambda c: _fail_count(c["title"]))
+        order = [c for c in order if _fail_count(c["title"]) == 0] or order
         tried = skipped = 0
         for cand in order:
             if tried == 3:
@@ -3146,6 +3147,12 @@ def run(publish: bool = False, force_format: str | None = None,
     if not script:
         print("  ❌ No script produced (LLM/signals down). Failing loudly.")
         record_run(status="NO_SCRIPT", format=fmt)
+        # review YTNEWSREV B2: three stories without a script are no reason for a day without a video.
+        # Not inside build_script (evergreen -> news -> evergreen would loop): here `attempt` bounds it,
+        # and a failing evergreen stops because its fmt is "evergreen".
+        if fmt == "news" and (fallback or not force_format) and attempt < MAX_DAY_ATTEMPTS:
+            print("  ↪️  No story gave a script — falling back to an evergreen explainer.")
+            return run(publish=publish, force_format="evergreen", fallback=True, attempt=attempt + 1)
         return None
     # build_script falls back (tool -> evergreen -> news), so fmt was only the
     # REQUEST; the script it returned is the truth. Re-bind, or every record_run
