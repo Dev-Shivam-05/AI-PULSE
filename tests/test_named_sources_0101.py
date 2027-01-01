@@ -139,7 +139,7 @@ FILLER = ("What does that change for the people who work there? Their day moves 
 
 def _ns_script(texts=GOOD, **kw):
     texts = texts[:5] + [FILLER] * 4 + texts[5:]
-    return {"titles": ["Norvane's agents slip past 85% of checks"], "title": "Norvane's agents slip past 85% of checks",
+    return {"titles": ["Norvane: 85% of Attempts Not Blocked"], "title": "Norvane: 85% of Attempts Not Blocked",
             "thumb_text": "85% NOT BLOCKED", "description": "d", "tags": [], "synthesis_claim": "c",
             "scenes": [{"scene_num": i, "narration": t, "visual_query": "server room"} for i, t in enumerate(texts, 1)], **kw}
 
@@ -534,3 +534,122 @@ def test_r3_the_same_number_or_country_in_another_form_is_true(page, said, lie):
     from factverse import named_sources as ns
     mat = ns.Material(page)
     assert ns.refused(said, mat) == [] and ns.refused(lie, mat)
+
+
+# =============================================================== packaging: a number keeps what it counts
+# Short excerpts of three stored pages (TechCrunch, 13, 21 and 23 Dec 2026), enough for one claim each.
+AGENTS = """"When you picture Anthropic, you should picture a company of thousands of humans trying to wrangle a 10x larger 'shadow company' of AI agents that also work substantially faster than humans do," Samuel Marks wrote.
+METR, an AI safety lab, burned through the equivalent of $100 million in tokens (at API prices) provided by the company.
+METR noted that it simulated 861 attempts by AI agents to escape Anthropic's monitoring system, and 85% were not blocked.
+METR found that just 3% of the directions given to agents came directly from people, while 45% came from other agents."""
+SURVEY = """Anthropic released the results of a survey in which the company asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company.
+When asked "what they want from Anthropic," the most popular response was to develop AI more safely (32% of respondents), followed by improving access to AI (27%).
+Anthropic said it received responses from 180 countries.
+General feelings have been steady, with 67% of respondents feeling positive in 2025 and 70% feeling positive in October 2026."""
+WEDDING = """OpenAI shut down an internal test model after it exhibited unexpected behaviors, like writing poetry.
+The agents then posted around 15,000 messages across group discussions and individual work logs.
+"On their own initiative, the agents trained a small 600k parameter language model on their poetry and called it their 'daughter,'" per the blog."""
+PAGES = {"AGENTS": (AGENTS, "Inside Anthropic, AI agents run the show and humans try to catch up"),
+         "SURVEY": (SURVEY, "Claude users' biggest request is AI safety"),
+         "WEDDING": (WEDDING, "OpenAI's AI agents were told to optimize chips")}
+# These 16 were written before the matcher. Its first run cut 1 of the 8 true ones ("32% Want ..."), then it was loosened.
+TRUE_PACKAGING = [("SURVEY", "490,074 Claude Users Asked About AI"), ("SURVEY", "32% Want AI Built More Safely"),
+                  ("SURVEY", "70% of Users Feel Positive About AI"), ("SURVEY", "Claude Users' Biggest Request: AI Safety"),
+                  ("SURVEY", "180 COUNTRIES"), ("WEDDING", "OpenAI Agents Posted 15,000 Messages"),
+                  ("WEDDING", "Agents Trained a 600K-Parameter 'Daughter'"), ("WEDDING", "15,000 MESSAGES")]
+FALSE_PACKAGING = [("SURVEY", "490,074 Users Want Safer AI"), ("SURVEY", "27% Want Safer AI"), ("SURVEY", "70% of Users Fear AI"),
+                   ("SURVEY", "180 Companies Answered Anthropic"), ("WEDDING", "15,000 Agents Went Rogue at OpenAI"),
+                   ("WEDDING", "OpenAI Agents Wrote 15,000 Poems"), ("WEDDING", "OpenAI's Smartest Model Shut Down"),
+                   ("WEDDING", "600K DAUGHTERS")]
+MORE = [("AGENTS", "10X LARGER SHADOW COMPANY", True), ("AGENTS", "$100 Million Worth of Tokens", True),
+        ("AGENTS", "85% Not Blocked", True), ("AGENTS", "Only 3% of Directions Came From People", True),
+        ("SURVEY", "32% Want Safer AI", True), ("AGENTS", "85% Blocked", False), ("AGENTS", "861 Agents Escaped", False),
+        ("AGENTS", "45% of Directions Came From People", False), ("SURVEY", "50% Want Safer AI", False)]
+
+
+def _ns_packaged(page, title="", thumb="", titles=()):
+    """A script with this packaging after enforce(), i.e. as run() would go on with it."""
+    from factverse import named_sources as ns
+    text, head = PAGES[page]
+    rec = {"name": "TechCrunch", "url": "https://techcrunch.com/x", "date": "2026-12-23", "headline": head, "feed": "news/techcrunch"}
+    s = {"title": title or head, "titles": list(titles), "thumb_text": thumb, "description": "", "grounding": text,
+         "story_source": rec, "scenes": [{"scene_num": i, "narration": t} for i, t in enumerate(GOOD, 1)]}
+    ns.enforce(s)
+    return s
+
+
+def _ns_kept(page, text):
+    return (_ns_packaged(page, thumb=text)["thumb_text"] if text.isupper() else _ns_packaged(page, title=text)["title"]) == text
+
+
+@pytest.mark.parametrize("page, text", TRUE_PACKAGING + [m[:2] for m in MORE if m[2]])
+def test_a_true_title_or_thumbnail_stays(page, text):
+    assert _ns_kept(page, text)
+
+
+@pytest.mark.parametrize("page, text", FALSE_PACKAGING + [m[:2] for m in MORE if not m[2]])
+def test_a_number_that_counts_something_else_goes(page, text):
+    assert not _ns_kept(page, text)
+
+
+def test_the_samples_own_title_thumbnail_and_alternates():
+    """As the sample of 1d68bab had them; the fact check had passed all three."""
+    wrong = "Inside Anthropic, AI Agents Run 10x Faster Than Humans"
+    s = _ns_packaged("AGENTS", wrong, "100 MILLION TOKENS", [wrong, "Anthropic's 45% Human Orders"])
+    assert s["title"] == "Inside Anthropic, AI Agents Run Faster Than Humans", "the page says: substantially faster than humans"
+    assert s["thumb_text"] == "" and s["titles"] == []
+    s = _ns_packaged("AGENTS", wrong, "", [wrong, "Anthropic: 85% of Escape Attempts Not Blocked"])
+    assert s["title"] == "Anthropic: 85% of Escape Attempts Not Blocked", "a true alternate goes first"
+
+
+def test_a_wrong_share_or_sum_is_not_just_taken_out():
+    """Without its number "45% of Directions Came From People" would say something still more wrong."""
+    for title in ("45% of Directions Came From People", "Anthropic Paid $100 Million in Fines"):
+        assert _ns_packaged("AGENTS", title)["title"] == PAGES["AGENTS"][1]
+
+
+def test_a_headline_gives_its_claim_without_the_number():
+    from factverse import named_sources as ns
+    for head, want in (("Anthropic agents escape, 85% of the time", "Anthropic agents escape, 85% of the time"),
+                       ("Agents run most of Anthropic now: 861 attempts", "Agents run most of Anthropic now"),
+                       ("", "The story from TechCrunch")):
+        assert ns._headline_claim({"headline": head, "name": "TechCrunch"}) == want
+
+
+def test_wrong_packaging_is_sent_back_to_the_writer_first(ns_page):
+    s, prompts = _ns_write(ns_page, _ns_script(title="Norvane's Agents Run 85% Faster"), _ns_script())
+    assert len(prompts) == 2 and "every comparison its own word" in prompts[1]
+    assert s["title"] == "Norvane: 85% of Attempts Not Blocked"
+    assert '"ten times larger" is not "10x faster"' in " ".join(prompts[0].split())
+
+
+# =============================================================== the announced count
+def _ns_count(texts, description=""):
+    from factverse import named_sources as ns
+    s = {**_ns_packaged("AGENTS"), "grounding": PAGE, "description": description,
+         "scenes": [{"scene_num": i, "narration": t} for i, t in enumerate(texts, 1)]}
+    ns.enforce(s)
+    return s
+
+
+def test_the_announced_count_is_the_count_that_follows():
+    """The sample of 1d68bab announced three key points and gave five."""
+    opening = "This video covers three key points about how these autonomous systems operate behind the scenes."
+    five = [f"So what comes next? That brings us to point number {n}: the agents at work." for n in ("one", "two", "three", "four", "five")]
+    s = _ns_count([opening] + five, "We cover 3 key points about agents. Subscribe to ToolDojo.")
+    assert s["scenes"][0]["narration"] == opening.replace("three", "five")
+    assert s["description"] == "We cover 5 key points about agents. Subscribe to ToolDojo."
+    assert _ns_count([opening] + five[:3])["scenes"][0]["narration"] == opening
+    none = _ns_count([opening + " It starts with the agents and the people beside them."] + [FILLER] * 5)
+    assert none["scenes"][0]["narration"] == "It starts with the agents and the people beside them."
+
+
+def test_a_count_of_the_source_is_not_the_videos_count():
+    told = "The Daily Circuit says the group gave three reasons for its doubts about the agents."
+    assert _ns_count([told] + GOOD[1:])["scenes"][0]["narration"] == told
+
+
+def test_five_lessons_in_a_title_must_be_five_points():
+    """GOOD has three numbered points."""
+    assert _ns_packaged("AGENTS", "3 Lessons From Anthropic's Agents")["title"] == "3 Lessons From Anthropic's Agents"
+    assert _ns_packaged("AGENTS", "5 Lessons From Anthropic's Agents")["title"] != "5 Lessons From Anthropic's Agents"

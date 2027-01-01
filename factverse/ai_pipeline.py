@@ -808,7 +808,8 @@ def _news_repair(script: dict) -> dict | None:
         mat = named_sources.material(script)
 
         def faults(s):
-            return _news_faults(s), [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
+            packaging = ["packaging"] if named_sources.packaging_faults(s, mat) else []
+            return _news_faults(s) + packaging, [b for sc in s["scenes"] for t in named_sources.sentences(sc["narration"])
                                            for b in named_sources.refused(t, mat)]
         for n in range(1, LINT_FIX_PASSES + 1):
             codes, bad = faults(script)
@@ -1632,6 +1633,7 @@ def place_description_blocks(script: dict) -> None:
 _NEWS_EDIT = """THIS IS A NEWS SCRIPT, so question (1) does not apply. Keep: the dated, named fact with its number in
 sentence one, the open question and the preview after it, every "point number ..." with its bridge sentence, the
 return to the opening question in the last scene, and who said what and when. Add no name, date, number or quote.
+A number in the title or thumb_text keeps its unit and the thing it counts; no number is better than a wrong one.
 Retell in your own words: never more than 6 words in a row from the source outside quotation marks.
 """
 

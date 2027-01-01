@@ -301,7 +301,10 @@ class Material:
     def __init__(self, grounding: str, rec: dict | None = None):
         rec = rec if isinstance(rec, dict) else {}
         day = spoken_day(rec.get("date", ""))
-        self.text = _plain("\n".join([rec.get("name", ""), rec.get("headline", ""), day, str(grounding or "")]))
+        self.headline = _plain(rec.get("headline", ""))
+        self.text = _plain("\n".join([rec.get("name", ""), rec.get("headline", ""), day,
+                                       # hard-wrapped HTML: a line that goes on in small letters is one sentence
+                                       re.sub(r"(?<=[\w,;%])\n(?=[a-z])", " ", str(grounding or ""))]))
         self.low = self.text.lower()
         self.words = {w for w in re.findall(r"[a-z0-9][\w.'+-]*", self.low)}
         self.words |= {w.rstrip(".'-") for w in self.words} | {w.split("'")[0] for w in self.words}
@@ -447,6 +450,27 @@ def _renumber(scenes: list) -> None:
         sc["narration"] = _POINT.sub(sub, sc["narration"])
 
 
+_COUNT = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|[2-9]|10)((?: [a-z-]+)? (?:points?|things|facts|reasons|"
+                    r"answers|parts|lessons|takeaways|questions|steps|ideas))\b", re.I)
+_ANNOUNCES = re.compile(r"\b(?:video|we|we'll|you'll|you|here|these|those|all|our|ahead|follow|coming|next)\b", re.I)
+
+
+def _true_count(text: str, points: int, out: list) -> str:
+    """A sentence that announces N points says how many really follow, or goes when none do. Only a sentence in the
+    video's own voice: "the report lists three reasons" is the source's count and stays."""
+    keep = []
+    for s in sentences(text):
+        m = _COUNT.search(s)
+        if m and not _POINT.search(s) and _ANNOUNCES.search(s) and int(_word_value(m.group(1)) or 0) != points:
+            out.append(m.group(0))
+            if points < 2:
+                continue
+            word = str(points) if m.group(1).isdigit() or points > 10 else _ORDER[points - 1]
+            s = s[:m.start()] + (word.capitalize() if m.group(1)[0].isupper() else word) + s[m.end(1):]
+        keep.append(s)
+    return " ".join(keep)
+
+
 # --------------------------------------------------------------- enforcement
 def enforce(script: dict) -> list[str]:
     """Take every sentence out that names something the material does not hold. Mutates the script and
@@ -471,19 +495,15 @@ def enforce(script: dict) -> list[str]:
             sc["narration"] = " ".join(keep)
             scenes.append(sc)
     _renumber(scenes)
+    points = len(_POINT.findall(" ".join(sc["narration"] for sc in scenes)))
+    for sc in scenes:
+        sc["narration"] = _true_count(sc["narration"], points, out)
+    scenes = [sc for sc in scenes if sc["narration"]]
     for n, sc in enumerate(scenes, 1):
         sc["scene_num"] = n
     script["scenes"] = scenes
-    # packaging: an alternate the same model wrote, else the source's own headline
-    if refused(script.get("title", ""), mat, loose=True):
-        out += refused(script["title"], mat, loose=True)
-        script["title"] = next((t for t in script.get("titles") or [] if not refused(t, mat, loose=True)),
-                               re.sub(r"[<>*`]", "", script["story_source"]["headline"])[:95].strip()
-                               or f"The story from {script['story_source']['name']}"[:95])
-    if refused(script.get("thumb_text", ""), mat, loose=True) and not _all_caps_words_only(script, mat):
-        out.append(script["thumb_text"])
-        script["thumb_text"] = ""
-    script["description"] = "\n".join(_clean_line(l, mat, out) for l in str(script.get("description", "")).split("\n"))
+    _true_packaging(script, mat, out)
+    script["description"] = "\n".join(_true_count(_clean_line(l, mat, out), points, out) for l in str(script.get("description", "")).split("\n"))
     return out
 
 
@@ -519,6 +539,232 @@ def _clean_line(line: str, mat: Material, out: list) -> str:
         if not bad:
             keep.append(s)
     return " ".join(keep)
+
+
+# --------------------------------------------------------------- packaging: a number keeps what it counts
+# Order 0101-YTNEWS, second repair. The first sample said "10x Faster" where the page says ten times LARGER, and
+# "100 MILLION TOKENS" where it says $100 million worth of them. Both numbers are on the page, and the fact check
+# passed both. So a number in a title or thumbnail is compared with its own source clause: unit, thing, negation.
+_SAME = [s.split() for s in (
+    "people person human humans man men", "direction directions order orders instruction instructions command commands",
+    "develop developed build built make made create created", "respondent respondents user users participant participants",
+    "cost costs spend spent burn burned bill worth price prices pay paid budget equivalent",
+    "post posted send sent write wrote written exchange exchanged", "ask asked survey surveyed poll polled question questioned",
+    "want wants wanted demand demands", "attempt attempts try tries tried", "block blocked stop stopped caught catch",
+    "feel feels feeling felt", "message messages", "country countries", "escape escapes escaped", "come comes came",
+    "company companies firm firms", "token tokens", "train trained", "agent agents bot bots")]
+_SAME = {w: g[0] for g in _SAME for w in g}
+# A comparison stands only on itself or on one of these, in the same source sentence.
+_COMPARE = {
+    "faster": "faster quicker", "quicker": "faster quicker", "slower": "slower", "cheaper": "cheaper",
+    "larger": "larger bigger greater", "bigger": "larger bigger greater", "greater": "larger bigger greater",
+    "more": "more larger bigger greater higher", "higher": "higher greater", "less": "less fewer lower smaller",
+    "fewer": "fewer less", "lower": "lower less", "smaller": "smaller less", "better": "better improved", "worse": "worse",
+    "safer": "safer safely", "smarter": "smarter", "stronger": "stronger", "longer": "longer", "harder": "harder",
+    "best": "best", "worst": "worst", "first": "first", "most": "most", "least": "least fewest", "top": "top",
+    "biggest": "biggest largest greatest", "largest": "biggest largest greatest", "greatest": "biggest largest greatest",
+    "smallest": "smallest", "fastest": "fastest quickest", "quickest": "fastest quickest", "cheapest": "cheapest",
+    "slowest": "slowest", "smartest": "smartest", "strongest": "strongest", "safest": "safest", "highest": "highest",
+    "lowest": "lowest", "newest": "newest latest", "latest": "newest latest"}
+_NEGATION = re.compile(r"\b(?:not|no|none|never|nobody|nothing|without|cannot|neither|nor)\b|n't\b", re.I)
+# says nothing that could be wrong about the number: grammar, and how a headline presents a finding
+_LIGHT = set("""a about all also an and any are as at be been by can did do does for from had has have he her here his how i
+in inside into is it its just may not of on only or our out own same she so some such than that the their them then there
+these they this those to too up us was we were what when where which who why will with would you your ai now new says said
+say report reports reported found finds find study survey data show shows reveal reveals number numbers no none never
+cannot without nobody nothing neither nor respectively""".split())
+_PHRASE_END = set("about across and are as at by came come for from given had has have in is of on or per said says than that "
+                  "the to was were when which while who whom will with worth".split())
+_CLAUSE = re.compile(r"[:;,|?!()\[\]]+|\s[-–—]+\s|[—…]+|\.(?=\s|$)|\b(?:while|whereas|versus|vs|but|followed by)\b"
+                     r"|\band\b(?=\s+(?:just |only )?[$€£]?\d)", re.I)
+_TIMES = re.compile(r"(?<![\w.$-])(\d+(?:\.\d+)?|" + "|".join([*_UNITS, *_TENS, "hundred"]) + r")(?:\s?[x×](?![\w])|[- ]?fold\b| times\b)", re.I)
+
+
+def _stem(word: str) -> str:
+    w = re.sub(r"'s?$", "", word.lower())
+    if w in _SAME:
+        return _SAME[w]
+    for end in ("ing", "ed", "es", "s", "ly"):
+        if w.endswith(end) and len(w) - len(end) >= 4:
+            w = w[:-len(end)]
+            break
+    return w[:7]
+
+
+def _clauses(text: str) -> list[str]:
+    return [c.strip() for c in _CLAUSE.split(text) if c and c.strip()]
+
+
+def _measures(clause: str) -> list[dict]:
+    """The numbers of one clause: value, unit ("$", "%", "x" or ""), the words it counts, the comparison beside it."""
+    out, times = [], {m.start(1): m for m in _TIMES.finditer(clause)}
+    for value, kind, raw, at, _ in numbers(clause):
+        m = times.get(at)
+        end = m.end() if m else at + len(raw)
+        unit = "x" if m else kind
+        after = re.findall(r"[a-z][a-z']*", clause[end:].lower().replace("-", " "))
+        phrase = []
+        for w in after[:6]:
+            if w in _PHRASE_END and phrase:
+                break
+            if w not in _LIGHT:
+                phrase.append(_stem(w))
+        out.append({"value": value, "unit": unit, "raw": clause[at:end].strip(), "span": (at, end), "phrase": phrase,
+                    "base": _base(after), "compare": next((w for w in after[:2] if w in _COMPARE), "")})
+    return out
+
+
+def _base(after: list[str]) -> set:
+    """What a share is a share OF: "3% of the directions given ..." -> directions."""
+    if after[:1] != ["of"]:
+        return set()
+    out = set()
+    for w in after[1:5]:
+        if w in _PHRASE_END and out:
+            break
+        if w not in _LIGHT:
+            out.add(_stem(w))
+    return out
+
+
+def _content(clause: str, measures: list[dict]) -> list[str]:
+    """The words of a clause that claim something, without its numbers."""
+    for m in sorted(measures, key=lambda m: -m["span"][0]):
+        clause = clause[:m["span"][0]] + " " + clause[m["span"][1]:]
+    return [w for w in re.findall(r"[a-z][a-z']*", clause.lower().replace("-", " "))
+            if re.sub(r"'s?$", "", w) not in _LIGHT and len(w) > 1]
+
+
+class _Source:
+    """One source sentence, cut into clauses, each number with the words that belong to it."""
+
+    def __init__(self, sentence: str):
+        self.low = sentence.lower()
+        self.words = {_stem(w) for w in re.findall(r"[a-z][a-z']*", self.low)}
+        self.plain = set(re.findall(r"[a-z]+", self.low))
+        parts = [(c, _measures(c)) for c in _clauses(sentence)]
+        self.found, bases, before = [], set(), []       # `before`: the clauses since the last one with a number
+        for i, (clause, measures) in enumerate(parts):
+            own = _content(clause, measures)
+            # "what they want ... develop AI more safely (32% of respondents)": the clauses before say what is
+            # counted. One with a number of its own lends its words only to a clause that says almost nothing
+            # itself ("and 85% were not blocked").
+            zone = own + before + (_content(*parts[i - 1]) if i and parts[i - 1][1] and len(set(own)) < 2 else [])
+            before = [] if measures else before + own
+            for m in measures:
+                self.found.append({**m, "allowed": {_stem(w) for w in zone} | bases, "zone": set(zone),
+                                   "negated": bool(_NEGATION.search(clause))})
+                bases |= m["base"] | (set(m["phrase"]) if m["unit"] == "" else set())
+
+
+def _part_of_a_name(clause: str, m: dict, mat: Material) -> bool:
+    """"Nemotron 3.5": the page writes the same word right before the same number."""
+    before = re.search(r"([A-Za-z][\w'-]*) $", clause[:m["span"][0]])
+    return bool(before and before.group(1).lower() not in _LIGHT
+                and f"{before.group(1)} {m['raw']}".lower() in mat.low)
+
+
+def unbacked(text: str, mat: Material, points: int = 0) -> list[str]:
+    """What a title or thumbnail text claims with a number, a comparison or a superlative and the page does not:
+    the number with its unit and the thing it counts must stand together in ONE source sentence. [] = it stands."""
+    text = re.sub(r"[\"“”]", "", _plain(text))
+    _, text_undated = _bad_dates(text, mat)
+    sources = [_Source(s) for s in sentences(mat.text)]
+    subject = {_stem(w) for w in re.findall(r"[a-z][a-z']*", mat.headline.lower())} & {
+        _stem(n) for n in mat.names if n.isalpha()}         # whom the whole story is about
+    bad = []
+    for clause in _clauses(text_undated):
+        measures = [m for m in _measures(clause) if not _part_of_a_name(clause, m, mat) and m["raw"].lower() != "one"]
+        words = _content(clause, measures)
+        compared = [w for w in words if w in _COMPARE]
+        claims = [_stem(w) for w in words if w not in _COMPARE]
+        negated = bool(_NEGATION.search(clause))
+        for m in measures:
+            if not m["unit"] and re.search(rf"^\s*(?:\w+ )?(?:{_PARTS})\b", clause[m["span"][1]:], re.I) and m["value"] <= 10:
+                if m["value"] != points:
+                    bad.append(m["raw"])            # "5 Lessons" counts the video's own points
+                continue
+            if not any(_backs(f, m, claims, compared, negated, subject) for src in sources for f in src.found):
+                bad.append(m["raw"])
+        if not measures:
+            for w in compared:
+                near = set(claims) - subject
+                if not any(src.plain & set(_COMPARE[w].split()) and (src.words & (near or set(claims))) for src in sources):
+                    bad.append(w)
+    return bad
+
+
+def _backs(f: dict, m: dict, claims: list, compared: list, negated: bool, subject: set) -> bool:
+    """Does the number `f` of a source sentence say what the number `m` of the title says?"""
+    if f["value"] != m["value"] or f["unit"] != m["unit"] or f["negated"] != negated:
+        return False
+    if not claims or any(c not in f["allowed"] | subject for c in claims):
+        return False                                        # a word the source does not tie to this number
+    if not set(claims) & f["allowed"]:
+        return False
+    if m["unit"] == "" and not set(m["phrase"]) & set(f["phrase"]):
+        return False                                        # 861 attempts are not 861 agents
+    if m["compare"] and (m["unit"] == "x" or f["compare"]) and f["compare"] not in _COMPARE[m["compare"]].split():
+        return False                                        # ten times larger is not ten times faster
+    return all(f["zone"] & set(_COMPARE[w].split()) for w in compared)
+
+
+def _without_numbers(text: str, mat: Material) -> str:
+    """`text` with its unbacked numbers taken out, or "" when what is left is no claim of the page. A share or a sum
+    is never only taken out: "45% of directions came from people" would leave "directions came from people"."""
+    plain = _plain(text)
+    if any(m["unit"] in ("%", "$") for m in _measures(plain)):
+        return ""
+    for m in sorted((m for m in _measures(plain)), key=lambda m: -m["span"][0]):
+        if not _part_of_a_name(plain, m, mat):
+            plain = plain[:m["span"][0]] + re.sub(r"^\s*of\b", "", plain[m["span"][1]:])
+    plain = re.sub(r"\s+([:;,.!?])", r"\1", re.sub(r"\s{2,}", " ", plain)).strip(" :;,-–—")
+    for clause in _clauses(plain):
+        words = {_stem(w) for w in _content(clause, []) if w not in _COMPARE}
+        if not any(words <= src.words and bool(_NEGATION.search(clause)) == bool(_NEGATION.search(src.low))
+                   for src in map(_Source, sentences(mat.text))):
+            return ""
+    return "" if unbacked(plain, mat) else plain
+
+
+def _headline_claim(rec: dict) -> str:
+    """The page's own headline, without the clause that holds a number when another clause is left."""
+    head = re.sub(r"[<>*`]", "", rec.get("headline", "")).strip()
+    if _measures(_plain(head)):
+        parts = [p for p in re.split(r"(?<=[:;,?!])\s+|\s[-–—]\s", head) if not _measures(_plain(p)) and len(p.split()) >= 4]
+        head = parts[0].rstrip(":;, ") if parts else head
+    return head[:95].strip() or f"The story from {rec['name']}"[:95]
+
+
+def packaging_faults(script: dict, mat: Material | None = None) -> list[str]:
+    """Everything in the title and the thumbnail text that the page does not hold."""
+    mat = mat or material(script)
+    points = len(_POINT.findall(_narration(script)))
+    thumb = str(script.get("thumb_text") or "")
+    return (refused(script.get("title", ""), mat, loose=True) + unbacked(script.get("title", ""), mat, points)
+            + ([] if _all_caps_words_only(script, mat) else [thumb]) + unbacked(thumb, mat, points))
+
+
+def _true_packaging(script: dict, mat: Material, out: list) -> None:
+    """Title, alternates and thumbnail text say only what the page says. The later title passes of run() promote
+    from `titles`, so a false alternate is dropped here as well."""
+    points = len(_POINT.findall(_narration(script)))
+
+    def faults(t):
+        return refused(t, mat, loose=True) + unbacked(t, mat, points)
+    script["titles"] = [t for t in script.get("titles") or [] if not faults(t)]
+    title = str(script.get("title", ""))
+    bad = faults(title)
+    if bad:
+        out += bad
+        bare = "" if refused(title, mat, loose=True) else _without_numbers(title, mat)
+        script["title"] = ((script["titles"] or [""])[0] or (bare if len(bare.split()) >= 4 else "")
+                           or _headline_claim(script["story_source"]))
+    thumb = str(script.get("thumb_text") or "")
+    if thumb and (unbacked(thumb, mat, points) or not _all_caps_words_only(script, mat)):
+        out.append(thumb)
+        bare = _without_numbers(thumb, mat) if _all_caps_words_only(script, mat) else ""
+        script["thumb_text"] = bare if len(bare.split()) >= 2 else ""
 
 
 # --------------------------------------------------------------- what the writer was ordered to produce
@@ -613,6 +859,8 @@ FIXES = {
     "copied": "RETELL the scenes named below: they repeat the source word for word. New sentence order, new verbs, shorter "
               f"sentences, never more than {COPY_RUN} words in a row from the source outside quotation marks. Keep names, "
               "figures, dates, the numbered points and the questions.",
+    "packaging": "title, titles or thumb_text claims what the source does not say. Every number there keeps its unit and "
+                 "the thing it counts in the source, every comparison its own word; or leave the number out.",
     "opening_name": "The first two sentences must name the person, company or publisher, exactly as the source writes it.",
     "opening_date": "Say the day it was published or happened in the first two sentences.",
     "opening_number": "Rewrite sentence one around the most surprising number of the source: \"On <month day>, "
@@ -670,6 +918,9 @@ NEWS ORDERS (they override every rule above where the two differ):
   its sentence. No outside examples, no comparison with another company, no rounding, no "half" or "twice".
 - NUMBERS in the excerpt: {"; ".join(facts) or "none"}. Use most of them. Look each one up in the excerpt and say
   who it belongs to and exactly what it counts, also in the title and the thumbnail text.
+- TITLES AND THUMBNAIL: a number stands there only with the unit and the thing it has in the excerpt ("$100 million
+  worth of tokens" is not "100 million tokens", "ten times larger" is not "10x faster"). "Faster", "first", "best" and the
+  like only when the excerpt says so about the same thing. No number is better than a wrong one. Code checks it.
 - RETELL, NEVER COPY: read the excerpt, look away, and tell it to a friend. Never more than {COPY_RUN} words in a row from
   the excerpt outside quotation marks: new sentence order, new verbs, shorter sentences. Names, figures and dates stay
   exact. A script that copies is not published. At most two short quotes (up to 12 words), word for word, in double
@@ -680,7 +931,7 @@ NEWS ORDERS (they override every rule above where the two differ):
   sentence that previews the points. Never open with "imagine", "you've seen AI everywhere", "N things happened" or a scene.
   Any hook structure or opening-line idea above only shapes sentence two.
 - POINTS: 3 to 5 numbered points, said aloud: "point number one", "point number two" and so on. The preview says
-  exactly how many. Each later point is entered by a bridge: a short question or remark that follows from the point
+  exactly how many: count them before you write the number. Each later point is entered by a bridge: a short question or remark that follows from the point
   before, then "That brings us to point number two:" and what the point is, in plain words.
 - WHY IT MATTERS belongs inside each point, one or two sentences, marked as our reading ("our reading is ...").
 - LAST SCENE: come back to the opening question in its own words, answer it from the points or say honestly that
