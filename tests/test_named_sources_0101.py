@@ -661,3 +661,10 @@ def test_a_title_that_says_nothing_becomes_the_headline():
     assert s["title"] == PAGES["AGENTS"][1] and s["thumb_text"] == "" and s["titles"] == []
     assert _ns_packaged("AGENTS", "Anthropic", "", ["Agents Give Most Orders at Anthropic",
         "Anthropic's Agents Work Faster Than Humans"])["title"] == "Anthropic's Agents Work Faster Than Humans", "45% is not most"
+
+
+def test_an_announcement_of_challenges_is_a_count_too():
+    """The second try of e3b341f: "the three key challenges", then eight points."""
+    said = "By the end of this video, you will understand the three key challenges facing the people there."
+    points = [f"So what comes next? That brings us to point number {n}: the agents at work." for n in ("one", "two", "three", "four")]
+    assert _ns_count([said] + points)["scenes"][0]["narration"] == said.replace("three", "four")
