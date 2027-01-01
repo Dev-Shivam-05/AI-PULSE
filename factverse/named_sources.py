@@ -741,8 +741,13 @@ TITLE_WORDS, THUMB_WORDS = 4, 2     # below this a title ("Anthropic") or a thum
 
 
 def _title_faults(title: str, mat: Material, points: int) -> list[str]:
-    enough = TITLE_WORDS - bool(_measures(_plain(title)))           # "85% Not Blocked" is a full claim
-    short = [f"title says nothing: {title!r}"] if len(str(title).split()) < enough else []
+    measures = _measures(_plain(title))
+    enough = TITLE_WORDS - bool(measures)           # "85% Not Blocked" is a full claim
+    names = {n.lower() for n in mat.names}
+    says = {w for w in _content(_plain(title), measures) if re.sub(r"'s?$", "", w) not in names}
+    # "AI agents at Anthropic" is a subject without a statement
+    empty = len(str(title).split()) < enough or (not measures and len(says) < 2)
+    short = [f"title says nothing: {title!r}"] if empty else []
     return short + refused(title, mat, loose=True) + unbacked(title, mat, points)
 
 
