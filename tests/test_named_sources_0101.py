@@ -812,3 +812,10 @@ def test_an_announcement_of_challenges_is_a_count_too():
     said = "By the end of this video, you will understand the three key challenges facing the people there."
     points = [f"So what comes next? That brings us to point number {n}: the agents at work." for n in ("one", "two", "three", "four")]
     assert _ns_count([said] + points)["scenes"][0]["narration"] == said.replace("three", "four")
+
+
+def test_let_us_is_an_announcement_too():
+    """The sample of ffdf75a: "Let us break this down into three core points", then four."""
+    said = "Let us break this down into three core points."
+    points = [f"So what comes next? That brings us to point number {n}: the agents at work." for n in ("one", "two", "three", "four")]
+    assert _ns_count([said + " " + GOOD[0].split(" Here are")[0]] + points)["scenes"][0]["narration"].startswith(said.replace("three", "four"))

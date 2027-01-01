@@ -499,7 +499,7 @@ def _real_opening(script: dict, out: list) -> None:
 _COUNT = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|[2-9]|10)((?: [a-z-]+)? (?:points?|things|facts|reasons|"
                     r"answers|parts|lessons|takeaways|questions|steps|ideas|challenges|problems|issues|risks|findings|"
                     r"insights|claims|numbers|stories|topics|sections|ways|truths|surprises|warnings|signs))\b", re.I)
-_ANNOUNCES = re.compile(r"\b(?:video|we|we'll|you'll|you|here|these|those|all|our|ahead|follow|coming|next)\b", re.I)
+_ANNOUNCES = re.compile(r"\b(?:video|let us|let's|we|we'll|you'll|you|here|these|those|all|our|ahead|follow|coming|next)\b", re.I)
 
 
 def _true_count(text: str, points: int, out: list) -> str:
