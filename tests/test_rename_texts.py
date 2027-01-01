@@ -11,6 +11,13 @@ _spec = importlib.util.spec_from_file_location(
 rt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rt)
 
+
+@pytest.fixture(autouse=True)
+def _not_in_actions(monkeypatch):
+    """The suite itself runs in Actions; the tests that mean it switch it on."""
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+
+
 SITE = "https://dev-shivam-05.github.io/AI-PULSE/tools/a.pdf"
 
 
@@ -152,3 +159,44 @@ def test_a_translation_is_sent_only_when_it_changes():
     assert parts == "snippet,localizations" and body["localizations"]["hi"]["description"] == "Tool Dojo"
     v["localizations"]["hi"]["description"] = SITE
     assert rt.body_for(v, rt.new_item(v))[1] == "snippet"
+
+
+@pytest.mark.parametrize("args,error", [((), None), (("--apply",), None), (("--apply",), 403)])
+def test_in_actions_an_item_that_is_not_public_is_only_counted(monkeypatch, tmp_path, capsys,
+                                                               args, error):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    hidden = [_rename_video("SECRETv1", desc="SECRET text AI Pulse, an ai pulse check",
+                            privacyStatus="unlisted"),
+              _rename_video("SECRETv2", desc=f"SECRET {SITE}", privacyStatus="private")]
+    pl = {"kind": "youtube#playlist", "id": "SECRETpl", "status": {"privacyStatus": "private"},
+          "snippet": {"title": "SECRET list", "description": "AI Pulse"}}
+    c = _RenameClient([*hidden, _rename_video("shown")], [pl], error=error)
+    code, r = _rename_run(c, tmp_path, *args)
+    out = capsys.readouterr().out
+    assert "SECRET" not in out and "SECRET" not in json.dumps(r)
+    assert "3 items that are not public" in out and "shown" in out
+    assert code == (1 if error else 0)
+    assert len(c.sent) == (4 if args and not error else 0)      # they are still changed
+    assert r["items_not_public"] == (1 if error else 3)
+    monkeypatch.delenv("GITHUB_ACTIONS")                        # the full plan is for this PC only
+    _, full = _rename_run(_RenameClient(hidden), tmp_path)
+    assert [i["id"] for i in full["items"]] == ["SECRETv1", "SECRETv2"]
+
+
+def test_a_video_without_audio_language_is_skipped_and_counted(tmp_path, capsys):
+    bare = _rename_video("bare")
+    del bare["snippet"]["defaultAudioLanguage"]
+    c = _RenameClient([bare, _rename_video("v2")])
+    code, r = _rename_run(c, tmp_path, "--apply")
+    assert code == 0 and [b["id"] for _, b, _ in c.sent] == ["v2"]
+    assert r["skipped_no_audio_language"] == 1
+    assert "skipped: 1 videos without defaultAudioLanguage" in capsys.readouterr().out
+
+
+def test_a_failed_listing_prints_no_ids(tmp_path, capsys):
+    def boom():
+        raise RuntimeError("HttpError when requesting https://x/videos?id=SECRETv1")
+    c = _RenameClient([])
+    c.everything = boom
+    assert rt.main(["--out", str(tmp_path / "r.json")], client=c) == 1
+    assert "SECRET" not in capsys.readouterr().out

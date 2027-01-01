@@ -51,7 +51,8 @@ jobs:
         if: always()
         run: rm -f youtube_token.pickle
 
-      # the full old texts of every changed item: the way back
+      # the way back: the old texts of every changed PUBLIC item (artifacts of a public
+      # repository can be downloaded by anyone signed in, so the others are only counted)
       - name: Keep the texts before and after
         if: always()
         uses: actions/upload-artifact@v4
