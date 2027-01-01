@@ -7863,5 +7863,54 @@
     ],
     "format": "evergreen",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2027-01-01T20:22:54.904916",
+    "title": "Hugging Face: Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's…",
+    "description": "Stop building isolated agents. We've just unlocked the world's data for them.\n\nPublished on December 31, 2026, Agentic Resource Discovery 1.0 and the Open Knowledge Format, or OKF, are revolutionizing how AI agents interact with public information. This new system, implemented by Banyan, a discovery service hosted on Hugging Face, connects agents to over 125,000 public variables. Think data from the SEC, the World Bank, Eurostat, and the US Census – all accessible in a standardized way. Instead of copying raw data, Banyan describes these sources using OKF, allowing agents to pinpoint the exact data they need and pull live figures directly from the publishers. This protocol isn't limited to public data; it works seamlessly with private catalogs too. This is the power of ARD 1.0 and Banyan: making the world's open data a readily available resource for AI agents, making them smarter and more capable than ever before.\n#AI #AGI #Data\n\nSource: https://huggingface.co/blog/agentic-resource-discovery\n\nChapters:\n0:00 Unlock World Data\n1:07 ARD 1.0 Release\n2:18 Banyan In Action\n2:53 Data Details Revealed\n3:39 No More Rediscovery\n\n▶ Watch next: https://youtube.com/watch?v=6bCqllPJkYM",
+    "tags": [
+      "AI Agents",
+      "Open Data",
+      "Hugging Face",
+      "ARD 1.0",
+      "Banyan",
+      "OKF",
+      "Data Discovery",
+      "Machine Learning",
+      "AI Development",
+      "Tech News",
+      "ai",
+      "artificial intelligence",
+      "ai news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/Hugging_Face_Agentic_Resource_Discovery_10_and_Ban_20270101_201309_final.mp4",
+    "shorts": [
+      "output/shorts/short_2_20270101_201550.mp4",
+      "output/shorts/short_1_20270101_201507.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20270101_201500.jpg",
+    "youtube_url": "https://youtube.com/watch?v=MIZiO9i2_Dk",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=WaIDAlpC_es",
+      "https://youtube.com/watch?v=T-hUO24uhoc"
+    ],
+    "shorts_meta": [
+      {
+        "title": "Hugging Face Agentic Resource Discovery 1.0 #Shorts",
+        "description": "Demonstration of Hugging Face's Agentic Resource Discovery 1.0 in action.",
+        "instagram_caption": "🤖 See Hugging Face's Agentic Resource Discovery 1.0 in action. This tool connects agents to vast resources. Follow @tooldojo!"
+      },
+      {
+        "title": "Banyan: Connecting Agents to Resources #Shorts",
+        "description": "Overview of Banyan, a tool for connecting agents to global data resources.",
+        "instagram_caption": "🌐 Discover Banyan, a platform for linking agents to worldwide data. This system enhances agent capabilities. Follow @tooldojo!"
+      }
+    ],
+    "format": "news",
+    "status": "PUBLISHED"
   }
 ]

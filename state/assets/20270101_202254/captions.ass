@@ -1,0 +1,175 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.94,Live,,0,0,0,{\k30}Stop {\k60}building {\k56}isolated {\k48}agents
+Dialogue: 0,0:00:01.94,0:00:03.16,Live,,0,0,0,{\k40}because {\k38}we’ve {\k14}just {\k30}unlocked
+Dialogue: 0,0:00:03.16,0:00:04.24,Live,,0,0,0,{\k26}the {\k40}world's {\k20}data {\k22}for
+Dialogue: 0,0:00:04.24,0:00:05.98,Live,,0,0,0,{\k22}them {\k64}{\k14}On {\k24}December {\k44}31
+Dialogue: 0,0:00:05.98,0:00:07.88,Live,,0,0,0,{\k82}2026 {\k26}{\k18}Hugging {\k46}FaceDrop {\k18}to
+Dialogue: 0,0:00:07.88,0:00:09.58,Live,,0,0,0,{\k42}development {\k32}that {\k62}changes {\k34}how
+Dialogue: 0,0:00:09.58,0:00:10.96,Live,,0,0,0,{\k24}AI {\k52}agents {\k40}interact {\k22}with
+Dialogue: 0,0:00:10.96,0:00:12.74,Live,,0,0,0,{\k12}the {\k16}real {\k42}world {\k62}{\k46}Agentic
+Dialogue: 0,0:00:12.74,0:00:14.18,Live,,0,0,0,{\k24}Resource {\k58}Discovery {\k18}{\k6}1 {\k38}0
+Dialogue: 0,0:00:14.18,0:00:15.62,Live,,0,0,0,{\k30}or {\k48}ARD {\k24}1 {\k42}0
+Dialogue: 0,0:00:15.62,0:00:16.92,Live,,0,0,0,{\k54}and {\k12}a {\k30}discovery {\k34}service
+Dialogue: 0,0:00:16.92,0:00:18.72,Live,,0,0,0,{\k26}called {\k48}Banyan {\k42}{\k26}This {\k38}system
+Dialogue: 0,0:00:18.72,0:00:19.80,Live,,0,0,0,{\k22}gives {\k38}agents {\k18}a {\k30}standardized
+Dialogue: 0,0:00:19.80,0:00:20.76,Live,,0,0,0,{\k26}way {\k14}to {\k36}find {\k20}and
+Dialogue: 0,0:00:20.76,0:00:22.68,Live,,0,0,0,{\k22}use {\k32}public {\k28}data {\k66}{\k44}Banyan
+Dialogue: 0,0:00:22.68,0:00:23.94,Live,,0,0,0,{\k24}is {\k20}built {\k28}on {\k54}ARD
+Dialogue: 0,0:00:23.94,0:00:25.42,Live,,0,0,0,{\k24}1 {\k42}0 {\k50}and {\k32}covers
+Dialogue: 0,0:00:25.42,0:00:28.40,Live,,0,0,0,{\k42}over {\k116}125 {\k100}000 {\k40}public
+Dialogue: 0,0:00:28.40,0:00:30.12,Live,,0,0,0,{\k50}variables {\k30}from {\k46}major {\k46}sources
+Dialogue: 0,0:00:30.12,0:00:32.20,Live,,0,0,0,{\k66}like {\k28}the {\k46}SEC {\k58}{\k10}the
+Dialogue: 0,0:00:32.20,0:00:34.34,Live,,0,0,0,{\k20}World {\k34}Bank {\k54}{\k56}Eurostat {\k50}and
+Dialogue: 0,0:00:34.34,0:00:36.02,Live,,0,0,0,{\k12}the {\k20}US {\k40}Census {\k52}{\k44}Instead
+Dialogue: 0,0:00:36.02,0:00:37.14,Live,,0,0,0,{\k14}of {\k16}just {\k50}copying {\k32}raw
+Dialogue: 0,0:00:37.14,0:00:39.18,Live,,0,0,0,{\k36}data {\k54}{\k26}Banyan {\k54}describes {\k34}these
+Dialogue: 0,0:00:39.18,0:00:40.34,Live,,0,0,0,{\k38}sources {\k32}using {\k24}a {\k22}new
+Dialogue: 0,0:00:40.34,0:00:41.60,Live,,0,0,0,{\k46}standard {\k28}called {\k26}the {\k26}Open
+Dialogue: 0,0:00:41.60,0:00:43.48,Live,,0,0,0,{\k36}Knowledge {\k48}Format {\k28}or {\k66}OKF
+Dialogue: 0,0:00:43.96,0:00:45.06,Live,,0,0,0,{\k22}This {\k22}lets {\k38}agents {\k28}find
+Dialogue: 0,0:00:45.06,0:00:46.52,Live,,0,0,0,{\k22}the {\k40}exact {\k60}variable {\k24}they
+Dialogue: 0,0:00:46.52,0:00:47.98,Live,,0,0,0,{\k34}need {\k54}and {\k24}fetch {\k34}live
+Dialogue: 0,0:00:47.98,0:00:49.26,Live,,0,0,0,{\k38}numbers {\k44}directly {\k32}from {\k14}the
+Dialogue: 0,0:00:49.26,0:00:51.10,Live,,0,0,0,{\k26}original {\k48}publisher {\k54}{\k38}Think {\k18}about
+Dialogue: 0,0:00:51.10,0:00:52.32,Live,,0,0,0,{\k16}it {\k12}{\k14}your {\k42}agent {\k38}doesn't
+Dialogue: 0,0:00:52.32,0:00:53.74,Live,,0,0,0,{\k20}need {\k28}pre {\k60}programmed {\k34}connectors
+Dialogue: 0,0:00:53.74,0:00:54.98,Live,,0,0,0,{\k22}for {\k48}every {\k30}single {\k24}data
+Dialogue: 0,0:00:54.98,0:00:56.44,Live,,0,0,0,{\k26}source {\k66}The {\k16}same {\k38}discovery
+Dialogue: 0,0:00:56.44,0:00:57.54,Live,,0,0,0,{\k42}protocol {\k36}works {\k12}for {\k20}both
+Dialogue: 0,0:00:57.54,0:00:58.78,Live,,0,0,0,{\k40}public {\k30}and {\k30}private {\k24}data
+Dialogue: 0,0:00:58.78,0:01:00.68,Live,,0,0,0,{\k76}catalogs {\k32}{\k22}so {\k34}agents {\k26}can
+Dialogue: 0,0:01:00.68,0:01:02.06,Live,,0,0,0,{\k34}access {\k26}a {\k30}vast {\k48}universe
+Dialogue: 0,0:01:02.06,0:01:03.40,Live,,0,0,0,{\k22}of {\k36}information {\k66}seamlessly
+Dialogue: 0,0:01:04.04,0:01:05.24,Live,,0,0,0,{\k44}Hugging {\k16}Face {\k34}released {\k26}this
+Dialogue: 0,0:01:05.24,0:01:06.64,Live,,0,0,0,{\k26}update {\k24}on {\k26}December {\k54}31
+Dialogue: 0,0:01:06.72,0:01:09.18,Live,,0,0,0,{\k82}2026 {\k54}{\k18}noting {\k32}that {\k60}ARD
+Dialogue: 0,0:01:09.18,0:01:10.80,Live,,0,0,0,{\k24}1 {\k42}0 {\k76}stabilizes {\k20}the
+Dialogue: 0,0:01:10.80,0:01:12.34,Live,,0,0,0,{\k38}protocol {\k36}around {\k46}three {\k34}core
+Dialogue: 0,0:01:12.34,0:01:14.58,Live,,0,0,0,{\k44}components {\k66}{\k48}Every {\k32}search {\k34}result
+Dialogue: 0,0:01:14.58,0:01:15.58,Live,,0,0,0,{\k22}and {\k36}entry {\k24}is {\k18}now
+Dialogue: 0,0:01:15.58,0:01:17.02,Live,,0,0,0,{\k18}a {\k44}standard {\k32}AI {\k50}Catalog
+Dialogue: 0,0:01:17.02,0:01:18.74,Live,,0,0,0,{\k44}entry {\k34}{\k38}complete {\k36}with {\k20}unique
+Dialogue: 0,0:01:18.74,0:01:21.32,Live,,0,0,0,{\k76}identifiers {\k42}{\k26}semantic {\k70}versioning {\k12}{\k32}and
+Dialogue: 0,0:01:21.32,0:01:22.88,Live,,0,0,0,{\k30}trust {\k52}manifests {\k30}for {\k44}contributor
+Dialogue: 0,0:01:22.88,0:01:24.12,Live,,0,0,0,{\k48}identity {\k22}and {\k44}compliance
+Dialogue: 0,0:01:24.82,0:01:26.24,Live,,0,0,0,{\k34}These {\k36}entries {\k36}use {\k36}JSON
+Dialogue: 0,0:01:26.24,0:01:27.76,Live,,0,0,0,{\k50}LD {\k24}to {\k26}attach {\k52}typed
+Dialogue: 0,0:01:27.76,0:01:29.90,Live,,0,0,0,{\k46}metadata {\k44}{\k14}like {\k62}statistical {\k48}or
+Dialogue: 0,0:01:29.90,0:01:31.26,Live,,0,0,0,{\k38}financial {\k54}concepts {\k28}from {\k16}the
+Dialogue: 0,0:01:31.26,0:01:33.36,Live,,0,0,0,{\k54}OKF {\k50}{\k14}This {\k26}means {\k66}registries
+Dialogue: 0,0:01:33.36,0:01:34.60,Live,,0,0,0,{\k22}can {\k42}index {\k28}and {\k32}filter
+Dialogue: 0,0:01:34.60,0:01:36.10,Live,,0,0,0,{\k34}data {\k46}without {\k60}altering {\k10}the
+Dialogue: 0,0:01:36.10,0:01:37.00,Live,,0,0,0,{\k14}core {\k66}specification
+Dialogue: 0,0:01:37.78,0:01:39.26,Live,,0,0,0,{\k48}Ramanathan {\k20}V {\k12}{\k28}Guha {\k32}{\k8}a
+Dialogue: 0,0:01:39.26,0:01:40.24,Live,,0,0,0,{\k18}guest {\k44}contributor {\k24}on {\k12}the
+Dialogue: 0,0:01:40.24,0:01:41.48,Live,,0,0,0,{\k26}Hugging {\k18}Face {\k28}blog {\k42}post
+Dialogue: 0,0:01:41.78,0:01:43.14,Live,,0,0,0,{\k32}highlighted {\k28}this {\k28}open {\k48}vocabulary
+Dialogue: 0,0:01:43.14,0:01:43.74,Live,,0,0,0,{\k50}approach
+Dialogue: 0,0:01:44.50,0:01:45.46,Live,,0,0,0,{\k18}The {\k28}system {\k32}also {\k18}has
+Dialogue: 0,0:01:45.46,0:01:46.76,Live,,0,0,0,{\k24}built {\k20}in {\k54}federation {\k32}with
+Dialogue: 0,0:01:46.76,0:01:48.96,Live,,0,0,0,{\k58}provenance {\k56}{\k38}Registries {\k22}can {\k46}federate
+Dialogue: 0,0:01:48.96,0:01:50.32,Live,,0,0,0,{\k34}queries {\k28}across {\k32}different {\k42}services
+Dialogue: 0,0:01:50.32,0:01:52.04,Live,,0,0,0,{\k28}while {\k46}preserving {\k38}source {\k60}attribution
+Dialogue: 0,0:01:52.04,0:01:53.80,Live,,0,0,0,{\k54}and {\k30}keeping {\k40}credentials {\k42}secure
+Dialogue: 0,0:01:54.34,0:01:55.40,Live,,0,0,0,{\k20}This {\k20}is {\k28}honestly {\k38}crucial
+Dialogue: 0,0:01:55.40,0:01:56.54,Live,,0,0,0,{\k22}for {\k30}maintaining {\k38}trust {\k24}and
+Dialogue: 0,0:01:56.54,0:01:58.06,Live,,0,0,0,{\k48}accountability {\k30}in {\k16}data {\k48}retrieval
+Dialogue: 0,0:01:58.46,0:02:00.08,Live,,0,0,0,{\k16}If {\k68}MCP {\k40}servers {\k38}describe
+Dialogue: 0,0:02:00.08,0:02:01.86,Live,,0,0,0,{\k46}tools {\k56}and {\k36}Agent {\k40}Skills
+Dialogue: 0,0:02:01.86,0:02:04.08,Live,,0,0,0,{\k50}describe {\k68}instructions {\k58}{\k8}the {\k38}Open
+Dialogue: 0,0:02:04.08,0:02:06.26,Live,,0,0,0,{\k44}Knowledge {\k54}Format {\k28}{\k10}or {\k72}OKF
+Dialogue: 0,0:02:06.42,0:02:08.40,Live,,0,0,0,{\k42}describes {\k48}data {\k44}{\k22}It {\k42}explains
+Dialogue: 0,0:02:08.40,0:02:09.60,Live,,0,0,0,{\k30}what {\k10}a {\k34}variable {\k36}measures
+Dialogue: 0,0:02:09.82,0:02:11.12,Live,,0,0,0,{\k16}its {\k32}units {\k28}{\k16}its {\k28}source
+Dialogue: 0,0:02:11.30,0:02:11.96,Live,,0,0,0,{\k8}and {\k22}how {\k10}to {\k26}query
+Dialogue: 0,0:02:11.96,0:02:13.08,Live,,0,0,0,{\k32}it {\k22}{\k28}all {\k18}in {\k12}a
+Dialogue: 0,0:02:13.08,0:02:14.24,Live,,0,0,0,{\k30}format {\k22}that {\k30}language {\k34}models
+Dialogue: 0,0:02:14.24,0:02:16.20,Live,,0,0,0,{\k20}can {\k46}easily {\k64}understand {\k48}{\k18}Check
+Dialogue: 0,0:02:16.20,0:02:17.36,Live,,0,0,0,{\k20}out {\k38}Banyan {\k16}in {\k32}action
+Dialogue: 0,0:02:17.98,0:02:19.12,Live,,0,0,0,{\k38}Hugging {\k20}Face {\k24}is {\k32}hosting
+Dialogue: 0,0:02:19.12,0:02:20.40,Live,,0,0,0,{\k16}it {\k18}now {\k38}and {\k56}federating
+Dialogue: 0,0:02:20.40,0:02:22.56,Live,,0,0,0,{\k22}their {\k68}Discover {\k46}endpoint {\k44}{\k36}so
+Dialogue: 0,0:02:22.56,0:02:23.94,Live,,0,0,0,{\k38}agents {\k20}can {\k28}search {\k42}tools
+Dialogue: 0,0:02:24.26,0:02:25.50,Live,,0,0,0,{\k12}skills {\k40}{\k14}and {\k24}open {\k34}data
+Dialogue: 0,0:02:25.50,0:02:26.68,Live,,0,0,0,{\k36}all {\k12}in {\k16}one {\k44}spot
+Dialogue: 0,0:02:27.14,0:02:28.50,Live,,0,0,0,{\k28}Shaun {\k26}Smith {\k28}who {\k54}actually
+Dialogue: 0,0:02:28.50,0:02:29.60,Live,,0,0,0,{\k24}writes {\k26}for {\k14}the {\k36}blog
+Dialogue: 0,0:02:29.68,0:02:30.78,Live,,0,0,0,{\k32}helped {\k38}develop {\k30}this
+Dialogue: 0,0:02:31.56,0:02:32.42,Live,,0,0,0,{\k30}And {\k10}you {\k24}don't {\k22}even
+Dialogue: 0,0:02:32.42,0:02:34.70,Live,,0,0,0,{\k40}need {\k90}pre-loaded {\k28}SEC {\k70}or
+Dialogue: 0,0:02:34.70,0:02:36.38,Live,,0,0,0,{\k34}World {\k22}Bank {\k48}connectors {\k26}{\k38}because
+Dialogue: 0,0:02:36.38,0:02:37.22,Live,,0,0,0,{\k14}your {\k34}agent {\k22}can {\k14}just
+Dialogue: 0,0:02:37.22,0:02:39.06,Live,,0,0,0,{\k30}answer {\k30}this {\k68}{\k38}Instead {\k18}of
+Dialogue: 0,0:02:39.06,0:02:41.14,Live,,0,0,0,{\k22}some {\k38}messy {\k50}webpage {\k68}{\k30}Banyan
+Dialogue: 0,0:02:41.14,0:02:42.16,Live,,0,0,0,{\k18}gives {\k20}you {\k30}clean {\k34}data
+Dialogue: 0,0:02:42.16,0:02:44.08,Live,,0,0,0,{\k40}records {\k72}These {\k42}include {\k38}variable
+Dialogue: 0,0:02:44.08,0:02:46.22,Live,,0,0,0,{\k52}cards {\k46}{\k14}source {\k44}access {\k48}templates
+Dialogue: 0,0:02:46.54,0:02:48.38,Live,,0,0,0,{\k14}and {\k62}caveats {\k18}{\k54}like {\k36}this
+Dialogue: 0,0:02:48.38,0:02:49.62,Live,,0,0,0,{\k28}SEC {\k42}EDGAR {\k44}example
+Dialogue: 0,0:02:50.30,0:02:51.20,Live,,0,0,0,{\k24}The {\k22}info {\k30}shows {\k14}the
+Dialogue: 0,0:02:51.20,0:02:53.48,Live,,0,0,0,{\k38}concept {\k34}{\k42}description {\k38}{\k24}source {\k30}{\k22}units
+Dialogue: 0,0:02:53.48,0:02:55.30,Live,,0,0,0,{\k44}and {\k30}sample {\k34}queries {\k50}{\k24}It
+Dialogue: 0,0:02:55.30,0:02:56.00,Live,,0,0,0,{\k20}even {\k16}gives {\k18}you {\k16}the
+Dialogue: 0,0:02:56.00,0:02:57.58,Live,,0,0,0,{\k38}exact {\k38}URL {\k60}template {\k22}for
+Dialogue: 0,0:02:57.58,0:02:58.66,Live,,0,0,0,{\k14}the {\k28}data {\k26}and {\k40}specific
+Dialogue: 0,0:02:58.66,0:03:00.92,Live,,0,0,0,{\k42}warnings {\k60}{\k22}Like {\k38}{\k22}SEC {\k42}EDGAR
+Dialogue: 0,0:03:00.92,0:03:01.86,Live,,0,0,0,{\k28}needs {\k20}you {\k14}to {\k32}zero
+Dialogue: 0,0:03:01.86,0:03:03.08,Live,,0,0,0,{\k28}pad {\k18}the {\k34}CIK {\k42}to
+Dialogue: 0,0:03:03.08,0:03:04.92,Live,,0,0,0,{\k20}10 {\k30}digits {\k64}{\k44}With {\k26}that
+Dialogue: 0,0:03:04.92,0:03:06.44,Live,,0,0,0,{\k30}precise {\k40}info {\k46}{\k6}the {\k30}agent
+Dialogue: 0,0:03:06.44,0:03:07.44,Live,,0,0,0,{\k26}just {\k18}calls {\k22}the {\k34}original
+Dialogue: 0,0:03:07.44,0:03:09.38,Live,,0,0,0,{\k50}publishers {\k50}directly {\k46}{\k28}It {\k20}didn't
+Dialogue: 0,0:03:09.38,0:03:10.42,Live,,0,0,0,{\k14}need {\k18}any {\k34}custom {\k38}prompts
+Dialogue: 0,0:03:10.42,0:03:12.22,Live,,0,0,0,{\k36}or {\k34}API {\k26}docs {\k50}{\k34}The
+Dialogue: 0,0:03:12.22,0:03:13.92,Live,,0,0,0,{\k28}result {\k56}{\k24}Yeah {\k26}{\k10}by {\k26}roughly
+Dialogue: 0,0:03:13.92,0:03:15.54,Live,,0,0,0,{\k46}5 {\k58}7 {\k48}billion
+Dialogue: 0,0:03:16.18,0:03:17.50,Live,,0,0,0,{\k52}It's {\k8}a {\k28}pretty {\k44}huge
+Dialogue: 0,0:03:17.50,0:03:18.30,Live,,0,0,0,{\k20}leap {\k16}in {\k16}what {\k28}agents
+Dialogue: 0,0:03:18.30,0:03:19.30,Live,,0,0,0,{\k22}can {\k42}actually {\k26}do
+Dialogue: 0,0:03:19.90,0:03:21.80,Live,,0,0,0,{\k46}This {\k18}is {\k64}basically {\k62}retrieval
+Dialogue: 0,0:03:21.80,0:03:23.80,Live,,0,0,0,{\k38}augmented {\k64}generation {\k40}{\k20}but {\k38}instead
+Dialogue: 0,0:03:23.80,0:03:24.64,Live,,0,0,0,{\k14}of {\k16}just {\k26}grabbing {\k28}text
+Dialogue: 0,0:03:24.64,0:03:26.40,Live,,0,0,0,{\k46}passages {\k52}{\k6}the {\k34}agents {\k38}retrieve
+Dialogue: 0,0:03:26.40,0:03:27.98,Live,,0,0,0,{\k62}descriptions {\k28}of {\k16}data {\k42}sources
+Dialogue: 0,0:03:28.44,0:03:29.82,Live,,0,0,0,{\k38}It’s {\k28}way {\k50}leaner {\k22}and
+Dialogue: 0,0:03:29.82,0:03:31.48,Live,,0,0,0,{\k42}faster {\k26}{\k28}which {\k44}really {\k26}helps
+Dialogue: 0,0:03:31.48,0:03:32.92,Live,,0,0,0,{\k54}smaller {\k22}AI {\k46}models {\k22}that
+Dialogue: 0,0:03:32.92,0:03:33.90,Live,,0,0,0,{\k32}struggle {\k18}to {\k20}hold {\k28}onto
+Dialogue: 0,0:03:33.90,0:03:35.28,Live,,0,0,0,{\k36}tons {\k22}of {\k34}schema {\k36}info
+Dialogue: 0,0:03:35.74,0:03:37.52,Live,,0,0,0,{\k54}Before {\k48}even {\k28}advanced {\k48}models
+Dialogue: 0,0:03:37.52,0:03:39.04,Live,,0,0,0,{\k20}would {\k22}waste {\k24}time {\k86}rediscovering
+Dialogue: 0,0:03:39.04,0:03:40.64,Live,,0,0,0,{\k50}unfamiliar {\k58}schemas {\k18}from {\k34}scratch
+Dialogue: 0,0:03:40.64,0:03:41.58,Live,,0,0,0,{\k28}when {\k24}looking {\k18}for {\k24}public
+Dialogue: 0,0:03:41.58,0:03:43.66,Live,,0,0,0,{\k30}data {\k60}{\k42}Now {\k32}with {\k44}ARD
+Dialogue: 0,0:03:43.66,0:03:44.98,Live,,0,0,0,{\k18}1 {\k36}0 {\k24}and {\k44}Banyan
+Dialogue: 0,0:03:45.32,0:03:46.66,Live,,0,0,0,{\k26}agents {\k22}can {\k52}efficiently {\k34}find
+Dialogue: 0,0:03:46.66,0:03:48.42,Live,,0,0,0,{\k24}and {\k38}access {\k50}live {\k20}{\k44}relevant
+Dialogue: 0,0:03:48.42,0:03:49.62,Live,,0,0,0,{\k36}data {\k26}{\k24}which {\k16}makes {\k18}them
+Dialogue: 0,0:03:49.62,0:03:50.50,Live,,0,0,0,{\k24}way {\k36}smarter {\k18}and {\k10}more
+Dialogue: 0,0:03:50.50,0:03:50.92,Live,,0,0,0,{\k32}useful
+Dialogue: 0,0:03:51.64,0:03:52.92,Live,,0,0,0,{\k22}So {\k22}on {\k28}December {\k48}31
+Dialogue: 0,0:03:52.92,0:03:55.46,Live,,0,0,0,{\k104}2026 {\k44}{\k12}Hugging {\k34}Face's {\k60}ARD
+Dialogue: 0,0:03:55.46,0:03:56.84,Live,,0,0,0,{\k20}1 {\k40}0 {\k18}and {\k50}Banyan
+Dialogue: 0,0:03:57.12,0:03:58.46,Live,,0,0,0,{\k36}finally {\k38}connected {\k34}agents {\k26}to
+Dialogue: 0,0:03:58.46,0:03:59.48,Live,,0,0,0,{\k8}the {\k36}world's {\k20}open {\k28}data
+Dialogue: 0,0:03:59.90,0:04:00.82,Live,,0,0,0,{\k20}The {\k14}big {\k30}question {\k18}is
+Dialogue: 0,0:04:01.04,0:04:01.78,Live,,0,0,0,{\k10}what {\k18}kind {\k18}of {\k28}new
+Dialogue: 0,0:04:01.78,0:04:02.98,Live,,0,0,0,{\k32}apps {\k16}and {\k46}capabilities {\k26}will
+Dialogue: 0,0:04:02.98,0:04:04.10,Live,,0,0,0,{\k20}pop {\k30}up {\k24}{\k22}now {\k16}that
+Dialogue: 0,0:04:04.10,0:04:05.54,Live,,0,0,0,{\k28}agents {\k22}can {\k38}reliably {\k56}access
+Dialogue: 0,0:04:05.54,0:04:06.86,Live,,0,0,0,{\k26}and {\k36}process {\k28}this {\k42}massive
+Dialogue: 0,0:04:06.86,0:04:08.54,Live,,0,0,0,{\k30}data {\k22}set {\k50}{\k44}You {\k22}should
+Dialogue: 0,0:04:08.54,0:04:09.80,Live,,0,0,0,{\k34}subscribe {\k22}to {\k48}ToolDojo {\k22}for
+Dialogue: 0,0:04:09.80,0:04:10.86,Live,,0,0,0,{\k20}more {\k38}insights {\k32}into {\k16}the
+Dialogue: 0,0:04:10.86,0:04:12.14,Live,,0,0,0,{\k40}evolving {\k34}world {\k22}of {\k22}AI

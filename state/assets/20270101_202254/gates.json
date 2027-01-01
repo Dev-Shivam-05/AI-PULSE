@@ -1,0 +1,32 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 12,
+    "critical_failures": [],
+    "soft_failures": []
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "claim": "The unification of agent discovery protocols with standardized data descriptions via OKF represents a significant step towards truly autonomous, data-informed AI agents capable of independent real-world information retrieval."
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline includes specific phrasing and a narrative flow that goes beyond simply listing the information present in the source text. For example, 'Stop building isolated agents' is a directive, and"
+  },
+  "confidence": {
+    "score": 0.844,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.6,
+      "policy": 0.44000000000000006
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}

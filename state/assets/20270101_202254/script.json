@@ -1,0 +1,200 @@
+{
+  "titles": [],
+  "title": "Hugging Face: Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's…",
+  "thumb_text": "125,000+ PUBLIC VARIABLES",
+  "description": "Stop building isolated agents. We've just unlocked the world's data for them.\n\nPublished on December 31, 2026, Agentic Resource Discovery 1.0 and the Open Knowledge Format, or OKF, are revolutionizing how AI agents interact with public information. This new system, implemented by Banyan, a discovery service hosted on Hugging Face, connects agents to over 125,000 public variables. Think data from the SEC, the World Bank, Eurostat, and the US Census – all accessible in a standardized way. Instead of copying raw data, Banyan describes these sources using OKF, allowing agents to pinpoint the exact data they need and pull live figures directly from the publishers. This protocol isn't limited to public data; it works seamlessly with private catalogs too. This is the power of ARD 1.0 and Banyan: making the world's open data a readily available resource for AI agents, making them smarter and more capable than ever before.\n#AI #AGI #Data\n\nSource: https://huggingface.co/blog/agentic-resource-discovery\n\nChapters:\n0:00 Unlock World Data\n1:07 ARD 1.0 Release\n2:18 Banyan In Action\n2:53 Data Details Revealed\n3:39 No More Rediscovery\n\n▶ Watch next: https://youtube.com/watch?v=6bCqllPJkYM",
+  "tags": [
+    "AI Agents",
+    "Open Data",
+    "Hugging Face",
+    "ARD 1.0",
+    "Banyan",
+    "OKF",
+    "Data Discovery",
+    "Machine Learning",
+    "AI Development",
+    "Tech News",
+    "ai",
+    "artificial intelligence",
+    "ai news",
+    "ai explained",
+    "technology",
+    "deep learning",
+    "tooldojo"
+  ],
+  "synthesis_claim": "The unification of agent discovery protocols with standardized data descriptions via OKF represents a significant step towards truly autonomous, data-informed AI agents capable of independent real-world information retrieval.",
+  "question_answered": "How can AI agents now access and utilize the world's open data in a standardized and efficient manner?",
+  "questions_open": [
+    "What are the current limitations on the types of data accessible through Banyan and ARD 1.0?",
+    "How does the trustManifest feature in ARD 1.0 ensure data integrity and provenance for agents?",
+    "What are the scalability implications of federating queries across multiple ARD registries?"
+  ],
+  "scenes": [
+    {
+      "scene_num": 1,
+      "narration": "Stop building isolated agents. We've just unlocked the world's data for them. On December 31, 2026, Hugging Face published a development that fundamentally changes how AI agents can interact with the real world: Agentic Resource Discovery 1.0, or ARD 1.0, and a discovery service called Banyan. This system provides a standardized way for agents to find and use public data.",
+      "visual_query": "ai robot searching data",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 2,
+      "narration": "Banyan, built on ARD 1.0, now covers over 125,000 public variables from major sources like the SEC, the World Bank, Eurostat, and the US Census. Instead of just copying raw data, Banyan describes these data sources using a new standard called the Open Knowledge Format, or OKF. This allows agents to find the exact variable they need and fetch live numbers directly from the original publisher.",
+      "visual_query": "global data visualization",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 3,
+      "narration": "Think about it: your agent doesn't need to be pre-programmed with specific connectors for every single data source. The same discovery protocol works for both public and private data catalogs, meaning agents can access a vast universe of information seamlessly.",
+      "visual_query": "network connections globe",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 4,
+      "narration": "Hugging Face released this update on December 31, 2026, noting that ARD 1.0 stabilizes the protocol around three core components. Every search result and entry is now a standard AI Catalog entry, complete with unique identifiers, semantic versioning, and trust manifests for contributor identity and compliance.",
+      "visual_query": "ai catalog interface",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 5,
+      "narration": "These entries use JSON-LD to attach typed metadata, like statistical or financial concepts from the OKF. This means registries can index and filter data without altering the core specification. Ramanathan V Guha, who is a guest contributor on the Hugging Face blog post, highlighted this open vocabulary approach.",
+      "visual_query": "json data structure",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 6,
+      "narration": "The system also has built-in federation with provenance. Registries can federate queries across different services while preserving source attribution and keeping credentials secure. This is crucial for maintaining trust and accountability in data retrieval.",
+      "visual_query": "person using laptop",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 7,
+      "narration": "So, if MCP servers describe tools and Agent Skills describe instructions, the Open Knowledge Format, or OKF, describes data. It explains what a variable measures, its units, its source, and how to query it, all in a format that language models can easily understand.",
+      "visual_query": "data description card",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 8,
+      "narration": "Let's see Banyan in action. Hugging Face now hosts Banyan and federates its existing Discover endpoint with it. This means agents can search across tools, skills, and open data all in one place. Shaun Smith, who is also a guest contributor on the blog, was involved in this development.",
+      "visual_query": "hugging face logo data",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 9,
+      "narration": "Without any pre-loaded SEC or World Bank connectors, your agent can now answer this.",
+      "visual_query": "ai agent thinking question",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 10,
+      "narration": "Instead of returning a messy webpage, Banyan returns concise data records. These records include variable cards, source access templates, and caveats, like this example for SEC EDGAR.",
+      "visual_query": "data record example",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 11,
+      "narration": "The retrieved information would detail the concept, its description, source, units, and even representative queries. It also provides the exact URL template for fetching the data and any specific caveats. For instance, the SEC EDGAR requires zero-padding the CIK to 10 digits.",
+      "visual_query": "api documentation example",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 12,
+      "narration": "Armed with this precise information, the agent then directly calls the original publishers. No custom prompts or API docs were needed for the agent.",
+      "visual_query": "api call to data source",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 13,
+      "narration": "The result? So yes, by roughly $5.7 billion. This demonstrates a powerful leap in agent capability.",
+      "visual_query": "ai agent presenting answer",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 14,
+      "narration": "This is retrieval-augmented generation, but instead of retrieving text passages, agents retrieve descriptions of data sources. This makes the process leaner and faster, especially beneficial for smaller AI models that struggle to retain vast amounts of schema information.",
+      "visual_query": "ai model processing data",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 15,
+      "narration": "Previously, even advanced models would spend extra turns rediscovering unfamiliar schemas from scratch when hunting down public data. Now, with ARD 1.0 and Banyan, agents can efficiently locate and access live, relevant data, drastically improving their intelligence and utility.",
+      "visual_query": "ai agent efficiency improvement",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 16,
+      "narration": "So, on December 31, 2026, Hugging Face's ARD 1.0 and Banyan effectively connected agents to the world's open data. The main question becomes: what new applications and capabilities will emerge now that agents can reliably access and process this vast dataset?",
+      "visual_query": "ai agent future possibilities",
+      "speaker": "a",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    },
+    {
+      "scene_num": 17,
+      "narration": "Subscribe to ToolDojo for more insights into the evolving world of AI.",
+      "visual_query": "tool dojo subscribe",
+      "speaker": "b",
+      "source_name": "Hugging Face",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_date": "2026-12-31"
+    }
+  ],
+  "deliverable": null,
+  "filter_segment": false,
+  "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+  "format": "news",
+  "story_source": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/blog/agentic-resource-discovery",
+    "date": "2026-12-31",
+    "headline": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "feed": "blog/huggingface"
+  },
+  "signal_title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+  "hook_pattern": "correction"
+}
