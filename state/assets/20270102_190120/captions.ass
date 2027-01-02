@@ -1,0 +1,220 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Live,Arial,50,&H0000D7FF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.20,Live,,0,0,0,{\k24}Imagine {\k34}a {\k30}world {\k32}where
+Dialogue: 0,0:00:01.20,0:00:02.50,Live,,0,0,0,{\k48}diseases {\k30}are {\k22}caught {\k30}weeks
+Dialogue: 0,0:00:02.50,0:00:04.14,Live,,0,0,0,{\k30}or {\k22}even {\k34}months {\k68}earlier
+Dialogue: 0,0:00:04.38,0:00:05.64,Live,,0,0,0,{\k30}Where {\k42}treatments {\k22}are {\k32}tailored
+Dialogue: 0,0:00:05.64,0:00:07.30,Live,,0,0,0,{\k48}precisely {\k46}to {\k28}your {\k44}unique
+Dialogue: 0,0:00:07.30,0:00:09.30,Live,,0,0,0,{\k42}genetic {\k48}makeup {\k56}{\k28}This {\k26}isn't
+Dialogue: 0,0:00:09.30,0:00:10.56,Live,,0,0,0,{\k26}science {\k36}fiction {\k28}{\k24}it's {\k12}the
+Dialogue: 0,0:00:10.56,0:00:12.48,Live,,0,0,0,{\k46}promise {\k34}of {\k46}artificial {\k66}intelligence
+Dialogue: 0,0:00:12.48,0:00:13.14,Live,,0,0,0,{\k24}in {\k32}medicine
+Dialogue: 0,0:00:13.86,0:00:14.96,Live,,0,0,0,{\k22}AI {\k26}is {\k52}poised {\k10}to
+Dialogue: 0,0:00:14.96,0:00:16.64,Live,,0,0,0,{\k76}revolutionize {\k18}how {\k14}we {\k50}diagnose
+Dialogue: 0,0:00:16.90,0:00:18.12,Live,,0,0,0,{\k14}treat {\k34}and {\k28}prevent {\k36}illness
+Dialogue: 0,0:00:18.64,0:00:19.58,Live,,0,0,0,{\k26}offering {\k16}a {\k30}future {\k22}of
+Dialogue: 0,0:00:19.58,0:00:21.16,Live,,0,0,0,{\k70}unprecedented {\k40}health {\k38}outcomes
+Dialogue: 0,0:00:22.28,0:00:23.70,Live,,0,0,0,{\k30}At {\k16}its {\k26}core {\k48}{\k22}AI
+Dialogue: 0,0:00:23.70,0:00:25.60,Live,,0,0,0,{\k66}excels {\k26}at {\k30}pattern {\k58}recognition
+Dialogue: 0,0:00:25.84,0:00:27.48,Live,,0,0,0,{\k26}far {\k40}beyond {\k26}human {\k62}capability
+Dialogue: 0,0:00:27.80,0:00:29.22,Live,,0,0,0,{\k34}In {\k32}medicine {\k40}{\k14}this {\k22}means
+Dialogue: 0,0:00:29.22,0:00:30.48,Live,,0,0,0,{\k36}sifting {\k32}through {\k32}vast {\k26}data
+Dialogue: 0,0:00:30.48,0:00:32.30,Live,,0,0,0,{\k44}sets {\k32}{\k26}from {\k46}patient {\k34}records
+Dialogue: 0,0:00:32.30,0:00:34.16,Live,,0,0,0,{\k42}to {\k40}genomic {\k58}sequences {\k46}to
+Dialogue: 0,0:00:34.16,0:00:36.02,Live,,0,0,0,{\k50}intricate {\k32}medical {\k44}images {\k60}to
+Dialogue: 0,0:00:36.02,0:00:37.48,Live,,0,0,0,{\k26}find {\k28}hidden {\k74}correlations {\k18}that
+Dialogue: 0,0:00:37.48,0:00:38.84,Live,,0,0,0,{\k12}can {\k16}lead {\k14}to {\k90}breakthroughs
+Dialogue: 0,0:00:38.84,0:00:41.44,Live,,0,0,0,{\k64}Consider {\k74}diagnostics {\k48}{\k16}AI {\k58}algorithms
+Dialogue: 0,0:00:41.44,0:00:43.02,Live,,0,0,0,{\k28}can {\k36}analyze {\k40}medical {\k44}scans
+Dialogue: 0,0:00:43.26,0:00:44.32,Live,,0,0,0,{\k16}like {\k50}X {\k18}rays {\k22}or
+Dialogue: 0,0:00:44.32,0:00:46.42,Live,,0,0,0,{\k68}MRIs {\k16}{\k28}with {\k54}remarkable {\k44}speed
+Dialogue: 0,0:00:46.42,0:00:47.96,Live,,0,0,0,{\k16}and {\k46}accuracy {\k58}{\k18}They {\k16}can
+Dialogue: 0,0:00:47.96,0:00:49.40,Live,,0,0,0,{\k30}spot {\k42}subtle {\k56}anomalies {\k16}that
+Dialogue: 0,0:00:49.40,0:00:50.16,Live,,0,0,0,{\k10}a {\k22}human {\k20}eye {\k24}might
+Dialogue: 0,0:00:50.16,0:00:51.64,Live,,0,0,0,{\k38}miss {\k34}{\k24}leading {\k24}to {\k28}earlier
+Dialogue: 0,0:00:51.64,0:00:53.02,Live,,0,0,0,{\k50}detection {\k26}of {\k26}conditions {\k36}like
+Dialogue: 0,0:00:53.02,0:00:55.10,Live,,0,0,0,{\k42}cancer {\k36}or {\k48}diabetic {\k72}retinopathy
+Dialogue: 0,0:00:55.78,0:00:57.40,Live,,0,0,0,{\k64}Studies {\k38}show {\k36}AI {\k24}can
+Dialogue: 0,0:00:57.40,0:00:58.92,Live,,0,0,0,{\k40}identify {\k40}certain {\k42}conditions {\k30}up
+Dialogue: 0,0:00:58.92,0:01:00.48,Live,,0,0,0,{\k14}to {\k44}70 {\k34}{\k50}faster {\k14}than
+Dialogue: 0,0:01:00.48,0:01:02.26,Live,,0,0,0,{\k42}traditional {\k32}methods {\k46}{\k36}This {\k22}speed
+Dialogue: 0,0:01:02.26,0:01:03.34,Live,,0,0,0,{\k32}doesn't {\k14}just {\k18}save {\k34}time
+Dialogue: 0,0:01:03.74,0:01:04.30,Live,,0,0,0,{\k18}it {\k14}can {\k12}be {\k12}the
+Dialogue: 0,0:01:04.30,0:01:05.64,Live,,0,0,0,{\k28}difference {\k42}between {\k22}a {\k42}treatable
+Dialogue: 0,0:01:05.64,0:01:06.64,Live,,0,0,0,{\k34}stage {\k40}and {\k10}a {\k16}more
+Dialogue: 0,0:01:06.64,0:01:08.06,Live,,0,0,0,{\k56}advanced {\k44}difficult {\k20}to {\k22}manage
+Dialogue: 0,0:01:08.06,0:01:09.96,Live,,0,0,0,{\k32}one {\k68}{\k16}For {\k34}example {\k32}{\k8}in
+Dialogue: 0,0:01:09.96,0:01:11.06,Live,,0,0,0,{\k28}detecting {\k40}early {\k26}signs {\k16}of
+Dialogue: 0,0:01:11.06,0:01:12.84,Live,,0,0,0,{\k34}diabetic {\k66}retinopathy {\k46}{\k8}an {\k24}AI
+Dialogue: 0,0:01:12.84,0:01:14.22,Live,,0,0,0,{\k44}system {\k36}trained {\k12}on {\k46}thousands
+Dialogue: 0,0:01:14.22,0:01:15.26,Live,,0,0,0,{\k20}of {\k26}retinal {\k30}scans {\k28}can
+Dialogue: 0,0:01:15.26,0:01:17.94,Live,,0,0,0,{\k64}identify {\k126}microaneurysms {\k18}and {\k50}hemorrhages
+Dialogue: 0,0:01:18.22,0:01:19.40,Live,,0,0,0,{\k22}with {\k12}a {\k58}sensitivity {\k26}and
+Dialogue: 0,0:01:19.40,0:01:21.10,Live,,0,0,0,{\k74}specificity {\k42}comparable {\k28}to {\k26}or
+Dialogue: 0,0:01:21.10,0:01:22.22,Live,,0,0,0,{\k66}exceeding {\k10}that {\k14}of {\k22}human
+Dialogue: 0,0:01:22.22,0:01:24.56,Live,,0,0,0,{\k70}ophthalmologists {\k59}{\k31}often {\k42}flagging {\k32}potential
+Dialogue: 0,0:01:24.56,0:01:25.70,Live,,0,0,0,{\k34}cases {\k26}for {\k32}review {\k22}in
+Dialogue: 0,0:01:25.70,0:01:27.18,Live,,0,0,0,{\k48}minutes {\k24}{\k22}rather {\k20}than {\k34}hours
+Dialogue: 0,0:01:27.18,0:01:27.74,Live,,0,0,0,{\k18}or {\k28}days
+Dialogue: 0,0:01:28.92,0:01:30.18,Live,,0,0,0,{\k38}But {\k40}here's {\k6}the {\k32}problem
+Dialogue: 0,0:01:30.58,0:01:31.62,Live,,0,0,0,{\k10}the {\k20}sheer {\k52}volume {\k22}of
+Dialogue: 0,0:01:31.62,0:01:32.96,Live,,0,0,0,{\k24}medical {\k32}data {\k46}generated {\k32}daily
+Dialogue: 0,0:01:32.96,0:01:33.96,Live,,0,0,0,{\k32}is {\k58}overwhelming
+Dialogue: 0,0:01:34.64,0:01:35.78,Live,,0,0,0,{\k18}Human {\k38}doctors {\k28}{\k14}no {\k16}matter
+Dialogue: 0,0:01:35.78,0:01:37.18,Live,,0,0,0,{\k22}how {\k42}skilled {\k16}{\k24}can't {\k36}process
+Dialogue: 0,0:01:37.18,0:01:37.66,Live,,0,0,0,{\k18}it {\k20}all
+Dialogue: 0,0:01:38.26,0:01:39.84,Live,,0,0,0,{\k18}AI {\k46}provides {\k30}the {\k64}computational
+Dialogue: 0,0:01:39.84,0:01:40.84,Live,,0,0,0,{\k40}power {\k22}to {\k14}make {\k24}sense
+Dialogue: 0,0:01:40.84,0:01:41.72,Live,,0,0,0,{\k24}of {\k16}this {\k38}deluge
+Dialogue: 0,0:01:42.64,0:01:43.94,Live,,0,0,0,{\k28}Drug {\k52}discovery {\k20}is {\k30}another
+Dialogue: 0,0:01:43.94,0:01:45.70,Live,,0,0,0,{\k38}area {\k46}undergoing {\k50}seismic {\k32}change
+Dialogue: 0,0:01:46.06,0:01:47.60,Live,,0,0,0,{\k58}Traditionally {\k34}{\k34}developing {\k14}a {\k14}new
+Dialogue: 0,0:01:47.60,0:01:48.48,Live,,0,0,0,{\k22}drug {\k18}can {\k20}take {\k28}over
+Dialogue: 0,0:01:48.48,0:01:49.42,Live,,0,0,0,{\k16}a {\k34}decade {\k26}and {\k18}cost
+Dialogue: 0,0:01:49.42,0:01:51.66,Live,,0,0,0,{\k38}billions {\k60}{\k34}AI {\k34}is {\k58}drastically
+Dialogue: 0,0:01:51.66,0:01:53.80,Live,,0,0,0,{\k48}shortening {\k24}these {\k42}timelines {\k56}{\k44}The
+Dialogue: 0,0:01:53.80,0:01:55.54,Live,,0,0,0,{\k60}AI {\k28}can {\k42}rapidly {\k44}screen
+Dialogue: 0,0:01:55.54,0:01:57.22,Live,,0,0,0,{\k66}millions {\k42}of {\k34}potential {\k26}drug
+Dialogue: 0,0:01:57.22,0:01:58.86,Live,,0,0,0,{\k40}compounds {\k62}predicting {\k28}their {\k34}efficacy
+Dialogue: 0,0:01:58.86,0:02:00.60,Live,,0,0,0,{\k64}and {\k44}potential {\k24}side {\k32}effects
+Dialogue: 0,0:02:00.98,0:02:02.14,Live,,0,0,0,{\k24}It {\k12}can {\k40}identify {\k40}novel
+Dialogue: 0,0:02:02.14,0:02:03.86,Live,,0,0,0,{\k34}therapeutic {\k56}targets {\k28}by {\k54}analyzing
+Dialogue: 0,0:02:03.86,0:02:06.32,Live,,0,0,0,{\k64}complex {\k80}biological {\k70}pathways {\k32}and
+Dialogue: 0,0:02:06.32,0:02:08.06,Live,,0,0,0,{\k34}genetic {\k48}data {\k46}{\k12}a {\k34}process
+Dialogue: 0,0:02:08.06,0:02:08.98,Live,,0,0,0,{\k28}that {\k16}would {\k18}take {\k30}human
+Dialogue: 0,0:02:08.98,0:02:10.10,Live,,0,0,0,{\k42}researchers {\k60}years
+Dialogue: 0,0:02:10.84,0:02:11.98,Live,,0,0,0,{\k40}Imagine {\k18}an {\k24}AI {\k32}model
+Dialogue: 0,0:02:11.98,0:02:13.38,Live,,0,0,0,{\k60}analyzing {\k18}the {\k30}protein {\k32}structures
+Dialogue: 0,0:02:13.38,0:02:14.74,Live,,0,0,0,{\k26}of {\k8}a {\k30}virus {\k72}and
+Dialogue: 0,0:02:14.74,0:02:16.24,Live,,0,0,0,{\k14}then {\k56}simulating {\k26}how {\k54}thousands
+Dialogue: 0,0:02:16.24,0:02:17.22,Live,,0,0,0,{\k16}of {\k20}different {\k42}molecules {\k20}would
+Dialogue: 0,0:02:17.22,0:02:18.66,Live,,0,0,0,{\k20}bind {\k18}to {\k18}it {\k88}identifying
+Dialogue: 0,0:02:18.66,0:02:20.50,Live,,0,0,0,{\k56}promising {\k44}candidates {\k24}for {\k60}antiviral
+Dialogue: 0,0:02:20.50,0:02:21.28,Live,,0,0,0,{\k24}drugs {\k24}in {\k10}a {\k20}matter
+Dialogue: 0,0:02:21.28,0:02:22.58,Live,,0,0,0,{\k20}of {\k30}weeks {\k34}{\k10}a {\k36}task
+Dialogue: 0,0:02:22.58,0:02:24.82,Live,,0,0,0,{\k22}that {\k58}historically {\k56}involved {\k88}extensive
+Dialogue: 0,0:02:24.82,0:02:25.90,Live,,0,0,0,{\k34}lab {\k20}work {\k28}and {\k26}trial
+Dialogue: 0,0:02:25.90,0:02:27.36,Live,,0,0,0,{\k16}and {\k16}error {\k50}{\k34}This {\k30}speed
+Dialogue: 0,0:02:27.36,0:02:28.30,Live,,0,0,0,{\k12}up {\k22}means {\k32}life {\k28}saving
+Dialogue: 0,0:02:28.30,0:02:29.66,Live,,0,0,0,{\k50}treatments {\k30}could {\k16}hit {\k40}patients
+Dialogue: 0,0:02:29.66,0:02:31.58,Live,,0,0,0,{\k50}way {\k44}faster {\k56}{\k26}Instead {\k16}of
+Dialogue: 0,0:02:31.58,0:02:33.46,Live,,0,0,0,{\k24}waiting {\k60}a {\k48}decade {\k46}{\k10}we
+Dialogue: 0,0:02:33.46,0:02:34.42,Live,,0,0,0,{\k18}might {\k18}see {\k28}new {\k32}meds
+Dialogue: 0,0:02:34.42,0:02:35.08,Live,,0,0,0,{\k18}pop {\k22}up {\k16}in {\k10}a
+Dialogue: 0,0:02:35.08,0:02:36.36,Live,,0,0,0,{\k48}fraction {\k20}of {\k16}that {\k34}time
+Dialogue: 0,0:02:36.60,0:02:37.88,Live,,0,0,0,{\k20}handling {\k46}diseases {\k28}that {\k34}don't
+Dialogue: 0,0:02:37.88,0:02:38.70,Live,,0,0,0,{\k10}have {\k18}many {\k28}options {\k26}right
+Dialogue: 0,0:02:38.70,0:02:39.10,Live,,0,0,0,{\k30}now
+Dialogue: 0,0:02:40.16,0:02:41.46,Live,,0,0,0,{\k58}Personalized {\k34}medicine {\k22}is {\k16}where
+Dialogue: 0,0:02:41.46,0:02:42.92,Live,,0,0,0,{\k24}AI {\k58}really {\k32}shines {\k32}for
+Dialogue: 0,0:02:42.92,0:02:44.38,Live,,0,0,0,{\k32}you {\k70}By {\k26}looking {\k18}at
+Dialogue: 0,0:02:44.38,0:02:45.86,Live,,0,0,0,{\k14}your {\k32}genetic {\k56}code {\k16}{\k30}lifestyle
+Dialogue: 0,0:02:45.86,0:02:47.52,Live,,0,0,0,{\k50}data {\k20}{\k8}and {\k26}medical {\k52}history
+Dialogue: 0,0:02:47.94,0:02:48.92,Live,,0,0,0,{\k18}AI {\k26}can {\k28}predict {\k26}your
+Dialogue: 0,0:02:48.92,0:02:50.12,Live,,0,0,0,{\k28}risk {\k18}for {\k32}certain {\k42}diseases
+Dialogue: 0,0:02:50.12,0:02:51.42,Live,,0,0,0,{\k46}and {\k36}suggest {\k32}ways {\k16}to
+Dialogue: 0,0:02:51.42,0:02:52.96,Live,,0,0,0,{\k28}prevent {\k28}them {\k60}{\k22}It {\k16}helps
+Dialogue: 0,0:02:52.96,0:02:54.08,Live,,0,0,0,{\k40}doctors {\k24}pick {\k22}the {\k26}best
+Dialogue: 0,0:02:54.08,0:02:55.44,Live,,0,0,0,{\k32}treatment {\k32}plan {\k32}for {\k30}you
+Dialogue: 0,0:02:55.60,0:02:57.28,Live,,0,0,0,{\k40}optimizing {\k64}dosages {\k32}and {\k32}cutting
+Dialogue: 0,0:02:57.28,0:02:58.50,Live,,0,0,0,{\k26}down {\k18}on {\k16}bad {\k52}reactions
+Dialogue: 0,0:02:59.24,0:02:59.92,Live,,0,0,0,{\k32}Think {\k12}of {\k8}it {\k16}like
+Dialogue: 0,0:02:59.92,0:03:01.22,Live,,0,0,0,{\k18}a {\k40}medical {\k48}advisor {\k24}that
+Dialogue: 0,0:03:01.22,0:03:02.28,Live,,0,0,0,{\k18}knows {\k20}your {\k32}body {\k36}better
+Dialogue: 0,0:03:02.28,0:03:03.08,Live,,0,0,0,{\k18}than {\k52}anyone
+Dialogue: 0,0:03:03.74,0:03:05.36,Live,,0,0,0,{\k20}for {\k36}example {\k20}{\k12}in {\k64}oncology
+Dialogue: 0,0:03:05.78,0:03:06.84,Live,,0,0,0,{\k18}AI {\k24}can {\k24}check {\k40}tumor
+Dialogue: 0,0:03:06.84,0:03:08.12,Live,,0,0,0,{\k50}genomics {\k26}to {\k28}predict {\k24}which
+Dialogue: 0,0:03:08.12,0:03:09.46,Live,,0,0,0,{\k36}chemotherapy {\k66}drugs {\k16}will {\k16}be
+Dialogue: 0,0:03:09.46,0:03:11.02,Live,,0,0,0,{\k36}most {\k40}effective {\k46}and {\k34}least
+Dialogue: 0,0:03:11.02,0:03:12.94,Live,,0,0,0,{\k42}toxic {\k54}{\k20}moving {\k36}from {\k40}guessing
+Dialogue: 0,0:03:12.94,0:03:14.90,Live,,0,0,0,{\k44}to {\k50}super {\k50}targeted {\k42}therapy
+Dialogue: 0,0:03:15.76,0:03:17.50,Live,,0,0,0,{\k60}This {\k26}level {\k14}of {\k74}personalization
+Dialogue: 0,0:03:17.50,0:03:18.40,Live,,0,0,0,{\k24}is {\k10}a {\k36}huge {\k20}jump
+Dialogue: 0,0:03:18.40,0:03:19.20,Live,,0,0,0,{\k20}from {\k16}the {\k20}old {\k24}one
+Dialogue: 0,0:03:19.20,0:03:20.42,Live,,0,0,0,{\k26}size {\k26}fits {\k20}all {\k40}approach
+Dialogue: 0,0:03:20.88,0:03:22.06,Live,,0,0,0,{\k14}It {\k36}promises {\k44}treatments {\k24}that
+Dialogue: 0,0:03:22.06,0:03:22.82,Live,,0,0,0,{\k10}are {\k20}not {\k24}just {\k22}more
+Dialogue: 0,0:03:22.82,0:03:24.36,Live,,0,0,0,{\k48}effective {\k34}but {\k32}also {\k40}safer
+Dialogue: 0,0:03:24.36,0:03:25.56,Live,,0,0,0,{\k46}and {\k36}easier {\k26}for {\k12}you
+Dialogue: 0,0:03:25.56,0:03:26.00,Live,,0,0,0,{\k8}to {\k26}handle
+Dialogue: 0,0:03:27.10,0:03:28.72,Live,,0,0,0,{\k60}Beyond {\k22}just {\k30}patient {\k40}care
+Dialogue: 0,0:03:29.02,0:03:29.76,Live,,0,0,0,{\k12}AI {\k22}is {\k14}being {\k26}used
+Dialogue: 0,0:03:29.76,0:03:30.78,Live,,0,0,0,{\k14}to {\k10}make {\k50}hospitals {\k28}run
+Dialogue: 0,0:03:30.78,0:03:32.02,Live,,0,0,0,{\k32}better {\k44}{\k12}It {\k10}can {\k26}handle
+Dialogue: 0,0:03:32.02,0:03:34.32,Live,,0,0,0,{\k28}staff {\k54}scheduling {\k38}{\k32}manage {\k68}inventory
+Dialogue: 0,0:03:34.64,0:03:35.70,Live,,0,0,0,{\k1}and {\k42}even {\k24}predict {\k40}patient
+Dialogue: 0,0:03:35.70,0:03:36.52,Live,,0,0,0,{\k30}flow {\k16}to {\k20}cut {\k16}down
+Dialogue: 0,0:03:36.52,0:03:38.16,Live,,0,0,0,{\k16}on {\k18}wait {\k34}times {\k64}{\k32}This
+Dialogue: 0,0:03:38.16,0:03:39.36,Live,,0,0,0,{\k30}frees {\k14}up {\k50}resources {\k26}so
+Dialogue: 0,0:03:39.36,0:03:40.52,Live,,0,0,0,{\k32}healthcare {\k34}pros {\k24}can {\k26}focus
+Dialogue: 0,0:03:40.52,0:03:41.56,Live,,0,0,0,{\k20}on {\k18}what {\k24}matters {\k32}most
+Dialogue: 0,0:03:41.82,0:03:42.80,Live,,0,0,0,{\k16}which {\k16}is {\k38}patient {\k28}well
+Dialogue: 0,0:03:42.80,0:03:44.70,Live,,0,0,0,{\k28}being {\k62}{\k64}And {\k10}the {\k26}weirdest
+Dialogue: 0,0:03:44.70,0:03:46.24,Live,,0,0,0,{\k36}part {\k32}{\k50}Many {\k14}of {\k22}these
+Dialogue: 0,0:03:46.24,0:03:47.70,Live,,0,0,0,{\k20}AI {\k46}systems {\k42}learn {\k38}and
+Dialogue: 0,0:03:47.70,0:03:48.94,Live,,0,0,0,{\k16}get {\k36}better {\k28}over {\k34}time
+Dialogue: 0,0:03:49.14,0:03:50.38,Live,,0,0,0,{\k20}becoming {\k38}more {\k42}accurate {\k24}as
+Dialogue: 0,0:03:50.38,0:03:51.40,Live,,0,0,0,{\k6}they {\k34}process {\k22}more {\k30}data
+Dialogue: 0,0:03:51.84,0:03:53.30,Live,,0,0,0,{\k30}They {\k18}aren't {\k44}static {\k44}tools
+Dialogue: 0,0:03:53.38,0:03:54.58,Live,,0,0,0,{\k8}but {\k48}evolving {\k44}partners {\k20}in
+Dialogue: 0,0:03:54.58,0:03:55.74,Live,,0,0,0,{\k32}healthcare {\k26}that {\k38}adapt {\k20}to
+Dialogue: 0,0:03:55.74,0:03:57.36,Live,,0,0,0,{\k16}new {\k26}disease {\k46}strains {\k44}{\k30}refine
+Dialogue: 0,0:03:57.36,0:03:59.10,Live,,0,0,0,{\k52}diagnostic {\k74}criteria {\k34}based {\k14}on
+Dialogue: 0,0:03:59.10,0:04:00.76,Live,,0,0,0,{\k24}real {\k52}results {\k16}{\k38}and {\k36}find
+Dialogue: 0,0:04:00.76,0:04:02.30,Live,,0,0,0,{\k48}patterns {\k20}in {\k40}population {\k46}health
+Dialogue: 0,0:04:02.30,0:04:04.78,Live,,0,0,0,{\k32}data {\k68}{\k60}But {\k56}honestly {\k18}{\k14}it's
+Dialogue: 0,0:04:04.78,0:04:05.50,Live,,0,0,0,{\k16}key {\k14}to {\k16}know {\k26}what
+Dialogue: 0,0:04:05.50,0:04:07.08,Live,,0,0,0,{\k18}AI {\k28}in {\k26}medicine {\k76}isn't
+Dialogue: 0,0:04:07.34,0:04:08.04,Live,,0,0,0,{\k16}It's {\k12}not {\k28}here {\k14}to
+Dialogue: 0,0:04:08.04,0:04:10.10,Live,,0,0,0,{\k38}replace {\k48}doctors {\k44}{\k42}Instead {\k34}it's
+Dialogue: 0,0:04:10.10,0:04:11.52,Live,,0,0,0,{\k20}about {\k48}boosting {\k26}their {\k38}skills
+Dialogue: 0,0:04:11.82,0:04:12.84,Live,,0,0,0,{\k10}giving {\k18}them {\k28}powerful {\k46}tools
+Dialogue: 0,0:04:12.84,0:04:13.70,Live,,0,0,0,{\k18}to {\k14}make {\k24}better {\k30}calls
+Dialogue: 0,0:04:13.70,0:04:15.02,Live,,0,0,0,{\k28}and {\k36}provide {\k34}better {\k24}care
+Dialogue: 0,0:04:15.54,0:04:16.54,Live,,0,0,0,{\k20}AI {\k32}acts {\k20}like {\k28}an
+Dialogue: 0,0:04:16.54,0:04:18.24,Live,,0,0,0,{\k42}intelligent {\k52}assistant {\k36}{\k16}pointing {\k24}out
+Dialogue: 0,0:04:18.24,0:04:20.50,Live,,0,0,0,{\k34}issues {\k46}{\k42}suggesting {\k68}diagnoses {\k28}{\k8}and
+Dialogue: 0,0:04:20.50,0:04:22.62,Live,,0,0,0,{\k36}providing {\k42}treatment {\k68}recommendations {\k32}{\k34}while
+Dialogue: 0,0:04:22.62,0:04:23.78,Live,,0,0,0,{\k40}leaving {\k20}the {\k30}final {\k26}call
+Dialogue: 0,0:04:23.78,0:04:24.68,Live,,0,0,0,{\k22}to {\k10}the {\k18}human {\k30}expert
+Dialogue: 0,0:04:25.12,0:04:26.00,Live,,0,0,0,{\k22}So {\k20}the {\k26}future {\k20}of
+Dialogue: 0,0:04:26.00,0:04:27.46,Live,,0,0,0,{\k30}medicine {\k34}is {\k46}basically {\k36}just
+Dialogue: 0,0:04:27.46,0:04:29.08,Live,,0,0,0,{\k56}humans {\k36}and {\k26}AI {\k44}working
+Dialogue: 0,0:04:29.08,0:04:30.92,Live,,0,0,0,{\k42}together {\k56}That {\k48}synergy {\k38}is
+Dialogue: 0,0:04:30.92,0:04:31.42,Live,,0,0,0,{\k12}going {\k10}to {\k14}lead {\k14}to
+Dialogue: 0,0:04:31.42,0:04:32.54,Live,,0,0,0,{\k12}a {\k32}healthier {\k36}future {\k32}for
+Dialogue: 0,0:04:32.54,0:04:33.58,Live,,0,0,0,{\k26}all {\k16}of {\k28}us {\k34}by
+Dialogue: 0,0:04:33.58,0:04:35.74,Live,,0,0,0,{\k22}making {\k52}advanced {\k98}diagnostics {\k16}{\k28}targeted
+Dialogue: 0,0:04:35.74,0:04:37.52,Live,,0,0,0,{\k46}therapies {\k32}{\k32}and {\k42}personalized {\k26}health
+Dialogue: 0,0:04:37.52,0:04:39.12,Live,,0,0,0,{\k46}management {\k38}way {\k26}more {\k40}accessible
+Dialogue: 0,0:04:40.24,0:04:41.30,Live,,0,0,0,{\k16}The {\k22}AI {\k44}revolution {\k24}in
+Dialogue: 0,0:04:41.30,0:04:42.66,Live,,0,0,0,{\k28}medicine {\k30}is {\k28}already {\k40}happening
+Dialogue: 0,0:04:42.80,0:04:43.76,Live,,0,0,0,{\k14}and {\k18}it's {\k24}changing {\k40}everything
+Dialogue: 0,0:04:43.76,0:04:44.94,Live,,0,0,0,{\k28}from {\k34}the {\k18}first {\k38}diagnosis
+Dialogue: 0,0:04:44.94,0:04:46.90,Live,,0,0,0,{\k60}to {\k56}the {\k44}actual {\k36}drugs
+Dialogue: 0,0:04:46.90,0:04:48.34,Live,,0,0,0,{\k16}that {\k14}heal {\k30}us {\k50}{\k34}It’s
+Dialogue: 0,0:04:48.34,0:04:50.32,Live,,0,0,0,{\k16}a {\k32}huge {\k44}shift {\k106}that’s
+Dialogue: 0,0:04:50.32,0:04:51.26,Live,,0,0,0,{\k44}moving {\k22}us {\k22}into {\k6}a
+Dialogue: 0,0:04:51.26,0:04:52.74,Live,,0,0,0,{\k14}more {\k36}precise {\k54}{\k20}efficient {\k16}{\k8}and
+Dialogue: 0,0:04:52.74,0:04:54.28,Live,,0,0,0,{\k60}personalized {\k34}era {\k16}of {\k34}healthcare
+Dialogue: 0,0:04:55.16,0:04:56.56,Live,,0,0,0,{\k64}Putting {\k24}AI {\k28}into {\k24}healthcare
+Dialogue: 0,0:04:56.56,0:04:58.22,Live,,0,0,0,{\k36}is {\k24}moving {\k46}fast {\k34}{\k26}from
+Dialogue: 0,0:04:58.22,0:05:00.10,Live,,0,0,0,{\k68}experiments {\k34}to {\k32}widespread {\k44}use
+Dialogue: 0,0:05:00.52,0:05:01.18,Live,,0,0,0,{\k8}and {\k24}it’s {\k18}giving {\k16}us
+Dialogue: 0,0:05:01.18,0:05:02.62,Live,,0,0,0,{\k32}real {\k50}benefits {\k26}in {\k26}speed
+Dialogue: 0,0:05:02.94,0:05:05.64,Live,,0,0,0,{\k28}accuracy {\k46}{\k6}and {\k82}personalization {\k56}{\k52}This
+Dialogue: 0,0:05:05.64,0:05:06.36,Live,,0,0,0,{\k22}leap {\k12}in {\k18}tech {\k20}is
+Dialogue: 0,0:05:06.36,0:05:08.26,Live,,0,0,0,{\k54}fundamentally {\k72}reshaping {\k30}how {\k34}doctors
+Dialogue: 0,0:05:08.26,0:05:09.56,Live,,0,0,0,{\k30}work {\k36}{\k16}and {\k12}how {\k36}patients
+Dialogue: 0,0:05:09.56,0:05:10.42,Live,,0,0,0,{\k44}actually {\k32}recover

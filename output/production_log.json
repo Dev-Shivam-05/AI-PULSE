@@ -7912,5 +7912,55 @@
     ],
     "format": "news",
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp": "2027-01-02T19:01:20.452945",
+    "title": "How is AI used in healthcare?",
+    "description": "The AI Revolution in Medicine: Diagnosis, Drug Discovery, and Beyond.\nAI is fundamentally changing healthcare. Discover how artificial intelligence is accelerating drug discovery, enhancing diagnostic accuracy, and personalizing patient care like never before. From identifying subtle patterns in medical images to predicting disease outbreaks, AI is becoming an indispensable tool for medical professionals. We'll explore the core technologies driving this shift and what it means for the future of your health. Understand how AI is not just a concept, but a tangible force reshaping our medical landscape, offering hope for faster treatments and more effective interventions.\n#AI #Healthcare #Medicine #ArtificialIntelligence #FutureOfMedicine #HealthTech\n\nChapters:\n0:00 Early Disease Detection\n1:31 Data Overload Solution\n2:29 Faster Treatment Access\n3:28 Hospital Efficiency Boost\n4:04 AI Augments Doctors\n\n▶ Watch next: https://youtube.com/watch?v=MIZiO9i2_Dk",
+    "tags": [
+      "AI in Medicine",
+      "AI Healthcare",
+      "Artificial Intelligence",
+      "Medical Diagnosis",
+      "Drug Discovery",
+      "Personalized Medicine",
+      "Health Technology",
+      "Machine Learning Healthcare",
+      "AI Medical Imaging",
+      "Future of Healthcare",
+      "ai",
+      "ai news",
+      "machine learning",
+      "tech news",
+      "ai explained",
+      "technology",
+      "deep learning",
+      "tooldojo"
+    ],
+    "video": "output/videos/How_is_AI_used_in_healthcare_20270102_184141_final.mp4",
+    "shorts": [
+      "output/shorts/short_1_20270102_184809.mp4",
+      "output/shorts/short_2_20270102_184902.mp4"
+    ],
+    "thumbnail": "output/thumbnails/thumb_20270102_184646.jpg",
+    "youtube_url": "https://youtube.com/watch?v=Wc5VfhsPVFo",
+    "youtube_shorts": [
+      "https://youtube.com/watch?v=9_vFJjXsHLg",
+      "https://youtube.com/watch?v=pz27K0HHew4"
+    ],
+    "shorts_meta": [
+      {
+        "title": "AI scans X-rays for disease #Shorts",
+        "description": "This clip shows how AI models can be trained to identify anomalies in medical images like X-rays. It demonstrates a potential application in early disease detection.",
+        "instagram_caption": "Scan and detect! 🩺 AI is helping radiologists by analyzing X-rays to find signs of illness earlier. This technology assists in quicker diagnoses. Follow @tooldojo!\n#AIinHealthcare #MedicalImaging #Radiology #DiseaseDetection #HealthcareTechnology #AI #ArtificialIntelligence #MedTech #Innovation #FutureOfMedicine #HealthTech #DigitalHealth #AIforGood #Diagnostics #MedicalAI #HealthcareInnovation #TechInMedicine #AIAdvancements #SmartHealthcare #HealthInnovation"
+      },
+      {
+        "title": "AI helps personalize cancer treatment #Shorts",
+        "description": "The video illustrates how AI can analyze patient data, including genetic information, to suggest tailored cancer treatment plans. This aims to improve treatment effectiveness.",
+        "instagram_caption": "Tailored treatment! 🧬 AI is now being used to analyze complex patient data for personalized cancer therapies. This can lead to more effective and targeted care. Follow @tooldojo!\n#CancerTreatment #PersonalizedMedicine #AI #HealthcareAI #Oncology #Genomics #MedicalResearch #HealthTech #AIinMedicine #PrecisionMedicine #CancerResearch #FutureOfHealthcare #DigitalHealth #AIforHealth #MedicalTechnology #HealthcareInnovation #TechInHealthcare #AIAdvantage #SmartMedicine #HealthAndWellness"
+      }
+    ],
+    "format": "evergreen",
+    "status": "PUBLISHED"
   }
 ]

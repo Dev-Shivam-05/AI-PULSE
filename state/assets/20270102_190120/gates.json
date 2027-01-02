@@ -1,0 +1,33 @@
+{
+  "factcheck": {
+    "passed": true,
+    "checked": 0,
+    "critical_failures": [],
+    "soft_failures": [],
+    "note": "no grounding available (evergreen) — skipped"
+  },
+  "synthesis": {
+    "present": true,
+    "verified": true,
+    "note": "no source to compare (evergreen)"
+  },
+  "replication": {
+    "passed": true,
+    "distinct": "The outline presents a narrative flow and specific examples of AI's impact on medicine (early disease detection, diagnostics, drug discovery) that are not explicitly detailed in the provided source te"
+  },
+  "confidence": {
+    "score": 0.85,
+    "components": {
+      "format": 1.0,
+      "novelty": 0.9,
+      "facts": 1.0,
+      "packaging": 0.63,
+      "policy": 0.44000000000000006
+    },
+    "routing": "auto"
+  },
+  "l2": {
+    "cold_open": null,
+    "insight": null
+  }
+}
